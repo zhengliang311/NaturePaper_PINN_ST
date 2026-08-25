@@ -1,0 +1,754 @@
+{
+  "schema_version": "1.1.0",
+  "report_id": "T0-T1-SOFTWARE-VERIFICATION-v2",
+  "report_type": "SOFTWARE_VERIFICATION_ONLY",
+  "runner_version": "1.1.0",
+  "generated_at_utc": "2026-08-25T07:34:58.719130Z",
+  "evidence_use": {
+    "scientific_evidence": false,
+    "paper_evidence": false,
+    "causal_evidence": false,
+    "field_validation": false,
+    "statement": "This report verifies deterministic software and numerical contracts only. It cannot by itself pass a research gate or support a publication claim."
+  },
+  "gate_mapping": {
+    "candidate_gate": "G3",
+    "gate_decision": "NOT_ASSESSED",
+    "gp2_decision": "NOT_ASSESSED",
+    "automatic_gate_transition_allowed": false,
+    "reason": "Software verification is necessary but insufficient for scientific gate G3 and cannot constitute a GP2 decision."
+  },
+  "provenance": {
+    "repository_root": ".",
+    "python_version": "3.13.12",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy_version": "2.4.3",
+    "floating_dtype": "float64",
+    "deterministic": true,
+    "random_seed": null,
+    "git": {
+      "revision": "3cb6946ab9d12e94a0946ce27fc082ce3a159bcc",
+      "working_tree_dirty": false,
+      "provenance_is_a_verification_criterion": false
+    },
+    "source_sha256": {
+      "scripts/run_t0_t1_verification.py": "fe0eea1fec6dd34419c48876549313192708d9fe571df277cc0becf1ae022357",
+      "src/cascade_pinn/physics/fundamental_diagram.py": "945dbb83f49daafd54ea611ae141bd4909c189a4b230b0f8b8404a2518a8ecd8",
+      "src/cascade_pinn/physics/ctm.py": "5c222128c134d6ad64283554ed60e0d2b42682bfb5d71c10b0cff8f0001b6c9f",
+      "src/cascade_pinn/physics/scenarios.py": "5d529dfc0a54cfcb70d4f715201380273cc675eb76af18631711860d4ea83ad5",
+      "src/cascade_pinn/physics/junctions.py": "d4e3bdce2c5be03ccdd94a7dd64a9d38ff4ccdb786f95fe11214cafa77a0b14f",
+      "src/cascade_pinn/physics/network.py": "c79a2d14b619223aa5506d67eb59eba11f08d29a706b55b4b98158e43b84a8be",
+      "configs/physics/base.yaml": "83e5fc3e844d3d5322d9a1344cb69a7a68a27c9e8f912b66caf0bce402b9f775",
+      "configs/physics/t1_junction.yaml": "1f701ff78ee597b1aac7a2e75629ef12e8800809abf37baff3097d719cff0a46",
+      "configs/physics/t1_small_network.yaml": "25d874458cbae4c31ff3a44e3f6250dc640700e4b67d89ff233d0959693fcf87"
+    }
+  },
+  "coverage": {
+    "t0": [
+      "closed_boundary_mass_conservation",
+      "open_boundary_mass_ledger",
+      "riemann_shock_direction",
+      "riemann_grid_convergence",
+      "localized_incident_interface"
+    ],
+    "t1_implemented": [
+      "full_fifo_diverge",
+      "priority_merge",
+      "small_dag_whole_network_mass_conservation",
+      "finite_storage_spillback",
+      "deterministic_time_varying_movement_capacity_factor"
+    ],
+    "t1_not_implemented": {
+      "partial_fifo": {
+        "status": "BLOCKED",
+        "claim_allowed": false
+      },
+      "general_mxn": {
+        "status": "BLOCKED",
+        "claim_allowed": false
+      }
+    }
+  },
+  "checks": [
+    {
+      "check_id": "T0_CLOSED_BOUNDARY_MASS",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "Closed-boundary conservative CTM mass balance",
+      "contract_source": "configs/physics/base.yaml#verification_gates",
+      "configuration": {
+        "length": 2.0,
+        "n_cells": 50,
+        "dt": 0.032,
+        "steps": 300,
+        "cfl": 0.8,
+        "boundary": "closed"
+      },
+      "thresholds": {
+        "relative_mass_error_max": 1e-06,
+        "roundoff_guard_max": 1e-12,
+        "hard_density_violations_max": 0,
+        "hard_capacity_violations_max": 0
+      },
+      "metrics": {
+        "initial_mass": 0.9500000000000001,
+        "final_mass": 0.9499999999999926,
+        "absolute_mass_error": 7.438494264988549e-15,
+        "relative_balance_error": 7.829993963145841e-15,
+        "max_step_abs_balance_residual": 3.3306690738754696e-16,
+        "cumulative_inflow_mass": 0.0,
+        "cumulative_outflow_mass": 0.0,
+        "cumulative_source_mass": 0.0,
+        "density_min": 8.148143905337442e-212,
+        "density_max": 0.9999999999999999,
+        "hard_density_violations": 0,
+        "hard_capacity_violations": 0
+      },
+      "criterion_results": {
+        "relative_mass_error_within_contract": true,
+        "absolute_mass_closure_within_roundoff_guard": true,
+        "boundary_inflow_is_zero": true,
+        "boundary_outflow_is_zero": true,
+        "source_mass_is_zero": true,
+        "density_domain_is_invariant": true,
+        "interface_capacity_is_respected": true,
+        "stepwise_balance_within_roundoff_guard": true
+      }
+    },
+    {
+      "check_id": "T0_OPEN_BOUNDARY_LEDGER",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "Open-boundary inflow/outflow mass ledger",
+      "contract_source": "configs/physics/base.yaml#verification_gates",
+      "configuration": {
+        "length": 1.0,
+        "n_cells": 25,
+        "dt": 0.032,
+        "steps": 120,
+        "cfl": 0.8,
+        "boundary": "open_demand_supply",
+        "upstream_demand": 0.24,
+        "downstream_supply": 0.28
+      },
+      "thresholds": {
+        "relative_ledger_error_max": 0.001,
+        "roundoff_guard_max": 1e-12,
+        "hard_density_violations_max": 0,
+        "hard_capacity_violations_max": 0
+      },
+      "metrics": {
+        "initial_mass": 0.05000000000000001,
+        "final_mass": 0.24,
+        "ledger_expected_final_mass": 0.24000000000000077,
+        "absolute_ledger_closure_error": 7.771561172376096e-16,
+        "relative_balance_error": 7.99872496127633e-16,
+        "max_step_abs_balance_residual": 5.984795992119984e-17,
+        "cumulative_inflow_mass": 0.9216000000000016,
+        "cumulative_outflow_mass": 0.7316000000000009,
+        "cumulative_source_mass": 0.0,
+        "hard_density_violations": 0,
+        "hard_capacity_violations": 0
+      },
+      "criterion_results": {
+        "relative_ledger_error_within_contract": true,
+        "cumulative_ledger_closes": true,
+        "every_step_ledger_closes": true,
+        "nontrivial_inflow_was_accounted": true,
+        "nontrivial_outflow_was_accounted": true,
+        "source_mass_is_zero": true,
+        "density_domain_is_invariant": true,
+        "interface_capacity_is_respected": true
+      }
+    },
+    {
+      "check_id": "T0_RIEMANN_SHOCK_DIRECTION",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "Riemann shock direction and Rankine-Hugoniot consistency",
+      "contract_source": "configs/physics/base.yaml#verification_gates.require_shock_direction_consistency",
+      "configuration": {
+        "left_density": 0.2,
+        "right_density": 0.8,
+        "initial_discontinuity": 0.6,
+        "duration": 0.24,
+        "resolutions": [
+          50,
+          100,
+          200
+        ]
+      },
+      "thresholds": {
+        "position_error_cell_widths_max": 2.0
+      },
+      "metrics": {
+        "wave_type": "shock",
+        "rankine_hugoniot_speed": -0.16666666666666669,
+        "exact_final_shock_position": 0.5599999999999999,
+        "runs": [
+          {
+            "n_cells": 50,
+            "dx": 0.02,
+            "dt": 0.016,
+            "steps": 15,
+            "l1_error": 0.0023684972543999362,
+            "numerical_shock_position": 0.56,
+            "exact_shock_position": 0.5599999999999999,
+            "absolute_position_error": 1.1102230246251565e-16,
+            "position_error_cell_widths": 5.551115123125783e-15,
+            "total_variation": 0.6000000000000001,
+            "relative_balance_error": 7.109522442527896e-18
+          },
+          {
+            "n_cells": 100,
+            "dx": 0.01,
+            "dt": 0.008,
+            "steps": 30,
+            "l1_error": 0.0011889577386638445,
+            "numerical_shock_position": 0.56,
+            "exact_shock_position": 0.5599999999999999,
+            "absolute_position_error": 1.1102230246251565e-16,
+            "position_error_cell_widths": 1.1102230246251565e-14,
+            "total_variation": 0.6,
+            "relative_balance_error": 5.68761795402232e-17
+          },
+          {
+            "n_cells": 200,
+            "dx": 0.005,
+            "dt": 0.004,
+            "steps": 60,
+            "l1_error": 0.0005945540844110264,
+            "numerical_shock_position": 0.56,
+            "exact_shock_position": 0.5599999999999999,
+            "absolute_position_error": 1.1102230246251565e-16,
+            "position_error_cell_widths": 2.220446049250313e-14,
+            "total_variation": 0.6000000000000001,
+            "relative_balance_error": 9.953331419539057e-17
+          }
+        ]
+      },
+      "criterion_results": {
+        "riemann_solution_is_a_shock": true,
+        "rankine_hugoniot_speed_is_upstream": true,
+        "exact_shock_moves_upstream": true,
+        "all_numerical_shocks_move_upstream": true,
+        "all_positions_within_two_cells": true
+      }
+    },
+    {
+      "check_id": "T0_RIEMANN_GRID_CONVERGENCE",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "Riemann shock finite-volume grid convergence",
+      "contract_source": "configs/physics/base.yaml#verification_gates.require_grid_convergence",
+      "configuration": {
+        "resolutions": [
+          50,
+          100,
+          200
+        ],
+        "refinement_factor": 2
+      },
+      "thresholds": {
+        "fine_to_coarse_l1_error_ratio_max_exclusive": 0.8,
+        "total_variation_max": 0.6000000000019999,
+        "relative_mass_error_max": 1e-12
+      },
+      "metrics": {
+        "l1_errors": [
+          0.0023684972543999362,
+          0.0011889577386638445,
+          0.0005945540844110264
+        ],
+        "successive_error_ratios": [
+          0.5019882275375782,
+          0.5000632613562772
+        ],
+        "fine_to_coarse_l1_error_ratio": 0.25102587022489836,
+        "runs": [
+          {
+            "n_cells": 50,
+            "dx": 0.02,
+            "dt": 0.016,
+            "steps": 15,
+            "l1_error": 0.0023684972543999362,
+            "numerical_shock_position": 0.56,
+            "exact_shock_position": 0.5599999999999999,
+            "absolute_position_error": 1.1102230246251565e-16,
+            "position_error_cell_widths": 5.551115123125783e-15,
+            "total_variation": 0.6000000000000001,
+            "relative_balance_error": 7.109522442527896e-18
+          },
+          {
+            "n_cells": 100,
+            "dx": 0.01,
+            "dt": 0.008,
+            "steps": 30,
+            "l1_error": 0.0011889577386638445,
+            "numerical_shock_position": 0.56,
+            "exact_shock_position": 0.5599999999999999,
+            "absolute_position_error": 1.1102230246251565e-16,
+            "position_error_cell_widths": 1.1102230246251565e-14,
+            "total_variation": 0.6,
+            "relative_balance_error": 5.68761795402232e-17
+          },
+          {
+            "n_cells": 200,
+            "dx": 0.005,
+            "dt": 0.004,
+            "steps": 60,
+            "l1_error": 0.0005945540844110264,
+            "numerical_shock_position": 0.56,
+            "exact_shock_position": 0.5599999999999999,
+            "absolute_position_error": 1.1102230246251565e-16,
+            "position_error_cell_widths": 2.220446049250313e-14,
+            "total_variation": 0.6000000000000001,
+            "relative_balance_error": 9.953331419539057e-17
+          }
+        ]
+      },
+      "criterion_results": {
+        "l1_error_strictly_decreases_at_each_refinement": true,
+        "fine_grid_error_reduction_meets_guard": true,
+        "total_variation_does_not_increase_above_initial_jump": true,
+        "mass_ledger_remains_closed": true
+      }
+    },
+    {
+      "check_id": "T0_INCIDENT_INTERFACE",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "Localized incident interface capacity without a mass source/sink",
+      "contract_source": "configs/physics/base.yaml#physics_contract",
+      "configuration": {
+        "interface": 10,
+        "onset": 0.08,
+        "clearance": 0.24,
+        "recovery_end": 0.4,
+        "reduced_multiplier": 0.0,
+        "n_cells": 20,
+        "dt": 0.04,
+        "steps": 12
+      },
+      "thresholds": {
+        "relative_mass_error_max": 1e-12,
+        "hard_capacity_violations_max": 0
+      },
+      "metrics": {
+        "phase_samples": {
+          "pre": {
+            "time": 0.04,
+            "multiplier": 1.0,
+            "flux": 0.2
+          },
+          "closed": {
+            "time": 0.12,
+            "multiplier": 0.0,
+            "flux": 0.0
+          },
+          "recovering_midpoint": {
+            "time": 0.32,
+            "multiplier": 0.5,
+            "flux": 0.16666666666666666
+          },
+          "post": {
+            "time": 0.4,
+            "multiplier": 1.0,
+            "flux": 0.2
+          }
+        },
+        "cumulative_source_mass": 0.0,
+        "relative_balance_error": 1.8753767307857367e-16,
+        "hard_capacity_violations": 0
+      },
+      "criterion_results": {
+        "capacity_restriction_is_local_to_named_interface": true,
+        "complete_closure_has_zero_interface_flux": true,
+        "linear_recovery_multiplier_is_half_at_midpoint": true,
+        "recovery_flux_obeys_reduced_interface_capacity": true,
+        "post_recovery_multiplier_is_one": true,
+        "incident_never_enters_mass_ledger_as_source": true,
+        "ledger_closes_during_incident": true,
+        "restricted_capacity_is_never_exceeded": true
+      }
+    },
+    {
+      "check_id": "T1_FULL_FIFO_DIVERGE",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "T1 one-to-many full-FIFO diverge hard constraints",
+      "contract_source": "configs/physics/t1_junction.yaml#t1_scope.implemented.full_fifo_diverge",
+      "configuration": {
+        "main_case": {
+          "incoming_demand": 0.8,
+          "turning_ratios": [
+            0.25,
+            0.5,
+            0.25
+          ],
+          "outgoing_supplies": [
+            0.12,
+            0.15,
+            0.4
+          ]
+        },
+        "zero_turning_case": {
+          "incoming_demand": 0.4,
+          "turning_ratios": [
+            0.6,
+            0.0,
+            0.4
+          ],
+          "outgoing_supplies": [
+            0.3,
+            0.0,
+            0.3
+          ]
+        }
+      },
+      "thresholds": {
+        "mass_tolerance": 1e-12
+      },
+      "metrics": {
+        "main_incoming_flows": [
+          0.3
+        ],
+        "main_outgoing_flows": [
+          0.075,
+          0.15,
+          0.075
+        ],
+        "main_conservation_residual": 0.0,
+        "main_active_constraints": [
+          "outgoing_supply[1]"
+        ],
+        "zero_turning_incoming_flows": [
+          0.4
+        ],
+        "zero_turning_outgoing_flows": [
+          0.24,
+          0.0,
+          0.16000000000000003
+        ],
+        "zero_turning_conservation_residual": 0.0
+      },
+      "criterion_results": {
+        "incoming_flow_respects_demand": true,
+        "outgoing_flows_respect_supplies": true,
+        "full_fifo_turning_ratios_are_preserved": true,
+        "node_conservation_holds": true,
+        "binding_receiving_constraint_is_reported": true,
+        "zero_turning_blocked_exit_does_not_constrain_other_movements": true,
+        "zero_turning_case_is_conservative": true
+      }
+    },
+    {
+      "check_id": "T1_PRIORITY_MERGE",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "T1 many-to-one priority merge hard constraints",
+      "contract_source": "configs/physics/t1_junction.yaml#t1_scope.implemented.priority_merge",
+      "configuration": {
+        "incoming_demands": [
+          0.05,
+          0.5,
+          0.5
+        ],
+        "priorities": [
+          1.0,
+          2.0,
+          1.0
+        ],
+        "outgoing_supply": 0.4,
+        "priority_scale_invariance_factor": 17.0
+      },
+      "thresholds": {
+        "mass_tolerance": 1e-12
+      },
+      "metrics": {
+        "incoming_flows": [
+          0.05,
+          0.23333333333333334,
+          0.11666666666666667
+        ],
+        "outgoing_flows": [
+          0.4
+        ],
+        "conservation_residual": 0.0,
+        "active_constraints": [
+          "incoming_demand[0]",
+          "outgoing_supply[0]"
+        ],
+        "unsaturated_water_levels": [
+          0.11666666666666667,
+          0.11666666666666667
+        ],
+        "scaled_priority_incoming_flows": [
+          0.05,
+          0.23333333333333334,
+          0.11666666666666667
+        ]
+      },
+      "criterion_results": {
+        "incoming_flows_respect_demands": true,
+        "outgoing_flow_respects_supply": true,
+        "node_conservation_holds": true,
+        "unused_share_is_redistributed_by_priority": true,
+        "demand_limited_input_is_reported": true,
+        "receiving_constraint_is_reported": true,
+        "allocation_is_priority_common_scale_invariant": true,
+        "all_flows_are_nonnegative": true
+      }
+    },
+    {
+      "check_id": "T1_SMALL_NETWORK_MASS",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "T1 multi-node small-DAG whole-network mass conservation",
+      "contract_source": "configs/physics/t1_small_network.yaml#numerical_contract.whole_network_mass_ledger",
+      "configuration": {
+        "topology": "two_sources->priority_merge->trunk->full_fifo_diverge->two_sinks",
+        "link_lengths": {
+          "source_a": 1.0,
+          "source_b": 1.2,
+          "trunk": 2.0,
+          "sink_a": 1.6,
+          "sink_b": 1.0
+        },
+        "cells_per_link": 4,
+        "dt": 0.2,
+        "steps": 120,
+        "source_demands": {
+          "source_a": 0.12,
+          "source_b": 0.18
+        },
+        "sink_supplies": {
+          "sink_a": 0.11,
+          "sink_b": 0.17
+        },
+        "merge_priorities": [
+          1.0,
+          2.0
+        ],
+        "diverge_turning_ratios": [
+          0.4,
+          0.6
+        ]
+      },
+      "thresholds": {
+        "absolute_and_relative_mass_error_max": 1e-12,
+        "hard_density_violations_max": 0
+      },
+      "metrics": {
+        "initial_mass": 0.782,
+        "final_mass": 1.672526915969661,
+        "ledger_expected_final_mass": 1.672526915969641,
+        "absolute_ledger_closure_error": 1.9984014443252818e-14,
+        "relative_balance_error": 2.5592713171013437e-15,
+        "max_step_abs_balance_residual": 4.579669976578771e-16,
+        "max_node_abs_conservation_residual": 2.7755575615628914e-17,
+        "cumulative_inflow_mass": 7.199999999999982,
+        "cumulative_outflow_mass": 6.3094730840303415,
+        "cumulative_source_mass": 0.0,
+        "hard_density_violations": 0
+      },
+      "criterion_results": {
+        "whole_network_cumulative_ledger_closes": true,
+        "whole_network_relative_balance_meets_contract": true,
+        "every_step_whole_network_ledger_closes": true,
+        "internal_node_transfers_are_conservative": true,
+        "only_external_boundaries_change_network_mass": true,
+        "nontrivial_external_inflow_is_accounted": true,
+        "nontrivial_external_outflow_is_accounted": true,
+        "all_link_density_domains_are_invariant": true,
+        "both_supported_node_types_are_integrated": true
+      }
+    },
+    {
+      "check_id": "T1_FINITE_STORAGE_SPILLBACK",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "T1 finite-storage spillback through downstream receiving supply",
+      "contract_source": "configs/physics/t1_small_network.yaml#scope.links.spillback_mechanism",
+      "configuration": {
+        "topology": "external_source->one_to_one->closed_external_sink",
+        "cells_per_link": 4,
+        "dt": 0.2,
+        "steps": 80,
+        "initial_density": 0.05,
+        "source_demand": 0.3,
+        "sink_supply": 0.0
+      },
+      "thresholds": {
+        "absolute_mass_error_max": 1e-12,
+        "hard_density_violations_max": 0
+      },
+      "metrics": {
+        "critical_density": 0.3333333333333333,
+        "downstream_entrance_density_final": 0.9999999999984405,
+        "upstream_source_cell_density_final": 0.9999999911020121,
+        "junction_flow_initial": 0.05,
+        "junction_flow_final": 1.2473910793175946e-12,
+        "receiving_supply_initial": 0.3333333333333333,
+        "receiving_supply_final": 1.2473910793175946e-12,
+        "absolute_ledger_closure_error": 1.7763568394002505e-15,
+        "relative_balance_error": 8.88178420860535e-16,
+        "cumulative_inflow_mass": 1.8999999973869894,
+        "cumulative_outflow_mass": 0.0,
+        "hard_density_violations": 0
+      },
+      "criterion_results": {
+        "closed_sink_has_zero_external_outflow": true,
+        "downstream_entrance_becomes_congested": true,
+        "receiving_supply_falls_as_storage_fills": true,
+        "junction_flow_is_restricted_by_downstream_storage": true,
+        "queue_reaches_upstream_source_cell": true,
+        "finite_storage_densities_remain_bounded": true,
+        "spillback_run_whole_network_ledger_closes": true,
+        "spillback_is_not_encoded_as_a_mass_source": true
+      }
+    },
+    {
+      "check_id": "T1_TIME_VARYING_MOVEMENT_CAPACITY",
+      "required_for_implemented_scope": true,
+      "status": "PASS",
+      "failed_criteria": [],
+      "requirement": "T1 deterministic time-varying movement-capacity-factor constraint",
+      "contract_source": "configs/physics/t1_small_network.yaml#movement_capacity",
+      "configuration": {
+        "movement_factor_schedule": [
+          {
+            "start": 0.0,
+            "end": 0.4,
+            "factor": 0.0
+          },
+          {
+            "start": 0.4,
+            "end": 0.8,
+            "factor": 0.5
+          },
+          {
+            "start": 0.8,
+            "end": null,
+            "factor": 1.0
+          }
+        ],
+        "dt": 0.2,
+        "steps": 6,
+        "nominal_capacity": 0.3333333333333333
+      },
+      "thresholds": {
+        "movement_capacity_tolerance": 1e-12,
+        "mass_tolerance": 1e-12,
+        "hard_capacity_violations_max": 0
+      },
+      "metrics": {
+        "phase_samples": {
+          "closed": {
+            "time": 0.2,
+            "expected_factor": 0.0,
+            "observed_factor": 0.0,
+            "flow": 0.0,
+            "capacity_limit": 0.0
+          },
+          "half_capacity": {
+            "time": 0.6,
+            "expected_factor": 0.5,
+            "observed_factor": 0.5,
+            "flow": 0.16666666666666666,
+            "capacity_limit": 0.16666666666666666
+          },
+          "recovered": {
+            "time": 1.0,
+            "expected_factor": 1.0,
+            "observed_factor": 1.0,
+            "flow": 0.3333333333333333,
+            "capacity_limit": 0.3333333333333333
+          }
+        },
+        "runtime_factors": [
+          0.0,
+          0.0,
+          0.5,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "runtime_flows": [
+          0.0,
+          0.0,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "hard_capacity_violations": 0,
+        "max_node_abs_conservation_residual": 0.0,
+        "relative_balance_error": 0.0,
+        "hard_density_violations": 0
+      },
+      "criterion_results": {
+        "movement_factor_is_evaluated_on_each_time_step": true,
+        "shutdown_has_exactly_zero_movement_flow": true,
+        "half_capacity_phase_enforces_half_nominal_capacity": true,
+        "recovery_restores_nominal_capacity": true,
+        "runtime_movement_capacity_is_never_exceeded": true,
+        "time_varying_node_flow_is_conservative": true,
+        "time_varying_run_whole_network_ledger_closes": true,
+        "time_varying_run_density_domain_is_invariant": true
+      }
+    },
+    {
+      "check_id": "T1_GENERAL_MXN",
+      "required_for_implemented_scope": false,
+      "status": "BLOCKED",
+      "requirement": "T1 general many-to-many junction behavior",
+      "contract_source": "configs/physics/t1_small_network.yaml#scope.explicitly_rejected.general_mxn",
+      "implemented": false,
+      "reason": "Requires a preregistered multi-movement node model.",
+      "gate_effect": "Do not claim general MxN network-junction coverage.",
+      "unblock_requires": [
+        "preregistered multi-movement node model",
+        "movement-level capacity and conflict semantics",
+        "independent tests for conservation, demand, supply, and movement constraints"
+      ]
+    },
+    {
+      "check_id": "T1_PARTIAL_FIFO",
+      "required_for_implemented_scope": false,
+      "status": "BLOCKED",
+      "requirement": "T1 partial-FIFO/lane-group junction behavior",
+      "contract_source": "configs/physics/t1_junction.yaml#t1_scope.not_implemented.partial_fifo",
+      "implemented": false,
+      "reason": "Requires a preregistered lane-group and mutual-restriction model.",
+      "gate_effect": "Do not claim partial-FIFO or lane-group T1 coverage.",
+      "unblock_requires": [
+        "preregistered lane-group representation",
+        "preregistered mutual-restriction model",
+        "independent tests for conservation, demand, supply, and restriction semantics"
+      ]
+    }
+  ],
+  "summary": {
+    "verification_status": "PASSED_WITH_BLOCKED_SCOPE",
+    "implemented_scope_passed": true,
+    "required_checks_total": 10,
+    "required_checks_passed": 10,
+    "status_counts": {
+      "PASS": 10,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 2
+    },
+    "exit_code": 0
+  }
+}
