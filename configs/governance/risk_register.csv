@@ -1,0 +1,14 @@
+risk_id,category,risk,trigger,likelihood,impact,mitigation,contingency,related_gates,related_claims,evidence_path,owner_role,next_review,status
+R-001,DATA,现实事件或城市访问失败,90天无发现城市合同或确认候选,HIGH,CRITICAL,并行开放数据与城市外联,暂停Nature主刊路线并转方法/机制稿,"G1|G4",F-H1,TBD,PI,TBD,OPEN
+R-002,CONSTRUCT,运营端点构念偏差,ADJ一致性或直接证据不足,MEDIUM,CRITICAL,独立手册/试标/多源证据,重写端点并禁止现实主分析,G2,"F-H1|F-H3",TBD,STAT,TBD,OPEN
+R-003,LEAKAGE,未来信息或重叠窗口泄漏,available_at或split审计失败,MEDIUM,CRITICAL,四层split/purge/特征登记,作废受影响主分析并新建锁定集,"GP0|G11","F-H1|F-H2",TBD,STAT,TBD,OPEN
+R-004,PHYSICS,参考求解器或节点账本错误,T0/T1系统性违例,MEDIUM,CRITICAL,解析题/双实现/网格收敛,禁止扩网并修复G3,G3,"M-CORE|S-CORE-P|S-CORE-OP",TBD,PHY,TBD,OPEN
+R-005,METHOD,PINN不胜强同化或当前PINN,GP1或GP3低于MDE,HIGH,HIGH,公平预算和两次预注册修订,转H/R且公开负结果,"GP1|GP3",F-H2,TBD,PINN,TBD,OPEN
+R-006,MODEL,行为或仿真器错设,B0/B1/B2或独立生成器方向冲突,HIGH,HIGH,行为交叉和独立红队,收缩适用域或删除机制主张,G10,F-H1,TBD,PHY,TBD,OPEN
+R-007,GENERALISATION,城市外推过度,锁定城市校准/方向失败,HIGH,CRITICAL,异质城市和预注册本地校准,只声明地点条件性结果,G11,"F-H1|F-H2",TBD,STAT,TBD,OPEN
+R-008,SAFETY,干预引发安全或救援伤害,任一硬违例或harm越界,LOW,CRITICAL,安全层/影子/独立停止规则,永久停止现场路线,"G9|G12|G13",F-H3,TBD,SAFETY,TBD,OPEN
+R-009,CONTAMINATION,旧项目结果污染确认集,候选网络/场景已被开发者查看,MEDIUM,HIGH,污染台账和封存,降为开发资产并选择新确认集,"GP0|G10|G11",ALL,data/registry/contamination_ledger.csv,STAT,TBD,OPEN
+R-010,REPORTING,选择性报告或成功运行挑选,失败运行/访问日志缺失,MEDIUM,CRITICAL,write-once运行与Claim Ledger,撤销受影响确认性主张,G14,ALL,TBD,STAT,TBD,OPEN
+R-011,SECURITY,凭据泄露,密码/密钥出现在命令/日志/Git,HIGH,CRITICAL,轮换密码并使用SSH密钥/秘密管理,吊销凭据和安全调查,"G0|G12",ALL,SECURITY.md,SEC,TBD,OPEN
+R-012,COMPUTE,远程算力或环境不可用,端口/身份/硬件/环境预检失败,MEDIUM,MEDIUM,CPU最小复现和多主机队列,本地/其他服务器降级并记录成本,"G3|GP1",ALL,configs/governance/compute_inventory.yaml,PM,TBD,OPEN
+R-013,OPEN_SCIENCE,代码或数据许可不能支持审稿与复现,数据接入后仍无逐源许可快照或代码许可决定,MEDIUM,HIGH,访问前完成法律/许可审查并分离不可再分发数据,提供受控审稿访问或删去不可核验主张,"G1|G14",ALL,data/registry/public_data_feasibility.yaml,PI,TBD,OPEN

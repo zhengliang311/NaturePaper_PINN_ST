@@ -1,0 +1,222 @@
+schema_version: "1.0"
+registry_id: "CASCADE-PINN-EXTERNAL-SOURCES-v1"
+observed_at: "2026-08-25T00:00:00+08:00"
+registry_status: "DRAFT_QUARANTINED"
+canonical_audit: "docs/audits/nature_signalcontrol_asset_audit_v1.md"
+
+source_repositories:
+  - source_id: "SRC-NATURE-SIGNALCONTROL"
+    display_name: "Nature_SignalControl"
+    locator_policy: "External project alias only; machine-local absolute path is non-canonical."
+    vcs: "git"
+    observed_head_commit: "2e00eb999fc6231dfb3adaa2012fc417e05bd775"
+    observed_branch: "master"
+    worktree_snapshot:
+      classification: "EXTREMELY_DIRTY"
+      porcelain_entries: 1016
+      tracked_changes: 54
+      untracked_entries: 962
+      observed_on: "2026-08-25"
+      warning: >-
+        Counts are a transient audit observation. The commit does not identify modified or
+        untracked asset bytes; no asset may claim commit-level reproducibility until an
+        allowlisted file manifest and SHA-256 bundle digest are frozen.
+    credential_handling: "DO_NOT_READ_DO_NOT_COPY_DO_NOT_LOG"
+
+status_vocabulary:
+  SEALED_CANDIDATE: "Metadata audit only; no development or outcome access before independent unlock."
+  DEVELOPMENT_ONLY: "May never support confirmatory claims; any import also requires license and security clearance."
+  LOCKED_REPLICATION_ELIGIBLE: "Possible only after all unlock gates; not an automatic claim of independence or validity."
+  BLOCKED: "No bytes may be imported in the current state."
+
+global_import_policy:
+  default_decision: "BLOCKED"
+  whole_repository_copy: "FORBIDDEN"
+  raw_data_in_git: false
+  explicit_allowlist_required: true
+  source_content_hash_required: true
+  per_file_sha256_required: true
+  canonical_bundle_sha256_required: true
+  license_clearance_required: true
+  contamination_review_required: true
+  transformation_provenance_required: true
+  credential_scan_policy: >-
+    Store only pass/fail, scanner version and timestamp. Never store matched values,
+    passwords, private keys, tokens, cookies, connection strings or credential-bearing logs.
+  scientific_rule: "Legal import permission never overrides the contamination ceiling."
+
+unlock_gates:
+  - gate_id: "IG-0"
+    name: "source_snapshot_and_allowlist"
+    evidence: ["source-relative file manifest", "byte counts", "per-file SHA-256", "canonical bundle SHA-256"]
+  - gate_id: "IG-1"
+    name: "license_and_attribution"
+    evidence: ["license text or authoritative snapshot", "version/access date", "redistribution and attribution decision"]
+  - gate_id: "IG-2"
+    name: "credential_and_sensitivity"
+    evidence: ["boolean credential scan result", "sensitivity classification", "exclusion manifest"]
+  - gate_id: "IG-3"
+    name: "contamination_review"
+    evidence: ["person-level exposure declarations", "legacy-result linkage audit", "signed contamination verdict"]
+  - gate_id: "IG-4"
+    name: "protocol_freeze"
+    evidence: ["city role hash", "endpoint/event/statistics freeze hash", "chronology predating outcome access"]
+  - gate_id: "IG-5"
+    name: "controlled_transform"
+    evidence: ["versioned transform script", "environment lock", "input/output hashes", "structural QA"]
+  - gate_id: "IG-6"
+    name: "independent_unlock"
+    evidence: ["two-person sign-off", "minimal-access authorization", "first outcome access record"]
+
+assets:
+  - asset_id: "NSC-NET-LIS"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "data/raw/candidate_cities/eth_five_city/LIS"
+    asset_type: "SUMO_NETWORK_CANDIDATE"
+    lifecycle_status: "SEALED_CANDIDATE"
+    contamination_status: "UNKNOWN_REVIEW_REQUIRED"
+    tracked_file_count_at_observed_commit: 0
+    potential_exposure_indicators: ["preflight_slices", "coverage_audit"]
+    license_status: "UNRESOLVED"
+    license_evidence: null
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_now: "METADATA_AND_CONTAMINATION_AUDIT_ONLY"
+    prohibited_roles: ["development", "tuning", "model_selection", "endpoint_selection", "confirmatory_analysis", "main_figure_evidence"]
+    possible_role_after_unlock: "LOCKED_REPLICATION_NETWORK"
+    unlock_requires: ["IG-0", "IG-1", "IG-2", "IG-3", "IG-4", "IG-5", "IG-6"]
+
+  - asset_id: "NSC-NET-RIO"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "data/raw/candidate_cities/eth_five_city/RIO"
+    asset_type: "SUMO_NETWORK_CANDIDATE"
+    lifecycle_status: "SEALED_CANDIDATE"
+    contamination_status: "UNKNOWN_REVIEW_REQUIRED"
+    tracked_file_count_at_observed_commit: 0
+    potential_exposure_indicators: ["preflight_slices", "coverage_audit"]
+    license_status: "UNRESOLVED"
+    license_evidence: null
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_now: "METADATA_AND_CONTAMINATION_AUDIT_ONLY"
+    prohibited_roles: ["development", "tuning", "model_selection", "endpoint_selection", "confirmatory_analysis", "main_figure_evidence"]
+    possible_role_after_unlock: "LOCKED_REPLICATION_NETWORK"
+    unlock_requires: ["IG-0", "IG-1", "IG-2", "IG-3", "IG-4", "IG-5", "IG-6"]
+
+  - asset_id: "NSC-NET-BERLIN"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "data/raw/candidate_cities/sumo-scenarios-main/sumo-berlin"
+    asset_type: "SUMO_NETWORK"
+    lifecycle_status: "DEVELOPMENT_ONLY"
+    contamination_status: "CONTAMINATED_FOR_CONFIRMATION"
+    tracked_file_count_at_observed_commit: 0
+    license_status: "UNRESOLVED"
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_after_import_clearance: ["development", "format_regression", "engineering_negative_test"]
+    prohibited_roles: ["blind_city", "independent_replication", "confirmatory_effect", "claim_support"]
+
+  - asset_id: "NSC-NET-LUST"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "data/raw/lust"
+    asset_type: "SUMO_NETWORK_AND_SCENARIOS"
+    lifecycle_status: "DEVELOPMENT_ONLY"
+    contamination_status: "CONTAMINATED_FOR_CONFIRMATION"
+    tracked_file_count_at_observed_commit: 18
+    license_status: "PRESENT_NOT_REVIEWED"
+    license_evidence_hint: "data/raw/lust/LuSTScenario/LICENSE.md"
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_after_import_clearance: ["development", "format_regression", "engineering_negative_test"]
+    prohibited_roles: ["blind_city", "independent_replication", "confirmatory_effect", "claim_support"]
+
+  - asset_id: "NSC-NET-DUBLIN"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "data/raw/candidate_cities/ITSC2020_CAV_impact-master/Urban/Simulations/Base"
+    asset_type: "SUMO_NETWORK_AND_LEGACY_SCENARIOS"
+    lifecycle_status: "DEVELOPMENT_ONLY"
+    contamination_status: "CONTAMINATED_FOR_CONFIRMATION"
+    tracked_file_count_at_observed_commit: 0
+    license_status: "PRESENT_NOT_REVIEWED"
+    license_evidence_hint: "data/raw/candidate_cities/ITSC2020_CAV_impact-master/LICENSE.md"
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_after_import_clearance: ["development", "format_regression", "engineering_negative_test"]
+    prohibited_roles: ["blind_city", "independent_replication", "confirmatory_effect", "claim_support"]
+
+  - asset_id: "NSC-NET-NAGOYA"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "data/raw/candidate_cities/numo-master"
+    asset_type: "SUMO_NETWORK_AND_LEGACY_SCENARIOS"
+    lifecycle_status: "DEVELOPMENT_ONLY"
+    contamination_status: "CONTAMINATED_FOR_CONFIRMATION"
+    tracked_file_count_at_observed_commit: 0
+    license_status: "PRESENT_NOT_REVIEWED"
+    license_evidence_hint: "data/raw/candidate_cities/numo-master/LICENSE.md"
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_after_import_clearance: ["development", "format_regression", "engineering_negative_test"]
+    prohibited_roles: ["blind_city", "independent_replication", "confirmatory_effect", "claim_support"]
+
+  - asset_id: "NSC-NET-INTAS"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "data/raw/intas"
+    asset_type: "SUMO_NETWORK_AND_LEGACY_SCENARIOS"
+    lifecycle_status: "DEVELOPMENT_ONLY"
+    contamination_status: "CONTAMINATED_FOR_CONFIRMATION"
+    tracked_file_count_at_observed_commit: 0
+    license_status: "PRESENT_NOT_REVIEWED"
+    license_evidence_hint: "data/raw/intas/InTAS/LICENSE"
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_after_import_clearance: ["development", "format_regression", "engineering_negative_test"]
+    prohibited_roles: ["blind_city", "independent_replication", "confirmatory_effect", "claim_support"]
+
+  - asset_id: "NSC-LEGACY-RESULTS-ALL"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "data/results"
+    asset_type: "LEGACY_RESULTS_FIGURES_TABLES_LOGS"
+    lifecycle_status: "DEVELOPMENT_ONLY"
+    contamination_status: "CONTAMINATED_FOR_CONFIRMATION"
+    tracked_file_count_at_observed_commit: 379
+    license_status: "UNRESOLVED_MIXED_DERIVATION"
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_after_import_clearance: ["failure_mode_inventory", "non_numerical_regression_fixture_design"]
+    prohibited_roles: ["training_label", "tuning", "threshold_selection", "power_estimation", "confirmatory_analysis", "external_validation", "paper_evidence"]
+
+  - asset_id: "NSC-LEGACY-GLOBAL-PROXIES"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "data/raw/**/scenarios and code/sim/run_with_weather*.py"
+    asset_type: "LEGACY_DEMAND_WEATHER_ACTIVITY_SCENARIOS"
+    lifecycle_status: "DEVELOPMENT_ONLY"
+    contamination_status: "SCIENTIFIC_MISMATCH"
+    license_status: "UNRESOLVED_MIXED_SOURCES"
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_after_import_clearance: ["interface_fixture", "explicitly_labeled_secondary_OOD_stress_test"]
+    prohibited_roles: ["localized_supply_shock_label", "primary_event_effect", "cascade_mechanism_confirmation"]
+    replacement_required: "New topology-aware local link/corridor supply-shock generator with paired no-event controls."
+
+  - asset_id: "NSC-LEGACY-CONTROL-BASELINES"
+    source_id: "SRC-NATURE-SIGNALCONTROL"
+    source_relative_path: "code/sim and associated data/results"
+    asset_type: "LEGACY_WEBSTER_MAXPRESSURE_PERIMETER_IMPLEMENTATIONS_AND_OUTPUTS"
+    lifecycle_status: "DEVELOPMENT_ONLY"
+    contamination_status: "REIMPLEMENTATION_REQUIRED"
+    license_status: "UNRESOLVED"
+    source_manifest_sha256: null
+    content_bundle_sha256: null
+    import_decision: "BLOCKED"
+    allowed_scientific_role_after_import_clearance: ["semantic_risk_inventory"]
+    prohibited_roles: ["direct_code_reuse", "numerical_oracle", "strong_baseline_claim", "confirmatory_comparison"]
+    replacement_required: "Clean-room implementation from public method specifications plus toy-network trajectory tests and independent review."

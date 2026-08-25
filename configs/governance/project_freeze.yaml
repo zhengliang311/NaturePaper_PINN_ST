@@ -1,0 +1,110 @@
+schema_version: "2.2.0"
+document_id: "PROJECT-FREEZE-v2.2"
+status: "DRAFT"
+status_note: "TBD values are unresolved and this document is not Gate-ready."
+protocol_version: "v2.2"
+supersedes: "v2.1 planning documents where explicitly stated by v2.2"
+created_at_utc: "2026-08-25T00:00:00Z"
+frozen_at_utc: "TBD"
+freeze_hash_sha256: "TBD"
+freeze_hash_policy:
+  protocol: "PROJECT-FREEZE-CANONICAL-JSON-v1"
+  canonical_form: >-
+    UTF-8 JSON with recursively sorted keys, no insignificant whitespace, and
+    ensure_ascii=false
+  excluded_fields: ["freeze_hash_sha256", "approvals.signoffs"]
+  approval_rule: >-
+    Each required role signs the computed freeze_hash_sha256 after the canonical
+    hash is fixed
+
+source_documents:
+  - path: "极端扰动下城市路网级联_机制-PINN双核心科学研究方案_v2.1.md"
+    sha256: "9edd4f3e47cf3ee9b6000d6f061084da7ad8730ef8789bc550dc3b437a6264a0"
+  - path: "极端扰动路网级联_机制-PINN双轨统一执行管线SOP_v2.1.md"
+    sha256: "6e5cdd1dbf3e55caae6e35bb72733e207117018de5116ae53b7cfb171b733c38"
+  - path: "极端扰动路网机制_PINN双核心_v2.1_核验完整包_SHA256.txt"
+    sha256: "9ddb0fb6e25862d950bb818234590511747d3e6b873a3fb0db2394a10f90a48e"
+
+project:
+  title: "Urban spillback cascades under abrupt localized supply loss: mechanism and physics-informed measurement"
+  flagship_question: "When does localized supply loss become a network spillback cascade, can the boundary be measured prospectively, and can it be interrupted safely while control authority remains?"
+  flagship_claim: "Candidate only; permitted only if the locked F-H1, F-H2, and F-H3 evidence chains all pass."
+  mechanism_core_claim: "A finite-amplitude amplification and feedback-viability boundary yields decision value beyond strong simpler baselines."
+  pinn_core_claim: "Pure PINN remains a mandatory falsification branch and is necessary only if branch-specific GP3P passes against the strongest frozen H, R-plus-assimilation, and data-only comparators; GP3 passing through H cannot support PINN necessity."
+  intended_journal_route: "Nature main candidate only after G11-G13; otherwise route to an evidence-matched Nature or field journal."
+  scope_in: ["abrupt localized road-supply loss", "spillback cascade", "sparse state-event inversion", "safe signal and non-signal response"]
+  scope_out: ["permanent network destruction", "pedestrian crowd dynamics", "microscopic crash safety", "unverified cross-infrastructure universality"]
+  prohibited_claims:
+    - "PINN is universally superior"
+    - "weak or entropy PINN is first"
+    - "A_H >= 1 is a universal phase transition"
+    - "simulation or shadow mode proves real-world prevention"
+    - "global urban universality from two cities"
+
+hypotheses:
+  flagship:
+    - {id: "F-H1", statement: "The joint boundary improves prospective decisions.", failure_wording: "Report a conditional risk indicator rather than a boundary."}
+    - {id: "F-H2", statement: "Physics-informed measurement estimates state, event, and boundary with timely calibration.", failure_wording: "Use H or R and do not claim PINN necessity."}
+    - {id: "F-H3", statement: "Equal-safety and equal-budget actions reduce direct operational harm.", failure_wording: "Retain only offline prediction or methodological findings."}
+  mechanism:
+    id: "M-CORE"
+    statement: "Finite storage and junction receiving constraints produce a falsifiable cascade mechanism."
+    failure_wording: "Describe event-associated propagation without a universal mechanism claim."
+  pinn: {id: "S-CORE-P", statement: "Pure CEG-PINN passes GP3P on the single frozen primary inverse task and proper score.", failure_wording: "Publish the branch-specific negative result and use H or R without a PINN-necessity claim."}
+  control: {id: "C-CORE", statement: "Mechanism-facing control beats strong equal-budget baselines without safety harm.", failure_wording: "Prohibit real-world interruption claims."}
+
+design_freeze:
+  event_ontology_version: "TBD"
+  primary_event_class: "abrupt_localized_supply_loss"
+  prediction_origin_definition: "TBD"
+  prediction_horizon_minutes: "TBD"
+  primary_endpoints: ["TBD"]
+  secondary_endpoints: ["TBD"]
+  negative_controls: ["no_event", "demand_surge_only", "signal_failure", "event_time_permutation", "event_location_permutation"]
+  reference_truth_protocol: "TBD"
+  model_branches:
+    P: {name: "Pure physics-informed", status: "DRAFT"}
+    H: {name: "Hybrid physics-data", status: "DRAFT"}
+    R: {name: "Reference physics/simulator", status: "DRAFT"}
+
+city_roles:
+  discovery: {city_id: "TBD", locked: false}
+  replication_1: {city_id: "TBD", locked: false}
+  replication_2: {city_id: "TBD", locked: false}
+  intervention: {city_id: "TBD", locked: false}
+  post_result_role_swaps_allowed: false
+
+locked_registries:
+  split_contract: "configs/governance/split_and_unlock_contract.yaml"
+  statistical_analysis_plan: "configs/governance/statistical_analysis_plan.yaml"
+  baseline_fairness_contract: "configs/governance/baseline_fairness_contract.yaml"
+  feature_availability_registry: "configs/governance/feature_availability_registry.csv"
+  gp_test_matrix: "configs/governance/gp_test_matrix.csv"
+  claim_evidence_ledger: "evidence_ledger/claim_evidence_ledger.yaml"
+  estimands_and_endpoints: "configs/governance/estimand_registry.yaml"
+  endpoint_manual: "configs/governance/endpoint_manual.yaml"
+  event_sampling_frame: "configs/governance/event_sampling_frame.yaml"
+  causal_estimand_dag: "configs/governance/causal_estimand_dag.yaml"
+  gate_registry: "configs/governance/gate_registry.yaml"
+  mechanism_contract: "configs/mechanisms/amplification_viability_contract.yaml"
+  public_data_feasibility: "data/registry/public_data_feasibility.yaml"
+
+readiness_checks:
+  endpoints_independently_defined: false
+  city_roles_committed: false
+  data_and_review_access_feasible: false
+  split_hashes_registered: false
+  minimum_important_effects_frozen: false
+  baselines_and_budgets_frozen: false
+  gp0_matrix_complete: false
+  safety_veto_roles_assigned: false
+
+approvals:
+  required_roles: ["PI", "STAT", "MATH", "PHY", "PINN", "DATA", "SAFETY"]
+  signoffs: []
+  decision: "TBD"
+
+change_control:
+  changes_require_change_request: true
+  post_unlock_changes_default_classification: "EXPLORATORY"
+  preserve_superseded_versions: true

@@ -1,0 +1,53 @@
+schema_version: "1.0.0"
+document_id: "EVENT-SAMPLING-FRAME-v1"
+status: "DRAFT_DATA_FEASIBILITY_UNPROVEN"
+frame_hash_sha256: "TBD"
+frozen_at_utc: "TBD"
+
+primary_population:
+  event_class: "unplanned_abrupt_localized_supply_loss"
+  ontology_version: "TBD"
+  geography_and_calendar: "TBD"
+  ascertainment_sources: ["TBD"]
+  inclusion_rule: "TBD"
+  exclusion_rule: "TBD"
+  event_identity_rule: "TBD"
+  correlated_event_cluster_rule: "TBD"
+  report_probability_model: "TBD"
+  first_report_and_revision_timestamps_required: true
+
+separate_populations:
+  planned_works_or_closures:
+    role: "planned_perturbation_and_control_validation"
+    may_enter_primary_fh1_fh2_population: false
+  demand_surge_only:
+    role: "negative_control_or_ood"
+    may_enter_primary_fh1_fh2_population: false
+  signal_failure_only:
+    role: "negative_control_or_secondary_event_class"
+    may_enter_primary_fh1_fh2_population: false
+
+sampling_and_qc:
+  eligible_event_manifest: "TBD"
+  excluded_event_manifest_with_reasons: "TBD"
+  duplicate_fingerprint_method: "TBD"
+  temporal_purge: "TBD"
+  spatial_or_corridor_buffer: "TBD"
+  infrastructure_version_rule: "TBD"
+  independent_endpoint_linkage: "TBD"
+
+g1_minimum_feasibility:
+  discovery_city_with_usable_events: "TBD"
+  locked_replication_cities: 2
+  nature_breadth_cities_or_strong_theorem: "4_to_6_heterogeneous_cities_or_domain_covering_theorem"
+  intervention_pathway_identified: false
+  minimum_events_per_city_year: "TBD_FROM_PRECISION_ANALYSIS"
+  required_fields: ["onset_available_at", "location_available_at", "revision_history", "capacity_or_closure_severity", "recovery", "traffic_state", "independent_endpoint"]
+  spat_or_control_logs_required_for_control_claim: true
+  data_licence_and_review_access_required: true
+  ascertainment_probability_assessed: false
+
+decision:
+  g1_passed: false
+  real_world_confirmation_authorised: false
+  failure_route: "mechanism_or_method_only_without_real_world_generality_claim"

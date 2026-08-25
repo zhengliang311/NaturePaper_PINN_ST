@@ -1,0 +1,120 @@
+schema_version: "2.2.0"
+document_id: "SPLIT-UNLOCK-CONTRACT-v2.2"
+status: "DRAFT"
+contract_hash_sha256: "TBD"
+frozen_at_utc: "TBD"
+
+units:
+  primary_sampling_unit: "event"
+  outer_generalisation_unit: "city"
+  seed_is_sampling_unit: false
+  event_identity_rule: "TBD"
+  correlated_event_cluster_rule: "TBD"
+
+partition_roles: ["train", "tune", "calibration", "locked_test"]
+role_invariant: "Every event and correlated-event cluster belongs to exactly one role; roles never collapse into a shared internal-validation pool."
+partitions:
+  train:
+    id: "C_D_TRAIN"
+    split_role: "train"
+    city_role: "discovery"
+    city_ids: ["TBD"]
+    event_ids_manifest: "TBD"
+    allowed_uses: ["exploration", "parameter_fitting", "method_development"]
+    forbidden_uses: ["final_model_selection", "post_selection_calibration", "locked_test_evaluation"]
+    locked: false
+  tune:
+    id: "C_D_TUNE"
+    split_role: "tune"
+    city_role: "discovery"
+    city_ids: ["TBD"]
+    event_ids_manifest: "TBD"
+    allowed_uses: ["hyperparameter_selection", "model_selection", "early_stopping"]
+    forbidden_uses: ["parameter_refit_after_selection", "post_selection_calibration", "locked_test_evaluation"]
+    locked: false
+  calibration:
+    id: "C_D_CAL"
+    split_role: "calibration"
+    city_role: "discovery"
+    city_ids: ["TBD"]
+    event_ids_manifest: "TBD"
+    allowed_uses: ["post_selection_calibration", "conformal_quantiles", "frozen_operating_thresholds"]
+    forbidden_uses: ["architecture_selection", "hyperparameter_selection", "model_refit", "effect_estimation"]
+    unlock_condition: "candidate_model_and_hyperparameters_frozen"
+    locked: true
+  locked_test_replication_1:
+    id: "C_R1_TEST"
+    split_role: "locked_test"
+    city_role: "replication_1"
+    city_ids: ["TBD"]
+    event_ids_manifest: "TBD"
+    allowed_uses: ["single_blind_external_evaluation_once"]
+    forbidden_uses: ["training", "tuning", "calibration", "checkpoint_or_threshold_selection"]
+    locked: true
+  locked_test_replication_2:
+    id: "C_R2_TEST"
+    split_role: "locked_test"
+    city_role: "replication_2"
+    city_ids: ["TBD"]
+    event_ids_manifest: "TBD"
+    allowed_uses: ["single_blind_external_evaluation_once"]
+    forbidden_uses: ["training", "tuning", "calibration", "checkpoint_or_threshold_selection"]
+    locked: true
+  intervention:
+    id: "C_I"
+    split_role: "locked_test"
+    city_role: "intervention"
+    city_ids: ["TBD"]
+    event_ids_manifest: "TBD"
+    allowed_uses: ["shadow_or_authorised_intervention_only"]
+    forbidden_uses: ["training", "tuning", "calibration", "retrospective_policy_selection"]
+    locked: true
+
+separation_constraints:
+  event_disjoint: true
+  correlated_event_cluster_disjoint: true
+  temporal_embargo: "TBD"
+  fitted_transform_rules:
+    normalisation: "fit on train only"
+    imputation_and_missingness_models: "fit on train only"
+    graph_embeddings: "fit on train only unless explicitly transductive and frozen"
+    hyperparameters_and_early_stopping: "select on tune only"
+    probabilistic_and_conformal_calibration: "fit on calibration only after candidate freeze"
+    locked_test: "transform only with frozen artefacts; no fitting or threshold changes"
+  spatial_buffer: "TBD"
+  infrastructure_version_rule: "TBD"
+  duplicate_fingerprint_check_required: true
+  label_and_future_feature_leakage_check_required: true
+
+pre_unlock_requirements:
+  project_freeze_status: "TBD"
+  endpoint_spec_hash_sha256: "TBD"
+  feature_registry_hash_sha256: "TBD"
+  sap_hash_sha256: "TBD"
+  baseline_contract_hash_sha256: "TBD"
+  candidate_model_artifact_hashes: ["TBD"]
+  container_or_environment_hash_sha256: "TBD"
+  independent_statistician_approval: "TBD"
+  all_required_gates_passed: false
+
+unlock:
+  mode: "ONE_TIME_PER_LOCKED_PARTITION"
+  authorised_roles: ["STAT", "independent_reproducer"]
+  model_developers_may_access_raw_test_labels: false
+  outputs_returned_to_developers: ["pre_registered_aggregate_metrics", "signed_gate_decision"]
+  access_log_path: "evidence_ledger/test_access_log.jsonl"
+  require_reason_and_ticket: true
+  require_before_and_after_hashes: true
+  spent_after_first_access: true
+
+post_unlock_rules:
+  preserve_original_primary_analysis: true
+  protocol_or_model_changes_classification: "EXPLORATORY"
+  rerun_primary_label: "PROHIBITED_UNLESS_PRE_REGISTERED_REPLICATION"
+  disclose_all_accesses_and_failed_runs: true
+
+prohibited_actions:
+  - "Changing city roles after viewing outcomes"
+  - "Using locked labels or future observations for feature construction"
+  - "Selecting checkpoints, seeds, or scenarios on locked-test performance"
+  - "Lowering thresholds or weakening baselines after unlock"

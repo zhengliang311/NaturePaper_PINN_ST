@@ -1,0 +1,121 @@
+schema_version: "2.2.0"
+document_id: "OBS-SPARSE-ASYNC-CONTRACT-v2.2"
+status: "DRAFT"
+scope: "development software verification and future GP3 input governance"
+scientific_evidence_status: "DEVELOPMENT_ONLY_NOT_GP3_EVIDENCE"
+gp3_scientific_evidence: false
+warning: >-
+  Passing the associated unit tests establishes only clock/mask software behaviour.
+  It does not establish F-H2, GP3, GP3P, an empirical missingness mechanism, or
+  publication-grade measurement performance.
+
+primary_task_freeze:
+  deadline_gate: "G1"
+  exactly_one_primary_required: true
+  allowed_primary_tasks:
+    - "sensor_only_detection_localisation"
+    - "incident_aware_prognosis"
+  simultaneous_co_primary_tasks_forbidden: true
+  sensor_only_detection_localisation:
+    issue_schedule: "fixed monitoring cadence; TBD before G1"
+    incident_report_features_allowed: false
+    incident_location_may_be_primary_endpoint: true
+  incident_aware_prognosis:
+    issue_schedule: "fixed offsets from first lawfully available initial report; TBD before G1"
+    incident_report_features_allowed: "only individually registered fields with available_time <= issue_time"
+    incident_location_may_be_primary_endpoint: false
+  nonprimary_task_use: "supportive_only; labelled and multiplicity-governed"
+
+record_contract:
+  immutable: true
+  required_identity_fields:
+    - "record_id"
+    - "logical_observation_id"
+    - "sensor_id"
+    - "feature_id"
+    - "location_id"
+  required_value_fields: ["value", "unit", "qc_status"]
+  required_clocks:
+    - "measurement_time"
+    - "event_time"
+    - "received_time"
+    - "available_time"
+  revision_history_validation:
+    timing: "before any issue-time, task, or QC filtering"
+    scope: "all versions sharing logical_observation_id, including unavailable future revisions"
+    requirements:
+      - "sensor_id, feature_id, location_id, measurement_time, event_time, and unit are invariant"
+      - "revision_sequence values are unique"
+      - "available_time is strictly increasing by revision_sequence"
+    malformed_late_revision_policy: "fail_closed; exclusion cannot hide lineage corruption"
+  timezone: "timezone-aware; canonical UTC"
+  chronology:
+    - "measurement_time <= received_time <= available_time"
+    - "event_time is null or event_time <= received_time"
+  revision_rule: >-
+    Each revision is a new immutable record with the same logical_observation_id,
+    a strictly versioned revision_sequence, and its own received_time/available_time.
+
+snapshot_contract:
+  cutoff_rule: "available_time <= issue_time"
+  additional_required_rules:
+    - "measurement_time <= issue_time"
+    - "event_time is null or event_time <= issue_time"
+    - "received_time <= issue_time"
+    - "feature is registered and primary_prediction_allowed"
+    - "feature is allowed for the unique frozen task"
+    - "qc_status belongs to the preregistered accepted set"
+  equality_at_cutoff_included: true
+  revision_selection: "latest eligible revision_sequence available at issue time"
+  post_issue_revision_effect_on_features: "none"
+  future_actual_spat_allowed: false
+  future_clearance_or_recovery_allowed: false
+  complete_future_queue_allowed: false
+  posthoc_incident_revision_allowed: false
+  imputation: "none in snapshot builder; fit train-only under split contract"
+  fail_closed_on_unknown_feature: true
+
+audits:
+  exclusion_counts_required: true
+  delay_summaries_required:
+    - "measurement_to_received_seconds"
+    - "measurement_to_available_seconds"
+  delay_statistics: ["count", "minimum", "median", "p95", "maximum"]
+  expected_slot_missingness_required: true
+  missingness_outputs:
+    - "expected_count"
+    - "observed_expected_count"
+    - "missing_count"
+    - "missing_fraction"
+    - "missing_by_feature"
+    - "missing_by_reason"
+  silent_imputation_forbidden: true
+
+development_mask_generator:
+  deterministic_rng: "NumPy PCG64 with explicit unsigned 64-bit seed"
+  exact_cardinality_rule: "round_half_up(observed_fraction * number_of_grid_cells)"
+  asynchronous_availability: "measurement_step + sampled_nonnegative_delay_steps"
+  mechanisms:
+    mcar:
+      purpose: "software stress test under equal selection weights"
+      empirical_identification_claim: false
+    coverage_related:
+      purpose: "software stress test with preregistered positive sensor coverage scores"
+      empirical_identification_claim: false
+    mnar_sensitivity:
+      purpose: "outcome-proxy-dependent worst-case sensitivity analysis only"
+      sensitivity_only_flag_required: true
+      empirical_identification_claim: false
+      required_label: "SENSITIVITY_ONLY_MNAR_NOT_IDENTIFIED"
+  generated_masks_allowed_for_confirmatory_gp3_evidence: false
+
+freeze_requirements_before_gp3:
+  - "primary task and issue schedule"
+  - "feature availability registry and all clock definitions"
+  - "accepted QC states"
+  - "expected sensor-feature-time slots"
+  - "coverage levels and asynchronous delay distributions"
+  - "missingness sensitivity grid, including MNAR parameters"
+  - "split-specific fitting permissions"
+  - "contract SHA-256 in every run manifest"
+contract_hash_sha256: "TBD"

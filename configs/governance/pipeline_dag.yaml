@@ -1,0 +1,51 @@
+schema_version: "2.2.0"
+document_id: "PIPELINE-DAG-v2.2"
+status: "DRAFT"
+
+state_model:
+  lifecycle_status_enum: ["DRAFT", "READY", "RUNNING", "REVIEW", "CLOSED", "DEPRECATED"]
+  gate_decision_enum: ["NOT_ASSESSED", "PASSED", "CONDITIONAL", "FAILED"]
+  distinction: "Lifecycle status records workflow progress; gate_decision records scientific/QC acceptance. CLOSED does not imply PASSED."
+  transitions:
+    DRAFT: ["READY", "DEPRECATED"]
+    READY: ["RUNNING", "DRAFT", "DEPRECATED"]
+    RUNNING: ["REVIEW", "DRAFT"]
+    REVIEW: ["CLOSED", "RUNNING"]
+    CLOSED: ["DEPRECATED"]
+    DEPRECATED: []
+
+global_rules:
+  require_all_dependencies_gate_passed: true
+  conditional_requires_scoped_remediation: true
+  failed_results_are_immutable: true
+  no_locked_test_access_before_authorized_unlock: true
+  no_network_scale_up_if_required_gp_failed: true
+  post_unlock_protocol_changes_are_exploratory: true
+  pure_pinn_failure_does_not_block_mechanism_or_measurement: true
+  optional_branch_gate_failure_cannot_be_relabelled_as_success: true
+  nature_flagship_requires_gp5_g11_g11b_g12_g13: true
+
+stages:
+  - {id: "P0", name: "Scope, hypotheses, and GP0 freeze", depends_on: [], required_gates_in: [], gates_out: ["G0", "GP0"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P1", name: "Cities, licences, reviewer access, planned perturbations", depends_on: ["P0"], required_gates_in: ["G0"], gates_out: ["G1"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P2", name: "Network, signals, event registry, independent endpoints", depends_on: ["P0", "P1"], required_gates_in: ["G0", "G1"], gates_out: ["G2"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P3", name: "Reference solvers, behaviour, and truth protocol", depends_on: ["P2"], required_gates_in: ["G2"], gates_out: ["G3"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P4", name: "Optional P branch GP1 shock, weak conservation, and entropy", depends_on: ["P0", "P3"], required_gates_in: ["GP0", "G3"], gates_out: ["GP1"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P5", name: "Optional P branch GP2 hard junction constraints and Graph-PINN", depends_on: ["P4"], required_gates_in: ["GP1"], gates_out: ["GP2"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P6", name: "Multi-city event atlas and mechanism pilot", depends_on: ["P2", "P3"], required_gates_in: ["G2", "G3"], gates_out: ["G4", "G5"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P6B", name: "Mechanism operational definition freeze", depends_on: ["P3", "P6"], required_gates_in: ["G3", "G4", "G5"], gates_out: ["G5F"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P7", name: "GP3 sparse state-event-recovery measurement", depends_on: ["P3", "P6B"], optional_dependencies: ["P4", "P5"], required_gates_in: ["G3", "G4", "G5F"], gates_out: ["GP3", "GP3P"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P8", name: "Optional GP4 operator and cross-scenario topology transfer", depends_on: ["P3", "P6B"], optional_dependencies: ["P5"], required_gates_in: ["G3", "G4", "G5F"], gates_out: ["GP4"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P9", name: "Hybrid physics-data measurement, UQ, and P/H/R freeze", depends_on: ["P7"], optional_dependencies: ["P5", "P8"], required_gates_in: ["GP3"], gates_out: ["G7", "G8"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P10", name: "Amplification-survivability mechanism, theory, counterexamples", depends_on: ["P6", "P9"], required_gates_in: ["G5", "G7"], gates_out: ["G6"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P11", name: "GP5 gradients, risk MPC, and controllability", depends_on: ["P9", "P10"], required_gates_in: ["G6", "G7", "G8"], gates_out: ["GP5", "G9"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P12", name: "Independent simulator, behaviour, safety red team", depends_on: ["P10", "P11"], required_gates_in: ["G6", "GP5", "G9"], gates_out: ["G10"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P13", name: "Two-city blinded external validation", depends_on: ["P9", "P10", "P12"], required_gates_in: ["G7", "G8", "G10"], gates_out: ["G11"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P13B", name: "Broad generalisation or strong-theorem validation", depends_on: ["P13"], required_gates_in: ["G11"], gates_out: ["G11B"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P14", name: "Online shadow and planned perturbation", depends_on: ["P11", "P12", "P13"], required_gates_in: ["GP5", "G9", "G10", "G11"], gates_out: ["G12"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P15", name: "Authorised limited field pilot", depends_on: ["P14"], required_gates_in: ["G12"], gates_out: ["G13"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P16E", name: "Evidence-matched fallback paper portfolio", depends_on: ["P13"], optional_dependencies: ["P13B", "P14", "P15"], required_gates_in: ["G11"], gates_out: ["G14E"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "P16N", name: "Nature flagship open reproduction and submission", depends_on: ["P13B", "P15"], required_gates_in: ["GP5", "G11", "G11B", "G12", "G13"], gates_out: ["G14"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+
+gate_reports_root: "reports/gates"
+next_eligible_stages: []

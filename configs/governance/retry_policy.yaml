@@ -1,0 +1,61 @@
+schema_version: "2.2.0"
+document_id: "RETRY-POLICY-v2.2"
+status: "DRAFT"
+principles:
+  every_attempt_gets_unique_run_id: true
+  preserve_failed_attempts_and_logs: true
+  retries_never_replace_original_results: true
+  locked_test_metrics_cannot_drive_retry: true
+  deterministic_failures_require_root_cause_before_retry: true
+  post_unlock_model_or_threshold_changes_are_exploratory: true
+
+failure_classes:
+  - class: "TRANSIENT_INFRASTRUCTURE"
+    examples: ["scheduler interruption", "temporary network loss", "pre-emption"]
+    max_retries: 2
+    automatic_retry: true
+    allowed_changes: ["resource reallocation", "resume from pre-registered checkpoint"]
+    approval_role: "run_owner"
+  - class: "RESOURCE_EXHAUSTION"
+    examples: ["out of memory", "disk quota", "walltime exceeded"]
+    max_retries: 2
+    automatic_retry: false
+    allowed_changes: ["equivalent hardware", "batch-size reduction with invariant effective batch", "checkpoint resume"]
+    approval_role: "compute_lead"
+  - class: "NUMERICAL_INSTABILITY"
+    examples: ["NaN", "divergence", "solver non-convergence"]
+    max_retries: 2
+    automatic_retry: false
+    allowed_changes: ["pre-registered numerical fallback", "precision escalation", "documented solver tolerance fallback"]
+    approval_role: "method_lead"
+  - class: "SOFTWARE_DEFECT"
+    examples: ["exception", "incorrect tensor shape", "data parser defect"]
+    max_retries: 2
+    automatic_retry: false
+    allowed_changes: ["reviewed bug fix with regression test"]
+    approval_role: "independent_reviewer"
+  - class: "DATA_QUALITY_FAILURE"
+    examples: ["corrupt input", "timestamp violation", "schema mismatch"]
+    max_retries: 1
+    automatic_retry: false
+    allowed_changes: ["registered data repair or exclusion under frozen QC rule"]
+    approval_role: "DATA"
+  - class: "SCIENTIFIC_CRITERION_FAILURE"
+    examples: ["gate threshold not met", "hard constraint violation", "baseline wins"]
+    max_retries: 0
+    automatic_retry: false
+    allowed_changes: []
+    approval_role: "STAT"
+
+attempt_accounting:
+  seed_replacement_allowed: false
+  cherry_pick_successful_attempts: false
+  aggregate_over_frozen_seed_set: true
+  count_all_compute_costs: true
+  failure_penalty_rule: "TBD"
+  retry_chain_field: "parent_run_id"
+
+escalation:
+  exhausted_retry_action: "MARK_FAILED_AND_OPEN_CHANGE_REQUEST"
+  change_request_fields: ["reason", "test_results_seen", "impacted_claims", "primary_or_exploratory", "rollback_plan", "approvers"]
+  gate_threshold_changes_after_results_seen: "PROHIBITED_FOR_PRIMARY_ANALYSIS"

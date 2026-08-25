@@ -1,0 +1,94 @@
+schema_version: "1.0.0"
+document_id: "AMPLIFICATION-VIABILITY-CONTRACT-v1"
+status: "DRAFT_NOT_FROZEN"
+contract_hash_sha256: "TBD"
+frozen_at_utc: "TBD"
+
+interpretation_limits:
+  amplification_alone_identifies_causality: false
+  amplification_at_or_above_one_is_universal_phase_transition: false
+  simulation_only_establishes_real_world_mechanism: false
+
+augmented_input:
+  symbol: "q"
+  definition: "q=(x0,event_parameters,demand,behaviour,control_context)"
+  components:
+    initial_state: {included: true, scale: "TBD", feasible_set: "TBD"}
+    event_capacity_loss: {included: true, scale: "TBD", feasible_set: "TBD"}
+    event_location: {included: true, encoding: "TBD", feasible_set: "TBD"}
+    event_recovery: {included: true, scale: "TBD", feasible_set: "TBD"}
+    demand: {included: false, paired_invariant: true}
+    behaviour: {included: false, paired_invariant: true}
+    control_context: {included: false, paired_invariant: true}
+  lifting_or_injection_map: "TBD"
+
+trajectory_output:
+  symbol: "Y_H(q)"
+  definition: "T_H{Psi(F_[t,t+H](q))}"
+  state_map_Psi: "TBD"
+  trajectory_operator_T_H: "TBD"
+  horizon: "TBD"
+  output_scale: "TBD"
+  norm_order: "TBD"
+  spatial_weights: "TBD"
+  time_weights: "TBD"
+  active_set_rule: "TBD"
+
+finite_amplitude_gain:
+  symbol: "A_H_epsilon"
+  definition: "sup ||Y_H(q+dq)-Y_H(q)||_Y / ||S*dq|| over frozen feasible perturbations"
+  epsilon_min: "TBD"
+  epsilon_max: "TBD"
+  epsilon_ladder: ["TBD"]
+  denominator_floor: "TBD"
+  zero_or_floored_denominator_decision: "DEGENERATE_EXCLUDE_FROM_NUMERICAL_SUMMARY_KEEP_IN_COUNTS"
+  paired_invariants: ["demand", "control_context", "behaviour_variant", "random_numbers"]
+  required_sensitivities: ["epsilon", "active_set", "grid", "state_coordinate", "norm", "horizon", "behaviour"]
+
+differential_gain:
+  symbol: "A_H_0"
+  derivative: "D_q Y_H"
+  role: "DIAGNOSTIC_ONLY"
+  required_checks: ["forward_vs_central", "epsilon_to_zero", "fixed_activity_set", "grid_convergence"]
+  nonsmooth_rule: "TBD_CLARKE_DIRECTIONAL_OR_SET_VALUED_BOUND"
+
+joint_boundary:
+  selected_definition: "UNRESOLVED"
+  allowed_definitions: ["two_dimensional_frontier", "critical_event_dose", "calibrated_cascade_risk"]
+  selection_must_precede_gp3: true
+  mapping_from_A_and_m: "TBD"
+  target_event_and_endpoint_ids: ["TBD"]
+  calibration_partition: "C_D_CAL"
+  primary_score: "TBD"
+  threshold_or_frontier_rule: "TBD"
+
+feedback_viability:
+  symbol: "m_H_fb"
+  policy_set: "Pi_adm"
+  policy_set_definition: "Only action feasibility and safety-envelope constraints; safety success is not assumed."
+  filtration:
+    symbol: "F_t"
+    nonanticipation: "action at t+h must be measurable with respect to F_(t+h)"
+    issue_time_cutoff: "Omega_t and policy inputs use only observations available by issue time"
+    available_at_registry: "configs/governance/feature_availability_registry.csv"
+  signed_distance:
+    inside_safe_set: "positive"
+    boundary: "zero"
+    outside_safe_set: "negative"
+    metric_and_scale: "TBD"
+  admissible_constraints: ["phase_conflict", "minimum_green", "yellow", "all_red", "emergency_access", "action_budget"]
+  uncertainty_set:
+    construction: "TBD"
+    coverage_target: "TBD"
+    conditional_information: "issue-time filtration only"
+  empty_policy_set_value: "negative_infinity"
+  certified_lower_bound_rule: "VIABLE only if lower_bound > frozen_positive_margin"
+  certified_upper_bound_rule: "NONVIABLE only if upper_bound < 0"
+  otherwise: "UNRESOLVED"
+  report: ["lower_bound", "upper_bound", "gap", "failure_rate", "p95_latency", "p99_latency"]
+
+freeze_and_runs:
+  freeze_gate: "G5F"
+  must_precede_stage: "P7"
+  run_manifest_field: "mechanism_contract_sha256"
+  change_after_results: "NEW_VERSION_EXPLORATORY_UNLESS_NEW_INDEPENDENT_LOCKED_DATA"

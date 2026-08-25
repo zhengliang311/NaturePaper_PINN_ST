@@ -1,0 +1,45 @@
+schema_version: "1.0.0"
+document_id: "CAUSAL-ESTIMAND-DAG-v1"
+status: "DRAFT_FIELD_DESIGN_NOT_IDENTIFIED"
+dag_hash_sha256: "TBD"
+estimand_id: "EST-FH3-ITT"
+
+nodes:
+  assignment: {role: "randomised_treatment_assignment", observed_pre_assignment: true}
+  baseline_state: {role: "pre_assignment_covariates", observed_pre_assignment: true}
+  operator_veto: {role: "post_assignment_noncompliance", observed_pre_assignment: false}
+  delivered_action: {role: "treatment_received", observed_pre_assignment: false}
+  neighbouring_exposure: {role: "network_interference_exposure", observed_pre_assignment: false}
+  mechanism_state: {role: "post_assignment_mediator", observed_pre_assignment: false}
+  direct_operational_endpoint: {role: "primary_outcome", observed_pre_assignment: false}
+  harm_endpoints: {role: "safety_outcomes", observed_pre_assignment: false}
+
+edges:
+  - ["assignment", "operator_veto"]
+  - ["assignment", "delivered_action"]
+  - ["baseline_state", "operator_veto"]
+  - ["baseline_state", "direct_operational_endpoint"]
+  - ["delivered_action", "mechanism_state"]
+  - ["delivered_action", "neighbouring_exposure"]
+  - ["mechanism_state", "direct_operational_endpoint"]
+  - ["neighbouring_exposure", "direct_operational_endpoint"]
+  - ["delivered_action", "harm_endpoints"]
+
+identification_contract:
+  primary_estimand: "cluster_level_ITT"
+  retain_assignment_after_operator_veto: true
+  randomisation_unit: "TBD_CORRIDOR_OR_AREA_CLUSTER"
+  allocation_probability_and_strata: "TBD"
+  treatment_policy: "TBD"
+  control_policy: "TBD"
+  network_interference_exposure_mapping: "TBD"
+  direct_and_spillover_estimands: "TBD"
+  per_protocol_is_supportive: true
+  per_protocol_identification_assumptions: "TBD"
+  mediation_is_supportive: true
+  forbidden_primary_adjustment: ["operator_veto", "delivered_action", "mechanism_state", "neighbouring_exposure"]
+  stopping_and_safety_monitoring: "TBD"
+
+decision:
+  g13_design_identified: false
+  field_run_authorised: false

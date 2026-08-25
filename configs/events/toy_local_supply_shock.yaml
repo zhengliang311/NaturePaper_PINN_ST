@@ -1,0 +1,59 @@
+schema_version: "1.0.0"
+status: DEVELOPMENT_SOFTWARE_VERIFICATION_ONLY
+scientific_evidence: false
+generator:
+  name: topology_aware_local_supply_loss
+  version: "1.0.0"
+  sampling_algorithm: sha256_labelled_53bit_v1
+  global_rng_forbidden: true
+topology:
+  topology_id: two_corridor_toy_v1
+  segment_ids: [a1, a2, a3, b1, b2, b3]
+  directed_connections:
+    - [a1, a2]
+    - [a2, a3]
+    - [b1, b2]
+    - [b2, b3]
+event_design:
+  design_id: toy_local_supply_shock_v1
+  eligible_segments: [a1, a2, a3, b1, b2, b3]
+  corridor_segments: {min: 2, max: 2}
+  onset_seconds: {min: 500.0, max: 700.0}
+  impairment_duration_seconds: {min: 120.0, max: 240.0}
+  recovery_duration_seconds: {min: 60.0, max: 180.0}
+  capacity_loss_fractions: [0.25, 0.60, 1.00]
+  interpretation:
+    partial_closure: "0 < capacity_loss_fraction < 1"
+    full_closure: "capacity_loss_fraction = 1"
+    incident_is_mass_source_or_sink: false
+negative_controls:
+  required: [no_event, location_permutation, time_permutation]
+  location_permutation:
+    same_corridor_length: true
+    disjoint_corridor_required: true
+  time_permutation:
+    offsets_seconds: [-1200.0, 1200.0]
+    nonoverlap_required: true
+paired_run_contract:
+  invariant_fields:
+    - demand_scenario_id
+    - initial_state_id
+    - control_context_id
+    - behavior_version
+    - simulation_seed
+  no_event_preserves_latent_location_dose_and_timing: true
+  only_registered_control_dimension_may_change: true
+example_pairing_context:
+  demand_scenario_id: demand:weekday-am-v1
+  initial_state_id: state:warmup-0007
+  control_context_id: control:fixed-time-v3
+  behavior_version: behavior:fixed-turns-v1
+  simulation_seed: 913
+manifest_contract:
+  canonical_encoding: utf8_sorted_compact_json
+  self_hash: sha256
+  record_seed_and_draw_index: true
+  record_topology_design_and_pairing_hashes: true
+claim_boundary:
+  permitted: "Deterministic synthetic input and software/physics verification."
+  forbidden: "Empirical, causal, city-scale, or publication-level scientific evidence."

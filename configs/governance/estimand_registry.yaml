@@ -1,0 +1,125 @@
+schema_version: "1.0.0"
+document_id: "ESTIMAND-ENDPOINT-REGISTRY-v1"
+status: "DRAFT_INDEPENDENT_REVIEW_REQUIRED"
+registry_hash_sha256: "TBD"
+frozen_at_utc: "TBD"
+
+global_rules:
+  each_flagship_claim_has_one_primary_estimand: true
+  each_primary_estimand_has_one_primary_score_or_effect_scale: true
+  supportive_metrics_cannot_rescue_failed_primary_test: true
+  planned_events_cannot_enter_unplanned_event_primary_population: true
+  endpoint_adjudicators_blinded_to_model_and_treatment: true
+
+estimands:
+  - estimand_id: "EST-FH1-PRED"
+    claim_id: "F-H1"
+    question: "Does the frozen joint amplification-viability boundary improve prospective cascade prediction over the strongest pre-registered simple/statistical predictor?"
+    target_population: "Unplanned abrupt localized supply-loss events satisfying the frozen event ontology and data-availability contract."
+    sampling_unit: "event_cluster"
+    prediction_issue_time: "t0_plus_tau0_from_issue_time_clock"
+    horizon: "TBD"
+    exposure_or_candidate: "frozen_joint_boundary_predictor"
+    comparator: "best_practice_pre_registered_simple_or_statistical_predictor"
+    endpoint_id: "END-FH1-CASCADE-BINARY"
+    primary_score: "Brier_score"
+    summary_measure: "paired_event_cluster_mean_Brier_difference_candidate_minus_comparator"
+    direction_of_benefit: "negative"
+    minimum_important_effect: "TBD"
+    intercurrent_event_strategy: "TBD"
+    planned_event_role: "SUPPORTIVE_OR_INTERVENTION_ONLY"
+
+  - estimand_id: "EST-FH2-INVERSE"
+    claim_id: "F-H2"
+    question: "Can the frozen physics-informed measurement branch recover state, event and recovery under sparse asynchronous observations better than the strongest R-plus-assimilation or data-only comparator?"
+    target_population: "Frozen sparse asynchronous sensor intervals with pre-specified MNAR and outage strata."
+    sampling_unit: "event_interval_cluster"
+    prediction_issue_time: "fixed_monitoring_cycle_issue_time"
+    primary_task_selection: "TBD_BEFORE_G1_ONE_OF_SENSOR_ONLY_OR_INCIDENT_AWARE"
+    task_definitions:
+      sensor_only_detection_localisation:
+        event_report_fields_allowed: []
+        clock: "fixed_monitoring_cycle"
+        location_is_primary_target: true
+      incident_aware_prognosis:
+        event_report_fields_allowed: ["TBD_FIELD_LEVEL_AVAILABLE_AT_REGISTRATION"]
+        clock: "first_report_available_at_plus_tau0"
+        location_is_primary_target: false
+    comparator: "strongest_frozen_R_plus_assimilation_or_data_only_model"
+    endpoint_id: "END-FH2-JOINT-INVERSE"
+    primary_score: "dimensionless_weighted_mean_CRPS_over_frozen_components"
+    summary_measure: "paired_event_interval_mean_score_difference_candidate_minus_comparator"
+    direction_of_benefit: "negative"
+    minimum_important_effect: "10_percent_relative_improvement_subject_to_independent_power_review"
+    calibration_requirement: "absolute_95_percent_coverage_deviation_at_most_5_percentage_points"
+    latency_requirement: "p95_within_frozen_operational_cycle"
+
+  - estimand_id: "EST-FH3-ITT"
+    claim_id: "F-H3"
+    question: "What is the intention-to-treat effect of the frozen mechanism-facing policy versus the frozen control policy under equal safety, action and information budgets?"
+    target_population: "Eligible authorised intervention clusters and operating periods."
+    sampling_unit: "randomised_corridor_or_area_cluster"
+    assignment_unit: "TBD"
+    assignment_probability: "TBD"
+    treatment_policy: "TBD_FROZEN_POLICY"
+    control_policy: "TBD_FROZEN_CONTROL"
+    exposure_mapping_for_network_interference: "TBD"
+    endpoint_id: "END-FH3-DIRECT-OPERATIONS"
+    primary_effect_scale: "cluster_level_ITT_mean_difference"
+    direction_of_benefit: "negative"
+    minimum_important_effect: "TBD"
+    harm_noninferiority_margins: "TBD"
+    operator_veto_handling: "retain_original_assignment_in_ITT"
+    noncompliance_strategy: "ITT_primary; per_protocol_supportive_under_explicit_identification_assumptions"
+    design: "TBD_PARALLEL_CLUSTER_OR_STEPPED_WEDGE"
+
+endpoints:
+  - endpoint_id: "END-FH1-CASCADE-BINARY"
+    claim_id: "F-H1"
+    type: "binary"
+    definition: "TBD_INDEPENDENT_OPERATIONAL_DEFINITION"
+    time_origin: "prediction_issue_time"
+    horizon: "TBD"
+    adjudication: "two_blinded_raters_plus_pre_registered_disagreement_resolution"
+    source_independent_of_candidate_model: true
+
+  - endpoint_id: "END-FH2-JOINT-INVERSE"
+    claim_id: "F-H2"
+    type: "multicomponent_probabilistic"
+    components: ["dimensionless_network_state", "event_parameter_or_detection", "recovery_parameter"]
+    component_weights: "TBD"
+    reference_truth_protocol: "TBD"
+    unavailable_truth_handling: "TBD"
+
+  - endpoint_id: "END-FH3-DIRECT-OPERATIONS"
+    claim_id: "F-H3"
+    type: "continuous_cluster_level"
+    definition: "TBD_DIRECT_OPERATIONAL_HARM_OR_DELAY_PER_EXPOSED_DEMAND"
+    measurement_window: "TBD"
+    independent_source: "TBD"
+    safety_endpoints: ["hard_signal_conflict", "emergency_access_impairment", "severe_queue_or_equity_harm"]
+
+primary_tests:
+  - test_id: "TEST-FH1-PRED"
+    estimand_id: "EST-FH1-PRED"
+    endpoint_id: "END-FH1-CASCADE-BINARY"
+    test_or_model: "TBD_CLUSTER_AWARE_PAIRED_SCORE_MODEL"
+    null_hypothesis: "candidate_Brier_minus_comparator_Brier_greater_than_or_equal_to_zero"
+    alternative_hypothesis: "candidate_Brier_minus_comparator_Brier_less_than_zero_and_beyond_MIE"
+  - test_id: "TEST-FH2-INVERSE"
+    estimand_id: "EST-FH2-INVERSE"
+    endpoint_id: "END-FH2-JOINT-INVERSE"
+    test_or_model: "TBD_CLUSTER_AWARE_PAIRED_SCORE_MODEL"
+    null_hypothesis: "relative_score_improvement_less_than_required_margin"
+    alternative_hypothesis: "relative_score_improvement_meets_margin_with_calibration_and_latency"
+  - test_id: "TEST-FH3-ITT"
+    estimand_id: "EST-FH3-ITT"
+    endpoint_id: "END-FH3-DIRECT-OPERATIONS"
+    test_or_model: "TBD_RANDOMISATION_AWARE_CLUSTER_ITT_MODEL"
+    null_hypothesis: "ITT_does_not_meet_benefit_MIE_or_any_harm_noninferiority_margin_fails"
+    alternative_hypothesis: "ITT_meets_benefit_MIE_and_all_harm_noninferiority_margins"
+
+multiplicity:
+  flagship_rule: "INTERSECTION_UNION_ALL_THREE_PRIMARY_TESTS_MUST_PASS"
+  individual_claim_method: "TBD_CLOSED_TESTING_OR_HOLM"
+  secondary_metrics: "SUPPORTIVE_ONLY"

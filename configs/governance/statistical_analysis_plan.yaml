@@ -1,0 +1,113 @@
+schema_version: "2.2.0"
+document_id: "SAP-v2.2"
+status: "DRAFT"
+preregistration_uri: "TBD"
+frozen_at_utc: "TBD"
+sap_hash_sha256: "TBD"
+
+estimands:
+  registry: "configs/governance/estimand_registry.yaml"
+  primary_ids: ["EST-FH1-PRED", "EST-FH2-INVERSE", "EST-FH3-ITT"]
+  one_primary_estimand_per_flagship_claim: true
+  unregistered_primary_estimands_allowed: false
+
+analysis_units:
+  numerical: "independent initial-boundary-value problem"
+  scenario: "independent event scenario or network"
+  observational: "event"
+  cross_city_outer_unit: "city"
+  field: "corridor or area cluster"
+  random_seed_is_replication: false
+
+endpoints:
+  registry: "configs/governance/estimand_registry.yaml"
+  primary_ids: ["END-FH1-CASCADE-BINARY", "END-FH2-JOINT-INVERSE", "END-FH3-DIRECT-OPERATIONS"]
+  independently_blinded_where_applicable: true
+
+hypothesis_tests:
+  registry: "configs/governance/estimand_registry.yaml"
+  primary_ids: ["TEST-FH1-PRED", "TEST-FH2-INVERSE", "TEST-FH3-ITT"]
+  alpha_two_sided: 0.05
+  confidence_level: 0.95
+  decision_rule: "The registered effect or proper score, uncertainty interval, practical threshold, calibration or harm constraints, and diagnostics must all satisfy the frozen claim-specific rule."
+
+hierarchy_and_multiplicity:
+  primary_family_order: ["TEST-FH1-PRED", "TEST-FH2-INVERSE", "TEST-FH3-ITT"]
+  method: "TBD"
+  confirmatory_stopping_rule: "TBD"
+  secondary_results_label: "SUPPORTIVE_OR_EXPLORATORY"
+
+models:
+  primary_model: "TBD"
+  city_effect_handling: "TBD"
+  event_cluster_handling: "TBD"
+  repeated_measure_handling: "TBD"
+  covariate_adjustment_set: ["TBD"]
+  robust_or_clustered_se: "TBD"
+  small_sample_correction: "TBD"
+
+uncertainty_and_reporting:
+  report_effect_sizes: true
+  report_95_percent_intervals: true
+  report_prediction_intervals_where_applicable: true
+  distinguish_superiority_noninferiority_equivalence: true
+  report_per_city_and_pooled_results: true
+  report_heterogeneity: true
+  report_negative_results_and_counterexamples: true
+  p_value_alone_never_sufficient: true
+
+missingness:
+  mechanisms_considered: ["MCAR", "MAR", "MNAR", "communication_outage", "sensor_drift", "maintenance", "map_matching_failure"]
+  primary_strategy: "TBD"
+  sensitivity_analyses: ["TBD"]
+  interpolated_values_are_truth: false
+  identical_missingness_mask_across_models: true
+  failed_run_accounting: "INTENTION_TO_EVALUATE_WITH_PRE_SPECIFIED_FAILURE_PENALTY_TBD"
+
+calibration_and_prediction:
+  metrics: ["Brier_score", "log_score", "calibration_slope", "calibration_intercept", "coverage", "sharpness"]
+  calibration_dataset: "TBD"
+  recalibration_on_blind_test: false
+  abstention_and_ood_rule: "TBD"
+
+joint_inverse_primary_score:
+  implementation: "src/cascade_pinn/evaluation/proper_scores.py"
+  score: "dimensionless weighted-mean CRPS"
+  ensemble_estimator: "TBD_EMPIRICAL_CDF_OR_FAIR_FINITE_ENSEMBLE"
+  state_event_recovery_component_weights: ["TBD"]
+  component_scales: ["TBD"]
+  active_truth_mask_rule: "TBD"
+  missing_truth_handling: "FAIL_CLOSED_UNLESS_PRE_REGISTERED_MASK"
+  aggregation_unit: "event"
+  estimator_choice_must_precede_tuning: true
+  scale_weight_or_mask_change_after_locked_access: "NEW_EXPLORATORY_VERSION_ONLY"
+  report_unaggregated_component_scores: true
+
+sample_size:
+  method: "simulation_based_power_or_precision"
+  assumptions_file: "TBD"
+  target_power: "TBD"
+  target_precision: "TBD"
+  design_effect: "TBD"
+  attrition_or_unusable_event_rate: "TBD"
+  minimum_events_per_city: "TBD"
+  minimum_cities: "TBD"
+
+sensitivity_analyses:
+  - "Alternative pre-specified event thresholds"
+  - "Alternative missingness assumptions"
+  - "Leave-one-city-out analysis"
+  - "Behaviour and simulator variants"
+  - "Negative-control outcomes/exposures"
+  - "Worst-case treatment of failed runs"
+
+blinding:
+  locked_test_custodian_role: "STAT"
+  model_selection_completed_before_unlock: true
+  analysis_code_dry_run_on_synthetic_or_discovery_data: true
+  test_access_log_required: true
+
+deviations:
+  register_path: "evidence_ledger/claim_evidence_ledger.yaml"
+  post_unlock_deviations_are_exploratory: true
+  primary_analysis_must_be_preserved: true

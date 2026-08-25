@@ -1,0 +1,50 @@
+schema_version: "1.0.0"
+document_id: "ENDPOINT-MANUAL-v1"
+status: "DRAFT_INDEPENDENT_ADJUDICATION_REQUIRED"
+manual_hash_sha256: "TBD"
+frozen_at_utc: "TBD"
+estimand_registry: "configs/governance/estimand_registry.yaml"
+pilot_protocol: "docs/endpoint_adjudication_pilot_protocol_v1.md"
+
+endpoints:
+  - endpoint_id: "END-FH1-CASCADE-BINARY"
+    construct: "network spillback cascade within the frozen horizon"
+    operational_definition: "TBD"
+    time_origin: "prediction_issue_time"
+    horizon: "TBD"
+    source_systems: ["TBD_INDEPENDENT_OF_MODEL"]
+    adjudication: "two blinded raters plus frozen disagreement resolution"
+    ambiguous_case_policy: "TBD"
+    prevalence_reporting_required: true
+  - endpoint_id: "END-FH2-JOINT-INVERSE"
+    construct: "joint state event and recovery reference truth"
+    component_definitions: "TBD"
+    component_units_and_scales: "TBD"
+    truth_source_hierarchy: ["TBD"]
+    truth_uncertainty_propagated: true
+    unavailable_truth_policy: "TBD"
+  - endpoint_id: "END-FH3-DIRECT-OPERATIONS"
+    construct: "direct operational delay or harm per exposed demand"
+    operational_definition: "TBD"
+    aggregation_window: "TBD"
+    independent_measurement_source: "TBD"
+    safety_endpoints: ["hard_signal_conflict", "emergency_access_impairment", "severe_queue_or_equity_harm"]
+
+reliability_protocol:
+  binary:
+    statistic: "Cohen_kappa_with_prevalence_and_positive_negative_agreement"
+    raters: 2
+    target_kappa: 0.80
+    lower_95_percent_bound: 0.70
+  continuous:
+    icc_type: "TBD_ONE_OF_ICC_2_1_OR_JUSTIFIED_ALTERNATIVE"
+    agreement_or_consistency: "absolute_agreement"
+    single_or_average_measure: "single_measure"
+    target_icc: 0.85
+  adjudication_sample_and_power: "TBD"
+  model_outputs_hidden_from_raters: true
+  treatment_assignment_hidden_where_possible: true
+
+decision:
+  g2_passed: false
+  unresolved_fields_block_confirmation: true

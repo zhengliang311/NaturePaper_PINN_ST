@@ -1,0 +1,32 @@
+schema_version: "2.2.0"
+document_id: "SUBMISSION-CHECKLIST-v2.2"
+status: "DRAFT"
+target_journal: "TBD"
+items:
+  - {id: MAIN, artifact: "main manuscript", status: "NOT_STARTED", evidence: []}
+  - {id: METHODS, artifact: "complete Methods", status: "NOT_STARTED", evidence: []}
+  - {id: EXTENDED_DATA, artifact: "Extended Data", status: "NOT_STARTED", evidence: []}
+  - {id: SUPPLEMENT, artifact: "Supplementary Information", status: "NOT_STARTED", evidence: []}
+  - {id: SOURCE_DATA, artifact: "per-figure Source Data and lineage", status: "NOT_STARTED", evidence: []}
+  - {id: REPORTING_SUMMARY, artifact: "Reporting Summary when applicable", status: "NOT_STARTED", evidence: []}
+  - {id: ETHICS_PRIVACY, artifact: "ethics/privacy/field approvals", status: "NOT_STARTED", evidence: []}
+  - {id: DATA_AVAILABILITY, artifact: "Data Availability statement", status: "NOT_STARTED", evidence: []}
+  - {id: CODE_AVAILABILITY, artifact: "Code Availability statement", status: "NOT_STARTED", evidence: []}
+  - {id: COVER_LETTER, artifact: "Cover Letter", status: "NOT_STARTED", evidence: []}
+  - {id: CONTRIBUTIONS, artifact: "author contributions", status: "NOT_STARTED", evidence: []}
+  - {id: COMPETING_INTERESTS, artifact: "competing interests", status: "NOT_STARTED", evidence: []}
+  - {id: ACKNOWLEDGEMENTS, artifact: "acknowledgements and funding", status: "NOT_STARTED", evidence: []}
+  - {id: RELATED_WORK, artifact: "related manuscripts and preprints disclosure", status: "NOT_STARTED", evidence: []}
+  - {id: AI_USE, artifact: "AI use register and disclosure", status: "NOT_STARTED", evidence: []}
+  - {id: REVIEWERS, artifact: "recommended and opposed reviewers with reasons", status: "NOT_STARTED", evidence: []}
+  - {id: IMAGE_INTEGRITY, artifact: "image integrity audit", status: "NOT_STARTED", evidence: []}
+  - {id: STAT_AUDIT, artifact: "independent statistics audit", status: "NOT_STARTED", evidence: []}
+  - {id: CODE_AUDIT, artifact: "independent code audit", status: "NOT_STARTED", evidence: []}
+  - {id: CLEAN_REPRO, artifact: "clean-environment reproduction bundle", status: "NOT_STARTED", evidence: []}
+nature_main_additional_gate:
+  required_claims_supported: ["F-H1", "F-H2", "F-H3"]
+  locked_evidence_only: true
+  all_main_figures_rebuilt: false
+  independent_editorial_red_team_passed: false
+  ready: false
+  note: "当前不得声称 Nature 投稿就绪。"

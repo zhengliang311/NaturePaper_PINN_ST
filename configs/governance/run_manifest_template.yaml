@@ -1,0 +1,70 @@
+schema_version: "2.2.0"
+status: "TEMPLATE"
+credentials_forbidden: true
+run:
+  run_id: "TBD"
+  parent_run_id: null
+  attempt: 0
+  analysis_type: "exploratory|confirmatory|replication|failure"
+  stage_id: "TBD"
+  gate_ids: []
+  claim_ids: []
+  locked_test_accessed: false
+  unlock_ticket_id: null
+  test_access_log_offset: null
+  locked_partition_spent_before_run: null
+source:
+  git_commit: "TBD"
+  dirty_tree: true
+  confirmatory_requires_dirty_tree_false: true
+  command: "TBD"
+  config_paths: []
+  config_hashes_sha256: {}
+data:
+  dataset_versions: {}
+  data_hashes_sha256: {}
+  split_id: "TBD"
+  split_hash_sha256: "TBD"
+  feature_registry_hash_sha256: "TBD"
+  prediction_issue_time_utc: "TBD"
+  maximum_feature_available_at_utc: "TBD"
+  mechanism_contract_sha256: "TBD"
+  estimand_registry_hash_sha256: "TBD"
+environment:
+  lockfile_hash_sha256: "TBD"
+  container_digest: "TBD"
+  python_version: "TBD"
+  framework_versions: {}
+  cuda_driver_versions: {}
+hardware:
+  host_alias: "TBD"
+  scheduler_job_id: null
+  gpu_uuids: []
+  cpu_model: "TBD"
+  memory_bytes: "TBD"
+execution:
+  seeds: []
+  started_at_utc: "TBD"
+  ended_at_utc: "TBD"
+  exit_code: "TBD"
+  stdout_path: "TBD"
+  stderr_path: "TBD"
+  checkpoint_paths: []
+  checkpoint_hashes_sha256: {}
+  deterministic_settings: {}
+  resource_usage: {}
+failure:
+  occurred: false
+  class: null
+  message: null
+  automatic_retry_allowed: false
+  change_request_id: null
+outputs:
+  artifact_paths: []
+  artifact_hashes_sha256: {}
+  evidence_ids: []
+review:
+  owner_role: "TBD"
+  auditor_role: "TBD"
+  reviewed_at_utc: "TBD"
+  decision: "NOT_ASSESSED"

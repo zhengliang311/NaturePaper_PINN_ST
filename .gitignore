@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/test-tmp-*/
+/.test-tmp-*/
+/checksum-temp-*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Build and package outputs
+build/
+dist/
+*.egg-info/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets and credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.ppk
+secrets/
+credentials/
+
+# Raw, restricted, locked, and generated research assets
+data/raw/
+data/interim/
+data/processed/
+data/locked_test/
+artifacts/runs/
+artifacts/checkpoints/
+reports/gates/*/*/results.parquet
+reports/gates/*/*/qc_report.html
+
+# Large model and simulation outputs
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.hdf5
+
+# Local patch transport used only for the Windows sandbox workaround
+/patches/
+/configs/governance/.apply_patch_probe
+*.fcd.xml
+*.tripinfo.xml
+*.summary.xml
+
+# Keep directory placeholders
+!.gitkeep

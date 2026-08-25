@@ -1,0 +1,108 @@
+schema_version: "2.2.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v2.2"
+status: "DRAFT"
+rules:
+  protocol_is_not_empirical_evidence: true
+  preserve_counterevidence_and_failures: true
+  confirmatory_and_exploratory_evidence_must_be_separated: true
+claims:
+  - id: "F-H1"
+    text: "有限幅度放大—反馈可生存联合边界提供事前决策增量。"
+    level: "predictive_mechanistic"
+    estimand_id: "EST-FH1-PRED"
+    endpoint_id: "END-FH1-CASCADE-BINARY"
+    primary_test_id: "TEST-FH1-PRED"
+    mechanism_contract: "configs/mechanisms/amplification_viability_contract.yaml"
+    required_gates: ["G2", "G3", "G4", "G5", "G5F", "G6", "G10", "G11"]
+    required_independent_evidence: ["independent_endpoint", "locked_city", "independent_generator", "empirical_operator"]
+    evidence: []
+    counterevidence: []
+    status: "UNTESTED"
+    decision: "NOT_ASSESSED"
+    allowed_wording: "TBD after evidence"
+    forbidden_wording: "universal phase transition or proven mechanism before gates"
+    failure_wording: "conditional risk indicator"
+  - id: "F-H2"
+    text: "物理智能测量在预注册稀疏区间可及时且校准地估计状态、事件与机制边界。"
+    level: "predictive_method"
+    estimand_id: "EST-FH2-INVERSE"
+    endpoint_id: "END-FH2-JOINT-INVERSE"
+    primary_test_id: "TEST-FH2-INVERSE"
+    required_gates: ["GP3", "G7", "G8", "G10", "G11"]
+    required_independent_evidence: ["strong_assimilation_comparison", "calibration", "OOD_rejection", "latency"]
+    evidence: []
+    counterevidence: []
+    status: "UNTESTED"
+    decision: "NOT_ASSESSED"
+    allowed_wording: "TBD after evidence"
+    forbidden_wording: "PINN is necessary or universally superior before GP3"
+    failure_wording: "H/R measurement used; PINN excluded from flagship necessity claim"
+  - id: "F-H3"
+    text: "等安全、等动作、等预算的机制靶向策略降低直接运营风险。"
+    level: "interventional"
+    required_gates: ["GP5", "G9", "G10", "G12", "G13"]
+    estimand_id: "EST-FH3-ITT"
+    endpoint_id: "END-FH3-DIRECT-OPERATIONS"
+    primary_test_id: "TEST-FH3-ITT"
+    required_independent_evidence: ["cluster_ITT", "harm_endpoints", "spillover", "independent_safety_monitor"]
+    evidence: []
+    counterevidence: []
+    status: "UNTESTED"
+    decision: "NOT_ASSESSED"
+    allowed_wording: "TBD after evidence"
+    forbidden_wording: "real-world cascade prevention from simulation or shadow mode alone"
+    failure_wording: "offline predictive or method result only"
+  - id: "M-CORE"
+    text: "局部供给冲击经有限存储、节点接收约束和行为响应形成可刻画的级联。"
+    level: "mechanistic"
+    mechanism_contract: "configs/mechanisms/amplification_viability_contract.yaml"
+    required_gates: ["G3", "G4", "G5", "G5F", "G6", "G10"]
+    required_independent_evidence: ["theory_or_counterexample", "physical_operator", "empirical_operator"]
+    evidence: []
+    counterevidence: []
+    status: "UNTESTED"
+    decision: "NOT_ASSESSED"
+    allowed_wording: "TBD after evidence"
+    forbidden_wording: "general law before triangulation"
+    failure_wording: "incident-associated propagation pattern"
+  - id: "S-CORE-P"
+    text: "Pure CEG-PINN 在唯一冻结的稀疏逆问题主任务和 proper score 上相对最强 H、R+同化和纯数据比较器有非平凡增量。"
+    level: "method"
+    primary_test_id: "GP3P-PURE-PINN-NECESSITY"
+    required_gates: ["GP1", "GP2", "GP3P"]
+    required_independent_evidence: ["current_PINN_baselines", "reference_assimilation", "failure_rate_and_cost"]
+    evidence: []
+    counterevidence: []
+    status: "UNTESTED"
+    decision: "NOT_ASSESSED"
+    allowed_wording: "TBD after evidence"
+    forbidden_wording: "first weak/entropy PINN or comprehensive superiority"
+    failure_wording: "negative result; use H/R"
+
+  - id: "S-CORE-OP"
+    text: "冻结算子分支在未见事件/拓扑上达到预注册的误差—时延—重训率门槛。"
+    level: "method_optional"
+    required_gates: ["GP4"]
+    required_independent_evidence: ["unseen_event", "unseen_topology", "amortised_cost", "retraining_rate"]
+    evidence: []
+    counterevidence: []
+    status: "UNTESTED"
+    decision: "NOT_ASSESSED"
+    allowed_wording: "TBD after evidence"
+    forbidden_wording: "operator necessity or universal transfer"
+    failure_wording: "operator branch negative result; use H/R without transfer claim"
+  - id: "C-CORE"
+    text: "机制靶向控制在等安全、等信息、等动作和等预算条件下优于强控制基线。"
+    level: "control_method"
+    estimand_id: "EST-FH3-ITT"
+    endpoint_id: "END-FH3-DIRECT-OPERATIONS"
+    primary_test_id: "TEST-FH3-ITT"
+    required_gates: ["GP5", "G9", "G10", "G12", "G13"]
+    required_independent_evidence: ["gradient_check", "strong_control_baselines", "safety_red_team", "cluster_ITT"]
+    evidence: []
+    counterevidence: []
+    status: "UNTESTED"
+    decision: "NOT_ASSESSED"
+    allowed_wording: "TBD after evidence"
+    forbidden_wording: "real-world safety or prevention from simulation alone"
+    failure_wording: "no control superiority claim; retain measurement or mechanism results only"

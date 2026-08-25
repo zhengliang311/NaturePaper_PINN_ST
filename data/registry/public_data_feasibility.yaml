@@ -1,0 +1,209 @@
+schema_version: "1.0.0"
+registry_id: "PUBLIC-DATA-FEASIBILITY-v1"
+observed_at_utc: "2026-08-25T00:00:00Z"
+status: "SCREENED_NOT_IMPORTED"
+purpose: >-
+  Pre-access feasibility screen for candidate real-world evidence. Registration does not
+  authorize download, assign a city role, or establish event/end-point validity.
+
+decision_rules:
+  required_for_flagship_event_chain:
+    - "network-resolved traffic state before, during, and after a local supply-loss event"
+    - "independent event onset, location, severity, clearance, and recovery evidence"
+    - "signal/control state when the claimed mechanism or action depends on it"
+    - "issue-time availability timestamps for leakage-safe prospective reconstruction"
+    - "an independently adjudicable operational cascade endpoint"
+    - "license, redistribution, reviewer-access, privacy, and retention clearance"
+  missing_is_not_absent: true
+  public_access_does_not_imply_confirmatory_eligibility: true
+  no_role_assignment_before_g0_g1: true
+
+sources:
+  - source_id: "UTD19"
+    official_title: "UTD19: Urban traffic data from 40 cities"
+    official_url: "https://www.research-collection.ethz.ch/handle/20.500.11850/437802"
+    doi: "10.3929/ethz-b-000437802"
+    provider: "ETH Zurich"
+    advertised_scope:
+      cities: 40
+      detectors: ">20000"
+      observations: "flow and occupancy or speed, typically at 3-5 minute aggregation"
+      collection_period: "research campaign spanning 2017-2019"
+    stated_license: "CC BY-NC-SA 4.0"
+    access: "download/sign-up route; exact current terms must be snapshotted before access"
+    strengths:
+      - "large heterogeneous urban breadth"
+      - "geocoded detector and road metadata"
+      - "useful for background traffic regimes and broad descriptive robustness"
+    critical_missing_or_unverified:
+      - "independently labelled abrupt local supply-loss events"
+      - "event severity and recovery truth"
+      - "SPaT/control trajectories"
+      - "issue-time availability metadata"
+      - "independent cascade endpoint"
+    provisional_role: "BREADTH_OR_BACKGROUND_ONLY"
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_G0_G1_AND_LICENSE_SNAPSHOT"
+
+  - source_id: "USDOT-CV-PILOTS"
+    official_title: "Connected Vehicle Pilot Open Data"
+    official_url: "https://data.transportation.gov/stories/s/Connected-Vehicle-Pilot-CVP-Open-Data/hr8h-ufhq/"
+    provider: "US Department of Transportation ITS Joint Program Office"
+    advertised_scope:
+      sites: ["New York City", "Tampa", "Wyoming I-80"]
+      message_families: ["BSM", "TIM", "SPaT", "EVENT where available"]
+    stated_license: "TBD_PER_RESOURCE"
+    access: "samples are public; official page states that full data require a request"
+    strengths:
+      - "co-occurring vehicle, advisory/event, and signal-phase message families at urban pilots"
+      - "message timestamps may support issue-time reconstruction after schema audit"
+    critical_missing_or_unverified:
+      - "whether event records identify actual capacity loss rather than messages or tests"
+      - "coverage, clock synchronization, penetration, missingness, and obfuscation"
+      - "independent operational endpoint and recovery truth"
+      - "full-data access, reviewer access, and reuse terms"
+      - "comparability between New York City and Tampa deployments"
+    provisional_role: "PRIORITY_FEASIBILITY_AUDIT"
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_SCHEMA_SAMPLE_AND_ACCESS_DECISION"
+
+  - source_id: "NYC-DOT-TRAFFIC-SPEEDS"
+    official_title: "DOT Traffic Speeds"
+    official_url: "https://data.cityofnewyork.us/Transportation/DOT-Traffic-Speeds/i4gi-tjb9"
+    provider: "New York City Department of Transportation"
+    advertised_scope:
+      unit: "average speed and travel time between named link endpoints"
+      update_frequency: "several times per minute"
+      spatial_scope: "major arterial roads; coverage limitations documented by NYCDOT"
+    stated_license: "NYC Open Data terms require a frozen legal review"
+    access: "public API"
+    strengths:
+      - "large link-level speed/travel-time stream"
+      - "link geometry and data timestamp fields"
+    critical_missing_or_unverified:
+      - "independent capacity-loss event ontology and severity"
+      - "complete signal phase/timing trajectory"
+      - "sensor receipt/available-at time distinct from event/data time"
+      - "coverage bias, outage semantics, and archive continuity"
+    provisional_role: "DISCOVERY_FEASIBILITY_CANDIDATE"
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_SMALL_SCHEMA_PROBE"
+
+  - source_id: "NYC-MOTOR-VEHICLE-COLLISIONS"
+    official_title: "Motor Vehicle Collisions - Crashes"
+    official_url: "https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95"
+    provider: "New York City Police Department"
+    advertised_scope:
+      unit: "police-reported crash"
+      fields: ["crash date/time", "location", "injury counts", "contributing factors"]
+    stated_license: "NYC Open Data terms require a frozen legal review"
+    access: "public API"
+    strengths:
+      - "independent event candidates with time and location"
+      - "possible linkage to the traffic-speed stream"
+    critical_missing_or_unverified:
+      - "actual lane blockage/capacity loss, onset, clearance, and recovery"
+      - "reporting delay and available-at timestamp"
+      - "events without police report and crashes without traffic disruption"
+    provisional_role: "EVENT_CANDIDATE_GENERATOR_NOT_EVENT_TRUTH"
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_LINKAGE_AND_LABEL_VALIDATION_PROTOCOL"
+
+  - source_id: "NGSIM-PEACHTREE"
+    official_title: "NGSIM Peachtree Street"
+    official_url: "https://data.transportation.gov/d/8ect-6jqj"
+    provider: "US Department of Transportation"
+    advertised_scope:
+      unit: "vehicle trajectories and observed signal changes on an urban arterial"
+      duration: "short observation windows"
+    stated_license: "TBD_FROM_RESOURCE_TERMS"
+    access: "public resource page"
+    strengths:
+      - "microscopic trajectory and signal-transition reference"
+      - "useful for T1/node and observation-operator development"
+    critical_missing_or_unverified:
+      - "sufficient abrupt supply-loss events"
+      - "long pre-event/recovery horizon"
+      - "multi-city independence"
+      - "prospective issue-time stream"
+    provisional_role: "DEVELOPMENT_ONLY"
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_LICENSE_AND_CONTAMINATION_REVIEW"
+
+  - source_id: "PNEUMA-ATHENS"
+    official_title: "pNEUMA urban vehicle trajectories"
+    official_url: "https://open-traffic.epfl.ch/"
+    provider: "EPFL open-traffic"
+    advertised_scope:
+      unit: "naturalistic vehicle trajectory"
+      spatial_scope: "approximately 1.3 square kilometres of central Athens"
+      collection: "ten drones, five morning-peak days, more than 100 intersections"
+    stated_license: "CC BY-NC 4.0 on the EPFL institutional page; download page text must be snapshotted because its FAQ also mentions CC BY 4.0"
+    access: "open download after accepting terms"
+    strengths:
+      - "high-resolution multimodal trajectories in a dense signalised urban network"
+      - "useful for queue, movement, node, and observation-operator development"
+    critical_missing_or_unverified:
+      - "independently labelled abrupt capacity-loss events and clearance truth"
+      - "provided signal timing plans; official FAQ says they are not available and must be inferred"
+      - "long pre-event and recovery horizons"
+      - "prospective received-at and available-at timestamps"
+      - "license inconsistency between official pages must be legally resolved before import"
+    provisional_role: "DEVELOPMENT_AND_PHYSICS_VALIDATION_ONLY"
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_TERMS_SNAPSHOT_AND_EVENT_SCREEN"
+
+  - source_id: "I24-MOTION"
+    official_title: "I-24 MOTION open traffic trajectory data"
+    official_url: "https://github.com/I24-MOTION/I24-MOTION"
+    provider: "I-24 MOTION research consortium"
+    advertised_scope:
+      unit: "vehicle trajectories on an instrumented freeway corridor"
+    stated_license: "TBD_FROM_DATA_RELEASE"
+    access: "official open-data tooling and release route"
+    strengths:
+      - "high-resolution shock-wave and trajectory truth"
+      - "useful for solver and observation-model validation"
+    critical_missing_or_unverified:
+      - "urban signal-network topology"
+      - "signal phase/control trajectories"
+      - "flagship local-event and intervention chain"
+    provisional_role: "PHYSICS_VALIDATION_ONLY"
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_RELEASE_LEVEL_AUDIT"
+
+  - source_id: "CALTRANS-PEMS"
+    official_title: "Caltrans Performance Measurement System"
+    official_url: "https://dot.ca.gov/programs/traffic-operations/mpr/pems-source"
+    provider: "California Department of Transportation"
+    advertised_scope:
+      unit: "freeway detector and archived operations data"
+      coverage: "nearly 40000 detectors across major California metropolitan freeway systems"
+      integrated_sources: ["traffic detectors", "incidents", "lane closures", "roadway inventory"]
+    stated_license: "TBD_FROM_ACCOUNT_AND_DATA_TERMS"
+    access: "free account application required"
+    strengths:
+      - "long archive with detector, incident, and lane-closure families"
+      - "useful for external freeway supply-loss and recovery stress tests"
+    critical_missing_or_unverified:
+      - "urban signal-network topology and SPaT"
+      - "issue-time release latency and incident label accuracy"
+      - "city-level independence across districts sharing one system"
+      - "reviewer and redistribution rights"
+    provisional_role: "FREEWAY_OOD_STRESS_OR_SECONDARY_EVENT_VALIDATION"
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_ACCOUNT_TERMS_AND_SCHEMA_PROBE"
+
+portfolio_assessment:
+  public_only_nature_flagship_ready: false
+  reason: >-
+    The screened sources are complementary but no single source currently demonstrates the
+    complete incident-SPaT-state-issue-time-endpoint-control chain. UTD19 can add breadth;
+    USDOT connected-vehicle pilots and NYC link/crash feeds merit a small pre-access schema
+    audit; NGSIM, pNEUMA, I-24, and PeMS are development, physics, or OOD references. A city/TMC partnership or a
+    prospectively logged planned perturbation remains necessary for the intervention claim.
+  next_authorized_actions:
+    - "freeze the primary task as sensor-only detection/localisation or incident-aware prognosis"
+    - "define the independent endpoint and adjudication manual before outcome access"
+    - "perform metadata/API schema probes only, with zero outcome-based model selection"
+    - "seek a discovery city, two locked replication cities, and a separate intervention site"

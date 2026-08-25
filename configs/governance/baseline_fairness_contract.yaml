@@ -1,0 +1,109 @@
+schema_version: "2.2.0"
+document_id: "BASELINE-FAIRNESS-CONTRACT-v2.2"
+status: "DRAFT"
+frozen_at_utc: "TBD"
+contract_hash_sha256: "TBD"
+
+principles:
+  same_information_set: true
+  same_split_and_missingness_mask: true
+  same_prediction_origin_and_horizon: true
+  no_privileged_future_information: true
+  no_test_set_model_selection: true
+  compare_total_lifecycle_cost: true
+  preserve_negative_results: true
+
+information_set:
+  feature_registry: "configs/governance/feature_availability_registry.csv"
+  decision_timestamp_definition: "TBD"
+  permitted_feature_ids: ["TBD"]
+  forbidden_feature_ids: ["TBD"]
+  shared_preprocessing_artifact: "TBD"
+  shared_training_event_manifest: "TBD"
+  shared_evaluation_event_manifest: "TBD"
+
+branches:
+  P:
+    label: "Pure physics-informed"
+    role: "candidate"
+    allowed_extra_inputs: []
+  H:
+    label: "Hybrid physics-data"
+    role: "candidate"
+    allowed_extra_inputs: []
+  R:
+    label: "Reference physics/simulator"
+    role: "reference_and_strong_baseline"
+    allowed_extra_inputs: []
+
+mandatory_baselines:
+  prospective_prediction:
+    - {id: "B-PRED-01", method: "persistence and recent-trend", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-PRED-02", method: "historical event-rate with hierarchical calibration", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-PRED-03", method: "discrete-time hazard or survival model with event duration and topology covariates", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-PRED-04", method: "calibrated gradient boosting on the frozen information set", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-PRED-05", method: "regularised logistic or GAM predictor", implementation: "TBD", status: "DRAFT"}
+  forward:
+    - {id: "B-FWD-01", method: "Godunov-CTM", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-FWD-02", method: "LTM/LKWM", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-FWD-03", method: "standard strong-form PINN", implementation: "TBD", status: "DRAFT"}
+  inversion:
+    - {id: "B-INV-01", method: "CTM/LTM plus data assimilation", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-INV-02", method: "statistical or neural state estimator", implementation: "TBD", status: "DRAFT"}
+  operator_transfer:
+    - {id: "B-OP-01", method: "differentiable LTM", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-OP-02", method: "FNO", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-OP-03", method: "DeepONet or comparable operator", implementation: "TBD", status: "DRAFT"}
+  mechanism:
+    - {id: "B-MECH-01", method: "demand-capacity ratio", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-MECH-02", method: "remaining storage", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-MECH-03", method: "standard network centrality/queue indicators", implementation: "TBD", status: "DRAFT"}
+  control:
+    - {id: "B-CTRL-01", method: "fixed-time/current plan", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-CTRL-02", method: "Max-pressure", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-CTRL-03", method: "deterministic MPC", implementation: "TBD", status: "DRAFT"}
+    - {id: "B-CTRL-04", method: "robust or risk-sensitive MPC", implementation: "TBD", status: "DRAFT"}
+
+tuning_budget:
+  budget_unit: "TBD"
+  max_trials_per_model_family: "TBD"
+  max_wallclock_hours_per_model_family: "TBD"
+  max_gpu_hours_per_model_family: "TBD"
+  max_cpu_hours_per_model_family: "TBD"
+  seed_set: ["TBD"]
+  early_stopping_rule: "TBD"
+  checkpoint_selection_metric: "TBD"
+  tuning_data_partition: "C_D_TUNE"
+  exceptions_require_change_request: true
+
+implementation_quality:
+  common_owner_review: true
+  domain_expert_review_for_each_baseline: true
+  baseline_smoke_and_regression_tests_required: true
+  documented_hyperparameter_space_required: true
+  convergence_or_failure_diagnostics_required: true
+  no_intentional_under_tuning: true
+
+evaluation:
+  comparison_views:
+    best_practice: "same raw information, prediction clock, latency and safety contract; each method receives competent method-appropriate tuning"
+    resource_pareto: "accuracy-cost-energy-latency Pareto under frozen budget levels"
+    common_hardware_sensitivity: "same hardware and precision where technically meaningful"
+  primary_increment_rule: >-
+    A necessity or decision-increment claim must beat the strongest best-practice comparator;
+    a win only under an artificial equal-GPU-hour or equal-grid restriction is insufficient.
+  hardware_equivalence_claimed: false
+  shared_metrics_file: "configs/governance/statistical_analysis_plan.yaml"
+  latency_measurement_protocol: "TBD"
+  include_training_cost: true
+  include_inference_cost: true
+  include_calibration_and_maintenance_cost: true
+  report_break_even_query_count: true
+  report_failed_runs: true
+  report_hardware_and_precision: true
+
+fairness_audit:
+  auditor_role: "TBD"
+  audit_status: "NOT_ASSESSED"
+  deviations: []
+  approval: "TBD"

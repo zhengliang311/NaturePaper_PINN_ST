@@ -1,0 +1,19 @@
+schema_version: "1.0"
+model: godunov_ctm
+numerics:
+  spatial_scheme: first_order_godunov
+  fundamental_diagram: triangular
+  cfl_limit: 1.0
+  floating_dtype: float64
+physics_contract:
+  incident_representation: internal_interface_capacity_multiplier
+  incident_is_mass_source: false
+  density_invariant_domain: [0.0, jam_density]
+  boundary_modes: [closed, open_demand_supply]
+verification_gates:
+  closed_relative_mass_error_max: 1.0e-6
+  open_relative_ledger_error_max: 1.0e-3
+  hard_density_violations_max: 0
+  hard_capacity_violations_max: 0
+  require_grid_convergence: true
+  require_shock_direction_consistency: true

@@ -1,0 +1,49 @@
+schema_version: "2.2.0"
+document_id: "COMPUTE-INVENTORY-v2.2"
+status: "DRAFT"
+credential_policy: "Credentials, usernames, private keys, and tokens must never be stored in this repository."
+probe:
+  checked_at: "2026-08-25"
+  method: "unauthenticated TCP Test-NetConnection and non-accepting SSH handshake"
+  interpretation: "Port reachability does not prove host identity, authorization, software, scheduler, or hardware."
+resources:
+  - alias: "traffic_gpu1"
+    host: "tf290q6n.zjz-service.cn"
+    port: 22916
+    status: "PORT_REACHABLE_AUTH_UNVERIFIED"
+    tcp_reachable: true
+    observed_unverified_host_key: "RSA SHA256:1BSL2/JgaE/w88ecjI0v20PThSYf/cK1onYR0tNfPCI"
+    host_key_verified: false
+    authentication_verified: false
+    hardware_verified: false
+  - alias: "traffic_gpu2"
+    host: "tf290q6n.zjz-service.cn"
+    port: 23035
+    status: "PORT_REACHABLE_AUTH_UNVERIFIED"
+    tcp_reachable: true
+    observed_unverified_host_key: "ED25519 SHA256:JXuWH8T+QZ2lGACDGCfdAk9SnF7LLpH2U3v67lu6ouU"
+    host_key_verified: false
+    authentication_verified: false
+    hardware_verified: false
+  - alias: "traffic_cpu1"
+    host: "tf290q6n.zjz-service.cn"
+    port: 22945
+    status: "PORT_REACHABLE_AUTH_UNVERIFIED"
+    tcp_reachable: true
+    observed_unverified_host_key: "RSA SHA256:vtPqzwCzdn5ASd/3UlF0FL602BBJc/VBmWKq/vDd7yU"
+    host_key_verified: false
+    authentication_verified: false
+    hardware_verified: false
+  - alias: "traffic_cpu2"
+    host: "tf290q6n.zjz-service.cn"
+    port: 23565
+    status: "PORT_REACHABLE_AUTH_UNVERIFIED"
+    tcp_reachable: true
+    observed_unverified_host_key: "RSA SHA256:QbtsIaXTp0W2YqWlhNvX/CtSvsYfmGBwA6pYa7a6U3M"
+    host_key_verified: false
+    authentication_verified: false
+    hardware_verified: false
+next_actions:
+  - "Rotate disclosed passwords and install project-specific SSH public keys."
+  - "Verify host-key fingerprints out of band with the server administrator."
+  - "Run read-only authenticated hardware/software preflight only after both controls pass."

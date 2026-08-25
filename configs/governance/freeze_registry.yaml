@@ -1,0 +1,45 @@
+schema_version: "2.2.0"
+document_id: "FREEZE-REGISTRY-v2.2"
+status: "DRAFT"
+registry_hash_sha256: "TBD"
+rules:
+  immutable_after_freeze: true
+  content_hash_required: true
+  signer_required: true
+  superseded_versions_retained: true
+  tbd_entries_gate_ready: false
+hashing_contract:
+  algorithm: "SHA-256"
+  byte_encoding: "UTF-8"
+  line_endings: "LF"
+  self_hash_rule: "Hash canonical bytes with the artifact's own hash field set to 64 zero characters."
+  collection_hash_rule: "Hash the LF-joined sorted records path<TAB>sha256<TAB>bytes without timestamps."
+
+items:
+  - {id: "FR-001", artifact: "configs/governance/project_freeze.yaml", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "TBD"}
+  - {id: "FR-002", artifact: "configs/governance/pipeline_dag.yaml", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "TBD"}
+  - {id: "FR-003", artifact: "configs/governance/split_and_unlock_contract.yaml", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "TBD"}
+  - {id: "FR-004", artifact: "configs/governance/statistical_analysis_plan.yaml", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "TBD"}
+  - {id: "FR-005", artifact: "configs/governance/baseline_fairness_contract.yaml", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "TBD"}
+  - {id: "FR-006", artifact: "configs/governance/feature_availability_registry.csv", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "TBD"}
+  - {id: "FR-007", artifact: "configs/governance/gp_test_matrix.csv", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "TBD"}
+  - {id: "FR-008", artifact: "evidence_ledger/claim_evidence_ledger.yaml", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "TBD"}
+  - {id: "FR-009", artifact: "configs/governance/estimand_registry.yaml", version: "v1", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-010", artifact: "configs/governance/gate_registry.yaml", version: "v1", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-011", artifact: "configs/mechanisms/amplification_viability_contract.yaml", version: "v1", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-012", artifact: "configs/governance/risk_register.csv", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-013", artifact: "configs/governance/compute_inventory.yaml", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-014", artifact: "configs/governance/retry_policy.yaml", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-015", artifact: "configs/governance/event_sampling_frame.yaml", version: "v1", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-016", artifact: "configs/governance/endpoint_manual.yaml", version: "v1", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-017", artifact: "configs/governance/causal_estimand_dag.yaml", version: "v1", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-018", artifact: "data/registry/external_sources.yaml", version: "v1", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-019", artifact: "data/registry/contamination_ledger.csv", version: "v1", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-020", artifact: "configs/governance/submission_materials_checklist.yaml", version: "v2.2", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+  - {id: "FR-021", artifact: "data/registry/public_data_feasibility.yaml", version: "v1", sha256: "TBD", freeze_status: "DRAFT", frozen_at_utc: "TBD", signed_by: ["TBD"], supersedes: "NONE"}
+
+templates_not_gate_instances:
+  - "configs/governance/run_manifest_template.yaml"
+  - "reports/gates/G0_GP0_readiness.yaml"
+
+change_requests: []
