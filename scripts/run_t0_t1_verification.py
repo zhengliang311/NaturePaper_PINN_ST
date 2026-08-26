@@ -1501,6 +1501,9 @@ def _execute_check(
         conflicts = reserved.intersection(payload)
         if conflicts:
             raise ValueError(f"check payload uses reserved keys: {sorted(conflicts)!r}")
+        raw_implemented = payload.get("implemented", True)
+        if raw_implemented is not True:
+            raise TypeError("implemented must be boolean true for executable checks")
         raw_criteria = payload.get("criterion_results")
         if not isinstance(raw_criteria, dict) or not raw_criteria:
             raise TypeError("criterion_results must be a non-empty dictionary")
@@ -1512,6 +1515,7 @@ def _execute_check(
                 raise TypeError(f"criterion {name!r} must be boolean")
             criterion_results[name] = bool(value)
         payload = dict(payload)
+        payload.pop("implemented", None)
         payload["criterion_results"] = criterion_results
         status = "PASS" if all(criterion_results.values()) else "FAIL"
         failed_criteria = [name for name, value in criterion_results.items() if not value]
@@ -1519,6 +1523,7 @@ def _execute_check(
             **payload,
             "check_id": check_id,
             "required_for_implemented_scope": required,
+            "implemented": True,
             "status": status,
             "failed_criteria": failed_criteria,
         }
@@ -1526,6 +1531,7 @@ def _execute_check(
         return {
             "check_id": check_id,
             "required_for_implemented_scope": required,
+            "implemented": True,
             "status": "ERROR",
             "requirement": check_id,
             "error_type": type(exc).__name__,

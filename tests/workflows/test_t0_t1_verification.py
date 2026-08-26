@@ -52,6 +52,7 @@ def test_report_covers_required_t0_t1_contracts(report: dict) -> None:
     }
     required = [check for check in checks.values() if check["required_for_implemented_scope"]]
     assert len(required) == 16
+    assert all(check["implemented"] is True for check in required)
     assert all(check["status"] == "PASS" for check in required)
     assert report["summary"]["implemented_scope_passed"] is True
     assert report["summary"]["verification_status"] == "PASSED_WITH_BLOCKED_SCOPE"
@@ -303,6 +304,28 @@ def test_execute_check_rejects_reserved_payload_keys() -> None:
 
     assert result["status"] == "ERROR"
     assert result["error_type"] == "ValueError"
+
+
+def test_execute_check_emits_canonical_implemented_flag() -> None:
+    result = _execute_check(
+        "IMPLEMENTED",
+        lambda: {
+            "criterion_results": {"passes": True},
+        },
+    )
+    assert result["implemented"] is True
+    assert result["status"] == "PASS"
+
+    forged = _execute_check(
+        "FORGED_UNIMPLEMENTED",
+        lambda: {
+            "implemented": False,
+            "criterion_results": {"passes": True},
+        },
+    )
+    assert forged["implemented"] is True
+    assert forged["status"] == "ERROR"
+    assert forged["error_type"] == "TypeError"
 
 
 def test_execute_check_rejects_truthy_non_boolean_criterion() -> None:
