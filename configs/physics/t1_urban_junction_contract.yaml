@@ -1,0 +1,265 @@
+schema_version: "0.1.0"
+document_id: "T1-URBAN-JUNCTION-v1"
+status: "LOCKED_FOR_EXPLORATORY_SOFTWARE_VERIFICATION"
+governance_gate_decision: "NOT_ASSESSED"
+scientific_evidence_role: "G3_TECHNICAL_CANDIDATE_ONLY"
+
+scope:
+  traffic_order: first_order_macroscopic
+  commodities: 1
+  turning_choice: fixed
+  input_priorities: fixed_strictly_positive
+  link_dynamics: synchronous_conservative_ctm
+  supported_topologies: [directed_acyclic, directed_cyclic_with_external_source_and_sink]
+  excluded:
+    - adaptive_route_choice
+    - endogenous_lane_choice
+    - multiple_vehicle_commodities
+    - actuated_signal_optimization
+    - field_control_authorization
+
+primary_sources:
+  - citation: "Wright et al., Transportation Research Part B 105 (2017) 212-234"
+    doi: "10.1016/j.trb.2017.09.001"
+    role: "priority node model and mutual-restriction partial FIFO"
+  - citation: "Wright et al., IFAC-PapersOnLine 49(18) (2016) 1054-1059"
+    doi: "10.1016/j.ifacol.2016.10.307"
+    role: "hybrid-system and event-triggered node interpretation"
+
+partial_fifo_contract:
+  representation: "mutual_restriction_intervals"
+  lateral_coordinate_domain: [0.0, 1.0]
+  interval_indexing: "eta[input_i][blocking_output_j_prime][affected_output_j]"
+  interval_semantics: >-
+    A saturated blocking output removes the union-measure of its registered
+    lateral intervals from the affected oriented movement's service rate.
+  diagonal_interval: [0.0, 1.0]
+  unrestricted_off_diagonal_interval: [0.0, 0.0]
+  overlap_aggregation: "Lebesgue_measure_of_union_not_sum"
+  blocking_condition:
+    output_supply_exhausted: true
+    blocking_oriented_demand_still_unsatisfied: true
+  oriented_demand: "S_ij = incoming_demand_i * beta_ij"
+  oriented_priority: "p_ij = input_priority_i * beta_ij"
+  input_service_horizon: "T_i = incoming_demand_i / input_priority_i"
+  full_fifo_degenerate_case: "all intervals, including off-diagonal, equal [0,1]"
+  no_cross_movement_fifo_case: "diagonal [0,1], every off-diagonal [0,0]"
+  simultaneous_events: "advance once to the common event time, then activate all ties atomically"
+  tie_breaking: "no index-order tie breaking"
+  invariances:
+    - input_permutation_with_matching_contract_permutation
+    - output_permutation_with_matching_contract_permutation
+    - common_priority_scale
+    - common_flow_scale
+
+signal_contract:
+  movement_id: "opaque_nonempty_string_in_standalone_state_machine"
+  topology_binding: "BLOCKED_SEPARATE_SCOPE_REQUIRES_(incoming_link_id,outgoing_link_id)"
+  conflict_graph:
+    type: "undirected_irreflexive"
+    phase_requirement: "each green phase is an independent set"
+  states: [GREEN, YELLOW, ALL_RED]
+  timeline_intervals: "left_closed_right_open"
+  request_sampling: "ctm_step_boundary"
+  minimum_green:
+    enforcement: "a change request cannot start transition before minimum_green expires"
+    pending_request_policy: "first_valid_request_is_held_until_transition_starts"
+  transition_request_policy: "reject_fail_closed"
+  yellow:
+    duration: "strictly_positive_frozen_parameter"
+    current_phase_factor: "frozen_in_[0,1]"
+    target_phase_factor: 0.0
+  all_red:
+    duration: "strictly_positive_frozen_parameter"
+    all_movement_factor: 0.0
+  new_green_effective_time: "first step boundary at or after yellow plus all_red completes"
+  conflicting_positive_capacity_events_allowed: 0
+  incident_interaction: "effective_factor = signal_factor * incident_factor"
+  factor_clipping: "forbidden; invalid factors fail closed"
+
+cyclic_network_contract:
+  update: "all link interfaces and nodes use the same pre-step state"
+  implicit_within_step_iteration: false
+  external_boundary_requirement: "at least one explicit source and one explicit sink"
+  reachability_requirement: "every node lies on a source-to-sink directed walk"
+  mass_ledger: "internal transfers cancel; only explicit boundaries enter the ledger"
+  finite_storage: true
+
+verification_design:
+  algorithmic_oracle:
+    implementation_independence: "must not import or call production node solvers"
+    human_independence_claim: false
+    solver_api: "scipy.optimize.linprog"
+    solver: "highs-ds"
+    primal_feasibility_tolerance: 1.0e-10
+    dual_feasibility_tolerance: 1.0e-10
+    level_relaxation: 1.0e-11
+    forced_normalized_flow_tolerance: 5.0e-9
+    free_normalized_flow_tolerance: 5.0e-8
+    maximum_normalized_flow_difference: 5.0e-8
+    minimum_random_node_states: 1000
+    frozen_input_manifest_sha256: "75ac32d935d3c58b487d2902287d19e8fe1ba42511bb83493d92e5b7d2cafce5"
+    strict_event_ordering_ulp_offsets_csv: "-65,-63,-8,-1,0,1,8,63,65"
+    required_families:
+      - one_to_many
+      - many_to_one
+      - many_to_many
+      - dense_turning
+      - sparse_turning
+      - zero_demand
+      - zero_supply
+      - simultaneous_events
+      - full_closure
+      - flow_scales_1e-14_to_1e14
+      - strict_event_ordering_later_nonbinding
+      - strict_event_ordering_minus_65_ulp
+      - strict_event_ordering_minus_63_ulp
+      - strict_event_ordering_minus_8_ulp
+      - strict_event_ordering_minus_1_ulp
+      - strict_event_ordering_exact
+      - strict_event_ordering_plus_1_ulp
+      - strict_event_ordering_plus_8_ulp
+      - strict_event_ordering_plus_63_ulp
+      - strict_event_ordering_plus_65_ulp
+  partial_fifo_semantics:
+    random_seed: 20260826
+    frozen_cases: 300
+    frozen_input_manifest_sha256: "39368c6b00d5b995cdd06918058cc448ffb95b1dd58825613e6544528b536bb6"
+    maximum_normalized_full_fifo_difference: 5.0e-10
+    maximum_normalized_conservation_residual: 1.0e-12
+    hard_flow_constraint_violations_max: 0
+  exact_rational_partial_fifo_reference:
+    arithmetic: "python_stdlib_fractions.Fraction"
+    implementation_independence: "must not import numpy or production node solvers"
+    human_independence_claim: false
+    random_seed: 8260031
+    frozen_input_manifest_sha256: "853ac4afbc19e55823b59b50b7cde800602b5acb3e40903ab8616fb826113a12"
+    strict_event_ordering_ulp_offsets_csv: "-65,-63,-8,-1,0,1,8,63,65"
+    minimum_cases: 200
+    frozen_cases: 240
+    frozen_unique_cases: 240
+    maximum_normalized_flow_difference: 5.0e-12
+    hard_flow_constraint_violations_max: 0
+    required_families:
+      - multi_input_multi_output
+      - zero_demand
+      - zero_supply
+      - full_fifo_degeneration
+      - realized_non_diagonal_partial_blocking
+      - active_interval_overlap
+      - successive_output_saturation
+      - atomic_simultaneous_event
+      - strict_event_ordering_later_nonbinding
+      - strict_event_ordering_minus_65_ulp
+      - strict_event_ordering_minus_63_ulp
+      - strict_event_ordering_minus_8_ulp
+      - strict_event_ordering_minus_1_ulp
+      - strict_event_ordering_exact
+      - strict_event_ordering_plus_1_ulp
+      - strict_event_ordering_plus_8_ulp
+      - strict_event_ordering_plus_63_ulp
+      - strict_event_ordering_plus_65_ulp
+    published_example_policy: >-
+      Wright_2017_Example_1_Table_1_is_not_a_gold_standard_pending_external_math_review
+  signal_golden_trajectories:
+    - minimum_green_hold
+    - green_to_yellow
+    - yellow_to_all_red
+    - all_red_to_new_green
+    - incident_times_signal_composition
+    - invalid_conflict_phase_rejection
+  signal_golden_contract:
+    status: "IMPLEMENTED_STANDALONE_SOFTWARE_ONLY"
+    movement_identifier_semantics: "opaque_nonempty_string"
+    topology_binding: "BLOCKED_SEPARATE_SCOPE"
+    frozen_trajectory_count: 1
+    frozen_interval_count: 6
+    frozen_fail_closed_case_count: 8
+    duration_integer_multiple_semantics: "positive_integer_multiple_of_dt_with_2_ulp_tolerance_capped_at_0.125_step"
+    state_reachability_semantics: "elapsed_steps_must_not_exceed_step_index_and_step_zero_must_be_initial_green_without_pending_phase"
+    exact_next_state_time_grid_semantics: "time_bounds_must_exactly_equal_[(k-1)*dt,k*dt]_for_next_state_step_index_k_with_a_finite_strict_grid"
+    controlled_state_construction_semantics: "state_instances_require_a_payload_bound_internal_witness_issued_only_by_initial_state_or_step"
+    result_transition_witness_semantics: "step_results_require_a_predecessor_request_witness_and_exact_configuration_mode_phase_factor_and_next_state_match"
+    frozen_case_contract_sha256: "f0a1f87f6a038125f21b202129db07247fbbd96130e9e2f8c04fedb103884b6c"
+    conflicting_positive_capacity_events_max: 0
+  cyclic_mass_smoke_stress:
+    status: "IMPLEMENTED_SOFTWARE_ONLY"
+    campaign_role: "CYCLIC_MASS_CONSERVATION_SMOKE_STRESS_ONLY"
+    random_seed: 31415926
+    frozen_scenarios: 100
+    minimum_count: 100
+    step_count_min: 60
+    step_count_max: 90
+    dt_model_time_units: 0.2
+    duration_model_time_min: 12.0
+    duration_model_time_max: 18.0
+    duration_units: "model_time_units_not_minutes"
+    calibrated_60_to_90_minute_campaign: false
+    shock_location: "diverge_to_sink_movement_capacity"
+    shock_semantics: "schedule_and_control_factor_propagation_only_not_binding_effect"
+    minimum_active_shock_steps: 5
+    minimum_post_shock_steps: 5
+    frozen_input_manifest_sha256: "ba3bb289807c9d60bf6a21751afa824ab399bc595e48f14305d6343923fae7b3"
+    network_spec:
+      link_order_csv: "source,ab,ba,sink"
+      link_endpoints_csv: "source:null->a,ab:a->b,ba:b->a,sink:b->null"
+      fd_free_flow_speed: 1.0
+      fd_congestion_wave_speed: 0.5
+      fd_jam_density: 1.0
+      link_length: 1.0
+      link_n_cells: 4
+      node_order_csv: "a,b"
+      node_types_csv: "priority_merge,full_fifo_diverge"
+      node_incidence_csv: "a:(source+ba)->ab,b:ab->(ba+sink)"
+      merge_priorities_csv: "2.0,1.0"
+      diverge_turning_ratios_csv: "0.25,0.75"
+      dt_model_time_units: 0.2
+      shock_node_id: "b"
+      shock_movement_index: 1
+      shock_outgoing_link: "sink"
+      shock_factor_placement: "movement_capacity_factors"
+      frozen_spec_sha256: "c9ab3d91312ce17cb2848e6a707a16e281f79917415b07863c779dcd9bff690e"
+    open_mass_ledger_relative_error_max: 1.0e-3
+    software_mass_tolerance: 1.0e-12
+    hard_density_violations_max: 0
+    nonfinite_state_count_max: 0
+    nonfinite_ledger_count_max: 0
+    nonfinite_flow_count_max: 0
+    nonfinite_node_flow_count_max: 0
+  integrated_calibrated_campaign:
+    status: "BLOCKED_NOT_IMPLEMENTED"
+    minimum_count: 100
+    duration_minutes_min: 60
+    duration_minutes_max: 90
+    closed_mass_relative_error_max: 1.0e-6
+    open_mass_ledger_relative_error_max: 1.0e-3
+    shock_arrival_error_max: "one output interval or one spatial cell"
+    requires_partial_fifo_signal_cycle_in_one_network_run: true
+  mandatory_counterexamples:
+    - "full_FIFO_false_cascade_when_only_an_exclusive_turn_lane_is_blocked"
+    - "unsafe_conflicting_green_false_network_improvement"
+    - "cycle_feedback_reverses_a_DAG_or_local_conclusion"
+
+decision_rules:
+  hard_failures:
+    - any_negative_flow
+    - any_demand_excess
+    - any_supply_excess
+    - any_mass_balance_failure
+    - any_conflicting_positive_capacity_event
+    - any_silent_fallback_to_full_fifo
+  passing_supports:
+    - "T1 urban-junction software semantics"
+    - "candidate G3 technical evidence"
+  passing_does_not_support:
+    - "G3 gate passage"
+    - "GP2 gate passage"
+    - "empirical cascade existence"
+    - "causal intervention benefit"
+    - "Nature-level publication claim"
+
+required_external_signoff_before_gate_use:
+  - PHY
+  - MATH
+  - STAT
+  - PI

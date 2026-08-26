@@ -10,7 +10,7 @@ resolved:
   - "v2.1 scientific/execution/integrity audit completed"
   - "v2.2 scope, estimand, mechanism, split, DAG, gate, and novelty repositioning drafted"
   - "pipeline DAG and governance foreign keys are structurally valid; this is not a Gate pass"
-  - "T0/T1 implemented software scope has 11 PASS checks; single-commodity fixed-turning positive-priority general MxN full-FIFO is implemented, while partial-FIFO and movement phase-conflict semantics remain explicitly BLOCKED"
+  - "T0/T1 development scope has 16 required PASS checks plus 1 explicit integrated-scope BLOCKED record; standalone partial-FIFO semantics, one frozen conflict-safe signal trajectory, and cyclic mass smoke/stress are implemented without claiming their network integration"
   - "the general MxN full-FIFO solver reproduces Wright et al. (2017) Example 1 Table 2 within published rounding and is integrated into the conservative network ledger"
   - "general-node verification includes unequal-priority analytic and random differential cases, cross-scale event regressions, and analytical open-boundary flow/mass checks"
   - "a multi-node merge-trunk-diverge DAG now exercises heterogeneous links, finite storage, spillback, priorities, full-FIFO, and time-varying movement capacity"
@@ -26,7 +26,7 @@ unresolved:
   - "baseline implementations, search spaces, stopping rules, and compute budgets"
   - "data contracts, licenses, split hashes, reviewer access, and contamination clearance"
   - "unique finite-amplitude/viability joint-boundary definition and mechanism contract hash"
-  - "partial-FIFO/lane-group, cyclic networks, full SPaT/phase-conflict signals, behavior/path choice, and an executable implementation independent of the in-repository solver"
+  - "topology-bound partial-FIFO plus SPaT plus cyclic-network integration, lane-group-expanded or SUMO structural reference, calibrated counterfactual campaign, behavior/path choice, and independent-person replication"
   - "rotation of disclosed passwords, out-of-band host-key verification, project SSH keys, and remote preflight"
   - "independent accountable-owner and auditor signoffs"
 software_evidence:

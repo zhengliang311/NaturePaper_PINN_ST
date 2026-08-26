@@ -24,6 +24,37 @@ from numpy.typing import ArrayLike, NDArray
 _ABSOLUTE_TOLERANCE = 1.0e-12
 _RELATIVE_TOLERANCE = 1.0e-12
 
+def _validated_constraint_labels(
+    values: object,
+    *,
+    incoming_count: int,
+    outgoing_count: int,
+) -> tuple[str, ...]:
+    constraints = tuple(values)  # type: ignore[arg-type]
+    if any(not isinstance(label, str) for label in constraints):
+        raise ValueError("active_constraints must contain valid constraint labels")
+    if len(set(constraints)) != len(constraints):
+        raise ValueError("active_constraints must not contain duplicate labels")
+    limits = {
+        "incoming_demand": incoming_count,
+        "outgoing_supply": outgoing_count,
+    }
+    for label in constraints:
+        if not label.endswith("]"):
+            raise ValueError("active_constraints must contain valid constraint labels")
+        kind, separator, raw_index = label[:-1].partition("[")
+        if (
+            not separator
+            or kind not in limits
+            or not raw_index.isascii()
+            or not raw_index.isdecimal()
+            or raw_index != str(int(raw_index))
+        ):
+            raise ValueError("active_constraints must contain valid constraint labels")
+        if int(raw_index) >= limits[kind]:
+            raise ValueError("active_constraints contains an out-of-range label")
+    return constraints
+
 
 def _contains_boolean(values: object) -> bool:
     try:
@@ -78,9 +109,9 @@ def _turning_matrix(
 
 
 def _readonly(values: ArrayLike) -> NDArray[np.float64]:
-    result = np.array(values, dtype=np.float64, copy=True)
-    result.setflags(write=False)
-    return result
+    contiguous = np.ascontiguousarray(values, dtype=np.float64)
+    frozen = np.frombuffer(contiguous.tobytes(order="C"), dtype=np.float64)
+    return frozen.reshape(contiguous.shape)
 
 
 def _element_tolerance(
@@ -92,26 +123,96 @@ def _element_tolerance(
     return np.maximum(relative, ulps)
 
 
-def _event_time_ties(
-    candidates: NDArray[np.float64], event_time: float
-) -> NDArray[np.bool_]:
-    """Identify only constraints that attain the current event time.
+def _aggregate_tolerance(
+    left: NDArray[np.float64],
+    right: NDArray[np.float64],
+    *,
+    terms: int,
+) -> NDArray[np.float64]:
+    """Reduction-length-scaled roundoff bound with no absolute floor."""
 
-    A relative/ULP comparison has no unit-scale absolute floor, so a zero-time
-    event on one movement cannot erase an unrelated small positive demand.
+    magnitude = np.maximum(np.abs(left), np.abs(right))
+    coefficient = float(8 * (terms + 1))
+    relative = coefficient * np.finfo(np.float64).eps * magnitude
+    ulps = coefficient * np.abs(np.spacing(magnitude))
+    return np.maximum(relative, ulps)
+
+
+def _scalar_tolerance(left: float, right: float) -> float:
+    magnitude = max(abs(left), abs(right))
+    return max(
+        8.0 * abs(float(np.spacing(magnitude))),
+        8.0 * np.finfo(np.float64).eps * magnitude,
+    )
+
+
+def _represented_ratio(numerator: float, denominator: float) -> tuple[int, int]:
+    """Return the exact rational ratio of two finite binary64 values."""
+
+    numerator_integer, numerator_denominator = numerator.as_integer_ratio()
+    denominator_integer, denominator_denominator = denominator.as_integer_ratio()
+    return (
+        numerator_integer * denominator_denominator,
+        numerator_denominator * denominator_integer,
+    )
+
+
+def _minimum_ratio_event(
+    numerators: NDArray[np.float64],
+    denominators: NDArray[np.float64],
+    eligible: NDArray[np.bool_],
+) -> tuple[float, NDArray[np.bool_]]:
+    """Select exact represented-rational attainers and a safe float advance.
+
+    Comparing pre-divided float candidates can merge two distinct event times
+    that round to the same binary64 value.  Integer cross-products compare the
+    exact rational values represented by each numerator/denominator pair.
     """
 
-    ties = np.zeros(candidates.shape, dtype=np.bool_)
-    finite = np.isfinite(candidates)
-    if not np.any(finite):
-        return ties
-    finite_candidates = candidates[finite]
-    scale = np.maximum(np.abs(finite_candidates), abs(event_time))
-    relative = 64.0 * np.finfo(np.float64).eps * scale
-    ulps = 8.0 * np.abs(np.spacing(scale))
-    tolerance = np.maximum(relative, ulps)
-    ties[finite] = np.abs(finite_candidates - event_time) <= tolerance
-    return ties
+    if numerators.ndim != 1 or denominators.shape != numerators.shape:
+        raise FloatingPointError("event-ratio arrays must be one-dimensional peers")
+    if eligible.shape != numerators.shape or eligible.dtype != np.bool_:
+        raise FloatingPointError("event eligibility must be a matching boolean mask")
+    indices = np.flatnonzero(eligible)
+    if indices.size == 0:
+        raise FloatingPointError("progressive filling has no eligible event")
+    selected = int(indices[0])
+    ratios: dict[int, tuple[int, int]] = {}
+    for raw_index in indices:
+        index = int(raw_index)
+        numerator = float(numerators[index])
+        denominator = float(denominators[index])
+        if not np.isfinite(numerator) or numerator < 0.0:
+            raise FloatingPointError("event numerators must be finite and non-negative")
+        if not np.isfinite(denominator) or denominator <= 0.0:
+            raise FloatingPointError("event denominators must be finite and positive")
+        ratio = _represented_ratio(numerator, denominator)
+        ratios[index] = ratio
+        selected_ratio = ratios[selected]
+        if ratio[0] * selected_ratio[1] < selected_ratio[0] * ratio[1]:
+            selected = index
+
+    minimum_ratio = ratios[selected]
+    attainers = np.zeros(numerators.shape, dtype=np.bool_)
+    for index, ratio in ratios.items():
+        attainers[index] = (
+            ratio[0] * minimum_ratio[1] == minimum_ratio[0] * ratio[1]
+        )
+
+    event_time = float(numerators[selected]) / float(denominators[selected])
+    if not np.isfinite(event_time) or event_time < 0.0:
+        raise FloatingPointError("minimum event ratio is not finite in float64")
+    if minimum_ratio[0] > 0 and event_time == 0.0:
+        raise FloatingPointError("minimum positive event ratio underflows in float64")
+    event_ratio = _represented_ratio(event_time, 1.0)
+    if event_ratio[0] * minimum_ratio[1] > minimum_ratio[0] * event_ratio[1]:
+        event_time = float(np.nextafter(event_time, 0.0))
+        if event_time == 0.0:
+            raise FloatingPointError("safe positive event advance underflows in float64")
+        event_ratio = _represented_ratio(event_time, 1.0)
+    if event_ratio[0] * minimum_ratio[1] > minimum_ratio[0] * event_ratio[1]:
+        raise FloatingPointError("float64 event advance exceeds the exact minimum ratio")
+    return event_time, attainers
 
 
 @dataclass(frozen=True, slots=True)
@@ -146,27 +247,52 @@ class GeneralJunctionFlowResult:
             raise ValueError("incoming_flows must be finite and non-negative")
         if not np.all(np.isfinite(outgoing)) or np.any(outgoing < 0.0):
             raise ValueError("outgoing_flows must be finite and non-negative")
-        row_sums = np.sum(movement, axis=1, dtype=np.float64)
-        column_sums = np.sum(movement, axis=0, dtype=np.float64)
-        if not np.allclose(row_sums, incoming, rtol=1.0e-12, atol=1.0e-12):
+        with np.errstate(over="ignore", invalid="ignore"):
+            row_sums = np.sum(movement, axis=1, dtype=np.float64)
+            column_sums = np.sum(movement, axis=0, dtype=np.float64)
+        if not np.all(np.isfinite(row_sums)) or not np.all(np.isfinite(column_sums)):
+            raise ValueError("movement-flow aggregate sums must remain finite")
+        row_tolerance = _aggregate_tolerance(
+            row_sums,
+            incoming,
+            terms=movement.shape[1],
+        )
+        column_tolerance = _aggregate_tolerance(
+            column_sums,
+            outgoing,
+            terms=movement.shape[0],
+        )
+        if np.any(np.abs(row_sums - incoming) > row_tolerance):
             raise ValueError("incoming_flows do not equal movement-flow row sums")
-        if not np.allclose(column_sums, outgoing, rtol=1.0e-12, atol=1.0e-12):
+        if np.any(np.abs(column_sums - outgoing) > column_tolerance):
             raise ValueError("outgoing_flows do not equal movement-flow column sums")
         if isinstance(self.residual, (bool, np.bool_)):
             raise TypeError("residual must be a real scalar, not boolean")
         residual = float(self.residual)
         if not np.isfinite(residual):
             raise ValueError("residual must be finite")
+        with np.errstate(over="ignore", invalid="ignore"):
+            incoming_total = float(np.sum(incoming, dtype=np.float64))
+            outgoing_total = float(np.sum(outgoing, dtype=np.float64))
+        if not np.isfinite(incoming_total) or not np.isfinite(outgoing_total):
+            raise ValueError("aggregate node flows must remain finite")
+        expected_residual = incoming_total - outgoing_total
+        if abs(residual - expected_residual) > _scalar_tolerance(
+            residual, expected_residual
+        ):
+            raise ValueError("residual is inconsistent with aggregate node flows")
         if isinstance(self.iterations, (bool, np.bool_)) or not isinstance(
             self.iterations, (int, np.integer)
         ):
             raise TypeError("iterations must be an integer")
         iterations = int(self.iterations)
-        if iterations < 0:
-            raise ValueError("iterations must be non-negative")
-        constraints = tuple(self.active_constraints)
-        if any(not isinstance(item, str) or not item for item in constraints):
-            raise ValueError("active_constraints must contain non-empty strings")
+        if iterations < 0 or iterations > movement.shape[0] + movement.shape[1]:
+            raise ValueError("iterations is outside the solver's feasible range")
+        constraints = _validated_constraint_labels(
+            self.active_constraints,
+            incoming_count=movement.shape[0],
+            outgoing_count=movement.shape[1],
+        )
         object.__setattr__(self, "movement_flows", _readonly(movement))
         object.__setattr__(self, "incoming_flows", _readonly(incoming))
         object.__setattr__(self, "outgoing_flows", _readonly(outgoing))
@@ -219,6 +345,8 @@ def general_full_fifo_junction(
     active = demands > 0.0
     iterations = 0
     maximum_iterations = demands.size + supplies.size
+    activated_demand_constraints = ~active.copy()
+    activated_supply_constraints = supplies == 0.0
     while np.any(active):
         iterations += 1
         if iterations > maximum_iterations:
@@ -244,23 +372,23 @@ def general_full_fifo_junction(
             raise FloatingPointError("progressive filling exceeded an output supply")
         remaining_supplies = np.maximum(remaining_supplies, 0.0)
 
-        demand_times = np.full(demands.shape, np.inf, dtype=np.float64)
-        demand_times[active] = (
-            demands[active] - incoming_flows[active]
-        ) / active_rates[active]
-        supply_times = np.full(supplies.shape, np.inf, dtype=np.float64)
+        remaining_demands = np.maximum(demands - incoming_flows, 0.0)
         positive_output_rate = output_rates > 0.0
-        supply_times[positive_output_rate] = (
-            remaining_supplies[positive_output_rate]
-            / output_rates[positive_output_rate]
+        event_numerators = np.concatenate((remaining_demands, remaining_supplies))
+        event_denominators = np.concatenate((active_rates, output_rates))
+        event_eligible = np.concatenate((active, positive_output_rate))
+        event_time, event_attainers = _minimum_ratio_event(
+            event_numerators,
+            event_denominators,
+            event_eligible,
         )
-        event_time = min(float(np.min(demand_times)), float(np.min(supply_times)))
-        if not np.isfinite(event_time) or event_time < 0.0:
-            raise FloatingPointError("progressive filling produced an invalid event time")
-        demand_events = active & _event_time_ties(demand_times, event_time)
-        output_events = positive_output_rate & _event_time_ties(supply_times, event_time)
+        demand_events = active & event_attainers[: demands.size]
+        output_events = positive_output_rate & event_attainers[demands.size :]
 
-        incoming_flows[active] += active_rates[active] * event_time
+        increments = active_rates[active] * event_time
+        if not np.all(np.isfinite(increments)) or np.any(increments < 0.0):
+            raise FloatingPointError("progressive filling produced an invalid advance")
+        incoming_flows[active] += increments
         demand_tolerance = _element_tolerance(demands, incoming_flows)
         if np.any(incoming_flows > demands + demand_tolerance):
             raise FloatingPointError("progressive filling exceeded an incoming demand")
@@ -268,6 +396,8 @@ def general_full_fifo_junction(
 
         used_supplies = ratios.T @ incoming_flows
         supply_tolerance = _element_tolerance(supplies, used_supplies)
+        activated_demand_constraints |= demand_events
+        activated_supply_constraints |= output_events
         frozen_by_fifo = np.zeros(active.shape, dtype=np.bool_)
         if np.any(output_events):
             frozen_by_fifo = active & np.any(ratios[:, output_events] > 0.0, axis=1)
@@ -279,16 +409,18 @@ def general_full_fifo_junction(
         active[deactivated] = False
 
     movement_flows = incoming_flows[:, None] * ratios
+    positive_movements = (incoming_flows[:, None] > 0.0) & (ratios > 0.0)
+    if np.any(positive_movements & (movement_flows == 0.0)):
+        raise FloatingPointError("a positive general-junction movement underflows in float64")
     outgoing_flows = np.sum(movement_flows, axis=0, dtype=np.float64)
-    demand_tolerance = _element_tolerance(demands, incoming_flows)
     supply_tolerance = _element_tolerance(supplies, outgoing_flows)
     if np.any(outgoing_flows > supplies + supply_tolerance):
         raise FloatingPointError("final movement flows exceeded an output supply")
 
     active_constraints: list[str] = []
-    for index in np.flatnonzero(demands - incoming_flows <= demand_tolerance):
+    for index in np.flatnonzero(activated_demand_constraints):
         active_constraints.append(f"incoming_demand[{int(index)}]")
-    for index in np.flatnonzero(supplies - outgoing_flows <= supply_tolerance):
+    for index in np.flatnonzero(activated_supply_constraints):
         active_constraints.append(f"outgoing_supply[{int(index)}]")
     residual = float(
         np.sum(incoming_flows, dtype=np.float64)

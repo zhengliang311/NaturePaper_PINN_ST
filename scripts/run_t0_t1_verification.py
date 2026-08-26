@@ -14,18 +14,322 @@ import hashlib
 import json
 import os
 import platform
+import shutil
+import stat
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-import numpy as np
-
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = REPOSITORY_ROOT / "src"
+_IMPORT_ROOTS = (
+    REPOSITORY_ROOT / "scripts",
+    SOURCE_ROOT,
+)
+_FORBIDDEN_IMPORT_SUFFIXES = frozenset(
+    {".dll", ".pth", ".pyc", ".pyd", ".pyo", ".so"}
+)
+_SAFE_GIT_ENVIRONMENT = {
+    "GIT_CONFIG_GLOBAL": os.devnull,
+    "GIT_CONFIG_SYSTEM": os.devnull,
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+}
+
+
+def _resolve_git_executable() -> str | None:
+    candidate = shutil.which("git")
+    if candidate is None:
+        return None
+    try:
+        resolved = Path(candidate).resolve(strict=True)
+    except OSError:
+        return None
+    return str(resolved) if resolved.is_file() else None
+
+
+_GIT_EXECUTABLE = _resolve_git_executable()
+_GIT_SECURITY_ARGUMENTS = (
+    "-c",
+    "core.fsmonitor=false",
+    "-c",
+    "core.untrackedCache=false",
+)
+
+
+def _git_command(*arguments: str) -> list[str]:
+    if _GIT_EXECUTABLE is None:
+        raise FileNotFoundError("Git executable could not be resolved")
+    return [_GIT_EXECUTABLE, *_GIT_SECURITY_ARGUMENTS, *arguments]
+
+
+def _git_result_has_clean_stderr(completed: subprocess.CompletedProcess[Any]) -> bool:
+    return not completed.stderr
+
+
+def _unexpected_git_environment() -> list[str]:
+    return sorted(
+        name
+        for name, value in os.environ.items()
+        if name.startswith("GIT_")
+        and (name not in _SAFE_GIT_ENVIRONMENT or value != _SAFE_GIT_ENVIRONMENT[name])
+    )
+
+
+def _sanitized_git_environment() -> dict[str, str]:
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith("GIT_")
+    }
+    environment.update(_SAFE_GIT_ENVIRONMENT)
+    return environment
+
+
+def _run_git_bytes(*arguments: str) -> subprocess.CompletedProcess[bytes] | None:
+    try:
+        return subprocess.run(
+            _git_command(*arguments),
+            cwd=REPOSITORY_ROOT,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+            timeout=5.0,
+            env=_sanitized_git_environment(),
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
+        return None
+
+
+def _is_reparse_point(path: Path) -> bool:
+    try:
+        metadata = path.lstat()
+    except OSError:
+        return True
+    if stat.S_ISLNK(metadata.st_mode):
+        return True
+    is_junction = getattr(path, "is_junction", None)
+    if is_junction is not None and is_junction():
+        return True
+    attributes = getattr(metadata, "st_file_attributes", 0)
+    return bool(attributes & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0))
+
+
+def _workspace_import_artifact_scan() -> dict[str, Any]:
+    """Require importable workspace bytes to equal the committed source tree."""
+
+    findings: set[str] = set()
+    errors: list[str] = []
+    if _GIT_EXECUTABLE is None:
+        return {
+            "passed": False,
+            "roots": ["scripts", "src"],
+            "head_revision": None,
+            "head_tree_file_count": 0,
+            "filesystem_file_count": 0,
+            "worktree_bytes_match_head": False,
+            "forbidden_or_untracked_paths": [],
+            "errors": ["git_executable_unavailable"],
+        }
+
+    head_completed = _run_git_bytes("rev-parse", "--verify", "HEAD^{commit}")
+    head_revision: str | None = None
+    if (
+        head_completed is None
+        or head_completed.returncode != 0
+        or not _git_result_has_clean_stderr(head_completed)
+    ):
+        errors.append("git_head_unreadable")
+    else:
+        try:
+            head_revision = head_completed.stdout.strip().decode("ascii", errors="strict")
+        except UnicodeDecodeError:
+            errors.append("git_head_not_ascii")
+        if head_revision is not None and (
+            len(head_revision) not in {40, 64}
+            or any(character not in "0123456789abcdef" for character in head_revision)
+        ):
+            errors.append("git_head_invalid")
+            head_revision = None
+
+    committed: dict[str, tuple[str, str]] = {}
+    if head_revision is not None:
+        tree_completed = _run_git_bytes(
+            "ls-tree",
+            "-r",
+            "-z",
+            "--full-tree",
+            head_revision,
+            "--",
+            "scripts",
+            "src",
+        )
+        if (
+            tree_completed is None
+            or tree_completed.returncode != 0
+            or not _git_result_has_clean_stderr(tree_completed)
+        ):
+            errors.append("git_head_tree_unreadable")
+        else:
+            try:
+                for record in tree_completed.stdout.split(b"\0"):
+                    if not record:
+                        continue
+                    metadata, path_bytes = record.split(b"\t", maxsplit=1)
+                    mode_bytes, object_type, object_id_bytes = metadata.split(b" ")
+                    relative = path_bytes.decode("utf-8", errors="strict")
+                    mode = mode_bytes.decode("ascii", errors="strict")
+                    object_id = object_id_bytes.decode("ascii", errors="strict")
+                    if object_type != b"blob" or mode not in {"100644", "100755"}:
+                        findings.add(relative)
+                        continue
+                    if relative in committed:
+                        errors.append("git_head_tree_duplicate_path")
+                        continue
+                    committed[relative] = (mode, object_id)
+            except (UnicodeDecodeError, ValueError):
+                errors.append("git_head_tree_unparseable")
+
+    committed_paths = set(committed)
+
+    def on_walk_error(_: OSError) -> None:
+        errors.append("code_root_unreadable")
+
+    filesystem_file_count = 0
+    seen_files: set[str] = set()
+    for import_root in _IMPORT_ROOTS:
+        if _is_reparse_point(import_root) or not import_root.is_dir():
+            errors.append("code_root_missing_or_reparse")
+            continue
+        for current, directories, files in os.walk(
+            import_root,
+            topdown=True,
+            followlinks=False,
+            onerror=on_walk_error,
+        ):
+            current_path = Path(current)
+            retained_directories: list[str] = []
+            for name in directories:
+                candidate = current_path / name
+                relative = candidate.relative_to(REPOSITORY_ROOT).as_posix()
+                prefix = f"{relative}/"
+                if (
+                    name.casefold() == "__pycache__"
+                    or _is_reparse_point(candidate)
+                    or not any(path.startswith(prefix) for path in committed_paths)
+                ):
+                    findings.add(relative)
+                else:
+                    retained_directories.append(name)
+            directories[:] = retained_directories
+            for name in files:
+                candidate = current_path / name
+                relative = candidate.relative_to(REPOSITORY_ROOT).as_posix()
+                filesystem_file_count += 1
+                seen_files.add(relative)
+                try:
+                    metadata = candidate.stat(follow_symlinks=False)
+                except OSError:
+                    findings.add(relative)
+                    continue
+                if _is_reparse_point(candidate) or not stat.S_ISREG(metadata.st_mode):
+                    findings.add(relative)
+                    continue
+                if getattr(metadata, "st_nlink", 1) != 1:
+                    findings.add(relative)
+                    continue
+                if candidate.suffix.casefold() in _FORBIDDEN_IMPORT_SUFFIXES:
+                    findings.add(relative)
+                    continue
+                committed_entry = committed.get(relative)
+                if committed_entry is None:
+                    findings.add(relative)
+                    continue
+                _, object_id = committed_entry
+                blob_completed = _run_git_bytes("cat-file", "blob", object_id)
+                if (
+                    blob_completed is None
+                    or blob_completed.returncode != 0
+                    or not _git_result_has_clean_stderr(blob_completed)
+                ):
+                    errors.append("git_head_blob_unreadable")
+                    continue
+                try:
+                    workspace_bytes = candidate.read_bytes()
+                except OSError:
+                    findings.add(relative)
+                    continue
+                if workspace_bytes != blob_completed.stdout:
+                    findings.add(relative)
+
+    for missing in committed_paths - seen_files:
+        findings.add(missing)
+
+    if head_revision is not None:
+        final_head = _run_git_bytes("rev-parse", "--verify", "HEAD^{commit}")
+        if (
+            final_head is None
+            or final_head.returncode != 0
+            or not _git_result_has_clean_stderr(final_head)
+            or final_head.stdout.strip() != head_revision.encode("ascii")
+        ):
+            errors.append("git_head_changed_during_scan")
+    return {
+        "passed": not findings and not errors,
+        "roots": ["scripts", "src"],
+        "head_revision": head_revision,
+        "head_tree_file_count": len(committed),
+        "filesystem_file_count": filesystem_file_count,
+        "worktree_bytes_match_head": not findings and not errors,
+        "forbidden_or_untracked_paths": sorted(findings),
+        "errors": sorted(errors),
+    }
+
+
+def _python_execution_guard() -> dict[str, Any]:
+    scan = _workspace_import_artifact_scan()
+    isolated = bool(sys.flags.isolated)
+    dont_write_bytecode = bool(sys.flags.dont_write_bytecode)
+    safe_path = bool(getattr(sys.flags, "safe_path", False))
+    return {
+        "passed": isolated and dont_write_bytecode and safe_path and scan["passed"],
+        "isolated": isolated,
+        "dont_write_bytecode": dont_write_bytecode,
+        "safe_path": safe_path,
+        "import_artifact_scan": scan,
+    }
+
+
+_FORMAL_IMPORT_GUARD_REQUESTED = "--evidence-mode" in sys.argv[1:]
+_FORMAL_IMPORT_GUARD_PASSED = False
+if _FORMAL_IMPORT_GUARD_REQUESTED:
+    _early_guard = _python_execution_guard()
+    if not _early_guard["passed"]:
+        print(
+            json.dumps(
+                {
+                    "error": "formal evidence execution guard failed before imports",
+                    "guard": _early_guard,
+                    "report_written": False,
+                },
+                sort_keys=True,
+                allow_nan=False,
+            ),
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    _FORMAL_IMPORT_GUARD_PASSED = True
+
 if str(SOURCE_ROOT) not in sys.path:
     sys.path.insert(0, str(SOURCE_ROOT))
+
+import numpy as np
+import scipy
 
 from cascade_pinn.physics import (  # noqa: E402
     ClosedBoundary,
@@ -42,23 +346,55 @@ from cascade_pinn.physics import (  # noqa: E402
     priority_merge,
 )
 
-REPORT_SCHEMA_VERSION = "1.2.0"
-RUNNER_VERSION = "1.2.0"
+from cascade_pinn.verification.partial_fifo_exact import (  # noqa: E402
+    PARTIAL_FIFO_EXACT_RANDOM_SEED,
+    partial_fifo_exact_cross_validation_check,
+)
+from cascade_pinn.verification.t1_urban_junction import (  # noqa: E402
+    CYCLIC_NETWORK_RANDOM_SEED,
+    ORACLE_RANDOM_SEED,
+    PARTIAL_FIFO_RANDOM_SEED,
+    cyclic_network_check,
+    partial_fifo_check,
+    remaining_urban_junction_scope_record,
+    signal_conflict_check,
+    weighted_leximin_oracle_check,
+)
+
+
+REPORT_SCHEMA_VERSION = "1.7.0"
+RUNNER_VERSION = "1.7.0"
 DEFAULT_OUTPUT = REPOSITORY_ROOT / "reports" / "verification" / (
     "t0_t1_software_verification.json"
 )
 
 SOURCE_PATHS = (
+    "src/cascade_pinn/__init__.py",
+    "src/cascade_pinn/physics/__init__.py",
+    "src/cascade_pinn/reference/__init__.py",
+    "src/cascade_pinn/verification/__init__.py",
+    "src/cascade_pinn/verification/contract_consistency.py",
     "scripts/run_t0_t1_verification.py",
+    "scripts/build_checksums.py",
+    "scripts/verify_checksums.py",
+    "scripts/verify_t0_t1_evidence.py",
     "src/cascade_pinn/physics/fundamental_diagram.py",
     "src/cascade_pinn/physics/ctm.py",
     "src/cascade_pinn/physics/scenarios.py",
     "src/cascade_pinn/physics/junctions.py",
     "src/cascade_pinn/physics/general_junction.py",
     "src/cascade_pinn/physics/network.py",
+    "src/cascade_pinn/physics/partial_fifo.py",
+    "src/cascade_pinn/physics/signals.py",
+    "src/cascade_pinn/reference/partial_fifo_fraction.py",
+    "src/cascade_pinn/reference/weighted_leximin.py",
+    "src/cascade_pinn/verification/partial_fifo_exact.py",
+    "src/cascade_pinn/verification/source_independence.py",
+    "src/cascade_pinn/verification/t1_urban_junction.py",
     "configs/physics/base.yaml",
     "configs/physics/t1_junction.yaml",
     "configs/physics/t1_small_network.yaml",
+    "configs/physics/t1_urban_junction_contract.yaml",
 )
 
 
@@ -71,12 +407,15 @@ def _sha256(path: Path) -> str:
 
 
 def _git_provenance() -> dict[str, Any]:
-    """Return best-effort repository provenance without making it a pass criterion."""
+    """Return portable repository provenance for diagnostic and evidence modes."""
+
+    overrides = _unexpected_git_environment()
+    git_environment = _sanitized_git_environment()
 
     def run_git(*arguments: str) -> subprocess.CompletedProcess[str] | None:
         try:
             return subprocess.run(
-                ["git", *arguments],
+                _git_command(*arguments),
                 cwd=REPOSITORY_ROOT,
                 check=False,
                 capture_output=True,
@@ -84,22 +423,63 @@ def _git_provenance() -> dict[str, Any]:
                 encoding="utf-8",
                 errors="replace",
                 timeout=5.0,
+                env=git_environment,
             )
         except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
             return None
 
     revision_result = run_git("rev-parse", "HEAD")
-    status_result = run_git("status", "--porcelain=v1")
+    status_result = run_git("status", "--porcelain=v1", "--untracked-files=all")
+    git_dir_result = run_git("rev-parse", "--git-dir")
+    common_dir_result = run_git("rev-parse", "--git-common-dir")
+    symbolic_ref_result = run_git("symbolic-ref", "-q", "HEAD")
     revision = None
-    if revision_result is not None and revision_result.returncode == 0:
+    if (
+        revision_result is not None
+        and revision_result.returncode == 0
+        and _git_result_has_clean_stderr(revision_result)
+    ):
         revision = revision_result.stdout.strip() or None
     dirty = None
-    if status_result is not None and status_result.returncode == 0:
+    if (
+        status_result is not None
+        and status_result.returncode == 0
+        and _git_result_has_clean_stderr(status_result)
+    ):
         dirty = bool(status_result.stdout)
+    detached_head = None
+    if (
+        symbolic_ref_result is not None
+        and symbolic_ref_result.returncode in {0, 1}
+        and _git_result_has_clean_stderr(symbolic_ref_result)
+    ):
+        detached_head = symbolic_ref_result.returncode == 1
+    linked_worktree = None
+    if (
+        git_dir_result is not None
+        and git_dir_result.returncode == 0
+        and _git_result_has_clean_stderr(git_dir_result)
+        and common_dir_result is not None
+        and common_dir_result.returncode == 0
+        and _git_result_has_clean_stderr(common_dir_result)
+    ):
+        def resolve_git_path(raw: str) -> Path:
+            candidate = Path(raw.strip())
+            if not candidate.is_absolute():
+                candidate = REPOSITORY_ROOT / candidate
+            return candidate.resolve()
+
+        linked_worktree = resolve_git_path(
+            git_dir_result.stdout
+        ) != resolve_git_path(common_dir_result.stdout)
     return {
         "revision": revision,
+        "unsupported_git_environment_overrides": overrides,
         "working_tree_dirty": dirty,
-        "provenance_is_a_verification_criterion": False,
+        "isolated_linked_worktree": linked_worktree,
+        "detached_head": detached_head,
+        "python_execution_guard": _python_execution_guard(),
+        "provenance_is_a_numerical_check_criterion": False,
     }
 
 
@@ -109,6 +489,111 @@ def _source_hashes() -> dict[str, str | None]:
         if (REPOSITORY_ROOT / relative).is_file()
         else None
         for relative in SOURCE_PATHS
+    }
+
+
+def _evidence_preconditions(
+    git_provenance: dict[str, Any],
+    source_hashes: dict[str, str | None],
+    *,
+    required: bool,
+) -> dict[str, Any]:
+    revision = git_provenance.get("revision")
+    criteria = {
+        "git_revision_recorded": (
+            isinstance(revision, str)
+            and len(revision) >= 40
+            and all(character in "0123456789abcdef" for character in revision.lower())
+        ),
+        "git_environment_safe": (
+            isinstance(
+                git_provenance.get("unsupported_git_environment_overrides"),
+                list,
+            )
+            and not git_provenance["unsupported_git_environment_overrides"]
+        ),
+        "working_tree_status_observed": (
+            isinstance(git_provenance.get("working_tree_dirty"), bool)
+        ),
+        "working_tree_clean": git_provenance.get("working_tree_dirty") is False,
+        "isolated_linked_worktree": git_provenance.get("isolated_linked_worktree") is True,
+        "detached_head": git_provenance.get("detached_head") is True,
+        "all_declared_source_hashes_present": (
+            bool(source_hashes)
+            and all(
+                isinstance(digest, str)
+                and len(digest) == 64
+                and all(
+                    character in "0123456789abcdef" for character in digest.lower()
+                )
+                for digest in source_hashes.values()
+            )
+        ),
+        "isolated_python_execution": (
+            isinstance(git_provenance.get("python_execution_guard"), dict)
+            and git_provenance["python_execution_guard"].get("passed") is True
+            and git_provenance["python_execution_guard"].get("isolated") is True
+            and git_provenance["python_execution_guard"].get(
+                "dont_write_bytecode"
+            )
+            is True
+            and git_provenance["python_execution_guard"].get("safe_path") is True
+            and isinstance(
+                git_provenance["python_execution_guard"].get(
+                    "import_artifact_scan"
+                ),
+                dict,
+            )
+            and git_provenance["python_execution_guard"]["import_artifact_scan"].get(
+                "passed"
+            )
+            is True
+        ),
+    }
+    return {
+        "required": required,
+        "passed": all(criteria.values()),
+        "criteria": criteria,
+    }
+
+
+def _evidence_execution_snapshot(
+    pre_git: dict[str, Any],
+    pre_hashes: dict[str, str | None],
+    post_git: dict[str, Any],
+    post_hashes: dict[str, str | None],
+    *,
+    required: bool,
+) -> dict[str, Any]:
+    """Bind formal evidence to stable clean pre/post repository snapshots."""
+
+    preconditions = _evidence_preconditions(pre_git, pre_hashes, required=required)
+    postconditions = _evidence_preconditions(post_git, post_hashes, required=required)
+    criteria = {
+        **{
+            f"pre_{name}": value
+            for name, value in preconditions["criteria"].items()
+        },
+        **{
+            f"post_{name}": value
+            for name, value in postconditions["criteria"].items()
+        },
+        "git_revision_stable": (
+            isinstance(pre_git.get("revision"), str)
+            and pre_git.get("revision") == post_git.get("revision")
+        ),
+        "working_tree_remained_clean": (
+            pre_git.get("working_tree_dirty") is False
+            and post_git.get("working_tree_dirty") is False
+        ),
+        "source_hashes_stable": pre_hashes == post_hashes,
+    }
+    return {
+        "required": required,
+        "passed": all(criteria.values()),
+        "criteria": criteria,
+        "pre": {"git": pre_git, "source_sha256": pre_hashes},
+        "post": {"git": post_git, "source_sha256": post_hashes},
     }
 
 
@@ -1005,18 +1490,37 @@ def _execute_check(
 ) -> dict[str, Any]:
     try:
         payload = builder()
-        criterion_results = {
-            name: bool(value) for name, value in payload["criterion_results"].items()
+        if not isinstance(payload, dict):
+            raise TypeError("check builder must return a dictionary")
+        reserved = {
+            "check_id",
+            "required_for_implemented_scope",
+            "status",
+            "failed_criteria",
         }
+        conflicts = reserved.intersection(payload)
+        if conflicts:
+            raise ValueError(f"check payload uses reserved keys: {sorted(conflicts)!r}")
+        raw_criteria = payload.get("criterion_results")
+        if not isinstance(raw_criteria, dict) or not raw_criteria:
+            raise TypeError("criterion_results must be a non-empty dictionary")
+        criterion_results: dict[str, bool] = {}
+        for name, value in raw_criteria.items():
+            if not isinstance(name, str) or not name:
+                raise TypeError("criterion names must be non-empty strings")
+            if not isinstance(value, (bool, np.bool_)):
+                raise TypeError(f"criterion {name!r} must be boolean")
+            criterion_results[name] = bool(value)
+        payload = dict(payload)
         payload["criterion_results"] = criterion_results
         status = "PASS" if all(criterion_results.values()) else "FAIL"
         failed_criteria = [name for name, value in criterion_results.items() if not value]
         return {
+            **payload,
             "check_id": check_id,
             "required_for_implemented_scope": required,
             "status": status,
             "failed_criteria": failed_criteria,
-            **payload,
         }
     except Exception as exc:  # pragma: no cover - exercised only by unexpected defects
         return {
@@ -1273,10 +1777,14 @@ def _general_mxn_full_fifo_check() -> dict[str, Any]:
             ),
             "doi": "10.1016/j.trb.2017.09.001",
             "published_reference_is_external": True,
-            "independent_executable_reference_available": False,
+            "independent_executable_reference_available": True,
+            "independent_human_replication_available": False,
+            "executable_reference_check_id": (
+                "T1_GENERAL_MXN_WEIGHTED_LEXIMIN_ORACLE"
+            ),
             "note": (
-                "The published rounded table is an external numerical reference; "
-                "an independent executable implementation is still required."
+                "The rounded table is external, and a separately written weighted-"
+                "leximin LP path now supplies algorithmic executable cross-validation."
             ),
         },
         "configuration": {
@@ -1347,51 +1855,17 @@ def _general_mxn_full_fifo_check() -> dict[str, Any]:
     }
 
 
-def _blocked_phase_conflict_signals_record() -> dict[str, Any]:
-    return {
-        "check_id": "T1_MOVEMENT_PHASE_CONFLICT_SIGNALS",
-        "required_for_implemented_scope": False,
-        "status": "BLOCKED",
-        "requirement": "T1 movement-level phase, conflict, and intergreen signal behavior",
-        "contract_source": (
-            "configs/physics/t1_small_network.yaml#scope.implemented_nodes."
-            "general_full_fifo.movement_capacity_factors"
-        ),
-        "implemented": False,
-        "reason": (
-            "A scalar one-to-one capacity schedule does not encode movement conflicts, "
-            "phase exclusivity, amber/all-red intervals, or controller safety logic."
-        ),
-        "gate_effect": "Do not claim full SPaT or phase-conflict signal coverage.",
-        "unblock_requires": [
-            "preregistered movement-conflict graph and phase state machine",
-            "amber, all-red, lost-time, and transition semantics",
-            "independent conflict-safety, conservation, and capacity tests",
-        ],
-    }
-
-
-def _blocked_partial_fifo_record() -> dict[str, Any]:
-    return {
-        "check_id": "T1_PARTIAL_FIFO",
-        "required_for_implemented_scope": False,
-        "status": "BLOCKED",
-        "requirement": "T1 partial-FIFO/lane-group junction behavior",
-        "contract_source": "configs/physics/t1_junction.yaml#t1_scope.not_implemented.partial_fifo",
-        "implemented": False,
-        "reason": "Requires a preregistered lane-group and mutual-restriction model.",
-        "gate_effect": "Do not claim partial-FIFO or lane-group T1 coverage.",
-        "unblock_requires": [
-            "preregistered lane-group representation",
-            "preregistered mutual-restriction model",
-            "independent tests for conservation, demand, supply, and restriction semantics",
-        ],
-    }
-
-
-def build_verification_report(*, generated_at_utc: str | None = None) -> dict[str, Any]:
+def build_verification_report(
+    *,
+    generated_at_utc: str | None = None,
+    evidence_mode: bool = False,
+) -> dict[str, Any]:
     """Build a JSON-serializable report for all implemented T0/T1 contracts."""
 
+    if not isinstance(evidence_mode, bool):
+        raise TypeError("evidence_mode must be boolean")
+    pre_git_provenance = _git_provenance()
+    pre_source_hashes = _source_hashes()
     generated_at = generated_at_utc or datetime.now(timezone.utc).isoformat().replace(
         "+00:00", "Z"
     )
@@ -1409,8 +1883,24 @@ def build_verification_report(*, generated_at_utc: str | None = None) -> dict[st
             "T1_TIME_VARYING_MOVEMENT_CAPACITY", _time_varying_movement_capacity_check
         ),
         _execute_check("T1_GENERAL_MXN_FULL_FIFO", _general_mxn_full_fifo_check),
-        _blocked_partial_fifo_record(),
-        _blocked_phase_conflict_signals_record(),
+        _execute_check(
+            "T1_GENERAL_MXN_WEIGHTED_LEXIMIN_ORACLE",
+            weighted_leximin_oracle_check,
+        ),
+        _execute_check(
+            "T1_STANDALONE_PARTIAL_FIFO_SEMANTICS",
+            partial_fifo_check,
+        ),
+        _execute_check(
+            "T1_STANDALONE_PARTIAL_FIFO_EXACT_REFERENCE",
+            partial_fifo_exact_cross_validation_check,
+        ),
+        _execute_check(
+            "T1_STANDALONE_SIGNAL_STATE_MACHINE",
+            signal_conflict_check,
+        ),
+        _execute_check("T1_CYCLIC_NETWORK_MASS", cyclic_network_check),
+        remaining_urban_junction_scope_record(),
     ]
     status_counts = {
         status: sum(check["status"] == status for check in checks)
@@ -1432,9 +1922,18 @@ def build_verification_report(*, generated_at_utc: str | None = None) -> dict[st
         "status_counts": status_counts,
         "exit_code": 0 if implemented_scope_passed else 1,
     }
+    post_git_provenance = _git_provenance()
+    post_source_hashes = _source_hashes()
+    execution_snapshot = _evidence_execution_snapshot(
+        pre_git_provenance,
+        pre_source_hashes,
+        post_git_provenance,
+        post_source_hashes,
+        required=evidence_mode,
+    )
     report = {
         "schema_version": REPORT_SCHEMA_VERSION,
-        "report_id": "T0-T1-SOFTWARE-VERIFICATION-v3",
+        "report_id": "T0-T1-SOFTWARE-VERIFICATION-v7",
         "report_type": "SOFTWARE_VERIFICATION_ONLY",
         "runner_version": RUNNER_VERSION,
         "generated_at_utc": generated_at,
@@ -1463,11 +1962,29 @@ def build_verification_report(*, generated_at_utc: str | None = None) -> dict[st
             "python_version": platform.python_version(),
             "platform": platform.platform(),
             "numpy_version": np.__version__,
+            "scipy_version": scipy.__version__,
             "floating_dtype": "float64",
-            "deterministic": True,
-            "random_seed": None,
-            "git": _git_provenance(),
-            "source_sha256": _source_hashes(),
+            "determinism": {
+                "scope": "NUMERICALLY_DETERMINISTIC_UNDER_RECORDED_ENVIRONMENT",
+                "artifact_bytes_deterministic": False,
+                "random_seeds": {
+                    "T1_GENERAL_MXN_WEIGHTED_LEXIMIN_ORACLE": ORACLE_RANDOM_SEED,
+                    "T1_STANDALONE_PARTIAL_FIFO_SEMANTICS": (
+                        PARTIAL_FIFO_RANDOM_SEED
+                    ),
+                    "T1_STANDALONE_PARTIAL_FIFO_EXACT_REFERENCE": (
+                        PARTIAL_FIFO_EXACT_RANDOM_SEED
+                    ),
+                    "T1_CYCLIC_NETWORK_MASS": CYCLIC_NETWORK_RANDOM_SEED,
+                },
+            },
+            "git": pre_git_provenance,
+            "source_sha256": pre_source_hashes,
+            "evidence_preconditions": {
+                key: execution_snapshot[key]
+                for key in ("required", "passed", "criteria")
+            },
+            "execution_snapshot": execution_snapshot,
         },
         "coverage": {
             "t0": [
@@ -1484,16 +2001,25 @@ def build_verification_report(*, generated_at_utc: str | None = None) -> dict[st
                 "finite_storage_spillback",
                 "deterministic_time_varying_movement_capacity_factor",
                 "single_commodity_fixed_turning_positive_priority_general_mxn_full_fifo",
+                "weighted_leximin_algorithmic_executable_oracle",
+                "mutual_restriction_partial_fifo_standalone_node",
+                "exact_rational_partial_fifo_executable_reference",
+                "conflict_safe_green_yellow_all_red_state_machine",
+                "synchronous_directed_cycle_mass_conservation",
             ],
             "t1_not_implemented": {
-                "partial_fifo": {
+                "partial_fifo_network_integration": {
                     "status": "BLOCKED",
                     "claim_allowed": False,
                 },
-                "movement_phase_conflict_signals": {
+                "movement_signal_network_integration": {
                     "status": "BLOCKED",
                     "claim_allowed": False,
-                }
+                },
+                "calibrated_integrated_falsification_campaign": {
+                    "status": "BLOCKED",
+                    "claim_allowed": False,
+                },
             },
         },
         "checks": checks,
@@ -1505,26 +2031,132 @@ def build_verification_report(*, generated_at_utc: str | None = None) -> dict[st
 
 
 def write_report(report: dict[str, Any], destination: Path) -> None:
-    destination = destination.resolve()
+    destination = Path(os.path.abspath(os.fspath(destination)))
+    if destination.is_symlink():
+        raise ValueError("report destination must not be a symbolic link")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    temporary = destination.with_name(f".{destination.name}.{os.getpid()}.tmp")
+    resolved_parent = destination.parent.resolve(strict=True)
+    destination = resolved_parent / destination.name
+    if destination.exists() and not destination.is_file():
+        raise ValueError("report destination must be a regular file")
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=f".{destination.name}.",
+        suffix=".tmp",
+        dir=resolved_parent,
+    )
+    temporary = Path(temporary_name)
     try:
         serialized = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-        with temporary.open("w", encoding="utf-8", newline="\n") as handle:
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(serialized)
             handle.flush()
-            # Persist file contents before the atomic replacement.  Directory
-            # fsync is not portable to the supported Windows runtime.
             os.fsync(handle.fileno())
         os.replace(temporary, destination)
+    except BaseException:
+        try:
+            os.close(descriptor)
+        except OSError:
+            pass
+        raise
     finally:
         if temporary.exists():
             temporary.unlink()
 
 
+def _evidence_output_destination(output: Path) -> Path:
+    if str(output) == "-":
+        raise ValueError("formal evidence output must be an external regular file")
+    lexical = Path(os.path.abspath(os.fspath(output)))
+    if lexical.is_symlink():
+        raise ValueError("formal evidence output must not be a symbolic link")
+    if lexical.exists():
+        raise ValueError("formal evidence output must not already exist")
+    resolved = lexical.resolve(strict=False)
+    repository = REPOSITORY_ROOT.resolve(strict=True)
+    try:
+        resolved.relative_to(repository)
+    except ValueError:
+        return lexical
+    raise ValueError("formal evidence output must be outside the repository")
+
+
+def _publish_formal_report(
+    report: dict[str, Any],
+    destination: Path,
+) -> dict[str, Any]:
+    """Publish only after the final source/Git snapshot remains valid."""
+
+    destination = Path(os.path.abspath(os.fspath(destination)))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    resolved_parent = destination.parent.resolve(strict=True)
+    destination = resolved_parent / destination.name
+    if destination.exists():
+        raise ValueError("formal evidence output must not already exist")
+    descriptor, pending_name = tempfile.mkstemp(
+        prefix=f".{destination.name}.",
+        suffix=".formal-pending",
+        dir=resolved_parent,
+    )
+    pending = Path(pending_name)
+    os.close(descriptor)
+    linked_destination = False
+    try:
+        write_report(report, pending)
+        recorded_post = report["provenance"]["execution_snapshot"]["post"]
+        final_git = _git_provenance()
+        final_hashes = _source_hashes()
+        final_snapshot = _evidence_execution_snapshot(
+            recorded_post["git"],
+            recorded_post["source_sha256"],
+            final_git,
+            final_hashes,
+            required=True,
+        )
+        if not final_snapshot["passed"]:
+            return final_snapshot
+        if destination.exists():
+            raise ValueError("formal evidence output appeared before publication")
+        try:
+            # A same-directory hard link is an atomic create-if-absent operation
+            # on the supported filesystems.  Unlike os.replace(), it cannot
+            # overwrite a path that appears between validation and publication.
+            os.link(pending, destination, follow_symlinks=False)
+            linked_destination = True
+        except FileExistsError as exc:
+            raise ValueError(
+                "formal evidence output appeared before publication"
+            ) from exc
+        try:
+            pending.unlink()
+        except OSError as exc:
+            try:
+                destination.unlink()
+                linked_destination = False
+            except OSError as rollback_exc:
+                raise OSError(
+                    "formal evidence pending-link cleanup and publication "
+                    "rollback both failed"
+                ) from rollback_exc
+            raise OSError(
+                "formal evidence pending-link cleanup failed; publication rolled back"
+            ) from exc
+        linked_destination = False
+        return final_snapshot
+    finally:
+        try:
+            pending.unlink(missing_ok=True)
+        except OSError:
+            if linked_destination:
+                try:
+                    destination.unlink(missing_ok=True)
+                except OSError:
+                    pass
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Run deterministic T0/T1 software checks and emit JSON."
+        description="Run deterministic T0/T1 software checks and emit JSON.",
+        allow_abbrev=False,
     )
     parser.add_argument(
         "--output",
@@ -1532,27 +2164,136 @@ def _parser() -> argparse.ArgumentParser:
         default=DEFAULT_OUTPUT,
         help="JSON report path, or '-' to write the complete report to stdout.",
     )
+    parser.add_argument(
+        "--evidence-mode",
+        action="store_true",
+        help=(
+            "require stable clean pre/post source snapshots in an isolated linked "
+            "Git worktree before writing a formal evidence artifact outside it"
+        ),
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    report = build_verification_report()
-    exit_code = int(report["summary"]["exit_code"])
-    if str(args.output) == "-":
-        print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
-    else:
-        write_report(report, args.output)
+    if args.evidence_mode and not _FORMAL_IMPORT_GUARD_PASSED:
         print(
             json.dumps(
                 {
-                    "output": str(args.output.resolve()),
+                    "error": (
+                        "formal evidence mode must be requested exactly on the "
+                        "isolated process command line before module imports"
+                    ),
+                    "report_written": False,
+                },
+                sort_keys=True,
+                allow_nan=False,
+            ),
+            file=sys.stderr,
+        )
+        return 2
+    if args.evidence_mode:
+        try:
+            evidence_destination = _evidence_output_destination(args.output)
+        except (OSError, ValueError) as exc:
+            print(
+                json.dumps(
+                    {
+                        "error": str(exc),
+                        "report_written": False,
+                    },
+                    sort_keys=True,
+                    allow_nan=False,
+                ),
+                file=sys.stderr,
+            )
+            return 2
+    else:
+        evidence_destination = args.output
+    report = build_verification_report(evidence_mode=args.evidence_mode)
+    preconditions = report["provenance"]["evidence_preconditions"]
+    if args.evidence_mode and not preconditions["passed"]:
+        print(
+            json.dumps(
+                {
+                    "error": "formal evidence preconditions failed",
+                    "criteria": preconditions["criteria"],
+                    "report_written": False,
+                },
+                allow_nan=False,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    exit_code = int(report["summary"]["exit_code"])
+    if args.evidence_mode and exit_code != 0:
+        print(
+            json.dumps(
+                {
+                    "error": "implemented verification scope failed",
+                    "report_written": False,
+                },
+                sort_keys=True,
+                allow_nan=False,
+            ),
+            file=sys.stderr,
+        )
+        return exit_code
+    if str(evidence_destination) == "-":
+        print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
+    else:
+        if args.evidence_mode:
+            try:
+                final_snapshot = _publish_formal_report(
+                    report,
+                    Path(evidence_destination),
+                )
+            except Exception as exc:
+                print(
+                    json.dumps(
+                        {
+                            "error": (
+                                "formal evidence finalization failed "
+                                f"({type(exc).__name__})"
+                            ),
+                            "report_written": False,
+                        },
+                        sort_keys=True,
+                        allow_nan=False,
+                    ),
+                    file=sys.stderr,
+                )
+                return 1
+            if not final_snapshot["passed"]:
+                print(
+                    json.dumps(
+                        {
+                            "error": (
+                                "formal evidence state changed before report publication"
+                            ),
+                            "criteria": final_snapshot["criteria"],
+                            "report_written": False,
+                        },
+                        sort_keys=True,
+                        allow_nan=False,
+                    ),
+                    file=sys.stderr,
+                )
+                return 1
+        else:
+            write_report(report, evidence_destination)
+        print(
+            json.dumps(
+                {
+                    "output": str(Path(evidence_destination).resolve()),
                     "verification_status": report["summary"]["verification_status"],
                     "implemented_scope_passed": report["summary"][
                         "implemented_scope_passed"
                     ],
                     "status_counts": report["summary"]["status_counts"],
                     "gate_decision": report["gate_mapping"]["gate_decision"],
+                    "evidence_mode": args.evidence_mode,
                     "exit_code": exit_code,
                 },
                 ensure_ascii=False,

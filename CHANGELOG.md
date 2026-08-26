@@ -18,10 +18,60 @@
 - 增加不读取凭据的远程只读 preflight 与 fail-closed 资源检查，为服务器实验冻结做准备。
 - 实现拓扑感知、严格配对且带自哈希 manifest 的局部供给损失与负对照生成器。
 - 实现小型 DAG 多链路 CTM、时变 movement capacity、有限存储回溢和全网质量账本；
-  单商品、固定转向、正优先级的一般 M×N full-FIFO 已实现，并复现 Wright et al. (2017) 的 4×4 公开算例；部分 FIFO、车道组、环状网络与完整信号相位/冲突模型仍显式阻断。
+  单商品、固定转向、正优先级的一般 M×N full-FIFO 已实现，并复现 Wright et al. (2017) 的 4×4 公开算例。
+- 增加与生产渐进填充不同的加权 leximin/HiGHS 可执行路径，完成 1,000 个冻结状态交叉验证；
+  冻结 manifest 为
+  `75ac32d935d3c58b487d2902287d19e8fe1ba42511bb83493d92e5b7d2cafce5`，最新开发态
+  最大归一化差异为 `1.513397740373464e-08`（trial 991），oracle primal residual 为
+  `2.220446049250313e-16`，生产守恒 residual 为 `6.055260824536048e-16`。该路径只称
+  direct-dependency-guarded executable comparison，不冒充独立人员复现。
+- 将 general/partial FIFO 事件排序改为 binary64 表示值的精确有理交叉乘法；冻结
+  `-65/-63/-8/-1/0/+1/+8/+63/+65` ULP 分支、真实并发和一个量级为一的假并发/
+  假阻塞反例，禁止对不连续 active set 使用对称时间容差。
+- 实现 standalone 互限区间 partial-FIFO、一个冻结配置的冲突安全
+  GREEN–YELLOW–ALL_RED golden trajectory 与 8 个 fail-closed 状态/时间/结果完整性案例；
+  signal 合同 digest 为
+  `f0a1f87f6a038125f21b202129db07247fbbd96130e9e2f8c04fedb103884b6c`。
+- 增加 240/240 唯一、固定种子的精确有理数 partial-FIFO 交叉验证案例，覆盖区间重叠、
+  连续饱和、原子并发事件、零需求/供给和 full-FIFO 退化；精确 reference manifest 为
+  `853ac4afbc19e55823b59b50b7cde800602b5acb3e40903ab8616fb826113a12`，该路径不冒充
+  独立人员复现。
+- 加固同步环状 CTM smoke/stress：冻结 network spec
+  `c9ab3d91312ce17cb2848e6a707a16e281f79917415b07863c779dcd9bff690e` 与 100 场
+  manifest `ba3bb289807c9d60bf6a21751afa824ab399bc595e48f14305d6343923fae7b3`；
+  100/100 场分别验证 cycle、topology fingerprint、目标正支撑和精确 factor 传播。反馈
+  movement 正流仅作描述，不作因果判据；当前误差上限为 relative ledger
+  `2.32885764384602e-15`、absolute step `3.712308238590367e-16`。
+- 当前循环实验仍仅为 60–90 步、12–18 模型时间单位的 smoke/stress。统一网络接入、
+  100 场校准 60–90 分钟反证战役、方向反转、行为改道及真实信控仍显式阻断。
+- 将 Wright et al. (2017) Example 1 Table 1 的算术与 full-FIFO 内部矛盾登记为
+  待外部数学复核的内部复现发现，不将论文表格盲目用作数值金标准。
 - 实现四时钟 issue-time 观测快照、修订历史完整性校验、任务信息隔离与缺失/延迟审计。
 - 实现可冻结的经验/有限集合 CRPS 与 Brier score 基元，并保留逐分量、权重和有效掩码审计。
 - 增加独立运营端点试标协议；阈值只能依据构念、可靠性与数据可得性选择，禁止按模型效果选择。
 - 强化 P0 fail-closed 校验、远程安全、公共数据适配、风险登记和软件证据与科学 Gate 的分离。
+- 将 T0/T1 软件证据升级为 v7（schema/runner `1.7.0`）双提交机器约束：source commit
+  必须不含报告与清单，正式 runner 必须从该提交的 detached linked worktree 以
+  `python -I -B -X utf8 ... --evidence-mode` 运行；外部同目录 pending 文件通过 atomic
+  create-if-absent hard link 发布，禁止覆盖竞态，清理失败则回滚。
+- 冻结 16 个有序必需 `PASS` 检查与 1 个 integrated-scope `BLOCKED` 检查；严格拒绝
+  重复 JSON key、非有限数、伪造 criteria/summary 和 provenance-only 报告。
+- index 阶段以 `HEAD` 为 source revision，要求报告与清单恰为两个 mode-`100644`
+  staged additions；committed 阶段直接解析 raw commit，要求唯一父提交为 source revision，
+  且 evidence commit 只新增这两个文件。
+- 将 checksum manifest 绑定到 HEAD、完整 index/HEAD 元数据快照 SHA256 与 manifest blob OID；
+  从 source revision blob 加载 checksum verifier，并增加未 stage、旧 HEAD、mode/对象漂移、
+  Git 环境重定向、replace/graft 与提交后脏工作树负测。
+- 从 source commit blob 私有物化声明源码，以 `-I -B -X utf8` 重放并对确定性字段进行
+  类型敏感 canonical JSON 比较；provenance 使用精确键集合，环境与 determinism 稳定子集
+  必须与 replay 一致，`generated_at_utc` 和 snapshot 特有字段不声称逐字节可复现。
+- nominal success 的 Git 检查或 runner replay 只要产生 stderr 即 fail closed。
+- 将 oracle 独立性措辞收窄为双向静态直接依赖守卫，并绑定实际运行 callable 的源码位置；
+  仍明确不构成独立人员复现或 Gate 签字。
+- 加固 T0/T1 数值结果契约：duration 使用 2 ULP 且上限 `0.125` step 的 bounded 判定，
+  时间网格必须 finite 且严格递增；状态、流量、结果 shape/horizon、transition witness 与
+  逐步/累计质量 ledger 必须有限、自洽并以只读对象返回。
+- 同一 source commit 内的冻结注册表与 digest 仅是版本控制审计锚点，不是外部预注册。
+  本 changelog 不表示正式 v7 证据已生成或研究已达到 Nature/现实世界验证水平。
 
 原始 v2.1 文件保留不变，供审计和变更追踪。

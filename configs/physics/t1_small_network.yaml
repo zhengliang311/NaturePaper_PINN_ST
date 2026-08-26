@@ -1,10 +1,11 @@
-schema_version: "1.1"
+schema_version: "1.2"
 artifact_role: software_verification_contract
 scientific_evidence_status: NOT_SCIENTIFIC_EVIDENCE
-model: synchronous_godunov_ctm_small_dag
+model: synchronous_godunov_ctm_small_network
 
 scope:
-  topology: directed_acyclic_network
+  topology: [directed_acyclic_network, directed_cyclic_network]
+  cyclic_update: same_pre_step_state_without_hidden_fixed_point_iteration
   links:
     discretization: uniform_multicell_per_link
     minimum_cells: 2
@@ -33,12 +34,20 @@ scope:
       priorities_strictly_positive: true
       allocation: simultaneous_progressive_filling
       movement_capacity_factors: NOT_IMPLEMENTED_REQUIRES_PHASE_CONFLICT_MODEL
+  standalone_urban_junction_semantics:
+    weighted_leximin_oracle: ALGORITHMICALLY_SEPARATE_EXECUTABLE_REFERENCE
+    mutual_restriction_partial_fifo: IMPLEMENTED_NOT_NETWORK_INTEGRATED
+    conflict_safe_signal_state_machine: IMPLEMENTED_NOT_NETWORK_INTEGRATED
   explicitly_rejected:
-    partial_fifo:
+    partial_fifo_network_node:
       status: NOT_IMPLEMENTED_FAIL_CLOSED
-      reason: requires_preregistered_lane_groups_and_mutual_restrictions
-    cyclic_network:
-      status: OUTSIDE_T1_SMALL_DAG_SCOPE
+      reason: standalone_mutual_restriction_solver_not_yet_connected_to_network
+    general_mxn_movement_signal_factors:
+      status: NOT_IMPLEMENTED_FAIL_CLOSED
+      reason: standalone_conflict_state_machine_not_yet_connected_to_general_node
+    integrated_urban_junction_falsification:
+      status: BLOCKED
+      reason: requires_partial_fifo_signal_cycle_in_one_calibrated_campaign
 
 movement_capacity:
   factor_domain: [0.0, 1.0]
@@ -96,6 +105,12 @@ verification_cases:
   - illegal_topology_rejection
   - cfl_and_runtime_contract_rejection
   - fixed_seed_property_loop
+  - weighted_leximin_1000_state_algorithmic_cross_validation
+  - mutual_restriction_partial_fifo_300_state_full_fifo_degeneration
+  - partial_fifo_240_case_exact_fraction_cross_validation
+  - exclusive_turn_full_fifo_false_blocking_counterexample
+  - conflict_safe_green_yellow_all_red_golden_trajectory
+  - directed_cycle_100_scenario_mass_stress
 
 gate_interpretation:
   passing_tests_supports: T1_reference_software_correctness_only

@@ -1,10 +1,26 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
-from cascade_pinn.physics.general_junction import general_full_fifo_junction
+from cascade_pinn.physics.general_junction import (
+    GeneralJunctionFlowResult,
+    general_full_fifo_junction,
+)
 from cascade_pinn.physics.junctions import full_fifo_diverge, priority_merge
+
+
+_EVENT_ULP_OFFSETS = (-65, -63, -8, -1, 0, 1, 8, 63, 65)
+
+
+def _at_ulp_offset(value: float, offset: int) -> float:
+    result = float(value)
+    direction = np.inf if offset > 0 else -np.inf
+    for _ in range(abs(offset)):
+        result = float(np.nextafter(result, direction))
+    return result
 
 
 def test_published_four_by_four_full_fifo_reference_table() -> None:
@@ -176,6 +192,57 @@ def test_tiny_turning_fraction_is_not_marked_saturated_before_its_event() -> Non
     assert result.outgoing_flows[1] == pytest.approx(1.0e-14, rel=1.0e-13)
 
 
+@pytest.mark.parametrize("supply_offset", _EVENT_ULP_OFFSETS)
+def test_exact_ratio_ordering_preserves_only_true_atomic_events(
+    supply_offset: int,
+) -> None:
+    demands = np.array([0.9, 0.9, *([10.0] * 8)])
+    ratios = np.zeros((10, 2), dtype=np.float64)
+    ratios[:2, 0] = 1.0
+    ratios[2:, 1] = 1.0
+    priorities = np.ones(10, dtype=np.float64)
+    supplies = np.array([_at_ulp_offset(1.8, supply_offset), 100.0])
+
+    # At offset zero, 0.9/0.1 and 1.8/0.2 are the same exact represented
+    # rational even though their numerator/denominator pairs differ.  At +1
+    # ULP, ordinary binary64 division still rounds both candidates to 9.0,
+    # despite the receiving event being strictly later.
+    if supply_offset == 1:
+        assert demands[0] / 0.1 == supplies[0] / 0.2 == 9.0
+
+    result = general_full_fifo_junction(demands, ratios, priorities, supplies)
+
+    labels = set(result.active_constraints)
+    demand_labels = {"incoming_demand[0]", "incoming_demand[1]"}
+    supply_label = "outgoing_supply[0]"
+    if supply_offset < 0:
+        assert labels.isdisjoint(demand_labels)
+        assert supply_label in labels
+    elif supply_offset == 0:
+        assert demand_labels <= labels
+        assert supply_label in labels
+    else:
+        assert demand_labels <= labels
+        assert supply_label not in labels
+    assert result.outgoing_flows[0] <= supplies[0]
+
+
+def test_strictly_later_receiving_event_cannot_trigger_full_fifo() -> None:
+    demands = np.array([1.0, 1.0])
+    ratios = np.array([[1.0, 0.0], [1.0e-15, 1.0 - 1.0e-15]])
+    priorities = np.array([1.0, 1.0e-8])
+    supplies = np.array([
+        (1.0 + 1.0e-23) * (1.0 + 1.0e-14),
+        10.0,
+    ])
+
+    result = general_full_fifo_junction(demands, ratios, priorities, supplies)
+
+    expected = demands[:, None] * ratios
+    np.testing.assert_allclose(result.movement_flows, expected, rtol=4.0e-15, atol=0.0)
+    assert result.outgoing_flows[0] < supplies[0]
+    assert "outgoing_supply[0]" not in result.active_constraints
+
 def test_inactive_extreme_priority_does_not_rescale_the_active_problem() -> None:
     result = general_full_fifo_junction(
         incoming_demands=[0.0, 1.0e20],
@@ -307,3 +374,85 @@ def test_results_are_immutable() -> None:
     )
     with pytest.raises(ValueError, match="read-only"):
         result.movement_flows[0, 0] = 99.0
+    with pytest.raises(ValueError):
+        result.movement_flows.setflags(write=True)
+
+def test_result_rejects_small_scale_aggregate_mismatch() -> None:
+    result = general_full_fifo_junction(
+        [1.0e-14],
+        [[0.5, 0.5]],
+        [1.0],
+        [1.0, 1.0],
+    )
+    forged_incoming = np.array(result.incoming_flows, copy=True)
+    forged_incoming[0] += 1.0e-13
+
+    with pytest.raises(ValueError, match="row sums"):
+        replace(result, incoming_flows=forged_incoming)
+
+
+def test_result_rejects_residual_inconsistent_with_aggregate_flows() -> None:
+    result = general_full_fifo_junction(
+        [1.0e-14],
+        [[1.0]],
+        [1.0],
+        [1.0],
+    )
+
+    with pytest.raises(ValueError, match="residual.*inconsistent"):
+        replace(result, residual=1.0e-13)
+
+def test_general_result_rejects_nonfinite_aggregate_sums() -> None:
+    with pytest.raises(ValueError, match="aggregate sums.*finite"):
+        GeneralJunctionFlowResult(
+            movement_flows=np.array([[1.0e308], [1.0e308]]),
+            incoming_flows=np.array([1.0e308, 1.0e308]),
+            outgoing_flows=np.array([1.0e308]),
+            residual=0.0,
+            active_constraints=(),
+            iterations=0,
+        )
+
+def test_general_result_rejects_sub_absolute_floor_row_forgery() -> None:
+    incoming = _at_ulp_offset(1.0, 18)
+    with pytest.raises(ValueError, match="row sums"):
+        GeneralJunctionFlowResult(
+            movement_flows=np.array([[1.0]]),
+            incoming_flows=np.array([incoming]),
+            outgoing_flows=np.array([1.0]),
+            residual=incoming - 1.0,
+            active_constraints=(),
+            iterations=0,
+        )
+
+def test_general_solver_fails_closed_when_positive_turning_flow_underflows() -> None:
+    with pytest.raises(
+        FloatingPointError,
+        match="positive general-junction movement underflows",
+    ):
+        general_full_fifo_junction(
+            incoming_demands=[1.0e-300],
+            turning_ratios=[[1.0e-100, 1.0]],
+            priorities=[1.0],
+            outgoing_supplies=[1.0, 1.0],
+        )
+
+def test_general_result_rejects_impossible_metadata() -> None:
+    result = general_full_fifo_junction([1.0], [[1.0]], [1.0], [1.0])
+
+    for changes, message in (
+        ({"active_constraints": ("unknown[0]",)}, "valid constraint labels"),
+        ({"active_constraints": ("incoming_demand[1]",)}, "out-of-range"),
+        (
+            {
+                "active_constraints": (
+                    "incoming_demand[0]",
+                    "incoming_demand[0]",
+                )
+            },
+            "duplicate",
+        ),
+        ({"iterations": 3}, "feasible range"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            replace(result, **changes)

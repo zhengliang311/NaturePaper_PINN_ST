@@ -2,13 +2,14 @@ schema_version: "2.2.0"
 document_id: "COMPUTE-INVENTORY-v2.2"
 status: "DRAFT"
 credential_policy: "Credentials, usernames, private keys, and tokens must never be stored in this repository."
+endpoint_policy: "Resolvable hostnames are supplied out of band through per-resource environment variables and are never stored in Git."
 probe:
   checked_at: "2026-08-25"
   method: "unauthenticated TCP Test-NetConnection and non-accepting SSH handshake"
   interpretation: "Port reachability does not prove host identity, authorization, software, scheduler, or hardware."
 resources:
   - alias: "traffic_gpu1"
-    host: "tf290q6n.zjz-service.cn"
+    host_env: "TRAFFIC_GPU1_HOST"
     port: 22916
     status: "PORT_REACHABLE_AUTH_UNVERIFIED"
     tcp_reachable: true
@@ -17,7 +18,7 @@ resources:
     authentication_verified: false
     hardware_verified: false
   - alias: "traffic_gpu2"
-    host: "tf290q6n.zjz-service.cn"
+    host_env: "TRAFFIC_GPU2_HOST"
     port: 23035
     status: "PORT_REACHABLE_AUTH_UNVERIFIED"
     tcp_reachable: true
@@ -26,7 +27,7 @@ resources:
     authentication_verified: false
     hardware_verified: false
   - alias: "traffic_cpu1"
-    host: "tf290q6n.zjz-service.cn"
+    host_env: "TRAFFIC_CPU1_HOST"
     port: 22945
     status: "PORT_REACHABLE_AUTH_UNVERIFIED"
     tcp_reachable: true
@@ -35,7 +36,7 @@ resources:
     authentication_verified: false
     hardware_verified: false
   - alias: "traffic_cpu2"
-    host: "tf290q6n.zjz-service.cn"
+    host_env: "TRAFFIC_CPU2_HOST"
     port: 23565
     status: "PORT_REACHABLE_AUTH_UNVERIFIED"
     tcp_reachable: true

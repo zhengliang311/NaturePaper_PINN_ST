@@ -1,11 +1,19 @@
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
-from scripts.run_t0_t1_verification import build_verification_report
+import scripts.run_t0_t1_verification as runner_module
+import cascade_pinn.verification.t1_urban_junction as urban_verification
+from scripts.run_t0_t1_verification import (
+    _evidence_execution_snapshot,
+    _evidence_preconditions,
+    _execute_check,
+    build_verification_report,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,39 +43,46 @@ def test_report_covers_required_t0_t1_contracts(report: dict) -> None:
         "T1_FINITE_STORAGE_SPILLBACK",
         "T1_TIME_VARYING_MOVEMENT_CAPACITY",
         "T1_GENERAL_MXN_FULL_FIFO",
-        "T1_PARTIAL_FIFO",
-        "T1_MOVEMENT_PHASE_CONFLICT_SIGNALS",
+        "T1_GENERAL_MXN_WEIGHTED_LEXIMIN_ORACLE",
+        "T1_STANDALONE_PARTIAL_FIFO_SEMANTICS",
+        "T1_STANDALONE_PARTIAL_FIFO_EXACT_REFERENCE",
+        "T1_STANDALONE_SIGNAL_STATE_MACHINE",
+        "T1_CYCLIC_NETWORK_MASS",
+        "T1_URBAN_JUNCTION_INTEGRATED_FALSIFICATION",
     }
     required = [check for check in checks.values() if check["required_for_implemented_scope"]]
-    assert len(required) == 11
+    assert len(required) == 16
     assert all(check["status"] == "PASS" for check in required)
     assert report["summary"]["implemented_scope_passed"] is True
     assert report["summary"]["verification_status"] == "PASSED_WITH_BLOCKED_SCOPE"
     assert report["summary"]["exit_code"] == 0
 
 
-def test_unsupported_junction_scopes_are_blocked_and_cannot_be_claimed(report: dict) -> None:
-    partial = checks_by_id(report)["T1_PARTIAL_FIFO"]
-    assert partial["status"] == "BLOCKED"
-    assert partial["implemented"] is False
-    assert partial["required_for_implemented_scope"] is False
-    assert "Do not claim" in partial["gate_effect"]
-    assert report["coverage"]["t1_not_implemented"]["partial_fifo"] == {
-        "status": "BLOCKED",
-        "claim_allowed": False,
-    }
-    signals = checks_by_id(report)["T1_MOVEMENT_PHASE_CONFLICT_SIGNALS"]
-    assert signals["status"] == "BLOCKED"
-    assert signals["implemented"] is False
-    assert signals["required_for_implemented_scope"] is False
-    assert "Do not claim" in signals["gate_effect"]
+def test_standalone_urban_semantics_pass_but_integration_remains_blocked(
+    report: dict,
+) -> None:
+    partial = checks_by_id(report)["T1_STANDALONE_PARTIAL_FIFO_SEMANTICS"]
+    assert partial["status"] == "PASS"
+    assert partial["implemented"] is True
+    assert partial["required_for_implemented_scope"] is True
+    assert partial["network_integration"] == "BLOCKED_SEPARATE_SCOPE"
+    signals = checks_by_id(report)["T1_STANDALONE_SIGNAL_STATE_MACHINE"]
+    assert signals["status"] == "PASS"
+    assert signals["implemented"] is True
+    assert signals["required_for_implemented_scope"] is True
+    assert signals["network_control_integration"] == "BLOCKED_SEPARATE_SCOPE"
+    blocked = checks_by_id(report)["T1_URBAN_JUNCTION_INTEGRATED_FALSIFICATION"]
+    assert blocked["status"] == "BLOCKED"
+    assert blocked["implemented"] is False
+    assert blocked["required_for_implemented_scope"] is False
+    assert "Do not claim" in blocked["gate_effect"]
     assert report["coverage"]["t1_not_implemented"][
-        "movement_phase_conflict_signals"
+        "calibrated_integrated_falsification_campaign"
     ] == {
         "status": "BLOCKED",
         "claim_allowed": False,
     }
-    assert report["summary"]["status_counts"]["BLOCKED"] == 2
+    assert report["summary"]["status_counts"]["BLOCKED"] == 1
 
 
 def test_report_is_only_software_verification_not_paper_evidence(report: dict) -> None:
@@ -92,7 +107,214 @@ def test_provenance_uses_portable_relative_paths(report: dict) -> None:
         "src/cascade_pinn/physics/general_junction.py"
         in report["provenance"]["source_sha256"]
     )
-    assert all(not Path(path).is_absolute() for path in report["provenance"]["source_sha256"])
+    assert (
+        "src/cascade_pinn/reference/weighted_leximin.py"
+        in report["provenance"]["source_sha256"]
+    )
+    assert (
+        "configs/physics/t1_urban_junction_contract.yaml"
+        in report["provenance"]["source_sha256"]
+    )
+    assert (
+        "src/cascade_pinn/reference/partial_fifo_fraction.py"
+        in report["provenance"]["source_sha256"]
+    )
+    assert (
+        "src/cascade_pinn/verification/partial_fifo_exact.py"
+        in report["provenance"]["source_sha256"]
+    )
+    assert (
+        "src/cascade_pinn/verification/source_independence.py"
+        in report["provenance"]["source_sha256"]
+    )
+    assert all(
+        not Path(path).is_absolute()
+        for path in report["provenance"]["source_sha256"]
+    )
+    snapshot = report["provenance"]["execution_snapshot"]
+    assert snapshot["pre"]["source_sha256"] == report["provenance"][
+        "source_sha256"
+    ]
+    assert snapshot["criteria"]["source_hashes_stable"] is True
+
+
+def test_default_report_does_not_claim_formal_evidence_mode(report: dict) -> None:
+    preconditions = report["provenance"]["evidence_preconditions"]
+    assert preconditions["required"] is False
+    assert isinstance(preconditions["passed"], bool)
+    assert preconditions["passed"] is False
+    determinism = report["provenance"]["determinism"]
+    assert determinism["scope"] == (
+        "NUMERICALLY_DETERMINISTIC_UNDER_RECORDED_ENVIRONMENT"
+    )
+    assert determinism["artifact_bytes_deterministic"] is False
+    assert set(determinism["random_seeds"]) == {
+        "T1_GENERAL_MXN_WEIGHTED_LEXIMIN_ORACLE",
+        "T1_STANDALONE_PARTIAL_FIFO_SEMANTICS",
+        "T1_STANDALONE_PARTIAL_FIFO_EXACT_REFERENCE",
+        "T1_CYCLIC_NETWORK_MASS",
+    }
+
+
+def test_formal_evidence_preconditions_fail_closed() -> None:
+    incomplete = _evidence_preconditions(
+        {"revision": None, "working_tree_dirty": None},
+        {"source.py": None},
+        required=True,
+    )
+    assert incomplete["required"] is True
+    assert incomplete["passed"] is False
+    assert not any(incomplete["criteria"].values())
+
+    complete = _evidence_preconditions(
+        {
+            "revision": "a" * 40,
+            "unsupported_git_environment_overrides": [],
+            "working_tree_dirty": False,
+            "isolated_linked_worktree": True,
+            "detached_head": True,
+            "python_execution_guard": {
+                "passed": True,
+                "isolated": True,
+                "dont_write_bytecode": True,
+                "safe_path": True,
+                "import_artifact_scan": {
+                    "passed": True,
+                    "roots": ["scripts", "src"],
+                    "filesystem_file_count": 1,
+                    "forbidden_or_untracked_paths": [],
+                    "errors": [],
+                },
+            },
+        },
+        {"source.py": "b" * 64},
+        required=True,
+    )
+    assert complete["passed"] is True
+    assert all(complete["criteria"].values())
+
+
+def test_git_provenance_flags_redirecting_environment_without_values(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    marker = "do-not-record-this-path"
+    monkeypatch.setenv("GIT_INDEX_FILE", marker)
+
+    provenance = runner_module._git_provenance()
+    preconditions = _evidence_preconditions(
+        provenance,
+        {"source.py": "b" * 64},
+        required=True,
+    )
+
+    assert provenance["unsupported_git_environment_overrides"] == ["GIT_INDEX_FILE"]
+    assert marker not in json.dumps(provenance, sort_keys=True)
+    assert preconditions["criteria"]["git_environment_safe"] is False
+    assert preconditions["passed"] is False
+
+
+def test_execution_snapshot_accepts_stable_clean_linked_worktree() -> None:
+    git_state = {
+        "revision": "a" * 40,
+        "unsupported_git_environment_overrides": [],
+        "working_tree_dirty": False,
+        "isolated_linked_worktree": True,
+        "detached_head": True,
+        "python_execution_guard": {
+            "passed": True,
+            "isolated": True,
+            "dont_write_bytecode": True,
+            "safe_path": True,
+            "import_artifact_scan": {
+                "passed": True,
+                "roots": ["scripts", "src"],
+                "head_revision": "a" * 40,
+                "head_tree_file_count": 1,
+                "filesystem_file_count": 1,
+                "worktree_bytes_match_head": True,
+                "forbidden_or_untracked_paths": [],
+                "errors": [],
+            },
+        },
+    }
+    source_hashes = {"source.py": "b" * 64}
+
+    snapshot = _evidence_execution_snapshot(
+        dict(git_state),
+        dict(source_hashes),
+        dict(git_state),
+        dict(source_hashes),
+        required=True,
+    )
+
+    assert snapshot["required"] is True
+    assert snapshot["passed"] is True
+    assert all(snapshot["criteria"].values())
+    assert snapshot["pre"]["source_sha256"] == source_hashes
+    assert snapshot["post"]["source_sha256"] == source_hashes
+
+
+@pytest.mark.parametrize(
+    ("mutation", "failed_criterion"),
+    [
+        ("revision", "git_revision_stable"),
+        ("source_hash", "source_hashes_stable"),
+    ],
+)
+def test_execution_snapshot_rejects_revision_or_source_drift(
+    mutation: str,
+    failed_criterion: str,
+) -> None:
+    pre_git = {
+        "revision": "a" * 40,
+        "unsupported_git_environment_overrides": [],
+        "working_tree_dirty": False,
+        "isolated_linked_worktree": True,
+        "detached_head": True,
+    }
+    post_git = dict(pre_git)
+    pre_hashes = {"source.py": "b" * 64}
+    post_hashes = dict(pre_hashes)
+    if mutation == "revision":
+        post_git["revision"] = "c" * 40
+    else:
+        post_hashes["source.py"] = "d" * 64
+
+    snapshot = _evidence_execution_snapshot(
+        pre_git,
+        pre_hashes,
+        post_git,
+        post_hashes,
+        required=True,
+    )
+
+    assert snapshot["passed"] is False
+    assert snapshot["criteria"][failed_criterion] is False
+
+
+def test_execute_check_rejects_reserved_payload_keys() -> None:
+    result = _execute_check(
+        "RESERVED",
+        lambda: {
+            "status": "PASS",
+            "criterion_results": {"actual": True},
+        },
+    )
+
+    assert result["status"] == "ERROR"
+    assert result["error_type"] == "ValueError"
+
+
+def test_execute_check_rejects_truthy_non_boolean_criterion() -> None:
+    result = _execute_check(
+        "NON_BOOLEAN",
+        lambda: {
+            "criterion_results": {"not_a_boolean": 1},
+        },
+    )
+
+    assert result["status"] == "ERROR"
+    assert result["error_type"] == "TypeError"
 
 
 def test_numerical_metrics_demonstrate_the_declared_contracts(report: dict) -> None:
@@ -170,6 +392,112 @@ def test_junction_metrics_satisfy_conservation_and_hard_constraints(report: dict
     assert general["criterion_results"][
         "boundary_flow_histories_reconcile_to_ledger"
     ] is True
+    oracle = checks["T1_GENERAL_MXN_WEIGHTED_LEXIMIN_ORACLE"]
+    assert oracle["status"] == "PASS"
+    assert oracle["configuration"]["trials"] == 1000
+    assert oracle["metrics"]["maximum_normalized_flow_difference"] <= 5.0e-8
+    assert oracle["metrics"]["hard_flow_constraint_violations"] == 0
+    assert oracle["independence"]["independent_human_replication"] is False
+    assert oracle["independence"]["static_dependency_audit"]["passed"] is True
+    assert oracle["independence"]["production_reverse_dependency_audit"][
+        "passed"
+    ] is True
+    assert oracle["independence"]["runtime_callables_match_audited_source_files"] is True
+    assert oracle["contract_consistency"]["passed"] is True
+    assert oracle["contract_consistency"]["mismatches"] == []
+    partial = checks["T1_STANDALONE_PARTIAL_FIFO_SEMANTICS"]
+    assert partial["metrics"]["exclusive_partial_fifo_movement_flows"] == [
+        [0.0, 50.0]
+    ]
+    assert partial["metrics"]["same_case_full_fifo_movement_flows"] == [
+        [0.0, 0.0]
+    ]
+    assert partial["metrics"]["hard_flow_constraint_violations"] == 0
+    assert partial["contract_consistency"]["passed"] is True
+    assert partial["contract_consistency"]["complete_yaml_validation"] is False
+    exact = checks["T1_STANDALONE_PARTIAL_FIFO_EXACT_REFERENCE"]
+    assert exact["status"] == "PASS"
+    assert exact["configuration"]["trials"] == 240
+    assert exact["metrics"]["unique_canonical_case_count"] == 240
+    assert exact["metrics"]["maximum_normalized_flow_difference"] <= 5.0e-12
+    assert exact["metrics"]["hard_flow_constraint_violations"] == 0
+    assert all(count > 0 for count in exact["metrics"]["family_counts"].values())
+    assert exact["independence"]["exact_arithmetic_code_path"] is True
+    assert exact["independence"]["independent_human_replication"] is False
+    assert exact["network_integration"] == "BLOCKED_SEPARATE_SCOPE"
+    signal = checks["T1_STANDALONE_SIGNAL_STATE_MACHINE"]
+    assert signal["metrics"]["conflicting_positive_capacity_events"] == 0
+    assert signal["contract_consistency"]["passed"] is True
+    assert signal["contract_consistency"]["matched_path_count"] == 15
+    assert signal["topology_binding"] == "BLOCKED_SEPARATE_SCOPE"
+    assert signal["configuration"]["frozen_fail_closed_case_count"] == 8
+    assert signal["configuration"]["duration_integer_multiple_semantics"] == (
+        "positive_integer_multiple_of_dt_with_2_ulp_tolerance_capped_at_0.125_step"
+    )
+    assert signal["configuration"]["state_reachability_semantics"] == (
+        "elapsed_steps_must_not_exceed_step_index_and_step_zero_must_be_initial_"
+        "green_without_pending_phase"
+    )
+    assert signal["configuration"]["exact_next_state_time_grid_semantics"] == (
+        "time_bounds_must_exactly_equal_[(k-1)*dt,k*dt]_for_next_state_step_"
+        "index_k_with_a_finite_strict_grid"
+    )
+    assert signal["configuration"]["controlled_state_construction_semantics"] == (
+        "state_instances_require_a_payload_bound_internal_witness_issued_only_by_"
+        "initial_state_or_step"
+    )
+    assert signal["configuration"]["result_transition_witness_semantics"] == (
+        "step_results_require_a_predecessor_request_witness_and_exact_"
+        "configuration_mode_phase_factor_and_next_state_match"
+    )
+    assert signal["metrics"]["frozen_fail_closed_case_count"] == 8
+    assert signal["metrics"]["observed_fail_closed_rejection_count"] == 8
+    assert signal["metrics"]["large_half_step_duration_rejected"] is True
+    assert signal["metrics"]["forged_initial_green_state_rejected"] is True
+    assert signal["metrics"]["collapsed_time_grid_rejected"] is True
+    assert signal["metrics"]["forged_transition_state_rejected"] is True
+    assert signal["metrics"]["tampered_step_result_factors_rejected"] is True
+    assert signal["metrics"]["tampered_step_result_mode_rejected"] is True
+    assert signal["metrics"]["tampered_step_result_phase_rejected"] is True
+    assert signal["metrics"]["tampered_step_result_configuration_rejected"] is True
+    assert signal["criterion_results"][
+        "large_half_step_duration_fails_closed"
+    ] is True
+    assert signal["criterion_results"][
+        "forged_initial_green_state_fails_closed"
+    ] is True
+    assert signal["criterion_results"][
+        "unrepresentable_time_grid_fails_closed"
+    ] is True
+    assert signal["criterion_results"][
+        "forged_transition_state_fails_closed"
+    ] is True
+    assert signal["criterion_results"][
+        "tampered_step_result_factors_fail_closed"
+    ] is True
+    assert signal["criterion_results"][
+        "tampered_step_result_mode_fails_closed"
+    ] is True
+    assert signal["criterion_results"][
+        "tampered_step_result_phase_fails_closed"
+    ] is True
+    assert signal["criterion_results"][
+        "tampered_step_result_configuration_fails_closed"
+    ] is True
+    assert signal["criterion_results"][
+        "frozen_fail_closed_case_count_matches_contract"
+    ] is True
+    assert signal["metrics"]["case_contract_sha256"] == (
+        "f0a1f87f6a038125f21b202129db07247fbbd96130e9e2f8c04fedb103884b6c"
+    )
+    assert signal["metrics"]["observed_modes"] == [
+        "GREEN",
+        "GREEN",
+        "YELLOW",
+        "YELLOW",
+        "ALL_RED",
+        "GREEN",
+    ]
 
 
 def test_integrated_network_metrics_satisfy_the_declared_scope(report: dict) -> None:
@@ -202,10 +530,128 @@ def test_integrated_network_metrics_satisfy_the_declared_scope(report: dict) -> 
     assert movement["metrics"]["relative_balance_error"] <= 1.0e-12
     assert movement["metrics"]["hard_density_violations"] == 0
     assert "movement-capacity-factor" in movement["requirement"]
+    cyclic = checks["T1_CYCLIC_NETWORK_MASS"]
+    assert cyclic["configuration"]["scenario_count"] == 100
+    assert cyclic["metrics"]["maximum_relative_balance_error"] <= 1.0e-12
+    assert cyclic["contract_consistency"]["passed"] is True
+    assert cyclic["contract_consistency"]["mismatches"] == []
+    assert cyclic["metrics"]["hard_density_violations"] == 0
+    assert cyclic["configuration"]["duration_units"] == (
+        "model_time_units_not_minutes"
+    )
+    assert cyclic["calibrated_60_to_90_minute_campaign"] is False
+    assert cyclic["configuration"]["shock_semantics"] == (
+        "schedule_and_control_factor_propagation_only_not_binding_effect"
+    )
+    assert cyclic["metrics"]["shock_window_scheduled_scenarios"] == 100
+    assert cyclic["metrics"]["shock_window_completed_scenarios"] == 100
+    assert cyclic["metrics"]["shock_factor_propagated_scenarios"] == 100
+    assert cyclic["metrics"]["shock_target_positive_turning_scenarios"] == 100
+    assert cyclic["metrics"]["positive_turning_cycle_scenarios"] == 100
+    assert cyclic["metrics"]["topology_fingerprint_match_scenarios"] == 100
+    assert cyclic["metrics"]["topology_fingerprint_count"] == 1
+    assert cyclic["metrics"]["feedback_movement_positive_scenarios"] == 100
+    assert cyclic["metrics"]["feedback_movement_positive_steps"] > 0
+    assert cyclic["metrics"]["nonfinite_state_count"] == 0
+    assert cyclic["metrics"]["nonfinite_ledger_count"] == 0
+    assert cyclic["metrics"]["nonfinite_flow_count"] == 0
+    assert cyclic["metrics"]["nonfinite_node_flow_count"] == 0
+    assert cyclic["metrics"]["minimum_active_shock_steps"] >= 5
+    assert cyclic["metrics"]["minimum_post_shock_steps"] >= 5
+    assert cyclic["metrics"]["observed_step_count_range"] == [60, 90]
+    assert cyclic["metrics"]["observed_duration_model_time_range"] == [
+        12.0,
+        18.0,
+    ]
+    assert cyclic["contract_consistency"]["matched_path_count"] == 42
+    assert all(cyclic["criterion_results"].values())
     assert report["coverage"]["t1_implemented"][-1] == (
-        "single_commodity_fixed_turning_positive_priority_general_mxn_full_fifo"
+        "synchronous_directed_cycle_mass_conservation"
     )
 
+
+def test_cyclic_network_redteam_zero_turning_removes_feedback_cycle(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    baseline_spec = urban_verification._payload_sha256(
+        urban_verification._cyclic_network_spec_payload()
+    )
+    assert baseline_spec == urban_verification.CYCLIC_NETWORK_FROZEN_SPEC_SHA256
+    monkeypatch.setattr(
+        urban_verification,
+        "CYCLIC_NETWORK_DIVERGE_TURNING_RATIOS",
+        (1.0, 0.0),
+    )
+    network = urban_verification._cyclic_network(
+        source_demand=0.2,
+        sink_supply=0.3,
+        shock_start=1.0,
+        shock_end=2.0,
+        shock_factor=0.2,
+    )
+    assert urban_verification._shock_target_has_positive_turning_support(
+        network
+    ) is False
+    assert urban_verification._positive_movement_graph_has_cycle(network) is True
+    assert urban_verification._payload_sha256(
+        urban_verification._cyclic_network_spec_payload()
+    ) != urban_verification.CYCLIC_NETWORK_FROZEN_SPEC_SHA256
+
+    monkeypatch.setattr(
+        urban_verification,
+        "CYCLIC_NETWORK_DIVERGE_TURNING_RATIOS",
+        (0.0, 1.0),
+    )
+    no_feedback_network = urban_verification._cyclic_network(
+        source_demand=0.2,
+        sink_supply=0.3,
+        shock_start=1.0,
+        shock_end=2.0,
+        shock_factor=0.2,
+    )
+    assert urban_verification._shock_target_has_positive_turning_support(
+        no_feedback_network
+    ) is True
+    assert urban_verification._positive_movement_graph_has_cycle(
+        no_feedback_network
+    ) is False
+
+
+def test_cyclic_network_spec_digest_changes_under_static_spec_tampering(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    baseline = urban_verification._payload_sha256(
+        urban_verification._cyclic_network_spec_payload()
+    )
+    monkeypatch.setattr(urban_verification, "CYCLIC_NETWORK_LINK_LENGTH", 1.25)
+    tampered = urban_verification._payload_sha256(
+        urban_verification._cyclic_network_spec_payload()
+    )
+    assert baseline == urban_verification.CYCLIC_NETWORK_FROZEN_SPEC_SHA256
+    assert tampered != baseline
+
+
+def test_cyclic_network_requires_cycle_detection_in_all_100_scenarios(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = 0
+
+    def only_final_scenario_has_cycle(network: object) -> bool:
+        nonlocal calls
+        calls += 1
+        return calls == urban_verification.CYCLIC_NETWORK_SCENARIOS
+
+    monkeypatch.setattr(
+        urban_verification,
+        "_positive_movement_graph_has_cycle",
+        only_final_scenario_has_cycle,
+    )
+    check = urban_verification.cyclic_network_check()
+    assert calls == 100
+    assert check["metrics"]["positive_turning_cycle_scenarios"] == 1
+    assert check["criterion_results"][
+        "every_scenario_has_positive_turning_movement_cycle"
+    ] is False
 
 def test_report_is_strict_json_without_nan(report: dict) -> None:
     encoded = json.dumps(report, allow_nan=False)
@@ -223,7 +669,7 @@ def test_cli_writes_machine_readable_json_and_returns_success(tmp_path: Path) ->
         text=True,
         encoding="utf-8",
         errors="strict",
-        timeout=30.0,
+        timeout=180.0,
     )
 
     assert completed.returncode == 0, completed.stderr
@@ -232,9 +678,546 @@ def test_cli_writes_machine_readable_json_and_returns_success(tmp_path: Path) ->
     assert summary["verification_status"] == "PASSED_WITH_BLOCKED_SCOPE"
     assert summary["gate_decision"] == "NOT_ASSESSED"
     assert artifact["summary"]["implemented_scope_passed"] is True
-    assert checks_by_id(artifact)["T1_PARTIAL_FIFO"]["status"] == "BLOCKED"
+    assert checks_by_id(artifact)[
+        "T1_STANDALONE_PARTIAL_FIFO_SEMANTICS"
+    ]["status"] == "PASS"
     assert checks_by_id(artifact)["T1_GENERAL_MXN_FULL_FIFO"]["status"] == "PASS"
+    assert checks_by_id(artifact)["T1_CYCLIC_NETWORK_MASS"]["status"] == "PASS"
+    assert checks_by_id(artifact)["T1_STANDALONE_SIGNAL_STATE_MACHINE"]["status"] == "PASS"
+    assert checks_by_id(artifact)[
+        "T1_STANDALONE_PARTIAL_FIFO_EXACT_REFERENCE"
+    ]["status"] == "PASS"
     assert (
-        checks_by_id(artifact)["T1_MOVEMENT_PHASE_CONFLICT_SIGNALS"]["status"]
-        == "BLOCKED"
+        checks_by_id(artifact)["T1_URBAN_JUNCTION_INTEGRATED_FALSIFICATION"][
+            "status"
+        ] == "BLOCKED"
     )
+
+
+def test_cli_evidence_mode_refuses_to_write_when_preconditions_fail(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    output = tmp_path / "must_not_exist.json"
+    fake_report = {
+        "provenance": {
+            "evidence_preconditions": {
+                "required": True,
+                "passed": False,
+                "criteria": {"working_tree_clean": False},
+            }
+        }
+    }
+    monkeypatch.setattr(
+        runner_module,
+        "build_verification_report",
+        lambda **_: fake_report,
+    )
+    monkeypatch.setattr(runner_module, "_FORMAL_IMPORT_GUARD_PASSED", True)
+
+    exit_code = runner_module.main(["--evidence-mode", "--output", str(output)])
+
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert not output.exists()
+    assert json.loads(captured.err)["report_written"] is False
+    assert captured.out == ""
+
+
+def test_evidence_mode_rejects_repository_output_before_running(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(
+        runner_module,
+        "build_verification_report",
+        lambda **_: pytest.fail("runner must reject the path before checks"),
+    )
+    monkeypatch.setattr(runner_module, "_FORMAL_IMPORT_GUARD_PASSED", True)
+
+    exit_code = runner_module.main(["--evidence-mode"])
+
+    assert exit_code == 2
+    assert json.loads(capsys.readouterr().err)["report_written"] is False
+
+
+def test_evidence_option_abbreviation_is_rejected_before_checks(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        runner_module,
+        "build_verification_report",
+        lambda **_: pytest.fail("abbreviated option must not run checks"),
+    )
+
+    with pytest.raises(SystemExit) as exc_info:
+        runner_module.main(["--evidence-m"])
+
+    assert exc_info.value.code == 2
+
+
+def test_programmatic_evidence_mode_requires_preimport_guard(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    output = tmp_path / "must_not_exist.json"
+    monkeypatch.setattr(runner_module, "_FORMAL_IMPORT_GUARD_PASSED", False)
+    monkeypatch.setattr(
+        runner_module,
+        "build_verification_report",
+        lambda **_: pytest.fail("unguarded formal call must not run checks"),
+    )
+
+    exit_code = runner_module.main(["--evidence-mode", "--output", str(output)])
+
+    captured = capsys.readouterr()
+    assert exit_code == 2
+    assert not output.exists()
+    assert json.loads(captured.err)["report_written"] is False
+    assert captured.out == ""
+
+
+def test_exact_isolated_cli_rejects_assume_unchanged_import_byte_drift(
+    tmp_path: Path,
+) -> None:
+    repository = tmp_path / "repository"
+    scripts = repository / "scripts"
+    package = repository / "src" / "cascade_pinn"
+    scripts.mkdir(parents=True)
+    package.mkdir(parents=True)
+    copied_runner = scripts / RUNNER.name
+    copied_runner.write_bytes(RUNNER.read_bytes())
+    tracked_module = package / "__init__.py"
+    tracked_module.write_text("# committed source\n", encoding="utf-8")
+
+    def git(*arguments: str) -> subprocess.CompletedProcess[bytes]:
+        return subprocess.run(
+            ["git", *arguments],
+            cwd=repository,
+            check=True,
+            capture_output=True,
+        )
+
+    git("init")
+    git("add", "scripts/run_t0_t1_verification.py", "src/cascade_pinn/__init__.py")
+    git(
+        "-c",
+        "user.name=Verification Test",
+        "-c",
+        "user.email=verification@example.invalid",
+        "commit",
+        "-m",
+        "source",
+    )
+
+    marker = tmp_path / "attacker_imported.txt"
+    tracked_module.write_text(
+        "from pathlib import Path\n"
+        f"Path({str(marker)!r}).write_text('imported', encoding='utf-8')\n",
+        encoding="utf-8",
+    )
+    git("update-index", "--assume-unchanged", "src/cascade_pinn/__init__.py")
+    output = tmp_path / "formal-report.json"
+
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            str(copied_runner),
+            "--evidence-mode",
+            "--output",
+            str(output),
+        ],
+        cwd=repository,
+        check=False,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="strict",
+        timeout=30.0,
+    )
+
+    assert completed.returncode == 2
+    assert not marker.exists()
+    assert not output.exists()
+    failure = json.loads(completed.stderr)
+    assert failure["report_written"] is False
+    assert failure["guard"]["import_artifact_scan"]["worktree_bytes_match_head"] is False
+    assert (
+        "src/cascade_pinn/__init__.py"
+        in failure["guard"]["import_artifact_scan"]["forbidden_or_untracked_paths"]
+    )
+
+
+def test_postwrite_state_drift_removes_formal_output(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    output = tmp_path / "formal-report.json"
+    fake_report = {
+        "provenance": {
+            "evidence_preconditions": {
+                "required": True,
+                "passed": True,
+                "criteria": {},
+            },
+            "execution_snapshot": {
+                "post": {
+                    "git": {"revision": "a" * 40},
+                    "source_sha256": {"source.py": "b" * 64},
+                }
+            },
+        },
+        "summary": {
+            "exit_code": 0,
+            "verification_status": "PASSED_WITH_BLOCKED_SCOPE",
+            "implemented_scope_passed": True,
+            "status_counts": {"PASS": 16, "BLOCKED": 1},
+        },
+    }
+    monkeypatch.setattr(runner_module, "_FORMAL_IMPORT_GUARD_PASSED", True)
+    monkeypatch.setattr(
+        runner_module,
+        "build_verification_report",
+        lambda **_: fake_report,
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_git_provenance",
+        lambda: {"revision": "c" * 40},
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_source_hashes",
+        lambda: {"source.py": "d" * 64},
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_evidence_execution_snapshot",
+        lambda *_args, **_kwargs: {
+            "passed": False,
+            "criteria": {"source_hashes_stable": False},
+        },
+    )
+
+    exit_code = runner_module.main(["--evidence-mode", "--output", str(output)])
+
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert not output.exists()
+    assert json.loads(captured.err)["report_written"] is False
+    assert captured.out == ""
+
+
+@pytest.mark.parametrize("detached_head", [False, None])
+def test_formal_evidence_preconditions_require_detached_head(
+    detached_head: bool | None,
+) -> None:
+    git_provenance = {
+        "revision": "a" * 40,
+        "unsupported_git_environment_overrides": [],
+        "working_tree_dirty": False,
+        "isolated_linked_worktree": True,
+        "detached_head": detached_head,
+        "python_execution_guard": {
+            "passed": True,
+            "isolated": True,
+            "dont_write_bytecode": True,
+            "safe_path": True,
+            "import_artifact_scan": {"passed": True},
+        },
+    }
+
+    result = _evidence_preconditions(
+        git_provenance,
+        {"source.py": "b" * 64},
+        required=True,
+    )
+
+    assert result["required"] is True
+    assert result["passed"] is False
+    assert result["criteria"]["detached_head"] is False
+    assert {
+        name for name, passed in result["criteria"].items() if not passed
+    } == {"detached_head"}
+
+
+def test_final_source_hash_oserror_removes_formal_output_and_pending_file(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    output = tmp_path / "formal-report.json"
+    fake_report = {
+        "provenance": {
+            "evidence_preconditions": {
+                "required": True,
+                "passed": True,
+                "criteria": {},
+            },
+            "execution_snapshot": {
+                "post": {
+                    "git": {"revision": "a" * 40},
+                    "source_sha256": {"source.py": "b" * 64},
+                }
+            },
+        },
+        "summary": {
+            "exit_code": 0,
+            "verification_status": "PASSED_WITH_BLOCKED_SCOPE",
+            "implemented_scope_passed": True,
+            "status_counts": {"PASS": 16, "BLOCKED": 1},
+        },
+    }
+    monkeypatch.setattr(runner_module, "_FORMAL_IMPORT_GUARD_PASSED", True)
+    monkeypatch.setattr(
+        runner_module,
+        "build_verification_report",
+        lambda **_: fake_report,
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_git_provenance",
+        lambda: {"revision": "a" * 40},
+    )
+
+    def fail_final_source_hashes() -> dict[str, str | None]:
+        raise OSError("simulated final source-hash failure")
+
+    monkeypatch.setattr(
+        runner_module,
+        "_source_hashes",
+        fail_final_source_hashes,
+    )
+
+    exit_code = runner_module.main(["--evidence-mode", "--output", str(output)])
+
+    captured = capsys.readouterr()
+    failure = json.loads(captured.err)
+    assert exit_code == 1
+    assert not output.exists()
+    assert list(tmp_path.glob(f".{output.name}.*.formal-pending")) == []
+    assert failure["report_written"] is False
+    assert "OSError" in failure["error"]
+    assert captured.out == ""
+
+
+def test_evidence_mode_rejects_preexisting_external_target_before_checks_without_overwrite(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    output = tmp_path / "formal-report.json"
+    original = b"pre-existing formal report"
+    output.write_bytes(original)
+    monkeypatch.setattr(runner_module, "_FORMAL_IMPORT_GUARD_PASSED", True)
+    monkeypatch.setattr(
+        runner_module,
+        "build_verification_report",
+        lambda **_: pytest.fail("pre-existing target must be rejected before checks"),
+    )
+
+    exit_code = runner_module.main(["--evidence-mode", "--output", str(output)])
+
+    captured = capsys.readouterr()
+    failure = json.loads(captured.err)
+    assert exit_code == 2
+    assert output.read_bytes() == original
+    assert list(tmp_path.glob(f".{output.name}.*.formal-pending")) == []
+    assert failure["report_written"] is False
+    assert "must not already exist" in failure["error"]
+    assert captured.out == ""
+
+
+def test_formal_publication_atomically_creates_complete_target(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    output = tmp_path / "formal-report.json"
+    fake_report = {
+        "provenance": {
+            "execution_snapshot": {
+                "post": {
+                    "git": {"revision": "a" * 40},
+                    "source_sha256": {"source.py": "b" * 64},
+                }
+            }
+        },
+        "payload": {"complete": True},
+    }
+    monkeypatch.setattr(
+        runner_module,
+        "_git_provenance",
+        lambda: {"revision": "a" * 40},
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_source_hashes",
+        lambda: {"source.py": "b" * 64},
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_evidence_execution_snapshot",
+        lambda *_args, **_kwargs: {"passed": True, "criteria": {}},
+    )
+
+    final_snapshot = runner_module._publish_formal_report(fake_report, output)
+
+    assert final_snapshot["passed"] is True
+    assert json.loads(output.read_text(encoding="utf-8")) == fake_report
+    assert list(tmp_path.glob(f".{output.name}.*.formal-pending")) == []
+
+
+def test_formal_publication_race_cannot_overwrite_new_target(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    output = tmp_path / "formal-report.json"
+    fake_report = {
+        "provenance": {
+            "execution_snapshot": {
+                "post": {
+                    "git": {"revision": "a" * 40},
+                    "source_sha256": {"source.py": "b" * 64},
+                }
+            }
+        }
+    }
+    monkeypatch.setattr(
+        runner_module,
+        "_git_provenance",
+        lambda: {"revision": "a" * 40},
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_source_hashes",
+        lambda: {"source.py": "b" * 64},
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_evidence_execution_snapshot",
+        lambda *_args, **_kwargs: {"passed": True, "criteria": {}},
+    )
+
+    def racing_link(
+        _source: str | bytes | os.PathLike[str] | os.PathLike[bytes],
+        destination: str | bytes | os.PathLike[str] | os.PathLike[bytes],
+        *,
+        follow_symlinks: bool,
+    ) -> None:
+        assert follow_symlinks is False
+        Path(destination).write_bytes(b"racer-owned target")
+        raise FileExistsError("simulated publication race")
+
+    monkeypatch.setattr(runner_module.os, "link", racing_link)
+
+    with pytest.raises(ValueError, match="appeared before publication"):
+        runner_module._publish_formal_report(fake_report, output)
+
+    assert output.read_bytes() == b"racer-owned target"
+    assert list(tmp_path.glob(f".{output.name}.*.formal-pending")) == []
+
+
+def test_formal_publication_cleanup_failure_rolls_back_and_fails(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    output = tmp_path / "formal-report.json"
+    fake_report = {
+        "provenance": {
+            "execution_snapshot": {
+                "post": {
+                    "git": {"revision": "a" * 40},
+                    "source_sha256": {"source.py": "b" * 64},
+                }
+            }
+        }
+    }
+    monkeypatch.setattr(
+        runner_module,
+        "_git_provenance",
+        lambda: {"revision": "a" * 40},
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_source_hashes",
+        lambda: {"source.py": "b" * 64},
+    )
+    monkeypatch.setattr(
+        runner_module,
+        "_evidence_execution_snapshot",
+        lambda *_args, **_kwargs: {"passed": True, "criteria": {}},
+    )
+    real_unlink = Path.unlink
+    failed_once = False
+
+    def fail_first_pending_unlink(
+        path: Path,
+        *args: object,
+        **kwargs: object,
+    ) -> None:
+        nonlocal failed_once
+        if path.name.endswith(".formal-pending") and not failed_once:
+            failed_once = True
+            raise OSError("simulated pending cleanup failure")
+        real_unlink(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "unlink", fail_first_pending_unlink)
+
+    with pytest.raises(OSError, match="publication rolled back"):
+        runner_module._publish_formal_report(fake_report, output)
+
+    assert failed_once is True
+    assert not output.exists()
+    assert list(tmp_path.glob(f".{output.name}.*.formal-pending")) == []
+
+
+@pytest.mark.parametrize("successful_stderr", ["unexpected Git warning", " \n"])
+def test_git_provenance_rejects_successful_results_with_stderr(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    successful_stderr: str,
+) -> None:
+    fake_git = (tmp_path / "git.exe").resolve()
+    observed_commands: list[list[str]] = []
+
+    def fake_run(
+        command: list[str],
+        **_kwargs: object,
+    ) -> subprocess.CompletedProcess[str]:
+        observed_commands.append(command)
+        return subprocess.CompletedProcess(
+            command,
+            0,
+            stdout="plausible but untrusted output",
+            stderr=successful_stderr,
+        )
+
+    monkeypatch.setattr(runner_module, "_GIT_EXECUTABLE", str(fake_git))
+    monkeypatch.setattr(runner_module.subprocess, "run", fake_run)
+    monkeypatch.setattr(
+        runner_module,
+        "_python_execution_guard",
+        lambda: {"passed": True},
+    )
+
+    provenance = runner_module._git_provenance()
+
+    assert provenance["revision"] is None
+    assert provenance["working_tree_dirty"] is None
+    assert provenance["isolated_linked_worktree"] is None
+    assert provenance["detached_head"] is None
+    assert len(observed_commands) == 5
+    for command in observed_commands:
+        assert Path(command[0]).is_absolute()
+        assert command[0] == str(fake_git)
+        assert command[1:5] == [
+            "-c",
+            "core.fsmonitor=false",
+            "-c",
+            "core.untrackedCache=false",
+        ]
