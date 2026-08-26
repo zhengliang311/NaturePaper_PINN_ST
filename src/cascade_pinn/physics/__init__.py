@@ -14,6 +14,10 @@ from .fundamental_diagram import (
     cfl_number,
     validate_cfl,
 )
+from .general_junction import (
+    GeneralJunctionFlowResult,
+    general_full_fifo_junction,
+)
 from .junctions import (
     JunctionFlowResult,
     full_fifo_diverge,
@@ -46,6 +50,7 @@ __all__ = [
     "ConstantCapacityProfile",
     "DAGNetworkCTM",
     "FlowSignal",
+    "GeneralJunctionFlowResult",
     "GodunovCTM",
     "IncidentCapacityProfile",
     "InterfaceIncident",
@@ -66,6 +71,7 @@ __all__ = [
     "cfl_number",
     "fixed_bottleneck",
     "full_fifo_diverge",
+    "general_full_fifo_junction",
     "incident_with_recovery",
     "riemann_flux",
     "priority_merge",

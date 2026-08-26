@@ -2,7 +2,7 @@ schema_version: "2.2.0"
 report_id: "G0-GP0-READINESS-v2.2-draft"
 status: "DRAFT"
 decision: "NOT_ASSESSED"
-generated_at_utc: "2026-08-25T00:00:00Z"
+generated_at_utc: "2026-08-26T00:00:00Z"
 g0_passed: false
 gp0_passed: false
 confirmatory_runs_authorized: false
@@ -10,7 +10,9 @@ resolved:
   - "v2.1 scientific/execution/integrity audit completed"
   - "v2.2 scope, estimand, mechanism, split, DAG, gate, and novelty repositioning drafted"
   - "pipeline DAG and governance foreign keys are structurally valid; this is not a Gate pass"
-  - "T0/T1 implemented software scope has 10 PASS checks; general MxN and partial-FIFO remain explicitly BLOCKED"
+  - "T0/T1 implemented software scope has 11 PASS checks; single-commodity fixed-turning positive-priority general MxN full-FIFO is implemented, while partial-FIFO and movement phase-conflict semantics remain explicitly BLOCKED"
+  - "the general MxN full-FIFO solver reproduces Wright et al. (2017) Example 1 Table 2 within published rounding and is integrated into the conservative network ledger"
+  - "general-node verification includes unequal-priority analytic and random differential cases, cross-scale event regressions, and analytical open-boundary flow/mass checks"
   - "a multi-node merge-trunk-diverge DAG now exercises heterogeneous links, finite storage, spillback, priorities, full-FIFO, and time-varying movement capacity"
   - "topology-aware matched local supply-loss event generator has deterministic manifest and negative controls"
   - "public-data feasibility screen completed without importing outcomes or assigning city roles"
@@ -24,7 +26,7 @@ unresolved:
   - "baseline implementations, search spaces, stopping rules, and compute budgets"
   - "data contracts, licenses, split hashes, reviewer access, and contamination clearance"
   - "unique finite-amplitude/viability joint-boundary definition and mechanism contract hash"
-  - "general MxN, partial-FIFO/lane-group, cyclic networks, full SPaT/phase-conflict signals, behavior/path choice, and an independent reference implementation"
+  - "partial-FIFO/lane-group, cyclic networks, full SPaT/phase-conflict signals, behavior/path choice, and an executable implementation independent of the in-repository solver"
   - "rotation of disclosed passwords, out-of-band host-key verification, project SSH keys, and remote preflight"
   - "independent accountable-owner and auditor signoffs"
 software_evidence:

@@ -37,12 +37,13 @@ from cascade_pinn.physics import (  # noqa: E402
     RiemannProblem,
     TriangularFundamentalDiagram,
     full_fifo_diverge,
+    general_full_fifo_junction,
     incident_with_recovery,
     priority_merge,
 )
 
-REPORT_SCHEMA_VERSION = "1.1.0"
-RUNNER_VERSION = "1.1.0"
+REPORT_SCHEMA_VERSION = "1.2.0"
+RUNNER_VERSION = "1.2.0"
 DEFAULT_OUTPUT = REPOSITORY_ROOT / "reports" / "verification" / (
     "t0_t1_software_verification.json"
 )
@@ -53,6 +54,7 @@ SOURCE_PATHS = (
     "src/cascade_pinn/physics/ctm.py",
     "src/cascade_pinn/physics/scenarios.py",
     "src/cascade_pinn/physics/junctions.py",
+    "src/cascade_pinn/physics/general_junction.py",
     "src/cascade_pinn/physics/network.py",
     "configs/physics/base.yaml",
     "configs/physics/t1_junction.yaml",
@@ -1027,22 +1029,344 @@ def _execute_check(
         }
 
 
-def _blocked_general_mxn_record() -> dict[str, Any]:
+def _general_mxn_full_fifo_check() -> dict[str, Any]:
+    published_demands = np.array([500.0, 2000.0, 800.0, 1700.0])
+    published_ratios = np.array(
+        [
+            [0.0, 0.1, 0.3, 0.6],
+            [0.05, 0.0, 0.15, 0.8],
+            [0.125, 0.125, 0.0, 0.75],
+            [1.0 / 17.0, 8.0 / 17.0, 8.0 / 17.0, 0.0],
+        ]
+    )
+    published_priorities = np.array([1000.0, 2000.0, 1000.0, 2000.0])
+    published_supplies = np.array([1000.0, 2000.0, 1000.0, 2000.0])
+    published_table = np.array(
+        [
+            [0.0, 50.0, 150.0, 300.0],
+            [68.5, 0.0, 205.5, 1096.0],
+            [100.0, 100.0, 0.0, 600.0],
+            [80.6, 644.5, 644.5, 0.0],
+        ]
+    )
+    published_rounding_tolerances = np.array(
+        [
+            [1.0e-12, 0.5, 0.5, 0.5],
+            [0.05, 1.0e-12, 0.05, 0.5],
+            [0.5, 0.5, 1.0e-12, 0.5],
+            [0.05, 0.05, 0.05, 1.0e-12],
+        ]
+    )
+    standalone = general_full_fifo_junction(
+        incoming_demands=published_demands,
+        turning_ratios=published_ratios,
+        priorities=published_priorities,
+        outgoing_supplies=published_supplies,
+    )
+    published_deviation = np.abs(standalone.movement_flows - published_table)
+    maximum_published_deviation = float(np.max(published_deviation))
+    maximum_rounding_interval_fraction = float(
+        np.max(published_deviation / published_rounding_tolerances)
+    )
+
+    unequal_priority = general_full_fifo_junction(
+        incoming_demands=[100.0, 100.0],
+        turning_ratios=[[0.5, 0.5], [0.25, 0.75]],
+        priorities=[1.0, 3.0],
+        outgoing_supplies=[30.0, 60.0],
+    )
+    expected_unequal_priority = np.array(
+        [[120.0 / 11.0, 120.0 / 11.0], [180.0 / 11.0, 540.0 / 11.0]]
+    )
+    zero_time_isolation = general_full_fifo_junction(
+        incoming_demands=[1.0, 1.0e-14],
+        turning_ratios=[[1.0, 0.0], [0.0, 1.0]],
+        priorities=[1.0, 1.0],
+        outgoing_supplies=[0.0, 1.0],
+    )
+    tiny_turning = general_full_fifo_junction(
+        incoming_demands=[0.1, 100.0],
+        turning_ratios=[[1.0, 0.0], [1.0 - 1.0e-16, 1.0e-16]],
+        priorities=[1.0, 1.0],
+        outgoing_supplies=[1.0e6, 1.0e-14],
+    )
+    inactive_extreme_priority = general_full_fifo_junction(
+        incoming_demands=[0.0, 1.0e20],
+        turning_ratios=[[1.0], [1.0]],
+        priorities=[1.0e300, 1.0],
+        outgoing_supplies=[1.0e20],
+    )
+
+    links = (
+        _network_link("in_a", None, "general"),
+        _network_link("in_b", None, "general"),
+        _network_link("out_a", "general", None),
+        _network_link("out_b", "general", None),
+    )
+    junction = NetworkJunction(
+        node_id="general",
+        node_type="general_full_fifo",
+        incoming_links=("in_a", "in_b"),
+        outgoing_links=("out_a", "out_b"),
+        turning_ratios=((0.8, 0.2), (0.2, 0.8)),
+        priorities=(1.0, 1.0),
+    )
+    network = DAGNetworkCTM(
+        links=links,
+        junctions=(junction,),
+        dt=0.2,
+        source_demands={"in_a": 0.12, "in_b": 0.18},
+        sink_supplies={"out_a": 0.11, "out_b": 0.17},
+    )
+    initial = {
+        "in_a": np.full(4, 0.6),
+        "in_b": np.full(4, 0.6),
+        "out_a": np.full(4, 0.8),
+        "out_b": np.full(4, 0.1),
+    }
+    first = network.compute_flows(initial).node_flows["general"].result
+    expected_integrated_movement = np.array([[0.08, 0.02], [0.02, 0.08]])
+    network_result = network.run(initial, steps=30)
+    ledger = network_result.ledger
+    expected_final_mass = (
+        ledger.initial_mass
+        + ledger.cumulative_inflow_mass
+        - ledger.cumulative_outflow_mass
+        + ledger.cumulative_source_mass
+    )
+    closure_error = abs(ledger.final_mass - expected_final_mass)
+    step_residual = max(
+        (abs(step.balance_residual) for step in ledger.steps),
+        default=0.0,
+    )
+    node_residual = max(
+        abs(history["general"].result.conservation_residual)
+        for history in network_result.node_flow_history
+    )
+    density_violations = _network_density_violations(network_result, network)
+    numerical_tolerance = 2.0e-12
+    expected_first_source_flows = {"in_a": 0.12, "in_b": 0.18}
+    expected_first_sink_flows = {"out_a": 0.11, "out_b": 0.10}
+    observed_first_source_flows = {
+        link_id: float(values[0])
+        for link_id, values in network_result.source_inflows.items()
+    }
+    observed_first_sink_flows = {
+        link_id: float(values[0])
+        for link_id, values in network_result.sink_outflows.items()
+    }
+    expected_first_mass_delta = network.dt * (
+        sum(expected_first_source_flows.values())
+        - sum(expected_first_sink_flows.values())
+    )
+    observed_first_mass_delta = ledger.steps[0].mass_after - ledger.steps[0].mass_before
+    history_inflow_mass = network.dt * sum(
+        float(np.sum(values, dtype=np.float64)) for values in network_result.source_inflows.values()
+    )
+    history_outflow_mass = network.dt * sum(
+        float(np.sum(values, dtype=np.float64)) for values in network_result.sink_outflows.values()
+    )
+    criteria = {
+        "published_four_by_four_table_reproduced_within_rounding": bool(
+            np.all(published_deviation <= published_rounding_tolerances)
+        ),
+        "published_case_conserves_total_node_flow": (
+            abs(standalone.conservation_residual) <= 1.0e-9
+        ),
+        "published_case_respects_input_demands": bool(
+            np.all(standalone.incoming_flows <= published_demands + 1.0e-9)
+        ),
+        "published_case_respects_output_supplies": bool(
+            np.all(standalone.outgoing_flows <= published_supplies + 1.0e-9)
+        ),
+        "published_case_preserves_fixed_turning_fractions": bool(
+            np.allclose(
+                standalone.movement_flows,
+                standalone.incoming_flows[:, None] * published_ratios,
+                rtol=1.0e-13,
+                atol=1.0e-10,
+            )
+        ),
+        "unequal_priority_multioutput_analytic_case_matches": bool(
+            np.allclose(
+                unequal_priority.movement_flows,
+                expected_unequal_priority,
+                rtol=0.0,
+                atol=1.0e-12,
+            )
+        ),
+        "zero_time_event_preserves_unrelated_tiny_demand": bool(
+            np.allclose(
+                zero_time_isolation.incoming_flows,
+                [0.0, 1.0e-14],
+                rtol=1.0e-13,
+                atol=0.0,
+            )
+        ),
+        "tiny_turning_fraction_reaches_its_true_event": bool(
+            np.allclose(tiny_turning.incoming_flows, [0.1, 100.0], rtol=1.0e-13)
+        ),
+        "inactive_extreme_priority_does_not_rescale_active_problem": bool(
+            np.allclose(
+                inactive_extreme_priority.incoming_flows,
+                [0.0, 1.0e20],
+            )
+        ),
+        "general_node_is_integrated_into_network_solver": bool(
+            np.allclose(
+                first.movement_flows,
+                expected_integrated_movement,
+                rtol=0.0,
+                atol=numerical_tolerance,
+            )
+        ),
+        "analytical_first_source_boundary_flows_match": all(
+            np.isclose(
+                observed_first_source_flows[link_id], expected, rtol=0.0, atol=1.0e-12
+            )
+            for link_id, expected in expected_first_source_flows.items()
+        ),
+        "analytical_first_sink_boundary_flows_match": all(
+            np.isclose(
+                observed_first_sink_flows[link_id], expected, rtol=0.0, atol=1.0e-12
+            )
+            for link_id, expected in expected_first_sink_flows.items()
+        ),
+        "analytical_first_step_mass_delta_matches": (
+            abs(observed_first_mass_delta - expected_first_mass_delta)
+            <= numerical_tolerance
+        ),
+        "boundary_flow_histories_reconcile_to_ledger": (
+            abs(history_inflow_mass - ledger.cumulative_inflow_mass) <= numerical_tolerance
+            and abs(history_outflow_mass - ledger.cumulative_outflow_mass)
+            <= numerical_tolerance
+        ),
+        "general_network_cumulative_mass_ledger_closes": (
+            closure_error <= numerical_tolerance
+        ),
+        "general_network_stepwise_mass_ledger_closes": (
+            step_residual <= numerical_tolerance
+        ),
+        "general_network_internal_node_flow_is_conservative": (
+            node_residual <= numerical_tolerance
+        ),
+        "general_network_density_domain_is_invariant": density_violations == 0,
+        "general_network_external_mass_is_fully_accounted": (
+            ledger.cumulative_source_mass == 0.0
+            and ledger.cumulative_inflow_mass > 0.0
+            and ledger.cumulative_outflow_mass > 0.0
+        ),
+    }
     return {
-        "check_id": "T1_GENERAL_MXN",
+        "requirement": (
+            "T1 single-commodity fixed-turning positive-priority general MxN full-FIFO"
+        ),
+        "contract_source": (
+            "configs/physics/t1_small_network.yaml#scope.implemented_nodes."
+            "general_full_fifo"
+        ),
+        "implemented": True,
+        "external_reference": {
+            "citation": (
+                "Wright et al. (2017), On node models for high-dimensional road "
+                "networks, Transportation Research Part B 105, Example 1, Table 2"
+            ),
+            "doi": "10.1016/j.trb.2017.09.001",
+            "published_reference_is_external": True,
+            "independent_executable_reference_available": False,
+            "note": (
+                "The published rounded table is an external numerical reference; "
+                "an independent executable implementation is still required."
+            ),
+        },
+        "configuration": {
+            "published_case_shape": [4, 4],
+            "network_case_shape": [2, 2],
+            "network_topology": "two_inputs->general_full_fifo->two_outputs",
+            "network_dt": network.dt,
+            "numerical_regression_cases": [
+                "unequal_priority_multioutput",
+                "zero_time_tiny_demand_isolation",
+                "tiny_turning_fraction",
+                "inactive_extreme_priority",
+            ],
+            "network_steps": 30,
+        },
+        "thresholds": {
+            "published_table_cellwise_rounding_tolerances": (
+                published_rounding_tolerances.tolist()
+            ),
+            "maximum_rounding_interval_fraction": 1.0,
+            "standalone_conservation_tolerance": 1.0e-9,
+            "network_numerical_tolerance": numerical_tolerance,
+            "hard_density_violations_max": 0,
+        },
+        "metrics": {
+            "published_movement_flows": standalone.movement_flows.tolist(),
+            "published_reference_table": published_table.tolist(),
+            "maximum_published_table_abs_deviation": maximum_published_deviation,
+            "published_outgoing_flows": standalone.outgoing_flows.tolist(),
+            "published_conservation_residual": standalone.conservation_residual,
+            "maximum_rounding_interval_fraction": maximum_rounding_interval_fraction,
+            "published_active_constraints": list(standalone.active_constraints),
+            "unequal_priority_movement_flows": unequal_priority.movement_flows.tolist(),
+            "expected_unequal_priority_movement_flows": (
+                expected_unequal_priority.tolist()
+            ),
+            "zero_time_isolation_incoming_flows": (
+                zero_time_isolation.incoming_flows.tolist()
+            ),
+            "tiny_turning_incoming_flows": tiny_turning.incoming_flows.tolist(),
+            "inactive_extreme_priority_incoming_flows": (
+                inactive_extreme_priority.incoming_flows.tolist()
+            ),
+            "published_iterations": standalone.iterations,
+            "integrated_first_movement_flows": first.movement_flows.tolist(),
+            "integrated_expected_movement_flows": (
+                expected_integrated_movement.tolist()
+            ),
+            "expected_first_source_flows": expected_first_source_flows,
+            "observed_first_source_flows": observed_first_source_flows,
+            "expected_first_sink_flows": expected_first_sink_flows,
+            "observed_first_sink_flows": observed_first_sink_flows,
+            "expected_first_mass_delta": expected_first_mass_delta,
+            "observed_first_mass_delta": observed_first_mass_delta,
+            "history_inflow_mass": history_inflow_mass,
+            "history_outflow_mass": history_outflow_mass,
+            "absolute_ledger_closure_error": closure_error,
+            "relative_balance_error": ledger.relative_balance_error,
+            "ledger_expected_final_mass": expected_final_mass,
+            "cumulative_inflow_mass": ledger.cumulative_inflow_mass,
+            "cumulative_outflow_mass": ledger.cumulative_outflow_mass,
+            "cumulative_source_mass": ledger.cumulative_source_mass,
+            "max_step_abs_balance_residual": step_residual,
+            "max_node_abs_conservation_residual": node_residual,
+            "hard_density_violations": density_violations,
+        },
+        "criterion_results": criteria,
+    }
+
+
+def _blocked_phase_conflict_signals_record() -> dict[str, Any]:
+    return {
+        "check_id": "T1_MOVEMENT_PHASE_CONFLICT_SIGNALS",
         "required_for_implemented_scope": False,
         "status": "BLOCKED",
-        "requirement": "T1 general many-to-many junction behavior",
+        "requirement": "T1 movement-level phase, conflict, and intergreen signal behavior",
         "contract_source": (
-            "configs/physics/t1_small_network.yaml#scope.explicitly_rejected.general_mxn"
+            "configs/physics/t1_small_network.yaml#scope.implemented_nodes."
+            "general_full_fifo.movement_capacity_factors"
         ),
         "implemented": False,
-        "reason": "Requires a preregistered multi-movement node model.",
-        "gate_effect": "Do not claim general MxN network-junction coverage.",
+        "reason": (
+            "A scalar one-to-one capacity schedule does not encode movement conflicts, "
+            "phase exclusivity, amber/all-red intervals, or controller safety logic."
+        ),
+        "gate_effect": "Do not claim full SPaT or phase-conflict signal coverage.",
         "unblock_requires": [
-            "preregistered multi-movement node model",
-            "movement-level capacity and conflict semantics",
-            "independent tests for conservation, demand, supply, and movement constraints",
+            "preregistered movement-conflict graph and phase state machine",
+            "amber, all-red, lost-time, and transition semantics",
+            "independent conflict-safety, conservation, and capacity tests",
         ],
     }
 
@@ -1084,8 +1408,9 @@ def build_verification_report(*, generated_at_utc: str | None = None) -> dict[st
         _execute_check(
             "T1_TIME_VARYING_MOVEMENT_CAPACITY", _time_varying_movement_capacity_check
         ),
-        _blocked_general_mxn_record(),
+        _execute_check("T1_GENERAL_MXN_FULL_FIFO", _general_mxn_full_fifo_check),
         _blocked_partial_fifo_record(),
+        _blocked_phase_conflict_signals_record(),
     ]
     status_counts = {
         status: sum(check["status"] == status for check in checks)
@@ -1109,7 +1434,7 @@ def build_verification_report(*, generated_at_utc: str | None = None) -> dict[st
     }
     report = {
         "schema_version": REPORT_SCHEMA_VERSION,
-        "report_id": "T0-T1-SOFTWARE-VERIFICATION-v2",
+        "report_id": "T0-T1-SOFTWARE-VERIFICATION-v3",
         "report_type": "SOFTWARE_VERIFICATION_ONLY",
         "runner_version": RUNNER_VERSION,
         "generated_at_utc": generated_at,
@@ -1158,13 +1483,14 @@ def build_verification_report(*, generated_at_utc: str | None = None) -> dict[st
                 "small_dag_whole_network_mass_conservation",
                 "finite_storage_spillback",
                 "deterministic_time_varying_movement_capacity_factor",
+                "single_commodity_fixed_turning_positive_priority_general_mxn_full_fifo",
             ],
             "t1_not_implemented": {
                 "partial_fifo": {
                     "status": "BLOCKED",
                     "claim_allowed": False,
                 },
-                "general_mxn": {
+                "movement_phase_conflict_signals": {
                     "status": "BLOCKED",
                     "claim_allowed": False,
                 }

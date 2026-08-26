@@ -1,10 +1,10 @@
 """Conservative cell-transmission solver for small directed acyclic networks.
 
 This module is deliberately a narrow T1 verification reference, not a general
-traffic assignment package.  It supports only one-to-one nodes, one-to-many
-full-FIFO diverges, and many-to-one priority merges.  General many-to-many and
-partial-FIFO nodes fail closed because they require an additional, preregistered
-lane-group and mutual-restriction model.
+traffic assignment package.  It supports one-to-one nodes, one-to-many
+full-FIFO diverges, many-to-one priority merges, and single-commodity general
+many-to-many full-FIFO nodes.  Partial FIFO fails closed because it requires an
+additional, preregistered lane-group and mutual-restriction model.
 """
 
 from __future__ import annotations
@@ -18,18 +18,32 @@ from numpy.typing import ArrayLike, NDArray
 
 from .ctm import MassBalanceStep, MassLedger
 from .fundamental_diagram import TriangularFundamentalDiagram, validate_cfl
+from .general_junction import (
+    GeneralJunctionFlowResult,
+    general_full_fifo_junction,
+)
 from .junctions import JunctionFlowResult, full_fifo_diverge, priority_merge
 
 FlowSignal = float | Callable[[float], float]
 CapacityFactor = float | Callable[[float], float]
 
-_NODE_TYPES = frozenset({"one_to_one", "full_fifo_diverge", "priority_merge"})
+_NODE_TYPES = frozenset(
+    {"one_to_one", "full_fifo_diverge", "priority_merge", "general_full_fifo"}
+)
 
 
 def _identifier(value: object, *, name: str) -> str:
     if not isinstance(value, str) or not value.strip() or value != value.strip():
         raise ValueError(f"{name} must be a non-empty, whitespace-trimmed string")
     return value
+
+
+def _contains_boolean(values: object) -> bool:
+    try:
+        objects = np.asarray(values, dtype=object)
+    except (TypeError, ValueError):
+        return isinstance(values, (bool, np.bool_))
+    return any(isinstance(value, (bool, np.bool_)) for value in objects.flat)
 
 
 def _positive_finite(value: object, *, name: str) -> float:
@@ -145,8 +159,10 @@ class NetworkJunction:
     """A supported junction and its fixed behavioural parameters.
 
     Capacity factors are indexed by movements: outgoing links at a diverge,
-    incoming links at a merge, and the sole movement at a one-to-one node.
-    They may be constants or deterministic functions of simulation time.
+    incoming links at a merge, and the sole movement at a one-to-one node.  A
+    general full-FIFO node currently requires implicit all-one factors because
+    movement-specific signal constraints need a separate phase-conflict model.
+    Other factors may be constants or deterministic functions of simulation time.
     ``fifo_mode`` exists only to make unsupported partial FIFO fail explicitly.
     """
 
@@ -154,7 +170,9 @@ class NetworkJunction:
     node_type: str
     incoming_links: tuple[str, ...]
     outgoing_links: tuple[str, ...]
-    turning_ratios: tuple[float, ...] | None = None
+    turning_ratios: (
+        tuple[float, ...] | tuple[tuple[float, ...], ...] | None
+    ) = None
     priorities: tuple[float, ...] | None = None
     movement_capacity_factors: tuple[CapacityFactor, ...] = ()
     fifo_mode: str = "full"
@@ -174,11 +192,6 @@ class NetworkJunction:
             raise ValueError(f"node[{node_id}] link lists must not contain duplicates")
         if set(incoming) & set(outgoing):
             raise ValueError(f"node[{node_id}] cannot use a link as both incoming and outgoing")
-        if len(incoming) > 1 and len(outgoing) > 1:
-            raise NotImplementedError(
-                f"node[{node_id}] is a general MxN junction; only 1->1, "
-                "full-FIFO 1->N, and priority M->1 nodes are implemented"
-            )
         if self.fifo_mode != "full":
             if self.fifo_mode == "partial":
                 raise NotImplementedError(
@@ -188,10 +201,13 @@ class NetworkJunction:
             raise ValueError(f"node[{node_id}].fifo_mode must be 'full' or explicit 'partial'")
         if node_type not in _NODE_TYPES:
             if node_type in {"partial_fifo_diverge", "general_mxn"}:
-                raise NotImplementedError(f"node type {node_type!r} is outside the T1 scope")
+                raise NotImplementedError(
+                    f"node type {node_type!r} is ambiguous or outside the T1 scope; "
+                    "use 'general_full_fifo' for the implemented MxN contract"
+                )
             raise ValueError(f"unsupported node_type {node_type!r}")
 
-        ratios: tuple[float, ...] | None
+        ratios: tuple[float, ...] | tuple[tuple[float, ...], ...] | None
         priorities: tuple[float, ...] | None
         movement_count: int
         if node_type == "one_to_one":
@@ -213,8 +229,7 @@ class NetworkJunction:
                 raise ValueError("full_fifo_diverge nodes require turning_ratios")
             if self.priorities is not None:
                 raise ValueError("full_fifo_diverge nodes do not accept priorities")
-            raw_ratios = np.asarray(self.turning_ratios)
-            if np.issubdtype(raw_ratios.dtype, np.bool_):
+            if _contains_boolean(self.turning_ratios):
                 raise TypeError("turning_ratios must not contain booleans")
             ratio_array = np.asarray(self.turning_ratios, dtype=np.float64)
             if ratio_array.shape != (len(outgoing),):
@@ -227,15 +242,52 @@ class NetworkJunction:
             ratios = tuple(float(item) for item in ratio_array / ratio_sum)
             priorities = None
             movement_count = len(outgoing)
-        else:
+        elif node_type == "general_full_fifo":
+            if len(incoming) < 2 or len(outgoing) < 2:
+                raise ValueError(
+                    "general_full_fifo nodes require >=2 incoming and >=2 outgoing links"
+                )
+            if self.turning_ratios is None or self.priorities is None:
+                raise ValueError(
+                    "general_full_fifo nodes require turning_ratios and priorities"
+                )
+            if _contains_boolean(self.turning_ratios):
+                raise TypeError("turning_ratios must not contain booleans")
+            ratio_array = np.asarray(self.turning_ratios, dtype=np.float64)
+            if ratio_array.shape != (len(incoming), len(outgoing)):
+                raise ValueError(
+                    "general_full_fifo turning_ratios must have one row per incoming "
+                    "and one column per outgoing link"
+                )
+            if not np.all(np.isfinite(ratio_array)) or np.any(ratio_array < 0.0):
+                raise ValueError("turning_ratios must be finite and non-negative")
+            row_sums = np.sum(ratio_array, axis=1, dtype=np.float64)
+            if not np.allclose(row_sums, 1.0, rtol=1e-12, atol=1e-12):
+                raise ValueError("each general_full_fifo turning-ratio row must sum to one")
+            ratio_array = ratio_array / row_sums[:, None]
+            ratios = tuple(tuple(float(value) for value in row) for row in ratio_array)
+            if _contains_boolean(self.priorities):
+                raise TypeError("priorities must not contain booleans")
+            priority_array = np.asarray(self.priorities, dtype=np.float64)
+            if priority_array.shape != (len(incoming),):
+                raise ValueError("priorities must have one value per incoming link")
+            if not np.all(np.isfinite(priority_array)) or np.any(priority_array <= 0.0):
+                raise ValueError("priorities must be finite and strictly positive")
+            priorities = tuple(float(item) for item in priority_array)
+            movement_count = len(incoming) * len(outgoing)
+            if self.movement_capacity_factors:
+                raise NotImplementedError(
+                    "general_full_fifo movement capacity factors require a separate "
+                    "phase-conflict signal contract"
+                )
+        else:  # priority_merge
             if len(incoming) < 2 or len(outgoing) != 1:
                 raise ValueError("priority_merge nodes require >=2 incoming and one outgoing link")
             if self.priorities is None:
                 raise ValueError("priority_merge nodes require priorities")
             if self.turning_ratios is not None:
                 raise ValueError("priority_merge nodes do not accept turning_ratios")
-            raw_priorities = np.asarray(self.priorities)
-            if np.issubdtype(raw_priorities.dtype, np.bool_):
+            if _contains_boolean(self.priorities):
                 raise TypeError("priorities must not contain booleans")
             priority_array = np.asarray(self.priorities, dtype=np.float64)
             if priority_array.shape != (len(incoming),):
@@ -296,7 +348,7 @@ class NetworkNodeFlow:
     effective_incoming_demands: NDArray[np.float64]
     effective_outgoing_supplies: NDArray[np.float64]
     movement_capacity_factors: NDArray[np.float64]
-    result: JunctionFlowResult
+    result: JunctionFlowResult | GeneralJunctionFlowResult
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "raw_incoming_demands", _readonly(self.raw_incoming_demands))
@@ -544,7 +596,7 @@ class DAGNetworkCTM:
         state: dict[str, NDArray[np.float64]] = {}
         for link in self.links:
             original = np.asarray(densities[link.link_id])
-            if np.issubdtype(original.dtype, np.bool_):
+            if _contains_boolean(densities[link.link_id]):
                 raise TypeError(f"density[{link.link_id!r}] must not contain booleans")
             values = np.asarray(densities[link.link_id], dtype=np.float64)
             if values.shape == ():
@@ -657,7 +709,16 @@ class DAGNetworkCTM:
                 result = full_fifo_diverge(
                     float(effective_demands[0]), ratios, effective_supplies
                 )
-            else:
+            elif node.node_type == "general_full_fifo":
+                effective_demands = raw_demands.copy()
+                effective_supplies = raw_supplies.copy()
+                result = general_full_fifo_junction(
+                    effective_demands,
+                    np.asarray(node.turning_ratios, dtype=np.float64),
+                    np.asarray(node.priorities, dtype=np.float64),
+                    effective_supplies,
+                )
+            else:  # priority_merge
                 nominal_capacities = np.asarray(
                     [
                         min(incoming.fd.capacity, outgoing_links[0].fd.capacity)

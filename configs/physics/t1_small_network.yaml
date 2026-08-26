@@ -1,4 +1,4 @@
-schema_version: "1.0"
+schema_version: "1.1"
 artifact_role: software_verification_contract
 scientific_evidence_status: NOT_SCIENTIFIC_EVIDENCE
 model: synchronous_godunov_ctm_small_dag
@@ -25,10 +25,15 @@ scope:
       outgoing_links: 1
       allocation: weighted_water_filling
       unused_priority_share_redistributed: true
+    general_full_fifo:
+      incoming_links: ">=2"
+      outgoing_links: ">=2"
+      turning_ratio_rows_sum_to_one: true
+      fixed_input_priorities: true
+      priorities_strictly_positive: true
+      allocation: simultaneous_progressive_filling
+      movement_capacity_factors: NOT_IMPLEMENTED_REQUIRES_PHASE_CONFLICT_MODEL
   explicitly_rejected:
-    general_mxn:
-      status: NOT_IMPLEMENTED_FAIL_CLOSED
-      reason: requires_a_preregistered_multi_movement_node_model
     partial_fifo:
       status: NOT_IMPLEMENTED_FAIL_CLOSED
       reason: requires_preregistered_lane_groups_and_mutual_restrictions
@@ -80,6 +85,12 @@ verification_cases:
   - signal_shutdown_and_recovery
   - full_fifo_diverge_blocked_exit
   - priority_merge_allocation
+  - published_four_by_four_general_full_fifo_reference
+  - general_full_fifo_network_mass_conservation
+  - unequal_priority_overlapping_multioutput_reference
+  - elementary_solver_random_differential_reductions
+  - cross_scale_event_activation_regressions
+  - analytical_open_boundary_flow_and_mass_delta
   - finite_storage_spillback
   - heterogeneous_link_mass_conservation
   - illegal_topology_rejection

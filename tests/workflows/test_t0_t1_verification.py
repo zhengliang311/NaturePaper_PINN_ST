@@ -34,11 +34,12 @@ def test_report_covers_required_t0_t1_contracts(report: dict) -> None:
         "T1_SMALL_NETWORK_MASS",
         "T1_FINITE_STORAGE_SPILLBACK",
         "T1_TIME_VARYING_MOVEMENT_CAPACITY",
-        "T1_GENERAL_MXN",
+        "T1_GENERAL_MXN_FULL_FIFO",
         "T1_PARTIAL_FIFO",
+        "T1_MOVEMENT_PHASE_CONFLICT_SIGNALS",
     }
     required = [check for check in checks.values() if check["required_for_implemented_scope"]]
-    assert len(required) == 10
+    assert len(required) == 11
     assert all(check["status"] == "PASS" for check in required)
     assert report["summary"]["implemented_scope_passed"] is True
     assert report["summary"]["verification_status"] == "PASSED_WITH_BLOCKED_SCOPE"
@@ -55,12 +56,14 @@ def test_unsupported_junction_scopes_are_blocked_and_cannot_be_claimed(report: d
         "status": "BLOCKED",
         "claim_allowed": False,
     }
-    general = checks_by_id(report)["T1_GENERAL_MXN"]
-    assert general["status"] == "BLOCKED"
-    assert general["implemented"] is False
-    assert general["required_for_implemented_scope"] is False
-    assert "Do not claim" in general["gate_effect"]
-    assert report["coverage"]["t1_not_implemented"]["general_mxn"] == {
+    signals = checks_by_id(report)["T1_MOVEMENT_PHASE_CONFLICT_SIGNALS"]
+    assert signals["status"] == "BLOCKED"
+    assert signals["implemented"] is False
+    assert signals["required_for_implemented_scope"] is False
+    assert "Do not claim" in signals["gate_effect"]
+    assert report["coverage"]["t1_not_implemented"][
+        "movement_phase_conflict_signals"
+    ] == {
         "status": "BLOCKED",
         "claim_allowed": False,
     }
@@ -84,6 +87,10 @@ def test_provenance_uses_portable_relative_paths(report: dict) -> None:
     assert "src/cascade_pinn/physics/network.py" in report["provenance"]["source_sha256"]
     assert (
         "configs/physics/t1_small_network.yaml" in report["provenance"]["source_sha256"]
+    )
+    assert (
+        "src/cascade_pinn/physics/general_junction.py"
+        in report["provenance"]["source_sha256"]
     )
     assert all(not Path(path).is_absolute() for path in report["provenance"]["source_sha256"])
 
@@ -120,6 +127,7 @@ def test_junction_metrics_satisfy_conservation_and_hard_constraints(report: dict
     checks = checks_by_id(report)
     diverge = checks["T1_FULL_FIFO_DIVERGE"]
     merge = checks["T1_PRIORITY_MERGE"]
+    general = checks["T1_GENERAL_MXN_FULL_FIFO"]
 
     assert abs(diverge["metrics"]["main_conservation_residual"]) <= 1.0e-12
     assert diverge["metrics"]["main_outgoing_flows"] == pytest.approx(
@@ -135,7 +143,33 @@ def test_junction_metrics_satisfy_conservation_and_hard_constraints(report: dict
     assert merge["metrics"]["incoming_flows"] == pytest.approx(
         merge["metrics"]["scaled_priority_incoming_flows"]
     )
-
+    assert general["status"] == "PASS"
+    assert general["implemented"] is True
+    assert general["criterion_results"][
+        "published_four_by_four_table_reproduced_within_rounding"
+    ] is True
+    assert general["metrics"]["maximum_rounding_interval_fraction"] <= 1.0
+    assert general["metrics"]["published_conservation_residual"] == pytest.approx(
+        0.0,
+        abs=1.0e-9,
+    )
+    integrated_movement = general["metrics"]["integrated_first_movement_flows"]
+    assert integrated_movement[0] == pytest.approx(
+        [0.08, 0.02], abs=2.0e-12
+    )
+    assert integrated_movement[1] == pytest.approx(
+        [0.02, 0.08], abs=2.0e-12
+    )
+    assert general["metrics"]["absolute_ledger_closure_error"] <= 2.0e-12
+    assert general["metrics"]["cumulative_inflow_mass"] > 0.0
+    assert general["metrics"]["cumulative_outflow_mass"] > 0.0
+    assert general["metrics"]["hard_density_violations"] == 0
+    assert general["criterion_results"][
+        "analytical_first_step_mass_delta_matches"
+    ] is True
+    assert general["criterion_results"][
+        "boundary_flow_histories_reconcile_to_ledger"
+    ] is True
 
 
 def test_integrated_network_metrics_satisfy_the_declared_scope(report: dict) -> None:
@@ -169,8 +203,10 @@ def test_integrated_network_metrics_satisfy_the_declared_scope(report: dict) -> 
     assert movement["metrics"]["hard_density_violations"] == 0
     assert "movement-capacity-factor" in movement["requirement"]
     assert report["coverage"]["t1_implemented"][-1] == (
-        "deterministic_time_varying_movement_capacity_factor"
+        "single_commodity_fixed_turning_positive_priority_general_mxn_full_fifo"
     )
+
+
 def test_report_is_strict_json_without_nan(report: dict) -> None:
     encoded = json.dumps(report, allow_nan=False)
     decoded = json.loads(encoded)
@@ -197,4 +233,8 @@ def test_cli_writes_machine_readable_json_and_returns_success(tmp_path: Path) ->
     assert summary["gate_decision"] == "NOT_ASSESSED"
     assert artifact["summary"]["implemented_scope_passed"] is True
     assert checks_by_id(artifact)["T1_PARTIAL_FIFO"]["status"] == "BLOCKED"
-    assert checks_by_id(artifact)["T1_GENERAL_MXN"]["status"] == "BLOCKED"
+    assert checks_by_id(artifact)["T1_GENERAL_MXN_FULL_FIFO"]["status"] == "PASS"
+    assert (
+        checks_by_id(artifact)["T1_MOVEMENT_PHASE_CONFLICT_SIGNALS"]["status"]
+        == "BLOCKED"
+    )

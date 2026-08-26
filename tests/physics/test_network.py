@@ -256,13 +256,93 @@ def test_heterogeneous_link_lengths_preserve_whole_network_mass_ledger() -> None
     assert max(abs(step.balance_residual) for step in ledger.steps) < 2e-15
 
 
-def test_general_mxn_and_partial_fifo_are_explicitly_rejected() -> None:
-    with pytest.raises(NotImplementedError, match="general MxN"):
+def test_general_full_fifo_mxn_is_integrated_and_conservative() -> None:
+    links = (
+        make_link("in_a", None, "x"),
+        make_link("in_b", None, "x"),
+        make_link("out_a", "x", None),
+        make_link("out_b", "x", None),
+    )
+    node = NetworkJunction(
+        node_id="x",
+        node_type="general_full_fifo",
+        incoming_links=("in_a", "in_b"),
+        outgoing_links=("out_a", "out_b"),
+        turning_ratios=((0.8, 0.2), (0.2, 0.8)),
+        priorities=(1.0, 1.0),
+    )
+    network = DAGNetworkCTM(
+        links=links,
+        junctions=(node,),
+        dt=0.2,
+        source_demands={"in_a": 0.12, "in_b": 0.18},
+        sink_supplies={"out_a": 0.11, "out_b": 0.17},
+    )
+    initial = {
+        "in_a": np.full(4, 0.6),
+        "in_b": np.full(4, 0.6),
+        "out_a": np.full(4, 0.8),
+        "out_b": np.full(4, 0.1),
+    }
+
+    first = network.compute_flows(initial).node_flows["x"].result
+    np.testing.assert_allclose(first.incoming_flows, [0.1, 0.1], atol=2e-15)
+    np.testing.assert_allclose(first.outgoing_flows, [0.1, 0.1], atol=2e-15)
+    np.testing.assert_allclose(
+        first.movement_flows,
+        [[0.08, 0.02], [0.02, 0.08]],
+        atol=2e-15,
+    )
+    result = network.run(initial, steps=30)
+    analytical_step = network.step(initial)
+    assert analytical_step.flows.source_inflows == pytest.approx(
+        {"in_a": 0.12, "in_b": 0.18}, abs=1.0e-12
+    )
+    assert analytical_step.flows.sink_outflows == pytest.approx(
+        {"out_a": 0.11, "out_b": 0.10}, abs=1.0e-12
+    )
+    assert analytical_step.mass_after - analytical_step.mass_before == pytest.approx(
+        0.018, abs=1.0e-12
+    )
+    ledger = result.ledger
+    expected_final_mass = (
+        ledger.initial_mass
+        + ledger.cumulative_inflow_mass
+        - ledger.cumulative_outflow_mass
+        + ledger.cumulative_source_mass
+    )
+    assert ledger.final_mass == pytest.approx(
+        expected_final_mass,
+        abs=2e-12,
+    )
+    assert ledger.cumulative_inflow_mass > 0.0
+    assert result.source_inflows["in_a"][0] == pytest.approx(0.12)
+    assert result.source_inflows["in_b"][0] == pytest.approx(0.18)
+    assert result.sink_outflows["out_a"][0] == pytest.approx(0.11)
+    assert result.sink_outflows["out_b"][0] == pytest.approx(0.10)
+    history_inflow_mass = network.dt * sum(
+        float(np.sum(values)) for values in result.source_inflows.values()
+    )
+    history_outflow_mass = network.dt * sum(
+        float(np.sum(values)) for values in result.sink_outflows.values()
+    )
+    assert history_inflow_mass == pytest.approx(ledger.cumulative_inflow_mass)
+    assert history_outflow_mass == pytest.approx(ledger.cumulative_outflow_mass)
+    assert ledger.cumulative_outflow_mass > 0.0
+    assert max(
+        abs(flow["x"].result.conservation_residual)
+        for flow in result.node_flow_history
+    ) < 2e-15
+
+
+def test_partial_fifo_and_uncontracted_general_nodes_are_explicitly_rejected() -> None:
+    with pytest.raises(NotImplementedError, match="general_full_fifo"):
         NetworkJunction(
             node_id="x",
-            node_type="priority_merge",
+            node_type="general_mxn",
             incoming_links=("a", "b"),
             outgoing_links=("c", "d"),
+            turning_ratios=((0.5, 0.5), (0.5, 0.5)),
             priorities=(1.0, 1.0),
         )
 
@@ -274,6 +354,37 @@ def test_general_mxn_and_partial_fifo_are_explicitly_rejected() -> None:
             outgoing_links=("b", "c"),
             turning_ratios=(0.5, 0.5),
             fifo_mode="partial",
+        )
+
+    with pytest.raises(NotImplementedError, match="phase-conflict signal contract"):
+        NetworkJunction(
+            node_id="x",
+            node_type="general_full_fifo",
+            incoming_links=("a", "b"),
+            outgoing_links=("c", "d"),
+            turning_ratios=((0.5, 0.5), (0.5, 0.5)),
+            priorities=(1.0, 1.0),
+            movement_capacity_factors=(1.0, 1.0, 1.0, 1.0),
+        )
+
+    with pytest.raises(TypeError, match="booleans"):
+        NetworkJunction(
+            node_id="mixed_bool_priority",
+            node_type="general_full_fifo",
+            incoming_links=("a", "b"),
+            outgoing_links=("c", "d"),
+            turning_ratios=((0.5, 0.5), (0.5, 0.5)),
+            priorities=(True, 1.0),
+        )
+
+    with pytest.raises(TypeError, match="booleans"):
+        NetworkJunction(
+            node_id="mixed_bool_ratio",
+            node_type="general_full_fifo",
+            incoming_links=("a", "b"),
+            outgoing_links=("c", "d"),
+            turning_ratios=((True, 0.0), (0.5, 0.5)),
+            priorities=(1.0, 1.0),
         )
 
 
@@ -356,6 +467,10 @@ def test_state_contract_and_result_arrays_are_immutable() -> None:
         network.step({"up": np.zeros(3), "down": np.zeros(4)})
     with pytest.raises(TypeError, match="booleans"):
         network.step({"up": np.zeros(4, dtype=bool), "down": np.zeros(4)})
+    with pytest.raises(TypeError, match="booleans"):
+        network.step(
+            {"up": [True, 0.1, 0.1, 0.1], "down": np.zeros(4)}
+        )
 
     result = network.run({"up": 0.1, "down": 0.2}, steps=1)
     with pytest.raises(ValueError):
