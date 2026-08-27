@@ -13,6 +13,7 @@ from cascade_pinn.physics.network import (
     NetworkJunction,
     NetworkLink,
     NetworkNodeFlow,
+    NetworkReplaySpec,
     NetworkSimulationResult,
     NetworkStepResult,
     SynchronousNetworkCTM,
@@ -106,7 +107,10 @@ def _rebuild_simulation(
         'node_flow_history': result.node_flow_history,
         'source_inflows': result.source_inflows,
         'sink_outflows': result.sink_outflows,
+        'source_demand_history': result.source_demand_history,
+        'sink_supply_history': result.sink_supply_history,
         'ledger': result.ledger,
+        'network_spec': result.network_spec,
         'dt': result.dt,
         'link_cell_counts': result.link_cell_counts,
         'link_cell_widths': result.link_cell_widths,
@@ -128,6 +132,9 @@ def _rebuild_flux(
         'node_flows': result.node_flows,
         'source_inflows': result.source_inflows,
         'sink_outflows': result.sink_outflows,
+        'time': result.time,
+        'raw_source_demands': result.raw_source_demands,
+        'raw_sink_supplies': result.raw_sink_supplies,
         'link_endpoints': result.link_endpoints,
         'node_topology': result.node_topology,
         'source_link_ids': result.source_link_ids,
@@ -142,8 +149,11 @@ def _rebuild_step(
     **changes: object,
 ) -> NetworkStepResult:
     values = {
+        'pre_densities': result.pre_densities,
         'densities': result.densities,
         'flows': result.flows,
+        'network_spec': result.network_spec,
+        'time': result.time,
         'dt': result.dt,
         'link_cell_counts': result.link_cell_counts,
         'link_cell_widths': result.link_cell_widths,
@@ -159,20 +169,23 @@ def _rebuild_step(
 
 
 def _rebuild_node_flow(
-    result: NetworkNodeFlow,
+    record: NetworkNodeFlow,
     **changes: object,
 ) -> NetworkNodeFlow:
     values = {
-        'node_id': result.node_id,
-        'node_type': result.node_type,
-        'incoming_links': result.incoming_links,
-        'outgoing_links': result.outgoing_links,
-        'raw_incoming_demands': result.raw_incoming_demands,
-        'raw_outgoing_supplies': result.raw_outgoing_supplies,
-        'effective_incoming_demands': result.effective_incoming_demands,
-        'effective_outgoing_supplies': result.effective_outgoing_supplies,
-        'movement_capacity_factors': result.movement_capacity_factors,
-        'result': result.result,
+        'node_id': record.node_id,
+        'node_type': record.node_type,
+        'incoming_links': record.incoming_links,
+        'outgoing_links': record.outgoing_links,
+        'raw_incoming_demands': record.raw_incoming_demands,
+        'raw_outgoing_supplies': record.raw_outgoing_supplies,
+        'effective_incoming_demands': record.effective_incoming_demands,
+        'effective_outgoing_supplies': record.effective_outgoing_supplies,
+        'movement_capacity_factors': record.movement_capacity_factors,
+        'result': record.result,
+        'turning_ratios': record.turning_ratios,
+        'priorities': record.priorities,
+        'mutual_restriction_intervals': record.mutual_restriction_intervals,
     }
     values.update(changes)
     return NetworkNodeFlow(**values)  # type: ignore[arg-type]
@@ -1313,7 +1326,7 @@ def test_cell_topology_binds_step_and_simulation_density_mass() -> None:
     forged_step_density = dict(step.densities)
     forged_step_density['up'] = forged_step_density['up'].copy()
     forged_step_density['up'][0] += 0.01
-    with pytest.raises(ValueError, match='mass_after.*defining identity'):
+    with pytest.raises(ValueError, match='synchronous CTM replay'):
         _rebuild_step(step, densities=forged_step_density)
 
     forged_counts = dict(step.link_cell_counts)
@@ -1325,10 +1338,289 @@ def test_cell_topology_binds_step_and_simulation_density_mass() -> None:
     forged_history = dict(simulation.link_densities)
     forged_history['up'] = forged_history['up'].copy()
     forged_history['up'][1, 0] += 0.01
-    with pytest.raises(ValueError, match='mass_after.*density histories'):
+    with pytest.raises(ValueError, match='synchronous CTM replay'):
         _rebuild_simulation(simulation, link_densities=forged_history)
 
     forged_widths = dict(simulation.link_cell_widths)
     forged_widths['up'] *= 1.1
-    with pytest.raises(ValueError, match='initial_mass.*density histories'):
+    with pytest.raises(ValueError, match='link_cell_widths disagree with network_spec'):
         _rebuild_simulation(simulation, link_cell_widths=forged_widths)
+
+
+def test_network_step_result_requires_the_exact_flux_evidence_type() -> None:
+    network = make_one_to_one(source_demand=0.3, sink_supply=0.27)
+    state = {"up": np.full(4, 0.1), "down": np.full(4, 0.2)}
+    valid = network.step(state)
+
+    class FluxSubclass(NetworkFluxResult):
+        pass
+
+    constructor_fields = {
+        name: getattr(valid.flows, name)
+        for name, definition in valid.flows.__dataclass_fields__.items()
+        if definition.init
+    }
+    subclass_flow = FluxSubclass(**constructor_fields)
+    with pytest.raises(TypeError, match="exact NetworkFluxResult"):
+        _rebuild_step(valid, flows=subclass_flow)
+
+
+def test_network_node_flow_requires_the_exact_evidence_type() -> None:
+    network = make_one_to_one(source_demand=0.3, sink_supply=0.27)
+    state = {"up": np.full(4, 0.1), "down": np.full(4, 0.2)}
+    valid = network.run(state, steps=1)
+    record = valid.node_flow_history[0]["j"]
+    constructor_fields = {
+        name: getattr(record, name)
+        for name, definition in record.__dataclass_fields__.items()
+        if definition.init
+    }
+
+    class NodeFlowSubclass(NetworkNodeFlow):
+        pass
+
+    with pytest.raises(TypeError, match="exact NetworkNodeFlow"):
+        NodeFlowSubclass(**constructor_fields)
+
+    class DispatchSuppressingSubclass(NetworkNodeFlow):
+        def __post_init__(self) -> None:
+            pass
+
+    forged = DispatchSuppressingSubclass(**constructor_fields)
+    with pytest.raises(TypeError, match="exact NetworkNodeFlow"):
+        _rebuild_simulation(
+            valid,
+            node_flow_history=({"j": forged},),
+        )
+
+
+def test_all_three_node_solver_result_subclasses_are_rejected() -> None:
+    one_to_one = make_one_to_one(source_demand=0.3, sink_supply=0.27)
+    one_state = {"up": np.full(4, 0.1), "down": np.full(4, 0.2)}
+    records = [one_to_one.compute_flows(one_state).node_flows["j"]]
+
+    general_links = (
+        make_link("in_a", None, "x"),
+        make_link("in_b", None, "x"),
+        make_link("out_a", "x", None),
+        make_link("out_b", "x", None),
+    )
+    general_node = NetworkJunction(
+        node_id="x",
+        node_type="general_full_fifo",
+        incoming_links=("in_a", "in_b"),
+        outgoing_links=("out_a", "out_b"),
+        turning_ratios=((0.8, 0.2), (0.2, 0.8)),
+        priorities=(1.0, 1.0),
+    )
+    general = DAGNetworkCTM(
+        general_links,
+        (general_node,),
+        0.2,
+        {"in_a": 0.12, "in_b": 0.18},
+        {"out_a": 0.11, "out_b": 0.17},
+    )
+    general_state = {
+        "in_a": np.full(4, 0.6),
+        "in_b": np.full(4, 0.6),
+        "out_a": np.full(4, 0.8),
+        "out_b": np.full(4, 0.1),
+    }
+    records.append(general.compute_flows(general_state).node_flows["x"])
+
+    intervals = np.zeros((1, 2, 2, 2), dtype=np.float64)
+    intervals[0, 0, 0] = (0.0, 1.0)
+    intervals[0, 1, 1] = (0.0, 1.0)
+    partial_links = (
+        make_link("in", None, "p"),
+        make_link("left", "p", None),
+        make_link("right", "p", None),
+    )
+    partial_node = NetworkJunction(
+        node_id="p",
+        node_type="mutual_restriction_partial_fifo",
+        incoming_links=("in",),
+        outgoing_links=("left", "right"),
+        turning_ratios=((0.5, 0.5),),
+        priorities=(1.0,),
+        mutual_restriction_intervals=intervals,
+    )
+    partial = SynchronousNetworkCTM(
+        partial_links,
+        (partial_node,),
+        0.2,
+        {"in": 0.2},
+        {"left": 0.2, "right": 0.2},
+    )
+    partial_state = {
+        "in": np.full(4, 0.5),
+        "left": np.full(4, 0.1),
+        "right": np.full(4, 0.1),
+    }
+    records.append(partial.compute_flows(partial_state).node_flows["p"])
+
+    for record in records:
+        result_type = type(record.result)
+        result_subclass = type(f"{result_type.__name__}Subclass", (result_type,), {})
+        result_fields = {
+            name: getattr(record.result, name)
+            for name, definition in record.result.__dataclass_fields__.items()
+            if definition.init
+        }
+        subclass_result = result_subclass(**result_fields)
+        with pytest.raises(TypeError, match="exact junction-flow result"):
+            _rebuild_node_flow(record, result=subclass_result)
+
+
+def test_simulation_ledger_evidence_requires_exact_types_and_tuple_steps() -> None:
+    network = make_one_to_one(source_demand=0.3, sink_supply=0.27)
+    state = {"up": np.full(4, 0.1), "down": np.full(4, 0.2)}
+    valid = network.run(state, steps=1)
+    step = valid.ledger.steps[0]
+    step_fields = {
+        name: getattr(step, name)
+        for name, definition in step.__dataclass_fields__.items()
+        if definition.init
+    }
+    step_subclass = type("MassBalanceStepSubclass", (type(step),), {})
+    subclass_step = step_subclass(**step_fields)
+    ledger_with_subclass_step = MassLedger(
+        valid.ledger.initial_mass,
+        (subclass_step,),
+    )
+    with pytest.raises(TypeError, match="exact MassBalanceStep"):
+        _rebuild_simulation(valid, ledger=ledger_with_subclass_step)
+
+    class MassLedgerSubclass(MassLedger):
+        pass
+
+    subclass_ledger = MassLedgerSubclass(
+        valid.ledger.initial_mass,
+        valid.ledger.steps,
+    )
+    with pytest.raises(TypeError, match="exact MassLedger"):
+        _rebuild_simulation(valid, ledger=subclass_ledger)
+
+    forged_steps_container = _unchecked_dataclass_copy(
+        valid.ledger,
+        steps=list(valid.ledger.steps),
+    )
+    with pytest.raises(TypeError, match="steps must be an exact tuple"):
+        _rebuild_simulation(valid, ledger=forged_steps_container)
+
+
+def test_mass_ledger_normalizes_stateful_scalars_before_grid_comparison() -> None:
+    network = make_one_to_one(source_demand=0.3, sink_supply=0.27)
+    state = {"up": np.full(4, 0.1), "down": np.full(4, 0.2)}
+    valid = network.run(state, steps=1)
+
+    class FlipFloat(float):
+        def __new__(
+            cls,
+            value: float,
+            replacement: float,
+        ) -> FlipFloat:
+            instance = super().__new__(cls, value)
+            instance.read_count = 0
+            instance.replacement = replacement
+            return instance
+
+        def __float__(self) -> float:
+            self.read_count += 1
+            if self.read_count == 1:
+                return super().__float__()
+            return self.replacement
+
+    step = _unchecked_dataclass_copy(
+        valid.ledger.steps[0],
+        time_start=FlipFloat(valid.ledger.steps[0].time_start, 10.0),
+        time_end=FlipFloat(valid.ledger.steps[0].time_end, 11.0),
+    )
+    ledger = _unchecked_dataclass_copy(valid.ledger, steps=(step,))
+    rebuilt = _rebuild_simulation(valid, ledger=ledger)
+
+    assert type(rebuilt.ledger.steps[0].time_start) is float
+    assert type(rebuilt.ledger.steps[0].time_end) is float
+    assert rebuilt.ledger.steps[0].time_start == rebuilt.times[0]
+    assert rebuilt.ledger.steps[0].time_end == rebuilt.times[1]
+
+
+def test_identifier_subclasses_are_rejected_from_network_topology() -> None:
+    class ConfusingIdentifier(str):
+        pass
+
+    with pytest.raises(ValueError, match="non-empty, whitespace-trimmed string"):
+        NetworkLink(
+            link_id=ConfusingIdentifier("subclass"),
+            fd=make_fd(),
+            length=1.0,
+            n_cells=4,
+            upstream_node=None,
+            downstream_node="j",
+        )
+
+
+def test_simulation_rejects_same_mass_density_history_above_jam() -> None:
+    network = make_one_to_one(source_demand=0.3, sink_supply=0.27)
+    state = {"up": np.full(4, 0.25), "down": np.full(4, 0.25)}
+    valid = network.run(state, steps=1)
+    forged = {
+        link_id: history.copy()
+        for link_id, history in valid.link_densities.items()
+    }
+    # Add one unit to a cell, then remove four exact binary quarters elsewhere.
+    forged["up"][0, 0] = 1.25
+    forged["up"][0, 1:] = 0.0
+    forged["down"][0, 0] = 0.0
+    assert math.fsum(forged["up"][0]) + math.fsum(forged["down"][0]) == 2.0
+    with pytest.raises(ValueError, match=r"density must lie in \[0, 1.0\]"):
+        _rebuild_simulation(valid, link_densities=forged)
+
+
+def test_simulation_rejects_internal_flux_and_density_transition_forgery() -> None:
+    network = make_one_to_one(source_demand=0.3, sink_supply=0.27)
+    state = {"up": np.full(4, 0.1), "down": np.full(4, 0.2)}
+    valid = network.run(state, steps=1)
+
+    forged_fluxes = {
+        link_id: history.copy() for link_id, history in valid.link_fluxes.items()
+    }
+    forged_fluxes["up"][0, 1] += 0.01
+    with pytest.raises(ValueError, match="Godunov/network replay"):
+        _rebuild_simulation(valid, link_fluxes=forged_fluxes)
+
+    forged_densities = {
+        link_id: history.copy()
+        for link_id, history in valid.link_densities.items()
+    }
+    forged_densities["up"][1, 1] += 0.01
+    forged_densities["up"][1, 2] -= 0.01
+    with pytest.raises(ValueError, match="synchronous CTM replay"):
+        _rebuild_simulation(valid, link_densities=forged_densities)
+
+
+def test_simulation_rejects_forged_fundamental_diagram_spec() -> None:
+    network = make_one_to_one(source_demand=0.3, sink_supply=0.27)
+    state = {"up": np.full(4, 0.1), "down": np.full(4, 0.2)}
+    valid = network.run(state, steps=1)
+    forged_links = tuple(
+        NetworkLink(
+            link_id=link.link_id,
+            fd=(
+                TriangularFundamentalDiagram(0.8, 0.5, 1.0)
+                if link.link_id == "up"
+                else link.fd
+            ),
+            length=link.length,
+            n_cells=link.n_cells,
+            upstream_node=link.upstream_node,
+            downstream_node=link.downstream_node,
+        )
+        for link in valid.network_spec.links
+    )
+    forged_spec = NetworkReplaySpec(
+        links=forged_links,
+        junctions=valid.network_spec.junctions,
+    )
+    with pytest.raises(ValueError, match="physics replay|Godunov/network replay"):
+        _rebuild_simulation(valid, network_spec=forged_spec)

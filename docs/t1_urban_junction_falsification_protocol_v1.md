@@ -2,13 +2,18 @@
 
 Status: `LOCKED_FOR_EXPLORATORY_SOFTWARE_VERIFICATION / NOT A GATE DECISION`
 
-This protocol targets one of the largest remaining construct-validity gaps in
-the T1 reference physics and defines a falsification path for it. The current
-standalone software slice only partially reduces that gap. A full-FIFO node can
+This protocol targets one of the largest construct-validity risks in the T1
+reference physics and defines a falsification path for it. A full-FIFO node can
 turn congestion in one exclusive turn lane into complete blocking of an
 approach. A model that omits movement conflicts can also grant incompatible
 movements capacity at the same time. Either shortcut can manufacture, erase,
-or reverse a claimed network cascade.
+or reverse a claimed network cascade. The v8 integrated software model now
+connects topology-bound signals, incidents, mutual-restriction partial FIFO,
+and directed cycles for development falsification. At the source-commit freeze
+timepoint it remains `IMPLEMENTED_DEVELOPMENT_AWAITING_FORMAL_REPLAY`;
+a formal result can be identified only by the outer v8 evidence report and
+two-commit protocol. That evidence identity is separate from the blocked
+calibrated physical/empirical campaign.
 
 The machine-readable contract is
 `configs/physics/t1_urban_junction_contract.yaml`. Its semantics are locked for
@@ -82,11 +87,14 @@ ULPs capped at `0.125` step; state construction is controlled and step results
 require an exact predecessor/request transition witness. The combined frozen
 signal contract SHA256 is
 `f0a1f87f6a038125f21b202129db07247fbbd96130e9e2f8c04fedb103884b6c`.
-This is not exhaustive controller validation. Signal movements remain opaque
-string identifiers, not topology-bound
-`(incoming_link_id, outgoing_link_id)` objects. That topology binding, and a
-temporally overlapping incident across GREEN--YELLOW--ALL_RED, remain part of
-the blocked integrated falsification campaign.
+This is not exhaustive controller validation. Movement identifiers in this
+legacy standalone golden trajectory remain opaque strings. In the separate v8
+development implementation, every positive-turning movement is instead bound
+by `node_id` plus a `SignalMovement(incoming_link_id, outgoing_link_id)` ordered
+pair, and signal and incident factors are applied in the same network run.
+That integrated implementation does not make the one standalone golden
+trajectory exhaustive and does not establish a real city's phase plan,
+detector logic, permissive turns, or lost time.
 
 ## Algorithmic independence and numerical evidence
 
@@ -145,50 +153,108 @@ evidence that a real controller or city follows the reference model.
 
 ## Network tests and counterexamples
 
-The registered integrated campaign requires at least 100 fixed-seed,
-60--90 minute small-network runs. The current implemented cyclic check is
-only a 60--90-step, 12--18-model-time-unit mass-conservation smoke/stress
-suite. Its frozen network-specification SHA256 is
+### Historical v7 cyclic smoke/stress evidence
+
+The v7 cyclic check remains a separate 100-scenario, 60--90-step,
+12--18-model-time-unit numerical smoke/stress suite. Its frozen
+network-specification SHA256 is
 `c9ab3d91312ce17cb2848e6a707a16e281f79917415b07863c779dcd9bff690e`,
-and its 100-scenario input-manifest SHA256 is
+and its input-manifest SHA256 is
 `ba3bb289807c9d60bf6a21751afa824ab399bc595e48f14305d6343923fae7b3`.
-The specification includes ordered link endpoints, fundamental diagrams,
-lengths and cells; ordered node incidence, priorities and turning ratios;
-`dt`; and the shock movement/factor placement. Verifier-side cycle,
-topology-fingerprint, positive target-support, and exact factor-propagation
-checks pass in 100/100 scenarios. Maximum relative ledger error is
-`2.32885764384602e-15` and maximum absolute step residual is
-`3.712308238590367e-16`.
+It established synchronous topology, scheduled-factor propagation, positive
+feedback support, and mass accounting on the frozen cycle. Its maximum
+relative ledger error was `2.32885764384602e-15` and maximum absolute step
+residual was `3.712308238590367e-16`. Those historical results remain valid
+within their declared software scope, but their 12--18 dimensionless
+model-time units are not 60--90 physical minutes and the suite did not test a
+paired outcome reversal.
 
-These checks establish topology, schedule, control-factor propagation, and
-mass accounting only. The feedback movement is positive in 100/100 scenarios,
-but this is descriptive and not a causal criterion. The checks do not establish
-that the capacity constraint binds, changes a trajectory, or causes an
-outcome: no paired no-shock response or outcome reversal is yet bound into the
-report. This is not the registered minute-calibrated campaign.
-All interfaces use the same pre-step state. The required future
-counterexamples are:
+### Integrated software-model falsification v8
 
-- an exclusive blocked turn for which full FIFO creates a false cascade;
-- conflicting green movements that create a false improvement;
-- cyclic feedback that reverses a DAG/local conclusion.
+The distinct v8 slice has status
+`IMPLEMENTED_DEVELOPMENT_AWAITING_FORMAL_REPLAY` specifically at the
+source-commit freeze timepoint, before the outer evidence report can exist.
+The frozen specification is
+`configs/physics/t1_integrated_falsification_v8.yaml` with SHA256
+`499de9e682fc337f7a4baa0a9677d3627605e460ba214e1c2b185f809513f126`.
+Its frozen analysis-contract SHA256 is
+`8a886752d8373579d6bb0f8a0b1311ba40983cb4504e7ab3dd253781f06d5269`,
+and its frozen arm-definition-manifest SHA256 is
+`b91d13520a3be025d9fe87531f83130d7d9d3bd03988195d38e31af12fb3e9a1`.
+The freeze is development-derived, not external preregistration. Its domain is
+road transportation networks only and its evidence scope is software-model
+falsification only. Time is expressed only in model-time units;
+`seconds_per_model_time_unit` and `duration_minutes` are both null.
 
-For the registered integrated campaign, closed-network relative mass error
-must not exceed `1e-6`; the open-boundary ledger error must not exceed
-`0.1%`; shock arrival may differ from the frozen reference by no more than one
-output interval or one cell. The current smoke/stress check is not an outcome
-or direction-reversal test.
+One complete development run retained all 28 scheduled arms: 8 primary arms
+and 20 CF3 robustness arms, with 2,814 external-boundary records. All 28 arms
+passed their current development criteria. The three frozen within-model
+counterexamples produced:
+
+- CF1: full cross-FIFO discharged `0` model-mass units on the unblocked
+  movement, lane-specific partial FIFO discharged `20`, and the contrast was
+  `+20`;
+- CF2: the canonical conflict-safe trajectory discharged `100` model-mass
+  units, the exact-edge-omission unsafe negative control discharged `400`, and
+  the contrast was `+300`; the canonical conflict audit counted `0` events for
+  the safe arm and `40` for the deliberately unsafe negative control, which is
+  ineligible as control evidence;
+- CF3: the primary candidate-minus-baseline contrast was
+  `+12.764321460730002` on the DAG and `-10.816666481762866` on the cycle. The
+  five robustness pairs `(DAG, CYCLE)` were
+  `beta_075_h40=(11.046817413241797, -11.01425778464801)`,
+  `beta_085_h40=(14.550864204302457, -10.550552447441135)`,
+  `beta_075_h45=(35.111575823479996, -11.5333807424621)`,
+  `beta_080_h45=(39.08003063258769, -10.728962689030254)`, and
+  `beta_085_h45=(43.15553019543188, -9.818269053490496)`.
+
+Across that development run, the maximum hard-constraint violation count was
+zero, maximum relative mass error was `3.6675925466382136e-16`, maximum
+absolute step residual was `7.194245199571014e-14`, and maximum absolute
+cumulative residual was `2.0605739337042905e-13`. The frozen
+arm-definition-manifest SHA256 is
+`b91d13520a3be025d9fe87531f83130d7d9d3bd03988195d38e31af12fb3e9a1`.
+The current development-report content SHA256 is
+`b3be14e13a7aa43162185296b71dee31f2ad053c988f1b5052be3d6f91438ed8`;
+it is a development observation only, not a formal freeze or acceptance
+anchor. Formal acceptance recomputes the content digest and compares the full
+replay instead of pinning this development-result value.
+
+These are source-commit development observations, not a completed formal
+replay. They close
+the obsolete software-connectivity statement and show the three prescribed
+counterexamples within the frozen model, but they do not supply physical-time
+calibration, real-data validation, empirical cascade evidence, or a causal
+intervention estimate.
+
+### Blocked calibrated campaign
+
+`integrated_calibrated_campaign` remains `BLOCKED_NOT_IMPLEMENTED`.
+Unblocking it requires real road topology, demand, signal-timing,
+incident/event, and physical-time calibration data; at least 100 independent
+frozen runs lasting 60--90 physical minutes; the registered endpoint/event
+contracts; and independent PHY/MATH/STAT/PI content-hash signoff after G2.
+Outer formal software evidence is a separate provenance requirement, not a
+calibration unblock condition. Closed-network relative mass error must not
+exceed `1e-6`, open-boundary ledger error must not exceed `0.1%`, and shock
+arrival may differ from its frozen physical reference by no more than one
+output interval or one cell. Development model-time arms cannot be counted as
+those calibrated cases.
 
 ## Interpretation boundary
 
-Passing the currently implemented standalone checks supports only narrow T1
-software semantics and candidate G3 technical evidence. The complete protocol
-cannot pass until the integrated partial-FIFO plus SPaT cyclic-network campaign,
-the calibrated scenarios, and all registered counterexamples have been
-executed. Formal G3 remains downstream of G2 and requires genuine
-PHY/MATH/STAT/PI review with content hashes. Neither the current checks nor a
-future protocol pass alone establishes an empirical cascade, a causal control
-effect, GP2 success, publication level, or Nature-level readiness.
+Passing the standalone checks and the v8 development run supports only narrow
+T1 software semantics and within-model falsification. The integrated
+software-connectivity and CF1--CF3 development gap is no longer accurately
+described as unimplemented. The source-commit metadata necessarily records
+formal replay as not yet run because the evidence report is created only
+after that commit; formal identity, if accepted, comes only from the outer v8
+evidence report/commit. The calibrated physical/empirical campaign remains a
+separate open scope. Formal G3 remains
+downstream of G2 and requires genuine independent PHY/MATH/STAT/PI review with
+content hashes. Neither the current checks nor a future software-only replay
+establishes an empirical cascade, a causal control effect, GP2 success,
+publication level, or Nature-level readiness.
 
 Primary formulation sources are Wright et al., *Transportation Research Part
 B* 105 (2017), DOI `10.1016/j.trb.2017.09.001`, and Wright et al.,

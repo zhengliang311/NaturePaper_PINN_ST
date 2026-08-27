@@ -92,12 +92,37 @@ SIGNAL_RESULT_TRANSITION_WITNESS_SEMANTICS = (
 SIGNAL_GOLDEN_FROZEN_CASE_CONTRACT_SHA256 = (
     "f0a1f87f6a038125f21b202129db07247fbbd96130e9e2f8c04fedb103884b6c"
 )
-SIGNAL_CONTRACT_MOVEMENT_ID = "opaque_nonempty_string_in_standalone_state_machine"
+SIGNAL_CONTRACT_MOVEMENT_ID = (
+    "opaque_nonempty_string_in_standalone_golden_trajectory"
+)
 SIGNAL_CONTRACT_TOPOLOGY_BINDING = (
-    "BLOCKED_SEPARATE_SCOPE_REQUIRES_(incoming_link_id,outgoing_link_id)"
+    "IMPLEMENTED_IN_INTEGRATED_SOFTWARE_MODEL_FALSIFICATION_V8_WITH_"
+    "SignalMovement_PAIR_PLUS_node_id"
 )
 SIGNAL_MOVEMENT_IDENTIFIER_SEMANTICS = "opaque_nonempty_string"
-SIGNAL_TOPOLOGY_BINDING = "BLOCKED_SEPARATE_SCOPE"
+SIGNAL_TOPOLOGY_BINDING = (
+    "IMPLEMENTED_IN_SEPARATE_V8_DEVELOPMENT_SCOPE_AWAITING_FORMAL_REPLAY"
+)
+INTEGRATED_V8_STATUS = "IMPLEMENTED_DEVELOPMENT_AWAITING_FORMAL_REPLAY"
+INTEGRATED_V8_SPECIFICATION_PATH = (
+    "configs/physics/t1_integrated_falsification_v8.yaml"
+)
+INTEGRATED_V8_SPECIFICATION_SHA256 = (
+    "499de9e682fc337f7a4baa0a9677d3627605e460ba214e1c2b185f809513f126"
+)
+INTEGRATED_V8_ANALYSIS_CONTRACT_SHA256 = (
+    "8a886752d8373579d6bb0f8a0b1311ba40983cb4504e7ab3dd253781f06d5269"
+)
+INTEGRATED_V8_ARM_MANIFEST_SHA256 = (
+    "b91d13520a3be025d9fe87531f83130d7d9d3bd03988195d38e31af12fb3e9a1"
+)
+INTEGRATED_V8_DEVELOPMENT_REPORT_SHA256 = (
+    "b3be14e13a7aa43162185296b71dee31f2ad053c988f1b5052be3d6f91438ed8"
+)
+INTEGRATED_V8_DEVELOPMENT_REPORT_SHA256_ROLE = (
+    "current_development_observation_only_not_formal_freeze_or_"
+    "acceptance_anchor"
+)
 CYCLIC_NETWORK_RANDOM_SEED = 31_415_926
 CYCLIC_NETWORK_SCENARIOS = 100
 CYCLIC_NETWORK_MINIMUM_SCENARIOS = 100
@@ -743,7 +768,7 @@ def partial_fifo_check() -> dict[str, Any]:
         ),
         "implemented": True,
         "contract_consistency": contract_consistency,
-        "network_integration": "BLOCKED_SEPARATE_SCOPE",
+        "network_integration": "IMPLEMENTED_DEVELOPMENT_V8_AWAITING_FORMAL_REPLAY",
         "configuration": {
             "seed": PARTIAL_FIFO_RANDOM_SEED,
             "full_fifo_differential_trials": PARTIAL_FIFO_RANDOM_TRIALS,
@@ -1235,7 +1260,7 @@ def signal_conflict_check() -> dict[str, Any]:
         ),
         "implemented": True,
         "contract_consistency": contract_consistency,
-        "network_control_integration": "BLOCKED_SEPARATE_SCOPE",
+        "network_control_integration": "IMPLEMENTED_DEVELOPMENT_V8_AWAITING_FORMAL_REPLAY",
         "topology_binding": SIGNAL_TOPOLOGY_BINDING,
         "configuration": {
             "dt": configuration.dt,
@@ -1476,10 +1501,17 @@ def _positive_movement_graph_has_cycle(network: SynchronousNetworkCTM) -> bool:
                     adjacency[incoming].add(node.outgoing_links[0])
         elif node.node_type == "one_to_one":
             adjacency[node.incoming_links[0]].add(node.outgoing_links[0])
-        elif node.node_type == "general_full_fifo":
+        elif node.node_type in {
+            "general_full_fifo",
+            "mutual_restriction_partial_fifo",
+        }:
             if node.turning_ratios is None:
+                if node.node_type == "general_full_fifo":
+                    raise RuntimeError(
+                        f"node[{node.node_id}] general node lacks turning ratios"
+                    )
                 raise RuntimeError(
-                    f"node[{node.node_id}] general node lacks turning ratios"
+                    f"node[{node.node_id}] partial-FIFO node lacks turning ratios"
                 )
             ratios = np.asarray(node.turning_ratios, dtype=np.float64)
             for i, incoming in enumerate(node.incoming_links):
@@ -2084,29 +2116,168 @@ def cyclic_network_check() -> dict[str, Any]:
     }
 
 
+def integrated_software_model_falsification_v8_record() -> dict[str, Any]:
+    """Describe v8 development observations without claiming a formal replay."""
+
+    return {
+        "status": INTEGRATED_V8_STATUS,
+        "implemented": True,
+        "domain": "road_transportation_network_only",
+        "evidence_scope": "software_model_falsification_only",
+        "freeze_provenance": (
+            "source_commit_development_freeze_before_outer_v8_evidence_commit"
+        ),
+        "evidence_identity_timepoint": (
+            "source_commit_before_outer_v8_evidence_report_and_commit"
+        ),
+        "formal_result_source": (
+            "outer_v8_evidence_report_and_commit_only"
+        ),
+        "specification": {
+            "path": INTEGRATED_V8_SPECIFICATION_PATH,
+            "sha256": INTEGRATED_V8_SPECIFICATION_SHA256,
+        },
+        "analysis_contract_sha256": INTEGRATED_V8_ANALYSIS_CONTRACT_SHA256,
+        "arm_definition_manifest_sha256": INTEGRATED_V8_ARM_MANIFEST_SHA256,
+        "arm_counts": {
+            "scheduled": 28,
+            "retained": 28,
+            "passing_in_development": 28,
+            "primary": 8,
+            "cf3_robustness": 20,
+        },
+        "boundary_record_count": 2_814,
+        "counterexamples": [
+            {
+                "case_id": "CF1_EXCLUSIVE_TURN_FALSE_FULL_FIFO_CASCADE",
+                "development_status": "PASS",
+                "endpoint_values_model_mass_units": {
+                    "full_cross_fifo": 0.0,
+                    "lane_specific_partial_fifo": 20.0,
+                },
+                "contrast_model_mass_units": 20.0,
+            },
+            {
+                "case_id": (
+                    "CF2_UNSAFE_CONFLICT_EDGE_OMISSION_FALSE_IMPROVEMENT"
+                ),
+                "development_status": "PASS",
+                "endpoint_values_model_mass_units": {
+                    "canonical_safe_alternating": 100.0,
+                    "exact_edge_omission_joint_phase_negative_control": 400.0,
+                },
+                "contrast_model_mass_units": 300.0,
+                "canonical_conflicting_positive_capacity_events": 0,
+                "negative_control_conflicting_positive_capacity_events": 40,
+                "negative_control_is_control_evidence": False,
+            },
+            {
+                "case_id": "CF3_CYCLE_FEEDBACK_REVERSES_DAG_POLICY_CONCLUSION",
+                "development_status": "PASS",
+                "primary_delta_candidate_minus_baseline_model_mass_units": {
+                    "DAG": 12.764321460730002,
+                    "CYCLE": -10.816666481762866,
+                },
+                "robustness_delta_candidate_minus_baseline_model_mass_units": {
+                    "beta_075_h40": {
+                        "DAG": 11.046817413241797,
+                        "CYCLE": -11.01425778464801,
+                    },
+                    "beta_085_h40": {
+                        "DAG": 14.550864204302457,
+                        "CYCLE": -10.550552447441135,
+                    },
+                    "beta_075_h45": {
+                        "DAG": 35.111575823479996,
+                        "CYCLE": -11.5333807424621,
+                    },
+                    "beta_080_h45": {
+                        "DAG": 39.08003063258769,
+                        "CYCLE": -10.728962689030254,
+                    },
+                    "beta_085_h45": {
+                        "DAG": 43.15553019543188,
+                        "CYCLE": -9.818269053490496,
+                    },
+                },
+            },
+        ],
+        "development_integrity_observations": {
+            "analysis_contract_sha256": (
+                INTEGRATED_V8_ANALYSIS_CONTRACT_SHA256
+            ),
+            "arm_definition_manifest_sha256": (
+                INTEGRATED_V8_ARM_MANIFEST_SHA256
+            ),
+            "development_report_content_sha256": (
+                INTEGRATED_V8_DEVELOPMENT_REPORT_SHA256
+            ),
+            "development_report_content_role": (
+                INTEGRATED_V8_DEVELOPMENT_REPORT_SHA256_ROLE
+            ),
+            "maximum_hard_constraint_violation_count": 0,
+            "maximum_relative_mass_error": 3.6675925466382136e-16,
+            "maximum_absolute_step_residual": 7.194245199571014e-14,
+            "maximum_absolute_cumulative_residual": 2.0605739337042905e-13,
+        },
+        "time_basis": "model_time_units",
+        "seconds_per_model_time_unit": None,
+        "duration_minutes": None,
+        "physical_calibration_status": "BLOCKED",
+        "formal_replay": {
+            "status": "NOT_RUN",
+            "status_timepoint": "source_commit_freeze",
+            "claimed": False,
+            "formal_result_source": (
+                "outer_v8_evidence_report_and_commit_only"
+            ),
+        },
+        "external_preregistration": False,
+        "claim_support": {
+            "empirical_cascade": False,
+            "causal_intervention": False,
+            "G3_gate_passage": False,
+            "GP2_gate_passage": False,
+            "nature_or_priority_subjournal_readiness": False,
+        },
+    }
+
+
 def remaining_urban_junction_scope_record() -> dict[str, Any]:
-    """Describe the still-blocked integration and falsification campaign."""
+    """Describe only the calibrated physical/empirical campaign blocker."""
 
     return {
         "check_id": "T1_URBAN_JUNCTION_INTEGRATED_FALSIFICATION",
         "required_for_implemented_scope": False,
         "status": "BLOCKED",
         "requirement": (
-            "integrated partial-FIFO plus SPaT cyclic-network falsification campaign"
+            "calibrated physical and empirical urban-road-network campaign"
         ),
         "contract_source": "configs/physics/t1_urban_junction_contract.yaml",
         "implemented": False,
         "reason": (
-            "Standalone semantics and cyclic CTM are implemented, but partial FIFO and "
-            "the conflict-safe controller are not yet connected to one network run, and "
-            "model time has not been calibrated to the frozen 60--90 minute campaign."
+            "The integrated road-network software-model falsification v8 is "
+            "the separate required PASS check and is not blocked by this "
+            "record. This record covers only the absent real road topology, "
+            "demand, signal timing, incident/event, and physical-time "
+            "calibration campaign, together with external validation."
         ),
-        "gate_effect": "Do not claim integrated urban-junction G3 evidence or GP2 passage.",
+        "gate_effect": (
+            "Do not claim empirical or causal evidence, G3 or GP2 passage, "
+            "field-control validity, or Nature-level publication readiness."
+        ),
         "unblock_requires": [
-            "network node integration for mutual-restriction partial FIFO",
-            "movement-level signal-factor integration",
-            "100 calibrated 60--90 minute scenarios",
-            "three preregistered direction-reversal counterexamples",
-            "genuine PHY/MATH review after G2",
+            (
+                "real road-network topology, demand, signal-timing, "
+                "incident/event, and physical-time calibration data"
+            ),
+            (
+                "at least 100 independent frozen physical 60--90-minute "
+                "scenarios with the registered endpoints and event contracts"
+            ),
+            (
+                "independent external validation and genuine PHY/MATH/STAT/PI "
+                "content-hash signoff after G2"
+            ),
         ],
     }

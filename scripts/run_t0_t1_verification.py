@@ -350,22 +350,53 @@ from cascade_pinn.verification.partial_fifo_exact import (  # noqa: E402
     PARTIAL_FIFO_EXACT_RANDOM_SEED,
     partial_fifo_exact_cross_validation_check,
 )
+from cascade_pinn.verification.t1_integrated_v8 import (  # noqa: E402
+    CF1_ID as INTEGRATED_V8_CF1_ID,
+    CF2_ID as INTEGRATED_V8_CF2_ID,
+    CF3_ID as INTEGRATED_V8_CF3_ID,
+    FROZEN_V8_ANALYSIS_CONTRACT_SHA256,
+    FROZEN_V8_SPEC_SHA256,
+    FrozenDefinitionMismatch,
+    run_t1_integrated_v8_falsification,
+    validate_t1_integrated_v8_report,
+)
 from cascade_pinn.verification.t1_urban_junction import (  # noqa: E402
     CYCLIC_NETWORK_RANDOM_SEED,
     ORACLE_RANDOM_SEED,
     PARTIAL_FIFO_RANDOM_SEED,
     cyclic_network_check,
     partial_fifo_check,
-    remaining_urban_junction_scope_record,
     signal_conflict_check,
     weighted_leximin_oracle_check,
 )
 
 
-REPORT_SCHEMA_VERSION = "1.7.0"
-RUNNER_VERSION = "1.7.0"
+REPORT_SCHEMA_VERSION = "1.8.0"
+RUNNER_VERSION = "1.8.0"
 DEFAULT_OUTPUT = REPOSITORY_ROOT / "reports" / "verification" / (
-    "t0_t1_software_verification.json"
+    "t0_t1_software_verification_v8.json"
+)
+INTEGRATED_V8_CHECK_ID = (
+    "T1_URBAN_JUNCTION_INTEGRATED_SOFTWARE_FALSIFICATION_V8"
+)
+INTEGRATED_V8_CASE_IDS = (
+    INTEGRATED_V8_CF1_ID,
+    INTEGRATED_V8_CF2_ID,
+    INTEGRATED_V8_CF3_ID,
+)
+INTEGRATED_V8_SCHEDULED_ARM_COUNT = 28
+INTEGRATED_V8_FULL_BOUNDARY_RECORD_COUNT = 2_814
+INTEGRATED_V8_EXPECTED_ARM_CASE_COUNTS = {
+    INTEGRATED_V8_CF1_ID: 2,
+    INTEGRATED_V8_CF2_ID: 2,
+    INTEGRATED_V8_CF3_ID: 24,
+}
+INTEGRATED_V8_ARM_DEFINITION_MANIFEST_SHA256 = (
+    "b91d13520a3be025d9fe87531f83130d7d9d3bd03988195d38e31af12fb3e9a1"
+)
+INTEGRATED_V8_CYCLE_DEFINITION = (
+    "horizon_union_of_positive_beta_movements_with_effective_factor_"
+    "positive_in_at_least_one_step"
 )
 
 SOURCE_PATHS = (
@@ -383,6 +414,7 @@ SOURCE_PATHS = (
     "src/cascade_pinn/physics/scenarios.py",
     "src/cascade_pinn/physics/junctions.py",
     "src/cascade_pinn/physics/general_junction.py",
+    "src/cascade_pinn/physics/integrated_signal_network.py",
     "src/cascade_pinn/physics/network.py",
     "src/cascade_pinn/physics/partial_fifo.py",
     "src/cascade_pinn/physics/signals.py",
@@ -390,10 +422,12 @@ SOURCE_PATHS = (
     "src/cascade_pinn/reference/weighted_leximin.py",
     "src/cascade_pinn/verification/partial_fifo_exact.py",
     "src/cascade_pinn/verification/source_independence.py",
+    "src/cascade_pinn/verification/t1_integrated_v8.py",
     "src/cascade_pinn/verification/t1_urban_junction.py",
     "configs/physics/base.yaml",
     "configs/physics/t1_junction.yaml",
     "configs/physics/t1_small_network.yaml",
+    "configs/physics/t1_integrated_falsification_v8.yaml",
     "configs/physics/t1_urban_junction_contract.yaml",
 )
 
@@ -1861,6 +1895,463 @@ def _general_mxn_full_fifo_check() -> dict[str, Any]:
     }
 
 
+def _is_finite_report_number(value: Any) -> bool:
+    return (
+        isinstance(value, (int, float, np.integer, np.floating))
+        and not isinstance(value, (bool, np.bool_))
+        and bool(np.isfinite(value))
+    )
+
+
+def _canonical_integrated_v8_digest(value: Any) -> str | None:
+    try:
+        payload = json.dumps(
+            value,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+    except (TypeError, ValueError):
+        return None
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _integrated_v8_report_content_digest_is_valid(report: Any) -> bool:
+    if not isinstance(report, dict):
+        return False
+    reported = report.get("report_content_sha256")
+    if (
+        not isinstance(reported, str)
+        or len(reported) != 64
+        or any(character not in "0123456789abcdef" for character in reported)
+    ):
+        return False
+    content = {
+        key: value
+        for key, value in report.items()
+        if key != "report_content_sha256"
+    }
+    return _canonical_integrated_v8_digest(content) == reported
+
+
+def _integrated_v8_arm_manifest_digest(arms: Any) -> str | None:
+    if not isinstance(arms, list) or not all(
+        isinstance(arm, dict) for arm in arms
+    ):
+        return None
+    return _canonical_integrated_v8_digest(
+        {
+            "arms": [
+                {
+                    "arm_id": arm.get("arm_id"),
+                    "definition_sha256": arm.get("definition_sha256"),
+                }
+                for arm in arms
+            ]
+        }
+    )
+
+
+def _integrated_v8_boundary_record_is_complete(
+    record: Any,
+    *,
+    step_count: int,
+) -> bool:
+    if not isinstance(record, dict):
+        return False
+    common_keys = {
+        "boundary_kind",
+        "link_id",
+        "step_index",
+        "time_start_model_time_units",
+        "time_end_model_time_units",
+    }
+    source_keys = common_keys | {
+        "configured_source_demand_rate",
+        "source_link_receiving_rate",
+        "realized_admitted_rate",
+        "realized_admitted_mass",
+        "cumulative_admitted_mass",
+    }
+    sink_keys = common_keys | {
+        "configured_sink_supply_rate",
+        "sink_link_sending_rate",
+        "realized_discharged_rate",
+        "realized_discharged_mass",
+        "cumulative_discharged_mass",
+    }
+    kind = record.get("boundary_kind")
+    expected_keys = (
+        source_keys
+        if kind == "external_source"
+        else sink_keys
+        if kind == "external_sink"
+        else None
+    )
+    if expected_keys is None or set(record) != expected_keys:
+        return False
+    step_index = record.get("step_index")
+    if (
+        not isinstance(step_index, int)
+        or isinstance(step_index, bool)
+        or not 0 <= step_index < step_count
+    ):
+        return False
+    if not isinstance(record.get("link_id"), str) or not record["link_id"]:
+        return False
+    numeric_keys = expected_keys - {"boundary_kind", "link_id", "step_index"}
+    if not all(_is_finite_report_number(record.get(key)) for key in numeric_keys):
+        return False
+    return (
+        record["time_end_model_time_units"]
+        > record["time_start_model_time_units"]
+    )
+
+
+def _integrated_v8_arm_passes_boundary_and_hard_constraints(arm: Any) -> bool:
+    if not isinstance(arm, dict):
+        return False
+    coordinates = arm.get("coordinates")
+    if not isinstance(coordinates, dict):
+        return False
+    step_count = coordinates.get("steps")
+    if (
+        not isinstance(step_count, int)
+        or isinstance(step_count, bool)
+        or step_count <= 0
+    ):
+        return False
+    cycle_definition = arm.get("positive_movement_cycle_definition")
+    horizon_union_has_cycle = arm.get(
+        "horizon_union_positive_movement_graph_has_cycle"
+    )
+    event_steps = arm.get("positive_capacity_cycle_event_steps")
+    if (
+        cycle_definition != INTEGRATED_V8_CYCLE_DEFINITION
+        or not isinstance(horizon_union_has_cycle, bool)
+        or not isinstance(event_steps, list)
+        or any(
+            not isinstance(step, int)
+            or isinstance(step, bool)
+            or not 0 <= step < step_count
+            for step in event_steps
+        )
+        or len(event_steps) != len(set(event_steps))
+        or event_steps != sorted(event_steps)
+        or (event_steps and not horizon_union_has_cycle)
+    ):
+        return False
+    records = arm.get("full_boundary_records")
+    if not isinstance(records, list) or not records:
+        return False
+    if not all(
+        _integrated_v8_boundary_record_is_complete(
+            record,
+            step_count=step_count,
+        )
+        for record in records
+    ):
+        return False
+    boundary_identities_by_step = {
+        step: [
+            (record["boundary_kind"], record["link_id"])
+            for record in records
+            if record["step_index"] == step
+        ]
+        for step in range(step_count)
+    }
+    first_boundary_identities = set(boundary_identities_by_step[0])
+    if (
+        not any(
+            kind == "external_source"
+            for kind, _ in first_boundary_identities
+        )
+        or not any(
+            kind == "external_sink"
+            for kind, _ in first_boundary_identities
+        )
+        or any(
+            len(identities) != len(set(identities))
+            or set(identities) != first_boundary_identities
+            for identities in boundary_identities_by_step.values()
+        )
+    ):
+        return False
+    constraints = arm.get("hard_constraint_counts")
+    expected_constraint_keys = {
+        "negative_flow_count",
+        "nonfinite_state_or_flow_count",
+        "density_below_zero_count",
+        "density_above_jam_count",
+        "factor_out_of_range_count",
+        "demand_excess_count",
+        "supply_excess_count",
+    }
+    if (
+        not isinstance(constraints, dict)
+        or set(constraints) != expected_constraint_keys
+        or any(
+            not isinstance(value, int)
+            or isinstance(value, bool)
+            or value != 0
+            for value in constraints.values()
+        )
+    ):
+        return False
+    mass = arm.get("mass_closure")
+    if not isinstance(mass, dict):
+        return False
+    mass_steps = mass.get("steps")
+    if (
+        mass.get("status") != "PASS"
+        or mass.get("stepwise_pass") is not True
+        or mass.get("cumulative_pass") is not True
+        or not isinstance(mass_steps, list)
+        or len(mass_steps) != step_count
+    ):
+        return False
+    return (
+        arm.get("execution_status") == "PASS"
+        and arm.get(
+            "unified_topology_signal_incident_partial_fifo_same_run"
+        )
+        is True
+        and arm.get("specification_sha256") == FROZEN_V8_SPEC_SHA256
+        and arm.get("analysis_contract_sha256")
+        == FROZEN_V8_ANALYSIS_CONTRACT_SHA256
+        and arm.get("network_domain") == "road_transportation_network_only"
+        and arm.get("scientific_scope") == "software_model_falsification_only"
+        and arm.get("time_basis") == "model_time_units"
+        and arm.get("seconds_per_model_time_unit") is None
+        and arm.get("duration_minutes") is None
+    )
+
+
+def _integrated_v8_falsification_check() -> dict[str, Any]:
+    integrated_report = run_t1_integrated_v8_falsification()
+    if not isinstance(integrated_report, dict):
+        raise TypeError("integrated v8 runner must return a dictionary")
+    try:
+        validate_t1_integrated_v8_report(integrated_report)
+    except (FrozenDefinitionMismatch, TypeError, ValueError) as exc:
+        raise RuntimeError(
+            "integrated v8 public semantic validator rejected the nested report"
+        ) from exc
+
+    raw_arms = integrated_report.get("arms")
+    arms = raw_arms if isinstance(raw_arms, list) else []
+    arm_ids = [
+        arm.get("arm_id")
+        for arm in arms
+        if isinstance(arm, dict)
+    ]
+    arm_definition_manifest_digest = _integrated_v8_arm_manifest_digest(arms)
+    arm_case_counts = {
+        case_id: sum(
+            isinstance(arm, dict) and arm.get("case_id") == case_id
+            for arm in arms
+        )
+        for case_id in INTEGRATED_V8_CASE_IDS
+    }
+    raw_assessments = integrated_report.get("case_assessments")
+    assessments = (
+        raw_assessments if isinstance(raw_assessments, list) else []
+    )
+    case_statuses = {
+        assessment.get("case_id"): assessment.get("status")
+        for assessment in assessments
+        if isinstance(assessment, dict)
+        and isinstance(assessment.get("case_id"), str)
+    }
+    error_arm_count = sum(
+        isinstance(arm, dict) and arm.get("execution_status") == "ERROR"
+        for arm in arms
+    )
+    passing_arm_count = sum(
+        isinstance(arm, dict) and arm.get("execution_status") == "PASS"
+        for arm in arms
+    )
+    arms_passing_boundary_quality = sum(
+        _integrated_v8_arm_passes_boundary_and_hard_constraints(arm)
+        for arm in arms
+    )
+    full_boundary_record_count = sum(
+        len(arm.get("full_boundary_records", []))
+        for arm in arms
+        if isinstance(arm, dict)
+        and isinstance(arm.get("full_boundary_records"), list)
+    )
+    hard_constraint_values = [
+        value
+        for arm in arms
+        if isinstance(arm, dict)
+        and isinstance(arm.get("hard_constraint_counts"), dict)
+        for value in arm["hard_constraint_counts"].values()
+        if isinstance(value, int) and not isinstance(value, bool)
+    ]
+    maximum_hard_constraint_count = max(hard_constraint_values, default=0)
+    report_claim_boundaries_are_false = all(
+        integrated_report.get(field) is False
+        for field in (
+            "empirical_cascade_claim_supported",
+            "causal_intervention_claim_supported",
+            "field_control_claim_supported",
+            "nature_or_subjournal_readiness_claim_supported",
+        )
+    )
+    criteria = {
+        "frozen_specification_sha256_matches": (
+            integrated_report.get("specification_sha256")
+            == FROZEN_V8_SPEC_SHA256
+        ),
+        "frozen_analysis_contract_sha256_matches": (
+            integrated_report.get("analysis_contract_sha256")
+            == FROZEN_V8_ANALYSIS_CONTRACT_SHA256
+        ),
+        "frozen_arm_definition_manifest_sha256_matches": (
+            integrated_report.get("arm_definition_manifest_sha256")
+            == INTEGRATED_V8_ARM_DEFINITION_MANIFEST_SHA256
+            and arm_definition_manifest_digest
+            == INTEGRATED_V8_ARM_DEFINITION_MANIFEST_SHA256
+        ),
+        "canonical_nested_report_content_sha256_matches": (
+            _integrated_v8_report_content_digest_is_valid(integrated_report)
+        ),
+        "all_28_scheduled_arms_are_retained": (
+            integrated_report.get("scheduled_arm_count")
+            == INTEGRATED_V8_SCHEDULED_ARM_COUNT
+            and integrated_report.get("retained_arm_count")
+            == INTEGRATED_V8_SCHEDULED_ARM_COUNT
+            and len(arms) == INTEGRATED_V8_SCHEDULED_ARM_COUNT
+            and len(arm_ids) == INTEGRATED_V8_SCHEDULED_ARM_COUNT
+            and len(set(arm_ids)) == INTEGRATED_V8_SCHEDULED_ARM_COUNT
+            and arm_case_counts == INTEGRATED_V8_EXPECTED_ARM_CASE_COUNTS
+        ),
+        "no_arm_has_error_status": (
+            error_arm_count == 0
+            and integrated_report.get("error_arm_count") == 0
+        ),
+        "execution_is_complete_and_passes": (
+            integrated_report.get("status") == "PASS"
+            and integrated_report.get("execution_integrity_status") == "PASS"
+            and integrated_report.get("scientific_falsification_status")
+            == "PASS"
+            and integrated_report.get("failed_arm_count") == 0
+            and passing_arm_count == INTEGRATED_V8_SCHEDULED_ARM_COUNT
+        ),
+        "cf1_cf2_cf3_all_pass": (
+            len(assessments) == len(INTEGRATED_V8_CASE_IDS)
+            and tuple(case_statuses) == INTEGRATED_V8_CASE_IDS
+            and all(
+                case_statuses.get(case_id) == "PASS"
+                for case_id in INTEGRATED_V8_CASE_IDS
+            )
+        ),
+        "every_arm_passes_boundary_mass_and_hard_constraints": (
+            arms_passing_boundary_quality
+            == INTEGRATED_V8_SCHEDULED_ARM_COUNT
+            and full_boundary_record_count
+            == INTEGRATED_V8_FULL_BOUNDARY_RECORD_COUNT
+            and maximum_hard_constraint_count == 0
+        ),
+        "road_network_and_model_time_scope_is_preserved": (
+            integrated_report.get("network_domain")
+            == "road_transportation_network_only"
+            and integrated_report.get("scientific_scope")
+            == "software_model_falsification_only"
+            and integrated_report.get("time_basis") == "model_time_units"
+            and integrated_report.get("seconds_per_model_time_unit") is None
+            and integrated_report.get("duration_minutes") is None
+        ),
+        "physical_calibration_remains_blocked": (
+            integrated_report.get("physical_calibration_status") == "BLOCKED"
+        ),
+        "empirical_causal_field_and_nature_claims_remain_false": (
+            report_claim_boundaries_are_false
+            and integrated_report.get("gate_status") == "NOT_ASSESSED"
+        ),
+        "nested_report_does_not_self_claim_formal_replay": (
+            integrated_report.get("formal_replay_claimed") is False
+        ),
+    }
+    return {
+        "requirement": (
+            "T1 integrated road-network software-model falsification v8 "
+            "with CF1--CF3 and complete per-arm evidence"
+        ),
+        "implemented": True,
+        "evidence_identity": {
+            "nested_report_self_claims_formal_replay": False,
+            "formal_identity_source": (
+                "outer_repository_two_commit_evidence_protocol"
+            ),
+        },
+        "metrics": {
+            "specification_sha256": integrated_report.get(
+                "specification_sha256"
+            ),
+            "analysis_contract_sha256": integrated_report.get(
+                "analysis_contract_sha256"
+            ),
+            "arm_definition_manifest_sha256": integrated_report.get(
+                "arm_definition_manifest_sha256"
+            ),
+            "scheduled_arm_count": integrated_report.get(
+                "scheduled_arm_count"
+            ),
+            "retained_arm_count": integrated_report.get("retained_arm_count"),
+            "passing_arm_count": passing_arm_count,
+            "error_arm_count": error_arm_count,
+            "case_statuses": case_statuses,
+            "full_boundary_record_count": full_boundary_record_count,
+            "arms_passing_boundary_quality": arms_passing_boundary_quality,
+            "maximum_hard_constraint_count": maximum_hard_constraint_count,
+        },
+        "integrated_report": integrated_report,
+        "criterion_results": criteria,
+    }
+
+def _calibrated_empirical_real_city_blocked_record() -> dict[str, Any]:
+    return {
+        "check_id": "T1_URBAN_JUNCTION_INTEGRATED_FALSIFICATION",
+        "required_for_implemented_scope": False,
+        "status": "BLOCKED",
+        "requirement": (
+            "calibrated physical and empirical urban-road-network campaign"
+        ),
+        "contract_source": (
+            "configs/physics/t1_urban_junction_contract.yaml"
+        ),
+        "implemented": False,
+        "reason": (
+            "The integrated road-network software-model falsification v8 is "
+            "the separate required PASS check and is not blocked by this "
+            "record. This record covers only the absent real road topology, "
+            "demand, signal timing, incident/event, and physical-time "
+            "calibration campaign, together with external validation."
+        ),
+        "gate_effect": (
+            "Do not claim empirical or causal evidence, G3 or GP2 passage, "
+            "field-control validity, or Nature-level publication readiness."
+        ),
+        "unblock_requires": [
+            (
+                "real road-network topology, demand, signal-timing, "
+                "incident/event, and physical-time calibration data"
+            ),
+            (
+                "at least 100 independent frozen physical 60--90-minute "
+                "scenarios with the registered endpoints and event contracts"
+            ),
+            (
+                "independent external validation and genuine PHY/MATH/STAT/PI "
+                "content-hash signoff after G2"
+            ),
+        ],
+    }
+
+
 def build_verification_report(
     *,
     generated_at_utc: str | None = None,
@@ -1906,7 +2397,11 @@ def build_verification_report(
             signal_conflict_check,
         ),
         _execute_check("T1_CYCLIC_NETWORK_MASS", cyclic_network_check),
-        remaining_urban_junction_scope_record(),
+        _execute_check(
+            INTEGRATED_V8_CHECK_ID,
+            _integrated_v8_falsification_check,
+        ),
+        _calibrated_empirical_real_city_blocked_record(),
     ]
     status_counts = {
         status: sum(check["status"] == status for check in checks)
@@ -1939,7 +2434,7 @@ def build_verification_report(
     )
     report = {
         "schema_version": REPORT_SCHEMA_VERSION,
-        "report_id": "T0-T1-SOFTWARE-VERIFICATION-v7",
+        "report_id": "T0-T1-SOFTWARE-VERIFICATION-v8",
         "report_type": "SOFTWARE_VERIFICATION_ONLY",
         "runner_version": RUNNER_VERSION,
         "generated_at_utc": generated_at,
@@ -2012,17 +2507,10 @@ def build_verification_report(
                 "exact_rational_partial_fifo_executable_reference",
                 "conflict_safe_green_yellow_all_red_state_machine",
                 "synchronous_directed_cycle_mass_conservation",
+                "integrated_road_network_software_model_falsification_v8",
             ],
             "t1_not_implemented": {
-                "partial_fifo_network_integration": {
-                    "status": "BLOCKED",
-                    "claim_allowed": False,
-                },
-                "movement_signal_network_integration": {
-                    "status": "BLOCKED",
-                    "claim_allowed": False,
-                },
-                "calibrated_integrated_falsification_campaign": {
+                "calibrated_empirical_real_city_campaign": {
                     "status": "BLOCKED",
                     "claim_allowed": False,
                 },

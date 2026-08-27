@@ -1,12 +1,16 @@
+import copy
+import hashlib
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 import scripts.run_t0_t1_verification as runner_module
+import scripts.verify_t0_t1_evidence as evidence_module
 import cascade_pinn.verification.t1_urban_junction as urban_verification
 from scripts.run_t0_t1_verification import (
     _evidence_execution_snapshot,
@@ -48,42 +52,412 @@ def test_report_covers_required_t0_t1_contracts(report: dict) -> None:
         "T1_STANDALONE_PARTIAL_FIFO_EXACT_REFERENCE",
         "T1_STANDALONE_SIGNAL_STATE_MACHINE",
         "T1_CYCLIC_NETWORK_MASS",
+        "T1_URBAN_JUNCTION_INTEGRATED_SOFTWARE_FALSIFICATION_V8",
         "T1_URBAN_JUNCTION_INTEGRATED_FALSIFICATION",
     }
     required = [check for check in checks.values() if check["required_for_implemented_scope"]]
-    assert len(required) == 16
+    assert len(required) == 17
     assert all(check["implemented"] is True for check in required)
     assert all(check["status"] == "PASS" for check in required)
     assert report["summary"]["implemented_scope_passed"] is True
     assert report["summary"]["verification_status"] == "PASSED_WITH_BLOCKED_SCOPE"
     assert report["summary"]["exit_code"] == 0
+    assert report["schema_version"] == "1.8.0"
+    assert report["runner_version"] == "1.8.0"
+    assert report["report_id"] == "T0-T1-SOFTWARE-VERIFICATION-v8"
+    assert runner_module.DEFAULT_OUTPUT == (
+        ROOT
+        / "reports"
+        / "verification"
+        / "t0_t1_software_verification_v8.json"
+    )
 
 
-def test_standalone_urban_semantics_pass_but_integration_remains_blocked(
+def test_v8_development_integration_exists_but_calibrated_campaign_is_blocked(
     report: dict,
 ) -> None:
     partial = checks_by_id(report)["T1_STANDALONE_PARTIAL_FIFO_SEMANTICS"]
     assert partial["status"] == "PASS"
     assert partial["implemented"] is True
     assert partial["required_for_implemented_scope"] is True
-    assert partial["network_integration"] == "BLOCKED_SEPARATE_SCOPE"
+    assert partial["network_integration"] == (
+        "IMPLEMENTED_DEVELOPMENT_V8_AWAITING_FORMAL_REPLAY"
+    )
     signals = checks_by_id(report)["T1_STANDALONE_SIGNAL_STATE_MACHINE"]
     assert signals["status"] == "PASS"
     assert signals["implemented"] is True
     assert signals["required_for_implemented_scope"] is True
-    assert signals["network_control_integration"] == "BLOCKED_SEPARATE_SCOPE"
+    assert signals["network_control_integration"] == (
+        "IMPLEMENTED_DEVELOPMENT_V8_AWAITING_FORMAL_REPLAY"
+    )
+    integrated = checks_by_id(report)[
+        "T1_URBAN_JUNCTION_INTEGRATED_SOFTWARE_FALSIFICATION_V8"
+    ]
+    assert integrated["status"] == "PASS"
+    assert integrated["implemented"] is True
+    assert integrated["required_for_implemented_scope"] is True
+    assert integrated["failed_criteria"] == []
+    assert all(integrated["criterion_results"].values())
+    assert integrated["evidence_identity"] == {
+        "nested_report_self_claims_formal_replay": False,
+        "formal_identity_source": (
+            "outer_repository_two_commit_evidence_protocol"
+        ),
+    }
+    nested = integrated["integrated_report"]
+    assert nested["report_schema_version"] == "0.8.1"
+    assert nested["formal_replay_claimed"] is False
+    assert nested["specification_sha256"] == runner_module.FROZEN_V8_SPEC_SHA256
+    assert nested["analysis_contract_sha256"] == (
+        runner_module.FROZEN_V8_ANALYSIS_CONTRACT_SHA256
+    )
+    assert nested["arm_definition_manifest_sha256"] == (
+        runner_module.INTEGRATED_V8_ARM_DEFINITION_MANIFEST_SHA256
+    )
+    content_without_digest = {
+        key: value
+        for key, value in nested.items()
+        if key != "report_content_sha256"
+    }
+    assert nested["report_content_sha256"] == hashlib.sha256(
+        json.dumps(
+            content_without_digest,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+    ).hexdigest()
+    assert nested["scheduled_arm_count"] == 28
+    assert nested["retained_arm_count"] == 28
+    assert nested["error_arm_count"] == 0
+    assert nested["failed_arm_count"] == 0
+    assert nested["execution_integrity_status"] == "PASS"
+    assert nested["scientific_falsification_status"] == "PASS"
+    assert len(nested["arms"]) == 28
+    assert all(arm["execution_status"] == "PASS" for arm in nested["arms"])
+    assert all(
+        arm["specification_sha256"] == runner_module.FROZEN_V8_SPEC_SHA256
+        and arm["analysis_contract_sha256"]
+        == runner_module.FROZEN_V8_ANALYSIS_CONTRACT_SHA256
+        and arm["positive_movement_cycle_definition"]
+        == runner_module.INTEGRATED_V8_CYCLE_DEFINITION
+        for arm in nested["arms"]
+    )
+    assert all(
+        "positive_movement_graph_has_cycle" not in arm
+        for arm in nested["arms"]
+    )
+    for arm in nested["arms"]:
+        steps = arm["coordinates"]["steps"]
+        event_steps = arm["positive_capacity_cycle_event_steps"]
+        assert event_steps == sorted(set(event_steps))
+        assert all(0 <= step < steps for step in event_steps)
+        if event_steps:
+            assert (
+                arm["horizon_union_positive_movement_graph_has_cycle"]
+                is True
+            )
+    assert sum(
+        len(arm["full_boundary_records"]) for arm in nested["arms"]
+    ) == 2814
+    assert integrated["metrics"]["analysis_contract_sha256"] == (
+        nested["analysis_contract_sha256"]
+    )
+    assert integrated["metrics"]["arm_definition_manifest_sha256"] == (
+        nested["arm_definition_manifest_sha256"]
+    )
+    assert [item["status"] for item in nested["case_assessments"]] == [
+        "PASS",
+        "PASS",
+        "PASS",
+    ]
+    assert nested["network_domain"] == "road_transportation_network_only"
+    assert nested["time_basis"] == "model_time_units"
+    assert nested["seconds_per_model_time_unit"] is None
+    assert nested["duration_minutes"] is None
+    assert nested["physical_calibration_status"] == "BLOCKED"
+    assert nested["empirical_cascade_claim_supported"] is False
+    assert nested["causal_intervention_claim_supported"] is False
+    assert nested["field_control_claim_supported"] is False
+    assert nested["nature_or_subjournal_readiness_claim_supported"] is False
+
     blocked = checks_by_id(report)["T1_URBAN_JUNCTION_INTEGRATED_FALSIFICATION"]
     assert blocked["status"] == "BLOCKED"
     assert blocked["implemented"] is False
     assert blocked["required_for_implemented_scope"] is False
-    assert "Do not claim" in blocked["gate_effect"]
-    assert report["coverage"]["t1_not_implemented"][
-        "calibrated_integrated_falsification_campaign"
-    ] == {
-        "status": "BLOCKED",
-        "claim_allowed": False,
+    assert blocked["requirement"] == (
+        "calibrated physical and empirical urban-road-network campaign"
+    )
+    assert set(blocked) == {
+        "check_id",
+        "required_for_implemented_scope",
+        "status",
+        "requirement",
+        "contract_source",
+        "implemented",
+        "reason",
+        "gate_effect",
+        "unblock_requires",
     }
-    assert report["summary"]["status_counts"]["BLOCKED"] == 1
+    assert "not yet connected" not in blocked["reason"]
+    assert "formal repository replay" not in blocked["reason"]
+    assert "separate required PASS check" in blocked["reason"]
+    assert "integrated_software_model_falsification_v8" not in blocked
+    assert len(blocked["unblock_requires"]) == 3
+    assert all(
+        "formal repository replay" not in requirement
+        for requirement in blocked["unblock_requires"]
+    )
+    assert "Do not claim" in blocked["gate_effect"]
+    assert report["coverage"]["t1_not_implemented"] == {
+        "calibrated_empirical_real_city_campaign": {
+            "status": "BLOCKED",
+            "claim_allowed": False,
+        }
+    }
+    assert report["coverage"]["t1_implemented"][-1] == (
+        "integrated_road_network_software_model_falsification_v8"
+    )
+    assert report["summary"]["status_counts"] == {
+        "PASS": 17,
+        "FAIL": 0,
+        "ERROR": 0,
+        "BLOCKED": 1,
+    }
+
+
+def test_resealed_nested_mass_mutation_fails_before_formal_replay(
+    report: dict,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    integrated = copy.deepcopy(
+        checks_by_id(report)[
+            "T1_URBAN_JUNCTION_INTEGRATED_SOFTWARE_FALSIFICATION_V8"
+        ]
+    )
+    nested = integrated["integrated_report"]
+    nested["arms"][0]["mass_closure"]["final_mass"] = 999.0
+    content = {
+        key: value
+        for key, value in nested.items()
+        if key != "report_content_sha256"
+    }
+    nested["report_content_sha256"] = hashlib.sha256(
+        json.dumps(
+            content,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+    ).hexdigest()
+
+    with pytest.raises(
+        evidence_module.EvidenceVerificationError,
+        match="public semantic validator rejected",
+    ):
+        evidence_module._verify_integrated_v8_check(integrated)
+
+    monkeypatch.setattr(
+        runner_module,
+        "run_t1_integrated_v8_falsification",
+        lambda: nested,
+    )
+    runner_result = _execute_check(
+        runner_module.INTEGRATED_V8_CHECK_ID,
+        runner_module._integrated_v8_falsification_check,
+    )
+    assert runner_result["status"] == "ERROR"
+    assert runner_result["error_type"] == "RuntimeError"
+    assert "public semantic validator rejected" in runner_result["error_message"]
+
+
+def test_v8_development_record_is_frozen_but_not_formal_or_physical() -> None:
+    record = urban_verification.integrated_software_model_falsification_v8_record()
+
+    assert record["status"] == (
+        "IMPLEMENTED_DEVELOPMENT_AWAITING_FORMAL_REPLAY"
+    )
+    assert record["implemented"] is True
+    assert record["domain"] == "road_transportation_network_only"
+    assert record["evidence_scope"] == "software_model_falsification_only"
+    assert record["freeze_provenance"] == (
+        "source_commit_development_freeze_before_outer_v8_evidence_commit"
+    )
+    assert record["evidence_identity_timepoint"] == (
+        "source_commit_before_outer_v8_evidence_report_and_commit"
+    )
+    assert record["formal_result_source"] == (
+        "outer_v8_evidence_report_and_commit_only"
+    )
+    assert record["arm_counts"] == {
+        "scheduled": 28,
+        "retained": 28,
+        "passing_in_development": 28,
+        "primary": 8,
+        "cf3_robustness": 20,
+    }
+    assert record["boundary_record_count"] == 2814
+    assert [item["case_id"] for item in record["counterexamples"]] == [
+        "CF1_EXCLUSIVE_TURN_FALSE_FULL_FIFO_CASCADE",
+        "CF2_UNSAFE_CONFLICT_EDGE_OMISSION_FALSE_IMPROVEMENT",
+        "CF3_CYCLE_FEEDBACK_REVERSES_DAG_POLICY_CONCLUSION",
+    ]
+    assert record["time_basis"] == "model_time_units"
+    assert record["seconds_per_model_time_unit"] is None
+    assert record["duration_minutes"] is None
+    assert record["physical_calibration_status"] == "BLOCKED"
+    assert record["formal_replay"] == {
+        "status": "NOT_RUN",
+        "status_timepoint": "source_commit_freeze",
+        "claimed": False,
+        "formal_result_source": (
+            "outer_v8_evidence_report_and_commit_only"
+        ),
+    }
+    assert record["external_preregistration"] is False
+    assert not any(record["claim_support"].values())
+
+    specification = ROOT / record["specification"]["path"]
+    assert hashlib.sha256(specification.read_bytes()).hexdigest() == (
+        record["specification"]["sha256"]
+    )
+    assert record["specification"]["sha256"] == (
+        runner_module.FROZEN_V8_SPEC_SHA256
+    )
+    assert record["analysis_contract_sha256"] == (
+        runner_module.FROZEN_V8_ANALYSIS_CONTRACT_SHA256
+    )
+    assert record["arm_definition_manifest_sha256"] == (
+        runner_module.INTEGRATED_V8_ARM_DEFINITION_MANIFEST_SHA256
+    )
+    observations = record["development_integrity_observations"]
+    assert observations["analysis_contract_sha256"] == (
+        record["analysis_contract_sha256"]
+    )
+    assert observations["arm_definition_manifest_sha256"] == (
+        record["arm_definition_manifest_sha256"]
+    )
+    assert observations["development_report_content_sha256"] == (
+        "b3be14e13a7aa43162185296b71dee31f2ad053c988f1b5052be3d6f91438ed8"
+    )
+    assert observations["development_report_content_role"] == (
+        "current_development_observation_only_not_formal_freeze_or_"
+        "acceptance_anchor"
+    )
+    contract_consistency = urban_verification.audit_contract_scalars(
+        urban_verification.URBAN_JUNCTION_CONTRACT_PATH,
+        {
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.status"
+            ): "IMPLEMENTED_DEVELOPMENT_AWAITING_FORMAL_REPLAY",
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.domain"
+            ): "road_transportation_network_only",
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.evidence_identity_timepoint"
+            ): "source_commit_before_outer_v8_evidence_report_and_commit",
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.formal_result_source"
+            ): "outer_v8_evidence_report_and_commit_only",
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.frozen_specification_sha256"
+            ): record["specification"]["sha256"],
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.frozen_analysis_contract_sha256"
+            ): record["analysis_contract_sha256"],
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.frozen_arm_definition_manifest_sha256"
+            ): record["arm_definition_manifest_sha256"],
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.arm_count"
+            ): 28,
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.formal_replay_status"
+            ): "NOT_RUN",
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.formal_replay_status_timepoint"
+            ): "source_commit_freeze",
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.development_observation_only."
+                "development_report_content_sha256"
+            ): (
+                "b3be14e13a7aa43162185296b71dee31f2ad053c988f1b5052be3d6f91438ed8"
+            ),
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.development_observation_only."
+                "development_report_content_role"
+            ): (
+                "current_development_observation_only_not_formal_freeze_or_"
+                "acceptance_anchor"
+            ),
+            (
+                "verification_design.integrated_software_model_"
+                "falsification_v8.physical_calibration_status"
+            ): "BLOCKED",
+            (
+                "verification_design.integrated_calibrated_campaign.status"
+            ): "BLOCKED_NOT_IMPLEMENTED",
+            (
+                "verification_design.integrated_calibrated_campaign."
+                "time_basis"
+            ): "physical_minutes",
+            (
+                "verification_design.integrated_calibrated_campaign."
+                "minimum_count"
+            ): 100,
+            (
+                "verification_design.integrated_calibrated_campaign."
+                "duration_minutes_min"
+            ): 60,
+            (
+                "verification_design.integrated_calibrated_campaign."
+                "duration_minutes_max"
+            ): 90,
+            (
+                "verification_design.integrated_calibrated_campaign."
+                "integrated_software_formal_evidence_is_separate_from_"
+                "calibration_unblock"
+            ): True,
+            (
+                "verification_design.integrated_calibrated_campaign."
+                "requires_real_data_calibration"
+            ): True,
+            (
+                "verification_design.integrated_calibrated_campaign."
+                "requires_real_road_topology_demand_signal_timing_and_"
+                "event_data"
+            ): True,
+            (
+                "verification_design.integrated_calibrated_campaign."
+                "requires_physical_time_calibration"
+            ): True,
+        },
+    )
+    assert contract_consistency["passed"] is True
+
+    blocked = urban_verification.remaining_urban_junction_scope_record()
+    assert blocked == runner_module._calibrated_empirical_real_city_blocked_record()
+    unblock_text = " ".join(blocked["unblock_requires"])
+    assert "network node integration" not in unblock_text
+    assert "movement-level signal-factor integration" not in unblock_text
+    assert "formal repository replay" not in unblock_text
+    assert "real road-network" in unblock_text
+    assert "100 independent frozen physical 60--90-minute" in unblock_text
+    assert "PHY/MATH/STAT/PI" in unblock_text
 
 
 def test_report_is_only_software_verification_not_paper_evidence(report: dict) -> None:
@@ -452,7 +826,9 @@ def test_junction_metrics_satisfy_conservation_and_hard_constraints(report: dict
     assert signal["metrics"]["conflicting_positive_capacity_events"] == 0
     assert signal["contract_consistency"]["passed"] is True
     assert signal["contract_consistency"]["matched_path_count"] == 15
-    assert signal["topology_binding"] == "BLOCKED_SEPARATE_SCOPE"
+    assert signal["topology_binding"] == (
+        "IMPLEMENTED_IN_SEPARATE_V8_DEVELOPMENT_SCOPE_AWAITING_FORMAL_REPLAY"
+    )
     assert signal["configuration"]["frozen_fail_closed_case_count"] == 8
     assert signal["configuration"]["duration_integer_multiple_semantics"] == (
         "positive_integer_multiple_of_dt_with_2_ulp_tolerance_capped_at_0.125_step"
@@ -588,8 +964,162 @@ def test_integrated_network_metrics_satisfy_the_declared_scope(report: dict) -> 
     ]
     assert cyclic["contract_consistency"]["matched_path_count"] == 42
     assert all(cyclic["criterion_results"].values())
+    assert "synchronous_directed_cycle_mass_conservation" in report[
+        "coverage"
+    ]["t1_implemented"]
     assert report["coverage"]["t1_implemented"][-1] == (
-        "synchronous_directed_cycle_mass_conservation"
+        "integrated_road_network_software_model_falsification_v8"
+    )
+
+
+def _partial_fifo_positive_support_network(
+    *,
+    feedback_beta: float,
+    permuted: bool = False,
+) -> urban_verification.SynchronousNetworkCTM:
+    """Build one physical cycle whose positive movement support is optional."""
+
+    if feedback_beta not in {0.0, 1.0}:
+        raise ValueError("this frozen test fixture accepts beta in {0, 1}")
+
+    fd = urban_verification.TriangularFundamentalDiagram(1.0, 0.5, 1.0)
+    link_specs = (
+        ("main", None, "partial"),
+        ("return", "relay", "partial"),
+        ("loop", "partial", "relay"),
+        ("sink", "partial", None),
+    )
+    if permuted:
+        link_specs = tuple(reversed(link_specs))
+    links = tuple(
+        urban_verification.NetworkLink(
+            link_id,
+            fd,
+            1.0,
+            4,
+            upstream,
+            downstream,
+        )
+        for link_id, upstream, downstream in link_specs
+    )
+
+    incoming = ("return", "main") if permuted else ("main", "return")
+    outgoing = ("sink", "loop") if permuted else ("loop", "sink")
+    semantic_beta = {
+        ("main", "loop"): 0.0,
+        ("main", "sink"): 1.0,
+        ("return", "loop"): feedback_beta,
+        ("return", "sink"): 1.0 - feedback_beta,
+    }
+    turning_ratios = tuple(
+        tuple(
+            semantic_beta[(incoming_link, outgoing_link)]
+            for outgoing_link in outgoing
+        )
+        for incoming_link in incoming
+    )
+    priorities_by_incoming = {"main": 1.0, "return": 2.0}
+    priorities = tuple(priorities_by_incoming[link_id] for link_id in incoming)
+    exclusive_intervals = (
+        (
+            ((0.0, 1.0), (0.0, 0.0)),
+            ((0.0, 0.0), (0.0, 1.0)),
+        ),
+        (
+            ((0.0, 1.0), (0.0, 0.0)),
+            ((0.0, 0.0), (0.0, 1.0)),
+        ),
+    )
+    partial = urban_verification.NetworkJunction(
+        node_id="partial",
+        node_type="mutual_restriction_partial_fifo",
+        incoming_links=incoming,
+        outgoing_links=outgoing,
+        turning_ratios=turning_ratios,
+        priorities=priorities,
+        mutual_restriction_intervals=exclusive_intervals,
+    )
+    relay = urban_verification.NetworkJunction(
+        node_id="relay",
+        node_type="one_to_one",
+        incoming_links=("loop",),
+        outgoing_links=("return",),
+    )
+    junctions = (relay, partial) if permuted else (partial, relay)
+    return urban_verification.SynchronousNetworkCTM(
+        links=links,
+        junctions=junctions,
+        dt=0.1,
+        source_demands={"main": 0.0},
+        sink_supplies={"sink": 1.0},
+    )
+
+
+def test_partial_fifo_positive_beta_feedback_is_a_movement_cycle() -> None:
+    network = _partial_fifo_positive_support_network(feedback_beta=1.0)
+
+    assert urban_verification._positive_movement_graph_has_cycle(network) is True
+
+
+def test_partial_fifo_zero_beta_feedback_is_not_a_movement_cycle() -> None:
+    network = _partial_fifo_positive_support_network(feedback_beta=0.0)
+
+    # The physical links still form partial -> relay -> partial, but beta=0
+    # removes return -> loop from the positive movement-support graph.
+    assert urban_verification._positive_movement_graph_has_cycle(network) is False
+
+
+def test_positive_movement_cycle_verifier_rejects_unknown_node_type() -> None:
+    unknown_network = SimpleNamespace(
+        links=(SimpleNamespace(link_id="only"),),
+        junctions=(
+            SimpleNamespace(
+                node_id="unknown",
+                node_type="mystery_node",
+            ),
+        ),
+    )
+
+    with pytest.raises(RuntimeError, match="unsupported node type.*mystery_node"):
+        urban_verification._positive_movement_graph_has_cycle(unknown_network)
+
+
+@pytest.mark.parametrize(
+    ("feedback_beta", "expected"),
+    [(1.0, True), (0.0, False)],
+)
+def test_partial_fifo_cycle_detection_is_permutation_invariant(
+    feedback_beta: float,
+    expected: bool,
+) -> None:
+    baseline = _partial_fifo_positive_support_network(
+        feedback_beta=feedback_beta,
+        permuted=False,
+    )
+    permuted = _partial_fifo_positive_support_network(
+        feedback_beta=feedback_beta,
+        permuted=True,
+    )
+    baseline_partial = next(
+        node for node in baseline.junctions if node.node_id == "partial"
+    )
+    permuted_partial = next(
+        node for node in permuted.junctions if node.node_id == "partial"
+    )
+
+    assert baseline_partial.incoming_links == tuple(
+        reversed(permuted_partial.incoming_links)
+    )
+    assert baseline_partial.outgoing_links == tuple(
+        reversed(permuted_partial.outgoing_links)
+    )
+    assert (
+        urban_verification._positive_movement_graph_has_cycle(baseline)
+        is expected
+    )
+    assert (
+        urban_verification._positive_movement_graph_has_cycle(permuted)
+        is expected
     )
 
 
@@ -692,7 +1222,7 @@ def test_cli_writes_machine_readable_json_and_returns_success(tmp_path: Path) ->
         text=True,
         encoding="utf-8",
         errors="strict",
-        timeout=180.0,
+        timeout=420.0,
     )
 
     assert completed.returncode == 0, completed.stderr
@@ -899,7 +1429,7 @@ def test_postwrite_state_drift_removes_formal_output(
             "exit_code": 0,
             "verification_status": "PASSED_WITH_BLOCKED_SCOPE",
             "implemented_scope_passed": True,
-            "status_counts": {"PASS": 16, "BLOCKED": 1},
+            "status_counts": {"PASS": 17, "BLOCKED": 1},
         },
     }
     monkeypatch.setattr(runner_module, "_FORMAL_IMPORT_GUARD_PASSED", True)
@@ -993,7 +1523,7 @@ def test_final_source_hash_oserror_removes_formal_output_and_pending_file(
             "exit_code": 0,
             "verification_status": "PASSED_WITH_BLOCKED_SCOPE",
             "implemented_scope_passed": True,
-            "status_counts": {"PASS": 16, "BLOCKED": 1},
+            "status_counts": {"PASS": 17, "BLOCKED": 1},
         },
     }
     monkeypatch.setattr(runner_module, "_FORMAL_IMPORT_GUARD_PASSED", True)

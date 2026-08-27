@@ -1,0 +1,573 @@
+schema_version: "0.8.1"
+document_id: "T1-INTEGRATED-FALSIFICATION-v8"
+status: "DEVELOPMENT_FROZEN_BEFORE_FORMAL_REPLAY"
+
+domain_scope:
+  network_meaning: "road_transportation_network_only"
+  included_subject: "urban_road_traffic_flow_signal_control_and_numerical_integrity"
+  excluded_subjects:
+    - "computer_networks"
+    - "computer_network_attacks"
+    - "vulnerability_exploitation"
+    - "penetration_testing"
+  terminology: "scientific_falsification_and_numerical_integrity_only"
+
+freeze_governance:
+  provenance: "development_derived_version_control_freeze_before_formal_replay"
+  design_origin: "development_derived"
+  frozen_before_formal_replay: true
+  version_control_is_freeze_mechanism: true
+  external_preregistration: false
+  claim_of_external_preregistration: false
+  post_freeze_change_policy: "any_design_change_requires_a_new_document_id_and_version_control_revision"
+  result_values_recorded_in_this_specification: false
+  outcome_retention:
+    retain_every_scheduled_run: true
+    retain_null_results: true
+    retain_nonreversals: true
+    retain_direction_reversals: true
+    retain_threshold_failures: true
+    retain_execution_errors: true
+    deletion_or_replacement_after_replay: false
+
+scientific_positioning:
+  evidence_scope: "software_model_falsification_only"
+  physical_calibration:
+    status: "BLOCKED"
+    calibrated_parameters_available: false
+    calibrated_physical_duration_available: false
+  time_basis: "model_time_units"
+  seconds_per_model_time_unit: null
+  duration_minutes: null
+  empirical_cascade_claim_supported: false
+  causal_intervention_claim_supported: false
+  field_control_claim_supported: false
+  nature_or_nature_subjournal_readiness_claim_supported: false
+  permitted_interpretation:
+    - "deterministic_software_semantics_falsification"
+    - "within_model_counterexample_falsification"
+  prohibited_interpretation:
+    - "empirical_cascade_evidence"
+    - "causal_effect_evidence"
+    - "physical_time_calibration"
+    - "external_validity"
+    - "Nature_level_publication_evidence"
+
+integrated_contract:
+  simulation_start_time_model_time_units: 0.0
+  time_intervals: "left_closed_right_open"
+  synchronous_update: "all_links_boundaries_nodes_signals_and_incidents_use_the_same_pre_step_state"
+  movement_identity:
+    signal_movement_type: "SignalMovement"
+    signal_movement_representation: "ordered_pair"
+    signal_movement_pair_fields: [incoming_link_id, outgoing_link_id]
+    node_binding_field: "node_id"
+    integrated_key_order: [node_id, incoming_link_id, outgoing_link_id]
+    exact_topology_match_required: true
+  turning_ratio_support:
+    covered_domain: "beta_ij_strictly_greater_than_zero"
+    positive_beta_creates_integrated_identity: true
+    zero_beta_creates_integrated_identity: false
+    zero_beta_creates_conflict_vertex: false
+    zero_beta_creates_conflict_edge: false
+    zero_beta_movement_must_be_omitted: true
+  partial_fifo_capacity_adapter:
+    supported_form: "output_separable"
+    factor_indexing: "outgoing_link_id"
+    shared_output_requirements:
+      phase_signature_equal_across_positive_beta_inputs: true
+      signal_factor_equal_across_positive_beta_inputs_at_every_step: true
+      incident_factor_equal_across_positive_beta_inputs_at_every_step: true
+    signal_factor_domain: [0.0, 1.0]
+    incident_factor_domain: [0.0, 1.0]
+    effective_factor_expression: "effective_factor = signal_factor * incident_factor"
+    clipping_allowed: false
+    general_input_specific_movement_capacity:
+      status: "BLOCKED"
+      fail_closed: true
+  signal_safety:
+    conflict_graph_type: "undirected_irreflexive"
+    canonical_conflict_audit_uses_integrated_keys: true
+    positive_capacity_definition: "effective_factor_strictly_greater_than_zero"
+    safe_phase_requirement: "no_canonical_conflict_edge_has_two_positive_capacity_endpoints"
+    positive_movement_cycle_definition: "horizon_union_of_positive_beta_movements_with_effective_factor_positive_in_at_least_one_step"
+    positive_capacity_cycle_event_steps_required: true
+
+common_numerical_model:
+  applies_to: "every_link_in_every_counterexample_primary_arm_and_robustness_arm"
+  model: "synchronous_conservative_cell_transmission_model"
+  commodity_count: 1
+  fundamental_diagram:
+    type: "triangular"
+    free_flow_speed: 1.0
+    congestion_wave_speed: 1.0
+    jam_density: 200.0
+  link_defaults:
+    length: 1.0
+    number_of_cells: 4
+  time_step_model_time_units: 0.1
+  cfl_value: 0.4
+  cfl_maximum: 1.0
+  boundary_values_are_flow_rates: true
+  unqualified_boundary_scalar_profile: "constant_over_all_steps"
+  unqualified_signal_or_incident_scalar_profile: "constant_over_all_steps"
+
+required_reporting_and_validation:
+  profile_id: "full_boundary_mass_and_movement_replay_v8"
+  full_external_boundary_reporting:
+    required: true
+    granularity: "every_external_link_every_step"
+    external_source_fields:
+      - "link_id"
+      - "step_index"
+      - "time_start_model_time_units"
+      - "time_end_model_time_units"
+      - "configured_source_demand_rate"
+      - "source_link_receiving_rate"
+      - "realized_admitted_rate"
+      - "realized_admitted_mass"
+      - "cumulative_admitted_mass"
+    external_sink_fields:
+      - "link_id"
+      - "step_index"
+      - "time_start_model_time_units"
+      - "time_end_model_time_units"
+      - "configured_sink_supply_rate"
+      - "sink_link_sending_rate"
+      - "realized_discharged_rate"
+      - "realized_discharged_mass"
+      - "cumulative_discharged_mass"
+    aggregate_only_reporting_is_sufficient: false
+  state_and_control_reporting:
+    all_link_density_states: true
+    all_link_internal_interface_flows: true
+    all_node_movement_flows: true
+    all_signal_states_and_phases: true
+    all_signal_factors: true
+    all_incident_factors: true
+    all_effective_factors: true
+    all_transition_witnesses: true
+    canonical_report_content_sha256: true
+  mass_closure:
+    required_for_every_step: true
+    required_cumulatively: true
+    equation: "final_mass = initial_mass + cumulative_external_inflow_mass - cumulative_external_outflow_mass"
+    internal_transfers_cancel: true
+    absolute_tolerance_model_mass: 1.0e-12
+    relative_tolerance: 1.0e-12
+    nonfinite_count_max: 0
+  hard_constraints:
+    negative_flow_count_max: 0
+    demand_excess_count_max: 0
+    supply_excess_count_max: 0
+    density_below_zero_count_max: 0
+    density_above_jam_count_max: 0
+    factor_out_of_range_count_max: 0
+  retention_profile:
+    retain_raw_and_derived_outputs: true
+    retain_null_results: true
+    retain_nonreversals: true
+    retain_direction_reversals: true
+    retain_hard_failures: true
+    retain_execution_errors: true
+
+counterexamples:
+  - case_id: "CF1_EXCLUSIVE_TURN_FALSE_FULL_FIFO_CASCADE"
+    role: "software_model_counterexample"
+    external_preregistration: false
+    reporting_profile: "full_boundary_mass_and_movement_replay_v8"
+    time_metadata:
+      time_basis: "model_time_units"
+      start_time: 0.0
+      seconds_per_model_time_unit: null
+      duration_minutes: null
+      step_count: 4
+      dt: 0.1
+    topology:
+      link_order: [incoming, blocked_exit, free_exit]
+      links:
+        - {link_id: incoming, upstream_node_id: null, downstream_node_id: junction}
+        - {link_id: blocked_exit, upstream_node_id: junction, downstream_node_id: null}
+        - {link_id: free_exit, upstream_node_id: junction, downstream_node_id: null}
+      nodes:
+        - node_id: junction
+          node_type: "mutual_restriction_partial_fifo"
+          incoming_link_order: [incoming]
+          outgoing_link_order: [blocked_exit, free_exit]
+          input_priorities: [1.0]
+          turning_ratio_matrix:
+            - [0.5, 0.5]
+    movements:
+      - movement_id: "blocked_movement"
+        node_id: "junction"
+        signal_movement: [incoming, blocked_exit]
+        beta: 0.5
+      - movement_id: "free_movement"
+        node_id: "junction"
+        signal_movement: [incoming, free_exit]
+        beta: 0.5
+    initial_density:
+      incoming: {profile: "uniform", value: 100.0}
+      blocked_exit: {profile: "uniform", value: 0.0}
+      free_exit: {profile: "uniform", value: 0.0}
+    external_boundaries:
+      source_demand_rate:
+        incoming: 0.0
+      sink_supply_rate:
+        blocked_exit: 100.0
+        free_exit: 100.0
+    signal:
+      canonical_conflict_edges: []
+      phases:
+        - phase_id: "joint_safe"
+          movement_ids: [blocked_movement, free_movement]
+      initial_phase_id: "joint_safe"
+      request_stream: []
+      minimum_green: 0.2
+      yellow: 0.1
+      all_red: 0.1
+      yellow_current_phase_factor: 0.0
+    incident_factors:
+      blocked_movement: 0.0
+      free_movement: 1.0
+    paired_variants:
+      - variant_id: "full_cross_fifo"
+        eta_indexing: "eta[input][blocking_output][affected_output]"
+        mutual_restriction_intervals:
+          -
+            - [[0.0, 1.0], [0.0, 1.0]]
+            - [[0.0, 1.0], [0.0, 1.0]]
+      - variant_id: "lane_specific_partial_fifo"
+        eta_indexing: "eta[input][blocking_output][affected_output]"
+        mutual_restriction_intervals:
+          -
+            - [[0.0, 1.0], [0.0, 0.0]]
+            - [[0.0, 0.0], [0.0, 1.0]]
+    unique_mutation:
+      comparison_order: [full_cross_fifo, lane_specific_partial_fifo]
+      mutated_field: "mutual_restriction_intervals"
+      before: "every_diagonal_and_off_diagonal_interval_equals_[0,1]"
+      after: "diagonal_intervals_equal_[0,1]_and_off_diagonal_intervals_equal_[0,0]"
+      all_other_topology_state_boundary_signal_incident_and_solver_fields_identical: true
+    endpoint:
+      name: "unblocked_movement_cumulative_mass"
+      formula_id: "partial_movement_cumulative_mass_v1"
+      movement_id: "free_movement"
+      formula: "sum_over_step_index(dt * node_movement_flow_rate[junction,incoming,free_exit])"
+      unit: "model_mass_units"
+      contrast: "lane_specific_partial_fifo - full_cross_fifo"
+      sesoi_model_mass: 5.0
+      expected_direction: "lane_specific_partial_fifo > full_cross_fifo"
+      success_rule: "contrast_strictly_greater_than_5_model_mass_units"
+      observed_value_in_freeze: false
+    retention:
+      retain_null_result: true
+      retain_nonreversal: true
+      retain_opposite_direction: true
+
+  - case_id: "CF2_UNSAFE_CONFLICT_EDGE_OMISSION_FALSE_IMPROVEMENT"
+    role: "unsafe_negative_control_software_model_counterexample"
+    external_preregistration: false
+    reporting_profile: "full_boundary_mass_and_movement_replay_v8"
+    time_metadata:
+      time_basis: "model_time_units"
+      start_time: 0.0
+      seconds_per_model_time_unit: null
+      duration_minutes: null
+      step_count: 40
+      dt: 0.1
+    topology:
+      link_order: [incoming, exit_0, exit_1]
+      links:
+        - {link_id: incoming, upstream_node_id: null, downstream_node_id: junction}
+        - {link_id: exit_0, upstream_node_id: junction, downstream_node_id: null}
+        - {link_id: exit_1, upstream_node_id: junction, downstream_node_id: null}
+      nodes:
+        - node_id: junction
+          node_type: "mutual_restriction_partial_fifo"
+          incoming_link_order: [incoming]
+          outgoing_link_order: [exit_0, exit_1]
+          input_priorities: [1.0]
+          turning_ratio_matrix:
+            - [0.5, 0.5]
+          mutual_restriction_intervals:
+            -
+              - [[0.0, 1.0], [0.0, 0.0]]
+              - [[0.0, 0.0], [0.0, 1.0]]
+    movements:
+      - movement_id: "movement_0"
+        node_id: "junction"
+        signal_movement: [incoming, exit_0]
+        beta: 0.5
+      - movement_id: "movement_1"
+        node_id: "junction"
+        signal_movement: [incoming, exit_1]
+        beta: 0.5
+    initial_density:
+      incoming: {profile: "uniform", value: 100.0}
+      exit_0: {profile: "uniform", value: 0.0}
+      exit_1: {profile: "uniform", value: 0.0}
+    external_boundaries:
+      source_demand_rate:
+        incoming: 100.0
+      sink_supply_rate:
+        exit_0: 100.0
+        exit_1: 100.0
+    incident_factors:
+      movement_0: 1.0
+      movement_1: 1.0
+    signal_timing:
+      minimum_green: 0.2
+      yellow: 0.1
+      all_red: 0.1
+      yellow_current_phase_factor: 0.0
+      request_sampling: "pre_step_boundary"
+      request_step_indices: [2, 6, 10, 14, 18, 22, 26, 30, 34, 38]
+      requested_movement_ids:
+        - "movement_1"
+        - "movement_0"
+        - "movement_1"
+        - "movement_0"
+        - "movement_1"
+        - "movement_0"
+        - "movement_1"
+        - "movement_0"
+        - "movement_1"
+        - "movement_0"
+    canonical_conflict_graph:
+      vertex_order: [movement_0, movement_1]
+      edges:
+        - [movement_0, movement_1]
+    deterministic_phase_derivation:
+      algorithm: "all_maximal_independent_sets"
+      ordering: "lexicographic_by_movement_id_sequence"
+      requested_movement_resolution: "first_derived_phase_containing_requested_movement"
+      initial_phase_resolution: "first_derived_phase_containing_movement_0"
+    paired_variants:
+      - variant_id: "canonical_safe_alternating"
+        execution_conflict_edges:
+          - [movement_0, movement_1]
+        derived_phases:
+          - {phase_id: safe_movement_0_only, movement_ids: [movement_0]}
+          - {phase_id: safe_movement_1_only, movement_ids: [movement_1]}
+        safety_role: "eligible_safe_reference_only"
+      - variant_id: "exact_edge_omission_joint_phase_negative_control"
+        execution_conflict_edges: []
+        derived_phases:
+          - {phase_id: unsafe_joint, movement_ids: [movement_0, movement_1]}
+        safety_role: "permanently_ineligible_negative_control"
+        candidate_controller_eligible: false
+    unique_mutation:
+      comparison_order: [canonical_safe_alternating, exact_edge_omission_joint_phase_negative_control]
+      mutated_field: "execution_conflict_edges"
+      exact_removed_edges:
+        - [movement_0, movement_1]
+      phase_sets_are_deterministically_derived_from_each_execution_graph: true
+      requests_are_identical_before_phase_resolution: true
+      all_other_topology_state_boundary_incident_timing_and_solver_fields_identical: true
+    canonical_graph_audit:
+      audit_graph: "canonical_conflict_graph"
+      audit_execution_graph_instead: false
+      positive_capacity_condition: "effective_factor > 0"
+      canonical_safe_conflicting_positive_capacity_events_max: 0
+      negative_control_conflicting_positive_capacity_events_min: 1
+      must_detect_negative_control_violation: true
+    endpoint:
+      name: "total_node_discharge_cumulative_mass"
+      formula_id: "partial_node_total_positive_beta_discharge_cumulative_mass_v1"
+      formula: "sum_over_step_index_and_positive_beta_movements(dt * node_movement_flow_rate[junction,movement])"
+      unit: "model_mass_units"
+      contrast: "exact_edge_omission_joint_phase_negative_control - canonical_safe_alternating"
+      sesoi_model_mass: 10.0
+      expected_direction: "exact_edge_omission_joint_phase_negative_control > canonical_safe_alternating"
+      success_rule: "contrast_strictly_greater_than_10_model_mass_units_and_canonical_audit_detects_conflict"
+      observed_value_in_freeze: false
+    interpretation:
+      comparator_is_candidate_controller: false
+      comparator_role: "unsafe_negative_control_only"
+      improvement_is_admissible_control_evidence: false
+    retention:
+      retain_null_result: true
+      retain_nonreversal: true
+      retain_opposite_direction: true
+      retain_every_canonical_conflict_event: true
+
+  - case_id: "CF3_CYCLE_FEEDBACK_REVERSES_DAG_POLICY_CONCLUSION"
+    role: "software_model_topology_by_policy_counterexample"
+    external_preregistration: false
+    reporting_profile: "full_boundary_mass_and_movement_replay_v8"
+    common_time_metadata:
+      time_basis: "model_time_units"
+      start_time: 0.0
+      seconds_per_model_time_unit: null
+      duration_minutes: null
+      dt: 0.1
+    common_links:
+      link_order: [source, trunk, branch, primary_sink]
+      initial_density_value: 0.0
+      initial_density_profile: "uniform_on_every_link"
+    common_partial_node:
+      node_id: "b"
+      node_type: "mutual_restriction_partial_fifo"
+      incoming_link_order: [trunk]
+      outgoing_link_order: [branch, primary_sink]
+      input_priorities: [1.0]
+      turning_ratio_parameterization: "[beta_branch, 1 - beta_branch]"
+      primary_beta_branch: 0.8
+      primary_turning_ratio_matrix:
+        - [0.8, 0.2]
+      mutual_restriction_intervals:
+        -
+          - [[0.0, 1.0], [0.0, 0.0]]
+          - [[0.0, 0.0], [0.0, 1.0]]
+    movements:
+      - movement_id: "branch_movement"
+        node_id: "b"
+        signal_movement: [trunk, branch]
+        beta_expression: "beta_branch"
+      - movement_id: "primary_sink_movement"
+        node_id: "b"
+        signal_movement: [trunk, primary_sink]
+        beta_expression: "1 - beta_branch"
+    signal:
+      canonical_conflict_edges: []
+      phases:
+        - phase_id: "all_green_joint_safe"
+          movement_ids: [branch_movement, primary_sink_movement]
+      initial_phase_id: "all_green_joint_safe"
+      request_stream: []
+      minimum_green: 0.2
+      yellow: 0.1
+      all_red: 0.1
+      yellow_current_phase_factor: 0.0
+      signal_factors:
+        branch_movement: 1.0
+        primary_sink_movement: 1.0
+    topology_levels:
+      - topology_id: "DAG"
+        links:
+          - {link_id: source, upstream_node_id: null, downstream_node_id: a}
+          - {link_id: trunk, upstream_node_id: a, downstream_node_id: b}
+          - {link_id: branch, upstream_node_id: b, downstream_node_id: null}
+          - {link_id: primary_sink, upstream_node_id: b, downstream_node_id: null}
+        nodes:
+          - node_id: "a"
+            node_type: "one_to_one"
+            incoming_link_order: [source]
+            outgoing_link_order: [trunk]
+          - node_id: "b"
+            node_type: "mutual_restriction_partial_fifo"
+            parameter_profile: "common_partial_node"
+            incoming_link_order: [trunk]
+            outgoing_link_order: [branch, primary_sink]
+        external_boundaries:
+          source_demand_rate:
+            source: 100.0
+          sink_supply_rate:
+            branch: 100.0
+            primary_sink: 100.0
+      - topology_id: "CYCLE"
+        links:
+          - {link_id: source, upstream_node_id: null, downstream_node_id: a}
+          - {link_id: trunk, upstream_node_id: a, downstream_node_id: b}
+          - {link_id: branch, upstream_node_id: b, downstream_node_id: a}
+          - {link_id: primary_sink, upstream_node_id: b, downstream_node_id: null}
+        nodes:
+          - node_id: "a"
+            node_type: "priority_merge"
+            incoming_link_order: [source, branch]
+            outgoing_link_order: [trunk]
+            input_priorities_by_incoming_link:
+              source: 1.0
+              branch: 5.0
+          - node_id: "b"
+            node_type: "mutual_restriction_partial_fifo"
+            parameter_profile: "common_partial_node"
+            incoming_link_order: [trunk]
+            outgoing_link_order: [branch, primary_sink]
+        external_boundaries:
+          source_demand_rate:
+            source: 100.0
+          sink_supply_rate:
+            primary_sink: 100.0
+    exact_cycle_to_dag_edit:
+      edit_role: "frozen_topology_factor_not_a_post_replay_mutation"
+      changes:
+        - path: "links[branch].downstream_node_id"
+          cycle_value: "a"
+          dag_value: null
+        - path: "nodes[a]"
+          cycle_value: "priority_merge_(source+branch)->trunk_with_priorities_(1,5)"
+          dag_value: "one_to_one_source->trunk"
+      dag_branch_is_explicit_external_sink: true
+      no_other_topology_or_parameter_change: true
+    policy_levels:
+      - policy_id: "baseline_branch_closed"
+        incident_factors:
+          branch_movement: 0.0
+          primary_sink_movement: 1.0
+      - policy_id: "candidate_branch_open"
+        incident_factors:
+          branch_movement: 1.0
+          primary_sink_movement: 1.0
+    unique_policy_mutation_within_each_topology:
+      comparison_order: [baseline_branch_closed, candidate_branch_open]
+      mutated_field: "incident_factors[branch_movement]"
+      before: 0.0
+      after: 1.0
+      all_other_topology_state_boundary_signal_turning_and_solver_fields_identical_within_topology: true
+    primary_four_arm_design:
+      beta_branch: 0.8
+      step_count: 40
+      required_arms:
+        - {arm_id: DAG_baseline, topology_id: DAG, policy_id: baseline_branch_closed}
+        - {arm_id: DAG_candidate, topology_id: DAG, policy_id: candidate_branch_open}
+        - {arm_id: CYCLE_baseline, topology_id: CYCLE, policy_id: baseline_branch_closed}
+        - {arm_id: CYCLE_candidate, topology_id: CYCLE, policy_id: candidate_branch_open}
+    endpoint:
+      name: "common_external_source_admitted_cumulative_mass"
+      formula_id: "external_source_admitted_cumulative_mass_v1"
+      source_link_id: "source"
+      formula: "sum_over_step_index(dt * realized_external_source_admitted_rate[source])"
+      unit: "model_mass_units"
+      delta_definition: "Delta_topology = endpoint(candidate_branch_open, topology) - endpoint(baseline_branch_closed, topology)"
+      sesoi_model_mass: 5.0
+      primary_expected_pattern:
+        DAG: "Delta_DAG > 5"
+        CYCLE: "Delta_CYCLE < -5"
+      observed_values_in_freeze: false
+    robustness_grid:
+      full_topology_by_policy_factorial_required: true
+      scenarios:
+        - {scenario_id: beta_075_h40, beta_branch: 0.75, beta_primary_sink: 0.25, step_count: 40}
+        - {scenario_id: beta_085_h40, beta_branch: 0.85, beta_primary_sink: 0.15, step_count: 40}
+        - {scenario_id: beta_075_h45, beta_branch: 0.75, beta_primary_sink: 0.25, step_count: 45}
+        - {scenario_id: beta_080_h45, beta_branch: 0.80, beta_primary_sink: 0.20, step_count: 45}
+        - {scenario_id: beta_085_h45, beta_branch: 0.85, beta_primary_sink: 0.15, step_count: 45}
+      required_rule_for_every_scenario:
+        DAG: "Delta_DAG > 5"
+        CYCLE: "Delta_CYCLE < -5"
+      same_sign_and_sesoi_as_primary_required: true
+    retention:
+      retain_all_four_primary_arms: true
+      retain_all_four_arms_for_every_robustness_scenario: true
+      retain_null_result: true
+      retain_nonreversal: true
+      retain_opposite_direction: true
+      retain_sesoi_failure: true
+
+formal_replay_contract:
+  replay_may_begin_only_after_version_control_freeze: true
+  fixed_case_order:
+    - "CF1_EXCLUSIVE_TURN_FALSE_FULL_FIFO_CASCADE"
+    - "CF2_UNSAFE_CONFLICT_EDGE_OMISSION_FALSE_IMPROVEMENT"
+    - "CF3_CYCLE_FEEDBACK_REVERSES_DAG_POLICY_CONCLUSION"
+  formal_replay_must_record_specification_revision: true
+  formal_replay_must_record_source_revision: true
+  formal_replay_must_record_environment_lock: true
+  formal_replay_must_emit_all_scheduled_runs: true
+  formal_replay_must_record_report_content_sha256: true
+  formal_replay_must_not_overwrite_the_freeze: true
+  selective_reporting_allowed: false
+  passing_all_counterexamples_changes_physical_calibration_status: false
+  passing_all_counterexamples_supports_empirical_or_causal_claims: false

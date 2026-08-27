@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Fail-closed verification for the two-phase T0/T1 evidence bundle.
 
-The evidence report and checksum manifest are intentionally committed after
-the source revision that they attest.  This verifier enforces that protocol in
-both supported phases:
+The v8 evidence report is intentionally committed after the source revision
+that it attests, while the historical manifest is updated in that same
+evidence commit. This verifier enforces that two-commit protocol in both
+supported phases:
 
 ``index``
     ``HEAD`` is the attested source revision.  Exactly the report and manifest
@@ -25,6 +26,7 @@ from __future__ import annotations
 import argparse
 import ast
 import hashlib
+import importlib
 import json
 import math
 import os
@@ -36,15 +38,36 @@ import sys
 import tempfile
 import types
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path, PurePosixPath
-from typing import Any, Literal, Sequence
+from typing import Any, Literal, Mapping, Sequence
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
-DEFAULT_REPORT = Path("reports/verification/t0_t1_software_verification.json")
+DEFAULT_REPORT = Path("reports/verification/t0_t1_software_verification_v8.json")
 DEFAULT_MANIFEST = Path("checksums.sha256")
+HISTORICAL_V7_REPORT = Path(
+    "reports/verification/t0_t1_software_verification.json"
+)
+HISTORICAL_V7_REPORT_SHA256 = (
+    "9e9b9c97bd37df04765a38a30316d3393ef99eb1f8a15ba6aee613e1a8701e80"
+)
+HISTORICAL_V7_MANIFEST_SHA256 = (
+    "61a8742262b34859f53c610e909957c7ed4a0e5ed1b72bb637760bdfdfa07d4b"
+)
+HISTORICAL_V7_EVIDENCE_COMMIT = (
+    "8ef56c4ac5f62b18f64f998d23d601fe028fa01c"
+)
+HISTORICAL_V7_REPORT_TREE_ENTRY = (
+    "100644",
+    "b4646b0201e94b0a2de17c8f504d50501e986e8d",
+)
+HISTORICAL_V7_MANIFEST_TREE_ENTRY = (
+    "100644",
+    "bb32c34f375a4b6d9df1cf895cd57ba7fe4ce17c",
+)
+_TIMESTAMP_GRANULARITY_TOLERANCE = timedelta(seconds=2)
 RUNNER_PATH = "scripts/run_t0_t1_verification.py"
 _OBJECT_ID = re.compile(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", re.ASCII)
 _SAFE_GIT_ENVIRONMENT = {
@@ -148,9 +171,9 @@ _EXPECTED_RANDOM_SEED_KEYS = frozenset(
         "T1_CYCLIC_NETWORK_MASS",
     }
 )
-EXPECTED_SCHEMA_VERSION = "1.7.0"
-EXPECTED_REPORT_ID = "T0-T1-SOFTWARE-VERIFICATION-v7"
-EXPECTED_RUNNER_VERSION = "1.7.0"
+EXPECTED_SCHEMA_VERSION = "1.8.0"
+EXPECTED_REPORT_ID = "T0-T1-SOFTWARE-VERIFICATION-v8"
+EXPECTED_RUNNER_VERSION = "1.8.0"
 REQUIRED_CHECK_IDS = (
     "T0_CLOSED_BOUNDARY_MASS",
     "T0_OPEN_BOUNDARY_LEDGER",
@@ -168,8 +191,269 @@ REQUIRED_CHECK_IDS = (
     "T1_STANDALONE_PARTIAL_FIFO_EXACT_REFERENCE",
     "T1_STANDALONE_SIGNAL_STATE_MACHINE",
     "T1_CYCLIC_NETWORK_MASS",
+    "T1_URBAN_JUNCTION_INTEGRATED_SOFTWARE_FALSIFICATION_V8",
+)
+INTEGRATED_V8_CHECK_ID = (
+    "T1_URBAN_JUNCTION_INTEGRATED_SOFTWARE_FALSIFICATION_V8"
 )
 BLOCKED_CHECK_ID = "T1_URBAN_JUNCTION_INTEGRATED_FALSIFICATION"
+INTEGRATED_V8_SPECIFICATION_SHA256 = (
+    "499de9e682fc337f7a4baa0a9677d3627605e460ba214e1c2b185f809513f126"
+)
+INTEGRATED_V8_ANALYSIS_CONTRACT_SHA256 = (
+    "8a886752d8373579d6bb0f8a0b1311ba40983cb4504e7ab3dd253781f06d5269"
+)
+INTEGRATED_V8_ARM_DEFINITION_MANIFEST_SHA256 = (
+    "b91d13520a3be025d9fe87531f83130d7d9d3bd03988195d38e31af12fb3e9a1"
+)
+INTEGRATED_V8_CYCLE_DEFINITION = (
+    "horizon_union_of_positive_beta_movements_with_effective_factor_"
+    "positive_in_at_least_one_step"
+)
+INTEGRATED_V8_CASE_IDS = (
+    "CF1_EXCLUSIVE_TURN_FALSE_FULL_FIFO_CASCADE",
+    "CF2_UNSAFE_CONFLICT_EDGE_OMISSION_FALSE_IMPROVEMENT",
+    "CF3_CYCLE_FEEDBACK_REVERSES_DAG_POLICY_CONCLUSION",
+)
+INTEGRATED_V8_EXPECTED_ARM_CASE_COUNTS = {
+    INTEGRATED_V8_CASE_IDS[0]: 2,
+    INTEGRATED_V8_CASE_IDS[1]: 2,
+    INTEGRATED_V8_CASE_IDS[2]: 24,
+}
+INTEGRATED_V8_ARM_COUNT = 28
+INTEGRATED_V8_BOUNDARY_RECORD_COUNT = 2_814
+_EXPECTED_CALIBRATED_EMPIRICAL_BLOCKED_CHECK = {
+    "check_id": BLOCKED_CHECK_ID,
+    "required_for_implemented_scope": False,
+    "status": "BLOCKED",
+    "requirement": (
+        "calibrated physical and empirical urban-road-network campaign"
+    ),
+    "contract_source": "configs/physics/t1_urban_junction_contract.yaml",
+    "implemented": False,
+    "reason": (
+        "The integrated road-network software-model falsification v8 is "
+        "the separate required PASS check and is not blocked by this "
+        "record. This record covers only the absent real road topology, "
+        "demand, signal timing, incident/event, and physical-time "
+        "calibration campaign, together with external validation."
+    ),
+    "gate_effect": (
+        "Do not claim empirical or causal evidence, G3 or GP2 passage, "
+        "field-control validity, or Nature-level publication readiness."
+    ),
+    "unblock_requires": [
+        (
+            "real road-network topology, demand, signal-timing, "
+            "incident/event, and physical-time calibration data"
+        ),
+        (
+            "at least 100 independent frozen physical 60--90-minute "
+            "scenarios with the registered endpoints and event contracts"
+        ),
+        (
+            "independent external validation and genuine PHY/MATH/STAT/PI "
+            "content-hash signoff after G2"
+        ),
+    ],
+}
+_EXPECTED_T0_COVERAGE = (
+    "closed_boundary_mass_conservation",
+    "open_boundary_mass_ledger",
+    "riemann_shock_direction",
+    "riemann_grid_convergence",
+    "localized_incident_interface",
+)
+_EXPECTED_T1_IMPLEMENTED_COVERAGE = (
+    "full_fifo_diverge",
+    "priority_merge",
+    "small_dag_whole_network_mass_conservation",
+    "finite_storage_spillback",
+    "deterministic_time_varying_movement_capacity_factor",
+    "single_commodity_fixed_turning_positive_priority_general_mxn_full_fifo",
+    "weighted_leximin_algorithmic_executable_oracle",
+    "mutual_restriction_partial_fifo_standalone_node",
+    "exact_rational_partial_fifo_executable_reference",
+    "conflict_safe_green_yellow_all_red_state_machine",
+    "synchronous_directed_cycle_mass_conservation",
+    "integrated_road_network_software_model_falsification_v8",
+)
+_INTEGRATED_V8_CHECK_KEYS = frozenset(
+    {
+        "check_id",
+        "required_for_implemented_scope",
+        "implemented",
+        "status",
+        "failed_criteria",
+        "requirement",
+        "criterion_results",
+        "metrics",
+        "evidence_identity",
+        "integrated_report",
+    }
+)
+_INTEGRATED_V8_CRITERION_KEYS = frozenset(
+    {
+        "frozen_specification_sha256_matches",
+        "frozen_analysis_contract_sha256_matches",
+        "frozen_arm_definition_manifest_sha256_matches",
+        "canonical_nested_report_content_sha256_matches",
+        "all_28_scheduled_arms_are_retained",
+        "no_arm_has_error_status",
+        "execution_is_complete_and_passes",
+        "cf1_cf2_cf3_all_pass",
+        "every_arm_passes_boundary_mass_and_hard_constraints",
+        "road_network_and_model_time_scope_is_preserved",
+        "physical_calibration_remains_blocked",
+        "empirical_causal_field_and_nature_claims_remain_false",
+        "nested_report_does_not_self_claim_formal_replay",
+    }
+)
+_INTEGRATED_V8_METRIC_KEYS = frozenset(
+    {
+        "specification_sha256",
+        "analysis_contract_sha256",
+        "arm_definition_manifest_sha256",
+        "scheduled_arm_count",
+        "retained_arm_count",
+        "passing_arm_count",
+        "error_arm_count",
+        "case_statuses",
+        "full_boundary_record_count",
+        "arms_passing_boundary_quality",
+        "maximum_hard_constraint_count",
+    }
+)
+_INTEGRATED_V8_REPORT_KEYS = frozenset(
+    {
+        "report_schema_version",
+        "document_id",
+        "status",
+        "execution_phase",
+        "formal_replay_claimed",
+        "specification_path",
+        "specification_sha256",
+        "analysis_contract_sha256",
+        "arm_definition_manifest_sha256",
+        "report_content_sha256",
+        "network_domain",
+        "terminology",
+        "scientific_scope",
+        "time_basis",
+        "seconds_per_model_time_unit",
+        "duration_minutes",
+        "physical_calibration_status",
+        "external_preregistration",
+        "gate_status",
+        "execution_integrity_status",
+        "scientific_falsification_status",
+        "empirical_cascade_claim_supported",
+        "causal_intervention_claim_supported",
+        "field_control_claim_supported",
+        "nature_or_subjournal_readiness_claim_supported",
+        "scheduled_arm_count",
+        "retained_arm_count",
+        "error_arm_count",
+        "failed_arm_count",
+        "null_nonreversal_and_threshold_failures_retained",
+        "case_assessments",
+        "arms",
+    }
+)
+_INTEGRATED_V8_PASS_ARM_KEYS = frozenset(
+    {
+        "case_id",
+        "arm_id",
+        "execution_status",
+        "definition_sha256",
+        "analysis_contract_sha256",
+        "specification_sha256",
+        "coordinates",
+        "scientific_scope",
+        "network_domain",
+        "time_basis",
+        "start_time_model_time_units",
+        "duration_model_time_units",
+        "seconds_per_model_time_unit",
+        "duration_minutes",
+        "endpoint",
+        "unified_topology_signal_incident_partial_fifo_same_run",
+        "positive_movement_cycle_definition",
+        "horizon_union_positive_movement_graph_has_cycle",
+        "positive_capacity_cycle_event_steps",
+        "canonical_conflict_audit",
+        "hard_constraint_counts",
+        "mass_closure",
+        "full_boundary_records",
+        "link_density_history",
+        "link_interface_flow_history",
+        "node_movement_flow_history",
+        "signal_transition_and_factor_history",
+    }
+)
+_INTEGRATED_V8_HARD_CONSTRAINT_KEYS = frozenset(
+    {
+        "negative_flow_count",
+        "nonfinite_state_or_flow_count",
+        "density_below_zero_count",
+        "density_above_jam_count",
+        "factor_out_of_range_count",
+        "demand_excess_count",
+        "supply_excess_count",
+    }
+)
+_INTEGRATED_V8_MASS_KEYS = frozenset(
+    {
+        "equation",
+        "initial_mass",
+        "final_mass",
+        "cumulative_external_inflow_mass",
+        "cumulative_external_outflow_mass",
+        "cumulative_balance_residual",
+        "relative_balance_error",
+        "maximum_absolute_step_residual",
+        "maximum_absolute_cumulative_residual",
+        "configured_absolute_relative_tolerance",
+        "stepwise_pass",
+        "cumulative_pass",
+        "status",
+        "steps",
+    }
+)
+_INTEGRATED_V8_BOUNDARY_COMMON_KEYS = frozenset(
+    {
+        "boundary_kind",
+        "link_id",
+        "step_index",
+        "time_start_model_time_units",
+        "time_end_model_time_units",
+    }
+)
+_INTEGRATED_V8_SOURCE_BOUNDARY_KEYS = (
+    _INTEGRATED_V8_BOUNDARY_COMMON_KEYS
+    | frozenset(
+        {
+            "configured_source_demand_rate",
+            "source_link_receiving_rate",
+            "realized_admitted_rate",
+            "realized_admitted_mass",
+            "cumulative_admitted_mass",
+        }
+    )
+)
+_INTEGRATED_V8_SINK_BOUNDARY_KEYS = (
+    _INTEGRATED_V8_BOUNDARY_COMMON_KEYS
+    | frozenset(
+        {
+            "configured_sink_supply_rate",
+            "sink_link_sending_rate",
+            "realized_discharged_rate",
+            "realized_discharged_mass",
+            "cumulative_discharged_mass",
+        }
+    )
+)
+_HEX_SHA256 = re.compile(r"[0-9a-f]{64}", re.ASCII)
 _EXPECTED_TOP_LEVEL_KEYS = frozenset(
     {
         "schema_version",
@@ -501,33 +785,103 @@ def _index_entry(root: Path, relative: str) -> tuple[str, str] | None:
     return mode, object_id
 
 
-def _raw_commit_parent(root: Path, commit: str) -> str:
+def _raw_commit_parent_and_committer_epoch(
+    root: Path,
+    commit: str,
+    *,
+    description: str,
+) -> tuple[str, int]:
     payload = _git(root, "cat-file", "commit", commit)
     header, separator, _ = payload.partition(b"\n\n")
     if not separator:
-        raise EvidenceVerificationError("evidence commit object has no header terminator")
-    tree_headers = [line[5:] for line in header.splitlines() if line.startswith(b"tree ")]
+        raise EvidenceVerificationError(
+            f"{description} object has no header terminator"
+        )
+    tree_headers = [
+        line[5:] for line in header.splitlines() if line.startswith(b"tree ")
+    ]
     parent_headers = [
         line[7:] for line in header.splitlines() if line.startswith(b"parent ")
     ]
+    committer_headers = [
+        line[10:]
+        for line in header.splitlines()
+        if line.startswith(b"committer ")
+    ]
     if len(tree_headers) != 1:
-        raise EvidenceVerificationError("evidence commit must have exactly one tree")
-    _validated_object_id(tree_headers[0], description="evidence commit tree ID")
+        raise EvidenceVerificationError(
+            f"{description} must have exactly one tree"
+        )
+    _validated_object_id(
+        tree_headers[0],
+        description=f"{description} tree ID",
+    )
     if len(parent_headers) != 1:
         raise EvidenceVerificationError(
-            "committed evidence HEAD must have exactly one raw parent"
+            f"{description} must have exactly one raw parent"
         )
     parent = _validated_object_id(
         parent_headers[0],
-        description="evidence commit parent ID",
+        description=f"{description} parent ID",
     )
     parent_type = _strict_utf8(
         _git(root, "cat-file", "-t", parent),
-        description="evidence parent object type",
+        description=f"{description} parent object type",
     ).strip()
     if parent_type != "commit":
-        raise EvidenceVerificationError("evidence commit parent is not a commit")
-    return parent
+        raise EvidenceVerificationError(
+            f"{description} parent is not a commit"
+        )
+    if len(committer_headers) != 1:
+        raise EvidenceVerificationError(
+            f"{description} must have exactly one raw committer header"
+        )
+    committer_fields = committer_headers[0].rsplit(b" ", 2)
+    if len(committer_fields) != 3 or not committer_fields[0]:
+        raise EvidenceVerificationError(
+            f"{description} has an invalid raw committer header"
+        )
+    try:
+        epoch_text = committer_fields[1].decode("ascii", errors="strict")
+        offset_text = committer_fields[2].decode("ascii", errors="strict")
+    except UnicodeDecodeError as exc:
+        raise EvidenceVerificationError(
+            f"{description} raw committer time is not ASCII"
+        ) from exc
+    if (
+        re.fullmatch(r"[0-9]+", epoch_text, re.ASCII) is None
+        or re.fullmatch(r"[+-][0-9]{4}", offset_text, re.ASCII) is None
+    ):
+        raise EvidenceVerificationError(
+            f"{description} has an invalid raw committer time"
+        )
+    return parent, int(epoch_text)
+
+
+def _raw_commit_parent(
+    root: Path,
+    commit: str,
+    *,
+    description: str,
+) -> str:
+    return _raw_commit_parent_and_committer_epoch(
+        root,
+        commit,
+        description=description,
+    )[0]
+
+
+def _raw_commit_committer_epoch(
+    root: Path,
+    commit: str,
+    *,
+    description: str,
+) -> int:
+    return _raw_commit_parent_and_committer_epoch(
+        root,
+        commit,
+        description=description,
+    )[1]
 
 
 def _bundle_path(root: Path, selected: Path, *, description: str) -> tuple[Path, str]:
@@ -633,7 +987,11 @@ def _phase_snapshot(
         )
         source = head
     elif phase == "committed":
-        source = _raw_commit_parent(root, head)
+        source = _raw_commit_parent(
+            root,
+            head,
+            description="evidence commit",
+        )
         changed = _git_paths(
             _git(
                 root,
@@ -658,12 +1016,100 @@ def _phase_snapshot(
     else:
         raise EvidenceVerificationError(f"unsupported evidence phase: {phase!r}")
 
+    report_relative, manifest_relative = evidence_paths
+    source_parent = _raw_commit_parent(
+        root,
+        source,
+        description="v8 source commit",
+    )
+    if source_parent != HISTORICAL_V7_EVIDENCE_COMMIT:
+        raise EvidenceVerificationError(
+            "v8 source commit must directly descend from the accepted v7 "
+            "evidence commit"
+        )
+
+    historical_relative = HISTORICAL_V7_REPORT.as_posix()
+    accepted_historical = _tree_entry(
+        root,
+        HISTORICAL_V7_EVIDENCE_COMMIT,
+        historical_relative,
+    )
+    accepted_manifest = _tree_entry(
+        root,
+        HISTORICAL_V7_EVIDENCE_COMMIT,
+        manifest_relative,
+    )
+    if (
+        accepted_historical != HISTORICAL_V7_REPORT_TREE_ENTRY
+        or accepted_manifest != HISTORICAL_V7_MANIFEST_TREE_ENTRY
+    ):
+        raise EvidenceVerificationError(
+            "accepted v7 evidence commit tree entries do not match the "
+            "frozen protocol"
+        )
+    historical_source = _tree_entry(root, source, historical_relative)
+    manifest_source = _tree_entry(root, source, manifest_relative)
+    if (
+        historical_source != accepted_historical
+        or manifest_source != accepted_manifest
+    ):
+        raise EvidenceVerificationError(
+            "v8 source commit must preserve the accepted v7 report and "
+            "checksum-manifest tree entries exactly"
+        )
+    historical_payload = _git(
+        root,
+        "cat-file",
+        "blob",
+        accepted_historical[1],
+    )
+    manifest_source_payload = _git(
+        root,
+        "cat-file",
+        "blob",
+        accepted_manifest[1],
+    )
+    if hashlib.sha256(historical_payload).hexdigest() != (
+        HISTORICAL_V7_REPORT_SHA256
+    ):
+        raise EvidenceVerificationError(
+            "historical v7 report digest does not match the accepted artifact"
+        )
+    if hashlib.sha256(manifest_source_payload).hexdigest() != (
+        HISTORICAL_V7_MANIFEST_SHA256
+    ):
+        raise EvidenceVerificationError(
+            "historical checksum-manifest digest does not match the accepted "
+            "v7 artifact"
+        )
+    historical_target = (
+        _index_entry(root, historical_relative)
+        if phase == "index"
+        else _tree_entry(root, head, historical_relative)
+    )
+    if historical_target != historical_source:
+        raise EvidenceVerificationError(
+            "historical v7 report must be preserved unchanged as mode 100644"
+        )
+
     artifacts: list[_EvidenceArtifact] = []
     for relative in sorted(evidence_paths):
-        if _tree_entry(root, source, relative) is not None:
-            raise EvidenceVerificationError(
-                f"evidence path {relative!r} already exists in the source revision"
-            )
+        source_entry = _tree_entry(root, source, relative)
+        if relative == report_relative:
+            if source_entry is not None:
+                raise EvidenceVerificationError(
+                    f"evidence report {relative!r} already exists in the "
+                    "source revision"
+                )
+        elif relative == manifest_relative:
+            if source_entry is None or source_entry[0] != "100644":
+                raise EvidenceVerificationError(
+                    "historical checksum manifest must exist as mode 100644 "
+                    "in the source revision"
+                )
+        else:  # pragma: no cover - evidence_paths is fixed above
+            raise EvidenceVerificationError("unexpected evidence path")
+
         target = (
             _index_entry(root, relative)
             if phase == "index"
@@ -676,7 +1122,15 @@ def _phase_snapshot(
         mode, object_id = target
         if mode != "100644":
             raise EvidenceVerificationError(
-                f"evidence path {relative!r} must be added as mode 100644"
+                f"evidence path {relative!r} must use mode 100644"
+            )
+        if (
+            relative == manifest_relative
+            and source_entry is not None
+            and object_id == source_entry[1]
+        ):
+            raise EvidenceVerificationError(
+                "checksum manifest must change in the evidence commit"
             )
         artifacts.append(
             _EvidenceArtifact(
@@ -775,7 +1229,777 @@ def _reject_nonfinite_values(value: Any, *, path: str = "$") -> None:
             _reject_nonfinite_values(item, path=f"{path}.{key}")
 
 
-def _verify_report_structure(report: dict[str, Any]) -> None:
+def _strict_nonnegative_integer(value: Any, *, description: str) -> int:
+    if type(value) is not int or value < 0:
+        raise EvidenceVerificationError(
+            f"{description} must be a non-negative integer"
+        )
+    return value
+
+
+def _require_sha256(value: Any, *, description: str) -> str:
+    if not isinstance(value, str) or _HEX_SHA256.fullmatch(value) is None:
+        raise EvidenceVerificationError(
+            f"{description} must be a lowercase SHA-256 digest"
+        )
+    return value
+
+
+def _require_finite_number(value: Any, *, description: str) -> float:
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+    ):
+        raise EvidenceVerificationError(
+            f"{description} must be a finite JSON number"
+        )
+    return float(value)
+
+
+def _verify_integrated_v8_boundary_record(
+    value: Any,
+    *,
+    step_count: int,
+    arm_id: str,
+) -> tuple[int, str, str]:
+    record = _mapping(
+        value,
+        description=f"integrated v8 arm {arm_id!r} boundary record",
+    )
+    kind = record.get("boundary_kind")
+    expected_keys = (
+        _INTEGRATED_V8_SOURCE_BOUNDARY_KEYS
+        if kind == "external_source"
+        else _INTEGRATED_V8_SINK_BOUNDARY_KEYS
+        if kind == "external_sink"
+        else None
+    )
+    if expected_keys is None:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} has an unknown boundary kind"
+        )
+    _require_exact_keys(
+        record,
+        expected_keys,
+        description=f"integrated v8 arm {arm_id!r} boundary record",
+    )
+    link_id = record.get("link_id")
+    if not isinstance(link_id, str) or not link_id:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} boundary link ID is invalid"
+        )
+    step_index = _strict_nonnegative_integer(
+        record.get("step_index"),
+        description=f"integrated v8 arm {arm_id!r} boundary step",
+    )
+    if step_index >= step_count:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} boundary step exceeds its horizon"
+        )
+    numeric_keys = expected_keys - {
+        "boundary_kind",
+        "link_id",
+        "step_index",
+    }
+    for key in numeric_keys:
+        _require_finite_number(
+            record.get(key),
+            description=(
+                f"integrated v8 arm {arm_id!r} boundary field {key!r}"
+            ),
+        )
+    if (
+        record["time_end_model_time_units"]
+        <= record["time_start_model_time_units"]
+    ):
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} boundary time interval is invalid"
+        )
+    return step_index, kind, link_id
+
+
+def _verify_integrated_v8_arm(value: Any) -> tuple[str, str, int, int]:
+    arm = _mapping(value, description="integrated v8 arm")
+    _require_exact_keys(
+        arm,
+        _INTEGRATED_V8_PASS_ARM_KEYS,
+        description="integrated v8 PASS arm",
+    )
+    case_id = arm.get("case_id")
+    if case_id not in INTEGRATED_V8_CASE_IDS:
+        raise EvidenceVerificationError(
+            "integrated v8 arm has an unknown counterexample case ID"
+        )
+    arm_id = arm.get("arm_id")
+    if not isinstance(arm_id, str) or not arm_id:
+        raise EvidenceVerificationError("integrated v8 arm ID is invalid")
+    if arm.get("execution_status") != "PASS":
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} did not pass execution"
+        )
+    _require_sha256(
+        arm.get("definition_sha256"),
+        description=f"integrated v8 arm {arm_id!r} definition digest",
+    )
+    analysis_digest = _require_sha256(
+        arm.get("analysis_contract_sha256"),
+        description=f"integrated v8 arm {arm_id!r} analysis-contract digest",
+    )
+    if analysis_digest != INTEGRATED_V8_ANALYSIS_CONTRACT_SHA256:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} analysis contract drifted"
+        )
+    if arm.get("specification_sha256") != INTEGRATED_V8_SPECIFICATION_SHA256:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} specification digest drifted"
+        )
+    if (
+        arm.get("network_domain") != "road_transportation_network_only"
+        or arm.get("scientific_scope")
+        != "software_model_falsification_only"
+        or arm.get("time_basis") != "model_time_units"
+        or arm.get("seconds_per_model_time_unit") is not None
+        or arm.get("duration_minutes") is not None
+    ):
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} scope or time basis drifted"
+        )
+    _require_finite_number(
+        arm.get("start_time_model_time_units"),
+        description=f"integrated v8 arm {arm_id!r} start time",
+    )
+    duration = _require_finite_number(
+        arm.get("duration_model_time_units"),
+        description=f"integrated v8 arm {arm_id!r} duration",
+    )
+    if duration <= 0.0:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} duration must be positive"
+        )
+    if (
+        arm.get("unified_topology_signal_incident_partial_fifo_same_run")
+        is not True
+    ):
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} lost unified model binding"
+        )
+    if (
+        arm.get("positive_movement_cycle_definition")
+        != INTEGRATED_V8_CYCLE_DEFINITION
+    ):
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} cycle definition drifted"
+        )
+    horizon_union_has_cycle = arm.get(
+        "horizon_union_positive_movement_graph_has_cycle"
+    )
+    event_steps = arm.get("positive_capacity_cycle_event_steps")
+    if not isinstance(horizon_union_has_cycle, bool):
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} horizon-union cycle audit "
+            "is not boolean"
+        )
+    if (
+        not isinstance(event_steps, list)
+        or any(
+            isinstance(step, bool)
+            or not isinstance(step, int)
+            or step < 0
+            for step in event_steps
+        )
+        or len(event_steps) != len(set(event_steps))
+        or event_steps != sorted(event_steps)
+        or (event_steps and not horizon_union_has_cycle)
+    ):
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} per-step cycle witnesses drifted"
+        )
+    endpoint = _mapping(
+        arm.get("endpoint"),
+        description=f"integrated v8 arm {arm_id!r} endpoint",
+    )
+    _require_exact_keys(
+        endpoint,
+        frozenset({"kind", "value_model_mass_units"}),
+        description=f"integrated v8 arm {arm_id!r} endpoint",
+    )
+    if not isinstance(endpoint.get("kind"), str) or not endpoint["kind"]:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} endpoint kind is invalid"
+        )
+    _require_finite_number(
+        endpoint.get("value_model_mass_units"),
+        description=f"integrated v8 arm {arm_id!r} endpoint value",
+    )
+    _mapping(
+        arm.get("canonical_conflict_audit"),
+        description=f"integrated v8 arm {arm_id!r} conflict audit",
+    )
+
+    coordinates = _mapping(
+        arm.get("coordinates"),
+        description=f"integrated v8 arm {arm_id!r} coordinates",
+    )
+    step_count = _strict_nonnegative_integer(
+        coordinates.get("steps"),
+        description=f"integrated v8 arm {arm_id!r} step count",
+    )
+    if step_count == 0:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} has an empty horizon"
+        )
+    if any(step >= step_count for step in event_steps):
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} cycle step is outside its horizon"
+        )
+
+    hard_counts = _mapping(
+        arm.get("hard_constraint_counts"),
+        description=f"integrated v8 arm {arm_id!r} hard constraints",
+    )
+    _require_exact_keys(
+        hard_counts,
+        _INTEGRATED_V8_HARD_CONSTRAINT_KEYS,
+        description=f"integrated v8 arm {arm_id!r} hard constraints",
+    )
+    for name, count in hard_counts.items():
+        if _strict_nonnegative_integer(
+            count,
+            description=(
+                f"integrated v8 arm {arm_id!r} hard constraint {name!r}"
+            ),
+        ) != 0:
+            raise EvidenceVerificationError(
+                f"integrated v8 arm {arm_id!r} has a hard-constraint violation"
+            )
+
+    mass = _mapping(
+        arm.get("mass_closure"),
+        description=f"integrated v8 arm {arm_id!r} mass closure",
+    )
+    _require_exact_keys(
+        mass,
+        _INTEGRATED_V8_MASS_KEYS,
+        description=f"integrated v8 arm {arm_id!r} mass closure",
+    )
+    if (
+        mass.get("status") != "PASS"
+        or mass.get("stepwise_pass") is not True
+        or mass.get("cumulative_pass") is not True
+    ):
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} mass closure did not pass"
+        )
+    mass_steps = mass.get("steps")
+    if not isinstance(mass_steps, list) or len(mass_steps) != step_count:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} mass history is incomplete"
+        )
+    for expected_step, raw_step in enumerate(mass_steps):
+        step = _mapping(
+            raw_step,
+            description=f"integrated v8 arm {arm_id!r} mass step",
+        )
+        if step.get("step_index") != expected_step:
+            raise EvidenceVerificationError(
+                f"integrated v8 arm {arm_id!r} mass step order drifted"
+            )
+
+    raw_boundaries = arm.get("full_boundary_records")
+    if not isinstance(raw_boundaries, list) or not raw_boundaries:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} has no boundary records"
+        )
+    identities_by_step: dict[int, set[tuple[str, str]]] = {
+        step: set() for step in range(step_count)
+    }
+    for raw_record in raw_boundaries:
+        step_index, kind, link_id = _verify_integrated_v8_boundary_record(
+            raw_record,
+            step_count=step_count,
+            arm_id=arm_id,
+        )
+        identity = (kind, link_id)
+        if identity in identities_by_step[step_index]:
+            raise EvidenceVerificationError(
+                f"integrated v8 arm {arm_id!r} duplicates a boundary record"
+            )
+        identities_by_step[step_index].add(identity)
+    first_identities = identities_by_step[0]
+    if (
+        not any(kind == "external_source" for kind, _ in first_identities)
+        or not any(kind == "external_sink" for kind, _ in first_identities)
+        or any(
+            identities != first_identities
+            for identities in identities_by_step.values()
+        )
+    ):
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} boundary coverage is incomplete"
+        )
+
+    for name in (
+        "link_density_history",
+        "link_interface_flow_history",
+        "signal_transition_and_factor_history",
+    ):
+        history = _mapping(
+            arm.get(name),
+            description=f"integrated v8 arm {arm_id!r} {name}",
+        )
+        if not history:
+            raise EvidenceVerificationError(
+                f"integrated v8 arm {arm_id!r} {name} is empty"
+            )
+    node_history = arm.get("node_movement_flow_history")
+    if not isinstance(node_history, list) or len(node_history) < step_count:
+        raise EvidenceVerificationError(
+            f"integrated v8 arm {arm_id!r} node-flow history is incomplete"
+        )
+    signal_history = arm["signal_transition_and_factor_history"]
+    for node_id, raw_node in signal_history.items():
+        if not isinstance(node_id, str) or not node_id:
+            raise EvidenceVerificationError(
+                f"integrated v8 arm {arm_id!r} signal node ID is invalid"
+            )
+        node = _mapping(
+            raw_node,
+            description=f"integrated v8 arm {arm_id!r} signal history",
+        )
+        if (
+            node.get("effective_equals_signal_times_incident_exactly")
+            is not True
+            or not isinstance(node.get("steps"), list)
+            or len(node["steps"]) != step_count
+        ):
+            raise EvidenceVerificationError(
+                f"integrated v8 arm {arm_id!r} signal history is incomplete"
+            )
+    return case_id, analysis_digest, len(raw_boundaries), step_count
+
+
+def _validate_integrated_v8_nested_with_public_validator(
+    nested: dict[str, Any],
+    *,
+    root: Path,
+) -> None:
+    source_root = (root / "src").resolve(strict=True)
+    expected_module = (
+        source_root
+        / "cascade_pinn"
+        / "verification"
+        / "t1_integrated_v8.py"
+    ).resolve(strict=True)
+    inserted = False
+    if os.fspath(source_root) not in sys.path:
+        sys.path.insert(0, os.fspath(source_root))
+        inserted = True
+    try:
+        module = importlib.import_module(
+            "cascade_pinn.verification.t1_integrated_v8"
+        )
+        module_path = Path(getattr(module, "__file__", "")).resolve(strict=True)
+        if module_path != expected_module:
+            raise EvidenceVerificationError(
+                "integrated v8 public validator was imported outside the "
+                "attested source root"
+            )
+        validator = getattr(module, "validate_t1_integrated_v8_report", None)
+        if not callable(validator):
+            raise EvidenceVerificationError(
+                "integrated v8 public semantic validator is unavailable"
+            )
+        validator(
+            nested,
+            specification_path=(
+                root / "configs" / "physics" / "t1_integrated_falsification_v8.yaml"
+            ),
+        )
+    except EvidenceVerificationError:
+        raise
+    except Exception as exc:
+        raise EvidenceVerificationError(
+            "integrated v8 public semantic validator rejected the nested report"
+        ) from exc
+    finally:
+        if inserted:
+            sys.path.remove(os.fspath(source_root))
+
+
+def _verify_integrated_v8_check(
+    check: dict[str, Any],
+    *,
+    validator_root: Path = ROOT,
+) -> None:
+    _require_exact_keys(
+        check,
+        _INTEGRATED_V8_CHECK_KEYS,
+        description="integrated v8 outer check",
+    )
+    criteria = _mapping(
+        check.get("criterion_results"),
+        description="integrated v8 criterion results",
+    )
+    _require_exact_keys(
+        criteria,
+        _INTEGRATED_V8_CRITERION_KEYS,
+        description="integrated v8 criterion results",
+    )
+    if any(value is not True for value in criteria.values()):
+        raise EvidenceVerificationError(
+            "integrated v8 outer criteria must all be boolean true"
+        )
+    identity = _mapping(
+        check.get("evidence_identity"),
+        description="integrated v8 evidence identity",
+    )
+    _require_exact_keys(
+        identity,
+        frozenset(
+            {
+                "nested_report_self_claims_formal_replay",
+                "formal_identity_source",
+            }
+        ),
+        description="integrated v8 evidence identity",
+    )
+    if (
+        identity.get("nested_report_self_claims_formal_replay") is not False
+        or identity.get("formal_identity_source")
+        != "outer_repository_two_commit_evidence_protocol"
+    ):
+        raise EvidenceVerificationError(
+            "integrated v8 formal evidence identity is invalid"
+        )
+
+    nested = _mapping(
+        check.get("integrated_report"),
+        description="integrated v8 nested report",
+    )
+    _require_exact_keys(
+        nested,
+        _INTEGRATED_V8_REPORT_KEYS,
+        description="integrated v8 nested report",
+    )
+    _validate_integrated_v8_nested_with_public_validator(
+        nested,
+        root=validator_root,
+    )
+    expected_scalars = {
+        "report_schema_version": "0.8.1",
+        "document_id": "T1-INTEGRATED-FALSIFICATION-v8",
+        "status": "PASS",
+        "execution_phase": (
+            "development_validation_not_formal_repository_evidence_replay"
+        ),
+        "specification_path": (
+            "configs/physics/t1_integrated_falsification_v8.yaml"
+        ),
+        "specification_sha256": INTEGRATED_V8_SPECIFICATION_SHA256,
+        "network_domain": "road_transportation_network_only",
+        "terminology": (
+            "scientific_falsification_and_numerical_integrity_only"
+        ),
+        "scientific_scope": "software_model_falsification_only",
+        "time_basis": "model_time_units",
+        "physical_calibration_status": "BLOCKED",
+        "gate_status": "NOT_ASSESSED",
+        "execution_integrity_status": "PASS",
+        "scientific_falsification_status": "PASS",
+    }
+    for key, expected in expected_scalars.items():
+        if nested.get(key) != expected:
+            raise EvidenceVerificationError(
+                f"integrated v8 nested report field {key!r} drifted"
+            )
+    for key in (
+        "formal_replay_claimed",
+        "external_preregistration",
+        "empirical_cascade_claim_supported",
+        "causal_intervention_claim_supported",
+        "field_control_claim_supported",
+        "nature_or_subjournal_readiness_claim_supported",
+    ):
+        if nested.get(key) is not False:
+            raise EvidenceVerificationError(
+                f"integrated v8 nested claim boundary {key!r} must be false"
+            )
+    if (
+        nested.get("seconds_per_model_time_unit") is not None
+        or nested.get("duration_minutes") is not None
+        or nested.get("null_nonreversal_and_threshold_failures_retained")
+        is not True
+    ):
+        raise EvidenceVerificationError(
+            "integrated v8 nested time or retention boundary drifted"
+        )
+    for name in (
+        "analysis_contract_sha256",
+        "arm_definition_manifest_sha256",
+        "report_content_sha256",
+    ):
+        _require_sha256(
+            nested.get(name),
+            description=f"integrated v8 nested {name}",
+        )
+    if (
+        nested["analysis_contract_sha256"]
+        != INTEGRATED_V8_ANALYSIS_CONTRACT_SHA256
+    ):
+        raise EvidenceVerificationError(
+            "integrated v8 nested analysis contract drifted"
+        )
+    if (
+        nested["arm_definition_manifest_sha256"]
+        != INTEGRATED_V8_ARM_DEFINITION_MANIFEST_SHA256
+    ):
+        raise EvidenceVerificationError(
+            "integrated v8 frozen arm-definition manifest drifted"
+        )
+    content_without_digest = {
+        key: value
+        for key, value in nested.items()
+        if key != "report_content_sha256"
+    }
+    recomputed_content_digest = hashlib.sha256(
+        _canonical_json_bytes(content_without_digest)
+    ).hexdigest()
+    if nested["report_content_sha256"] != recomputed_content_digest:
+        raise EvidenceVerificationError(
+            "integrated v8 nested report-content digest does not match its "
+            "canonical payload"
+        )
+    if _strict_nonnegative_integer(
+        nested.get("scheduled_arm_count"),
+        description="integrated v8 scheduled arm count",
+    ) != INTEGRATED_V8_ARM_COUNT:
+        raise EvidenceVerificationError(
+            "integrated v8 scheduled arm count drifted"
+        )
+    if _strict_nonnegative_integer(
+        nested.get("retained_arm_count"),
+        description="integrated v8 retained arm count",
+    ) != INTEGRATED_V8_ARM_COUNT:
+        raise EvidenceVerificationError(
+            "integrated v8 retained arm count drifted"
+        )
+    if (
+        _strict_nonnegative_integer(
+            nested.get("error_arm_count"),
+            description="integrated v8 ERROR arm count",
+        )
+        != 0
+        or _strict_nonnegative_integer(
+            nested.get("failed_arm_count"),
+            description="integrated v8 failed arm count",
+        )
+        != 0
+    ):
+        raise EvidenceVerificationError(
+            "integrated v8 nested arm outcome counts did not fully pass"
+        )
+
+    raw_assessments = nested.get("case_assessments")
+    if not isinstance(raw_assessments, list) or len(raw_assessments) != 3:
+        raise EvidenceVerificationError(
+            "integrated v8 case-assessment registry is incomplete"
+        )
+    case_statuses: dict[str, str] = {}
+    for raw_assessment in raw_assessments:
+        assessment = _mapping(
+            raw_assessment,
+            description="integrated v8 case assessment",
+        )
+        case_id = assessment.get("case_id")
+        if (
+            case_id not in INTEGRATED_V8_CASE_IDS
+            or case_id in case_statuses
+            or assessment.get("status") != "PASS"
+        ):
+            raise EvidenceVerificationError(
+                "integrated v8 CF1--CF3 assessment did not pass exactly once"
+            )
+        case_statuses[case_id] = "PASS"
+    if tuple(case_statuses) != INTEGRATED_V8_CASE_IDS:
+        raise EvidenceVerificationError(
+            "integrated v8 case-assessment order drifted"
+        )
+
+    raw_arms = nested.get("arms")
+    if not isinstance(raw_arms, list) or len(raw_arms) != INTEGRATED_V8_ARM_COUNT:
+        raise EvidenceVerificationError(
+            "integrated v8 nested arm registry is incomplete"
+        )
+    arm_ids: set[str] = set()
+    arm_case_counts = {case_id: 0 for case_id in INTEGRATED_V8_CASE_IDS}
+    analysis_digests: set[str] = set()
+    full_boundary_record_count = 0
+    for raw_arm in raw_arms:
+        case_id, analysis_digest, boundary_count, _ = (
+            _verify_integrated_v8_arm(raw_arm)
+        )
+        arm_id = raw_arm["arm_id"]
+        if arm_id in arm_ids:
+            raise EvidenceVerificationError(
+                "integrated v8 nested arm registry contains a duplicate ID"
+            )
+        arm_ids.add(arm_id)
+        arm_case_counts[case_id] += 1
+        analysis_digests.add(analysis_digest)
+        full_boundary_record_count += boundary_count
+    if arm_case_counts != INTEGRATED_V8_EXPECTED_ARM_CASE_COUNTS:
+        raise EvidenceVerificationError(
+            "integrated v8 arm-to-counterexample counts drifted"
+        )
+    if analysis_digests != {INTEGRATED_V8_ANALYSIS_CONTRACT_SHA256}:
+        raise EvidenceVerificationError(
+            "integrated v8 arm analysis-contract digests drifted"
+        )
+    manifest_payload = {
+        "arms": [
+            {
+                "arm_id": arm["arm_id"],
+                "definition_sha256": arm["definition_sha256"],
+            }
+            for arm in raw_arms
+        ]
+    }
+    recomputed_manifest_digest = hashlib.sha256(
+        _canonical_json_bytes(manifest_payload)
+    ).hexdigest()
+    if (
+        recomputed_manifest_digest
+        != INTEGRATED_V8_ARM_DEFINITION_MANIFEST_SHA256
+        or nested["arm_definition_manifest_sha256"]
+        != recomputed_manifest_digest
+    ):
+        raise EvidenceVerificationError(
+            "integrated v8 arm-definition manifest does not match retained arms"
+        )
+    if full_boundary_record_count != INTEGRATED_V8_BOUNDARY_RECORD_COUNT:
+        raise EvidenceVerificationError(
+            "integrated v8 full boundary-record count drifted"
+        )
+
+    metrics = _mapping(
+        check.get("metrics"),
+        description="integrated v8 outer metrics",
+    )
+    _require_exact_keys(
+        metrics,
+        _INTEGRATED_V8_METRIC_KEYS,
+        description="integrated v8 outer metrics",
+    )
+    expected_metric_counts = {
+        "scheduled_arm_count": INTEGRATED_V8_ARM_COUNT,
+        "retained_arm_count": INTEGRATED_V8_ARM_COUNT,
+        "passing_arm_count": INTEGRATED_V8_ARM_COUNT,
+        "error_arm_count": 0,
+        "full_boundary_record_count": INTEGRATED_V8_BOUNDARY_RECORD_COUNT,
+        "arms_passing_boundary_quality": INTEGRATED_V8_ARM_COUNT,
+        "maximum_hard_constraint_count": 0,
+    }
+    for name, expected in expected_metric_counts.items():
+        if _strict_nonnegative_integer(
+            metrics.get(name),
+            description=f"integrated v8 outer metric {name!r}",
+        ) != expected:
+            raise EvidenceVerificationError(
+                "integrated v8 outer count metrics do not match nested evidence"
+            )
+    expected_metrics = {
+        "specification_sha256": INTEGRATED_V8_SPECIFICATION_SHA256,
+        "analysis_contract_sha256": INTEGRATED_V8_ANALYSIS_CONTRACT_SHA256,
+        "arm_definition_manifest_sha256": (
+            INTEGRATED_V8_ARM_DEFINITION_MANIFEST_SHA256
+        ),
+        "scheduled_arm_count": INTEGRATED_V8_ARM_COUNT,
+        "retained_arm_count": INTEGRATED_V8_ARM_COUNT,
+        "passing_arm_count": INTEGRATED_V8_ARM_COUNT,
+        "error_arm_count": 0,
+        "case_statuses": {
+            case_id: "PASS" for case_id in INTEGRATED_V8_CASE_IDS
+        },
+        "full_boundary_record_count": INTEGRATED_V8_BOUNDARY_RECORD_COUNT,
+        "arms_passing_boundary_quality": INTEGRATED_V8_ARM_COUNT,
+        "maximum_hard_constraint_count": 0,
+    }
+    if metrics != expected_metrics:
+        raise EvidenceVerificationError(
+            "integrated v8 outer metrics do not match nested evidence"
+        )
+
+def _canonical_report_generated_at(report: Mapping[str, Any]) -> datetime:
+    generated_at = report.get("generated_at_utc")
+    if type(generated_at) is not str or not generated_at.endswith("Z"):
+        raise EvidenceVerificationError(
+            "report generated_at_utc must be a canonical UTC timestamp"
+        )
+    try:
+        parsed = datetime.fromisoformat(generated_at[:-1] + "+00:00")
+    except ValueError as exc:
+        raise EvidenceVerificationError(
+            "report generated_at_utc must be a canonical UTC timestamp"
+        ) from exc
+    canonical = parsed.astimezone(timezone.utc).isoformat().replace(
+        "+00:00",
+        "Z",
+    )
+    if parsed.utcoffset() != timezone.utc.utcoffset(None) or canonical != generated_at:
+        raise EvidenceVerificationError(
+            "report generated_at_utc must be a canonical UTC timestamp"
+        )
+    return parsed
+
+
+def _verify_report_timeline(
+    report: Mapping[str, Any],
+    *,
+    root: Path,
+    phase: Phase,
+    source_revision: str,
+    evidence_revision: str,
+    verification_now: datetime,
+) -> None:
+    generated_at = _canonical_report_generated_at(report)
+    source_epoch = _raw_commit_committer_epoch(
+        root,
+        source_revision,
+        description="v8 source commit",
+    )
+    source_time = datetime.fromtimestamp(source_epoch, tz=timezone.utc)
+    if generated_at < source_time:
+        raise EvidenceVerificationError(
+            "report generation chronology predates the raw source-commit time"
+        )
+    if phase == "index":
+        upper_bound = verification_now + _TIMESTAMP_GRANULARITY_TOLERANCE
+        upper_description = "verifier clock"
+    elif phase == "committed":
+        evidence_epoch = _raw_commit_committer_epoch(
+            root,
+            evidence_revision,
+            description="evidence commit",
+        )
+        upper_bound = (
+            datetime.fromtimestamp(evidence_epoch, tz=timezone.utc)
+            + _TIMESTAMP_GRANULARITY_TOLERANCE
+        )
+        upper_description = "raw evidence-commit time"
+    else:  # pragma: no cover - Phase is validated by _phase_snapshot
+        raise EvidenceVerificationError(f"unsupported evidence phase: {phase!r}")
+    if generated_at > upper_bound:
+        raise EvidenceVerificationError(
+            "report generation chronology exceeds the " + upper_description
+        )
+
+
+def _verify_report_structure(
+    report: dict[str, Any],
+    *,
+    validator_root: Path = ROOT,
+) -> None:
     if set(report) != _EXPECTED_TOP_LEVEL_KEYS:
         missing = sorted(_EXPECTED_TOP_LEVEL_KEYS - set(report))
         extra = sorted(set(report) - _EXPECTED_TOP_LEVEL_KEYS)
@@ -793,29 +2017,7 @@ def _verify_report_structure(report: dict[str, Any]) -> None:
             raise EvidenceVerificationError(
                 f"report {key} does not equal the frozen evidence contract"
             )
-    generated_at = report.get("generated_at_utc")
-    if not isinstance(generated_at, str) or not generated_at.endswith("Z"):
-        raise EvidenceVerificationError(
-            "report generated_at_utc must be a canonical UTC timestamp"
-        )
-    try:
-        parsed_generated_at = datetime.fromisoformat(
-            generated_at[:-1] + "+00:00"
-        )
-    except ValueError as exc:
-        raise EvidenceVerificationError(
-            "report generated_at_utc must be a canonical UTC timestamp"
-        ) from exc
-    canonical_generated_at = parsed_generated_at.astimezone(timezone.utc).isoformat()
-    canonical_generated_at = canonical_generated_at.replace("+00:00", "Z")
-    if (
-        parsed_generated_at.utcoffset() != timezone.utc.utcoffset(None)
-        or canonical_generated_at != generated_at
-    ):
-        raise EvidenceVerificationError(
-            "report generated_at_utc must be a canonical UTC timestamp"
-        )
-
+    _canonical_report_generated_at(report)
     evidence_use = _mapping(
         report.get("evidence_use"),
         description="report evidence_use",
@@ -904,14 +2106,16 @@ def _verify_report_structure(report: dict[str, Any]) -> None:
                 f"required check {check_id!r} has no requirement statement"
             )
 
+    _verify_integrated_v8_check(
+        checks[INTEGRATED_V8_CHECK_ID],
+        validator_root=validator_root,
+    )
+
     blocked = checks[BLOCKED_CHECK_ID]
-    if (
-        blocked.get("required_for_implemented_scope") is not False
-        or blocked.get("status") != "BLOCKED"
-        or blocked.get("implemented") is not False
-    ):
+    if blocked != _EXPECTED_CALIBRATED_EMPIRICAL_BLOCKED_CHECK:
         raise EvidenceVerificationError(
-            "integrated falsification scope must remain explicitly blocked"
+            "the sole nonrequired BLOCKED check must describe only the "
+            "calibrated empirical real-city campaign"
         )
 
     expected_summary = {
@@ -927,25 +2131,68 @@ def _verify_report_structure(report: dict[str, Any]) -> None:
         },
         "exit_code": 0,
     }
-    if report.get("summary") != expected_summary:
+    summary = _mapping(report.get("summary"), description="report summary")
+    _require_exact_keys(
+        summary,
+        frozenset(expected_summary),
+        description="report summary",
+    )
+    status_counts = _mapping(
+        summary.get("status_counts"),
+        description="report summary status counts",
+    )
+    _require_exact_keys(
+        status_counts,
+        frozenset(expected_summary["status_counts"]),
+        description="report summary status counts",
+    )
+    for name in ("required_checks_total", "required_checks_passed", "exit_code"):
+        _strict_nonnegative_integer(
+            summary.get(name),
+            description=f"report summary {name}",
+        )
+    for name, count in status_counts.items():
+        _strict_nonnegative_integer(
+            count,
+            description=f"report summary status count {name}",
+        )
+    if summary.get("implemented_scope_passed") is not True:
+        raise EvidenceVerificationError(
+            "report summary implemented-scope flag must be boolean true"
+        )
+    if summary != expected_summary:
         raise EvidenceVerificationError(
             "report summary does not equal the recomputed frozen check result"
         )
 
     coverage = _mapping(report.get("coverage"), description="report coverage")
+    _require_exact_keys(
+        coverage,
+        frozenset({"t0", "t1_implemented", "t1_not_implemented"}),
+        description="report coverage",
+    )
+    if coverage.get("t0") != list(_EXPECTED_T0_COVERAGE):
+        raise EvidenceVerificationError("report T0 coverage registry changed")
+    if coverage.get("t1_implemented") != list(
+        _EXPECTED_T1_IMPLEMENTED_COVERAGE
+    ):
+        raise EvidenceVerificationError(
+            "report implemented T1 coverage registry changed"
+        )
     not_implemented = _mapping(
         coverage.get("t1_not_implemented"),
         description="report blocked T1 coverage",
     )
-    expected_blocked = {
-        "partial_fifo_network_integration",
-        "movement_signal_network_integration",
-        "calibrated_integrated_falsification_campaign",
-    }
+    expected_blocked = {"calibrated_empirical_real_city_campaign"}
     if set(not_implemented) != expected_blocked:
         raise EvidenceVerificationError("report blocked coverage registry changed")
     for name, record in not_implemented.items():
         record = _mapping(record, description=f"blocked coverage {name!r}")
+        _require_exact_keys(
+            record,
+            frozenset({"status", "claim_allowed"}),
+            description=f"blocked coverage {name!r}",
+        )
         if record.get("status") != "BLOCKED" or record.get("claim_allowed") is not False:
             raise EvidenceVerificationError(
                 f"blocked coverage {name!r} is not fail-closed"
@@ -1351,7 +2598,7 @@ def _replay_report(
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 check=False,
-                timeout=300.0,
+                timeout=600.0,
                 env=environment,
             )
     except (FileNotFoundError, OSError, subprocess.TimeoutExpired) as exc:
@@ -1365,7 +2612,7 @@ def _replay_report(
             "attested runner replay emitted unexpected stderr"
         )
     replay = _parse_report(completed.stdout)
-    _verify_report_structure(replay)
+    _verify_report_structure(replay, validator_root=root)
     for key in (
         "schema_version",
         "report_id",
@@ -1411,9 +2658,20 @@ def _verify_report(
     report: dict[str, Any],
     *,
     root: Path,
+    phase: Phase,
     source_revision: str,
+    evidence_revision: str,
+    verification_now: datetime,
 ) -> int:
-    _verify_report_structure(report)
+    _verify_report_structure(report, validator_root=root)
+    _verify_report_timeline(
+        report,
+        root=root,
+        phase=phase,
+        source_revision=source_revision,
+        evidence_revision=evidence_revision,
+        verification_now=verification_now,
+    )
     provenance = _mapping(report.get("provenance"), description="report provenance")
     _require_exact_keys(
         provenance,
@@ -1775,7 +3033,10 @@ def verify_evidence_bundle(
     source_count = _verify_report(
         parsed_report,
         root=resolved_root,
+        phase=phase,
         source_revision=initial.source_revision,
+        evidence_revision=initial.evidence_revision,
+        verification_now=datetime.now(timezone.utc),
     )
     _replay_report(
         resolved_root,

@@ -9,6 +9,7 @@ import pytest
 from cascade_pinn.physics.signals import (
     SignalControllerState,
     SignalConfiguration,
+    SignalMovement,
     SignalPhase,
     SignalStepResult,
     _grid_time_interval,
@@ -268,7 +269,7 @@ def test_unrepresentable_large_step_time_fails_closed() -> None:
     valid = config.initial_state("NS").step()
     with pytest.raises(ValueError, match="finite"):
         replace(valid, time_start=np.nan)
-    with pytest.raises(ValueError, match="span must equal dt"):
+    with pytest.raises(ValueError, match="witnessed legal transition"):
         replace(valid, time_end=2.0)
 
 
@@ -320,6 +321,94 @@ def test_state_witness_cannot_be_replayed_for_different_fields() -> None:
     initial = _configuration().initial_state("NS")
     with pytest.raises(ValueError, match="must be created by"):
         replace(initial, active_phase="E")
+
+
+def test_signal_state_subclass_constructor_is_rejected() -> None:
+    state = _configuration().initial_state("NS").step().next_state
+
+    class StateSubclass(SignalControllerState):
+        pass
+
+    constructor_fields = {
+        name: getattr(state, name)
+        for name, definition in state.__dataclass_fields__.items()
+        if definition.init
+    }
+    with pytest.raises(TypeError, match="exact SignalControllerState"):
+        StateSubclass(**constructor_fields)
+
+
+def test_signal_step_result_subclass_constructor_is_rejected() -> None:
+    result = _configuration().initial_state("NS").step()
+
+    class ResultSubclass(SignalStepResult):
+        pass
+
+    constructor_fields = {
+        name: getattr(result, name)
+        for name, definition in result.__dataclass_fields__.items()
+        if definition.init
+    }
+    with pytest.raises(TypeError, match="exact SignalStepResult"):
+        ResultSubclass(**constructor_fields)
+
+
+def test_step_result_rejects_nested_state_subclass() -> None:
+    result = _configuration().initial_state("NS").step()
+
+    class StateSubclass(SignalControllerState):
+        pass
+
+    forged = object.__new__(StateSubclass)
+    for name in result.next_state.__dataclass_fields__:
+        object.__setattr__(forged, name, getattr(result.next_state, name))
+    with pytest.raises(TypeError, match="next_state.*exact SignalControllerState"):
+        replace(result, next_state=forged)
+
+
+def test_configuration_subclass_cannot_issue_a_guarded_state() -> None:
+    seed = _configuration()
+
+    class ConfigurationSubclass(SignalConfiguration):
+        pass
+
+    configuration = ConfigurationSubclass(
+        seed.movements,
+        seed.phases,
+        seed.conflicts,
+        seed.dt,
+        seed.minimum_green,
+        seed.yellow,
+        seed.all_red,
+        seed.yellow_factor,
+    )
+    with pytest.raises(TypeError, match="exact SignalConfiguration"):
+        configuration.initial_state("NS")
+
+
+class _AdversarialString(str):
+    """A string subclass whose equality previously confused witness checks."""
+
+    def __eq__(self, _other: object) -> bool:
+        return True
+
+    __hash__ = str.__hash__
+
+
+def test_string_subclass_cannot_relabel_a_witnessed_state() -> None:
+    initial = _configuration().initial_state("NS")
+    with pytest.raises(TypeError, match="exact built-in string"):
+        replace(initial, active_phase=_AdversarialString("E"))
+
+
+def test_string_subclass_cannot_relabel_a_witnessed_result() -> None:
+    valid = _configuration().initial_state("NS").step()
+    with pytest.raises(TypeError, match="exact built-in string"):
+        replace(
+            valid,
+            mode=_AdversarialString("YELLOW"),
+            active_phase=_AdversarialString("E"),
+        )
 
 
 def test_step_result_witness_rejects_tampered_transition_fields() -> None:
@@ -385,3 +474,233 @@ def test_step_result_factors_are_immutable() -> None:
         result.movement_factors[0] = 0.0
     with pytest.raises(ValueError):
         result.movement_factors.setflags(write=True)
+
+
+def _topology_configuration(*, yellow_factor: float = 0.25) -> SignalConfiguration:
+    north = SignalMovement("north_in", "south_out")
+    south = SignalMovement("south_in", "north_out")
+    east = SignalMovement("east_in", "west_out")
+    return SignalConfiguration(
+        movements=(north, south, east),
+        phases=(
+            SignalPhase(
+                "NS",
+                (
+                    SignalMovement("north_in", "south_out"),
+                    SignalMovement("south_in", "north_out"),
+                ),
+            ),
+            SignalPhase("E", (SignalMovement("east_in", "west_out"),)),
+        ),
+        conflicts=((north, east), (south, east)),
+        dt=1.0,
+        minimum_green=2.0,
+        yellow=2.0,
+        all_red=1.0,
+        yellow_factor=yellow_factor,
+    )
+
+
+@pytest.mark.parametrize(
+    ("incoming", "outgoing", "message"),
+    [
+        (True, "out", "not boolean or proxy"),
+        ("in", False, "not boolean or proxy"),
+        ("", "out", "non-empty"),
+        (" in", "out", "whitespace-trimmed"),
+        ("same", "same", "different links"),
+    ],
+)
+def test_topology_movement_rejects_ambiguous_or_invalid_endpoints(
+    incoming: object,
+    outgoing: object,
+    message: str,
+) -> None:
+    with pytest.raises((TypeError, ValueError), match=message):
+        SignalMovement(incoming, outgoing)  # type: ignore[arg-type]
+
+
+def test_topology_movement_is_hashable_frozen_and_copy_stable() -> None:
+    movement = SignalMovement("in", "out")
+    reverse = SignalMovement("out", "in")
+    assert movement != reverse
+    assert len({movement, reverse}) == 2
+    assert copy.copy(movement) is movement
+    assert copy.deepcopy(movement) is movement
+    with pytest.raises((AttributeError, TypeError)):
+        movement.incoming_link_id = "forged"  # type: ignore[misc]
+    with pytest.raises(ValueError, match="different links"):
+        replace(movement, outgoing_link_id="in")
+
+
+def test_topology_configuration_canonicalizes_and_binds_complete_movement_set() -> None:
+    config = _topology_configuration()
+    assert config.topology_bound
+    assert all(phase.topology_bound for phase in config.phases)
+    assert set(config.movement_index) == set(config.movements)
+    assert set().union(*(set(phase.movements) for phase in config.phases)) == set(
+        config.movements
+    )
+    canonical_ids = {id(movement) for movement in config.movements}
+    assert all(
+        id(movement) in canonical_ids
+        for phase in config.phases
+        for movement in phase.movements
+    )
+    assert all(
+        id(endpoint) in canonical_ids
+        for pair in config.conflicts
+        for endpoint in pair
+    )
+    with pytest.raises(TypeError):
+        config.movement_index[config.movements[0]] = 99  # type: ignore[index]
+    assert isinstance(config.conflict_edges, frozenset)
+    assert copy.copy(config) is config
+    assert copy.deepcopy(config) is config
+
+
+def test_topology_configuration_rejects_missing_duplicate_and_forged_movements(
+) -> None:
+    a = SignalMovement("a_in", "a_out")
+    b = SignalMovement("b_in", "b_out")
+    with pytest.raises(ValueError, match="cover every declared movement"):
+        SignalConfiguration(
+            movements=(a, b),
+            phases=(SignalPhase("A", (a,)),),
+            conflicts=((a, b),),
+            dt=1.0,
+            minimum_green=1.0,
+            yellow=1.0,
+            all_red=1.0,
+        )
+    with pytest.raises(ValueError, match="non-empty and unique"):
+        SignalConfiguration(
+            movements=(a, SignalMovement("a_in", "a_out")),
+            phases=(SignalPhase("A", (a,)),),
+            conflicts=(),
+            dt=1.0,
+            minimum_green=1.0,
+            yellow=1.0,
+            all_red=1.0,
+        )
+    with pytest.raises(ValueError, match="references unknown"):
+        SignalConfiguration(
+            movements=(a,),
+            phases=(SignalPhase("A", (b,)),),
+            conflicts=(),
+            dt=1.0,
+            minimum_green=1.0,
+            yellow=1.0,
+            all_red=1.0,
+        )
+    with pytest.raises(TypeError, match="SignalMovement or a legacy"):
+        SignalConfiguration(
+            movements=(("a_in", "a_out"),),  # type: ignore[arg-type]
+            phases=(SignalPhase("A", (a,)),),
+            conflicts=(),
+            dt=1.0,
+            minimum_green=1.0,
+            yellow=1.0,
+            all_red=1.0,
+        )
+
+
+def test_topology_configuration_rejects_identifier_mode_confusion() -> None:
+    movement = SignalMovement("in", "out")
+    with pytest.raises(TypeError, match="cannot mix"):
+        SignalPhase("mixed", (movement, "opaque"))
+    with pytest.raises(TypeError, match="cannot mix"):
+        SignalConfiguration(
+            movements=(movement, "opaque"),
+            phases=(SignalPhase("M", (movement,)),),
+            conflicts=(),
+            dt=1.0,
+            minimum_green=1.0,
+            yellow=1.0,
+            all_red=1.0,
+        )
+    with pytest.raises(TypeError, match="mode must match"):
+        SignalConfiguration(
+            movements=(movement,),
+            phases=(SignalPhase("M", (movement,)),),
+            conflicts=(("opaque-left", "opaque-right"),),
+            dt=1.0,
+            minimum_green=1.0,
+            yellow=1.0,
+            all_red=1.0,
+        )
+
+
+def test_topology_conflicts_are_irreflexive_unique_and_never_coactivated() -> None:
+    config = _topology_configuration(yellow_factor=1.0)
+    assert config.topology_keyed
+    assert config.topology_bound
+    left, right = config.conflicts[0]
+    with pytest.raises(ValueError, match="duplicate edges"):
+        replace(config, conflicts=((left, right), (right, left)))
+    with pytest.raises(ValueError, match="contains conflicting"):
+        replace(
+            config,
+            phases=(SignalPhase("unsafe", (left, right)),),
+        )
+
+    state = config.initial_state("NS")
+    for step in range(20):
+        request = "E" if step == 0 else "NS" if step == 10 else None
+        result = state.step(request)
+        factors = result.factor_by_movement
+        assert result.movement_order == config.movements
+        assert result.conflict_edges == config.conflict_edges
+        for conflict_left, conflict_right in config.conflicts:
+            assert not (
+                factors[conflict_left] > 0.0
+                and factors[conflict_right] > 0.0
+            )
+        with pytest.raises(TypeError):
+            factors[config.movements[0]] = 0.0  # type: ignore[index]
+        state = result.next_state
+
+
+def test_topology_result_rejects_factor_and_configuration_rebinding_attacks() -> None:
+    config = _topology_configuration()
+    state = config.initial_state("E")
+    result = state.step()
+    assert tuple(result.factor_by_movement.values()) == (0.0, 0.0, 1.0)
+
+    with pytest.raises(TypeError, match="not booleans"):
+        replace(result, movement_factors=[False, False, True])
+    with pytest.raises(ValueError, match="witnessed legal transition"):
+        replace(result, movement_factors=[1.0, 0.0, 0.0])
+
+    equal_configuration = replace(config)
+    assert equal_configuration == config
+    assert equal_configuration is not config
+    with pytest.raises(ValueError, match="must be created by"):
+        replace(state, configuration=equal_configuration)
+
+
+def test_legacy_identifier_mode_remains_explicitly_compatible() -> None:
+    config = _configuration()
+    assert not config.topology_keyed
+    assert not config.topology_bound
+    assert all(not phase.topology_bound for phase in config.phases)
+    result = config.initial_state("NS").step()
+    assert result.movement_order == config.movements
+    assert result.factor_by_movement == {
+        "north_through": 1.0,
+        "south_through": 1.0,
+        "east_through": 0.0,
+    }
+
+def test_signal_integer_grid_remains_exact_beyond_nine_hundred_steps() -> None:
+    configuration = _configuration()
+    state = configuration.initial_state("NS")
+    result = None
+    for _ in range(1_001):
+        result = state.step()
+        state = result.next_state
+
+    assert result is not None
+    assert result.time_start == 1_000 * configuration.dt
+    assert result.time_end == 1_001 * configuration.dt
+    assert state.step_index == 1_001

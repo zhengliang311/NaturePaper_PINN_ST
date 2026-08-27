@@ -53,8 +53,8 @@ partial_fifo_contract:
     - common_flow_scale
 
 signal_contract:
-  movement_id: "opaque_nonempty_string_in_standalone_state_machine"
-  topology_binding: "BLOCKED_SEPARATE_SCOPE_REQUIRES_(incoming_link_id,outgoing_link_id)"
+  movement_id: "opaque_nonempty_string_in_standalone_golden_trajectory"
+  topology_binding: "IMPLEMENTED_IN_INTEGRATED_SOFTWARE_MODEL_FALSIFICATION_V8_WITH_SignalMovement_PAIR_PLUS_node_id"
   conflict_graph:
     type: "undirected_irreflexive"
     phase_requirement: "each green phase is an independent set"
@@ -171,7 +171,7 @@ verification_design:
   signal_golden_contract:
     status: "IMPLEMENTED_STANDALONE_SOFTWARE_ONLY"
     movement_identifier_semantics: "opaque_nonempty_string"
-    topology_binding: "BLOCKED_SEPARATE_SCOPE"
+    topology_binding: "IMPLEMENTED_IN_SEPARATE_V8_DEVELOPMENT_SCOPE_AWAITING_FORMAL_REPLAY"
     frozen_trajectory_count: 1
     frozen_interval_count: 6
     frozen_fail_closed_case_count: 8
@@ -226,8 +226,56 @@ verification_design:
     nonfinite_ledger_count_max: 0
     nonfinite_flow_count_max: 0
     nonfinite_node_flow_count_max: 0
+  integrated_software_model_falsification_v8:
+    status: "IMPLEMENTED_DEVELOPMENT_AWAITING_FORMAL_REPLAY"
+    domain: "road_transportation_network_only"
+    evidence_scope: "software_model_falsification_only"
+    freeze_provenance: "source_commit_development_freeze_before_outer_v8_evidence_commit"
+    evidence_identity_timepoint: "source_commit_before_outer_v8_evidence_report_and_commit"
+    formal_result_source: "outer_v8_evidence_report_and_commit_only"
+    frozen_specification_path: "configs/physics/t1_integrated_falsification_v8.yaml"
+    frozen_specification_sha256: "499de9e682fc337f7a4baa0a9677d3627605e460ba214e1c2b185f809513f126"
+    frozen_analysis_contract_sha256: "8a886752d8373579d6bb0f8a0b1311ba40983cb4504e7ab3dd253781f06d5269"
+    frozen_arm_definition_manifest_sha256: "b91d13520a3be025d9fe87531f83130d7d9d3bd03988195d38e31af12fb3e9a1"
+    arm_count: 28
+    primary_arm_count: 8
+    cf3_robustness_arm_count: 20
+    boundary_record_count: 2814
+    time_basis: "model_time_units"
+    seconds_per_model_time_unit: null
+    duration_minutes: null
+    physical_calibration_status: "BLOCKED"
+    formal_replay_status: "NOT_RUN"
+    formal_replay_status_timepoint: "source_commit_freeze"
+    formal_replay_claimed: false
+    external_preregistration: false
+    counterexample_case_ids:
+      - "CF1_EXCLUSIVE_TURN_FALSE_FULL_FIFO_CASCADE"
+      - "CF2_UNSAFE_CONFLICT_EDGE_OMISSION_FALSE_IMPROVEMENT"
+      - "CF3_CYCLE_FEEDBACK_REVERSES_DAG_POLICY_CONCLUSION"
+    development_observation_only:
+      retained_arm_count: 28
+      passing_arm_count: 28
+      analysis_contract_sha256: "8a886752d8373579d6bb0f8a0b1311ba40983cb4504e7ab3dd253781f06d5269"
+      arm_definition_manifest_sha256: "b91d13520a3be025d9fe87531f83130d7d9d3bd03988195d38e31af12fb3e9a1"
+      development_report_content_sha256: "b3be14e13a7aa43162185296b71dee31f2ad053c988f1b5052be3d6f91438ed8"
+      development_report_content_role: "current_development_observation_only_not_formal_freeze_or_acceptance_anchor"
+      maximum_hard_constraint_violation_count: 0
+      maximum_relative_mass_error: 3.6675925466382136e-16
+      maximum_absolute_step_residual: 7.194245199571014e-14
+      maximum_absolute_cumulative_residual: 2.0605739337042905e-13
+    passing_does_not_support:
+      - "formal repository replay"
+      - "physical-time calibration"
+      - "empirical cascade existence"
+      - "causal intervention benefit"
+      - "G3 or GP2 gate passage"
+      - "Nature-level publication claim"
   integrated_calibrated_campaign:
     status: "BLOCKED_NOT_IMPLEMENTED"
+    domain: "real_road_transportation_network"
+    evidence_scope: "calibrated_physical_and_empirical_campaign"
+    time_basis: "physical_minutes"
     minimum_count: 100
     duration_minutes_min: 60
     duration_minutes_max: 90
@@ -235,6 +283,12 @@ verification_design:
     open_mass_ledger_relative_error_max: 1.0e-3
     shock_arrival_error_max: "one output interval or one spatial cell"
     requires_partial_fifo_signal_cycle_in_one_network_run: true
+    integrated_software_formal_evidence_is_separate_from_calibration_unblock: true
+    requires_real_data_calibration: true
+    requires_real_road_topology_demand_signal_timing_and_event_data: true
+    requires_physical_time_calibration: true
+    requires_empirical_endpoint_and_event_contracts: true
+    requires_independent_signoff: [PHY, MATH, STAT, PI]
   mandatory_counterexamples:
     - "full_FIFO_false_cascade_when_only_an_exclusive_turn_lane_is_blocked"
     - "unsafe_conflicting_green_false_network_improvement"
