@@ -13,6 +13,7 @@ import base64
 import binascii
 import hashlib
 import json
+import math
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,8 +30,8 @@ from .server_runtime_v05 import FROZEN_RUNTIME_LOCK_PATH
 
 
 FIXTURE_SCHEMA_VERSION = "T2-DB-SV01-FIXTURE-v0.2.0"
-RECEIPT_SCHEMA_VERSION = "T2-DB-SV01-SERVER-OBSERVATION-v0.2.0"
-PAIR_SCHEMA_VERSION = "T2-DB-SV01-PAIRED-VERDICT-v0.2.0"
+RECEIPT_SCHEMA_VERSION = "T2-DB-SV01-SERVER-OBSERVATION-v0.3.0"
+PAIR_SCHEMA_VERSION = "T2-DB-SV01-PAIRED-VERDICT-v0.3.0"
 GATE_ID = "DB-SV01"
 REFERENCE_ROLE_ID = "GPU1_ISOLATED_SUMO_1_25_REFERENCE"
 COMPATIBILITY_ROLE_ID = "GPU2_SYSTEM_SUMO_1_18_COMPATIBILITY"
@@ -47,6 +48,11 @@ _VERSION = re.compile(r"\b(?:sumo|netconvert)(?: Version)?\s+([0-9]+\.[0-9]+\.[0
 _SEMVER = re.compile(r"\b([0-9]+\.[0-9]+\.[0-9]+)\b")
 _CONNECT_DIAGNOSTIC_SCHEMA_VERSION = "T2-TRACI-CONNECT-DIAGNOSTICS-v0.1.0"
 _COMBINED_STDOUT_SCHEMA_VERSION = "T2-SUMO-AND-TRACI-STDOUT-EVIDENCE-v0.1.0"
+_GETTER_TRACE_SCHEMA_VERSION = "T2-DB-SV01-GETTER-TRACE-RECORD-v0.1.0"
+_GETTER_TRACE_CONTEXT_SCHEMA_VERSION = "T2-DB-SV01-GETTER-TRACE-CONTEXT-v0.1.0"
+_MAX_TRACE_SEQUENCE_ITEMS = 2_500
+_MAX_TRACE_STRING_BYTES = 4_096
+_MAX_TRACE_VALUE_DEPTH = 4
 _CASE_SPECS = (
     ("NOMINAL", 26082701),
     ("NOMINAL", 26082702),
@@ -93,6 +99,18 @@ _FLOAT_FIELDS = (
     ("sigma", "sigma"),
     ("speedFactor", "speedFactor"),
     ("speedDev", "speedDev"),
+)
+_VTYPE_GETTER_METHODS = (
+    "getLength",
+    "getMinGap",
+    "getMaxSpeed",
+    "getAccel",
+    "getDecel",
+    "getEmergencyDecel",
+    "getTau",
+    "getImperfection",
+    "getSpeedFactor",
+    "getSpeedDeviation",
 )
 _SESSION_OPTION_TAIL = (
     "--begin",
@@ -551,6 +569,413 @@ def _text_record(value: object, *, name: str, maximum: int) -> str:
     return text
 
 
+def _decode_getter_trace_value(
+    value: object,
+    *,
+    name: str,
+    depth: int = 0,
+) -> object:
+    if depth > _MAX_TRACE_VALUE_DEPTH:
+        raise DBSV01Error(f"{name} exceeds its depth bound")
+    row = _keys(value, ("kind", "value"), name=name)
+    kind = row["kind"]
+    item = row["value"]
+    if kind == "null":
+        if item is not None:
+            raise DBSV01Error(f"{name} null value differs")
+        return None
+    if kind == "boolean":
+        return _boolean(item, name=f"{name}.value")
+    if kind == "integer":
+        if type(item) is not int or not -(1 << 63) <= item < (1 << 63):
+            raise DBSV01Error(f"{name} integer exceeds its bound")
+        return item
+    if kind == "binary64":
+        if type(item) is not str:
+            raise DBSV01Error(f"{name} binary64 value must be a string")
+        try:
+            parsed = float.fromhex(item)
+        except ValueError as error:
+            raise DBSV01Error(f"{name} binary64 value is invalid") from error
+        if not math.isfinite(parsed) or parsed.hex() != item:
+            raise DBSV01Error(f"{name} binary64 value is not canonical finite hex")
+        return parsed
+    if kind == "string":
+        if (
+            type(item) is not str
+            or len(item.encode("utf-8", errors="strict")) > _MAX_TRACE_STRING_BYTES
+        ):
+            raise DBSV01Error(f"{name} string exceeds its byte bound")
+        return item
+    if kind == "sequence":
+        items = _array(item, name=f"{name}.value")
+        if len(items) > _MAX_TRACE_SEQUENCE_ITEMS:
+            raise DBSV01Error(f"{name} sequence exceeds its item bound")
+        return [
+            _decode_getter_trace_value(
+                child,
+                name=f"{name}.value[{index}]",
+                depth=depth + 1,
+            )
+            for index, child in enumerate(items)
+        ]
+    raise DBSV01Error(f"{name} kind differs")
+
+
+def _trace_string_sequence(value: object, *, name: str) -> list[str]:
+    values = _array(value, name=name)
+    if any(type(item) is not str for item in values) or len(set(values)) != len(values):
+        raise DBSV01Error(f"{name} contains invalid or duplicate strings")
+    return values
+
+
+def _expected_getter_calls(
+    expected: Mapping[str, Any],
+) -> tuple[tuple[str, tuple[object, ...]], ...]:
+    type_id = expected["vehicle_type"]["type_id"]
+    calls: list[tuple[str, tuple[object, ...]]] = [
+        ("connection.getVersion", ()),
+        ("simulation.getTime", ()),
+        ("route.getIDList", ()),
+    ]
+    calls.extend(("route.getEdges", (route_id,)) for route_id in _ROUTE_IDS)
+    calls.append(("vehicletype.getIDList", ()))
+    calls.extend(
+        (f"vehicletype.{method_name}", (type_id,))
+        for method_name in _VTYPE_GETTER_METHODS
+    )
+    calls.extend(
+        (
+            ("vehicletype.getVehicleClass", (type_id,)),
+            ("vehicle.getLoadedIDList", ()),
+            ("vehicle.getIDList", ()),
+            ("simulation.getDepartedIDList", ()),
+            ("simulation.getTime", ()),
+        )
+    )
+    return tuple(calls)
+
+
+def _encode_getter_trace_value(value: object, *, depth: int = 0) -> dict[str, Any]:
+    if depth > _MAX_TRACE_VALUE_DEPTH:
+        raise DBSV01Error("TraCI getter context value exceeds its depth bound")
+    if value is None:
+        return {"kind": "null", "value": None}
+    if type(value) is bool:
+        return {"kind": "boolean", "value": value}
+    if type(value) is int:
+        if not -(1 << 63) <= value < (1 << 63):
+            raise DBSV01Error("TraCI getter context integer exceeds its bound")
+        return {"kind": "integer", "value": value}
+    if type(value) is float:
+        if not math.isfinite(value):
+            raise DBSV01Error("TraCI getter context contains a non-finite float")
+        return {"kind": "binary64", "value": value.hex()}
+    if type(value) is str:
+        if len(value.encode("utf-8", errors="strict")) > _MAX_TRACE_STRING_BYTES:
+            raise DBSV01Error("TraCI getter context string exceeds its byte bound")
+        return {"kind": "string", "value": value}
+    if isinstance(value, (list, tuple)):
+        if len(value) > _MAX_TRACE_SEQUENCE_ITEMS:
+            raise DBSV01Error("TraCI getter context sequence exceeds its item bound")
+        return {
+            "kind": "sequence",
+            "value": [
+                _encode_getter_trace_value(item, depth=depth + 1) for item in value
+            ],
+        }
+    raise DBSV01Error("TraCI getter context contains an unsupported value type")
+
+
+def _getter_trace_context_sha256(
+    *,
+    execution_context: Mapping[str, Any],
+    expected: Mapping[str, Any],
+    expected_calls: tuple[tuple[str, tuple[object, ...]], ...],
+    process_id: str,
+) -> str:
+    bound_execution_context = _keys(
+        execution_context,
+        (
+            "compiled_network_sha256",
+            "role_id",
+            "run_id",
+            "runtime_receipt_sha256",
+            "source_commit",
+        ),
+        name="TraCI getter trace execution context",
+    )
+    _sha(
+        bound_execution_context["compiled_network_sha256"],
+        name="compiled network SHA-256",
+    )
+    _identifier(bound_execution_context["role_id"], name="role_id")
+    _identifier(bound_execution_context["run_id"], name="run_id")
+    _sha(
+        bound_execution_context["runtime_receipt_sha256"],
+        name="runtime receipt SHA-256",
+    )
+    _commit(bound_execution_context["source_commit"])
+    return _sha256(
+        _canonical_json(
+            {
+                "case_id": expected["case_id"],
+                "demand_route_bundle_sha256": expected[
+                    "demand_route_bundle_sha256"
+                ],
+                "execution_context": bound_execution_context,
+                "getter_allowlist": [
+                    {
+                        "arguments": [
+                            _encode_getter_trace_value(value)
+                            for value in arguments
+                        ],
+                        "method": method,
+                    }
+                    for method, arguments in expected_calls
+                ],
+                "process_id": process_id,
+                "route_xml_sha256": expected["route_xml_sha256"],
+                "schema_version": _GETTER_TRACE_CONTEXT_SCHEMA_VERSION,
+            }
+        )
+    )
+
+
+def _expected_native_trace(expected: Mapping[str, Any]) -> str:
+    type_id = expected["vehicle_type"]["type_id"]
+    lines = [
+        "traci.simulation.getTime()",
+        "traci.route.getIDList()",
+        *(f"traci.route.getEdges({route_id!r})" for route_id in _ROUTE_IDS),
+        "traci.vehicletype.getIDList()",
+        *(
+            f"traci.vehicletype.{method_name}({type_id!r})"
+            for method_name in _VTYPE_GETTER_METHODS
+        ),
+        f"traci.vehicletype.getVehicleClass({type_id!r})",
+        "traci.vehicle.getLoadedIDList()",
+        "traci.vehicle.getIDList()",
+        "traci.simulation.getDepartedIDList()",
+        "traci.simulation.getTime()",
+        "traci.close()",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _verify_native_trace(value: object, *, expected: Mapping[str, Any]) -> None:
+    trace = _text_record(
+        value,
+        name="TraCI bound-domain native trace",
+        maximum=512_000,
+    )
+    if trace != _expected_native_trace(expected):
+        raise DBSV01Error("TraCI bound-domain native trace differs from the allowlist")
+
+
+def _verify_getter_trace(
+    value: object,
+    *,
+    call_count: object,
+    context_sha256: object,
+    execution_context: Mapping[str, Any],
+    expected: Mapping[str, Any],
+    head_sha256: object,
+    observations: Mapping[str, Any],
+    process_id: str,
+    record_count: object,
+) -> None:
+    case_id = expected["case_id"]
+    text = _text_record(value, name="TraCI getter trace", maximum=512_000)
+    raw = text.encode("utf-8", errors="strict")
+    lines = raw.splitlines(keepends=True)
+    expected_calls = _expected_getter_calls(expected)
+    expected_context_sha256 = _getter_trace_context_sha256(
+        execution_context=execution_context,
+        expected=expected,
+        expected_calls=expected_calls,
+        process_id=process_id,
+    )
+    declared_context_sha256 = _sha(
+        context_sha256,
+        name="TraCI getter trace context SHA-256",
+    )
+    declared_head_sha256 = _sha(
+        head_sha256,
+        name="TraCI getter trace head SHA-256",
+    )
+    if (
+        declared_context_sha256 != expected_context_sha256
+        or _integer(call_count, name="TraCI getter call count") != len(expected_calls)
+        or _integer(record_count, name="TraCI getter record count")
+        != 2 * len(expected_calls)
+        or not lines
+        or b"".join(lines) != raw
+        or any(not line.endswith(b"\n") for line in lines)
+        or len(lines) != 2 * len(expected_calls)
+    ):
+        raise DBSV01Error("TraCI getter trace record universe differs")
+
+    current_head_sha256 = expected_context_sha256
+    calls: list[tuple[str, tuple[object, ...], object]] = []
+    for call_index, expected_call in enumerate(expected_calls, start=1):
+        intent = _keys(
+            _strict_json(
+                lines[2 * call_index - 2],
+                name=f"TraCI getter intent {call_index}",
+                maximum=512_000,
+            ),
+            (
+                "arguments",
+                "call_index",
+                "case_id",
+                "context_sha256",
+                "method",
+                "phase",
+                "previous_record_sha256",
+                "record_index",
+                "record_sha256",
+                "schema_version",
+            ),
+            name=f"TraCI getter intent {call_index}",
+        )
+        intent_sha256 = _sha(
+            intent["record_sha256"],
+            name=f"TraCI getter intent {call_index} SHA-256",
+        )
+        intent_payload = dict(intent)
+        del intent_payload["record_sha256"]
+        if (
+            intent["schema_version"] != _GETTER_TRACE_SCHEMA_VERSION
+            or intent["case_id"] != case_id
+            or intent["phase"] != "INTENT"
+            or type(intent["call_index"]) is not int
+            or intent["call_index"] != call_index
+            or type(intent["record_index"]) is not int
+            or intent["record_index"] != 2 * call_index - 1
+            or intent["context_sha256"] != expected_context_sha256
+            or intent["previous_record_sha256"] != current_head_sha256
+            or _sha256(_canonical_json(intent_payload)) != intent_sha256
+        ):
+            raise DBSV01Error("TraCI getter intent chain or identity differs")
+        method = intent["method"]
+        if type(method) is not str:
+            raise DBSV01Error("TraCI getter method must be a string")
+        arguments = tuple(
+            _decode_getter_trace_value(
+                argument,
+                name=f"TraCI getter intent {call_index} argument {index}",
+            )
+            for index, argument in enumerate(
+                _array(intent["arguments"], name="TraCI getter arguments")
+            )
+        )
+        if (method, arguments) != expected_call:
+            raise DBSV01Error("TraCI getter call differs from the exact allowlist")
+
+        receipt = _keys(
+            _strict_json(
+                lines[2 * call_index - 1],
+                name=f"TraCI getter receipt {call_index}",
+                maximum=512_000,
+            ),
+            (
+                "call_index",
+                "case_id",
+                "context_sha256",
+                "intent_record_sha256",
+                "method",
+                "outcome",
+                "phase",
+                "previous_record_sha256",
+                "record_index",
+                "record_sha256",
+                "result",
+                "schema_version",
+            ),
+            name=f"TraCI getter receipt {call_index}",
+        )
+        receipt_sha256 = _sha(
+            receipt["record_sha256"],
+            name=f"TraCI getter receipt {call_index} SHA-256",
+        )
+        receipt_payload = dict(receipt)
+        del receipt_payload["record_sha256"]
+        if (
+            receipt["schema_version"] != _GETTER_TRACE_SCHEMA_VERSION
+            or receipt["case_id"] != case_id
+            or receipt["phase"] != "RECEIPT"
+            or receipt["outcome"] != "RETURN"
+            or type(receipt["call_index"]) is not int
+            or receipt["call_index"] != call_index
+            or type(receipt["record_index"]) is not int
+            or receipt["record_index"] != 2 * call_index
+            or receipt["method"] != method
+            or receipt["context_sha256"] != expected_context_sha256
+            or receipt["intent_record_sha256"] != intent_sha256
+            or receipt["previous_record_sha256"] != intent_sha256
+            or _sha256(_canonical_json(receipt_payload)) != receipt_sha256
+        ):
+            raise DBSV01Error("TraCI getter receipt chain or identity differs")
+        result = _decode_getter_trace_value(
+            receipt["result"],
+            name=f"TraCI getter receipt {call_index} result",
+        )
+        calls.append((method, arguments, result))
+        current_head_sha256 = receipt_sha256
+
+    if current_head_sha256 != declared_head_sha256:
+        raise DBSV01Error("TraCI getter trace head SHA-256 differs")
+
+    results = [row[2] for row in calls]
+    version = _array(results[0], name="TraCI traced version")
+    if (
+        len(version) != 2
+        or type(version[0]) is not int
+        or type(version[1]) is not str
+        or version[0] != observations["traci_api_version"]
+        or version[1] != observations["traci_version_text"]
+    ):
+        raise DBSV01Error("TraCI traced version differs from observations")
+    for result_index, observation_key in (
+        (1, "simulation_time_before_getters_float_hex"),
+        (26, "simulation_time_after_getters_float_hex"),
+    ):
+        traced_time = results[result_index]
+        if type(traced_time) is not float or traced_time.hex() != observations[observation_key]:
+            raise DBSV01Error("TraCI traced time differs from observations")
+
+    traced_route_ids = _trace_string_sequence(results[2], name="traced route IDs")
+    if sorted(traced_route_ids) != observations["observed_route_ids"]:
+        raise DBSV01Error("TraCI traced route IDs differ from observations")
+    expected_routes = {row["route_id"]: row["edge_ids"] for row in expected["route_records"]}
+    for offset, route_id in enumerate(_ROUTE_IDS, start=3):
+        edges = _trace_string_sequence(results[offset], name=f"traced route {route_id}")
+        if edges != expected_routes[route_id]:
+            raise DBSV01Error("TraCI traced route edges differ from the fixture")
+
+    traced_type_ids = _trace_string_sequence(results[11], name="traced vehicle type IDs")
+    vehicle_type = _object(observations["vehicle_type"], name="vehicle type observations")
+    if sorted(traced_type_ids) != vehicle_type["observed_type_ids"]:
+        raise DBSV01Error("TraCI traced vehicle type IDs differ from observations")
+    float_rows = _array(vehicle_type["float_readback"], name="vehicle type float readback")
+    for result_index, float_row in enumerate(float_rows, start=12):
+        traced_float = results[result_index]
+        if type(traced_float) is not float or traced_float.hex() != float_row["returned_float_hex"]:
+            raise DBSV01Error("TraCI traced vehicle type float differs from observations")
+    if results[22] != vehicle_type["observed_vClass"]:
+        raise DBSV01Error("TraCI traced vehicle class differs from observations")
+
+    for result_index, observation_key, name in (
+        (23, "loaded_vehicle_ids", "traced loaded vehicle IDs"),
+        (24, "observed_running_vehicle_ids", "traced running vehicle IDs"),
+        (25, "observed_departed_vehicle_ids", "traced departed vehicle IDs"),
+    ):
+        traced_ids = _trace_string_sequence(results[result_index], name=name)
+        if sorted(traced_ids) != observations[observation_key]:
+            raise DBSV01Error(f"{name} differ from observations")
+
+
 def _binary_observation_bytes(value: object, *, name: str, maximum: int) -> bytes:
     row = _keys(value, ("base64", "byte_count", "sha256"), name=name)
     encoded = row["base64"]
@@ -658,6 +1083,7 @@ def _verify_session(
     expected: Mapping[str, Any],
     *,
     expected_sumo_version: str,
+    expected_trace_execution_context: Mapping[str, Any] | None = None,
 ) -> None:
     session = _keys(
         row,
@@ -676,8 +1102,15 @@ def _verify_session(
             "stderr",
             "stderr_exactly_empty",
             "stdout",
-            "traci_trace",
-            "traci_trace_has_no_step_or_move_call",
+            "traci_bound_domain_native_trace",
+            "traci_bound_domain_native_trace_exact_allowlist_match",
+            "traci_getter_call_count",
+            "traci_getter_record_count",
+            "traci_getter_trace",
+            "traci_getter_trace_context_sha256",
+            "traci_getter_trace_execution_context",
+            "traci_getter_trace_exact_allowlist_match",
+            "traci_getter_trace_head_sha256",
         ),
         name="DB-SV01 session",
     )
@@ -696,10 +1129,36 @@ def _verify_session(
     for key in (
         "native_load_and_observable_readback_pass",
         "stderr_exactly_empty",
-        "traci_trace_has_no_step_or_move_call",
+        "traci_bound_domain_native_trace_exact_allowlist_match",
+        "traci_getter_trace_exact_allowlist_match",
     ):
         if _boolean(session[key], name=key) is not True:
             raise DBSV01Error(f"session {key} is not true")
+    trace_execution_context = _keys(
+        session["traci_getter_trace_execution_context"],
+        (
+            "compiled_network_sha256",
+            "role_id",
+            "run_id",
+            "runtime_receipt_sha256",
+            "source_commit",
+        ),
+        name="TraCI getter trace execution context",
+    )
+    if expected_trace_execution_context is not None:
+        expected_execution_context = _keys(
+            expected_trace_execution_context,
+            (
+                "compiled_network_sha256",
+                "role_id",
+                "run_id",
+                "runtime_receipt_sha256",
+                "source_commit",
+            ),
+            name="expected TraCI getter trace execution context",
+        )
+        if trace_execution_context != expected_execution_context:
+            raise DBSV01Error("TraCI getter trace execution context differs")
     command = _array(session["command_options"], name="command options")
     if any(type(value) is not str for value in command):
         raise DBSV01Error("command options must be exact strings")
@@ -872,11 +1331,23 @@ def _verify_session(
             raise DBSV01Error(f"vehicle type {field} readback differs")
     stderr = _text_record(session["stderr"], name="SUMO stderr", maximum=256_000)
     _verify_combined_stdout(session["stdout"], process_id=session["process_id"])
-    trace = _text_record(session["traci_trace"], name="TraCI trace", maximum=512_000)
     if stderr != "":
         raise DBSV01Error("SUMO stderr is not exactly empty")
-    if any(token in trace for token in ("simulationStep(", ".executeMove(", "CMD_SIMSTEP")):
-        raise DBSV01Error("TraCI trace contains a step/move command")
+    _verify_native_trace(
+        session["traci_bound_domain_native_trace"],
+        expected=expected,
+    )
+    _verify_getter_trace(
+        session["traci_getter_trace"],
+        call_count=session["traci_getter_call_count"],
+        context_sha256=session["traci_getter_trace_context_sha256"],
+        execution_context=trace_execution_context,
+        expected=expected,
+        head_sha256=session["traci_getter_trace_head_sha256"],
+        observations=observations,
+        process_id=session["process_id"],
+        record_count=session["traci_getter_record_count"],
+    )
 
 
 class VerifiedDBSV01Observation:
@@ -1130,31 +1601,51 @@ def verify_db_sv01_observation_bytes(
         or [row.get("case_id") for row in sessions] != list(expected_cases)
     ):
         raise DBSV01Error("DB-SV01 session universe/order differs")
+    trace_execution_context = {
+        "compiled_network_sha256": netconvert["compiled_network_sha256"],
+        "role_id": receipt["role_id"],
+        "run_id": receipt["run_id"],
+        "runtime_receipt_sha256": runtime_binding[
+            "runtime_receipt_sha256"
+        ],
+        "source_commit": receipt["source_commit"],
+    }
     for session in sessions:
         _verify_session(
             session,
             expected_cases[session["case_id"]],
             expected_sumo_version=sumo_match.group(1),
+            expected_trace_execution_context=trace_execution_context,
         )
     safety = _keys(
         receipt["traffic_safety"],
         (
+            "advancement_call_observation_status",
+            "all_advancement_call_observations_complete",
             "all_sessions_remained_at_time_zero",
+            "all_time_observations_complete",
             "execute_move_called",
             "session_count",
             "simulation_step_called",
             "sumo_traffic_process_started",
+            "time_zero_observation_status",
             "traci_imported_in_collector_process",
         ),
         name="DB-SV01 traffic safety",
     )
     if (
-        safety["all_sessions_remained_at_time_zero"] is not True
+        safety["advancement_call_observation_status"]
+        != "ALL_SESSIONS_OBSERVED_NO_ADVANCEMENT_CALL"
+        or safety["all_advancement_call_observations_complete"] is not True
+        or safety["all_sessions_remained_at_time_zero"] is not True
+        or safety["all_time_observations_complete"] is not True
         or safety["execute_move_called"] is not False
         or type(safety["session_count"]) is not int
         or safety["session_count"] != len(_CASE_SPECS)
         or safety["simulation_step_called"] is not False
         or safety["sumo_traffic_process_started"] is not True
+        or safety["time_zero_observation_status"]
+        != "ALL_SESSIONS_OBSERVED_ZERO"
         or safety["traci_imported_in_collector_process"] is not True
     ):
         raise DBSV01Error("DB-SV01 traffic-safety receipt differs")

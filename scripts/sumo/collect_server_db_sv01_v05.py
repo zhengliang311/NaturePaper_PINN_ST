@@ -33,7 +33,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 
-SCHEMA_VERSION = "T2-DB-SV01-SERVER-OBSERVATION-v0.2.0"
+SCHEMA_VERSION = "T2-DB-SV01-SERVER-OBSERVATION-v0.3.0"
 FIXTURE_SCHEMA_VERSION = "T2-DB-SV01-FIXTURE-v0.2.0"
 GATE_ID = "DB-SV01"
 EVIDENCE_STATUS = "SERVER_ZERO_STEP_CAPTURE"
@@ -42,17 +42,22 @@ MAX_MEMBER_BYTES = 2_000_000
 MAX_RECEIPT_BYTES = 8_000_000
 MAX_LOG_BYTES = 256_000
 MAX_TRACE_BYTES = 512_000
+MAX_TRACE_SEQUENCE_ITEMS = 2_500
+MAX_TRACE_STRING_BYTES = 4_096
+MAX_TRACE_VALUE_DEPTH = 4
 MAX_CASES = 12
 MAX_FAILURE_RETAINED_BYTES = 3_000_000
-MAX_FAILURE_FILES = MAX_CASES * 6 + 3
+MAX_FAILURE_FILES = MAX_CASES * 7 + 3
 MAX_FILE_BYTES = 1 << 34
 MAX_TREE_FILES = 4096
 MAX_TREE_TOTAL_BYTES = 1 << 40
 CONNECT_DIAGNOSTIC_SCHEMA_VERSION = "T2-TRACI-CONNECT-DIAGNOSTICS-v0.1.0"
 COMBINED_STDOUT_SCHEMA_VERSION = "T2-SUMO-AND-TRACI-STDOUT-EVIDENCE-v0.1.0"
-FAILURE_SCHEMA_VERSION = "T2-DB-SV01-FAILURE-EVIDENCE-v0.1.0"
+FAILURE_SCHEMA_VERSION = "T2-DB-SV01-FAILURE-EVIDENCE-v0.2.0"
 PROCESS_START_SCHEMA_VERSION = "T2-DB-SV01-PROCESS-START-v0.1.0"
 PROCESS_END_SCHEMA_VERSION = "T2-DB-SV01-PROCESS-END-v0.1.0"
+GETTER_TRACE_SCHEMA_VERSION = "T2-DB-SV01-GETTER-TRACE-RECORD-v0.1.0"
+GETTER_TRACE_CONTEXT_SCHEMA_VERSION = "T2-DB-SV01-GETTER-TRACE-CONTEXT-v0.1.0"
 _TREE_SPECS = (
     ("TRACI_PYTHON_SOURCE", ".py", "traci"),
     ("SUMOLIB_PYTHON_SOURCE", ".py", "sumolib"),
@@ -1005,7 +1010,14 @@ def _failed_process_log_observations(work: Path, case_id: str) -> dict[str, Any]
         "stderr": (work / f"{case_id}.sumo.stderr", MAX_LOG_BYTES),
         "stdout": (work / f"{case_id}.sumo.stdout", MAX_LOG_BYTES),
         "traci_connect": (work / f"{case_id}.traci-connect.json", MAX_LOG_BYTES),
-        "traci_trace": (work / f"{case_id}.traci.py", MAX_TRACE_BYTES),
+        "traci_getter_trace": (
+            work / f"{case_id}.traci-getters.jsonl",
+            MAX_TRACE_BYTES,
+        ),
+        "traci_bound_domain_native_trace": (
+            work / f"{case_id}.traci.py",
+            MAX_TRACE_BYTES,
+        ),
     }
     for stream_name, (path, maximum) in paths.items():
         if not path.exists() and not path.is_symlink():
@@ -1031,6 +1043,23 @@ def _failed_process_log_observations(work: Path, case_id: str) -> dict[str, Any]
         "records": records,
         "retention_failures": retention_failures,
     }
+
+
+def _session_native_trace_text(session: Mapping[str, Any]) -> str | None:
+    direct = session.get("traci_bound_domain_native_trace")
+    if type(direct) is dict and type(direct.get("text")) is str:
+        return direct["text"]
+    retained = session.get("retained_process_logs")
+    if type(retained) is not dict or type(retained.get("records")) is not dict:
+        return None
+    observation = retained["records"].get("traci_bound_domain_native_trace")
+    if type(observation) is not dict or type(observation.get("base64")) is not str:
+        return None
+    try:
+        raw = base64.b64decode(observation["base64"].encode("ascii"), validate=True)
+        return raw.decode("utf-8", errors="strict")
+    except (UnicodeDecodeError, UnicodeEncodeError, ValueError):
+        return None
 
 
 def _ordered_string_list(value: object, *, name: str) -> list[str]:
@@ -1122,15 +1151,312 @@ def _case_expectation(value: object) -> dict[str, Any]:
     return row
 
 
+def _expected_getter_calls(
+    expected: Mapping[str, Any],
+) -> tuple[tuple[str, tuple[object, ...]], ...]:
+    type_id = expected["vehicle_type"]["type_id"]
+    calls: list[tuple[str, tuple[object, ...]]] = [
+        ("connection.getVersion", ()),
+        ("simulation.getTime", ()),
+        ("route.getIDList", ()),
+    ]
+    calls.extend(("route.getEdges", (route_id,)) for route_id in _ROUTE_IDS)
+    calls.append(("vehicletype.getIDList", ()))
+    calls.extend(
+        (f"vehicletype.{method_name}", (type_id,))
+        for _field, _source, method_name in _VTYPE_FLOAT_GETTERS
+    )
+    calls.extend(
+        (
+            ("vehicletype.getVehicleClass", (type_id,)),
+            ("vehicle.getLoadedIDList", ()),
+            ("vehicle.getIDList", ()),
+            ("simulation.getDepartedIDList", ()),
+            ("simulation.getTime", ()),
+        )
+    )
+    return tuple(calls)
+
+
+def _trace_value(value: object, *, depth: int = 0) -> dict[str, Any]:
+    if depth > MAX_TRACE_VALUE_DEPTH:
+        raise CollectionError("TraCI getter trace value exceeds its depth bound")
+    if value is None:
+        return {"kind": "null", "value": None}
+    if type(value) is bool:
+        return {"kind": "boolean", "value": value}
+    if type(value) is int:
+        if not -(1 << 63) <= value < (1 << 63):
+            raise CollectionError("TraCI getter trace integer exceeds its bound")
+        return {"kind": "integer", "value": value}
+    if type(value) is float:
+        if not math.isfinite(value):
+            raise CollectionError("TraCI getter trace contains a non-finite float")
+        return {"kind": "binary64", "value": value.hex()}
+    if type(value) is str:
+        if len(value.encode("utf-8", errors="strict")) > MAX_TRACE_STRING_BYTES:
+            raise CollectionError("TraCI getter trace string exceeds its byte bound")
+        return {"kind": "string", "value": value}
+    if isinstance(value, (list, tuple)):
+        if len(value) > MAX_TRACE_SEQUENCE_ITEMS:
+            raise CollectionError("TraCI getter trace sequence exceeds its item bound")
+        return {
+            "kind": "sequence",
+            "value": [_trace_value(item, depth=depth + 1) for item in value],
+        }
+    raise CollectionError("TraCI getter trace contains an unsupported value type")
+
+
+def _getter_trace_context_sha256(
+    *,
+    case_id: str,
+    demand_route_bundle_sha256: str,
+    execution_context: Mapping[str, Any],
+    expected_calls: tuple[tuple[str, tuple[object, ...]], ...],
+    process_id: str,
+    route_xml_sha256: str,
+) -> str:
+    bound_execution_context = _exact_keys(
+        execution_context,
+        (
+            "compiled_network_sha256",
+            "role_id",
+            "run_id",
+            "runtime_receipt_sha256",
+            "source_commit",
+        ),
+        name="TraCI getter trace execution context",
+    )
+    _strict_sha(
+        bound_execution_context["compiled_network_sha256"],
+        name="compiled network SHA-256",
+    )
+    _strict_identifier(bound_execution_context["role_id"], name="role_id")
+    _strict_identifier(bound_execution_context["run_id"], name="run_id")
+    _strict_sha(
+        bound_execution_context["runtime_receipt_sha256"],
+        name="runtime receipt SHA-256",
+    )
+    _strict_commit(bound_execution_context["source_commit"])
+    return _sha256(
+        _canonical_json(
+            {
+                "case_id": case_id,
+                "demand_route_bundle_sha256": demand_route_bundle_sha256,
+                "execution_context": bound_execution_context,
+                "getter_allowlist": [
+                    {
+                        "arguments": [_trace_value(value) for value in arguments],
+                        "method": method,
+                    }
+                    for method, arguments in expected_calls
+                ],
+                "process_id": process_id,
+                "route_xml_sha256": route_xml_sha256,
+                "schema_version": GETTER_TRACE_CONTEXT_SCHEMA_VERSION,
+            }
+        )
+    )
+
+
+def _expected_native_trace(expected: Mapping[str, Any]) -> bytes:
+    type_id = expected["vehicle_type"]["type_id"]
+    lines = [
+        "traci.simulation.getTime()",
+        "traci.route.getIDList()",
+        *(f"traci.route.getEdges({route_id!r})" for route_id in _ROUTE_IDS),
+        "traci.vehicletype.getIDList()",
+        *(
+            f"traci.vehicletype.{method_name}({type_id!r})"
+            for _field, _source, method_name in _VTYPE_FLOAT_GETTERS
+        ),
+        f"traci.vehicletype.getVehicleClass({type_id!r})",
+        "traci.vehicle.getLoadedIDList()",
+        "traci.vehicle.getIDList()",
+        "traci.simulation.getDepartedIDList()",
+        "traci.simulation.getTime()",
+        "traci.close()",
+    ]
+    return ("\n".join(lines) + "\n").encode("utf-8", errors="strict")
+
+
+def _bounded_error_message(error: BaseException, *, maximum: int = 512) -> str:
+    raw = str(error).encode("utf-8", errors="backslashreplace")
+    return raw[:maximum].decode("utf-8", errors="ignore")
+
+
+class _GetterTrace:
+    """Durable append-only intent/receipt evidence for an exact getter allowlist."""
+
+    def __init__(
+        self,
+        path: Path,
+        *,
+        case_id: str,
+        context_sha256: str,
+        expected_calls: tuple[tuple[str, tuple[object, ...]], ...],
+    ) -> None:
+        self._case_id = case_id
+        self._context_sha256 = _strict_sha(
+            context_sha256,
+            name="TraCI getter trace context SHA-256",
+        )
+        self._expected_calls = expected_calls
+        self._stream = path.open("xb", buffering=0)
+        if sys.platform == "linux":
+            directory_fd: int | None = None
+            try:
+                directory_flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
+                directory_flags |= getattr(os, "O_CLOEXEC", 0)
+                directory_fd = os.open(path.parent, directory_flags)
+                os.fsync(directory_fd)
+            except OSError:
+                self._stream.close()
+                raise
+            finally:
+                if directory_fd is not None:
+                    os.close(directory_fd)
+        self._head_sha256 = self._context_sha256
+        self._record_count = 0
+        self._completed_calls = 0
+        self._byte_count = 0
+        self._closed = False
+        self._failed = False
+
+    def _append(self, fields: Mapping[str, Any]) -> str:
+        if self._closed:
+            raise CollectionError("TraCI getter trace is already closed")
+        payload = {
+            "case_id": self._case_id,
+            **fields,
+            "context_sha256": self._context_sha256,
+            "previous_record_sha256": self._head_sha256,
+            "record_index": self._record_count + 1,
+            "schema_version": GETTER_TRACE_SCHEMA_VERSION,
+        }
+        record_sha256 = _sha256(_canonical_json(payload))
+        raw = _canonical_json({**payload, "record_sha256": record_sha256})
+        if self._byte_count + len(raw) > MAX_TRACE_BYTES:
+            raise CollectionError("TraCI getter trace exceeds its retained byte limit")
+        written = self._stream.write(raw)
+        if written != len(raw):
+            raise CollectionError("TraCI getter trace append was incomplete")
+        self._stream.flush()
+        os.fsync(self._stream.fileno())
+        self._byte_count += len(raw)
+        self._record_count += 1
+        self._head_sha256 = record_sha256
+        return record_sha256
+
+    def call(
+        self,
+        method: str,
+        callable_getter: Callable[..., object],
+        *arguments: object,
+    ) -> object:
+        if self._failed:
+            raise CollectionError("TraCI getter trace is in a failed terminal state")
+        call_index = self._completed_calls + 1
+        if call_index > len(self._expected_calls):
+            self._failed = True
+            raise CollectionError("TraCI getter call exceeds the exact allowlist")
+        expected_method, expected_arguments = self._expected_calls[call_index - 1]
+        if method != expected_method or arguments != expected_arguments:
+            self._failed = True
+            raise CollectionError("TraCI getter call differs from the exact allowlist")
+        try:
+            intent_sha256 = self._append(
+                {
+                    "arguments": [_trace_value(value) for value in arguments],
+                    "call_index": call_index,
+                    "method": method,
+                    "phase": "INTENT",
+                }
+            )
+        except Exception:
+            self._failed = True
+            raise
+        try:
+            result = callable_getter(*arguments)
+            encoded_result = _trace_value(result)
+        except Exception as error:
+            try:
+                self._append(
+                    {
+                        "call_index": call_index,
+                        "error_message": _bounded_error_message(error),
+                        "error_type": type(error).__name__,
+                        "intent_record_sha256": intent_sha256,
+                        "method": method,
+                        "outcome": "ERROR",
+                        "phase": "RECEIPT",
+                    }
+                )
+            except Exception as receipt_error:
+                if hasattr(error, "add_note"):
+                    error.add_note(
+                        "TraCI getter error receipt persistence also failed: "
+                        f"{type(receipt_error).__name__}"
+                    )
+            finally:
+                self._failed = True
+            raise
+        try:
+            self._append(
+                {
+                    "call_index": call_index,
+                    "intent_record_sha256": intent_sha256,
+                    "method": method,
+                    "outcome": "RETURN",
+                    "phase": "RECEIPT",
+                    "result": encoded_result,
+                }
+            )
+        except Exception:
+            self._failed = True
+            raise
+        self._completed_calls = call_index
+        return result
+
+    def assert_complete(self) -> None:
+        if (
+            self._failed
+            or self._completed_calls != len(self._expected_calls)
+            or self._record_count != 2 * len(self._expected_calls)
+        ):
+            raise CollectionError("TraCI getter trace is incomplete")
+
+    @property
+    def call_count(self) -> int:
+        return self._completed_calls
+
+    @property
+    def context_sha256(self) -> str:
+        return self._context_sha256
+
+    @property
+    def head_sha256(self) -> str:
+        return self._head_sha256
+
+    @property
+    def record_count(self) -> int:
+        return self._record_count
+
+    def close(self) -> None:
+        if not self._closed:
+            self._stream.flush()
+            os.fsync(self._stream.fileno())
+            self._stream.close()
+            self._closed = True
+
+
 def _getter_observation(
-    getter: Callable[[str], object],
-    type_id: str,
+    returned: object,
     expected_decimal: str,
     *,
     field: str,
 ) -> dict[str, Any]:
     expected = float(expected_decimal)
-    returned = getter(type_id)
     if (
         not math.isfinite(expected)
         or type(returned) is not float
@@ -1146,6 +1472,25 @@ def _getter_observation(
     }
 
 
+def _close_session_traces(
+    getter_trace: _GetterTrace | None,
+    connection: Any,
+) -> tuple[str | None, Exception | None]:
+    getter_trace_close_error: Exception | None = None
+    connection_close_error: str | None = None
+    if getter_trace is not None:
+        try:
+            getter_trace.close()
+        except Exception as error:
+            getter_trace_close_error = error
+    if connection is not None:
+        try:
+            connection.close(wait=True)
+        except Exception as error:
+            connection_close_error = type(error).__name__
+    return connection_close_error, getter_trace_close_error
+
+
 def _run_case(
     root: Path,
     work: Path,
@@ -1154,6 +1499,7 @@ def _run_case(
     network: Path,
     sumo: Path,
     traci: Any,
+    trace_execution_context: Mapping[str, Any],
     timeout_seconds: int,
 ) -> dict[str, Any]:
     expected = _case_expectation(case)
@@ -1168,7 +1514,8 @@ def _run_case(
     port = _free_loopback_port()
     stdout_path = work / f"{case_id}.sumo.stdout"
     stderr_path = work / f"{case_id}.sumo.stderr"
-    trace_path = work / f"{case_id}.traci.py"
+    getter_trace_path = work / f"{case_id}.traci-getters.jsonl"
+    native_trace_path = work / f"{case_id}.traci.py"
     connect_diagnostics_path = work / f"{case_id}.traci-connect.json"
     process_start_path = work / f"{case_id}.process-start.json"
     process_end_path = work / f"{case_id}.process-end.json"
@@ -1212,6 +1559,8 @@ def _run_case(
     process: subprocess.Popen[bytes] | None = None
     process_id: str | None = None
     connection: Any = None
+    getter_trace: _GetterTrace | None = None
+    getter_trace_complete = False
     close_error: str | None = None
     observations: dict[str, Any] = {}
     with stdout_path.open("xb", buffering=0) as stdout_stream, stderr_path.open(
@@ -1243,6 +1592,21 @@ def _run_case(
             )
             if process.poll() is not None:
                 raise CollectionError("owned SUMO process exited before TraCI connect")
+            getter_trace = _GetterTrace(
+                getter_trace_path,
+                case_id=case_id,
+                context_sha256=_getter_trace_context_sha256(
+                    case_id=case_id,
+                    demand_route_bundle_sha256=expected[
+                        "demand_route_bundle_sha256"
+                    ],
+                    execution_context=trace_execution_context,
+                    expected_calls=_expected_getter_calls(expected),
+                    process_id=process_id,
+                    route_xml_sha256=expected["route_xml_sha256"],
+                ),
+                expected_calls=_expected_getter_calls(expected),
+            )
             retry_stdout = io.StringIO()
             retry_stderr = io.StringIO()
             connect_error: Exception | None = None
@@ -1256,8 +1620,6 @@ def _run_case(
                         host="127.0.0.1",
                         proc=process,
                         waitBetweenRetries=0.1,
-                        traceFile=str(trace_path),
-                        traceGetters=True,
                         label=None,
                     )
             except Exception as error:
@@ -1275,14 +1637,37 @@ def _run_case(
                 raise CollectionError("TraCI connection failed") from connect_error
             if connection is None or process.poll() is not None:
                 raise CollectionError("owned SUMO process is not alive after TraCI connect")
-            version = connection.getVersion()
+            bound_domains = (
+                connection.simulation,
+                connection.route,
+                connection.vehicletype,
+                connection.vehicle,
+            )
+            if any(
+                getattr(domain, "_connection", None) is not connection
+                for domain in bound_domains
+            ):
+                raise CollectionError("TraCI bound domain registration differs")
+            if connection.startTracing(
+                str(native_trace_path),
+                True,
+                bound_domains,
+            ) is not True:
+                raise CollectionError("TraCI bound-domain native tracing did not start")
+            version = getter_trace.call(
+                "connection.getVersion",
+                connection.getVersion,
+            )
             if not isinstance(version, (tuple, list)) or len(version) != 2:
                 raise CollectionError("TraCI getVersion returned an invalid value")
             api_version, version_text = version
             _strict_int(api_version, name="TraCI API version", minimum=1)
             if type(version_text) is not str or not version_text:
                 raise CollectionError("TraCI version text is invalid")
-            time_before = connection.simulation.getTime()
+            time_before = getter_trace.call(
+                "simulation.getTime",
+                connection.simulation.getTime,
+            )
             if type(time_before) is not float or time_before != 0.0:
                 raise CollectionError("SUMO time is not exactly zero before DB readback")
 
@@ -1291,12 +1676,22 @@ def _run_case(
                 for row in expected["route_records"]
             }
             observed_route_ids = sorted(
-                _ordered_string_list(connection.route.getIDList(), name="route ID list")
+                _ordered_string_list(
+                    getter_trace.call(
+                        "route.getIDList",
+                        connection.route.getIDList,
+                    ),
+                    name="route ID list",
+                )
             )
             route_readback = []
             for route_id in _ROUTE_IDS:
                 edges = _ordered_string_list(
-                    connection.route.getEdges(route_id),
+                    getter_trace.call(
+                        "route.getEdges",
+                        connection.route.getEdges,
+                        route_id,
+                    ),
                     name=f"route {route_id} edges",
                 )
                 route_readback.append(
@@ -1311,7 +1706,10 @@ def _run_case(
             type_id = vtype["type_id"]
             observed_type_ids = sorted(
                 _ordered_string_list(
-                    connection.vehicletype.getIDList(),
+                    getter_trace.call(
+                        "vehicletype.getIDList",
+                        connection.vehicletype.getIDList,
+                    ),
                     name="vehicle type ID list",
                 )
             )
@@ -1321,39 +1719,61 @@ def _run_case(
                 method = getattr(connection.vehicletype, method_name, None)
                 if not callable(method):
                     raise CollectionError(f"TraCI lacks required vehicle-type getter {method_name}")
+                returned = getter_trace.call(
+                    f"vehicletype.{method_name}",
+                    method,
+                    type_id,
+                )
                 float_rows.append(
                     _getter_observation(
-                        method,
-                        type_id,
+                        returned,
                         vtype[expected_key],
                         field=field,
                     )
                 )
-            observed_vclass = connection.vehicletype.getVehicleClass(type_id)
+            observed_vclass = getter_trace.call(
+                "vehicletype.getVehicleClass",
+                connection.vehicletype.getVehicleClass,
+                type_id,
+            )
             if type(observed_vclass) is not str:
                 raise CollectionError("TraCI vehicle-class getter returned a non-string")
 
             loaded_ids = sorted(
                 _ordered_string_list(
-                    connection.vehicle.getLoadedIDList(),
+                    getter_trace.call(
+                        "vehicle.getLoadedIDList",
+                        connection.vehicle.getLoadedIDList,
+                    ),
                     name="loaded vehicle ID list",
                 )
             )
             running_ids = sorted(
                 _ordered_string_list(
-                    connection.vehicle.getIDList(),
+                    getter_trace.call(
+                        "vehicle.getIDList",
+                        connection.vehicle.getIDList,
+                    ),
                     name="running vehicle ID list",
                 )
             )
             departed_ids = sorted(
                 _ordered_string_list(
-                    connection.simulation.getDepartedIDList(),
+                    getter_trace.call(
+                        "simulation.getDepartedIDList",
+                        connection.simulation.getDepartedIDList,
+                    ),
                     name="departed vehicle ID list",
                 )
             )
-            time_after = connection.simulation.getTime()
+            time_after = getter_trace.call(
+                "simulation.getTime",
+                connection.simulation.getTime,
+            )
             if type(time_after) is not float:
                 raise CollectionError("SUMO time readback has the wrong type")
+            getter_trace.assert_complete()
+            getter_trace_complete = True
             expected_vehicle_ids = sorted(expected["vehicle_ids"])
             observations = {
                 "loaded_vehicle_ids": loaded_ids,
@@ -1384,11 +1804,11 @@ def _run_case(
                 },
             }
         finally:
-            if connection is not None:
-                try:
-                    connection.close(wait=True)
-                except Exception as error:  # the failure is retained below
-                    close_error = type(error).__name__
+            primary_error = sys.exc_info()[1]
+            close_error, getter_trace_close_error = _close_session_traces(
+                getter_trace,
+                connection,
+            )
             if process is not None and process.poll() is None:
                 try:
                     process.wait(timeout=5)
@@ -1417,6 +1837,17 @@ def _run_case(
             stderr_stream.flush()
             os.fsync(stdout_stream.fileno())
             os.fsync(stderr_stream.fileno())
+            if getter_trace_close_error is not None:
+                if primary_error is not None:
+                    if hasattr(primary_error, "add_note"):
+                        primary_error.add_note(
+                            "TraCI getter trace durable close also failed: "
+                            f"{type(getter_trace_close_error).__name__}"
+                        )
+                else:
+                    raise CollectionError(
+                        "cannot close TraCI getter trace durably"
+                    ) from getter_trace_close_error
 
     if process is None or process_id is None or type(process.returncode) is not int:
         raise CollectionError("SUMO process return code is unavailable")
@@ -1432,10 +1863,22 @@ def _run_case(
         maximum=MAX_LOG_BYTES,
     )
     stdout = _combined_stdout_evidence(sumo_stdout, connect_diagnostics)
-    trace = _read_regular(trace_path, name="TraCI trace", maximum=MAX_TRACE_BYTES)
-    trace_text = trace.decode("utf-8", errors="strict")
+    getter_trace_raw = _read_regular(
+        getter_trace_path,
+        name="TraCI getter trace",
+        maximum=MAX_TRACE_BYTES,
+    )
+    getter_trace_text = getter_trace_raw.decode("utf-8", errors="strict")
     forbidden_trace_tokens = ("simulationStep(", ".executeMove(", "CMD_SIMSTEP")
-    no_step_in_trace = not any(token in trace_text for token in forbidden_trace_tokens)
+    getter_trace_exact = getter_trace_complete and not any(
+        token in getter_trace_text for token in forbidden_trace_tokens
+    )
+    native_trace_raw = _read_regular(
+        native_trace_path,
+        name="TraCI bound-domain native trace",
+        maximum=MAX_TRACE_BYTES,
+    )
+    native_trace_exact = native_trace_raw == _expected_native_trace(expected)
     route_after = _read_regular(
         route_path,
         name=f"{case_id} route XML",
@@ -1447,7 +1890,8 @@ def _run_case(
     criteria = [
         process.returncode == 0,
         close_error is None,
-        no_step_in_trace,
+        getter_trace_exact,
+        native_trace_exact,
         stderr_exactly_empty,
         observations.get("route_id_universe_exact_match") is True,
         all(
@@ -1482,8 +1926,23 @@ def _run_case(
         "stderr": _text_observation(stderr, name="SUMO stderr", maximum=MAX_LOG_BYTES),
         "stderr_exactly_empty": stderr_exactly_empty,
         "stdout": _text_observation(stdout, name="SUMO stdout", maximum=MAX_LOG_BYTES),
-        "traci_trace": _text_observation(trace, name="TraCI trace", maximum=MAX_TRACE_BYTES),
-        "traci_trace_has_no_step_or_move_call": no_step_in_trace,
+        "traci_bound_domain_native_trace": _text_observation(
+            native_trace_raw,
+            name="TraCI bound-domain native trace",
+            maximum=MAX_TRACE_BYTES,
+        ),
+        "traci_bound_domain_native_trace_exact_allowlist_match": native_trace_exact,
+        "traci_getter_call_count": getter_trace.call_count,
+        "traci_getter_record_count": getter_trace.record_count,
+        "traci_getter_trace": _text_observation(
+            getter_trace_raw,
+            name="TraCI getter trace",
+            maximum=MAX_TRACE_BYTES,
+        ),
+        "traci_getter_trace_context_sha256": getter_trace.context_sha256,
+        "traci_getter_trace_execution_context": dict(trace_execution_context),
+        "traci_getter_trace_exact_allowlist_match": getter_trace_exact,
+        "traci_getter_trace_head_sha256": getter_trace.head_sha256,
     }
 
 
@@ -1563,6 +2022,7 @@ def _is_failure_evidence_candidate(relative: str) -> bool:
             or name.endswith(".process-end.json")
             or name.endswith(".process-start.json")
             or name.endswith(".traci-connect.json")
+            or name.endswith(".traci-getters.jsonl")
             or name.endswith(".traci.py")
         )
     )
@@ -1614,7 +2074,11 @@ def _retained_failure_records(work_root: Path) -> tuple[list[dict[str, Any]], li
                 {"failure_message": _failure_text(error), "path": relative}
             )
             continue
-        per_file = 128_000 if relative.endswith(".traci.py") else 256_000
+        per_file = (
+            128_000
+            if relative.endswith((".traci-getters.jsonl", ".traci.py"))
+            else 256_000
+        )
         retained = raw[: min(per_file, remaining)]
         remaining -= len(retained)
         records.append(
@@ -1644,6 +2108,9 @@ def _write_failure_evidence(
     else:
         retained, retention_failures = _retained_failure_records(work_root)
     payload: dict[str, Any] = {
+        "advancement_call_observation_status": "UNOBSERVED",
+        "all_advancement_call_observations_complete": False,
+        "all_time_observations_complete": False,
         "collector_exit_code": 2,
         "domain_scope": "road_transportation_network_only",
         "expected_collector_sha256": getattr(arguments, "expected_collector_sha256", None),
@@ -1655,15 +2122,17 @@ def _write_failure_evidence(
             "failure_type": type(error).__name__,
         },
         "gate_id": GATE_ID,
+        "execute_move_called": None,
         "research_execution_authorized": False,
         "retained_files": retained,
         "retention_failures": retention_failures,
         "role_id": getattr(arguments, "role_id", None),
         "run_id": getattr(arguments, "run_id", None),
         "schema_version": FAILURE_SCHEMA_VERSION,
-        "simulation_step_called": False,
+        "simulation_step_called": None,
         "source_commit": getattr(arguments, "source_commit", None),
         "status": "FAIL",
+        "time_zero_observation_status": "UNOBSERVED_OR_INCOMPLETE",
     }
     payload["receipt_sha256"] = _sha256(_canonical_json(payload))
     raw = _canonical_json(payload)
@@ -1675,10 +2144,14 @@ def _verify_failure_evidence_bytes(raw: bytes) -> dict[str, Any]:
     value = _exact_keys(
         _strict_json(raw, name="DB-SV01 failure evidence"),
         {
+            "advancement_call_observation_status",
+            "all_advancement_call_observations_complete",
+            "all_time_observations_complete",
             "collector_exit_code",
             "domain_scope",
             "expected_collector_sha256",
             "expected_runtime_receipt_sha256",
+            "execute_move_called",
             "failure",
             "gate_id",
             "receipt_sha256",
@@ -1691,17 +2164,24 @@ def _verify_failure_evidence_bytes(raw: bytes) -> dict[str, Any]:
             "simulation_step_called",
             "source_commit",
             "status",
+            "time_zero_observation_status",
         },
         name="DB-SV01 failure evidence",
     )
     if (
         value["schema_version"] != FAILURE_SCHEMA_VERSION
+        or value["advancement_call_observation_status"] != "UNOBSERVED"
+        or value["all_advancement_call_observations_complete"] is not False
+        or value["all_time_observations_complete"] is not False
         or value["status"] != "FAIL"
         or value["collector_exit_code"] != 2
         or value["domain_scope"] != "road_transportation_network_only"
         or value["gate_id"] != GATE_ID
         or value["research_execution_authorized"] is not False
-        or value["simulation_step_called"] is not False
+        or value["execute_move_called"] is not None
+        or value["simulation_step_called"] is not None
+        or value["time_zero_observation_status"]
+        != "UNOBSERVED_OR_INCOMPLETE"
         or type(value["retained_files"]) is not list
         or type(value["retention_failures"]) is not list
     ):
@@ -1818,6 +2298,13 @@ def collect(arguments: argparse.Namespace) -> bytes:
             timeout_seconds=timeout,
         )
         sessions: list[dict[str, Any]] = []
+        trace_execution_context = {
+            "compiled_network_sha256": compilation["compiled_network_sha256"],
+            "role_id": role_id,
+            "run_id": run_id,
+            "runtime_receipt_sha256": runtime_sha,
+            "source_commit": source_commit,
+        }
         for case_id in cases:
             started = time.monotonic_ns()
             try:
@@ -1828,6 +2315,7 @@ def collect(arguments: argparse.Namespace) -> bytes:
                     network=network,
                     sumo=arguments.sumo,
                     traci=traci,
+                    trace_execution_context=trace_execution_context,
                     timeout_seconds=timeout,
                 )
             except Exception as error:
@@ -1858,6 +2346,62 @@ def collect(arguments: argparse.Namespace) -> bytes:
                 for row in sessions
             )
         )
+        all_time_observations_complete = len(sessions) == MAX_CASES and all(
+            type(row.get("observations", {}).get(key)) is str
+            for row in sessions
+            for key in (
+                "simulation_time_before_getters_float_hex",
+                "simulation_time_after_getters_float_hex",
+            )
+        )
+        all_sessions_remained_at_time_zero = (
+            all_time_observations_complete
+            and all(
+                row.get("observations", {}).get("simulation_time_remained_zero")
+                is True
+                for row in sessions
+            )
+        )
+        if not all_time_observations_complete:
+            time_zero_observation_status = "INCOMPLETE"
+        elif all_sessions_remained_at_time_zero:
+            time_zero_observation_status = "ALL_SESSIONS_OBSERVED_ZERO"
+        else:
+            time_zero_observation_status = "NONZERO_OBSERVED"
+        native_trace_texts = [
+            text
+            for row in sessions
+            if (text := _session_native_trace_text(row)) is not None
+        ]
+        simulation_step_detected = any(
+            token in text
+            for text in native_trace_texts
+            for token in (
+                "traci.simulationStep(",
+                "traci.simulation.step(",
+            )
+        )
+        execute_move_detected = any(
+            "traci.simulation.executeMove(" in text for text in native_trace_texts
+        )
+        all_advancement_observations_complete = (
+            len(sessions) == MAX_CASES
+            and all(
+                row.get(
+                    "traci_bound_domain_native_trace_exact_allowlist_match"
+                )
+                is True
+                for row in sessions
+            )
+        )
+        if simulation_step_detected or execute_move_detected:
+            advancement_call_observation_status = "ADVANCEMENT_CALL_DETECTED"
+        elif all_advancement_observations_complete:
+            advancement_call_observation_status = (
+                "ALL_SESSIONS_OBSERVED_NO_ADVANCEMENT_CALL"
+            )
+        else:
+            advancement_call_observation_status = "INCOMPLETE"
         payload: dict[str, Any] = {
             "collector": {
                 "python": python_identity,
@@ -1907,14 +2451,33 @@ def collect(arguments: argparse.Namespace) -> bytes:
             "sessions": sessions,
             "source_commit": source_commit,
             "traffic_safety": {
-                "all_sessions_remained_at_time_zero": all(
-                    row.get("observations", {}).get("simulation_time_remained_zero") is True
-                    for row in sessions
+                "advancement_call_observation_status": (
+                    advancement_call_observation_status
                 ),
-                "execute_move_called": False,
+                "all_advancement_call_observations_complete": (
+                    all_advancement_observations_complete
+                ),
+                "all_sessions_remained_at_time_zero": (
+                    all_sessions_remained_at_time_zero
+                ),
+                "all_time_observations_complete": all_time_observations_complete,
+                "execute_move_called": (
+                    True
+                    if execute_move_detected
+                    else False
+                    if all_advancement_observations_complete
+                    else None
+                ),
                 "session_count": len(sessions),
-                "simulation_step_called": False,
+                "simulation_step_called": (
+                    True
+                    if simulation_step_detected
+                    else False
+                    if all_advancement_observations_complete
+                    else None
+                ),
                 "sumo_traffic_process_started": True,
+                "time_zero_observation_status": time_zero_observation_status,
                 "traci_imported_in_collector_process": True,
             },
         }

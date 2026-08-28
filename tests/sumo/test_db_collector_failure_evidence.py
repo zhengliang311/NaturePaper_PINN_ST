@@ -201,6 +201,12 @@ def test_failure_json_is_canonical_hashed_and_exclusive(
     receipt_sha256 = value.pop("receipt_sha256")
     assert receipt_sha256 == hashlib.sha256(_json_bytes(value)).hexdigest()
     verified = collector._verify_failure_evidence_bytes(raw)
+    assert verified["advancement_call_observation_status"] == "UNOBSERVED"
+    assert verified["all_advancement_call_observations_complete"] is False
+    assert verified["all_time_observations_complete"] is False
+    assert verified["execute_move_called"] is None
+    assert verified["simulation_step_called"] is None
+    assert verified["time_zero_observation_status"] == "UNOBSERVED_OR_INCOMPLETE"
     assert verified["failure"] == {
         "failure_message": "deliberate failure",
         "failure_type": "CollectionError",
@@ -411,6 +417,7 @@ def test_failure_candidate_whitelist_includes_trace_and_process_receipts(
     accepted = {
         "sessions/NOMINAL-26082701.process-end.json",
         "sessions/NOMINAL-26082701.process-start.json",
+        "sessions/NOMINAL-26082701.traci-getters.jsonl",
         "sessions/NOMINAL-26082701.traci.py",
         "sessions/NOMINAL-26082701.traci-connect.json",
         "sessions/NOMINAL-26082701.sumo.stderr",
@@ -428,7 +435,7 @@ def test_failure_candidate_whitelist_includes_trace_and_process_receipts(
 def test_failure_file_count_bound_covers_every_frozen_case_artifact(
     collector: ModuleType,
 ) -> None:
-    per_case_candidates = 6
+    per_case_candidates = 7
     compilation_candidates = 3
     required_capacity = (
         collector.MAX_CASES * per_case_candidates + compilation_candidates
@@ -447,7 +454,8 @@ def test_failed_session_log_observation_embeds_trace_and_process_receipts(
         "stderr": b"fatal\xff",
         "stdout": b"",
         "traci_connect": b'{"connection_succeeded":false}\n',
-        "traci_trace": b"connection.getVersion()\n",
+        "traci_bound_domain_native_trace": b"traci.simulation.getTime()\n",
+        "traci_getter_trace": b'{"phase":"INTENT"}\n',
     }
     suffixes = {
         "process_end": ".process-end.json",
@@ -455,7 +463,8 @@ def test_failed_session_log_observation_embeds_trace_and_process_receipts(
         "stderr": ".sumo.stderr",
         "stdout": ".sumo.stdout",
         "traci_connect": ".traci-connect.json",
-        "traci_trace": ".traci.py",
+        "traci_bound_domain_native_trace": ".traci.py",
+        "traci_getter_trace": ".traci-getters.jsonl",
     }
     for key, raw in payloads.items():
         (tmp_path / f"{case_id}{suffixes[key]}").write_bytes(raw)

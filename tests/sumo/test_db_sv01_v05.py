@@ -68,7 +68,149 @@ def _combined_stdout_record(
     return _text_record(combined.decode("utf-8"))
 
 
-def _session(expected: dict[str, object], *, version: str = "1.25.0") -> dict[str, object]:
+def _install_trace_evidence(
+    session: dict[str, object],
+    expected: dict[str, object],
+    *,
+    trace_execution_context: dict[str, object] | None = None,
+) -> None:
+    observations = session["observations"]
+    assert type(observations) is dict
+    vehicle_type = observations["vehicle_type"]
+    assert type(vehicle_type) is dict
+    route_readback = observations["route_readback"]
+    assert type(route_readback) is list
+    float_readback = vehicle_type["float_readback"]
+    assert type(float_readback) is list
+    results: list[object] = [
+        [observations["traci_api_version"], observations["traci_version_text"]],
+        float.fromhex(observations["simulation_time_before_getters_float_hex"]),
+        list(observations["observed_route_ids"]),
+        *(list(row["edge_ids"]) for row in route_readback),
+        list(vehicle_type["observed_type_ids"]),
+        *(float.fromhex(row["returned_float_hex"]) for row in float_readback),
+        vehicle_type["observed_vClass"],
+        list(observations["loaded_vehicle_ids"]),
+        list(observations["observed_running_vehicle_ids"]),
+        list(observations["observed_departed_vehicle_ids"]),
+        float.fromhex(observations["simulation_time_after_getters_float_hex"]),
+    ]
+    expected_calls = db._expected_getter_calls(expected)
+    assert len(results) == len(expected_calls) == 27
+    process_id = session["process_id"]
+    assert type(process_id) is str
+    if trace_execution_context is None:
+        existing_context = session.get("traci_getter_trace_execution_context")
+        if type(existing_context) is dict:
+            trace_execution_context = existing_context
+        else:
+            trace_execution_context = {
+                "compiled_network_sha256": hashlib.sha256(b"network\n").hexdigest(),
+                "role_id": db.REFERENCE_ROLE_ID,
+                "run_id": DB_RUN_ID,
+                "runtime_receipt_sha256": "9" * 64,
+                "source_commit": COMMIT,
+            }
+    context_sha256 = db._getter_trace_context_sha256(
+        execution_context=trace_execution_context,
+        expected=expected,
+        expected_calls=expected_calls,
+        process_id=process_id,
+    )
+    head_sha256 = context_sha256
+    lines: list[bytes] = []
+    for call_index, ((method, arguments), result) in enumerate(
+        zip(expected_calls, results, strict=True),
+        start=1,
+    ):
+        intent_payload = {
+            "arguments": [db._encode_getter_trace_value(value) for value in arguments],
+            "call_index": call_index,
+            "case_id": expected["case_id"],
+            "context_sha256": context_sha256,
+            "method": method,
+            "phase": "INTENT",
+            "previous_record_sha256": head_sha256,
+            "record_index": 2 * call_index - 1,
+            "schema_version": db._GETTER_TRACE_SCHEMA_VERSION,
+        }
+        intent_sha256 = hashlib.sha256(db._canonical_json(intent_payload)).hexdigest()
+        lines.append(
+            db._canonical_json(
+                {**intent_payload, "record_sha256": intent_sha256}
+            )
+        )
+        receipt_payload = {
+            "call_index": call_index,
+            "case_id": expected["case_id"],
+            "context_sha256": context_sha256,
+            "intent_record_sha256": intent_sha256,
+            "method": method,
+            "outcome": "RETURN",
+            "phase": "RECEIPT",
+            "previous_record_sha256": intent_sha256,
+            "record_index": 2 * call_index,
+            "result": db._encode_getter_trace_value(result),
+            "schema_version": db._GETTER_TRACE_SCHEMA_VERSION,
+        }
+        head_sha256 = hashlib.sha256(db._canonical_json(receipt_payload)).hexdigest()
+        lines.append(
+            db._canonical_json(
+                {**receipt_payload, "record_sha256": head_sha256}
+            )
+        )
+    trace_raw = b"".join(lines)
+    session.update(
+        {
+            "traci_bound_domain_native_trace": _text_record(
+                db._expected_native_trace(expected)
+            ),
+            "traci_bound_domain_native_trace_exact_allowlist_match": True,
+            "traci_getter_call_count": len(expected_calls),
+            "traci_getter_record_count": len(lines),
+            "traci_getter_trace": _text_record(trace_raw.decode("utf-8")),
+            "traci_getter_trace_context_sha256": context_sha256,
+            "traci_getter_trace_execution_context": trace_execution_context,
+            "traci_getter_trace_exact_allowlist_match": True,
+            "traci_getter_trace_head_sha256": head_sha256,
+        }
+    )
+
+
+def _rechain_getter_trace(
+    session: dict[str, object],
+    records: list[dict[str, object]],
+) -> None:
+    head = session["traci_getter_trace_context_sha256"]
+    assert type(head) is str
+    rebuilt: list[bytes] = []
+    for index in range(0, len(records), 2):
+        intent = records[index]
+        receipt = records[index + 1]
+        intent["previous_record_sha256"] = head
+        intent_payload = dict(intent)
+        intent_payload.pop("record_sha256", None)
+        intent_sha = hashlib.sha256(db._canonical_json(intent_payload)).hexdigest()
+        intent["record_sha256"] = intent_sha
+        rebuilt.append(db._canonical_json(intent))
+        receipt["intent_record_sha256"] = intent_sha
+        receipt["previous_record_sha256"] = intent_sha
+        receipt_payload = dict(receipt)
+        receipt_payload.pop("record_sha256", None)
+        head = hashlib.sha256(db._canonical_json(receipt_payload)).hexdigest()
+        receipt["record_sha256"] = head
+        rebuilt.append(db._canonical_json(receipt))
+    trace_raw = b"".join(rebuilt)
+    session["traci_getter_trace"] = _text_record(trace_raw.decode("utf-8"))
+    session["traci_getter_trace_head_sha256"] = head
+
+
+def _session(
+    expected: dict[str, object],
+    *,
+    trace_execution_context: dict[str, object] | None = None,
+    version: str = "1.25.0",
+) -> dict[str, object]:
     vehicle_type = expected["vehicle_type"]
     assert type(vehicle_type) is dict
     route_records = expected["route_records"]
@@ -91,7 +233,7 @@ def _session(expected: dict[str, object], *, version: str = "1.25.0") -> dict[st
     assert type(case_id) is str
     vehicle_ids = expected["vehicle_ids"]
     assert type(vehicle_ids) is list
-    return {
+    session: dict[str, object] = {
         "case_id": case_id,
         "close_error_type": None,
         "collector_elapsed_monotonic_ns": 1,
@@ -142,9 +284,13 @@ def _session(expected: dict[str, object], *, version: str = "1.25.0") -> dict[st
         "stderr": _text_record(""),
         "stderr_exactly_empty": True,
         "stdout": _combined_stdout_record(),
-        "traci_trace": _text_record("traci.getVersion()\n"),
-        "traci_trace_has_no_step_or_move_call": True,
     }
+    _install_trace_evidence(
+        session,
+        expected,
+        trace_execution_context=trace_execution_context,
+    )
+    return session
 
 
 def _fixture(monkeypatch: pytest.MonkeyPatch) -> db.DBSV01Fixture:
@@ -270,14 +416,32 @@ def _receipt(
             "sumo": sumo,
         },
         "schema_version": db.RECEIPT_SCHEMA_VERSION,
-        "sessions": [_session(row) for row in manifest["cases"]],
+        "sessions": [
+            _session(
+                row,
+                trace_execution_context={
+                    "compiled_network_sha256": hashlib.sha256(b"network\n").hexdigest(),
+                    "role_id": db.REFERENCE_ROLE_ID,
+                    "run_id": DB_RUN_ID,
+                    "runtime_receipt_sha256": hashlib.sha256(runtime_raw).hexdigest(),
+                    "source_commit": COMMIT,
+                },
+            )
+            for row in manifest["cases"]
+        ],
         "source_commit": COMMIT,
         "traffic_safety": {
+            "advancement_call_observation_status": (
+                "ALL_SESSIONS_OBSERVED_NO_ADVANCEMENT_CALL"
+            ),
+            "all_advancement_call_observations_complete": True,
             "all_sessions_remained_at_time_zero": True,
+            "all_time_observations_complete": True,
             "execute_move_called": False,
             "session_count": 12,
             "simulation_step_called": False,
             "sumo_traffic_process_started": True,
+            "time_zero_observation_status": "ALL_SESSIONS_OBSERVED_ZERO",
             "traci_imported_in_collector_process": True,
         },
     }
@@ -320,14 +484,66 @@ def test_sources_have_no_traffic_step_call_and_source_only_scope_is_exact() -> N
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
     }
     assert "simulationStep" not in called_attributes
+    assert "step" not in called_attributes
     assert "executeMove" not in called_attributes
+    assert "_sendCmd" not in called_attributes
+    assert "load" not in called_attributes
+    assert "setOrder" not in called_attributes
+    connect_calls = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "connect"
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "traci"
+    ]
+    assert len(connect_calls) == 1
+    connect_keywords = {item.arg: item.value for item in connect_calls[0].keywords}
+    assert "traceFile" not in connect_keywords
+    assert "traceGetters" not in connect_keywords
+    assert isinstance(connect_keywords["label"], ast.Constant)
+    assert connect_keywords["label"].value is None
+    native_trace_calls = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "startTracing"
+    ]
+    assert len(native_trace_calls) == 1
+    assert ast.unparse(native_trace_calls[0].func.value) == "connection"
+    assert [ast.unparse(value) for value in native_trace_calls[0].args] == [
+        "str(native_trace_path)",
+        "True",
+        "bound_domains",
+    ]
+    bound_domain_assignments = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id == "bound_domains"
+            for target in node.targets
+        )
+    ]
+    assert len(bound_domain_assignments) == 1
+    assert isinstance(bound_domain_assignments[0].value, ast.Tuple)
+    assert [
+        ast.unparse(value) for value in bound_domain_assignments[0].value.elts
+    ] == [
+        "connection.simulation",
+        "connection.route",
+        "connection.vehicletype",
+        "connection.vehicle",
+    ]
+    assert "DOMAINS" not in COLLECTOR_PATH.read_text(encoding="utf-8")
 
 
 def test_getter_receipt_includes_decimal_and_matches_contract_order() -> None:
     collector = runpy.run_path(str(COLLECTOR_PATH))
     row = collector["_getter_observation"](
-        lambda _type_id: 1.5,
-        "passenger_v1",
+        1.5,
         "1.5",
         field="length",
     )
@@ -341,6 +557,313 @@ def test_getter_receipt_includes_decimal_and_matches_contract_order() -> None:
     assert [field for field, _source, _getter in collector["_VTYPE_FLOAT_GETTERS"]] == [
         field for field, _source in db._FLOAT_FIELDS
     ]
+
+
+def test_native_bound_domain_trace_rejects_all_three_advancement_paths() -> None:
+    expected, _route_raw = db._case_record("NOMINAL", 26082701)
+    valid = _session(expected)
+    native = db._expected_native_trace(expected)
+    assert len(native.splitlines()) == 27
+    for injected in (
+        "traci.simulationStep()\n",
+        "traci.simulation.step()\n",
+        "traci.simulation.executeMove()\n",
+    ):
+        mutation = copy.deepcopy(valid)
+        mutation["traci_bound_domain_native_trace"] = _text_record(
+            injected + native
+        )
+        with pytest.raises(db.DBSV01Error, match="native trace"):
+            db._verify_session(
+                mutation,
+                expected,
+                expected_sumo_version="1.25.0",
+            )
+
+
+def test_getter_trace_rejects_chain_context_canonicality_and_result_attacks() -> None:
+    expected, _route_raw = db._case_record("NOMINAL", 26082701)
+    valid = _session(expected)
+    trace_record = valid["traci_getter_trace"]
+    assert type(trace_record) is dict and type(trace_record["text"]) is str
+    raw = trace_record["text"].encode("utf-8")
+    lines = raw.splitlines(keepends=True)
+    assert len(lines) == 54
+
+    mutations: list[dict[str, object]] = []
+    byte_tamper = copy.deepcopy(valid)
+    tampered_raw = raw.replace(b"connection.getVersion", b"connection.getVersioN", 1)
+    byte_tamper["traci_getter_trace"] = _text_record(tampered_raw.decode("utf-8"))
+    mutations.append(byte_tamper)
+
+    reordered = copy.deepcopy(valid)
+    reordered_lines = list(lines)
+    reordered_lines[0], reordered_lines[1] = reordered_lines[1], reordered_lines[0]
+    reordered["traci_getter_trace"] = _text_record(
+        b"".join(reordered_lines).decode("utf-8")
+    )
+    mutations.append(reordered)
+
+    noncanonical = copy.deepcopy(valid)
+    noncanonical_first = (
+        json.dumps(json.loads(lines[0]), sort_keys=True) + "\n"
+    ).encode("utf-8")
+    noncanonical["traci_getter_trace"] = _text_record(
+        (noncanonical_first + b"".join(lines[1:])).decode("utf-8")
+    )
+    mutations.append(noncanonical)
+
+    other_expected, _other_route = db._case_record("NOMINAL", 26082702)
+    other = _session(other_expected)
+    cross_case = copy.deepcopy(valid)
+    for key in (
+        "traci_getter_call_count",
+        "traci_getter_record_count",
+        "traci_getter_trace",
+        "traci_getter_trace_context_sha256",
+        "traci_getter_trace_exact_allowlist_match",
+        "traci_getter_trace_head_sha256",
+    ):
+        cross_case[key] = copy.deepcopy(other[key])
+    mutations.append(cross_case)
+
+    wrong_head = copy.deepcopy(valid)
+    wrong_head["traci_getter_trace_head_sha256"] = "f" * 64
+    mutations.append(wrong_head)
+
+    for mutation in mutations:
+        with pytest.raises(db.DBSV01Error):
+            db._verify_session(
+                mutation,
+                expected,
+                expected_sumo_version="1.25.0",
+            )
+
+    forged_result = copy.deepcopy(valid)
+    records = [json.loads(line) for line in lines]
+    final_time_receipt = records[-1]
+    final_time_receipt["result"] = {"kind": "binary64", "value": "0x1.0000000000000p+0"}
+    _rechain_getter_trace(forged_result, records)
+    with pytest.raises(db.DBSV01Error, match="traced time"):
+        db._verify_session(
+            forged_result,
+            expected,
+            expected_sumo_version="1.25.0",
+        )
+
+    for field, replacement in (
+        ("method", "route.getIDLisT"),
+        (
+            "arguments",
+            [{"kind": "string", "value": "FORGED_ROUTE"}],
+        ),
+    ):
+        forged_call = copy.deepcopy(valid)
+        forged_records = [json.loads(line) for line in lines]
+        call_pair_index = 2 if field == "method" else 3
+        forged_records[2 * call_pair_index][field] = replacement
+        if field == "method":
+            forged_records[2 * call_pair_index + 1][field] = replacement
+        _rechain_getter_trace(forged_call, forged_records)
+        with pytest.raises(db.DBSV01Error, match=r"TraCI getter (call|trace)"):
+            db._verify_session(
+                forged_call,
+                expected,
+                expected_sumo_version="1.25.0",
+            )
+
+
+def test_getter_trace_fsyncs_each_record_and_fails_before_unlogged_call(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+    trace_class = collector["_GetterTrace"]
+    os_module = collector["os"]
+    real_fsync = os_module.fsync
+    fsync_calls: list[int] = []
+
+    def observed_fsync(descriptor: int) -> None:
+        fsync_calls.append(descriptor)
+        real_fsync(descriptor)
+
+    monkeypatch.setattr(os_module, "fsync", observed_fsync)
+    trace = trace_class(
+        tmp_path / "success.jsonl",
+        case_id="NOMINAL-26082701",
+        context_sha256="a" * 64,
+        expected_calls=(("connection.getVersion", ()),),
+    )
+    constructor_fsync_count = len(fsync_calls)
+    assert trace.call("connection.getVersion", lambda: (21, "SUMO 1.25.0")) == (
+        21,
+        "SUMO 1.25.0",
+    )
+    assert len(fsync_calls) == constructor_fsync_count + 2
+    trace.close()
+    assert len(fsync_calls) == constructor_fsync_count + 3
+    records = (tmp_path / "success.jsonl").read_bytes().splitlines()
+    assert [json.loads(record)["phase"] for record in records] == [
+        "INTENT",
+        "RECEIPT",
+    ]
+
+    callable_count = 0
+
+    def forbidden_callable() -> tuple[int, str]:
+        nonlocal callable_count
+        callable_count += 1
+        return (21, "SUMO 1.25.0")
+
+    failed_trace = trace_class(
+        tmp_path / "fsync-failure.jsonl",
+        case_id="NOMINAL-26082701",
+        context_sha256="b" * 64,
+        expected_calls=(("connection.getVersion", ()),),
+    )
+
+    def failed_fsync(_descriptor: int) -> None:
+        raise OSError("deliberate fsync failure")
+
+    monkeypatch.setattr(os_module, "fsync", failed_fsync)
+    with pytest.raises(OSError, match="fsync failure"):
+        failed_trace.call("connection.getVersion", forbidden_callable)
+    assert callable_count == 0
+    monkeypatch.setattr(os_module, "fsync", real_fsync)
+    failed_trace.close()
+
+    callable_count = 0
+    receipt_failed_trace = trace_class(
+        tmp_path / "receipt-fsync-failure.jsonl",
+        case_id="NOMINAL-26082701",
+        context_sha256="d" * 64,
+        expected_calls=(("connection.getVersion", ()),),
+    )
+    fsync_index = 0
+
+    def fail_receipt_fsync(descriptor: int) -> None:
+        nonlocal fsync_index
+        fsync_index += 1
+        if fsync_index == 2:
+            raise OSError("deliberate receipt fsync failure")
+        real_fsync(descriptor)
+
+    monkeypatch.setattr(os_module, "fsync", fail_receipt_fsync)
+    with pytest.raises(OSError, match="receipt fsync failure"):
+        receipt_failed_trace.call("connection.getVersion", forbidden_callable)
+    assert callable_count == 1
+    monkeypatch.setattr(os_module, "fsync", real_fsync)
+    receipt_failed_trace.close()
+
+    original_error_trace = trace_class(
+        tmp_path / "error-receipt-fsync-failure.jsonl",
+        case_id="NOMINAL-26082701",
+        context_sha256="e" * 64,
+        expected_calls=(("connection.getVersion", ()),),
+    )
+    fsync_index = 0
+
+    def fail_error_receipt_fsync(descriptor: int) -> None:
+        nonlocal fsync_index
+        fsync_index += 1
+        if fsync_index == 2:
+            raise OSError("deliberate error-receipt fsync failure")
+        real_fsync(descriptor)
+
+    def original_getter_error() -> object:
+        raise ValueError("original getter failure")
+
+    monkeypatch.setattr(os_module, "fsync", fail_error_receipt_fsync)
+    with pytest.raises(ValueError, match="original getter failure") as raised:
+        original_error_trace.call("connection.getVersion", original_getter_error)
+    assert any("persistence also failed" in note for note in raised.value.__notes__)
+    with pytest.raises(collector["CollectionError"], match="failed terminal state"):
+        original_error_trace.call("connection.getVersion", forbidden_callable)
+    assert callable_count == 1
+    monkeypatch.setattr(os_module, "fsync", real_fsync)
+    original_error_trace.close()
+
+
+def test_getter_trace_persists_bounded_utf8_error_receipt(tmp_path: Path) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+    trace = collector["_GetterTrace"](
+        tmp_path / "error.jsonl",
+        case_id="NOMINAL-26082701",
+        context_sha256="c" * 64,
+        expected_calls=(("connection.getVersion", ()),),
+    )
+
+    def fail() -> object:
+        raise ValueError("界" * 300)
+
+    with pytest.raises(ValueError):
+        trace.call("connection.getVersion", fail)
+    trace.close()
+    records = [json.loads(line) for line in (tmp_path / "error.jsonl").read_bytes().splitlines()]
+    assert len(records) == 2
+    receipt = records[1]
+    assert receipt["outcome"] == "ERROR"
+    assert len(receipt["error_message"].encode("utf-8")) <= 512
+    assert receipt["previous_record_sha256"] == records[0]["record_sha256"]
+
+
+def test_getter_trace_fsyncs_new_linux_directory_entry(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+    os_module = collector["os"]
+    sys_module = collector["sys"]
+    original_platform = sys_module.platform
+    opened: list[tuple[object, int]] = []
+    fsynced: list[int] = []
+    closed: list[int] = []
+
+    def fake_open(path: object, flags: int) -> int:
+        opened.append((path, flags))
+        return 771
+
+    monkeypatch.setattr(sys_module, "platform", "linux")
+    monkeypatch.setattr(os_module, "open", fake_open)
+    monkeypatch.setattr(os_module, "fsync", fsynced.append)
+    monkeypatch.setattr(os_module, "close", closed.append)
+    trace = collector["_GetterTrace"](
+        tmp_path / "directory-bound.jsonl",
+        case_id="NOMINAL-26082701",
+        context_sha256="f" * 64,
+        expected_calls=(("connection.getVersion", ()),),
+    )
+    assert opened and opened[0][0] == tmp_path
+    assert fsynced == [771]
+    assert closed == [771]
+
+    monkeypatch.setattr(sys_module, "platform", original_platform)
+    monkeypatch.undo()
+    trace.close()
+
+
+def test_session_cleanup_attempts_connection_after_getter_trace_close_failure() -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+
+    class BrokenTrace:
+        def close(self) -> None:
+            raise OSError("trace fsync failed")
+
+    class ObservedConnection:
+        called = False
+
+        def close(self, *, wait: bool) -> None:
+            assert wait is True
+            self.called = True
+
+    connection = ObservedConnection()
+    connection_error, trace_error = collector["_close_session_traces"](
+        BrokenTrace(),
+        connection,
+    )
+    assert connection.called is True
+    assert connection_error is None
+    assert type(trace_error) is OSError
 
 
 @pytest.mark.parametrize(
@@ -453,6 +976,7 @@ def test_vehicle_type_expected_id_count_is_recomputed_and_default_is_allowed() -
     without_default["observations"]["vehicle_type"]["observed_type_ids"] = [
         expected_type_id
     ]
+    _install_trace_evidence(without_default, expected)
     db._verify_session(
         without_default,
         expected,
@@ -463,6 +987,7 @@ def test_vehicle_type_expected_id_count_is_recomputed_and_default_is_allowed() -
     with_unique_default["observations"]["vehicle_type"]["observed_type_ids"] = sorted(
         ["DEFAULT_VEHTYPE", expected_type_id]
     )
+    _install_trace_evidence(with_unique_default, expected)
     db._verify_session(
         with_unique_default,
         expected,
@@ -802,9 +1327,38 @@ def test_full_verifier_passes_valid_2x12_role_shape_and_rejects_mutations(
     netconvert_option = copy.deepcopy(payload)
     netconvert_option["netconvert"]["arguments"][-1] = "never"
     mutations.append(netconvert_option)
+    cross_role_trace = copy.deepcopy(payload)
+    cross_role_session = cross_role_trace["sessions"][0]
+    fixture_manifest = json.loads(fixture.files["fixture_manifest.json"])
+    _install_trace_evidence(
+        cross_role_session,
+        fixture_manifest["cases"][0],
+        trace_execution_context={
+            "compiled_network_sha256": hashlib.sha256(b"network\n").hexdigest(),
+            "role_id": db.COMPATIBILITY_ROLE_ID,
+            "run_id": DB_RUN_ID,
+            "runtime_receipt_sha256": hashlib.sha256(runtime_raw).hexdigest(),
+            "source_commit": COMMIT,
+        },
+    )
+    mutations.append(cross_role_trace)
+    cross_run_trace = copy.deepcopy(payload)
+    cross_run_session = cross_run_trace["sessions"][0]
+    _install_trace_evidence(
+        cross_run_session,
+        fixture_manifest["cases"][0],
+        trace_execution_context={
+            "compiled_network_sha256": hashlib.sha256(b"network\n").hexdigest(),
+            "role_id": db.REFERENCE_ROLE_ID,
+            "run_id": "dbsv01-replayed-run",
+            "runtime_receipt_sha256": hashlib.sha256(runtime_raw).hexdigest(),
+            "source_commit": COMMIT,
+        },
+    )
+    mutations.append(cross_run_trace)
     stepped_trace = copy.deepcopy(payload)
-    stepped_trace["sessions"][0]["traci_trace"] = _text_record(
-        "traci.simulationStep()\n"
+    stepped_trace["sessions"][0]["traci_bound_domain_native_trace"] = _text_record(
+        "traci.simulation.step()\n"
     )
     mutations.append(stepped_trace)
     nonempty_stderr = copy.deepcopy(payload)
