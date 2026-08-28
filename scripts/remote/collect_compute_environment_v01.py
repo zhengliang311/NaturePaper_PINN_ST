@@ -190,6 +190,12 @@ def _process_affinity() -> dict[str, Any]:
             affinity = sorted(os.sched_getaffinity(0))
         except OSError:
             affinity = None
+    # A single GetProcessAffinityMask ULONG_PTR has no processor-group
+    # identifier.  On Windows hosts with more than 64 logical processors it
+    # cannot represent the host-wide affinity set, so fail closed until a
+    # group-aware collector records process/thread group affinity and CPU Sets.
+    if affinity is None and sys.platform == "win32" and (os.cpu_count() or 0) > 64:
+        return {"logical_cpu_ids": None, "probe_ok": False}
     if affinity is None and sys.platform == "win32":
         try:
             import ctypes

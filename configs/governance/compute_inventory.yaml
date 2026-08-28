@@ -20,6 +20,19 @@ formal_admission_policy:
   pre_and_post_environment_receipts_required: true
   raw_result_manifest_replay_required: true
   complete_software_runtime_semantic_closure_required: true
+  multi_axis_factor_classification_required: true
+  physical_hardware_driver_and_software_fingerprints_must_be_separate: true
+  physical_instance_runtime_equivalence_and_allocation_fingerprints_must_be_separate: true
+  cross_machine_claim_requires_distinct_physical_instance_fingerprints: true
+  r2_scientific_workload_bytes_must_be_identical_across_contrast_members: true
+  comparison_contrast_type_must_be_preregistered_and_identity_verified: true
+  same_host_sumo_version_contrast_requires_dedicated_contract: true
+  windows_hosts_require_windows_specific_lock_or_verified_linux_virtualization_closure: true
+  scientific_independence_requires_sampling_hierarchy_not_distinct_hashes_only: true
+  algorithmic_seed_axis_must_be_crossed_with_scientific_units: true
+  fixed_work_count_requires_workload_specific_raw_log_replay: true
+  semantic_result_payload_manifest_required: true
+  execution_order_blocking_or_randomization_receipt_required: true
   current_formal_admission: false
   pooling_across_nonidentical_runtime_identities: "FORBIDDEN"
   cross_machine_role: "ENGINEERING_ROBUSTNESS_CHECK_NOT_SCIENTIFIC_REPLICATION"
@@ -112,21 +125,53 @@ resources:
       - "COMPLETE_RUNTIME_SEMANTIC_CLOSURE_NOT_YET_ADMITTED"
   - alias: "traffic_cpu1"
     resource_class: "CPU_HOST"
-    collection_status: "MISSING_FROZEN_PRIVATE_TRANSPORT_POLICY"
-    authentication_observed: false
+    collection_status: "READ_ONLY_DIAGNOSTIC_OBSERVED_WITHOUT_FROZEN_CPU_TRANSPORT_POLICY"
+    authentication_observed: true
     formal_admission: false
-    hardware_observation: null
+    hardware_observation:
+      operating_system: "Windows 10 Pro for Workstations 22H2 build 19045.7548"
+      cpu_model: "AMD EPYC 7T83 64-Core Processor"
+      logical_cpu_count: 256
+      gpu_model: "NVIDIA T1000"
+      gpu_count: 1
+      gpu_memory_mib: 4096
+      nvidia_driver: "553.35"
+      physical_memory: "UNOBSERVED_DUE_TO_CIM_ACCESS_BOUNDARY"
+    selected_diagnostic_runtime:
+      python: "UNAVAILABLE_ON_PATH"
+      sumo: "UNAVAILABLE_ON_PATH"
     blockers:
-      - "NO_CURRENT_READ_ONLY_ENVIRONMENT_RECEIPT"
+      - "NO_FROZEN_CPU1_PRIVATE_TRANSPORT_POLICY"
+      - "PYTHON_UNAVAILABLE_ON_PATH"
+      - "SUMO_UNAVAILABLE_ON_PATH"
+      - "WINDOWS_PROCESSOR_GROUP_AFFINITY_CLOSURE_UNIMPLEMENTED"
+      - "WINDOWS_NUMA_TOPOLOGY_CLOSURE_UNIMPLEMENTED"
+      - "COMPLETE_RUNTIME_RECEIPT_UNOBSERVED"
       - "NO_FORMAL_ADMISSION_EVIDENCE"
   - alias: "traffic_cpu2"
     resource_class: "CPU_HOST"
-    collection_status: "MISSING_FROZEN_PRIVATE_TRANSPORT_POLICY"
-    authentication_observed: false
+    collection_status: "READ_ONLY_DIAGNOSTIC_OBSERVED_WITHOUT_FROZEN_CPU_TRANSPORT_POLICY"
+    authentication_observed: true
     formal_admission: false
-    hardware_observation: null
+    hardware_observation:
+      operating_system: "Windows 10 Pro for Workstations 22H2 build 19045.6466"
+      cpu_model: "AMD EPYC 7T83 64-Core Processor"
+      logical_cpu_count: 128
+      gpu_model: "NVIDIA T1000"
+      gpu_count: 1
+      gpu_memory_mib: 4096
+      nvidia_driver: "595.95"
+      physical_memory: "UNOBSERVED_DUE_TO_CIM_ACCESS_BOUNDARY"
+    selected_diagnostic_runtime:
+      python: "3.12.7"
+      sumo: "UNAVAILABLE_ON_PATH"
     blockers:
-      - "NO_CURRENT_READ_ONLY_ENVIRONMENT_RECEIPT"
+      - "NO_FROZEN_CPU2_PRIVATE_TRANSPORT_POLICY"
+      - "PYTHON_OUTSIDE_CANDIDATE_EXACT_INTERPRETER_VERSION"
+      - "SUMO_UNAVAILABLE_ON_PATH"
+      - "WINDOWS_PROCESSOR_GROUP_AFFINITY_CLOSURE_UNIMPLEMENTED"
+      - "WINDOWS_NUMA_TOPOLOGY_CLOSURE_UNIMPLEMENTED"
+      - "COMPLETE_RUNTIME_RECEIPT_UNOBSERVED"
       - "NO_FORMAL_ADMISSION_EVIDENCE"
   - alias: "hpc_cpu_nodes_001_006"
     resource_class: "SCHEDULER_MANAGED_CPU_NODES_VIA_PRIVATE_JUMP_HOST"
@@ -159,4 +204,11 @@ required_before_any_formal_result:
   - "Bind the clean Git object, raw workload specification, raw scientific inputs, method bytes, and raw result artifacts."
   - "Verify selected CPU affinity, thread controls, GPU device identity, dynamic libraries, numerical modes, and process environment."
   - "Run within-machine repeatability and cross-machine candidate-versus-strongest-baseline sensitivity checks under the preregistered fixed-work design."
+  - "Replace the current priority-label runtime classifier with a multi-axis classifier that cannot rename joint hardware, driver, operating-system, and software changes as a single-factor effect."
+  - "Separate hashed physical-instance identity, numerical runtime-equivalence identity, and scheduler allocation/selected-device identity; reject a cross-machine label unless the physical instances are distinct."
+  - "Bind every R2 contrast to identical canonical scientific-workload bytes; keep launcher placement separate and verify the preregistered contrast type against host/runtime/allocation identities."
+  - "Bind the scientific sampling frame and city/event/parent-cluster/intervention hierarchy; distinct identifiers and hashes alone do not establish independent scientific units."
+  - "Cross algorithmic seeds with scientific units, replay fixed-work counts and semantic result payloads from raw workload logs, and freeze blocked/randomized candidate-baseline execution order."
+  - "Use a dedicated same-host SUMO-version contrast contract when comparing 1.18 and 1.25; the current formal runtime contract admits only 1.25."
+  - "For CPU1/CPU2, either create a Windows-specific runtime lock and group-aware collector, verify a complete Linux VM/WSL/container boundary, or exclude those hosts from scientific result generation."
   - "Exclude every result generated before admission or with a mismatched stable runtime identity from formal analysis."

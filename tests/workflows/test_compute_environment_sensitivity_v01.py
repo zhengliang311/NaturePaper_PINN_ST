@@ -631,6 +631,19 @@ def test_r0_bitwise_mode_checks_artifacts_not_pinn_weights() -> None:
     assert any(reason.startswith("R0_ARTIFACT_MISMATCH") for reason in report["reason_codes"])
 
 
+def test_windows_affinity_fails_closed_above_one_processor_group(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delattr(collector.os, "sched_getaffinity", raising=False)
+    monkeypatch.setattr(collector.sys, "platform", "win32")
+    monkeypatch.setattr(collector.os, "cpu_count", lambda: 128)
+
+    assert collector._process_affinity() == {
+        "logical_cpu_ids": None,
+        "probe_ok": False,
+    }
+
+
 def test_tolerances_must_be_prespecified_and_decimal_json_floats_are_rejected() -> None:
     runtime, runtime_raw, sensitivity, sensitivity_raw = _contracts()
     environments = {

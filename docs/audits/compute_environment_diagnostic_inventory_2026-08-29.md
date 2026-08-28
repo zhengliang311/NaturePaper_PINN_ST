@@ -69,9 +69,38 @@ version as `2` by matching the licence text `Version 2`. This was a parser
 defect, not evidence that a different SUMO executable ran. The revised parser
 binds the exact version header and the complete version-output digest.
 
-CPU1 and CPU2 were not included in this inventory because no frozen private
-transport policy for those aliases was available in this collection. Their
-absence is recorded as missing evidence, not inferred compatibility.
+### CPU-host diagnostic addendum
+
+A later public-key-authenticated read-only query reached CPU1 and CPU2, without
+a frozen CPU-specific transport policy and without starting SUMO. Registry and
+`nvidia-smi` readback produced the following sanitized observations; CIM-based
+physical-memory fields remained unavailable under the research account.
+
+| Field | CPU1 | CPU2 |
+|---|---|---|
+| Operating system | Windows 10 Pro for Workstations 22H2, build 19045.7548 | Windows 10 Pro for Workstations 22H2, build 19045.6466 |
+| CPU | AMD EPYC 7T83, 256 logical processors exposed | AMD EPYC 7T83, 128 logical processors exposed |
+| GPU | NVIDIA T1000, 4,096 MiB | NVIDIA T1000, 4,096 MiB |
+| NVIDIA driver | 553.35 | 595.95 |
+| Python on `PATH` | unavailable | 3.12.7 |
+| SUMO on `PATH` | unavailable | unavailable |
+
+These CPU hosts are materially different execution environments despite the
+same CPU and GPU product names. The exposed logical-processor counts, Windows
+servicing revisions, NVIDIA drivers, and available Python runtime differ.
+Neither host is admitted, and the read-only query is not a PRE/workload/POST
+receipt or proof of exclusive resources.
+
+Both hosts also exceed one 64-processor Windows processor group. The current
+Windows fallback collector uses one `GetProcessAffinityMask` bit mask and does
+not record processor-group identifiers, per-group active counts, thread group
+affinities/CPU Sets, or group-aware NUMA/core topology. A reported `0..63`
+mask would therefore describe at most one group rather than the host-wide CPU
+set; under the documented cross-group condition the API can also return zero
+masks. CPU1 and CPU2 remain blocked until a group-aware Windows collector and
+verifier are implemented. Official API boundaries are documented for
+[`GetProcessAffinityMask`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getprocessaffinitymask)
+and [Windows processor groups](https://learn.microsoft.com/en-us/windows/win32/procthread/processor-groups).
 
 ## Why machine configuration can affect results
 
@@ -90,6 +119,13 @@ paired inputs, paired seeds, and the same execution environment. Wall-clock
 performance is reported separately and requires exclusive-resource and raw
 load/clock/power evidence.
 
+This is also the explicit boundary in the documentation for the locked
+PyTorch 2.6 line: identical seeds do not guarantee reproducibility across
+platforms or between CPU and GPU, and cuDNN benchmarking noise can select a
+different algorithm even on repeated executions of one machine. Deterministic
+algorithm settings reduce known nondeterminism but do not turn a changed
+platform or runtime into an identical environment.
+
 ## Required comparison design
 
 - **Within-machine repeatability:** rerun identical candidate and baseline
@@ -98,6 +134,86 @@ load/clock/power evidence.
 - **Cross-machine sensitivity:** replay the complete candidate/baseline matrix
   on a second admitted machine. Every stable identity difference must be
   classified before comparing outcomes.
+- **Factor isolation:** a comparison that changes both machine and software
+  runtime estimates only their joint sensitivity. It must not be labelled a
+  hardware effect, driver effect, or SUMO-version effect. Isolating one factor
+  requires holding every other recorded factor byte-identical or using an
+  explicitly designed factorial comparison.
+- **Current classifier limitation:** the diagnostic v0.2 result-sensitivity
+  implementation uses a priority-ordered single label. A joint software and
+  hardware change can therefore receive the software label, while a driver
+  change is currently embedded in the GPU-identity digest and can receive the
+  hardware label. This is a known classification defect, not an admissible
+  causal interpretation. Formal execution remains blocked until a multi-axis
+  revision separates physical hardware, firmware/driver, operating system,
+  interpreter/SUMO, scientific libraries, and numerical-policy changes and
+  reserves single-factor labels for exactly one changed axis.
+- **Instance versus equivalence:** the current stable identity also mixes
+  physical-instance fields with numerical-equivalence fields. GPU UUID and PCI
+  location make two distinct devices unequal even when their numerical
+  hardware class and complete software runtime match, whereas a CPU-only
+  record has no equally strong physical-instance field. The present R2 path
+  also does not independently require distinct hashed host instances, so two
+  environment labels on one machine are not sufficient evidence of a
+  cross-machine comparison. A successor must keep three separate digests:
+  hashed physical instance, numerical runtime equivalence, and scheduler
+  allocation/CPU-set/selected-device identity. Cross-machine replay requires
+  distinct physical-instance digests; equivalent-runtime replay requires
+  equal numerical-equivalence digests; within-run pairing requires the exact
+  frozen allocation digest.
+- **Workload and contrast identity:** diagnostic v0.2 binds one workload hash
+  per environment but does not require the two members of an R2 contrast to
+  consume identical scientific-workload bytes. It also does not verify that
+  two lexically different environment identifiers are distinct physical
+  hosts, or that their run/process/allocation identities are appropriately
+  related. A successor must split the canonical scientific workload from
+  launcher placement, require the former to be byte-identical across every R2
+  contrast, and preregister one verified contrast type: same-host repeat,
+  same-host SUMO-version contrast, cross-host common-runtime replay, or
+  explicitly multi-axis robustness. Different scientific workloads cannot be
+  interpreted as machine sensitivity.
+- **SUMO-specific decomposition:** replaying SUMO 1.25 on both GPU hosts can
+  remove the SUMO-version contrast, while replaying SUMO 1.18 and 1.25 on one
+  host can estimate a within-host version sensitivity. The first contrast is
+  still not a pure hardware effect until the Python/TraCI client, OS/runtime
+  libraries, options, inputs, and process controls are also identical.
+  The present formal compute-runtime contract accepts SUMO 1.25 only, so a
+  same-host 1.18-versus-1.25 comparison needs a dedicated version-contrast
+  contract and cannot import the existing diagnostic 1.18 role as formal R2
+  evidence.
+- **Scientific units and seeds:** distinct case identifiers and distinct input
+  hashes are integrity checks, not proof that cities, events, or parent
+  clusters are independent. The current `independent_scientific_unit_count`
+  name therefore overstates its evidence and must become a declared-distinct
+  count until the sampling frame, city/event hierarchy, parent clusters, and
+  intervention assignment unit are bound. Repeating one seed measures
+  same-initialization drift; it does not measure PINN variability across
+  initializations. The next design must cross an algorithmic-seed axis with
+  scientific units without treating seeds as scientific replicates.
+- **Semantic execution evidence:** the present normalized result hash does not
+  by itself bind the complete SUMO trajectory/event trace or PINN
+  initialization, data order, prediction, loss trajectory, and checkpoint.
+  Likewise, a self-reported epoch/optimizer/simulation-step count is not raw
+  proof of fixed work. Workload-specific verifiers must replay semantic
+  payload manifests and work counts from raw execution logs.
+- **Runtime and performance closure:** formal GPU receipts still need loaded
+  CUDA, cuDNN, cuBLAS, NCCL and driver-library byte identities; loader, glibc,
+  libstdc++, complete import/search paths; PyTorch inter/intra-op threads,
+  dtype/compile/determinism modes; and RNG/initial-checkpoint bindings.
+  Wall-clock claims additionally require scheduler exclusivity, selected
+  device/CPU-set and sampler provenance, bounded sampling gaps, and more than
+  a three-point envelope. Candidate/baseline order must be blocked and
+  alternated or randomized with a retained order receipt to avoid thermal,
+  time-of-day, and shared-load confounding.
+
+The candidate CPython/PINN wheel lock and the frozen SUMO executables are Linux
+x86_64 artifacts. CPU1 and CPU2 are Windows hosts; installing an arbitrary
+Windows Python or SUMO on `PATH` would not satisfy those hashes. Before either
+CPU host can generate scientific results, the project must choose and verify
+one explicit path: a Windows-specific runtime/wheel/SUMO lock plus the
+group-aware collector, a fully attested Linux VM/WSL/container boundary, or
+permanent restriction of those hosts to non-scientific preprocessing and
+diagnostics.
 - **Relative, not isolated, comparison:** evaluate whether the candidate's
   advantage over the strongest baseline is preserved, while also recording the
   absolute shift of each method.
@@ -138,6 +254,8 @@ load/clock/power evidence.
 Official compatibility references:
 
 - https://docs.pytorch.org/get-started/previous-versions/
+- https://docs.pytorch.org/docs/2.6/notes/randomness.html
+- https://docs.pytorch.org/docs/2.6/notes/numerical_accuracy.html
 - https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html
 - https://www.python.org/downloads/release/python-31115/
 - https://docs.astral.sh/uv/guides/install-python/

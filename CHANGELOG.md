@@ -1,5 +1,25 @@
 # Changelog
 
+## Machine reproducibility and DB diagnostic closure — 2026-08-29
+
+- Recorded read-only GPU/CPU environment differences without storing private
+  connection details, kept every host outside formal admission, and prohibited
+  pooling across nonidentical runtime identities.
+- Documented and blocked priority-label factor confounding, physical-instance
+  versus numerical-equivalence identity mixing, R2 workload drift, Windows
+  processor-group ambiguity, scientific-unit pseudoreplication, incomplete
+  semantic work/result replay, and wall-clock/order confounding.
+- Made the legacy Windows affinity fallback fail closed above one 64-processor
+  group until group-aware processor, thread, CPU-set, and NUMA evidence exists.
+- Added server-only DB-SV02--06 fixture, collector, raw trace verifier, paired
+  replay and protocol. The complete diagnostic replay can never change the
+  five formal gate states from `NOT_RUN/HOLD` under the current fixed blockers.
+- Corrected the TraCI departure-delay API to `vehicle.getDepartDelay`, required
+  exact setRoute/readback semantics, and verified ordered external/internal
+  lane, route-index, lane-position, compiled-lane-length and all-12-via
+  transitions. No local or remote SUMO traffic step was executed for this
+  development checkpoint.
+
 ## Runtime evidence correction — 2026-08-28
 
 - Replaced the infeasible cached-grammar `netconvert` probe with local-only XSD
