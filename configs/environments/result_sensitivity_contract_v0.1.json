@@ -1,0 +1,47 @@
+{
+  "schema_version": "RESULT_SENSITIVITY_CONTRACT-v0.1",
+  "contract_id": "urban-traffic-cross-machine-sensitivity-v0.1",
+  "input_schema_version": "RESULT_SENSITIVITY_INPUT-v0.1",
+  "output_schema_version": "RESULT_SENSITIVITY_REPORT-v0.1",
+  "environment_pair_schema_version": "COMPUTE_ENVIRONMENT_PAIR-v0.1",
+  "stages": {
+    "R0": {
+      "description": "same-machine deterministic canary repetition",
+      "minimum_identical_repeats": 3,
+      "supported_comparisons": [
+        "ARTIFACT_BITWISE",
+        "NUMERIC_EQUIVALENCE"
+      ]
+    },
+    "R1": {
+      "description": "candidate and strongest baseline paired on each machine",
+      "minimum_paired_cases": 3,
+      "required_methods": [
+        "CANDIDATE",
+        "STRONGEST_BASELINE"
+      ]
+    },
+    "R2": {
+      "description": "paired cross-machine relative-advantage sensitivity",
+      "require_pair_set_identity": true,
+      "require_advantage_direction_invariance": true
+    }
+  },
+  "tolerance_prespecification": {
+    "allowed_bases": [
+      "MEASUREMENT_RESOLUTION",
+      "PRESPECIFIED_MINIMUM_PRACTICALLY_IMPORTANT_DIFFERENCE"
+    ],
+    "frozen_before_observation_required": true,
+    "metric_machine_shift_absolute_tolerance_required": true,
+    "relative_advantage_magnitude_tolerance_required": true
+  },
+  "metric_numeric_encoding": "PYTHON_BINARY64_HEX",
+  "runtime_classifications": [
+    "FULL_RUNTIME_SENSITIVITY",
+    "HARDWARE_SENSITIVITY",
+    "IDENTICAL_STABLE_IDENTITY",
+    "SOFTWARE_RUNTIME_SENSITIVITY"
+  ],
+  "seed_is_not_a_scientific_replicate": true
+}

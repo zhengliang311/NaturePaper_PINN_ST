@@ -1,0 +1,95 @@
+{
+  "schema_version": "COMPUTE_RUNTIME_CONTRACT-v0.1",
+  "contract_id": "urban-traffic-compute-runtime-v0.1",
+  "receipt_schema_version": "COMPUTE_ENVIRONMENT_RECEIPT-v0.1",
+  "pair_schema_version": "COMPUTE_ENVIRONMENT_PAIR-v0.1",
+  "phases": [
+    "ENV_PRE",
+    "ENV_POST"
+  ],
+  "profiles": {
+    "STRICT_CPU_REF": {
+      "accepted_complete_lock_paths": [
+        "configs/environments/t2_sumo_server_runtime_lock_v0.1.yaml"
+      ],
+      "accelerator_policy": "CPU_ONLY",
+      "amp_allowed": false,
+      "complete_lock_policy": "ANY_ACCEPTED_LOCK_OR_IMMUTABLE_CONTAINER",
+      "deterministic_algorithms_required": true,
+      "required_capabilities": [
+        "PYTHON",
+        "SOFTWARE_IDENTITY",
+        "SUMO"
+      ],
+      "tf32_allowed": false
+    },
+    "STRICT_GPU_REF": {
+      "accepted_complete_lock_paths": [],
+      "accelerator_policy": "SINGLE_CUDA_DEVICE",
+      "amp_allowed": false,
+      "complete_lock_policy": "ANY_ACCEPTED_LOCK_OR_IMMUTABLE_CONTAINER",
+      "deterministic_algorithms_required": true,
+      "required_capabilities": [
+        "CUDA_GPU",
+        "PYTHON",
+        "SOFTWARE_IDENTITY",
+        "SUMO",
+        "TORCH"
+      ],
+      "tf32_allowed": false
+    }
+  },
+  "required_stable_sections": [
+    "blas_runtime",
+    "cpu",
+    "gpu",
+    "numa",
+    "operating_system",
+    "process_affinity",
+    "python_runtime",
+    "software_identity",
+    "sumo_runtime",
+    "thread_environment",
+    "torch_runtime"
+  ],
+  "required_volatile_sections": [
+    "cpu_load",
+    "disk",
+    "gpu_load",
+    "memory"
+  ],
+  "thread_environment_allowlist": [
+    "BLIS_NUM_THREADS",
+    "CUBLAS_WORKSPACE_CONFIG",
+    "CUDA_VISIBLE_DEVICES",
+    "MKL_DYNAMIC",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_DYNAMIC",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PYTHONHASHSEED",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "runtime_sensitivity_rules": {
+    "full_runtime_fields": [
+      "python_runtime.abi_tag",
+      "python_runtime.implementation",
+      "python_runtime.major_minor",
+      "sumo_runtime.binary_sha256",
+      "sumo_runtime.traci_origin_file_sha256",
+      "sumo_runtime.version"
+    ],
+    "hardware_fields": [
+      "cpu.identity_sha256",
+      "gpu.identity_sha256",
+      "numa.topology_sha256"
+    ],
+    "software_runtime_fields": [
+      "blas_runtime.loaded_library_set_sha256",
+      "python_runtime.executable_sha256",
+      "software_identity.lock_set_sha256",
+      "torch_runtime.build_fingerprint_sha256"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "SEED_REGISTRY-v0.1",
+  "registry_id": "urban-traffic-cascade-seeds-v0.1",
+  "derivation": {
+    "algorithm": "SHA256_DOMAIN_SEPARATED_UINT31-v1",
+    "domain_prefix": "CASCADE_PINN_URBAN_TRAFFIC_SEED_V1",
+    "root_seed_hex": "2d3c8e596a1b41d8a0415143a6ecb932f8debe902a5b18ad548f910a65ae7f73",
+    "uint31_modulus": 2147483647,
+    "zero_replacement": 1
+  },
+  "domains": [
+    "baseline_initialization",
+    "candidate_initialization",
+    "incident_realization",
+    "observation_missingness",
+    "python_hash",
+    "sumo_demand"
+  ],
+  "pythonhashseed_must_be_set_before_interpreter_start": true,
+  "seed_controls_algorithmic_randomness_only": true,
+  "scientific_replicates_must_be_declared_separately": true
+}
