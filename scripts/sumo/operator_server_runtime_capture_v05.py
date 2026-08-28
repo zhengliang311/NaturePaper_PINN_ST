@@ -494,6 +494,7 @@ def _assert_static_ssh_config(raw: bytes) -> None:
         "canonicalizemaxdots",
         "canonicalizepermittedcnames",
         "certificatefile",
+        "controlpath",
         "dynamicforward",
         "hostkeyalias",
         "include",
@@ -504,6 +505,7 @@ def _assert_static_ssh_config(raw: bytes) -> None:
         "localcommand",
         "proxycommand",
         "proxyjump",
+        "pkcs11provider",
         "remoteforward",
         "revokedhostkeys",
         "sendenv",
@@ -788,7 +790,10 @@ def _reserve_campaign(
 
 def _client_environment() -> dict[str, str]:
     environment = {"LC_ALL": "C"}
-    for name in ("SYSTEMROOT", "WINDIR"):
+    names = ["SYSTEMROOT", "WINDIR"]
+    if os.name == "nt":
+        names.append("PROGRAMDATA")
+    for name in names:
         if os.environ.get(name):
             environment[name] = os.environ[name]
     return environment
@@ -853,14 +858,10 @@ def _validate_ssh_policy_once(
         "forwardx11": {"no"},
         "clearallforwardings": {"yes"},
         "verifyhostkeydns": {"no", "false"},
-        "knownhostscommand": {"none"},
-        "remotecommand": {"none"},
         "identityagent": {"none"},
-        "pkcs11provider": {"none"},
         "securitykeyprovider": {"internal", "none"},
         "permitlocalcommand": {"no"},
         "controlmaster": {"no", "false"},
-        "controlpath": {"none"},
         "controlpersist": {"no", "false"},
         "globalknownhostsfile": {"none"},
         "requesttty": {"no", "false"},
@@ -870,6 +871,15 @@ def _validate_ssh_policy_once(
     for key, accepted in required.items():
         if not values.get(key) or values[key][-1].casefold() not in accepted:
             raise OperatorError("effective SSH policy is not fail-closed")
+    for key in (
+        "controlpath",
+        "knownhostscommand",
+        "pkcs11provider",
+        "remotecommand",
+    ):
+        normalized = [item.casefold() for item in values.get(key, [])]
+        if normalized not in ([], ["none"]):
+            raise OperatorError("omitted-none SSH policy is not fail-closed")
     for key in ("proxycommand", "proxyjump"):
         if values.get(key, ["none"])[-1].casefold() != "none":
             raise OperatorError("SSH proxying is forbidden")

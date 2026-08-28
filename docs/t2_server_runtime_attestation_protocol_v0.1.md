@@ -311,6 +311,23 @@ policy/config/known-hosts/identity digests, hashed effective target binding, a
 session identifier, and the SHA-256 of discarded raw stderr. Raw diagnostics
 are not retained because they can contain an endpoint or login name.
 
+OpenSSH normalizes `ssh -G` output differently across platforms. The packaged
+Windows client omits `KnownHostsCommand none`, `RemoteCommand none`,
+`PKCS11Provider none`, and `ControlPath none`, while other clients may print
+them. These four effective fields alone are accepted either absent or as one
+explicit `none` value. Their command-line `none` options remain mandatory and
+their SSH-config directives are forbidden, so an explicit non-`none` value is
+still a hard failure. No other required effective-policy field receives this
+omission allowance.
+
+Local SSH/SCP client subprocesses receive a reconstructed environment rather
+than the caller environment: `LC_ALL=C`, existing `SYSTEMROOT`/`WINDIR`, and,
+only on Windows when present, `PROGRAMDATA`. `PROGRAMDATA` is the minimum
+compatibility input required by the packaged Windows OpenSSH client for a
+successful local `ssh -G` policy query. PATH, Python variables, Git variables,
+agent/askpass variables, passwords, cloud credentials, and all other caller
+variables are excluded.
+
 These checks establish two independently configured logical SSH targets with
 two different observed host-key algorithm/fingerprint tuples. They do not
 cryptographically prove that two physical machines, GPUs, or chassis are

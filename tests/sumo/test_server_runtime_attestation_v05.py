@@ -1785,6 +1785,36 @@ def test_operator_ssh_options_forbid_password_forwarding_and_reuse() -> None:
         assert required in options
 
 
+def test_operator_client_environment_is_real_platform_minimal_whitelist(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    monkeypatch.setenv("PROGRAMDATA", r"C:\ProgramData")
+    forbidden = {
+        "PATH": r"C:\untrusted-bin",
+        "PYTHONHOME": r"C:\untrusted-python",
+        "PYTHONPATH": r"C:\untrusted-modules",
+        "GIT_DIR": r"C:\redirected-git",
+        "GIT_SSH_COMMAND": "untrusted-command",
+        "SSH_AUTH_SOCK": r"C:\agent.sock",
+        "SSH_ASKPASS": r"C:\askpass.exe",
+        "PASSWORD": "credential-like-value",
+        "AWS_SECRET_ACCESS_KEY": "credential-like-value",
+    }
+    for name, value in forbidden.items():
+        monkeypatch.setenv(name, value)
+    environment = operator["_client_environment"]()
+    allowed = {"LC_ALL", "SYSTEMROOT", "WINDIR"}
+    if os.name == "nt":
+        allowed.add("PROGRAMDATA")
+        assert environment["PROGRAMDATA"] == r"C:\ProgramData"
+    else:
+        assert "PROGRAMDATA" not in environment
+    assert environment["LC_ALL"] == "C"
+    assert set(environment) <= allowed
+    assert set(environment).isdisjoint(forbidden)
+
+
 def _external_ssh_policy_fixture(
     operator: dict[str, object],
     tmp_path: Path,
@@ -1880,6 +1910,48 @@ def _effective_binding_policies(
     return result
 
 
+def _windows_omitted_none_ssh_g(
+    slot: dict[str, object], *, explicit: tuple[str, str] | None = None
+) -> bytes:
+    known = slot["known_hosts"]["path"]  # type: ignore[index]
+    identity = slot["identity"]["path"]  # type: ignore[index]
+    lines = [
+        "batchmode yes",
+        "canonicalizehostname false",
+        "exitonforwardfailure yes",
+        "passwordauthentication no",
+        "kbdinteractiveauthentication no",
+        "pubkeyauthentication yes",
+        "preferredauthentications publickey",
+        "identitiesonly yes",
+        "stricthostkeychecking yes",
+        "forwardagent no",
+        "forwardx11 no",
+        "clearallforwardings yes",
+        "verifyhostkeydns no",
+        "identityagent none",
+        "securitykeyprovider internal",
+        "permitlocalcommand no",
+        "controlmaster no",
+        "controlpersist no",
+        "globalknownhostsfile none",
+        "requesttty false",
+        "tunnel false",
+        "updatehostkeys false",
+        "sendenv none",
+        "proxycommand none",
+        "proxyjump none",
+        f"userknownhostsfile {known.as_posix()}",
+        f"identityfile {identity.as_posix()}",
+        "hostname internal-gpu-one",
+        "port 22",
+        "user operator",
+    ]
+    if explicit is not None:
+        lines.append(f"{explicit[0]} {explicit[1]}")
+    return ("\n".join(lines) + "\n").encode()
+
+
 def test_operator_ssh_policy_and_session_audit_are_sanitized(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1933,6 +2005,70 @@ def test_operator_ssh_policy_and_session_audit_are_sanitized(
     assert "1.2.3.4" not in serialized
     assert session["authentication_method"] == "publickey"
     assert session["host_key_fingerprint"] == fingerprint
+
+
+def test_operator_accepts_windows_ssh_g_omitted_none_fields(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    operator = _operator_module()
+    repo, manifest_path, _paths = _external_ssh_policy_fixture(operator, tmp_path)
+    external_policy = operator["_load_ssh_policy"](repo, manifest_path)
+    output = _windows_omitted_none_ssh_g(external_policy["slots"]["GPU1"])
+    monkeypatch.setitem(
+        operator["_validate_ssh_policy"].__globals__,  # type: ignore[attr-defined]
+        "subprocess",
+        types.SimpleNamespace(
+            DEVNULL=-1,
+            PIPE=-1,
+            SubprocessError=Exception,
+            run=lambda *_args, **_kwargs: types.SimpleNamespace(
+                returncode=0, stdout=output, stderr=b""
+            ),
+        ),
+    )
+    result = operator["_validate_ssh_policy"](
+        repo, external_policy, "GPU1"
+    )
+    assert result["target_binding_sha256"] == hashlib.sha256(
+        b"internal-gpu-one\x0022\x00operator"
+    ).hexdigest()
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("knownhostscommand", "/bin/helper"),
+        ("remotecommand", "/bin/helper"),
+        ("pkcs11provider", "/bin/provider"),
+        ("controlpath", "/tmp/control"),
+    ],
+)
+def test_operator_rejects_explicit_non_none_for_omitted_none_fields(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    key: str,
+    value: str,
+) -> None:
+    operator = _operator_module()
+    repo, manifest_path, _paths = _external_ssh_policy_fixture(operator, tmp_path)
+    external_policy = operator["_load_ssh_policy"](repo, manifest_path)
+    output = _windows_omitted_none_ssh_g(
+        external_policy["slots"]["GPU1"], explicit=(key, value)
+    )
+    monkeypatch.setitem(
+        operator["_validate_ssh_policy"].__globals__,  # type: ignore[attr-defined]
+        "subprocess",
+        types.SimpleNamespace(
+            DEVNULL=-1,
+            PIPE=-1,
+            SubprocessError=Exception,
+            run=lambda *_args, **_kwargs: types.SimpleNamespace(
+                returncode=0, stdout=output, stderr=b""
+            ),
+        ),
+    )
+    with pytest.raises(operator["OperatorError"], match="omitted-none"):
+        operator["_validate_ssh_policy"](repo, external_policy, "GPU1")
 
 
 @pytest.mark.parametrize("failure", ["alias", "fingerprint"])
