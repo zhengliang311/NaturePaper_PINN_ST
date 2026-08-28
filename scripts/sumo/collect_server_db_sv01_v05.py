@@ -33,8 +33,8 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 
-SCHEMA_VERSION = "T2-DB-SV01-SERVER-OBSERVATION-v0.1.0"
-FIXTURE_SCHEMA_VERSION = "T2-DB-SV01-FIXTURE-v0.1.0"
+SCHEMA_VERSION = "T2-DB-SV01-SERVER-OBSERVATION-v0.2.0"
+FIXTURE_SCHEMA_VERSION = "T2-DB-SV01-FIXTURE-v0.2.0"
 GATE_ID = "DB-SV01"
 EVIDENCE_STATUS = "SERVER_ZERO_STEP_CAPTURE"
 MAX_ARCHIVE_BYTES = 32_000_000
@@ -735,6 +735,7 @@ def _validate_fixture(
     )
     manifest = _strict_json(manifest_raw, name="fixture manifest")
     expected_keys = {
+        "authority_projection_sha256",
         "cases",
         "contract_artifact_sha256",
         "files",
@@ -763,6 +764,10 @@ def _validate_fixture(
         name="runtime deployment manifest SHA",
     )
     _strict_sha(manifest["contract_artifact_sha256"], name="contract artifact SHA")
+    _strict_sha(
+        manifest["authority_projection_sha256"],
+        name="authority projection SHA",
+    )
     _strict_sha(
         manifest["structural_contract_artifact_sha256"],
         name="structural contract artifact SHA",
@@ -1862,6 +1867,9 @@ def collect(arguments: argparse.Namespace) -> bytes:
             "domain_scope": "road_transportation_network_only",
             "evidence_status": EVIDENCE_STATUS,
             "fixture_binding": {
+                "authority_projection_sha256": manifest[
+                    "authority_projection_sha256"
+                ],
                 "contract_artifact_sha256": manifest["contract_artifact_sha256"],
                 "fixture_manifest_sha256": _sha256(
                     _read_regular(

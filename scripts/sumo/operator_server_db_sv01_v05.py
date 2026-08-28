@@ -30,11 +30,11 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 
-SCHEMA_VERSION = "T2-DB-SV01-OPERATOR-v0.1.0"
+SCHEMA_VERSION = "T2-DB-SV01-OPERATOR-v0.2.0"
 LOCAL_ACCEPTANCE_FAILURE_SCHEMA_VERSION = (
     "T2-DB-SV01-LOCAL-ACCEPTANCE-FAILURE-v0.1.0"
 )
-CAMPAIGN_FAILURE_SCHEMA_VERSION = "T2-DB-SV01-CAMPAIGN-FAILURE-v0.1.0"
+CAMPAIGN_FAILURE_SCHEMA_VERSION = "T2-DB-SV01-CAMPAIGN-FAILURE-v0.2.0"
 REMOTE_BASE = "NaturePaper_PINN_ST_zero_step_v05"
 COLLECTOR_RELATIVE_PATH = "scripts/sumo/collect_server_db_sv01_v05.py"
 OPERATOR_RELATIVE_PATH = "scripts/sumo/operator_server_db_sv01_v05.py"
@@ -50,7 +50,11 @@ RUNTIME_COLLECTOR_RELATIVE_PATH = (
 RUNTIME_WRAPPER_RELATIVE_PATH = (
     "scripts/sumo/remote_server_runtime_capture_wrapper_v05.py"
 )
+AUTHORITY_PROJECTION_RELATIVE_PATH = (
+    "configs/physics/t2_demand_authority_projection_v0.5.json"
+)
 CONTROLLED_SOURCE_PATHS = (
+    AUTHORITY_PROJECTION_RELATIVE_PATH,
     "configs/physics/t2_demand_behaviour_contract_v0.5.yaml",
     "configs/physics/t2_sumo_structural_contract.yaml",
     RUNTIME_LOCK_RELATIVE_PATH,
@@ -2306,6 +2310,7 @@ def _execute_locked(
     local_receipts: dict[str, tuple[bytes, Any]] = {}
     session_records: dict[str, list[dict[str, Any]]] = {}
     fixture_records: dict[str, dict[str, Any]] = {}
+    fixture_tars: dict[str, Path] = {}
 
     def persist_local_acceptance_failure(
         *,
@@ -2631,20 +2636,35 @@ def _execute_locked(
 
     for role_id in (REFERENCE_ROLE_ID, COMPATIBILITY_ROLE_ID):
         _path, runtime_raw, runtime_value = runtime_roles[role_id]
-        campaign_revalidate(f"{role_id}_pre_fixture_revalidation")
-        fixture = db_sv01_v05.build_db_sv01_fixture(
-            runtime_raw,
-            deployment_raw,
-            source_commit=commit,
-            runtime_lock_raw=runtime_lock_raw,
-        )
-        fixture_tar = fixtures_dir / f"{role_id}.tar"
-        fixture_record = _tar_fixture(fixture_tar, fixture.files)
-        campaign_revalidate(f"{role_id}_post_fixture_revalidation")
-        fixture_record["fixture_manifest_sha256"] = fixture.manifest_sha256
-        fixture_record["runtime_receipt_sha256"] = _sha256(runtime_raw)
-        fixture_record["collector_source_sha256"] = collector_sha256
-        fixture_records[role_id] = fixture_record
+        fixture_stage = "pre_fixture_revalidation"
+        try:
+            _revalidate_controls(**controls)
+            fixture_stage = "fixture_build"
+            fixture = db_sv01_v05.build_db_sv01_fixture(
+                runtime_raw,
+                deployment_raw,
+                source_commit=commit,
+                runtime_lock_raw=runtime_lock_raw,
+            )
+            fixture_stage = "fixture_tar"
+            fixture_tar = fixtures_dir / f"{role_id}.tar"
+            fixture_record = _tar_fixture(fixture_tar, fixture.files)
+            fixture_record["fixture_manifest_sha256"] = fixture.manifest_sha256
+            fixture_record["runtime_receipt_sha256"] = _sha256(runtime_raw)
+            fixture_record["collector_source_sha256"] = collector_sha256
+            fixture_records[role_id] = fixture_record
+            fixture_tars[role_id] = fixture_tar
+            fixture_stage = "post_fixture_revalidation"
+            _revalidate_controls(**controls)
+        except Exception as error:
+            raise_campaign_failure(
+                stage=f"{role_id}_{fixture_stage}",
+                error=error,
+            )
+
+    for role_id in (REFERENCE_ROLE_ID, COMPATIBILITY_ROLE_ID):
+        _path, runtime_raw, runtime_value = runtime_roles[role_id]
+        fixture_tar = fixture_tars[role_id]
         local_receipt = attempts_dir / f"{role_id}.json"
         try:
             session_records[role_id] = _remote_role(

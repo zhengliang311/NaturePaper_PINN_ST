@@ -28,9 +28,9 @@ from .server_runtime_attestation_v05 import (
 from .server_runtime_v05 import FROZEN_RUNTIME_LOCK_PATH
 
 
-FIXTURE_SCHEMA_VERSION = "T2-DB-SV01-FIXTURE-v0.1.0"
-RECEIPT_SCHEMA_VERSION = "T2-DB-SV01-SERVER-OBSERVATION-v0.1.0"
-PAIR_SCHEMA_VERSION = "T2-DB-SV01-PAIRED-VERDICT-v0.1.0"
+FIXTURE_SCHEMA_VERSION = "T2-DB-SV01-FIXTURE-v0.2.0"
+RECEIPT_SCHEMA_VERSION = "T2-DB-SV01-SERVER-OBSERVATION-v0.2.0"
+PAIR_SCHEMA_VERSION = "T2-DB-SV01-PAIRED-VERDICT-v0.2.0"
 GATE_ID = "DB-SV01"
 REFERENCE_ROLE_ID = "GPU1_ISOLATED_SUMO_1_25_REFERENCE"
 COMPATIBILITY_ROLE_ID = "GPU2_SYSTEM_SUMO_1_18_COMPATIBILITY"
@@ -501,6 +501,9 @@ def build_db_sv01_fixture(
         cases.append(record)
         files[record["route_xml_relative_path"]] = route_raw
     manifest: dict[str, Any] = {
+        "authority_projection_sha256": (
+            demand_v05.FROZEN_AUTHORITY_PROJECTION_ARTIFACT_SHA256
+        ),
         "cases": cases,
         "contract_artifact_sha256": demand_v05.FROZEN_CONTRACT_ARTIFACT_SHA256,
         "files": [
@@ -1006,6 +1009,9 @@ def verify_db_sv01_observation_bytes(
     )
     fixture_binding = _object(receipt["fixture_binding"], name="fixture binding")
     if fixture_binding != {
+        "authority_projection_sha256": (
+            demand_v05.FROZEN_AUTHORITY_PROJECTION_ARTIFACT_SHA256
+        ),
         "contract_artifact_sha256": demand_v05.FROZEN_CONTRACT_ARTIFACT_SHA256,
         "fixture_manifest_sha256": fixture.manifest_sha256,
         "structural_contract_artifact_sha256": (

@@ -159,10 +159,16 @@ def _run_acceptance_failure(
         "_runtime_inputs",
         lambda *_args, **_kwargs: (b"deployment\n", runtime_roles),
     )
+
+    def tar_fixture(path: Path, *_args: object, **_kwargs: object) -> dict[str, object]:
+        raw = b"controlled fixture tar\n"
+        base_write(path, raw)
+        return {"byte_count": len(raw), "sha256": operator["_sha256"](raw)}
+
     monkeypatch.setitem(
         globals_dict,
         "_tar_fixture",
-        lambda *_args, **_kwargs: {"byte_count": 1, "sha256": "f" * 64},
+        tar_fixture,
     )
     monkeypatch.setitem(globals_dict, "_remote_role", remote_role)
     monkeypatch.setitem(globals_dict, "_write_durable", write_durable)
@@ -234,6 +240,8 @@ def _run_campaign_failure(
     replace_runtime_directory_during_first_remote: bool = False,
     marker_after_operator_result: str | None = None,
     tamper_after_write: str | None = None,
+    remote_call_log: list[str] | None = None,
+    fixture_failure_role: str = "reference",
 ) -> tuple[
     dict[str, Any],
     dict[str, Any],
@@ -246,6 +254,10 @@ def _run_campaign_failure(
     globals_dict = operator["_execute_locked"].__globals__
     reference = operator["REFERENCE_ROLE_ID"]
     compatibility = operator["COMPATIBILITY_ROLE_ID"]
+    fixture_failure_role_id = {
+        "compatibility": compatibility,
+        "reference": reference,
+    }[fixture_failure_role]
     role_raws = {
         reference: b'{"controlled":"reference receipt"}\n',
         compatibility: b'{"controlled":"compatibility receipt"}\n',
@@ -257,6 +269,16 @@ def _run_campaign_failure(
     runtime_dir = tmp_path / "runtime"
     runtime_dir.mkdir()
     aggregate_calls: list[tuple[Any, ...]] = []
+    fixture_state = {
+        "collector_written": False,
+        "fixture_build_calls": 0,
+        "injected": False,
+        "revalidations_after_collector": 0,
+        "tar_completed_role": None,
+    }
+    collector_path = (
+        run_dir / "deployment" / Path(operator["COLLECTOR_RELATIVE_PATH"]).name
+    )
 
     def base_write(path: Path, raw: bytes) -> None:
         with path.open("xb") as stream:
@@ -272,6 +294,8 @@ def _run_campaign_failure(
                 "synthetic operator-result persistence failure"
             )
         base_write(path, raw)
+        if path == collector_path:
+            fixture_state["collector_written"] = True
         if path.name == tamper_after_write:
             path.write_bytes(b"tampered authoritative artifact\n")
         if path == run_dir / "operator_result.json" and marker_after_operator_result:
@@ -302,13 +326,25 @@ def _run_campaign_failure(
             raise operator["OperatorError"]("synthetic pair aggregation failure")
         return paired
 
+    def build_fixture(*_args: object, **_kwargs: object) -> Any:
+        role = (reference, compatibility)[fixture_state["fixture_build_calls"]]
+        fixture_state["fixture_build_calls"] += 1
+        if (
+            injected_stage == "fixture_build"
+            and role == fixture_failure_role_id
+            and not fixture_state["injected"]
+        ):
+            fixture_state["injected"] = True
+            raise operator["OperatorError"]("synthetic fixture_build failure")
+        return SimpleNamespace(
+            files={"fixture.txt": b"fixture\n"},
+            manifest_sha256="e" * 64,
+        )
+
     db_module = SimpleNamespace(
         _COLLECTOR_SOURCE_PATH=None,
         aggregate_db_sv01_pair=aggregate,
-        build_db_sv01_fixture=lambda *_args, **_kwargs: SimpleNamespace(
-            files={"fixture.txt": b"fixture\n"},
-            manifest_sha256="e" * 64,
-        ),
+        build_db_sv01_fixture=build_fixture,
         verify_db_sv01_observation_bytes=verify,
     )
 
@@ -333,6 +369,8 @@ def _run_campaign_failure(
         nonlocal remote_calls
         remote_calls += 1
         role = kwargs["role_id"]
+        if remote_call_log is not None:
+            remote_call_log.append(role)
         if injected_stage == "cross_role_final_drift" and role == compatibility:
             first_final = run_dir / "receipts" / f"{reference}.json"
             first_final.write_bytes(TAMPERED_FINAL_RAW)
@@ -356,6 +394,44 @@ def _run_campaign_failure(
         operator["RUNTIME_LOCK_RELATIVE_PATH"]: {"raw": b"runtime lock\n"},
         operator["COLLECTOR_RELATIVE_PATH"]: {"raw": b"collector source\n"},
     }
+    production_revalidate = globals_dict["_revalidate_controls"]
+
+    def revalidate(*args: object, **kwargs: object) -> None:
+        production_revalidate(*args, **kwargs)
+        if fixture_state["collector_written"]:
+            fixture_state["revalidations_after_collector"] += 1
+        fail_pre_fixture = (
+            injected_stage == "pre_fixture_revalidation"
+            and fixture_state["revalidations_after_collector"]
+            == (2 if fixture_failure_role_id == reference else 4)
+        )
+        fail_post_fixture = (
+            injected_stage == "post_fixture_revalidation"
+            and fixture_state["tar_completed_role"] == fixture_failure_role_id
+        )
+        if (
+            (fail_pre_fixture or fail_post_fixture)
+            and not fixture_state["injected"]
+        ):
+            fixture_state["injected"] = True
+            raise operator["OperatorError"](
+                f"synthetic {injected_stage} failure"
+            )
+
+    def tar_fixture(path: Path, *_args: object, **_kwargs: object) -> dict[str, object]:
+        role = (reference, compatibility)[fixture_state["fixture_build_calls"] - 1]
+        if (
+            injected_stage == "fixture_tar"
+            and role == fixture_failure_role_id
+            and not fixture_state["injected"]
+        ):
+            fixture_state["injected"] = True
+            raise operator["OperatorError"]("synthetic fixture_tar failure")
+        raw = f"controlled {role} fixture tar\n".encode("ascii")
+        base_write(path, raw)
+        fixture_state["tar_completed_role"] = role
+        return {"byte_count": len(raw), "sha256": operator["_sha256"](raw)}
+
     monkeypatch.setitem(globals_dict, "sys", SimpleNamespace(modules={}))
     monkeypatch.setitem(globals_dict, "_revalidate_exact_state", lambda *_a, **_k: None)
     monkeypatch.setitem(
@@ -363,6 +439,7 @@ def _run_campaign_failure(
         "_revalidate_repository_snapshot",
         lambda *_a, **_k: None,
     )
+    monkeypatch.setitem(globals_dict, "_revalidate_controls", revalidate)
     monkeypatch.setitem(globals_dict, "_verify_imported_module", lambda *_a, **_k: None)
     monkeypatch.setitem(globals_dict, "_import_modules_from_commit_bytes", imported_modules)
     monkeypatch.setitem(
@@ -373,7 +450,7 @@ def _run_campaign_failure(
     monkeypatch.setitem(
         globals_dict,
         "_tar_fixture",
-        lambda *_args, **_kwargs: {"byte_count": 1, "sha256": "f" * 64},
+        tar_fixture,
     )
     monkeypatch.setitem(globals_dict, "_remote_role", remote_role)
     monkeypatch.setitem(globals_dict, "_write_durable", write_durable)
@@ -415,6 +492,78 @@ def _run_campaign_failure(
     manifest = json.loads(raw)
     assert operator["_canonical_json"](manifest) == raw
     return operator, manifest, run_dir, role_raws, aggregate_calls, caught.value
+
+
+@pytest.mark.parametrize(
+    ("injected_stage", "fixture_failure_role"),
+    (
+        ("pre_fixture_revalidation", "reference"),
+        ("fixture_build", "reference"),
+        ("fixture_tar", "reference"),
+        ("post_fixture_revalidation", "reference"),
+        ("pre_fixture_revalidation", "compatibility"),
+        ("fixture_build", "compatibility"),
+        ("fixture_tar", "compatibility"),
+        ("post_fixture_revalidation", "compatibility"),
+    ),
+)
+def test_fixture_prestart_failure_is_canonical_and_never_calls_remote(
+    injected_stage: str,
+    fixture_failure_role: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    remote_call_log: list[str] = []
+    operator, manifest, run_dir, _role_raws, aggregate_calls, error = (
+        _run_campaign_failure(
+            tmp_path,
+            monkeypatch,
+            injected_stage=injected_stage,
+            remote_call_log=remote_call_log,
+            fixture_failure_role=fixture_failure_role,
+        )
+    )
+    failed_role = operator[
+        "COMPATIBILITY_ROLE_ID"
+        if fixture_failure_role == "compatibility"
+        else "REFERENCE_ROLE_ID"
+    ]
+    expected_stage = f"{failed_role}_{injected_stage}"
+    assert expected_stage in str(error)
+    assert manifest["stage"] == expected_stage
+    assert manifest["reason"] == "db_sv01_campaign_acceptance_failed"
+    assert manifest["status"] == (
+        "PARTIAL_CAMPAIGN_FAILURE_DIAGNOSTICS_PERSISTED"
+    )
+    assert manifest["sessions"] == {}
+    assert manifest["role_artifacts"] == {}
+    assert manifest["persistence_errors"] == []
+    assert manifest["operator_result_written"] is False
+    assert manifest["operation_errors"] == [
+        {
+            "error_type": "OperatorError",
+            "message": f"synthetic {injected_stage} failure",
+            "stage": expected_stage,
+        }
+    ]
+    assert remote_call_log == []
+    assert aggregate_calls == []
+    assert list((run_dir / "attempts").glob("*.json")) == []
+    assert list((run_dir / "receipts").iterdir()) == []
+    assert not (run_dir / "paired_verdict.json").exists()
+    assert not (run_dir / "operator_result.json").exists()
+    assert manifest["related_artifacts"] == {
+        "operator_result.json": {
+            "available": False,
+            "byte_count": None,
+            "sha256": None,
+        },
+        "paired_verdict.json": {
+            "available": False,
+            "byte_count": None,
+            "sha256": None,
+        },
+    }
 
 
 @pytest.mark.parametrize(

@@ -21,6 +21,7 @@ dependencies = [
 dev = [
   "pytest>=8.3,<10",
   "pytest-cov>=5,<8",
+  "ruamel.yaml>=0.18.16,<0.19",
   "ruff>=0.9,<1",
 ]
 pinn = [

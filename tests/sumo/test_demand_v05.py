@@ -4,6 +4,8 @@ import ast
 import hashlib
 import io
 import json
+import subprocess
+import sys
 from collections import Counter, defaultdict
 from copy import deepcopy
 from dataclasses import replace
@@ -37,6 +39,12 @@ EXPECTED_CONTRACT_ARTIFACT_SHA256 = (
 )
 EXPECTED_CONTRACT_PAYLOAD_SHA256 = (
     "a5b029ce03c99e9978d3085a945c06d8df431b41f33bfaf8abc6be28272e15e6"
+)
+EXPECTED_PROJECTION_ARTIFACT_SHA256 = (
+    "600d0e50b6ac85c98b1d0d8ead54cd4b39c52429b0163932d31cce6a01ac3a4e"
+)
+EXPECTED_PROJECTION_PAYLOAD_SHA256 = (
+    "6b2ab664df3763974f79268a481dfad6785a362b027054304d75337b1d55c879"
 )
 AUTHORIZED = (
     ("NOMINAL", 26082701, "019d14803670d62f8c505a34705b610539338763adb78d4c40c4e58fb15d00ee"),
@@ -111,6 +119,168 @@ def test_authority_requires_caller_hash_and_cross_binds_v04_movements() -> None:
     assert len(contract["movement_lane_bindings"]["records"]) == 12
     with pytest.raises(DemandV05Error, match="caller-bound"):
         load_demand_v05_authority(expected_contract_artifact_sha256="0" * 64)
+
+
+def test_frozen_projection_is_canonical_source_bound_and_semantically_exact() -> None:
+    projection_raw = demand_v05_module.DEFAULT_AUTHORITY_PROJECTION_PATH.read_bytes()
+    contract_raw = CONTRACT_PATH.read_bytes()
+    structural_raw = (
+        demand_v05_module.DEFAULT_STRUCTURAL_CONTRACT_PATH.read_bytes()
+    )
+    assert hashlib.sha256(projection_raw).hexdigest() == (
+        EXPECTED_PROJECTION_ARTIFACT_SHA256
+    )
+    projection = json.loads(projection_raw)
+    assert _canonical(projection) == projection_raw
+    payload = deepcopy(projection)
+    embedded_payload_sha256 = payload.pop("projection_payload_sha256")
+    assert embedded_payload_sha256 == EXPECTED_PROJECTION_PAYLOAD_SHA256
+    assert hashlib.sha256(_canonical(payload)).hexdigest() == (
+        EXPECTED_PROJECTION_PAYLOAD_SHA256
+    )
+    assert projection["demand_contract_artifact"] == {
+        "byte_count": len(contract_raw),
+        "sha256": EXPECTED_CONTRACT_ARTIFACT_SHA256,
+    }
+    assert projection["structural_contract_artifact"] == {
+        "byte_count": len(structural_raw),
+        "sha256": demand_v05_module.FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256,
+    }
+
+    projected_contract, projected_structural = (
+        demand_v05_module._frozen_authority_projections(
+            contract_raw,
+            structural_raw,
+        )
+    )
+    parsed_contract = demand_v05_module._parse_authority_bytes(
+        contract_raw,
+        expected_sha256=EXPECTED_CONTRACT_ARTIFACT_SHA256,
+        name="test demand contract",
+    )
+    parsed_structural = demand_v05_module._parse_authority_bytes(
+        structural_raw,
+        expected_sha256=(
+            demand_v05_module.FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256
+        ),
+        name="test structural contract",
+        allow_float=True,
+    )
+    assert projected_contract == parsed_contract
+    assert tuple(projected_contract) == tuple(parsed_contract)
+    assert projected_structural == parsed_structural
+    assert tuple(projected_structural) == tuple(parsed_structural)
+
+
+def test_frozen_projection_rejects_tamper_and_rehashed_semantic_forgery(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    projection_path = demand_v05_module.DEFAULT_AUTHORITY_PROJECTION_PATH
+    original_raw = projection_path.read_bytes()
+    contract_raw = CONTRACT_PATH.read_bytes()
+    structural_raw = (
+        demand_v05_module.DEFAULT_STRUCTURAL_CONTRACT_PATH.read_bytes()
+    )
+    candidate_path = tmp_path / "authority-projection.json"
+    candidate_path.write_bytes(
+        original_raw.replace(b'"schema_version"', b'"schema_versioN"', 1)
+    )
+    monkeypatch.setattr(
+        demand_v05_module,
+        "DEFAULT_AUTHORITY_PROJECTION_PATH",
+        candidate_path,
+    )
+    with pytest.raises(DemandV05Error, match="artifact SHA-256"):
+        demand_v05_module._frozen_authority_projections(
+            contract_raw,
+            structural_raw,
+        )
+
+    def bind_rehashed_projection(value: dict[str, object]) -> None:
+        payload = deepcopy(value)
+        payload.pop("projection_payload_sha256", None)
+        payload_sha256 = hashlib.sha256(_canonical(payload)).hexdigest()
+        value["projection_payload_sha256"] = payload_sha256
+        raw = _canonical(value)
+        candidate_path.write_bytes(raw)
+        monkeypatch.setattr(
+            demand_v05_module,
+            "FROZEN_AUTHORITY_PROJECTION_ARTIFACT_SHA256",
+            hashlib.sha256(raw).hexdigest(),
+        )
+        monkeypatch.setattr(
+            demand_v05_module,
+            "FROZEN_AUTHORITY_PROJECTION_PAYLOAD_SHA256",
+            payload_sha256,
+        )
+
+    forged_source = json.loads(original_raw)
+    forged_source["demand_contract_artifact"]["sha256"] = "0" * 64
+    bind_rehashed_projection(forged_source)
+    with pytest.raises(DemandV05Error, match="source binding"):
+        demand_v05_module._frozen_authority_projections(
+            contract_raw,
+            structural_raw,
+        )
+
+    duplicate_key = json.loads(original_raw)
+    demand_pairs = duplicate_key["demand_contract_projection"]["ordered_pairs"]
+    demand_pairs.append(deepcopy(demand_pairs[0]))
+    bind_rehashed_projection(duplicate_key)
+    with pytest.raises(DemandV05Error, match="duplicate key"):
+        demand_v05_module._frozen_authority_projections(
+            contract_raw,
+            structural_raw,
+        )
+
+
+def test_all_frozen_bundles_generate_under_isolated_no_site_python(
+    tmp_path: Path,
+) -> None:
+    authorized = tuple((profile, seed) for profile, seed, _golden in AUTHORIZED)
+    source_root = ROOT / "src"
+    script = "\n".join(
+        (
+            "import json, sys",
+            f"sys.path.insert(0, {str(source_root)!r})",
+            "from cascade_pinn.sumo.demand_v05 import (",
+            "    FROZEN_CONTRACT_ARTIFACT_SHA256, generate_demand_route_bundle,",
+            ")",
+            f"authorized = {authorized!r}",
+            "digests = [",
+            "    [profile, seed, generate_demand_route_bundle(",
+            "        profile, seed,",
+            "        expected_contract_artifact_sha256=(",
+            "            FROZEN_CONTRACT_ARTIFACT_SHA256",
+            "        ),",
+            "    ).demand_route_bundle_sha256]",
+            "    for profile, seed in authorized",
+            "]",
+            "yaml_modules = sorted(",
+            "    name for name in sys.modules",
+            "    if name == 'yaml' or name.startswith(('yaml.', 'ruamel'))",
+            ")",
+            "print(json.dumps(",
+            "    {'digests': digests, 'yaml_modules': yaml_modules},",
+            "    separators=(',', ':'), sort_keys=True,",
+            "))",
+        )
+    )
+    completed = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", "-c", script],
+        cwd=tmp_path,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=240,
+    )
+    assert completed.stderr == ""
+    observed = json.loads(completed.stdout)
+    assert observed == {
+        "digests": [list(row) for row in AUTHORIZED],
+        "yaml_modules": [],
+    }
 
 
 def test_counter_has_frozen_ascii_message_and_u64_extraction() -> None:

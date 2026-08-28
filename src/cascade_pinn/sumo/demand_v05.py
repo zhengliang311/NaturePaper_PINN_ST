@@ -23,6 +23,10 @@ CONTRACT_SCHEMA_VERSION = "0.5.0-DRAFT-NOT-RUN"
 STRUCTURAL_SCHEMA_VERSION = "0.4.0"
 BUNDLE_SCHEMA_VERSION = "T2-DEMAND-ROUTE-BUNDLE-v0.5.0"
 BUNDLE_DIGEST_FIELD = "demand_route_bundle_sha256"
+AUTHORITY_PROJECTION_SCHEMA_VERSION = "T2-DEMAND-AUTHORITY-PROJECTION-v0.1.0"
+AUTHORITY_PROJECTION_ALGORITHM_ID = (
+    "T2-DUAL-YAML-TO-CANONICAL-ORDERED-JSON-PROJECTION-v0.1.0"
+)
 FROZEN_CONTRACT_ARTIFACT_SHA256 = (
     "e53b81fe2d5ad0558066e86febae50a0e332d834ec310379a2656237541d36b6"
 )
@@ -31,6 +35,12 @@ FROZEN_CONTRACT_PAYLOAD_SHA256 = (
 )
 FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256 = (
     "e717f076bada5bd79095ee0b63cdc6c41eadcc5e415dbcc98391e91ee73c0ca0"
+)
+FROZEN_AUTHORITY_PROJECTION_ARTIFACT_SHA256 = (
+    "600d0e50b6ac85c98b1d0d8ead54cd4b39c52429b0163932d31cce6a01ac3a4e"
+)
+FROZEN_AUTHORITY_PROJECTION_PAYLOAD_SHA256 = (
+    "6b2ab664df3763974f79268a481dfad6785a362b027054304d75337b1d55c879"
 )
 SECOND_IMPLEMENTATION_STATUS = "AVAILABLE_SOFTWARE_CROSSCHECK_NOT_EXTERNAL"
 SECOND_IMPLEMENTATION_EXTERNAL_INDEPENDENT_EVIDENCE = False
@@ -48,6 +58,9 @@ DEFAULT_CONTRACT_PATH = (
 )
 DEFAULT_STRUCTURAL_CONTRACT_PATH = (
     _ROOT / "configs" / "physics" / "t2_sumo_structural_contract.yaml"
+)
+DEFAULT_AUTHORITY_PROJECTION_PATH = (
+    _ROOT / "configs" / "physics" / "t2_demand_authority_projection_v0.5.json"
 )
 _CONTRACT_KEYS = (
     "schema_version", "document_id", "decision_date", "status", "gate_decision",
@@ -506,7 +519,12 @@ def _reject_constant(token: str) -> None:
     raise DemandV05Error(f"nonfinite JSON token is forbidden: {token}")
 
 
-def _strict_json(raw: object, *, name: str) -> dict[str, Any]:
+def _strict_json(
+    raw: object,
+    *,
+    name: str,
+    allow_float: bool = False,
+) -> dict[str, Any]:
     if type(raw) is not bytes:
         raise DemandV05Error(f"{name} must be exact bytes")
     if len(raw) > MAX_BUNDLE_BYTES:
@@ -535,7 +553,7 @@ def _strict_json(raw: object, *, name: str) -> dict[str, Any]:
     if type(value) is not dict:
         raise DemandV05Error(f"{name} root must be an exact object")
     _validate_resource_bounds(value, name=name)
-    _reject_non_json_or_float(value, name=name)
+    _reject_non_json_or_float(value, name=name, allow_float=allow_float)
     if raw != _canonical_json(value):
         raise DemandV05Error(f"{name} is not canonical UTF-8/LF JSON")
     return value
@@ -584,14 +602,15 @@ def _strict_yaml(text: str, *, allow_float: bool = False) -> dict[str, Any]:
     return value
 
 
-def _parse_authority_bytes(
-    raw: bytes,
+def _authority_artifact_text(
+    raw: object,
     *,
     expected_sha256: str,
     name: str,
-    allow_float: bool = False,
-) -> dict[str, Any]:
+) -> str:
     expected_sha256 = _sha256_hex(expected_sha256, name=f"expected {name} SHA-256")
+    if type(raw) is not bytes:
+        raise DemandV05Error(f"{name} must be exact bytes")
     if len(raw) > MAX_AUTHORITY_BYTES:
         raise DemandV05Error(f"{name} exceeds the byte resource limit")
     if raw.startswith(b"\xef\xbb\xbf") or b"\r" in raw or not raw.endswith(b"\n"):
@@ -604,7 +623,168 @@ def _parse_authority_bytes(
         raise DemandV05Error(f"{name} is not Unicode NFC")
     if _sha256(raw) != expected_sha256:
         raise DemandV05Error(f"{name} does not match caller-bound artifact SHA-256")
+    return text
+
+
+def _parse_authority_bytes(
+    raw: bytes,
+    *,
+    expected_sha256: str,
+    name: str,
+    allow_float: bool = False,
+) -> dict[str, Any]:
+    text = _authority_artifact_text(
+        raw,
+        expected_sha256=expected_sha256,
+        name=name,
+    )
     return _strict_yaml(text, allow_float=allow_float)
+
+
+def _decode_ordered_projection(
+    value: object,
+    *,
+    name: str,
+    depth: int = 0,
+) -> object:
+    if depth > MAX_PARSE_DEPTH:
+        raise DemandV05Error(f"{name} exceeds the nesting resource limit")
+    if type(value) is dict:
+        wrapper = _keys(value, ("ordered_pairs",), name=f"{name} mapping wrapper")
+        pairs = wrapper["ordered_pairs"]
+        if type(pairs) is not list or len(pairs) > MAX_COLLECTION_ITEMS:
+            raise DemandV05Error(f"{name} mapping pairs differ")
+        result: dict[str, object] = {}
+        for index, pair in enumerate(pairs):
+            if type(pair) is not list or len(pair) != 2 or type(pair[0]) is not str:
+                raise DemandV05Error(f"{name} mapping pair {index} differs")
+            key = pair[0]
+            if key in result:
+                raise DemandV05Error(f"{name} contains duplicate key {key!r}")
+            result[key] = _decode_ordered_projection(
+                pair[1],
+                name=f"{name}.{key}",
+                depth=depth + 1,
+            )
+        return result
+    if type(value) is list:
+        if len(value) > MAX_COLLECTION_ITEMS:
+            raise DemandV05Error(f"{name} exceeds the collection resource limit")
+        return [
+            _decode_ordered_projection(
+                child,
+                name=f"{name}[{index}]",
+                depth=depth + 1,
+            )
+            for index, child in enumerate(value)
+        ]
+    if value is None or type(value) in {bool, int, float, str}:
+        return value
+    raise DemandV05Error(f"{name} contains a forbidden projection type")
+
+
+def _frozen_authority_projections(
+    contract_raw: bytes,
+    structural_raw: bytes,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    _authority_artifact_text(
+        contract_raw,
+        expected_sha256=FROZEN_CONTRACT_ARTIFACT_SHA256,
+        name="frozen v0.5 demand/behaviour contract",
+    )
+    _authority_artifact_text(
+        structural_raw,
+        expected_sha256=FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256,
+        name="frozen v0.4 structural contract",
+    )
+    try:
+        projection_raw = DEFAULT_AUTHORITY_PROJECTION_PATH.read_bytes()
+    except OSError as error:
+        raise DemandV05Error("cannot read frozen authority projection") from error
+    if _sha256(projection_raw) != FROZEN_AUTHORITY_PROJECTION_ARTIFACT_SHA256:
+        raise DemandV05Error("frozen authority projection artifact SHA-256 differs")
+    projection = _strict_json(
+        projection_raw,
+        name="frozen authority projection",
+        allow_float=True,
+    )
+    _keys(
+        projection,
+        (
+            "demand_contract_artifact",
+            "demand_contract_projection",
+            "projection_algorithm_id",
+            "projection_payload_sha256",
+            "schema_version",
+            "structural_contract_artifact",
+            "structural_contract_projection",
+        ),
+        name="frozen authority projection",
+    )
+    if (
+        projection["schema_version"] != AUTHORITY_PROJECTION_SCHEMA_VERSION
+        or projection["projection_algorithm_id"] != AUTHORITY_PROJECTION_ALGORITHM_ID
+    ):
+        raise DemandV05Error("frozen authority projection identity differs")
+    supplied_payload_sha256 = _sha256_hex(
+        projection["projection_payload_sha256"],
+        name="authority projection payload SHA-256",
+    )
+    payload = dict(projection)
+    payload.pop("projection_payload_sha256")
+    if (
+        supplied_payload_sha256 != FROZEN_AUTHORITY_PROJECTION_PAYLOAD_SHA256
+        or _sha256(_canonical_json(payload)) != supplied_payload_sha256
+    ):
+        raise DemandV05Error("frozen authority projection payload SHA-256 differs")
+
+    def verify_artifact(
+        value: object,
+        raw: bytes,
+        expected_sha256: str,
+        *,
+        name: str,
+    ) -> None:
+        record = _keys(value, ("byte_count", "sha256"), name=name)
+        if (
+            _positive_int(record["byte_count"], name=f"{name}.byte_count") != len(raw)
+            or _sha256_hex(record["sha256"], name=f"{name}.sha256")
+            != expected_sha256
+            or _sha256(raw) != expected_sha256
+        ):
+            raise DemandV05Error(f"{name} source binding differs")
+
+    verify_artifact(
+        projection["demand_contract_artifact"],
+        contract_raw,
+        FROZEN_CONTRACT_ARTIFACT_SHA256,
+        name="demand contract projection binding",
+    )
+    verify_artifact(
+        projection["structural_contract_artifact"],
+        structural_raw,
+        FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256,
+        name="structural contract projection binding",
+    )
+    data = _decode_ordered_projection(
+        projection["demand_contract_projection"],
+        name="demand contract projection",
+    )
+    structural = _decode_ordered_projection(
+        projection["structural_contract_projection"],
+        name="structural contract projection",
+    )
+    if type(data) is not dict or type(structural) is not dict:
+        raise DemandV05Error("frozen authority projections must be exact objects")
+    _validate_resource_bounds(data, name="demand contract projection")
+    _validate_resource_bounds(structural, name="structural contract projection")
+    _reject_non_json_or_float(data, name="demand contract projection")
+    _reject_non_json_or_float(
+        structural,
+        name="structural contract projection",
+        allow_float=True,
+    )
+    return data, structural
 
 
 def _read_authority(
@@ -1803,11 +1983,19 @@ def _load_demand_v05_authority(
         expected_contract_artifact_sha256,
         name="expected v0.5 demand/behaviour contract SHA-256",
     )
-    data, contract_raw = _read_authority(
-        contract_path,
-        expected_sha256=expected,
-        name="v0.5 demand/behaviour contract",
-    )
+    if production_frozen:
+        try:
+            contract_raw = Path(contract_path).read_bytes()
+            structural_raw = Path(structural_contract_path).read_bytes()
+        except OSError as error:
+            raise DemandV05Error("cannot read frozen authority artifacts") from error
+        data, structural = _frozen_authority_projections(contract_raw, structural_raw)
+    else:
+        data, contract_raw = _read_authority(
+            contract_path,
+            expected_sha256=expected,
+            name="v0.5 demand/behaviour contract",
+        )
     try:
         structural_sha = _sha256_hex(
             data["authority"]["structural_contract"]["content_sha256"],
@@ -1817,12 +2005,16 @@ def _load_demand_v05_authority(
         raise
     except (KeyError, TypeError) as error:
         raise DemandV05Error("v0.5 structural binding is invalid") from error
-    structural, structural_raw = _read_authority(
-        structural_contract_path,
-        expected_sha256=structural_sha,
-        name="v0.4 structural contract",
-        allow_float=True,
-    )
+    if production_frozen:
+        if structural_sha != FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256:
+            raise DemandV05Error("v0.5 frozen structural binding differs")
+    else:
+        structural, structural_raw = _read_authority(
+            structural_contract_path,
+            expected_sha256=structural_sha,
+            name="v0.4 structural contract",
+            allow_float=True,
+        )
     _validate_contract(
         data,
         structural,
@@ -1909,16 +2101,9 @@ def _validated_frozen_authority(authority: DemandV05Authority) -> dict[str, Any]
         != FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256
     ):
         raise DemandV05Error("authority v0.4 artifact SHA-256 is not frozen")
-    data = _parse_authority_bytes(
+    data, structural = _frozen_authority_projections(
         authority._contract_artifact_bytes,
-        expected_sha256=FROZEN_CONTRACT_ARTIFACT_SHA256,
-        name="retained v0.5 demand/behaviour contract",
-    )
-    structural = _parse_authority_bytes(
         authority._structural_artifact_bytes,
-        expected_sha256=FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256,
-        name="retained v0.4 structural contract",
-        allow_float=True,
     )
     _validate_contract(data, structural, require_frozen_hashes=True)
     if _canonical_json(data) != authority._contract_json_bytes:
@@ -2350,11 +2535,16 @@ def verify_demand_route_bundle(
 
 
 __all__ = [
+    "AUTHORITY_PROJECTION_ALGORITHM_ID",
+    "AUTHORITY_PROJECTION_SCHEMA_VERSION",
     "BUNDLE_DIGEST_FIELD",
     "BUNDLE_SCHEMA_VERSION",
     "CONTRACT_SCHEMA_VERSION",
     "DEFAULT_CONTRACT_PATH",
+    "DEFAULT_AUTHORITY_PROJECTION_PATH",
     "DEFAULT_STRUCTURAL_CONTRACT_PATH",
+    "FROZEN_AUTHORITY_PROJECTION_ARTIFACT_SHA256",
+    "FROZEN_AUTHORITY_PROJECTION_PAYLOAD_SHA256",
     "FROZEN_CONTRACT_ARTIFACT_SHA256",
     "FROZEN_CONTRACT_PAYLOAD_SHA256",
     "FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256",

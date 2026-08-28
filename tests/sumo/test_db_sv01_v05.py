@@ -232,6 +232,9 @@ def _receipt(
         "domain_scope": "road_transportation_network_only",
         "evidence_status": "SERVER_ZERO_STEP_CAPTURE",
         "fixture_binding": {
+            "authority_projection_sha256": (
+                db.demand_v05.FROZEN_AUTHORITY_PROJECTION_ARTIFACT_SHA256
+            ),
             "contract_artifact_sha256": db.demand_v05.FROZEN_CONTRACT_ARTIFACT_SHA256,
             "fixture_manifest_sha256": fixture.manifest_sha256,
             "structural_contract_artifact_sha256": (
