@@ -8,10 +8,13 @@ penetration-testing scope. The collector contains no remote connection,
 credential, or endpoint handling.
 
 The implementation is software-complete for collection and raw-byte
-verification. No checked-in fixture is a server capture. Therefore
-T2-RUNTIME-SV01 through T2-RUNTIME-SV05 remain NOT_RUN until receipts are
-collected on the frozen server roles. A verified receipt is evidence and is
-never a SUMO-launch or first-step authorization capability.
+verification. The authoritative 2026-08-28 server run produced verified PASS
+receipts for T2-RUNTIME-SV01 through T2-RUNTIME-SV04 on all three frozen roles
+and a narrow T2-RUNTIME-SV05 PASS. The sanitized result is retained in
+`docs/audits/t2_server_runtime_attestation_result_2026-08-28.md`. No checked-in
+fixture is a server capture. A verified receipt is evidence and is never a
+SUMO-launch or first-step authorization capability; the immutable runtime lock
+remains a pre-execution HOLD contract.
 
 The implementation consists of:
 
@@ -356,6 +359,13 @@ candidate reservations are allocated in that order, so the candidate sequence
 is greater than the reference sequence required by SV05. The allocator fails
 closed before integer wrap when the frozen signed-63-bit sequence domain is
 saturated.
+
+For this study, the operator-state directory is one persistent sequence
+namespace across commits and runs. Selecting an empty replacement state root
+after any reservation exists is forbidden; a relocated state root is admissible
+only after an audited, byte-identical migration of the complete ledger. A
+fresh-root capture that resets the numerical sequence is non-authoritative even
+if every receipt otherwise verifies.
 
 Recovery treats the campaign as an exact schema, not a loose lookup table. It
 requires the original canonical policy-binding bytes and their campaign digest,

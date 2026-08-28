@@ -10,6 +10,10 @@
   aliases throughout the affected receipt fields.
 - Retained the failed formal attempt as historical evidence; no traffic process
   or simulation step was started during diagnosis.
+- Collected and independently reverified three authoritative server receipts on
+  append-only sequences 4--6: each role passed SV01--SV04 and the isolated
+  SUMO 1.25 pair passed narrow selected-artifact/tree SV05. No SUMO traffic
+  process or simulation step was started.
 
 ## v2.2-draft — 2026-08-25
 
