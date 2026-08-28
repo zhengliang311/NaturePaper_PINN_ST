@@ -10,6 +10,7 @@ import pickle
 import runpy
 import stat
 import struct
+import subprocess
 import sys
 import types
 from pathlib import Path
@@ -1980,6 +1981,99 @@ def _operator_module() -> dict[str, object]:
     return runpy.run_path(str(OPERATOR_PATH))
 
 
+def _operator_state_authority_fixture(
+    operator: dict[str, object],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    *,
+    count: int = 6,
+) -> tuple[Path, Path, Path, dict[str, object]]:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    state = tmp_path / "state"
+    ledger = state / "ledger"
+    ledger.mkdir(parents=True)
+    roles = [item[0] for item in operator["_ROLE_ORDER"]]
+    raws: list[tuple[int, bytes]] = []
+    for sequence in range(1, count + 1):
+        reservation = {
+            "capture_id": f"cap-existing-{sequence}",
+            "capture_sequence": sequence,
+            "git_commit": "a" * 40,
+            "policy_binding_sha256": "f" * 64,
+            "reserved_at_utc": (
+                f"2026-08-28T00:00:{sequence:02d}.000000Z"
+            ),
+            "role_id": roles[(sequence - 1) % len(roles)],
+            "run_id": f"run-existing-{sequence}",
+            "schema_version": operator["SCHEMA_VERSION"],
+            "status": "RESERVED_NEVER_REUSE",
+        }
+        raw = operator["_canonical_bytes"](reservation)
+        (ledger / f"sequence-{sequence:020d}.json").write_bytes(raw)
+        raws.append((sequence, raw))
+    namespace_id = "t2-sumo-runtime-test-namespace"
+    marker = {
+        "namespace_id": namespace_id,
+        "schema_version": operator[
+            "SEQUENCE_NAMESPACE_SCHEMA_VERSION"
+        ],
+        "status": operator["SEQUENCE_NAMESPACE_STATUS"],
+    }
+    marker_raw = operator["_canonical_bytes"](marker)
+    (state / operator["SEQUENCE_NAMESPACE_FILENAME"]).write_bytes(
+        marker_raw
+    )
+    platform_base = tmp_path / "trusted-platform-state"
+    monkeypatch.setitem(
+        operator["_authority_control_paths"].__globals__,
+        "_trusted_platform_state_base",
+        lambda: platform_base,
+    )
+    control_paths = operator["_authority_control_paths"]()
+    control_paths["locator"].parent.mkdir(parents=True)
+    root_binding = operator["_state_root_binding_sha256"](state)
+    lock_raw = operator["_canonical_bytes"](
+        operator["_state_lock_payload"](namespace_id, root_binding)
+    )
+    fault_raw = operator["_canonical_bytes"](
+        operator["_state_fault_clear_payload"](namespace_id, root_binding)
+    )
+    control_paths["lock"].write_bytes(lock_raw)
+    control_paths["fault"].write_bytes(fault_raw)
+    locator = control_paths["locator"]
+    locator_payload = {
+        "clear_fault_sha256": hashlib.sha256(fault_raw).hexdigest(),
+        "genesis_high_water": count,
+        "genesis_inventory_sha256": operator[
+            "_sequence_inventory_sha256"
+        ](raws),
+        "lock_anchor_sha256": hashlib.sha256(lock_raw).hexdigest(),
+        "namespace_id": namespace_id,
+        "namespace_marker_sha256": hashlib.sha256(marker_raw).hexdigest(),
+        "schema_version": operator["STATE_LOCATOR_SCHEMA_VERSION"],
+        "state_root_binding_sha256": root_binding,
+        "status": operator["STATE_LOCATOR_STATUS"],
+    }
+    locator_raw = operator["_canonical_bytes"](locator_payload)
+    locator.write_bytes(locator_raw)
+    ledger_snapshot = {
+        "high_water": count,
+        "inventory_sha256": operator["_sequence_inventory_sha256"](raws),
+        "tail_sha256": hashlib.sha256(raws[-1][1]).hexdigest(),
+    }
+    head = operator["_state_head_payload"](
+        locator_sha256=hashlib.sha256(locator_raw).hexdigest(),
+        namespace_id=namespace_id,
+        state_root_binding_sha256=root_binding,
+        ledger=ledger_snapshot,
+    )
+    control_paths["head"].write_bytes(operator["_canonical_bytes"](head))
+    with operator["_authority_kernel_lock"](repo):
+        authority = operator["_load_state_authority"](repo, state)
+    return repo, state, locator, authority
+
+
 def _remote_wrapper_module() -> dict[str, object]:
     return runpy.run_path(str(REMOTE_WRAPPER_PATH))
 
@@ -2050,42 +2144,395 @@ def test_operator_exclusive_write_never_overwrites(tmp_path: Path) -> None:
 
 def test_operator_sequence_reservations_are_monotonic_and_never_reused(
     tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     operator = _operator_module()
-    ledger = tmp_path / "ledger"
-    first = operator["_reserve_sequence"](
-        ledger,
-        run_id="run-a",
-        capture_id="cap-a",
-        role_id="GPU1_ISOLATED_SUMO_1_25_REFERENCE",
-        commit="a" * 40,
-        policy_binding_sha256="f" * 64,
+    repo, state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
     )
-    second = operator["_reserve_sequence"](
-        ledger,
-        run_id="run-a",
-        capture_id="cap-b",
-        role_id="GPU2_SYSTEM_SUMO_1_18_COMPATIBILITY",
-        commit="a" * 40,
-        policy_binding_sha256="f" * 64,
-    )
-    assert (first, second) == (1, 2)
-    reservations = sorted(ledger.glob("sequence-*.json"))
-    assert len(reservations) == 2
+    initial_inventory = authority["inventory_sha256"]
+    initial_tail = authority["tail_sha256"]
+    ledger = state / "ledger"
+    sequences = []
+    with operator["_authority_kernel_lock"](repo):
+        for capture_id, role_id in (
+            ("cap-next-a", "GPU1_ISOLATED_SUMO_1_25_REFERENCE"),
+            ("cap-next-b", "GPU2_SYSTEM_SUMO_1_18_COMPATIBILITY"),
+            ("cap-next-c", "GPU2_ISOLATED_SUMO_1_25_CROSS_HOST_CANDIDATE"),
+        ):
+            sequences.append(
+                operator["_reserve_sequence"](
+                    ledger,
+                    repo=repo,
+                    state_authority=authority,
+                    run_id="run-next",
+                    capture_id=capture_id,
+                    role_id=role_id,
+                    commit="b" * 40,
+                    policy_binding_sha256="e" * 64,
+                )
+            )
+        snapshot = operator["_validate_sequence_ledger"](
+            ledger,
+            repo=repo,
+            state_authority=authority,
+        )
+    assert sequences == [7, 8, 9]
+    assert snapshot["high_water"] == 9
+    assert len(snapshot["reservations"]) == 9
     assert all(
-        json.loads(path.read_bytes())["status"] == "RESERVED_NEVER_REUSE"
-        for path in reservations
+        item["status"] == "RESERVED_NEVER_REUSE"
+        for item in snapshot["reservations"]
     )
-    (ledger / "sequence-00000000000000000003.json").mkdir()
-    fourth = operator["_reserve_sequence"](
-        ledger,
-        run_id="run-a",
-        capture_id="cap-d",
-        role_id="GPU2_ISOLATED_SUMO_1_25_CROSS_HOST_CANDIDATE",
-        commit="a" * 40,
-        policy_binding_sha256="f" * 64,
+    seventh = snapshot["reservations"][6]
+    assert snapshot["reservations"][0]["schema_version"] == operator[
+        "SCHEMA_VERSION"
+    ]
+    assert seventh["schema_version"] == operator[
+        "CHAINED_RESERVATION_SCHEMA_VERSION"
+    ]
+    assert seventh["namespace_id"] == authority["namespace_id"]
+    assert seventh["previous_inventory"] == {
+        "high_water": 6,
+        "inventory_sha256": initial_inventory,
+        "tail_sha256": initial_tail,
+    }
+
+
+def test_sequence_ledger_streaming_scan_rejects_declared_bound_plus_one(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    repo, state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
     )
-    assert fourth == 4
+    ledger = state / "ledger"
+    seventh = ledger / "sequence-00000000000000000007.json"
+    seventh.write_bytes(b"bounded scan must reject before parsing\n")
+    monkeypatch.setitem(
+        operator["_validate_sequence_ledger"].__globals__,
+        "MAX_SEQUENCE_LEDGER_ENTRIES",
+        6,
+    )
+
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"], match="scan bound"):
+            operator["_validate_sequence_ledger"](
+                ledger,
+                repo=repo,
+                state_authority=authority,
+            )
+
+
+def test_sequence_ledger_streaming_scan_rejects_first_unexpected_entry(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    repo, state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    ledger = state / "ledger"
+    pulls = 0
+
+    class UnexpectedEntries:
+        def __enter__(self) -> UnexpectedEntries:
+            return self
+
+        def __exit__(self, *_args: object) -> None:
+            return None
+
+        def __iter__(self) -> UnexpectedEntries:
+            return self
+
+        def __next__(self) -> object:
+            nonlocal pulls
+            pulls += 1
+            if pulls == 1:
+                return type("UnexpectedEntry", (), {"name": "README.txt"})()
+            raise AssertionError("scanner pulled beyond the first invalid entry")
+
+    monkeypatch.setattr(
+        operator["_validate_sequence_ledger"].__globals__["os"],
+        "scandir",
+        lambda _path: UnexpectedEntries(),
+    )
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"], match="unexpected entry"):
+            operator["_validate_sequence_ledger"](
+                ledger,
+                repo=repo,
+                state_authority=authority,
+            )
+    assert pulls == 1
+
+
+def test_sequence_ledger_directory_replacement_during_scan_is_rejected(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    repo, state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    ledger = state / "ledger"
+    displaced = state / "displaced-ledger"
+    operator_os = operator["_validate_sequence_ledger"].__globals__["os"]
+    real_scandir = operator_os.scandir
+
+    class ReplacingScandir:
+        def __init__(self, path: Path) -> None:
+            self._stream = real_scandir(path)
+
+        def __enter__(self) -> ReplacingScandir:
+            return self
+
+        def __exit__(self, *_args: object) -> None:
+            self._stream.close()
+            ledger.rename(displaced)
+            ledger.mkdir()
+
+        def __iter__(self) -> object:
+            return iter(self._stream)
+
+    monkeypatch.setattr(
+        operator_os,
+        "scandir",
+        lambda path: ReplacingScandir(Path(path)),
+    )
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"], match="directory drifted"):
+            operator["_validate_sequence_ledger"](
+                ledger,
+                repo=repo,
+                state_authority=authority,
+            )
+    assert displaced.is_dir()
+
+
+def test_operator_platform_authority_paths_ignore_environment_redirects(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    expected_base = operator["_trusted_platform_state_base"]()
+    expected_paths = operator["_authority_control_paths"]()
+    for name in (
+        "HOME",
+        "HOMEDRIVE",
+        "HOMEPATH",
+        "LOCALAPPDATA",
+        "USERPROFILE",
+        "XDG_STATE_HOME",
+    ):
+        monkeypatch.setenv(name, str(Path("Z:/untrusted-environment-redirect")))
+    assert operator["_trusted_platform_state_base"]() == expected_base
+    assert operator["_authority_control_paths"]() == expected_paths
+    assert operator["_default_state_root"]().parent == (
+        expected_base / "NaturePaper_PINN_ST"
+    )
+
+
+@pytest.mark.parametrize(
+    ("hresult", "owned"),
+    [(0x00000000, True), (0x00000001, True), (0x80010106, False)],
+)
+def test_operator_com_initialization_ownership_is_exact(
+    hresult: int,
+    owned: bool,
+) -> None:
+    operator = _operator_module()
+
+    class FakeFunction:
+        def __init__(self, result: object) -> None:
+            self.result = result
+            self.calls: list[tuple[object, ...]] = []
+
+        def __call__(self, *arguments: object) -> object:
+            self.calls.append(arguments)
+            return self.result
+
+    fake = types.SimpleNamespace(
+        CoInitializeEx=FakeFunction(hresult),
+        CoUninitialize=FakeFunction(None),
+    )
+    assert operator["_initialize_com_for_known_folder"](fake) is owned
+    assert len(fake.CoInitializeEx.calls) == 1
+    assert fake.CoUninitialize.calls == []
+    scoped = types.SimpleNamespace(
+        CoInitializeEx=FakeFunction(hresult),
+        CoUninitialize=FakeFunction(None),
+    )
+    with operator["_known_folder_com_scope"](scoped):
+        pass
+    assert len(scoped.CoInitializeEx.calls) == 1
+    assert len(scoped.CoUninitialize.calls) == (1 if owned else 0)
+
+
+def test_operator_com_initialization_rejects_other_hresult() -> None:
+    operator = _operator_module()
+
+    class FakeFunction:
+        def __init__(self, result: int) -> None:
+            self.result = result
+
+        def __call__(self, *_arguments: object) -> int:
+            return self.result
+
+    fake = types.SimpleNamespace(
+        CoInitializeEx=FakeFunction(0x80004005),
+        CoUninitialize=FakeFunction(0),
+    )
+    with pytest.raises(operator["OperatorError"], match="80004005"):
+        operator["_initialize_com_for_known_folder"](fake)
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows Known Folder smoke")
+def test_operator_windows_known_folder_smoke_under_preinitialized_com() -> None:
+    code = (
+        "import ctypes,runpy,sys;"
+        "ole=ctypes.WinDLL('ole32');"
+        "ole.CoInitializeEx.restype=ctypes.c_long;"
+        "hr=ole.CoInitializeEx(None,0);"
+        "m=runpy.run_path(sys.argv[1]);"
+        "p=m['_trusted_platform_state_base']();"
+        "print(p);"
+        "ole.CoUninitialize() if (int(hr)&0xffffffff) in (0,1) else None"
+    )
+    result = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", "-c", code, str(OPERATOR_PATH)],
+        check=False,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=10,
+    )
+    assert result.returncode == 0, result.stderr
+    assert Path(result.stdout.decode().strip()).is_absolute()
+
+
+def test_operator_authority_read_requires_kernel_lock(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    repo, state, _locator, _authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    with pytest.raises(operator["OperatorError"], match="kernel lock"):
+        operator["_load_state_authority"](repo, state)
+
+
+def test_operator_public_authority_binds_head_and_all_fixed_paths(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    _repo, _state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    assert authority["head_sha256"] == hashlib.sha256(
+        operator["_authority_control_paths"]()["head"].read_bytes()
+    ).hexdigest()
+    for name in ("fault", "head", "locator", "lock"):
+        assert authority[f"{name}_path_binding_sha256"] == operator[
+            "_control_path_binding_sha256"
+        ](name, operator["_authority_control_paths"]()[name])
+
+
+def test_operator_execute_and_transfer_hold_lock_for_entire_locked_body(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    repo, _state, _locator, _authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    globals_ = operator["_execute"].__globals__
+    monkeypatch.setitem(globals_, "_require_isolated_operator", lambda: None)
+
+    def locked_body(_arguments: object, observed_repo: Path) -> dict[str, object]:
+        assert observed_repo == repo
+        assert globals_["_AUTHORITY_LOCK_CONTEXT"] is not None
+        return {"locked": True}
+
+    monkeypatch.setitem(globals_, "_execute_locked", locked_body)
+    monkeypatch.setitem(globals_, "_transfer_only_locked", locked_body)
+    arguments = types.SimpleNamespace(repo=repo)
+    assert operator["_execute"](arguments) == {"locked": True}
+    assert globals_["_AUTHORITY_LOCK_CONTEXT"] is None
+    assert operator["_transfer_only"](arguments) == {"locked": True}
+    assert globals_["_AUTHORITY_LOCK_CONTEXT"] is None
+
+
+def test_operator_kernel_lock_rejects_competing_process(
+    tmp_path: Path,
+) -> None:
+    operator = _operator_module()
+    anchor = tmp_path / "kernel-lock-anchor"
+    anchor.write_bytes(b"anchor\n")
+    code = (
+        "import os,runpy,sys;"
+        "m=runpy.run_path(sys.argv[1]);"
+        "fd=os.open(sys.argv[2],os.O_RDWR);"
+        "token=m['_acquire_kernel_lock'](fd);"
+        "sys.stdout.write('LOCKED\\n');sys.stdout.flush();"
+        "sys.stdin.buffer.read(1);"
+        "m['_release_kernel_lock'](fd,token);os.close(fd)"
+    )
+    process = subprocess.Popen(
+        [sys.executable, "-I", "-S", "-B", "-c", code, str(OPERATOR_PATH), str(anchor)],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        assert process.stdout is not None
+        assert process.stdout.readline().rstrip(b"\r\n") == b"LOCKED"
+        descriptor = os.open(anchor, os.O_RDWR)
+        try:
+            with pytest.raises(operator["OperatorError"], match="lock is held"):
+                operator["_acquire_kernel_lock"](descriptor)
+        finally:
+            os.close(descriptor)
+    finally:
+        stdout, stderr = process.communicate(input=b"x", timeout=10)
+        assert process.returncode == 0, (stdout, stderr)
+
+
+def test_operator_kernel_lock_is_released_by_abrupt_handle_close(
+    tmp_path: Path,
+) -> None:
+    operator = _operator_module()
+    anchor = tmp_path / "abrupt-close-kernel-lock"
+    anchor.write_bytes(b"anchor\n")
+    code = (
+        "import os,runpy,sys,time;"
+        "m=runpy.run_path(sys.argv[1]);"
+        "fd=os.open(sys.argv[2],os.O_RDWR);"
+        "m['_acquire_kernel_lock'](fd);"
+        "sys.stdout.write('LOCKED\\n');sys.stdout.flush();"
+        "time.sleep(60)"
+    )
+    process = subprocess.Popen(
+        [sys.executable, "-I", "-S", "-B", "-c", code, str(OPERATOR_PATH), str(anchor)],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        assert process.stdout is not None
+        assert process.stdout.readline().rstrip(b"\r\n") == b"LOCKED"
+        process.kill()
+        process.wait(timeout=10)
+        descriptor = os.open(anchor, os.O_RDWR)
+        token = operator["_acquire_kernel_lock"](descriptor)
+        operator["_release_kernel_lock"](descriptor, token)
+        os.close(descriptor)
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait(timeout=10)
 
 
 def test_operator_state_must_be_outside_repository(tmp_path: Path) -> None:
@@ -2098,6 +2545,291 @@ def test_operator_state_must_be_outside_repository(tmp_path: Path) -> None:
         operator["_outside_repository"](repo / "audit", repo)
     external = tmp_path / "state"
     assert operator["_outside_repository"](external, repo) == external
+
+
+def test_operator_rejects_empty_or_relocated_state_before_policy_use(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    repo, state, _locator, _authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    replacement = tmp_path / "replacement"
+    replacement.mkdir()
+    missing = tmp_path / "missing"
+    calls: list[str] = []
+    execute_globals = operator["_execute"].__globals__
+    monkeypatch.setitem(execute_globals, "_require_isolated_operator", lambda: None)
+    monkeypatch.setitem(
+        execute_globals,
+        "_load_ssh_policy",
+        lambda *_args: calls.append("policy"),
+    )
+    arguments = types.SimpleNamespace(
+        repo=repo,
+        state_root=missing,
+        ssh_policy_manifest=tmp_path / "unused-policy.json",
+    )
+    with pytest.raises(operator["OperatorError"], match="uninitialized"):
+        operator["_execute"](arguments)
+    assert not missing.exists()
+    assert calls == []
+
+    arguments.state_root = replacement
+    with pytest.raises(
+        operator["OperatorError"], match="replacement state-root"
+    ):
+        operator["_execute"](arguments)
+    assert calls == []
+
+    relocated = tmp_path / "relocated"
+    relocated_ledger = relocated / "ledger"
+    relocated_ledger.mkdir(parents=True)
+    for source in (state / "ledger").iterdir():
+        (relocated_ledger / source.name).write_bytes(source.read_bytes())
+    marker_name = operator["SEQUENCE_NAMESPACE_FILENAME"]
+    (relocated / marker_name).write_bytes((state / marker_name).read_bytes())
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(
+            operator["OperatorError"], match="migration is forbidden"
+        ):
+            operator["_load_state_authority"](repo, relocated)
+
+
+@pytest.mark.parametrize(
+    "corruption",
+    [
+        "gap",
+        "truncated-tail",
+        "unexpected-entry",
+        "directory-reservation",
+        "noncanonical-reservation",
+        "sequence-payload-mismatch",
+        "duplicate-capture-id",
+        "duplicate-run-role",
+        "genesis-byte-drift",
+    ],
+)
+def test_operator_full_sequence_ledger_validation_fails_closed(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    corruption: str,
+) -> None:
+    operator = _operator_module()
+    repo, state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    ledger = state / "ledger"
+    sixth = ledger / "sequence-00000000000000000006.json"
+    if corruption == "gap":
+        sixth.rename(ledger / "sequence-00000000000000000007.json")
+    elif corruption == "truncated-tail":
+        sixth.unlink()
+    elif corruption == "unexpected-entry":
+        (ledger / "README.txt").write_bytes(b"not-ledger-state\n")
+    elif corruption == "directory-reservation":
+        sixth.unlink()
+        sixth.mkdir()
+    elif corruption == "noncanonical-reservation":
+        sixth.write_bytes(b"{}\n")
+    else:
+        payload = json.loads(sixth.read_bytes())
+        if corruption == "sequence-payload-mismatch":
+            payload["capture_sequence"] = 5
+        elif corruption in {"duplicate-capture-id", "duplicate-run-role"}:
+            first = json.loads(
+                (ledger / "sequence-00000000000000000001.json").read_bytes()
+            )
+            if corruption == "duplicate-capture-id":
+                payload["capture_id"] = first["capture_id"]
+            else:
+                payload["run_id"] = first["run_id"]
+                payload["role_id"] = first["role_id"]
+        else:
+            payload["capture_id"] = "cap-existing-six-drifted"
+        sixth.write_bytes(operator["_canonical_bytes"](payload))
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"]):
+            operator["_validate_sequence_ledger"](
+                ledger,
+                repo=repo,
+                state_authority=authority,
+            )
+
+
+@pytest.mark.parametrize(
+    "drift",
+    ["ahead", "behind", "inventory-digest", "tail-digest"],
+)
+def test_operator_mutable_head_must_exactly_match_ledger(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    drift: str,
+) -> None:
+    operator = _operator_module()
+    repo, state, _locator, _authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    paths = operator["_authority_control_paths"]()
+    head = json.loads(paths["head"].read_bytes())
+    if drift == "ahead":
+        head["high_water"] += 1
+    elif drift == "behind":
+        head["high_water"] -= 1
+    elif drift == "inventory-digest":
+        head["inventory_sha256"] = "1" * 64
+    else:
+        head["tail_sha256"] = "2" * 64
+    paths["head"].write_bytes(operator["_canonical_bytes"](head))
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"], match="head differ"):
+            operator["_load_state_authority"](repo, state)
+    fault = json.loads(paths["fault"].read_bytes())
+    assert fault["status"] == operator["STATE_FAULT_LATCHED_STATUS"]
+    assert fault["failure_stage"] == "LEDGER_HEAD_MISMATCH"
+
+
+def test_operator_post_genesis_tail_rollback_is_latched(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    repo, state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    with operator["_authority_kernel_lock"](repo):
+        sequence = operator["_reserve_sequence"](
+            state / "ledger",
+            repo=repo,
+            state_authority=authority,
+            run_id="run-tail-rollback",
+            capture_id="cap-tail-rollback",
+            role_id="GPU1_ISOLATED_SUMO_1_25_REFERENCE",
+            commit="b" * 40,
+            policy_binding_sha256="e" * 64,
+        )
+    assert sequence == 7
+    tail = state / "ledger" / f"sequence-{sequence:020d}.json"
+    tail.unlink()
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"], match="head differ"):
+            operator["_load_state_authority"](repo, state)
+    fault = json.loads(operator["_authority_control_paths"]()["fault"].read_bytes())
+    assert fault["status"] == operator["STATE_FAULT_LATCHED_STATUS"]
+
+
+@pytest.mark.parametrize("crash_stage", ["write", "fsync", "replace"])
+def test_operator_append_crash_never_unlinks_ledger_and_latches_fault(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    crash_stage: str,
+) -> None:
+    operator = _operator_module()
+    repo, state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    globals_ = operator["_reserve_sequence"].__globals__
+    paths = operator["_authority_control_paths"]()
+    if crash_stage == "write":
+        original = os.write
+        injected = False
+
+        def crash_once(descriptor: int, raw: bytes) -> int:
+            nonlocal injected
+            if not injected:
+                injected = True
+                if raw:
+                    original(descriptor, raw[:1])
+                raise OSError("injected ledger write crash")
+            return original(descriptor, raw)
+
+        monkeypatch.setattr(globals_["os"], "write", crash_once)
+    elif crash_stage == "fsync":
+        original_fsync = os.fsync
+        injected = False
+
+        def fsync_crash_once(descriptor: int) -> None:
+            nonlocal injected
+            if not injected:
+                injected = True
+                raise OSError("injected ledger fsync crash")
+            original_fsync(descriptor)
+
+        monkeypatch.setattr(globals_["os"], "fsync", fsync_crash_once)
+    else:
+        original_replace = os.replace
+
+        def head_replace_crash(source: object, destination: object) -> None:
+            if Path(destination) == paths["head"]:
+                raise OSError("injected head replace crash")
+            original_replace(source, destination)
+
+        monkeypatch.setattr(globals_["os"], "replace", head_replace_crash)
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"]):
+            operator["_reserve_sequence"](
+                state / "ledger",
+                repo=repo,
+                state_authority=authority,
+                run_id=f"run-crash-{crash_stage}",
+                capture_id=f"cap-crash-{crash_stage}",
+                role_id="GPU1_ISOLATED_SUMO_1_25_REFERENCE",
+                commit="b" * 40,
+                policy_binding_sha256="e" * 64,
+            )
+    seventh = state / "ledger" / "sequence-00000000000000000007.json"
+    assert seventh.exists()
+    fault = json.loads(paths["fault"].read_bytes())
+    assert fault["status"] == operator["STATE_FAULT_LATCHED_STATUS"]
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"], match="fault latch"):
+            operator["_load_state_authority"](repo, state)
+    assert not (
+        state / "ledger" / "sequence-00000000000000000008.json"
+    ).exists()
+
+
+def test_operator_state_authority_rejects_locator_or_marker_drift(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    operator = _operator_module()
+    repo, state, locator, _authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    locator_raw = locator.read_bytes()
+    locator.unlink()
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"]):
+            operator["_load_state_authority"](repo, state)
+    locator.write_bytes(locator_raw)
+
+    marker_path = state / operator["SEQUENCE_NAMESPACE_FILENAME"]
+    marker = json.loads(marker_path.read_bytes())
+    marker["status"] = "REPLACED"
+    marker_path.write_bytes(operator["_canonical_bytes"](marker))
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"], match="marker differs"):
+            operator["_load_state_authority"](repo, state)
+
+    marker["status"] = operator["SEQUENCE_NAMESPACE_STATUS"]
+    marker_raw = operator["_canonical_bytes"](marker)
+    marker_path.write_bytes(marker_raw)
+    locator_payload = json.loads(locator.read_bytes())
+    locator_payload["namespace_marker_sha256"] = hashlib.sha256(
+        marker_raw
+    ).hexdigest()
+    locator.write_bytes(operator["_canonical_bytes"](locator_payload))
+    first = state / "ledger" / "sequence-00000000000000000001.json"
+    first_payload = json.loads(first.read_bytes())
+    first_payload["capture_id"] = "cap-existing-one-drifted"
+    first.write_bytes(operator["_canonical_bytes"](first_payload))
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(
+            operator["OperatorError"], match="sequence ledger validation failed"
+        ):
+            operator["_load_state_authority"](repo, state)
 
 
 def test_operator_remote_command_has_only_frozen_role_authority() -> None:
@@ -2535,22 +3267,33 @@ def test_operator_recovery_rejects_changed_policy_binding(
         )
 
 
-def test_operator_campaign_requires_exact_ledger_reservations(tmp_path: Path) -> None:
+def test_operator_campaign_requires_exact_ledger_reservations(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     operator = _operator_module()
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    state = tmp_path / "state"
+    repo, state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
     binding_sha = "d" * 64
     commit = "a" * 40
-    campaign = operator["_reserve_campaign"](state, commit, binding_sha)
-    captures = operator["_validate_campaign_and_ledger"](
-        campaign,
-        repo=repo,
-        state_root=state,
-        run_id=campaign["run_id"],
-        commit=commit,
-        policy_binding_sha256=binding_sha,
-    )
+    with operator["_authority_kernel_lock"](repo):
+        campaign = operator["_reserve_campaign"](
+            state,
+            commit,
+            binding_sha,
+            repo=repo,
+            state_authority=authority,
+        )
+        captures = operator["_validate_campaign_and_ledger"](
+            campaign,
+            repo=repo,
+            state_root=state,
+            run_id=campaign["run_id"],
+            commit=commit,
+            policy_binding_sha256=binding_sha,
+            state_authority=authority,
+        )
     assert captures == campaign["captures"]
     first = captures[0]
     ledger_path = state / "ledger" / (
@@ -2559,15 +3302,17 @@ def test_operator_campaign_requires_exact_ledger_reservations(tmp_path: Path) ->
     tampered = json.loads(ledger_path.read_bytes())
     tampered["policy_binding_sha256"] = "e" * 64
     ledger_path.write_bytes(operator["_canonical_bytes"](tampered))
-    with pytest.raises(operator["OperatorError"], match="differs from campaign"):
-        operator["_validate_campaign_and_ledger"](
-            campaign,
-            repo=repo,
-            state_root=state,
-            run_id=campaign["run_id"],
-            commit=commit,
-            policy_binding_sha256=binding_sha,
-        )
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"]):
+            operator["_validate_campaign_and_ledger"](
+                campaign,
+                repo=repo,
+                state_root=state,
+                run_id=campaign["run_id"],
+                commit=commit,
+                policy_binding_sha256=binding_sha,
+                state_authority=authority,
+            )
 
 
 def test_operator_rejects_same_effective_target_under_distinct_aliases() -> None:
@@ -2605,21 +3350,34 @@ def test_operator_rejects_windows_reparse_points(
         operator["_outside_repository"](external, repo)
 
 
-def test_operator_sequence_ledger_saturation_fails_closed(tmp_path: Path) -> None:
+def test_operator_sequence_ledger_saturation_fails_closed(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     operator = _operator_module()
-    ledger = tmp_path / "ledger"
-    ledger.mkdir()
-    maximum = operator["MAX_SEQUENCE"]
-    (ledger / f"sequence-{maximum:020d}.json").write_text("reserved\n")
-    with pytest.raises(operator["OperatorError"], match="saturated"):
-        operator["_reserve_sequence"](
-            ledger,
-            run_id="run-a",
-            capture_id="cap-a",
-            role_id="GPU1_ISOLATED_SUMO_1_25_REFERENCE",
-            commit="a" * 40,
-            policy_binding_sha256="f" * 64,
-        )
+    repo, state, _locator, authority = _operator_state_authority_fixture(
+        operator, tmp_path, monkeypatch
+    )
+    monkeypatch.setitem(
+        operator["_reserve_sequence"].__globals__, "MAX_SEQUENCE", 6
+    )
+    monkeypatch.setitem(
+        operator["_reserve_sequence"].__globals__,
+        "_revalidate_state_authority",
+        lambda *_args: authority,
+    )
+    with operator["_authority_kernel_lock"](repo):
+        with pytest.raises(operator["OperatorError"], match="saturated"):
+            operator["_reserve_sequence"](
+                state / "ledger",
+                repo=repo,
+                state_authority=authority,
+                run_id="run-a",
+                capture_id="cap-a",
+                role_id="GPU1_ISOLATED_SUMO_1_25_REFERENCE",
+                commit="a" * 40,
+                policy_binding_sha256="f" * 64,
+            )
 
 
 def test_operator_ssh_session_rejects_oversized_stderr_before_audit(
@@ -2629,18 +3387,17 @@ def test_operator_ssh_session_rejects_oversized_stderr_before_audit(
     repo, manifest_path, _paths = _external_ssh_policy_fixture(operator, tmp_path)
     policy = operator["_load_ssh_policy"](repo, manifest_path)
     oversized = b"x" * (operator["MAX_STDERR_BYTES"] + 1)
-    fake_subprocess = types.SimpleNamespace(
-        DEVNULL=-1,
-        PIPE=-1,
-        SubprocessError=Exception,
-        run=lambda *_args, **_kwargs: types.SimpleNamespace(
-            returncode=0, stdout=b"", stderr=oversized
-        ),
-    )
     monkeypatch.setitem(
         operator["_run_ssh_text"].__globals__,  # type: ignore[attr-defined]
-        "subprocess",
-        fake_subprocess,
+        "_run_bounded_process",
+        lambda *_args, **_kwargs: types.SimpleNamespace(
+            returncode=1,
+            stdout=b"",
+            stdout_overbound=False,
+            stderr=oversized,
+            stderr_overbound=True,
+            timed_out=False,
+        ),
     )
     with pytest.raises(operator["OperatorError"], match="did not complete"):
         operator["_run_ssh_text"](
@@ -2724,14 +3481,14 @@ def test_operator_deploy_command_verifies_exact_tar_members_and_hashes(
     )
     monkeypatch.setitem(
         globals_,
-        "subprocess",
-        types.SimpleNamespace(
-            DEVNULL=-1,
-            PIPE=-1,
-            SubprocessError=Exception,
-            run=lambda *_args, **_kwargs: types.SimpleNamespace(
-                returncode=0, stdout=b"", stderr=ssh_evidence
-            ),
+        "_run_bounded_process",
+        lambda *_args, **_kwargs: types.SimpleNamespace(
+            returncode=0,
+            stdout=b"",
+            stdout_overbound=False,
+            stderr=ssh_evidence,
+            stderr_overbound=False,
+            timed_out=False,
         ),
     )
     source_records = {

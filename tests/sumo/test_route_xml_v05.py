@@ -172,7 +172,7 @@ def _line_sha256(line: str) -> str:
 
 def test_authority_hashes_and_hold_governance_are_hard_pinned() -> None:
     assert FROZEN_CONTRACT_ARTIFACT_SHA256 == (
-        "7eef4f885a6374941a1c0ee1900419a97b4d1c4f393ed0cb9b7635b439cb954e"
+        "e53b81fe2d5ad0558066e86febae50a0e332d834ec310379a2656237541d36b6"
     )
     assert FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256 == (
         "e717f076bada5bd79095ee0b63cdc6c41eadcc5e415dbcc98391e91ee73c0ca0"

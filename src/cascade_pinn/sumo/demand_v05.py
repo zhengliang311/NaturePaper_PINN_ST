@@ -24,10 +24,10 @@ STRUCTURAL_SCHEMA_VERSION = "0.4.0"
 BUNDLE_SCHEMA_VERSION = "T2-DEMAND-ROUTE-BUNDLE-v0.5.0"
 BUNDLE_DIGEST_FIELD = "demand_route_bundle_sha256"
 FROZEN_CONTRACT_ARTIFACT_SHA256 = (
-    "7eef4f885a6374941a1c0ee1900419a97b4d1c4f393ed0cb9b7635b439cb954e"
+    "e53b81fe2d5ad0558066e86febae50a0e332d834ec310379a2656237541d36b6"
 )
 FROZEN_CONTRACT_PAYLOAD_SHA256 = (
-    "36f53291b124d0e6df38907ca7bb303c919ce0a4a0802a197914ccf68782500a"
+    "a5b029ce03c99e9978d3085a945c06d8df431b41f33bfaf8abc6be28272e15e6"
 )
 FROZEN_STRUCTURAL_CONTRACT_ARTIFACT_SHA256 = (
     "e717f076bada5bd79095ee0b63cdc6c41eadcc5e415dbcc98391e91ee73c0ca0"
@@ -175,8 +175,94 @@ _FAILURE_GOVERNANCE = {
     "current_campaign_status": "NOT_RUN",
 }
 _DB_SV01_ASSUMPTION = (
-    "all_explicit_vType_and_vehicle_attributes_parse_and_read_back_exactly"
+    "frozen_route_XML_native_load_and_scoped_official_TraCI_readback_are_exact"
 )
+_DB_SV01_OBSERVATION_CONTRACT = {
+    "formal_coverage": {
+        "profile_seed_route_XML_artifacts_per_environment": 12,
+        "frozen_server_environments": 2,
+        "independent_zero_step_sessions_total": 24,
+        "canary_sessions_count_as_formal_evidence": False,
+    },
+    "observation_boundary": "after_TraCI_connect_before_first_simulationStep",
+    "required_runtime_options": {
+        "route-steps": 0,
+        "ignore-route-errors": False,
+    },
+    "zero_step_invariants": {
+        "simulationStep_calls": 0,
+        "simulation_time_api": "traci.simulation.getTime",
+        "simulation_time_before_and_after_seconds": "exact_binary64_zero",
+        "active_vehicle_ID_api": "traci.vehicle.getIDList",
+        "active_vehicle_ID_set": "exact_empty_set",
+    },
+    "official_TraCI_readback": {
+        "vehicle_type_ID_membership": {
+            "api": "traci.vehicletype.getIDList",
+            "comparison": "expected_ID_present_exactly_once",
+        },
+        "vehicle_type_string_fields": {
+            "vClass": "traci.vehicletype.getVehicleClass",
+        },
+        "vehicle_type_binary64_fields": {
+            "length_m_decimal": "traci.vehicletype.getLength",
+            "minGap_m_decimal": "traci.vehicletype.getMinGap",
+            "maxSpeed_mps_decimal": "traci.vehicletype.getMaxSpeed",
+            "accel_mps2_decimal": "traci.vehicletype.getAccel",
+            "decel_mps2_decimal": "traci.vehicletype.getDecel",
+            "emergencyDecel_mps2_decimal": (
+                "traci.vehicletype.getEmergencyDecel"
+            ),
+            "tau_seconds_decimal": "traci.vehicletype.getTau",
+            "sigma_decimal": "traci.vehicletype.getImperfection",
+            "speedFactor_decimal": "traci.vehicletype.getSpeedFactor",
+            "speedDev_decimal": "traci.vehicletype.getSpeedDeviation",
+        },
+        "route_ID_set": {
+            "api": "traci.route.getIDList",
+            "comparison": "exact_expected_set_cardinality_and_no_duplicates",
+        },
+        "route_ordered_edge_sequences": {
+            "api": "traci.route.getEdges",
+            "comparison": "exact_ordered_edge_ID_sequence_for_every_route",
+        },
+        "loaded_vehicle_ID_set": {
+            "api": "traci.vehicle.getLoadedIDList",
+            "comparison": "exact_expected_set_cardinality_and_no_duplicates",
+        },
+    },
+    "comparison_semantics": {
+        "binary64_fields": (
+            "finite_exact_IEEE754_binary64_bits_of_frozen_decimal_parse"
+        ),
+        "unordered_ID_collections": "exact_set_cardinality_and_no_duplicates",
+        "ordered_edge_sequences": "exact_order_and_exact_membership",
+    },
+    "source_bytes_and_native_load_only": [
+        "vType.carFollowModel",
+        "vType.numeric_XML_lexemes",
+        "vehicle.type",
+        "vehicle.route",
+        "vehicle.depart",
+        "vehicle.departLane",
+        "vehicle.departPos",
+        "vehicle.departSpeed",
+        "vehicle.arrivalLane",
+        "vehicle.arrivalPos",
+        "vehicle.arrivalSpeed",
+    ],
+    "prohibited_surrogate_evidence": [
+        "generic_parameter_shadow_fields",
+        "undocumented_getters",
+        "active_vehicle_getters_for_future_loaded_vehicle_attributes",
+    ],
+    "native_load_acceptance": {
+        "complete_route_file_loaded_before_observation": True,
+        "SUMO_route_errors": 0,
+        "SUMO_process_exit_code": 0,
+    },
+    "failure_action": "ANY_SESSION_MISMATCH_FAILS_FORMAL_BATCH_AND_KEEPS_NOT_RUN",
+}
 _TLS_PASS_CONDITION = (
     "Both compiled program definitions exist, explicit setup and readback name the "
     "selected tls_plan_id at every controlled TLS, and all four required evidence "
@@ -1250,6 +1336,13 @@ def _validate_execution_gates(data: dict[str, Any]) -> None:
         expected_fields = (
             ("gate_id", "priority", "status", "assumption", "environments")
             if expected_id == "DB-SV13"
+            else (
+                "gate_id",
+                "assumption",
+                "observation_contract",
+                "environments",
+            )
+            if expected_id == "DB-SV01"
             else ("gate_id", "assumption", "environments")
         )
         gate = _keys(value, expected_fields, name=expected_id)
@@ -1257,6 +1350,12 @@ def _validate_execution_gates(data: dict[str, Any]) -> None:
             raise DemandV05Error("DB-SV IDs/order/server environments are not exact")
         if expected_id == "DB-SV01" and gate["assumption"] != _DB_SV01_ASSUMPTION:
             raise DemandV05Error("DB-SV01 assumption is not exact")
+        if expected_id == "DB-SV01":
+            _assert_exact(
+                gate["observation_contract"],
+                _DB_SV01_OBSERVATION_CONTRACT,
+                name="DB-SV01.observation_contract",
+            )
         if expected_id == "DB-SV13" and gate["status"] != "NOT_RUN":
             raise DemandV05Error("DB-SV13 must remain NOT_RUN")
 

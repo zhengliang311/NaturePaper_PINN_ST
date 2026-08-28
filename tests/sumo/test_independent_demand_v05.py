@@ -18,8 +18,8 @@ CONTRACT_PATH = (
     ROOT / "configs" / "physics" / "t2_demand_behaviour_contract_v0.5.yaml"
 )
 STRUCTURAL_PATH = ROOT / "configs" / "physics" / "t2_sumo_structural_contract.yaml"
-CONTRACT_SHA256 = "7eef4f885a6374941a1c0ee1900419a97b4d1c4f393ed0cb9b7635b439cb954e"
-PAYLOAD_SHA256 = "36f53291b124d0e6df38907ca7bb303c919ce0a4a0802a197914ccf68782500a"
+CONTRACT_SHA256 = "e53b81fe2d5ad0558066e86febae50a0e332d834ec310379a2656237541d36b6"
+PAYLOAD_SHA256 = "a5b029ce03c99e9978d3085a945c06d8df431b41f33bfaf8abc6be28272e15e6"
 STRUCTURAL_SHA256 = "e717f076bada5bd79095ee0b63cdc6c41eadcc5e415dbcc98391e91ee73c0ca0"
 
 FROZEN_CASES = (
@@ -244,7 +244,7 @@ def test_oracle_authority_hashes_are_frozen_repository_known_answers() -> None:
     assert ORACLE.SOFTWARE_CROSSCHECK_STATUS == (
         "AVAILABLE_SOFTWARE_CROSSCHECK_NOT_EXTERNAL"
     )
-    assert len(contract_raw) == ORACLE.CONTRACT_ARTIFACT_BYTES == 36004
+    assert len(contract_raw) == ORACLE.CONTRACT_ARTIFACT_BYTES == 39302
     assert len(structural_raw) == ORACLE.STRUCTURAL_ARTIFACT_BYTES == 66238
 
 

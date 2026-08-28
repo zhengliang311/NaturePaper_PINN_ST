@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import contextlib
 import hashlib
 import io
 import json
@@ -25,13 +26,34 @@ import stat
 import subprocess
 import sys
 import tarfile
+import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Mapping, NoReturn, Sequence
 
 
 SCHEMA_VERSION = "T2-SUMO-RUNTIME-OPERATOR-v0.1.0"
 MANIFEST_SCHEMA_VERSION = "T2-SUMO-RUNTIME-DEPLOYMENT-MANIFEST-v0.1.0"
+CHAINED_RESERVATION_SCHEMA_VERSION = (
+    "T2-SUMO-RUNTIME-SEQUENCE-RESERVATION-v0.2.0"
+)
+EXECUTION_RESULT_SCHEMA_VERSION = (
+    "T2-SUMO-RUNTIME-EXECUTION-RESULT-v0.2.0"
+)
+TRANSFER_RESULT_SCHEMA_VERSION = "T2-SUMO-RUNTIME-TRANSFER-RESULT-v0.2.0"
+CAPTURE_FAILURE_SCHEMA_VERSION = (
+    "T2-SUMO-RUNTIME-CAPTURE-FAILURE-v0.1.0"
+)
+DEPLOYMENT_FAILURE_SCHEMA_VERSION = (
+    "T2-SUMO-RUNTIME-DEPLOYMENT-FAILURE-v0.1.0"
+)
+DEPLOYMENT_CAMPAIGN_FAILURE_SCHEMA_VERSION = (
+    "T2-SUMO-RUNTIME-DEPLOYMENT-CAMPAIGN-FAILURE-v0.1.0"
+)
+CAMPAIGN_FAILURE_SCHEMA_VERSION = (
+    "T2-SUMO-RUNTIME-CAMPAIGN-FAILURE-v0.1.0"
+)
 DOMAIN_SCOPE = "road_transportation_network_only"
 LOCK_RELATIVE_PATH = (
     "configs/environments/t2_sumo_server_runtime_lock_v0.1.yaml"
@@ -62,10 +84,40 @@ LOCAL_CONTROLLED_SOURCE_PATHS = (
 LOCAL_SOURCE_PATHS = DEPLOYED_SOURCE_PATHS + LOCAL_CONTROLLED_SOURCE_PATHS
 REMOTE_BASE = ".naturepaper-pinn-st/runtime-attestation-v05"
 MAX_RECEIPT_BYTES = 524288
+MAX_STDOUT_BYTES = 2 << 20
 MAX_STDERR_BYTES = 2 << 20
+MAX_FAILURE_ERROR_CHARS = 1000
+MAX_UNEXPECTED_CAMPAIGN_ENTRIES = 64
 MAX_SEQUENCE = (1 << 63) - 1
+MAX_SEQUENCE_LEDGER_ENTRIES = 4096
+MAX_SEQUENCE_RESERVATION_BYTES = 16_384
 SSH_POLICY_SCHEMA_VERSION = "T2-SUMO-RUNTIME-SSH-POLICY-v0.1.0"
 POLICY_BINDING_SCHEMA_VERSION = "T2-SUMO-RUNTIME-POLICY-BINDING-v0.1.0"
+STATE_LOCATOR_SCHEMA_VERSION = "T2-SUMO-RUNTIME-STATE-LOCATOR-v0.2.0"
+SEQUENCE_NAMESPACE_SCHEMA_VERSION = (
+    "T2-SUMO-RUNTIME-SEQUENCE-NAMESPACE-v0.1.0"
+)
+SEQUENCE_NAMESPACE_FILENAME = "sequence_namespace.json"
+STATE_LOCATOR_FILENAME = "runtime-attestation-v05-state-locator.json"
+STATE_HEAD_FILENAME = "runtime-attestation-v05-state-head.json"
+STATE_HEAD_PENDING_FILENAME = "runtime-attestation-v05-state-head.pending.json"
+STATE_LOCK_FILENAME = "runtime-attestation-v05-authority.lock"
+STATE_FAULT_FILENAME = "runtime-attestation-v05-authority-fault.json"
+STATE_FAULT_PENDING_FILENAME = (
+    "runtime-attestation-v05-authority-fault.pending.json"
+)
+STATE_LOCATOR_STATUS = "BOUND_SINGLE_ROOT_NO_MIGRATION"
+SEQUENCE_NAMESPACE_STATUS = "ACTIVE_SINGLE_PERSISTENT_NAMESPACE"
+STATE_HEAD_SCHEMA_VERSION = "T2-SUMO-RUNTIME-STATE-HEAD-v0.1.0"
+STATE_HEAD_STATUS = "ACTIVE_EXACT_LEDGER_HEAD"
+STATE_LOCK_SCHEMA_VERSION = "T2-SUMO-RUNTIME-AUTHORITY-LOCK-v0.1.0"
+STATE_LOCK_STATUS = "PERSISTENT_KERNEL_LOCK_ANCHOR"
+STATE_FAULT_SCHEMA_VERSION = "T2-SUMO-RUNTIME-AUTHORITY-FAULT-v0.1.0"
+STATE_FAULT_CLEAR_STATUS = "CLEAR_NO_FAULT_LATCH"
+STATE_FAULT_LATCHED_STATUS = "LATCHED_MANUAL_REVIEW_REQUIRED"
+_STATE_ROOT_BINDING_DOMAIN = b"T2-SUMO-RUNTIME-STATE-ROOT-PATH-v1\x00"
+_LEDGER_INVENTORY_DOMAIN = b"T2-SUMO-RUNTIME-LEDGER-INVENTORY-v1\x00"
+_CONTROL_PATH_BINDING_DOMAIN = b"T2-SUMO-RUNTIME-CONTROL-PATH-v1\x00"
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z", re.ASCII)
 _HOST_KEY_ALGORITHM = re.compile(
     r"[A-Za-z0-9][A-Za-z0-9@+._-]{0,127}\Z", re.ASCII
@@ -102,6 +154,7 @@ _ROLE_ORDER = (
         "g2candidate",
     ),
 )
+_AUTHORITY_LOCK_CONTEXT: dict[str, Any] | None = None
 _SSH_OPTIONS = (
     "-o", "BatchMode=yes",
     "-o", "PasswordAuthentication=no",
@@ -137,6 +190,63 @@ _SSH_OPTIONS = (
 
 class OperatorError(RuntimeError):
     """A local source, provenance, transport, or receipt check failed."""
+
+
+class _TransportForensicError(OperatorError):
+    """A transport failed while retaining bounded diagnostic attributes."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        failure_stage: str | None = None,
+        return_code: int | None = None,
+        stdout: bytes | None = None,
+        stdout_overbound: bool = False,
+        stderr: bytes | None = None,
+        stderr_overbound: bool = False,
+        timed_out: bool = False,
+        prior_sessions: Sequence[dict[str, Any]] = (),
+    ) -> None:
+        super().__init__(message)
+        self.failure_stage = failure_stage
+        self.return_code = return_code
+        self.stdout = stdout
+        self.stdout_overbound = stdout_overbound
+        self.stderr = stderr
+        self.stderr_overbound = stderr_overbound
+        self.timed_out = timed_out
+        self.prior_sessions = list(prior_sessions)
+
+
+class _BoundedProcessResult:
+    """Result of a process whose two output streams were concurrently capped."""
+
+    __slots__ = (
+        "returncode",
+        "stderr",
+        "stderr_overbound",
+        "stdout",
+        "stdout_overbound",
+        "timed_out",
+    )
+
+    def __init__(
+        self,
+        *,
+        returncode: int,
+        stdout: bytes,
+        stderr: bytes,
+        stdout_overbound: bool,
+        stderr_overbound: bool,
+        timed_out: bool,
+    ) -> None:
+        self.returncode = returncode
+        self.stdout = stdout
+        self.stderr = stderr
+        self.stdout_overbound = stdout_overbound
+        self.stderr_overbound = stderr_overbound
+        self.timed_out = timed_out
 
 
 def _require_isolated_operator() -> None:
@@ -188,6 +298,202 @@ def _safe_git_environment(environment: dict[str, str] | None = None) -> dict[str
     clean["GIT_NO_REPLACE_OBJECTS"] = "1"
     clean["LC_ALL"] = "C"
     return clean
+
+
+def _run_bounded_process(
+    command: Sequence[str],
+    *,
+    environment: dict[str, str],
+    timeout_seconds: float,
+    stdout_limit: int,
+    stderr_limit: int,
+) -> _BoundedProcessResult:
+    """Run a child with concurrent hard caps on both captured streams."""
+
+    if (
+        not command
+        or timeout_seconds <= 0
+        or stdout_limit < 0
+        or stderr_limit < 0
+    ):
+        raise OperatorError("bounded process parameters are invalid")
+    try:
+        process = subprocess.Popen(
+            list(command),
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=environment,
+        )
+    except (OSError, subprocess.SubprocessError) as error:
+        raise _TransportForensicError("bounded process launch failed") from error
+    if process.stdout is None or process.stderr is None:
+        try:
+            process.kill()
+        except OSError:
+            pass
+        try:
+            process.wait(timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            pass
+        raise OperatorError("bounded process pipes are unavailable")
+
+    stop_event = threading.Event()
+    stdout_buffer = bytearray()
+    stderr_buffer = bytearray()
+    stream_state: dict[str, Any] = {
+        "stderr_error": None,
+        "stderr_overbound": False,
+        "stdout_error": None,
+        "stdout_overbound": False,
+    }
+
+    def reader(
+        stream: Any,
+        buffer: bytearray,
+        limit: int,
+        name: str,
+    ) -> None:
+        try:
+            while True:
+                remaining = limit + 1 - len(buffer)
+                if remaining <= 0:
+                    stream_state[f"{name}_overbound"] = True
+                    stop_event.set()
+                    return
+                chunk = stream.read(min(65536, remaining))
+                if not chunk:
+                    return
+                if type(chunk) is not bytes:
+                    raise OperatorError("bounded process stream is not bytes")
+                buffer.extend(chunk)
+                if len(buffer) > limit:
+                    stream_state[f"{name}_overbound"] = True
+                    stop_event.set()
+                    return
+        except BaseException as error:
+            stream_state[f"{name}_error"] = error
+            stop_event.set()
+        finally:
+            try:
+                stream.close()
+            except OSError:
+                pass
+
+    stdout_thread = threading.Thread(
+        target=reader,
+        args=(process.stdout, stdout_buffer, stdout_limit, "stdout"),
+        daemon=True,
+        name="runtime-stdout-capture",
+    )
+    stderr_thread = threading.Thread(
+        target=reader,
+        args=(process.stderr, stderr_buffer, stderr_limit, "stderr"),
+        daemon=True,
+        name="runtime-stderr-capture",
+    )
+    started_threads: list[threading.Thread] = []
+    try:
+        stdout_thread.start()
+        started_threads.append(stdout_thread)
+        stderr_thread.start()
+        started_threads.append(stderr_thread)
+    except BaseException as error:
+        try:
+            process.kill()
+        except OSError:
+            pass
+        try:
+            process.wait(timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            pass
+        for thread in started_threads:
+            thread.join(timeout=10)
+        raise _TransportForensicError(
+            "bounded process stream reader could not start",
+            stdout=bytes(stdout_buffer),
+            stderr=bytes(stderr_buffer),
+        ) from error
+    deadline = time.monotonic() + timeout_seconds
+    timed_out = False
+    terminated = False
+    while process.poll() is None:
+        if stop_event.is_set():
+            terminated = True
+            break
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            timed_out = True
+            terminated = True
+            break
+        stop_event.wait(min(0.01, remaining))
+    if terminated:
+        try:
+            process.kill()
+        except OSError:
+            pass
+    try:
+        return_code = process.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        try:
+            process.kill()
+        except OSError:
+            pass
+        try:
+            return_code = process.wait(timeout=10)
+        except (OSError, subprocess.SubprocessError) as final_error:
+            raise _TransportForensicError(
+                "bounded process could not be reaped",
+                stdout=bytes(stdout_buffer),
+                stdout_overbound=bool(stream_state["stdout_overbound"]),
+                stderr=bytes(stderr_buffer),
+                stderr_overbound=bool(stream_state["stderr_overbound"]),
+                timed_out=timed_out,
+            ) from final_error
+    except (OSError, subprocess.SubprocessError) as error:
+        try:
+            process.kill()
+        except OSError:
+            pass
+        raise _TransportForensicError(
+            "bounded process wait failed",
+            stdout=bytes(stdout_buffer),
+            stdout_overbound=bool(stream_state["stdout_overbound"]),
+            stderr=bytes(stderr_buffer),
+            stderr_overbound=bool(stream_state["stderr_overbound"]),
+            timed_out=timed_out,
+        ) from error
+    stdout_thread.join(timeout=10)
+    stderr_thread.join(timeout=10)
+    if stdout_thread.is_alive() or stderr_thread.is_alive():
+        raise _TransportForensicError(
+            "bounded process stream readers did not terminate",
+            return_code=return_code,
+            stdout=bytes(stdout_buffer),
+            stdout_overbound=bool(stream_state["stdout_overbound"]),
+            stderr=bytes(stderr_buffer),
+            stderr_overbound=bool(stream_state["stderr_overbound"]),
+            timed_out=timed_out,
+        )
+    reader_error = stream_state["stdout_error"] or stream_state["stderr_error"]
+    if reader_error is not None:
+        raise _TransportForensicError(
+            "bounded process stream reader failed",
+            return_code=return_code,
+            stdout=bytes(stdout_buffer),
+            stdout_overbound=bool(stream_state["stdout_overbound"]),
+            stderr=bytes(stderr_buffer),
+            stderr_overbound=bool(stream_state["stderr_overbound"]),
+            timed_out=timed_out,
+        ) from reader_error
+    return _BoundedProcessResult(
+        returncode=return_code,
+        stdout=bytes(stdout_buffer),
+        stderr=bytes(stderr_buffer),
+        stdout_overbound=bool(stream_state["stdout_overbound"]),
+        stderr_overbound=bool(stream_state["stderr_overbound"]),
+        timed_out=timed_out,
+    )
 
 
 def _run_git(
@@ -359,7 +665,12 @@ def _fsync_parent(path: Path) -> None:
         os.close(descriptor)
 
 
-def _write_exclusive(path: Path, raw: bytes) -> None:
+def _write_exclusive(
+    path: Path,
+    raw: bytes,
+    *,
+    retain_on_failure: bool = False,
+) -> None:
     target = Path(os.path.abspath(path))
     if not target.parent.is_dir() or target.parent.is_symlink():
         raise OperatorError("exclusive output parent is unavailable")
@@ -388,12 +699,217 @@ def _write_exclusive(path: Path, raw: bytes) -> None:
     except BaseException:
         if descriptor >= 0:
             os.close(descriptor)
-        if created:
+        if created and not retain_on_failure:
             try:
                 os.unlink(target)
             except OSError:
                 pass
         raise
+
+
+def _bounded_error_record(stage: str, error: BaseException) -> dict[str, Any]:
+    message = str(error).encode(
+        "utf-8", errors="backslashreplace"
+    ).decode("utf-8", errors="strict")
+    truncated = len(message) > MAX_FAILURE_ERROR_CHARS
+    if truncated:
+        message = message[:MAX_FAILURE_ERROR_CHARS]
+    return {
+        "error_type": type(error).__name__,
+        "message": message,
+        "message_truncated": truncated,
+        "stage": stage,
+    }
+
+
+def _failure_directory(run_directory: Path) -> Path:
+    target = run_directory / "failures"
+    try:
+        target.mkdir(exist_ok=True)
+    except OSError as error:
+        raise OperatorError("failure evidence directory is unavailable") from error
+    metadata = os.lstat(target)
+    if target.is_symlink() or _is_reparse_stat(metadata) or not target.is_dir():
+        raise OperatorError("failure evidence directory is not controlled")
+    return target
+
+
+def _persist_failure_bytes(
+    failure_directory: Path,
+    filename: str,
+    raw: bytes | None,
+    *,
+    maximum: int,
+    stage: str,
+    secondary_errors: list[dict[str, Any]],
+    byte_count_hint: int | None = None,
+    overbound: bool = False,
+) -> dict[str, Any]:
+    available = raw is not None or byte_count_hint is not None
+    observed_byte_count = len(raw) if raw is not None else byte_count_hint
+    truncated = overbound or (
+        observed_byte_count is not None and observed_byte_count > maximum
+    )
+    prefix = raw[:maximum] if raw is not None else None
+    bounded = observed_byte_count is not None and not truncated
+    record: dict[str, Any] = {
+        "available": available,
+        "bounded": bounded if available else None,
+        "byte_count": observed_byte_count if not truncated else None,
+        "captured_prefix_byte_count": len(prefix) if prefix is not None else None,
+        "file": None,
+        "observed_byte_count_at_least": (
+            max(maximum + 1, observed_byte_count or 0)
+            if truncated
+            else None
+        ),
+        "persisted": False,
+        "sha256": hashlib.sha256(prefix).hexdigest() if prefix is not None else None,
+        "truncated": truncated,
+    }
+    if prefix is None:
+        if available and truncated:
+            secondary_errors.append(
+                _bounded_error_record(
+                    stage,
+                    OperatorError("forensic artifact exceeds its byte cap"),
+                )
+            )
+        return record
+    if truncated:
+        secondary_errors.append(
+            _bounded_error_record(
+                stage,
+                OperatorError(
+                    "forensic artifact exceeded its byte cap; prefix retained"
+                ),
+            )
+        )
+    target = failure_directory / filename
+    try:
+        _write_exclusive(target, prefix)
+    except BaseException as error:
+        secondary_errors.append(_bounded_error_record(stage, error))
+    else:
+        record["file"] = target.name
+        record["persisted"] = True
+    return record
+
+
+def _observe_failure_file(
+    path: Path,
+    *,
+    maximum: int,
+    stage: str,
+    secondary_errors: list[dict[str, Any]],
+    expected_raw: bytes | None = None,
+    durable: bool = False,
+) -> tuple[bytes | None, dict[str, Any]]:
+    record: dict[str, Any] = {
+        "available": False,
+        "bounded": None,
+        "byte_count": None,
+        "file": path.name,
+        "persisted": False,
+        "sha256": None,
+    }
+    try:
+        before = path.lstat()
+    except FileNotFoundError:
+        return None, record
+    except OSError as error:
+        secondary_errors.append(_bounded_error_record(stage, error))
+        return None, record
+    record["available"] = True
+    record["byte_count"] = before.st_size
+    record["bounded"] = 0 <= before.st_size <= maximum
+    if (
+        path.is_symlink()
+        or _is_reparse_stat(before)
+        or not stat.S_ISREG(before.st_mode)
+        or record["bounded"] is not True
+    ):
+        secondary_errors.append(
+            _bounded_error_record(
+                stage,
+                OperatorError("forensic file is not a bounded regular file"),
+            )
+        )
+        return None, record
+    def signature(item: os.stat_result) -> tuple[int, ...]:
+        return (
+            item.st_dev,
+            item.st_ino,
+            item.st_mode,
+            item.st_size,
+            item.st_mtime_ns,
+            item.st_ctime_ns,
+            getattr(item, "st_file_attributes", 0),
+        )
+
+    def path_identity(item: os.stat_result) -> tuple[int, ...]:
+        return (
+            item.st_dev,
+            item.st_ino,
+            item.st_mode,
+            item.st_size,
+            getattr(item, "st_file_attributes", 0),
+        )
+    flags = os.O_RDONLY
+    if hasattr(os, "O_BINARY"):
+        flags |= os.O_BINARY
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    descriptor = -1
+    try:
+        descriptor = os.open(path, flags)
+        opened = os.fstat(descriptor)
+        if (
+            path_identity(before) != path_identity(opened)
+            or not stat.S_ISREG(opened.st_mode)
+            or _is_reparse_stat(opened)
+            or not 0 <= opened.st_size <= maximum
+        ):
+            raise OperatorError("forensic file identity changed before readback")
+        chunks: list[bytes] = []
+        observed = 0
+        while True:
+            chunk = os.read(
+                descriptor,
+                min(1 << 20, maximum + 1 - observed),
+            )
+            if not chunk:
+                break
+            chunks.append(chunk)
+            observed += len(chunk)
+            if observed > maximum:
+                raise OperatorError("forensic file exceeds its byte cap")
+        after = os.fstat(descriptor)
+        raw = b"".join(chunks)
+    except BaseException as error:
+        secondary_errors.append(_bounded_error_record(stage, error))
+        return None, record
+    finally:
+        if descriptor >= 0:
+            try:
+                os.close(descriptor)
+            except BaseException as error:
+                secondary_errors.append(
+                    _bounded_error_record(f"{stage}_close", error)
+                )
+    if len(raw) != opened.st_size or signature(opened) != signature(after):
+        secondary_errors.append(
+            _bounded_error_record(
+                stage,
+                OperatorError("forensic file changed during readback"),
+            )
+        )
+        return None, record
+    record["sha256"] = hashlib.sha256(raw).hexdigest()
+    record["persisted"] = durable and (
+        expected_raw is None or raw == expected_raw
+    )
+    return raw, record
 
 
 def _outside_repository(path: Path, repo: Path) -> Path:
@@ -714,49 +1230,121 @@ def _new_session_id() -> str:
 def _reserve_sequence(
     ledger: Path,
     *,
+    repo: Path,
+    state_authority: dict[str, Any],
     run_id: str,
     capture_id: str,
     role_id: str,
     commit: str,
     policy_binding_sha256: str,
 ) -> int:
+    _require_authority_lock()
+    _safe_id(run_id, "run_id")
+    _safe_id(capture_id, "capture_id")
+    if role_id not in {item[0] for item in _ROLE_ORDER}:
+        raise OperatorError("sequence role is outside the frozen authority")
+    if _COMMIT.fullmatch(commit) is None:
+        raise OperatorError("sequence commit is invalid")
     if _SHA.fullmatch(policy_binding_sha256) is None:
         raise OperatorError("sequence policy binding is invalid")
-    ledger.mkdir(parents=True, exist_ok=True)
-    if ledger.is_symlink():
-        raise OperatorError("sequence ledger is a symlink")
-    while True:
-        observed = [
-            int(match.group(1))
-            for item in ledger.iterdir()
-            for match in (_SEQUENCE_FILE.fullmatch(item.name),)
-            if match is not None
-        ]
-        highest = max(observed, default=0)
-        if highest >= MAX_SEQUENCE:
-            raise OperatorError("sequence ledger is saturated")
-        sequence = highest + 1
-        reservation = {
-            "capture_id": capture_id,
-            "capture_sequence": sequence,
-            "git_commit": commit,
-            "policy_binding_sha256": policy_binding_sha256,
-            "reserved_at_utc": _now(),
-            "role_id": role_id,
-            "run_id": run_id,
-            "schema_version": SCHEMA_VERSION,
-            "status": "RESERVED_NEVER_REUSE",
-        }
-        target = ledger / f"sequence-{sequence:020d}.json"
+    current = _revalidate_state_authority(
+        repo, ledger.parent, state_authority
+    )
+    highest = current["high_water"]
+    if highest >= min(MAX_SEQUENCE, MAX_SEQUENCE_LEDGER_ENTRIES):
+        raise OperatorError("sequence ledger is saturated")
+    sequence = highest + 1
+    reservation = {
+        "capture_id": capture_id,
+        "capture_sequence": sequence,
+        "git_commit": commit,
+        "namespace_id": current["namespace_id"],
+        "policy_binding_sha256": policy_binding_sha256,
+        "previous_inventory": {
+            "high_water": highest,
+            "inventory_sha256": current["inventory_sha256"],
+            "tail_sha256": current["tail_sha256"],
+        },
+        "reserved_at_utc": _now(),
+        "role_id": role_id,
+        "run_id": run_id,
+        "schema_version": CHAINED_RESERVATION_SCHEMA_VERSION,
+        "status": "RESERVED_NEVER_REUSE",
+    }
+    target = ledger / f"sequence-{sequence:020d}.json"
+    try:
+        _write_exclusive(
+            target,
+            _canonical_bytes(reservation),
+            retain_on_failure=True,
+        )
+    except BaseException as error:
+        if target.exists() or target.is_symlink():
+            try:
+                _latch_authority_fault(
+                    stage="LEDGER_APPEND_WRITE_FAILED",
+                    state_authority=current,
+                )
+            except BaseException as latch_error:
+                raise OperatorError(
+                    "ledger append failed and the fault latch also failed"
+                ) from latch_error
+        raise OperatorError("ledger append failed and was never recovered") from error
+    try:
+        observed_ledger = _validate_sequence_ledger(
+            ledger,
+            repo=repo,
+            state_authority=current,
+        )
+    except BaseException:
+        _fail_with_fault_latch(
+            "ledger append validation failed",
+            stage="LEDGER_APPEND_VALIDATION_FAILED",
+            state_authority=current,
+        )
+    expected_head = _state_head_payload(
+        locator_sha256=current["locator_sha256"],
+        namespace_id=current["namespace_id"],
+        state_root_binding_sha256=current["state_root_binding_sha256"],
+        ledger=observed_ledger,
+    )
+    paths = _authority_control_paths()
+    try:
+        _replace_canonical_control_file(
+            paths["head"],
+            paths["head_pending"],
+            _canonical_bytes(expected_head),
+        )
+    except BaseException as error:
         try:
-            _write_exclusive(target, _canonical_bytes(reservation))
-            return sequence
-        except FileExistsError:
-            continue
+            _latch_authority_fault(
+                stage="HEAD_COMMIT_FAILED",
+                state_authority=current,
+            )
+        except BaseException as latch_error:
+            raise OperatorError(
+                "head commit failed and the fault latch also failed"
+            ) from latch_error
+        raise OperatorError("head commit failed after durable ledger append") from error
+    observed = _load_state_authority(repo, ledger.parent)
+    if observed["reservations"][sequence - 1] != reservation:
+        _fail_with_fault_latch(
+            "sequence reservation readback differs",
+            stage="LEDGER_APPEND_READBACK_FAILED",
+            state_authority=observed,
+        )
+    state_authority.clear()
+    state_authority.update(observed)
+    return sequence
 
 
 def _reserve_campaign(
-    state_root: Path, commit: str, policy_binding_sha256: str
+    state_root: Path,
+    commit: str,
+    policy_binding_sha256: str,
+    *,
+    repo: Path,
+    state_authority: dict[str, Any],
 ) -> dict[str, Any]:
     run_id = _new_run_id(commit)
     captures = []
@@ -765,6 +1353,8 @@ def _reserve_campaign(
         capture_id = _new_capture_id(label)
         sequence = _reserve_sequence(
             ledger,
+            repo=repo,
+            state_authority=state_authority,
             run_id=run_id,
             capture_id=capture_id,
             role_id=role_id,
@@ -1171,29 +1761,84 @@ def _run_ssh_text(
     session_id = _new_session_id()
     alias = external_policy["slots"][slot_id]["alias"]
     _revalidate_policy_snapshot(repo, external_policy, slot_id)
+    result: _BoundedProcessResult | None = None
+    transport_error: _TransportForensicError | None = None
     try:
-        result = subprocess.run(
+        result = _run_bounded_process(
             [
                 *_ssh_base(external_policy, slot_id, verbose=True),
                 alias,
                 remote_command,
             ],
-            check=False,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            env=_client_environment(),
-            timeout=120,
+            environment=_client_environment(),
+            timeout_seconds=120,
+            stdout_limit=MAX_STDOUT_BYTES,
+            stderr_limit=MAX_STDERR_BYTES,
         )
-    except (OSError, subprocess.SubprocessError) as error:
-        raise OperatorError("SSH operation failed") from error
-    finally:
+    except _TransportForensicError as error:
+        transport_error = error
+    except BaseException as error:
+        transport_error = _TransportForensicError(
+            "SSH bounded process failed"
+        )
+        transport_error.__cause__ = error
+    try:
         _revalidate_policy_snapshot(repo, external_policy, slot_id)
-    if len(result.stderr) > MAX_STDERR_BYTES or result.returncode != 0:
-        raise OperatorError("SSH operation did not complete")
-    return result.stdout, _session_record(
-        result.stderr, effective_policy, session_id
-    )
+    except BaseException as policy_error:
+        if transport_error is None and result is None:
+            raise
+        raise _TransportForensicError(
+            "SSH operation and policy revalidation failed",
+            return_code=(
+                result.returncode
+                if result is not None
+                else transport_error.return_code
+            ),
+            stdout=(result.stdout if result is not None else transport_error.stdout),
+            stdout_overbound=(
+                result.stdout_overbound
+                if result is not None
+                else transport_error.stdout_overbound
+            ),
+            stderr=(result.stderr if result is not None else transport_error.stderr),
+            stderr_overbound=(
+                result.stderr_overbound
+                if result is not None
+                else transport_error.stderr_overbound
+            ),
+            timed_out=(
+                result.timed_out if result is not None else transport_error.timed_out
+            ),
+        ) from (transport_error or policy_error)
+    if transport_error is not None:
+        raise transport_error
+    if result is None:
+        raise OperatorError("SSH operation result is absent")
+    if (
+        result.timed_out
+        or result.stdout_overbound
+        or result.stderr_overbound
+        or result.returncode != 0
+    ):
+        raise _TransportForensicError(
+            "SSH operation did not complete",
+            return_code=result.returncode,
+            stdout=result.stdout,
+            stdout_overbound=result.stdout_overbound,
+            stderr=result.stderr,
+            stderr_overbound=result.stderr_overbound,
+            timed_out=result.timed_out,
+        )
+    try:
+        session = _session_record(result.stderr, effective_policy, session_id)
+    except BaseException as error:
+        raise _TransportForensicError(
+            "SSH operation session evidence failed",
+            return_code=result.returncode,
+            stdout=result.stdout,
+            stderr=result.stderr,
+        ) from error
+    return result.stdout, session
 
 
 def _remote_relative(run_id: str, commit: str) -> str:
@@ -1203,7 +1848,97 @@ def _remote_relative(run_id: str, commit: str) -> str:
     return f"{REMOTE_BASE}/{run_id}/{commit}"
 
 
-def _deploy(
+def _persist_deployment_failure(
+    *,
+    run_directory: Path,
+    run_id: str,
+    slot_id: str,
+    stage: str,
+    error: BaseException,
+) -> None:
+    failure_directory = _failure_directory(run_directory)
+    observed_stdout = (
+        error.stdout if isinstance(error, _TransportForensicError) else None
+    )
+    observed_stderr = (
+        error.stderr if isinstance(error, _TransportForensicError) else None
+    )
+    observed_return_code = (
+        error.return_code if isinstance(error, _TransportForensicError) else None
+    )
+    stdout_overbound = bool(
+        getattr(error, "stdout_overbound", False)
+    )
+    stderr_overbound = bool(
+        getattr(error, "stderr_overbound", False)
+    )
+    timed_out = bool(getattr(error, "timed_out", False))
+    prior_sessions = list(getattr(error, "prior_sessions", ()))
+    stdout = observed_stdout if type(observed_stdout) is bytes else None
+    stderr = observed_stderr if type(observed_stderr) is bytes else None
+    return_code = (
+        observed_return_code
+        if type(observed_return_code) is int
+        and type(observed_return_code) is not bool
+        else None
+    )
+    secondary_errors: list[dict[str, Any]] = []
+    prefix = f"deployment-{slot_id}"
+    artifacts = {
+        "stdout": _persist_failure_bytes(
+            failure_directory,
+            f"{prefix}.stdout",
+            stdout,
+            maximum=MAX_STDOUT_BYTES,
+            stage="deployment_failure_stdout_persistence",
+            secondary_errors=secondary_errors,
+            overbound=stdout_overbound,
+        ),
+        "stderr": _persist_failure_bytes(
+            failure_directory,
+            f"{prefix}.stderr",
+            stderr,
+            maximum=MAX_STDERR_BYTES,
+            stage="deployment_failure_stderr_persistence",
+            secondary_errors=secondary_errors,
+            overbound=stderr_overbound,
+        ),
+    }
+    complete = not secondary_errors and all(
+        record["available"] is False or record["persisted"] is True
+        for record in artifacts.values()
+    )
+    failure_record = {
+        "artifacts": artifacts,
+        "diagnostics_complete": complete,
+        "domain_scope": DOMAIN_SCOPE,
+        "host_slot": slot_id,
+        "original_error": _bounded_error_record(stage, error),
+        "return_code": return_code,
+        "run_id": run_id,
+        "schema_version": DEPLOYMENT_FAILURE_SCHEMA_VERSION,
+        "secondary_errors": secondary_errors,
+        "successful_prior_sessions": prior_sessions,
+        "stage": stage,
+        "status": (
+            "DEPLOYMENT_FAILURE_DIAGNOSTICS_PERSISTED"
+            if complete
+            else "PARTIAL_DEPLOYMENT_FAILURE_DIAGNOSTICS_PERSISTED"
+        ),
+        "timed_out": timed_out,
+    }
+    try:
+        _write_exclusive(
+            failure_directory / f"{prefix}.failure.json",
+            _canonical_bytes(failure_record),
+        )
+    except BaseException as persistence_error:
+        raise OperatorError(
+            "deployment failed and canonical diagnostics could not be persisted"
+        ) from persistence_error
+
+
+def _deploy_once(
     *,
     repo: Path,
     external_policy: dict[str, Any],
@@ -1228,14 +1963,28 @@ def _deploy(
         "/bin/mkdir -- \"$ROOT\"; "
         "/bin/mkdir -- \"$ROOT/receipts\" \"$ROOT/audits\""
     )
-    _, bootstrap_session = _run_ssh_text(
-        repo, external_policy, slot_id, bootstrap, effective_policy
-    )
+    try:
+        _, bootstrap_session = _run_ssh_text(
+            repo, external_policy, slot_id, bootstrap, effective_policy
+        )
+    except BaseException as error:
+        raise _TransportForensicError(
+            "deployment bootstrap failed",
+            failure_stage="deployment_bootstrap",
+            return_code=getattr(error, "return_code", None),
+            stdout=getattr(error, "stdout", None),
+            stdout_overbound=bool(getattr(error, "stdout_overbound", False)),
+            stderr=getattr(error, "stderr", None),
+            stderr_overbound=bool(getattr(error, "stderr_overbound", False)),
+            timed_out=bool(getattr(error, "timed_out", False)),
+        ) from error
     destination = f"{alias}:{relative}/"
     session_id = _new_session_id()
     _revalidate_policy_snapshot(repo, external_policy, slot_id)
+    upload: _BoundedProcessResult | None = None
+    upload_error: _TransportForensicError | None = None
     try:
-        upload = subprocess.run(
+        upload = _run_bounded_process(
             [
                 *_ssh_base(
                     external_policy, slot_id, scp=True, verbose=True
@@ -1244,22 +1993,106 @@ def _deploy(
                 str(manifest_path),
                 destination,
             ],
-            check=False,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            env=_client_environment(),
-            timeout=120,
+            environment=_client_environment(),
+            timeout_seconds=120,
+            stdout_limit=MAX_STDOUT_BYTES,
+            stderr_limit=MAX_STDERR_BYTES,
         )
-    except (OSError, subprocess.SubprocessError) as error:
-        raise OperatorError("SCP deployment failed") from error
-    finally:
+    except _TransportForensicError as error:
+        upload_error = error
+    except BaseException as error:
+        upload_error = _TransportForensicError(
+            "SCP bounded process failed"
+        )
+        upload_error.__cause__ = error
+    try:
         _revalidate_policy_snapshot(repo, external_policy, slot_id)
-    if upload.returncode != 0 or len(upload.stderr) > MAX_STDERR_BYTES:
-        raise OperatorError("SCP deployment did not complete")
-    upload_session = _session_record(
-        upload.stderr, effective_policy, session_id
-    )
+    except BaseException as policy_error:
+        upload_error = _TransportForensicError(
+            "SCP deployment and policy revalidation failed",
+            return_code=(
+                upload.returncode
+                if upload is not None
+                else getattr(upload_error, "return_code", None)
+            ),
+            stdout=(
+                upload.stdout
+                if upload is not None
+                else getattr(upload_error, "stdout", None)
+            ),
+            stdout_overbound=(
+                upload.stdout_overbound
+                if upload is not None
+                else bool(getattr(upload_error, "stdout_overbound", False))
+            ),
+            stderr=(
+                upload.stderr
+                if upload is not None
+                else getattr(upload_error, "stderr", None)
+            ),
+            stderr_overbound=(
+                upload.stderr_overbound
+                if upload is not None
+                else bool(getattr(upload_error, "stderr_overbound", False))
+            ),
+            timed_out=(
+                upload.timed_out
+                if upload is not None
+                else bool(getattr(upload_error, "timed_out", False))
+            ),
+        )
+        upload_error.__cause__ = policy_error
+    if upload_error is not None:
+        raise _TransportForensicError(
+            "SCP deployment failed",
+            failure_stage="deployment_scp",
+            return_code=upload_error.return_code,
+            stdout=upload_error.stdout,
+            stdout_overbound=upload_error.stdout_overbound,
+            stderr=upload_error.stderr,
+            stderr_overbound=upload_error.stderr_overbound,
+            timed_out=upload_error.timed_out,
+            prior_sessions=(bootstrap_session,),
+        ) from upload_error
+    if upload is None:
+        raise _TransportForensicError(
+            "SCP deployment result is absent",
+            failure_stage="deployment_scp",
+            prior_sessions=(bootstrap_session,),
+        )
+    if (
+        upload.timed_out
+        or upload.stdout_overbound
+        or upload.stderr_overbound
+        or upload.returncode != 0
+    ):
+        raise _TransportForensicError(
+            "SCP deployment did not complete",
+            failure_stage="deployment_scp",
+            return_code=upload.returncode,
+            stdout=upload.stdout,
+            stdout_overbound=upload.stdout_overbound,
+            stderr=upload.stderr,
+            stderr_overbound=upload.stderr_overbound,
+            timed_out=upload.timed_out,
+            prior_sessions=(bootstrap_session,),
+        )
+    try:
+        upload_session = _session_record(
+            upload.stderr, effective_policy, session_id
+        )
+    except BaseException as error:
+        raise _TransportForensicError(
+            "SCP deployment session evidence failed",
+            failure_stage="deployment_scp_session",
+            return_code=upload.returncode,
+            stdout=upload.stdout,
+            stdout_overbound=upload.stdout_overbound,
+            stderr=upload.stderr,
+            stderr_overbound=upload.stderr_overbound,
+            timed_out=upload.timed_out,
+            prior_sessions=(bootstrap_session,),
+        ) from error
     expected_members = "\n".join(sorted(DEPLOYED_SOURCE_PATHS))
     source_checks = "".join(
         "F=$(/usr/bin/sha256sum -- "
@@ -1286,10 +2119,233 @@ def _deploy(
         "/bin/chmod 400 configs/environments/t2_sumo_server_runtime_lock_v0.1.yaml "
         "source.tar deployment_manifest.json"
     )
-    _, extract_session = _run_ssh_text(
-        repo, external_policy, slot_id, extract, effective_policy
-    )
+    try:
+        _, extract_session = _run_ssh_text(
+            repo, external_policy, slot_id, extract, effective_policy
+        )
+    except BaseException as error:
+        raise _TransportForensicError(
+            "deployment extraction failed",
+            failure_stage="deployment_extract",
+            return_code=getattr(error, "return_code", None),
+            stdout=getattr(error, "stdout", None),
+            stdout_overbound=bool(getattr(error, "stdout_overbound", False)),
+            stderr=getattr(error, "stderr", None),
+            stderr_overbound=bool(getattr(error, "stderr_overbound", False)),
+            timed_out=bool(getattr(error, "timed_out", False)),
+            prior_sessions=(bootstrap_session, upload_session),
+        ) from error
     return [bootstrap_session, upload_session, extract_session]
+
+
+def _deploy(
+    *,
+    repo: Path,
+    external_policy: dict[str, Any],
+    slot_id: str,
+    effective_policy: dict[str, Any],
+    run_id: str,
+    commit: str,
+    bundle_path: Path,
+    manifest_path: Path,
+    bundle_sha256: str,
+    manifest_sha256: str,
+    source_records: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    try:
+        return _deploy_once(
+            repo=repo,
+            external_policy=external_policy,
+            slot_id=slot_id,
+            effective_policy=effective_policy,
+            run_id=run_id,
+            commit=commit,
+            bundle_path=bundle_path,
+            manifest_path=manifest_path,
+            bundle_sha256=bundle_sha256,
+            manifest_sha256=manifest_sha256,
+            source_records=source_records,
+        )
+    except BaseException as error:
+        stage = getattr(error, "failure_stage", None) or "deployment_unknown"
+        _persist_deployment_failure(
+            run_directory=bundle_path.parent,
+            run_id=run_id,
+            slot_id=slot_id,
+            stage=stage,
+            error=error,
+        )
+        raise OperatorError(f"runtime deployment failed at {stage}") from error
+
+
+def _persist_deployment_campaign_failure(
+    *,
+    run_directory: Path,
+    campaign: Mapping[str, Any],
+    stage: str,
+    error: BaseException,
+    successful_slots: Mapping[str, Sequence[Mapping[str, Any]]],
+) -> None:
+    secondary_errors: list[dict[str, Any]] = []
+    slot_artifacts: dict[str, dict[str, Any]] = {}
+    successful_prior_sessions: list[dict[str, Any]] = []
+    for slot_id, records in sorted(successful_slots.items()):
+        expected = _canonical_bytes(
+            {
+                "host_slot": slot_id,
+                "policy_binding_sha256": campaign["policy_binding_sha256"],
+                "records": list(records),
+                "schema_version": SCHEMA_VERSION,
+                "status": "DEPLOYMENT_SLOT_COMPLETE",
+            }
+        )
+        observed, record = _observe_failure_file(
+            run_directory / f"deployment_sessions-{slot_id}.json",
+            maximum=1 << 20,
+            stage=f"deployment_campaign_slot_read:{slot_id}",
+            secondary_errors=secondary_errors,
+            expected_raw=expected,
+            durable=True,
+        )
+        record["matches_expected"] = observed == expected if observed is not None else None
+        slot_artifacts[slot_id] = record
+        successful_prior_sessions.extend(dict(row) for row in records)
+    _aggregate_raw, aggregate = _observe_failure_file(
+        run_directory / "deployment_sessions.json",
+        maximum=1 << 20,
+        stage="deployment_campaign_aggregate_read",
+        secondary_errors=secondary_errors,
+        durable=True,
+    )
+    complete = (
+        not secondary_errors
+        and all(record["persisted"] is True for record in slot_artifacts.values())
+    )
+    failure_record = {
+        "artifacts": {
+            "aggregate_deployment_sessions": aggregate,
+            "successful_slot_sessions": slot_artifacts,
+        },
+        "diagnostics_complete": complete,
+        "domain_scope": DOMAIN_SCOPE,
+        "git_commit": campaign.get("git_commit"),
+        "operator_deployment_sessions_written": aggregate["available"] is True,
+        "original_error": _bounded_error_record(stage, error),
+        "policy_binding_sha256": campaign.get("policy_binding_sha256"),
+        "run_id": campaign.get("run_id"),
+        "schema_version": DEPLOYMENT_CAMPAIGN_FAILURE_SCHEMA_VERSION,
+        "secondary_errors": secondary_errors,
+        "stage": stage,
+        "status": (
+            "DEPLOYMENT_CAMPAIGN_FAILURE_DIAGNOSTICS_PERSISTED"
+            if complete
+            else "PARTIAL_DEPLOYMENT_CAMPAIGN_FAILURE_DIAGNOSTICS_PERSISTED"
+        ),
+        "successful_prior_sessions": successful_prior_sessions,
+        "successful_slots": sorted(successful_slots),
+    }
+    try:
+        _write_exclusive(
+            run_directory / "deployment_campaign.failure.json",
+            _canonical_bytes(failure_record),
+        )
+    except BaseException as persistence_error:
+        raise OperatorError(
+            "deployment campaign failed and diagnostics could not be persisted"
+        ) from persistence_error
+
+
+def _deploy_campaign(
+    *,
+    repo: Path,
+    run_directory: Path,
+    external_policy: dict[str, Any],
+    policies: Mapping[str, dict[str, Any]],
+    campaign: dict[str, Any],
+    commit: str,
+    bundle: bytes,
+    manifest_sha: str,
+    source_records: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    successful_slots: dict[str, list[dict[str, Any]]] = {}
+
+    def reject(stage: str, error: BaseException) -> NoReturn:
+        _persist_deployment_campaign_failure(
+            run_directory=run_directory,
+            campaign=campaign,
+            stage=stage,
+            error=error,
+            successful_slots=successful_slots,
+        )
+        raise OperatorError(f"deployment campaign failed at {stage}") from error
+
+    for slot_id in ("GPU1", "GPU2"):
+        try:
+            records = [
+                {"host_slot": slot_id, **record}
+                for record in _deploy(
+                    repo=repo,
+                    external_policy=external_policy,
+                    slot_id=slot_id,
+                    effective_policy=policies[slot_id],
+                    run_id=campaign["run_id"],
+                    commit=commit,
+                    bundle_path=run_directory / "source.tar",
+                    manifest_path=run_directory / "deployment_manifest.json",
+                    bundle_sha256=hashlib.sha256(bundle).hexdigest(),
+                    manifest_sha256=manifest_sha,
+                    source_records=source_records,
+                )
+            ]
+        except BaseException as error:
+            reject(f"deployment_slot_execution:{slot_id}", error)
+        slot_raw = _canonical_bytes(
+            {
+                "host_slot": slot_id,
+                "policy_binding_sha256": campaign["policy_binding_sha256"],
+                "records": records,
+                "schema_version": SCHEMA_VERSION,
+                "status": "DEPLOYMENT_SLOT_COMPLETE",
+            }
+        )
+        successful_slots[slot_id] = records
+        slot_path = run_directory / f"deployment_sessions-{slot_id}.json"
+        try:
+            _write_exclusive(slot_path, slot_raw)
+            observed = _regular_nofollow_snapshot(
+                slot_path,
+                repo=repo,
+                maximum_bytes=1 << 20,
+            )["raw"]
+            if observed != slot_raw:
+                raise OperatorError("deployment slot evidence readback differs")
+        except BaseException as error:
+            reject(f"deployment_slot_persistence:{slot_id}", error)
+    all_records = [
+        record
+        for slot_id in ("GPU1", "GPU2")
+        for record in successful_slots[slot_id]
+    ]
+    aggregate_raw = _canonical_bytes(
+        {
+            "records": all_records,
+            "policy_binding_sha256": campaign["policy_binding_sha256"],
+            "schema_version": SCHEMA_VERSION,
+        }
+    )
+    aggregate_path = run_directory / "deployment_sessions.json"
+    try:
+        _write_exclusive(aggregate_path, aggregate_raw)
+        observed = _regular_nofollow_snapshot(
+            aggregate_path,
+            repo=repo,
+            maximum_bytes=1 << 20,
+        )["raw"]
+        if observed != aggregate_raw:
+            raise OperatorError("deployment session aggregate readback differs")
+    except BaseException as error:
+        reject("deployment_session_aggregate_persistence", error)
+    return all_records
 
 
 def _remote_wrapper_command(
@@ -1358,13 +2414,27 @@ runtime=types.ModuleType(runtime_name)
 runtime.__file__="/controlled/src/cascade_pinn/sumo/server_runtime_v05.py"
 runtime.__package__="cascade_pinn.sumo"
 sys.modules[runtime_name]=runtime
-exec(compile(raw("runtime").decode("utf-8","strict"),runtime.__file__,"exec",dont_inherit=True,optimize=0),runtime.__dict__)
+runtime_code=compile(
+    raw("runtime").decode("utf-8","strict"),
+    runtime.__file__,
+    "exec",
+    dont_inherit=True,
+    optimize=0,
+)
+exec(runtime_code,runtime.__dict__)
 attestation_name="cascade_pinn.sumo.server_runtime_attestation_v05"
 attestation=types.ModuleType(attestation_name)
 attestation.__file__="/controlled/src/cascade_pinn/sumo/server_runtime_attestation_v05.py"
 attestation.__package__="cascade_pinn.sumo"
 sys.modules[attestation_name]=attestation
-exec(compile(raw("attestation").decode("utf-8","strict"),attestation.__file__,"exec",dont_inherit=True,optimize=0),attestation.__dict__)
+attestation_code=compile(
+    raw("attestation").decode("utf-8","strict"),
+    attestation.__file__,
+    "exec",
+    dont_inherit=True,
+    optimize=0,
+)
+exec(attestation_code,attestation.__dict__)
 lock=base64.b64decode(payload["lock"],validate=True)
 if payload["mode"]=="verify":
     receipt_raw=base64.b64decode(payload["receipt"],validate=True)
@@ -1396,7 +2466,10 @@ elif payload["mode"]=="sv05":
     }
 else:
     raise RuntimeError("isolated verifier mode differs")
-sys.stdout.buffer.write((json.dumps(result,sort_keys=True,separators=(",",":"))+"\n").encode("utf-8"))
+encoded=(
+    json.dumps(result,sort_keys=True,separators=(",",":"))+"\n"
+).encode("utf-8")
+sys.stdout.buffer.write(encoded)
 '''
 
 
@@ -1506,6 +2579,152 @@ def _production_verify(
     return receipt
 
 
+def _persist_capture_failure(
+    *,
+    run_directory: Path,
+    reservation: dict[str, Any],
+    session_id: str,
+    stage: str,
+    error: BaseException,
+    return_code: int | None,
+    transport_stdout: bytes | None,
+    transport_stdout_overbound: bool,
+    transport_stderr: bytes | None,
+    transport_stderr_overbound: bool,
+    transport_timed_out: bool,
+    attempt_path: Path,
+    attempt_synced: bool,
+    final_path: Path,
+    session_audit_path: Path,
+    summary: dict[str, Any] | None,
+    session: dict[str, Any] | None,
+    verified: dict[str, Any] | None,
+    session_audit: dict[str, Any] | None,
+    initial_secondary_errors: Sequence[dict[str, Any]],
+) -> None:
+    failure_directory = _failure_directory(run_directory)
+    secondary_errors = list(initial_secondary_errors)
+    attempt_raw, attempt_record = _observe_failure_file(
+        attempt_path,
+        maximum=MAX_RECEIPT_BYTES,
+        stage="capture_failure_attempt_read",
+        secondary_errors=secondary_errors,
+        durable=attempt_synced,
+    )
+    observed_stdout = (
+        transport_stdout if transport_stdout is not None else attempt_raw
+    )
+    stdout_hint: int | None = None
+    if observed_stdout is None and attempt_record["available"] is True:
+        stdout_hint = attempt_record["byte_count"]
+    prefix = f"{reservation['capture_id']}-{session_id}"
+    transport_artifacts = {
+        "stdout": _persist_failure_bytes(
+            failure_directory,
+            f"{prefix}.ssh.stdout",
+            observed_stdout,
+            maximum=MAX_RECEIPT_BYTES,
+            stage="capture_failure_stdout_persistence",
+            secondary_errors=secondary_errors,
+            byte_count_hint=stdout_hint,
+            overbound=transport_stdout_overbound,
+        ),
+        "stderr": _persist_failure_bytes(
+            failure_directory,
+            f"{prefix}.ssh.stderr",
+            transport_stderr,
+            maximum=MAX_STDERR_BYTES,
+            stage="capture_failure_stderr_persistence",
+            secondary_errors=secondary_errors,
+            overbound=transport_stderr_overbound,
+        ),
+    }
+    _final_raw, final_record = _observe_failure_file(
+        final_path,
+        maximum=MAX_RECEIPT_BYTES,
+        stage="capture_failure_final_read",
+        secondary_errors=secondary_errors,
+        expected_raw=attempt_raw,
+        durable=True,
+    )
+    expected_session_raw: bytes | None = None
+    if session_audit is not None:
+        try:
+            expected_session_raw = _canonical_bytes(session_audit)
+        except BaseException as audit_error:
+            secondary_errors.append(
+                _bounded_error_record(
+                    "capture_failure_session_audit_encoding",
+                    audit_error,
+                )
+            )
+    _audit_raw, audit_record = _observe_failure_file(
+        session_audit_path,
+        maximum=1 << 20,
+        stage="capture_failure_session_audit_read",
+        secondary_errors=secondary_errors,
+        expected_raw=expected_session_raw,
+        durable=True,
+    )
+    observed_records = (attempt_record, final_record, audit_record)
+    complete = (
+        not secondary_errors
+        and all(
+            record["available"] is False or record["persisted"] is True
+            for record in observed_records
+        )
+        and all(
+            record["available"] is False or record["persisted"] is True
+            for record in transport_artifacts.values()
+        )
+    )
+    failure_record = {
+        "artifacts": {
+            "attempt_receipt": attempt_record,
+            "final_receipt": final_record,
+            "session_audit": audit_record,
+            "ssh_stderr": transport_artifacts["stderr"],
+            "ssh_stdout": transport_artifacts["stdout"],
+        },
+        "capture_id": reservation["capture_id"],
+        "capture_accepted": False,
+        "capture_sequence": reservation["capture_sequence"],
+        "diagnostics_complete": complete,
+        "domain_scope": DOMAIN_SCOPE,
+        "host_slot": reservation["host_slot"],
+        "mode": reservation.get("mode"),
+        "operator_result_written": False,
+        "original_error": _bounded_error_record(stage, error),
+        "production_verifier_passed": verified is not None,
+        "return_code": return_code,
+        "role_id": reservation["role_id"],
+        "run_id": reservation["run_id"],
+        "schema_version": CAPTURE_FAILURE_SCHEMA_VERSION,
+        "secondary_errors": secondary_errors,
+        "session": session,
+        "session_audit_accepted": False,
+        "session_id": session_id,
+        "stage": stage,
+        "status": (
+            "CAPTURE_FAILURE_DIAGNOSTICS_PERSISTED"
+            if complete
+            else "PARTIAL_CAPTURE_FAILURE_DIAGNOSTICS_PERSISTED"
+        ),
+        "summary": summary,
+        "transport_timed_out": transport_timed_out,
+    }
+    try:
+        _write_exclusive(
+            failure_directory
+            / f"{reservation['capture_id']}-{session_id}.failure.json",
+            _canonical_bytes(failure_record),
+        )
+    except BaseException as persistence_error:
+        raise OperatorError(
+            "runtime capture failed and canonical diagnostics could not be persisted"
+        ) from persistence_error
+
+
 def _capture_remote(
     *,
     mode: str,
@@ -1538,94 +2757,362 @@ def _capture_remote(
     attempt = run_directory / "attempts" / (
         f"{reservation['capture_id']}-{session_id}.receipt"
     )
-    attempt.parent.mkdir(exist_ok=True)
+    final = run_directory / "receipts" / f"{reservation['capture_id']}.json"
+    session_audit_path = run_directory / "sessions" / f"{session_id}.json"
+    forensic_reservation = {
+        **reservation,
+        "mode": mode.upper().replace("-", "_"),
+    }
+    descriptor = -1
+    attempt_synced = False
+    return_code: int | None = None
+    transport_stdout: bytes | None = None
+    transport_stdout_overbound = False
+    transport_stderr: bytes | None = None
+    transport_stderr_overbound = False
+    transport_timed_out = False
+    session: dict[str, Any] | None = None
+    summary: dict[str, Any] | None = None
+    verified: dict[str, Any] | None = None
+    session_audit: dict[str, Any] | None = None
+    secondary_errors: list[dict[str, Any]] = []
+
+    def reject(stage: str, error: BaseException) -> NoReturn:
+        nonlocal descriptor, attempt_synced
+        if descriptor >= 0:
+            try:
+                os.fsync(descriptor)
+                attempt_synced = True
+            except BaseException as sync_error:
+                secondary_errors.append(
+                    _bounded_error_record(
+                        "capture_failure_attempt_sync",
+                        sync_error,
+                    )
+                )
+            try:
+                os.close(descriptor)
+            except BaseException as close_error:
+                secondary_errors.append(
+                    _bounded_error_record(
+                        "capture_failure_attempt_close",
+                        close_error,
+                    )
+                )
+            descriptor = -1
+        if attempt_synced:
+            try:
+                _fsync_parent(attempt)
+            except BaseException as parent_error:
+                attempt_synced = False
+                secondary_errors.append(
+                    _bounded_error_record(
+                        "capture_failure_attempt_parent_sync",
+                        parent_error,
+                    )
+                )
+        try:
+            _revalidate_policy_snapshot(repo, external_policy, slot_id)
+        except BaseException as policy_error:
+            secondary_errors.append(
+                _bounded_error_record(
+                    "capture_failure_policy_revalidation",
+                    policy_error,
+                )
+            )
+        _persist_capture_failure(
+            run_directory=run_directory,
+            reservation=forensic_reservation,
+            session_id=session_id,
+            stage=stage,
+            error=error,
+            return_code=return_code,
+            transport_stdout=transport_stdout,
+            transport_stdout_overbound=transport_stdout_overbound,
+            transport_stderr=transport_stderr,
+            transport_stderr_overbound=transport_stderr_overbound,
+            transport_timed_out=transport_timed_out,
+            attempt_path=attempt,
+            attempt_synced=attempt_synced,
+            final_path=final,
+            session_audit_path=session_audit_path,
+            summary=summary,
+            session=session,
+            verified=verified,
+            session_audit=session_audit,
+            initial_secondary_errors=secondary_errors,
+        )
+        raise OperatorError(f"runtime capture failed at {stage}") from error
+
+    try:
+        _failure_directory(run_directory)
+        attempt.parent.mkdir(exist_ok=True)
+        final.parent.mkdir(exist_ok=True)
+        session_audit_path.parent.mkdir(exist_ok=True)
+    except BaseException as error:
+        reject("capture_attempt_parent_creation", error)
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
     if hasattr(os, "O_BINARY"):
         flags |= os.O_BINARY
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
-    descriptor = os.open(attempt, flags, 0o600)
-    _revalidate_policy_snapshot(repo, external_policy, slot_id)
     try:
-        result = subprocess.run(
+        descriptor = os.open(attempt, flags, 0o600)
+    except BaseException as error:
+        reject("capture_attempt_creation", error)
+    try:
+        _revalidate_policy_snapshot(repo, external_policy, slot_id)
+    except BaseException as error:
+        reject("capture_pre_ssh_policy_revalidation", error)
+    try:
+        result = _run_bounded_process(
             [
                 *_ssh_base(external_policy, slot_id, verbose=True),
                 alias,
                 command,
             ],
-            check=False,
-            stdin=subprocess.DEVNULL,
-            stdout=descriptor,
-            stderr=subprocess.PIPE,
-            env=_client_environment(),
-            timeout=420,
+            environment=_client_environment(),
+            timeout_seconds=420,
+            stdout_limit=MAX_RECEIPT_BYTES,
+            stderr_limit=MAX_STDERR_BYTES,
         )
-        os.fsync(descriptor)
-    except (OSError, subprocess.SubprocessError) as error:
-        raise OperatorError("capture SSH session failed") from error
-    finally:
-        os.close(descriptor)
-        _revalidate_policy_snapshot(repo, external_policy, slot_id)
-    _fsync_parent(attempt)
-    stderr = result.stderr
-    if result.returncode != 0 or len(stderr) > MAX_STDERR_BYTES:
-        raise OperatorError("capture SSH session did not complete")
-    session = _session_record(stderr, effective_policy, session_id)
-    summaries = _REMOTE_SUMMARY.findall(stderr)
-    if len(summaries) != 1:
-        raise OperatorError("remote wrapper summary is missing or duplicated")
+    except _TransportForensicError as error:
+        return_code = error.return_code
+        transport_stdout = error.stdout
+        transport_stdout_overbound = error.stdout_overbound
+        transport_stderr = error.stderr
+        transport_stderr_overbound = error.stderr_overbound
+        transport_timed_out = error.timed_out
+        try:
+            prefix = (transport_stdout or b"")[:MAX_RECEIPT_BYTES]
+            offset = 0
+            while offset < len(prefix):
+                count = os.write(descriptor, prefix[offset:])
+                if count <= 0:
+                    raise OperatorError(
+                        "failed capture stdout prefix persistence made no progress"
+                    )
+                offset += count
+        except BaseException as persistence_error:
+            secondary_errors.append(
+                _bounded_error_record(
+                    "capture_failed_stdout_prefix_persistence",
+                    persistence_error,
+                )
+            )
+        failure_stage = "capture_ssh_execution"
+        if transport_timed_out:
+            failure_stage = "capture_ssh_timeout"
+        elif transport_stdout_overbound:
+            failure_stage = "capture_stdout_bound"
+        elif transport_stderr_overbound:
+            failure_stage = "capture_stderr_bound"
+        reject(failure_stage, error)
+    except BaseException as error:
+        reject("capture_ssh_execution", error)
+    return_code = result.returncode
+    transport_stdout = result.stdout
+    transport_stdout_overbound = result.stdout_overbound
+    transport_stderr = result.stderr
+    transport_stderr_overbound = result.stderr_overbound
+    transport_timed_out = result.timed_out
     try:
-        summary = json.loads(summaries[0].decode("utf-8", errors="strict"))
-    except (UnicodeError, json.JSONDecodeError) as error:
-        raise OperatorError("remote wrapper summary is invalid") from error
-    raw = attempt.read_bytes()
+        if (
+            descriptor >= 0
+            and transport_stdout is not None
+            and os.fstat(descriptor).st_size == 0
+        ):
+            prefix = transport_stdout[:MAX_RECEIPT_BYTES]
+            offset = 0
+            while offset < len(prefix):
+                count = os.write(descriptor, prefix[offset:])
+                if count <= 0:
+                    raise OperatorError(
+                        "capture stdout persistence made no progress"
+                    )
+                offset += count
+    except BaseException as error:
+        reject("capture_attempt_stream_persistence", error)
+    try:
+        os.fsync(descriptor)
+        attempt_synced = True
+        os.close(descriptor)
+        descriptor = -1
+        _fsync_parent(attempt)
+    except BaseException as error:
+        reject("capture_attempt_stream_persistence", error)
+    try:
+        _revalidate_policy_snapshot(repo, external_policy, slot_id)
+    except BaseException as error:
+        reject("capture_post_ssh_policy_revalidation", error)
+    if transport_timed_out:
+        reject(
+            "capture_ssh_timeout",
+            OperatorError("capture SSH session timed out"),
+        )
+    if transport_stdout_overbound:
+        reject(
+            "capture_stdout_bound",
+            OperatorError("capture SSH stdout exceeds the receipt byte cap"),
+        )
+    try:
+        attempt_size = attempt.lstat().st_size
+    except BaseException as error:
+        reject("capture_attempt_stat", error)
+    if attempt_size > MAX_RECEIPT_BYTES:
+        reject(
+            "capture_stdout_bound",
+            OperatorError("capture SSH stdout exceeds the receipt byte cap"),
+        )
+    if transport_stderr is None:
+        reject(
+            "capture_stderr_unavailable",
+            OperatorError("capture SSH stderr is unavailable"),
+        )
+    if transport_stderr_overbound:
+        reject(
+            "capture_stderr_bound",
+            OperatorError("capture SSH stderr exceeds its byte cap"),
+        )
+    if return_code != 0:
+        reject(
+            "capture_ssh_return_code",
+            OperatorError("capture SSH session returned nonzero"),
+        )
+    try:
+        session = _session_record(
+            transport_stderr,
+            effective_policy,
+            session_id,
+        )
+    except BaseException as error:
+        reject("capture_session_evidence", error)
+    summaries = _REMOTE_SUMMARY.findall(transport_stderr)
+    if len(summaries) != 1:
+        reject(
+            "capture_remote_summary",
+            OperatorError("remote wrapper summary is missing or duplicated"),
+        )
+    summary_raw = summaries[0]
+    try:
+        candidate = json.loads(summary_raw.decode("utf-8", errors="strict"))
+        if (
+            type(candidate) is not dict
+            or _canonical_bytes(candidate) != summary_raw + b"\n"
+            or set(candidate)
+            != {
+                "audit_sha256",
+                "capture_id",
+                "mode",
+                "receipt_byte_count",
+                "receipt_sha256",
+                "session_id",
+                "status",
+            }
+        ):
+            raise OperatorError("remote wrapper summary is noncanonical")
+        summary = candidate
+    except BaseException as error:
+        reject("capture_remote_summary", error)
+    try:
+        raw = _regular_nofollow_snapshot(
+            attempt,
+            repo=repo,
+            maximum_bytes=MAX_RECEIPT_BYTES,
+        )["raw"]
+    except BaseException as error:
+        reject("capture_attempt_read", error)
     if (
-        len(raw) < 1
-        or len(raw) > MAX_RECEIPT_BYTES
+        type(summary.get("audit_sha256")) is not str
+        or _SHA.fullmatch(summary["audit_sha256"]) is None
         or summary.get("capture_id") != reservation["capture_id"]
         or summary.get("mode") != mode.upper().replace("-", "_")
         or summary.get("session_id") != session_id
         or summary.get("status") != "READY_TO_STREAM"
+        or type(summary.get("receipt_byte_count")) is not int
+        or type(summary.get("receipt_byte_count")) is bool
         or summary.get("receipt_byte_count") != len(raw)
+        or type(summary.get("receipt_sha256")) is not str
+        or _SHA.fullmatch(summary["receipt_sha256"]) is None
         or summary.get("receipt_sha256") != hashlib.sha256(raw).hexdigest()
     ):
-        raise OperatorError("remote summary does not bind received bytes")
+        reject(
+            "capture_summary_binding",
+            OperatorError("remote summary does not bind received bytes"),
+        )
     expected = {**reservation, "run_id": reservation["run_id"]}
-    verified = _production_verify(
-        controlled_records,
-        lock_raw,
-        raw,
-        expected,
-        repo=repo,
-        external_policy=external_policy,
-    )
-    final = run_directory / "receipts" / f"{reservation['capture_id']}.json"
-    final.parent.mkdir(exist_ok=True)
+    try:
+        verified = _production_verify(
+            controlled_records,
+            lock_raw,
+            raw,
+            expected,
+            repo=repo,
+            external_policy=external_policy,
+        )
+    except BaseException as error:
+        reject("capture_production_verifier", error)
     if final.exists():
-        if mode != "transfer-only" or final.read_bytes() != raw:
-            raise OperatorError("local receipt target already exists")
+        if mode != "transfer-only":
+            reject(
+                "capture_final_receipt_persistence",
+                OperatorError("local receipt target already exists"),
+            )
     else:
-        _write_exclusive(final, raw)
-    session_audit = {
-        **session,
-        "artifact_sha256": verified["artifact_sha256"],
-        "capture_id": reservation["capture_id"],
-        "capture_sequence": reservation["capture_sequence"],
-        "domain_scope": DOMAIN_SCOPE,
-        "git_commit": commit,
-        "host_slot": reservation["host_slot"],
-        "mode": mode.upper().replace("-", "_"),
-        "policy_binding_sha256": policy_binding_sha256,
-        "receipt_byte_count": len(raw),
-        "receipt_sha256": hashlib.sha256(raw).hexdigest(),
-        "role_id": reservation["role_id"],
-        "run_id": reservation["run_id"],
-        "schema_version": SCHEMA_VERSION,
-    }
-    _write_exclusive(
-        run_directory / "sessions" / f"{session_id}.json",
-        _canonical_bytes(session_audit),
-    )
+        try:
+            _write_exclusive(final, raw)
+        except BaseException as error:
+            reject("capture_final_receipt_persistence", error)
+    try:
+        final_raw = _regular_nofollow_snapshot(
+            final,
+            repo=repo,
+            maximum_bytes=MAX_RECEIPT_BYTES,
+        )["raw"]
+    except BaseException as error:
+        reject("capture_final_receipt_readback", error)
+    if final_raw != raw:
+        reject(
+            "capture_final_receipt_readback",
+            OperatorError("final receipt exact readback differs"),
+        )
+    try:
+        session_audit = {
+            **session,
+            "artifact_sha256": verified["artifact_sha256"],
+            "capture_id": reservation["capture_id"],
+            "capture_sequence": reservation["capture_sequence"],
+            "domain_scope": DOMAIN_SCOPE,
+            "git_commit": commit,
+            "host_slot": reservation["host_slot"],
+            "mode": mode.upper().replace("-", "_"),
+            "policy_binding_sha256": policy_binding_sha256,
+            "receipt_byte_count": len(raw),
+            "receipt_sha256": hashlib.sha256(raw).hexdigest(),
+            "role_id": reservation["role_id"],
+            "run_id": reservation["run_id"],
+            "schema_version": SCHEMA_VERSION,
+        }
+        session_audit_raw = _canonical_bytes(session_audit)
+    except BaseException as error:
+        reject("capture_session_audit_construction", error)
+    try:
+        _write_exclusive(session_audit_path, session_audit_raw)
+    except BaseException as error:
+        reject("capture_session_audit_persistence", error)
+    try:
+        observed_audit_raw = _regular_nofollow_snapshot(
+            session_audit_path,
+            repo=repo,
+            maximum_bytes=1 << 20,
+        )["raw"]
+    except BaseException as error:
+        reject("capture_session_audit_readback", error)
+    if observed_audit_raw != session_audit_raw:
+        reject(
+            "capture_session_audit_readback",
+            OperatorError("session audit exact readback differs"),
+        )
     return raw, session_audit
 
 
@@ -1672,12 +3159,375 @@ def _verify_sv05(
     }
 
 
+def _revalidate_campaign_inventory(
+    directory: Path,
+    expected_names: set[str],
+    *,
+    directory_name: str,
+) -> None:
+    def signature(item: os.stat_result) -> tuple[int, ...]:
+        return (
+            item.st_dev,
+            item.st_ino,
+            item.st_mode,
+            item.st_size,
+            item.st_mtime_ns,
+            item.st_ctime_ns,
+            getattr(item, "st_file_attributes", 0),
+        )
+
+    try:
+        before = directory.lstat()
+    except OSError as error:
+        raise OperatorError(
+            f"campaign {directory_name} inventory is unavailable"
+        ) from error
+    if (
+        stat.S_ISLNK(before.st_mode)
+        or _is_reparse_stat(before)
+        or not stat.S_ISDIR(before.st_mode)
+    ):
+        raise OperatorError(f"campaign {directory_name} inventory differs")
+    remaining = set(expected_names)
+    observed_count = 0
+    try:
+        with os.scandir(directory) as stream:
+            for entry in stream:
+                observed_count += 1
+                if (
+                    observed_count > len(expected_names)
+                    or entry.name not in remaining
+                ):
+                    raise OperatorError(
+                        f"campaign {directory_name} inventory differs"
+                    )
+                remaining.remove(entry.name)
+        after = directory.lstat()
+    except OSError as error:
+        raise OperatorError(
+            f"campaign {directory_name} inventory is unavailable"
+        ) from error
+    if (
+        remaining
+        or signature(before) != signature(after)
+        or stat.S_ISLNK(after.st_mode)
+        or _is_reparse_stat(after)
+        or not stat.S_ISDIR(after.st_mode)
+    ):
+        raise OperatorError(f"campaign {directory_name} inventory differs")
+
+
+def _revalidate_campaign_artifacts(
+    *,
+    repo: Path,
+    run_directory: Path,
+    expected_receipts: Mapping[str, bytes],
+    expected_session_audits: Mapping[str, bytes],
+    expected_verification: bytes | None = None,
+) -> None:
+    expected_names = {
+        "receipts": {f"{capture_id}.json" for capture_id in expected_receipts},
+        "sessions": {f"{session_id}.json" for session_id in expected_session_audits},
+    }
+    for directory_name, names in expected_names.items():
+        _revalidate_campaign_inventory(
+            run_directory / directory_name,
+            names,
+            directory_name=directory_name,
+        )
+    for capture_id, expected_raw in expected_receipts.items():
+        observed = _regular_nofollow_snapshot(
+            run_directory / "receipts" / f"{capture_id}.json",
+            repo=repo,
+            maximum_bytes=MAX_RECEIPT_BYTES,
+        )["raw"]
+        if observed != expected_raw:
+            raise OperatorError("campaign final receipt bytes changed")
+    for session_id, expected_raw in expected_session_audits.items():
+        observed = _regular_nofollow_snapshot(
+            run_directory / "sessions" / f"{session_id}.json",
+            repo=repo,
+            maximum_bytes=1 << 20,
+        )["raw"]
+        if observed != expected_raw:
+            raise OperatorError("campaign session audit bytes changed")
+    if expected_verification is not None:
+        observed = _regular_nofollow_snapshot(
+            run_directory / "verification.json",
+            repo=repo,
+            maximum_bytes=1 << 20,
+        )["raw"]
+        if observed != expected_verification:
+            raise OperatorError("campaign verification bytes changed")
+
+
+def _capture_unexpected_campaign_entries(
+    *,
+    run_directory: Path,
+    directory_name: str,
+    expected_names: set[str],
+    maximum: int,
+    failure_directory: Path,
+    secondary_errors: list[dict[str, Any]],
+) -> dict[str, Any]:
+    directory = run_directory / directory_name
+    entries: list[dict[str, Any]] = []
+    inventory_truncated = False
+    try:
+        metadata = directory.lstat()
+        if (
+            directory.is_symlink()
+            or _is_reparse_stat(metadata)
+            or not directory.is_dir()
+        ):
+            raise OperatorError("campaign artifact directory is not controlled")
+        with os.scandir(directory) as stream:
+            for entry in stream:
+                if entry.name in expected_names:
+                    continue
+                if len(entries) >= MAX_UNEXPECTED_CAMPAIGN_ENTRIES:
+                    inventory_truncated = True
+                    break
+                display_name = entry.name.encode(
+                    "utf-8", errors="backslashreplace"
+                ).decode("utf-8", errors="strict")
+                name_truncated = len(display_name) > 512
+                if name_truncated:
+                    display_name = display_name[:512]
+                name_sha256 = hashlib.sha256(
+                    entry.name.encode("utf-8", errors="surrogatepass")
+                ).hexdigest()
+                path = directory / entry.name
+                observed_raw, observation = _observe_failure_file(
+                    path,
+                    maximum=maximum,
+                    stage=(
+                        "campaign_failure_unexpected_read:"
+                        f"{directory_name}:{name_sha256}"
+                    ),
+                    secondary_errors=secondary_errors,
+                    durable=True,
+                )
+                copied = _persist_failure_bytes(
+                    failure_directory,
+                    f"campaign.unexpected.{directory_name}.{name_sha256}",
+                    observed_raw,
+                    maximum=maximum,
+                    stage=(
+                        "campaign_failure_unexpected_copy:"
+                        f"{directory_name}:{name_sha256}"
+                    ),
+                    secondary_errors=secondary_errors,
+                )
+                try:
+                    entry_metadata = entry.stat(follow_symlinks=False)
+                except OSError:
+                    entry_type = "UNAVAILABLE"
+                else:
+                    if stat.S_ISLNK(entry_metadata.st_mode):
+                        entry_type = "SYMLINK"
+                    elif _is_reparse_stat(entry_metadata):
+                        entry_type = "REPARSE_POINT"
+                    elif stat.S_ISREG(entry_metadata.st_mode):
+                        entry_type = "REGULAR_FILE"
+                    elif stat.S_ISDIR(entry_metadata.st_mode):
+                        entry_type = "DIRECTORY"
+                    else:
+                        entry_type = "OTHER"
+                entries.append(
+                    {
+                        "copy": copied,
+                        "entry_type": entry_type,
+                        "name": display_name,
+                        "name_sha256": name_sha256,
+                        "name_truncated": name_truncated,
+                        "source_observation": observation,
+                    }
+                )
+    except BaseException as error:
+        secondary_errors.append(
+            _bounded_error_record(
+                f"campaign_failure_unexpected_inventory:{directory_name}",
+                error,
+            )
+        )
+        inventory_truncated = True
+    if entries or inventory_truncated:
+        secondary_errors.append(
+            _bounded_error_record(
+                f"campaign_failure_unexpected_inventory:{directory_name}",
+                OperatorError("unexpected campaign artifact inventory observed"),
+            )
+        )
+    return {
+        "entries": entries,
+        "entry_limit": MAX_UNEXPECTED_CAMPAIGN_ENTRIES,
+        "inventory_complete": not inventory_truncated,
+        "unexpected_entry_count_at_least": (
+            len(entries) + (1 if inventory_truncated else 0)
+        ),
+    }
+
+
+def _persist_campaign_failure(
+    *,
+    run_directory: Path,
+    campaign: Mapping[str, Any],
+    stage: str,
+    error: BaseException,
+    expected_receipts: Mapping[str, bytes],
+    expected_session_audits: Mapping[str, bytes],
+    expected_verification: bytes | None,
+) -> None:
+    secondary_errors: list[dict[str, Any]] = []
+    failure_directory = _failure_directory(run_directory)
+    copy_completeness: list[bool] = []
+
+    def evidence_pair(
+        *,
+        identity: str,
+        source_path: Path,
+        expected_raw: bytes | None,
+        maximum: int,
+    ) -> dict[str, Any]:
+        observed_raw, source_record = _observe_failure_file(
+            source_path,
+            maximum=maximum,
+            stage=f"campaign_failure_source_read:{identity}",
+            secondary_errors=secondary_errors,
+            expected_raw=expected_raw,
+            durable=True,
+        )
+        expected_copy = _persist_failure_bytes(
+            failure_directory,
+            f"campaign.{identity}.expected",
+            expected_raw,
+            maximum=maximum,
+            stage=f"campaign_failure_expected_copy:{identity}",
+            secondary_errors=secondary_errors,
+        )
+        observed_copy = _persist_failure_bytes(
+            failure_directory,
+            f"campaign.{identity}.observed",
+            observed_raw,
+            maximum=maximum,
+            stage=f"campaign_failure_observed_copy:{identity}",
+            secondary_errors=secondary_errors,
+        )
+        expected_required = expected_raw is not None
+        observed_required = expected_required or source_record["available"] is True
+        pair_complete = (
+            (not expected_required or expected_copy["persisted"] is True)
+            and (not observed_required or observed_copy["persisted"] is True)
+        )
+        if observed_required and observed_raw is None:
+            secondary_errors.append(
+                _bounded_error_record(
+                    f"campaign_failure_observed_copy:{identity}",
+                    OperatorError("observed campaign artifact is unavailable"),
+                )
+            )
+        copy_completeness.append(pair_complete)
+        return {
+            "expected_copy": expected_copy,
+            "matches_expected": (
+                observed_raw == expected_raw
+                if observed_raw is not None and expected_raw is not None
+                else None
+            ),
+            "observed_copy": observed_copy,
+            "source_observation": source_record,
+        }
+
+    receipts: dict[str, dict[str, Any]] = {}
+    for capture_id, expected_raw in sorted(expected_receipts.items()):
+        receipts[capture_id] = evidence_pair(
+            identity=f"receipt.{capture_id}",
+            source_path=run_directory / "receipts" / f"{capture_id}.json",
+            expected_raw=expected_raw,
+            maximum=MAX_RECEIPT_BYTES,
+        )
+    session_audits: dict[str, dict[str, Any]] = {}
+    for session_id, expected_raw in sorted(expected_session_audits.items()):
+        session_audits[session_id] = evidence_pair(
+            identity=f"session.{session_id}",
+            source_path=run_directory / "sessions" / f"{session_id}.json",
+            expected_raw=expected_raw,
+            maximum=1 << 20,
+        )
+    verification = evidence_pair(
+        identity="verification",
+        source_path=run_directory / "verification.json",
+        expected_raw=expected_verification,
+        maximum=1 << 20,
+    )
+    unexpected_entries = {
+        "receipts": _capture_unexpected_campaign_entries(
+            run_directory=run_directory,
+            directory_name="receipts",
+            expected_names={
+                f"{capture_id}.json" for capture_id in expected_receipts
+            },
+            maximum=MAX_RECEIPT_BYTES,
+            failure_directory=failure_directory,
+            secondary_errors=secondary_errors,
+        ),
+        "sessions": _capture_unexpected_campaign_entries(
+            run_directory=run_directory,
+            directory_name="sessions",
+            expected_names={
+                f"{session_id}.json" for session_id in expected_session_audits
+            },
+            maximum=1 << 20,
+            failure_directory=failure_directory,
+            secondary_errors=secondary_errors,
+        ),
+    }
+    complete = not secondary_errors and all(copy_completeness)
+    failure_record = {
+        "artifacts": {
+            "final_receipts": receipts,
+            "session_audits": session_audits,
+            "unexpected_entries": unexpected_entries,
+            "verification": verification,
+        },
+        "diagnostics_complete": complete,
+        "domain_scope": DOMAIN_SCOPE,
+        "git_commit": campaign.get("git_commit"),
+        "operator_verification_written": (
+            verification["source_observation"]["available"] is True
+        ),
+        "original_error": _bounded_error_record(stage, error),
+        "research_authorized": False,
+        "run_id": campaign.get("run_id"),
+        "schema_version": CAMPAIGN_FAILURE_SCHEMA_VERSION,
+        "secondary_errors": secondary_errors,
+        "stage": stage,
+        "status": (
+            "CAMPAIGN_FAILURE_DIAGNOSTICS_PERSISTED"
+            if complete
+            else "PARTIAL_CAMPAIGN_FAILURE_DIAGNOSTICS_PERSISTED"
+        ),
+        "verification_authoritative": False,
+    }
+    try:
+        _write_exclusive(
+            run_directory / "campaign.failure.json",
+            _canonical_bytes(failure_record),
+        )
+    except BaseException as persistence_error:
+        raise OperatorError(
+            "campaign failed and canonical diagnostics could not be persisted"
+        ) from persistence_error
+
+
 def _prepare_run(
     repo: Path,
     state_root: Path,
     *,
     git_executable: Path,
     policy_binding: dict[str, Any],
+    state_authority: dict[str, Any],
 ) -> tuple[Path, dict[str, Any], dict[str, dict[str, Any]], bytes, bytes, str]:
     commit, records = _repository_snapshot(
         repo, git_executable=git_executable
@@ -1686,12 +3536,16 @@ def _prepare_run(
     policy_binding_raw = _canonical_bytes(policy_binding)
     policy_binding_sha256 = hashlib.sha256(policy_binding_raw).hexdigest()
     campaign = _reserve_campaign(
-        state_root, commit, policy_binding_sha256
+        state_root,
+        commit,
+        policy_binding_sha256,
+        repo=repo,
+        state_authority=state_authority,
     )
     run_directory = state_root / "runs" / campaign["run_id"]
     run_directory.parent.mkdir(parents=True, exist_ok=True)
     os.mkdir(run_directory, 0o700)
-    for name in ("attempts", "receipts", "sessions"):
+    for name in ("attempts", "failures", "receipts", "sessions"):
         os.mkdir(run_directory / name, 0o700)
     bundle = _bundle_bytes(records)
     manifest = _deployment_manifest(
@@ -1761,10 +3615,14 @@ def _plan(repo: Path, ssh_policy_manifest: Path | None = None) -> dict[str, Any]
 
 
 def _read_canonical_object(
-    path: Path, name: str, *, repo: Path
+    path: Path,
+    name: str,
+    *,
+    repo: Path,
+    maximum_bytes: int = 1 << 24,
 ) -> tuple[bytes, dict[str, Any]]:
     raw = _regular_nofollow_snapshot(
-        path, repo=repo, maximum_bytes=1 << 24
+        path, repo=repo, maximum_bytes=maximum_bytes
     )["raw"]
     if raw.startswith(b"\xef\xbb\xbf") or b"\r" in raw or b"\t" in raw:
         raise OperatorError(f"{name} encoding is not canonical")
@@ -1777,6 +3635,874 @@ def _read_canonical_object(
     return raw, value
 
 
+def _trusted_platform_state_base() -> Path:
+    """Return an environment-independent per-user platform-state base."""
+    if os.name == "nt":
+        try:
+            import ctypes
+            from ctypes import wintypes
+
+            class _Guid(ctypes.Structure):
+                _fields_ = (
+                    ("data1", wintypes.DWORD),
+                    ("data2", wintypes.WORD),
+                    ("data3", wintypes.WORD),
+                    ("data4", ctypes.c_ubyte * 8),
+                )
+
+            local_app_data = _Guid(
+                0xF1B32785,
+                0x6FBA,
+                0x4FCF,
+                (ctypes.c_ubyte * 8)(
+                    0x9D, 0x55, 0x7B, 0x8E, 0x7F, 0x15, 0x70, 0x91
+                ),
+            )
+            shell32 = ctypes.WinDLL("shell32", use_last_error=True)
+            ole32 = ctypes.WinDLL("ole32", use_last_error=True)
+            with _known_folder_com_scope(ole32):
+                shell32.SHGetKnownFolderPath.argtypes = (
+                    ctypes.POINTER(_Guid),
+                    wintypes.DWORD,
+                    wintypes.HANDLE,
+                    ctypes.POINTER(ctypes.c_wchar_p),
+                )
+                shell32.SHGetKnownFolderPath.restype = ctypes.c_long
+                ole32.CoTaskMemFree.argtypes = (ctypes.c_void_p,)
+                ole32.CoTaskMemFree.restype = None
+                output = ctypes.c_wchar_p()
+                try:
+                    result = shell32.SHGetKnownFolderPath(
+                        ctypes.byref(local_app_data),
+                        0,
+                        None,
+                        ctypes.byref(output),
+                    )
+                    if result != 0 or not output.value:
+                        raise OperatorError(
+                            "Windows Known Folder lookup failed"
+                        )
+                    base = Path(output.value)
+                finally:
+                    if output:
+                        ole32.CoTaskMemFree(
+                            ctypes.cast(output, ctypes.c_void_p)
+                        )
+        except (AttributeError, OSError, TypeError, ValueError) as error:
+            raise OperatorError("Windows platform-state lookup failed") from error
+    else:
+        try:
+            import pwd
+
+            record = pwd.getpwuid(os.getuid())
+            home = record.pw_dir
+        except (ImportError, KeyError, OSError) as error:
+            raise OperatorError("POSIX account database lookup failed") from error
+        if type(home) is not str or not home or not os.path.isabs(home):
+            raise OperatorError("POSIX account home is not absolute")
+        base = Path(home) / ".local" / "state"
+    resolved = Path(os.path.abspath(base))
+    if not resolved.is_absolute():
+        raise OperatorError("platform-state base is not absolute")
+    return resolved
+
+
+def _initialize_com_for_known_folder(ole32: object) -> bool:
+    """Initialize COM and report whether this call must uninitialize it."""
+    import ctypes
+    from ctypes import wintypes
+
+    ole32.CoInitializeEx.argtypes = (ctypes.c_void_p, wintypes.DWORD)
+    ole32.CoInitializeEx.restype = ctypes.c_long
+    ole32.CoUninitialize.argtypes = ()
+    ole32.CoUninitialize.restype = None
+    result = ole32.CoInitializeEx(None, 0x00000002)
+    unsigned = int(result) & 0xFFFFFFFF
+    if unsigned in {0x00000000, 0x00000001}:
+        return True
+    if unsigned == 0x80010106:
+        # The thread is already initialized in a different apartment.  The
+        # Known Folder call remains valid, but this function owns no COM count.
+        return False
+    raise OperatorError(f"COM initialization failed (0x{unsigned:08x})")
+
+
+@contextlib.contextmanager
+def _known_folder_com_scope(ole32: object):
+    owned = _initialize_com_for_known_folder(ole32)
+    try:
+        yield
+    finally:
+        if owned:
+            ole32.CoUninitialize()
+
+
+def _authority_control_directory() -> Path:
+    return _trusted_platform_state_base() / "NaturePaper_PINN_ST"
+
+
+def _authority_control_paths() -> dict[str, Path]:
+    base = _authority_control_directory()
+    return {
+        "fault": base / STATE_FAULT_FILENAME,
+        "fault_pending": base / STATE_FAULT_PENDING_FILENAME,
+        "head": base / STATE_HEAD_FILENAME,
+        "head_pending": base / STATE_HEAD_PENDING_FILENAME,
+        "locator": base / STATE_LOCATOR_FILENAME,
+        "lock": base / STATE_LOCK_FILENAME,
+    }
+
+
+def _control_path_binding_sha256(label: str, path: Path) -> str:
+    if label not in {"fault", "head", "locator", "lock"}:
+        raise OperatorError("control-path binding label is invalid")
+    normalized = os.path.normcase(os.path.realpath(os.path.abspath(path)))
+    try:
+        encoded = normalized.encode("utf-8", errors="strict")
+    except UnicodeError as error:
+        raise OperatorError("control path is not strict UTF-8") from error
+    return hashlib.sha256(
+        _CONTROL_PATH_BINDING_DOMAIN
+        + label.encode("ascii")
+        + b"\x00"
+        + encoded
+    ).hexdigest()
+
+
+def _canonical_object_from_raw(raw: bytes, name: str) -> dict[str, Any]:
+    if raw.startswith(b"\xef\xbb\xbf") or b"\r" in raw or b"\t" in raw:
+        raise OperatorError(f"{name} encoding is not canonical")
+    try:
+        value = json.loads(raw.decode("utf-8", errors="strict"))
+    except (UnicodeError, json.JSONDecodeError) as error:
+        raise OperatorError(f"{name} JSON is invalid") from error
+    if type(value) is not dict or _canonical_bytes(value) != raw:
+        raise OperatorError(f"{name} is not canonical JSON")
+    return value
+
+
+def _read_lock_descriptor(descriptor: int) -> bytes:
+    before = os.fstat(descriptor)
+    if (
+        not stat.S_ISREG(before.st_mode)
+        or _is_reparse_stat(before)
+        or before.st_size < 1
+        or before.st_size > (1 << 20)
+    ):
+        raise OperatorError("authority lock anchor is not a bounded regular file")
+    os.lseek(descriptor, 0, os.SEEK_SET)
+    chunks: list[bytes] = []
+    remaining = before.st_size
+    while remaining:
+        chunk = os.read(descriptor, min(remaining, 65536))
+        if not chunk:
+            raise OperatorError("authority lock anchor read was truncated")
+        chunks.append(chunk)
+        remaining -= len(chunk)
+    if os.read(descriptor, 1):
+        raise OperatorError("authority lock anchor grew during read")
+    after = os.fstat(descriptor)
+    identity_fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+    if any(getattr(before, name) != getattr(after, name) for name in identity_fields):
+        raise OperatorError("authority lock anchor drifted during read")
+    return b"".join(chunks)
+
+
+def _acquire_kernel_lock(descriptor: int) -> object:
+    if os.name == "nt":
+        import ctypes
+        import msvcrt
+        from ctypes import wintypes
+
+        class _Overlapped(ctypes.Structure):
+            _fields_ = (
+                ("internal", ctypes.c_size_t),
+                ("internal_high", ctypes.c_size_t),
+                ("offset", wintypes.DWORD),
+                ("offset_high", wintypes.DWORD),
+                ("event", wintypes.HANDLE),
+            )
+
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.LockFileEx.argtypes = (
+            wintypes.HANDLE,
+            wintypes.DWORD,
+            wintypes.DWORD,
+            wintypes.DWORD,
+            wintypes.DWORD,
+            ctypes.POINTER(_Overlapped),
+        )
+        kernel32.LockFileEx.restype = wintypes.BOOL
+        overlapped = _Overlapped()
+        handle = wintypes.HANDLE(msvcrt.get_osfhandle(descriptor))
+        flags = 0x00000002 | 0x00000001
+        if not kernel32.LockFileEx(
+            handle, flags, 0, 1, 0, ctypes.byref(overlapped)
+        ):
+            error = ctypes.get_last_error()
+            if error in {32, 33, 36, 158}:
+                raise OperatorError("authority kernel lock is held")
+            raise OperatorError(f"authority kernel lock failed ({error})")
+        return kernel32, handle, overlapped
+    try:
+        import fcntl
+
+        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError as error:
+        raise OperatorError("authority kernel lock is held") from error
+    except OSError as error:
+        raise OperatorError("authority kernel lock failed") from error
+    return None
+
+
+def _release_kernel_lock(descriptor: int, token: object) -> None:
+    if os.name == "nt":
+        import ctypes
+
+        kernel32, handle, overlapped = token
+        from ctypes import wintypes
+
+        kernel32.UnlockFileEx.argtypes = (
+            wintypes.HANDLE,
+            wintypes.DWORD,
+            wintypes.DWORD,
+            wintypes.DWORD,
+            ctypes.POINTER(type(overlapped)),
+        )
+        kernel32.UnlockFileEx.restype = wintypes.BOOL
+        if not kernel32.UnlockFileEx(
+            handle, 0, 1, 0, ctypes.byref(overlapped)
+        ):
+            raise OperatorError("authority kernel unlock failed")
+        return
+    import fcntl
+
+    fcntl.flock(descriptor, fcntl.LOCK_UN)
+
+
+@contextlib.contextmanager
+def _authority_kernel_lock(repo: Path):
+    global _AUTHORITY_LOCK_CONTEXT
+    if _AUTHORITY_LOCK_CONTEXT is not None:
+        raise OperatorError("authority kernel lock is already active")
+    path = _outside_repository(_authority_control_paths()["lock"], repo)
+    flags = os.O_RDWR
+    if hasattr(os, "O_BINARY"):
+        flags |= os.O_BINARY
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    try:
+        descriptor = os.open(path, flags)
+    except OSError as error:
+        raise OperatorError("authority lock anchor cannot be opened") from error
+    token: object | None = None
+    try:
+        token = _acquire_kernel_lock(descriptor)
+        raw = _read_lock_descriptor(descriptor)
+        lock = _canonical_object_from_raw(raw, "authority lock anchor")
+        _AUTHORITY_LOCK_CONTEXT = {
+            "lock": lock,
+            "path": path,
+            "path_binding_sha256": _control_path_binding_sha256("lock", path),
+            "raw": raw,
+            "sha256": hashlib.sha256(raw).hexdigest(),
+        }
+        yield _AUTHORITY_LOCK_CONTEXT
+    finally:
+        _AUTHORITY_LOCK_CONTEXT = None
+        try:
+            if token is not None:
+                _release_kernel_lock(descriptor, token)
+        finally:
+            os.close(descriptor)
+
+
+def _require_authority_lock() -> dict[str, Any]:
+    if _AUTHORITY_LOCK_CONTEXT is None:
+        raise OperatorError("authority read requires the cross-process kernel lock")
+    return _AUTHORITY_LOCK_CONTEXT
+
+
+def _state_root_binding_sha256(state_root: Path) -> str:
+    normalized = os.path.normcase(
+        os.path.realpath(os.path.abspath(state_root))
+    )
+    try:
+        encoded = normalized.encode("utf-8", errors="strict")
+    except UnicodeError as error:
+        raise OperatorError("state-root path is not strict UTF-8") from error
+    return hashlib.sha256(_STATE_ROOT_BINDING_DOMAIN + encoded).hexdigest()
+
+
+def _sequence_inventory_sha256(
+    records: Sequence[tuple[int, bytes]],
+) -> str:
+    digest = hashlib.sha256()
+    digest.update(_LEDGER_INVENTORY_DOMAIN)
+    for sequence, raw in records:
+        if type(sequence) is not int or sequence < 1 or sequence > MAX_SEQUENCE:
+            raise OperatorError("sequence inventory index is invalid")
+        if type(raw) is not bytes:
+            raise OperatorError("sequence inventory bytes are invalid")
+        name = f"sequence-{sequence:020d}.json".encode("ascii")
+        digest.update(name)
+        digest.update(b"\x00")
+        digest.update(str(len(raw)).encode("ascii"))
+        digest.update(b"\x00")
+        digest.update(hashlib.sha256(raw).hexdigest().encode("ascii"))
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
+def _validate_sequence_ledger(
+    ledger: Path,
+    *,
+    repo: Path,
+    state_authority: dict[str, Any],
+) -> dict[str, Any]:
+    _require_authority_lock()
+    required_authority = {
+        "genesis_high_water",
+        "genesis_inventory_sha256",
+        "namespace_id",
+    }
+    if not required_authority.issubset(state_authority):
+        raise OperatorError("sequence authority is incomplete")
+    genesis_high_water = state_authority["genesis_high_water"]
+    genesis_inventory_sha256 = state_authority[
+        "genesis_inventory_sha256"
+    ]
+    namespace_id = state_authority["namespace_id"]
+    if (
+        type(genesis_high_water) is not int
+        or genesis_high_water < 1
+        or genesis_high_water > MAX_SEQUENCE
+        or type(genesis_inventory_sha256) is not str
+        or _SHA.fullmatch(genesis_inventory_sha256) is None
+        or type(namespace_id) is not str
+        or _ID.fullmatch(namespace_id) is None
+    ):
+        raise OperatorError("sequence authority is invalid")
+    controlled = _outside_repository(ledger, repo)
+    if not controlled.is_dir():
+        raise OperatorError("sequence ledger is absent or not a directory")
+    metadata_before = os.lstat(controlled)
+    if controlled.is_symlink() or _is_reparse_stat(metadata_before):
+        raise OperatorError("sequence ledger is a symlink or reparse point")
+    declared_high_water = state_authority.get(
+        "declared_high_water", state_authority.get("high_water")
+    )
+    if (
+        declared_high_water is not None
+        and (
+            type(declared_high_water) is not int
+            or declared_high_water < 1
+            or declared_high_water > MAX_SEQUENCE_LEDGER_ENTRIES
+        )
+    ):
+        raise OperatorError("sequence ledger scan bound is invalid")
+    scan_limit = MAX_SEQUENCE_LEDGER_ENTRIES
+    if declared_high_water is not None:
+        scan_limit = min(
+            scan_limit,
+            max(declared_high_water, genesis_high_water) + 1,
+        )
+    entry_count = 0
+    high_water = 0
+    try:
+        with os.scandir(controlled) as children:
+            for child in children:
+                entry_count += 1
+                if entry_count > scan_limit:
+                    raise OperatorError("sequence ledger exceeds its scan bound")
+                match = _SEQUENCE_FILE.fullmatch(child.name)
+                if match is None:
+                    raise OperatorError(
+                        "sequence ledger contains an unexpected entry"
+                    )
+                sequence = int(match.group(1))
+                if sequence < 1 or sequence > MAX_SEQUENCE_LEDGER_ENTRIES:
+                    raise OperatorError("sequence ledger filename is invalid")
+                child_metadata = child.stat(follow_symlinks=False)
+                if (
+                    not stat.S_ISREG(child_metadata.st_mode)
+                    or _is_reparse_stat(child_metadata)
+                ):
+                    raise OperatorError(
+                        "sequence ledger contains a non-regular entry"
+                    )
+                high_water = max(high_water, sequence)
+        metadata_after = os.lstat(controlled)
+    except OperatorError:
+        raise
+    except OSError as error:
+        raise OperatorError("sequence ledger cannot be enumerated") from error
+    directory_signature = lambda item: (
+        item.st_dev,
+        item.st_ino,
+        item.st_mode,
+        item.st_size,
+        item.st_mtime_ns,
+        item.st_ctime_ns,
+        getattr(item, "st_file_attributes", 0),
+    )
+    if (
+        directory_signature(metadata_before) != directory_signature(metadata_after)
+        or stat.S_ISLNK(metadata_after.st_mode)
+        or _is_reparse_stat(metadata_after)
+        or not stat.S_ISDIR(metadata_after.st_mode)
+    ):
+        raise OperatorError("sequence ledger directory drifted during enumeration")
+    if entry_count == 0:
+        raise OperatorError("sequence ledger is empty and cannot be initialized")
+    if entry_count != high_water:
+        raise OperatorError("sequence ledger is not contiguous from one")
+    raw_records: list[tuple[int, bytes]] = []
+    reservations: list[dict[str, Any]] = []
+    capture_ids: set[str] = set()
+    run_roles: set[tuple[str, str]] = set()
+    valid_roles = {item[0] for item in _ROLE_ORDER}
+    legacy_reservation_keys = {
+        "capture_id",
+        "capture_sequence",
+        "git_commit",
+        "policy_binding_sha256",
+        "reserved_at_utc",
+        "role_id",
+        "run_id",
+        "schema_version",
+        "status",
+    }
+    chained_reservation_keys = legacy_reservation_keys | {
+        "namespace_id",
+        "previous_inventory",
+    }
+    for sequence in range(1, high_water + 1):
+        try:
+            raw, reservation = _read_canonical_object(
+                controlled / f"sequence-{sequence:020d}.json",
+                "sequence reservation",
+                repo=repo,
+                maximum_bytes=MAX_SEQUENCE_RESERVATION_BYTES,
+            )
+        except OperatorError as error:
+            raise OperatorError(
+                "sequence ledger contains a noncanonical reservation"
+            ) from error
+        capture_id = reservation.get("capture_id")
+        run_id = reservation.get("run_id")
+        role_id = reservation.get("role_id")
+        run_role = (run_id, role_id)
+        expected_keys = (
+            legacy_reservation_keys
+            if sequence <= genesis_high_water
+            else chained_reservation_keys
+        )
+        previous_inventory = reservation.get("previous_inventory")
+        expected_previous_inventory = {
+            "high_water": sequence - 1,
+            "inventory_sha256": _sequence_inventory_sha256(raw_records),
+            "tail_sha256": (
+                hashlib.sha256(raw_records[-1][1]).hexdigest()
+                if raw_records
+                else None
+            ),
+        }
+        if (
+            set(reservation) != expected_keys
+            or reservation.get("schema_version")
+            != (
+                SCHEMA_VERSION
+                if sequence <= genesis_high_water
+                else CHAINED_RESERVATION_SCHEMA_VERSION
+            )
+            or reservation.get("status") != "RESERVED_NEVER_REUSE"
+            or type(reservation.get("capture_sequence")) is not int
+            or reservation.get("capture_sequence") != sequence
+            or type(capture_id) is not str
+            or _ID.fullmatch(capture_id) is None
+            or capture_id in capture_ids
+            or type(run_id) is not str
+            or _ID.fullmatch(run_id) is None
+            or type(role_id) is not str
+            or role_id not in valid_roles
+            or run_role in run_roles
+            or type(reservation.get("git_commit")) is not str
+            or _COMMIT.fullmatch(reservation["git_commit"]) is None
+            or type(reservation.get("policy_binding_sha256")) is not str
+            or _SHA.fullmatch(reservation["policy_binding_sha256"]) is None
+            or type(reservation.get("reserved_at_utc")) is not str
+            or _UTC_TIMESTAMP.fullmatch(reservation["reserved_at_utc"])
+            is None
+            or (
+                sequence > genesis_high_water
+                and (
+                    reservation.get("namespace_id") != namespace_id
+                    or type(previous_inventory) is not dict
+                    or set(previous_inventory)
+                    != {"high_water", "inventory_sha256", "tail_sha256"}
+                    or previous_inventory != expected_previous_inventory
+                )
+            )
+        ):
+            raise OperatorError("sequence ledger reservation schema differs")
+        capture_ids.add(capture_id)
+        run_roles.add(run_role)
+        raw_records.append((sequence, raw))
+        reservations.append(reservation)
+    for sequence, expected_raw in raw_records:
+        observed_raw = _regular_nofollow_snapshot(
+            controlled / f"sequence-{sequence:020d}.json",
+            repo=repo,
+            maximum_bytes=MAX_SEQUENCE_RESERVATION_BYTES,
+        )["raw"]
+        if observed_raw != expected_raw:
+            raise OperatorError("sequence ledger reservation drifted during validation")
+    try:
+        metadata_final = os.lstat(controlled)
+    except OSError as error:
+        raise OperatorError("sequence ledger cannot be revalidated") from error
+    if (
+        directory_signature(metadata_before) != directory_signature(metadata_final)
+        or stat.S_ISLNK(metadata_final.st_mode)
+        or _is_reparse_stat(metadata_final)
+        or not stat.S_ISDIR(metadata_final.st_mode)
+    ):
+        raise OperatorError("sequence ledger directory drifted during validation")
+    if high_water < genesis_high_water:
+        raise OperatorError("sequence ledger predates the frozen genesis")
+    if (
+        _sequence_inventory_sha256(raw_records[:genesis_high_water])
+        != genesis_inventory_sha256
+    ):
+        raise OperatorError("sequence ledger genesis inventory differs")
+    return {
+        "high_water": high_water,
+        "inventory_sha256": _sequence_inventory_sha256(raw_records),
+        "reservations": reservations,
+        "tail_sha256": hashlib.sha256(raw_records[-1][1]).hexdigest(),
+    }
+
+
+def _state_head_payload(
+    *,
+    locator_sha256: str,
+    namespace_id: str,
+    state_root_binding_sha256: str,
+    ledger: dict[str, Any],
+) -> dict[str, Any]:
+    return {
+        "high_water": ledger["high_water"],
+        "inventory_sha256": ledger["inventory_sha256"],
+        "namespace_id": namespace_id,
+        "schema_version": STATE_HEAD_SCHEMA_VERSION,
+        "state_locator_sha256": locator_sha256,
+        "state_root_binding_sha256": state_root_binding_sha256,
+        "status": STATE_HEAD_STATUS,
+        "tail_sha256": ledger["tail_sha256"],
+    }
+
+
+def _state_lock_payload(
+    namespace_id: str, state_root_binding_sha256: str
+) -> dict[str, Any]:
+    return {
+        "namespace_id": namespace_id,
+        "schema_version": STATE_LOCK_SCHEMA_VERSION,
+        "state_root_binding_sha256": state_root_binding_sha256,
+        "status": STATE_LOCK_STATUS,
+    }
+
+
+def _state_fault_clear_payload(
+    namespace_id: str, state_root_binding_sha256: str
+) -> dict[str, Any]:
+    return {
+        "namespace_id": namespace_id,
+        "schema_version": STATE_FAULT_SCHEMA_VERSION,
+        "state_root_binding_sha256": state_root_binding_sha256,
+        "status": STATE_FAULT_CLEAR_STATUS,
+    }
+
+
+def _replace_canonical_control_file(
+    target: Path,
+    pending: Path,
+    raw: bytes,
+) -> None:
+    if pending.exists() or pending.is_symlink():
+        raise OperatorError("authority pending mutation already exists")
+    _write_exclusive(pending, raw, retain_on_failure=True)
+    try:
+        os.replace(pending, target)
+        _fsync_parent(target)
+        if target.read_bytes() != raw:
+            raise OperatorError("authority replacement readback differs")
+    except BaseException:
+        # A pending file or the replaced target is evidence.  Neither is ever
+        # removed automatically after a failed authority mutation.
+        raise
+
+
+def _latch_authority_fault(
+    *,
+    stage: str,
+    state_authority: dict[str, Any],
+) -> None:
+    if _ID.fullmatch(stage) is None:
+        raise OperatorError("authority fault stage is invalid")
+    paths = _authority_control_paths()
+    payload = {
+        "failure_stage": stage,
+        "head_sha256_before": state_authority["head_sha256"],
+        "namespace_id": state_authority["namespace_id"],
+        "observed_at_utc": _now(),
+        "schema_version": STATE_FAULT_SCHEMA_VERSION,
+        "state_root_binding_sha256": state_authority[
+            "state_root_binding_sha256"
+        ],
+        "status": STATE_FAULT_LATCHED_STATUS,
+    }
+    _replace_canonical_control_file(
+        paths["fault"], paths["fault_pending"], _canonical_bytes(payload)
+    )
+
+
+def _fail_with_fault_latch(
+    message: str,
+    *,
+    stage: str,
+    state_authority: dict[str, Any],
+) -> NoReturn:
+    try:
+        _latch_authority_fault(
+            stage=stage,
+            state_authority=state_authority,
+        )
+    except BaseException as latch_error:
+        raise OperatorError(
+            f"{message}; durable authority fault latch also failed"
+        ) from latch_error
+    raise OperatorError(message)
+
+
+def _load_state_authority(repo: Path, state_root: Path) -> dict[str, Any]:
+    lock_context = _require_authority_lock()
+    controlled_root = _outside_repository(state_root, repo)
+    if not controlled_root.is_dir():
+        raise OperatorError(
+            "state-root is uninitialized; automatic bootstrap is forbidden"
+        )
+    paths = _authority_control_paths()
+    locator_raw, locator = _read_canonical_object(
+        paths["locator"], "state locator", repo=repo
+    )
+    locator_keys = {
+        "clear_fault_sha256",
+        "genesis_high_water",
+        "genesis_inventory_sha256",
+        "lock_anchor_sha256",
+        "namespace_id",
+        "namespace_marker_sha256",
+        "schema_version",
+        "state_root_binding_sha256",
+        "status",
+    }
+    if (
+        set(locator) != locator_keys
+        or locator.get("schema_version") != STATE_LOCATOR_SCHEMA_VERSION
+        or locator.get("status") != STATE_LOCATOR_STATUS
+        or type(locator.get("namespace_id")) is not str
+        or _ID.fullmatch(locator["namespace_id"]) is None
+        or type(locator.get("genesis_high_water")) is not int
+        or locator["genesis_high_water"] < 1
+        or locator["genesis_high_water"] > MAX_SEQUENCE
+        or type(locator.get("genesis_inventory_sha256")) is not str
+        or _SHA.fullmatch(locator["genesis_inventory_sha256"]) is None
+        or type(locator.get("namespace_marker_sha256")) is not str
+        or _SHA.fullmatch(locator["namespace_marker_sha256"]) is None
+        or type(locator.get("state_root_binding_sha256")) is not str
+        or _SHA.fullmatch(locator["state_root_binding_sha256"]) is None
+        or type(locator.get("lock_anchor_sha256")) is not str
+        or _SHA.fullmatch(locator["lock_anchor_sha256"]) is None
+        or type(locator.get("clear_fault_sha256")) is not str
+        or _SHA.fullmatch(locator["clear_fault_sha256"]) is None
+    ):
+        raise OperatorError("state locator schema differs")
+    expected_lock = _state_lock_payload(
+        locator["namespace_id"], locator["state_root_binding_sha256"]
+    )
+    if (
+        lock_context["path"] != _outside_repository(paths["lock"], repo)
+        or lock_context["lock"] != expected_lock
+        or lock_context["sha256"] != locator["lock_anchor_sha256"]
+    ):
+        raise OperatorError("authority lock anchor differs")
+    if locator["state_root_binding_sha256"] != _state_root_binding_sha256(
+        controlled_root
+    ):
+        raise OperatorError("replacement state-root or migration is forbidden")
+    marker_raw, marker = _read_canonical_object(
+        controlled_root / SEQUENCE_NAMESPACE_FILENAME,
+        "sequence namespace marker",
+        repo=repo,
+    )
+    if (
+        set(marker) != {"namespace_id", "schema_version", "status"}
+        or marker.get("schema_version") != SEQUENCE_NAMESPACE_SCHEMA_VERSION
+        or marker.get("status") != SEQUENCE_NAMESPACE_STATUS
+        or marker.get("namespace_id") != locator["namespace_id"]
+        or hashlib.sha256(marker_raw).hexdigest()
+        != locator["namespace_marker_sha256"]
+    ):
+        raise OperatorError("sequence namespace marker differs")
+    locator_sha256 = hashlib.sha256(locator_raw).hexdigest()
+    authority = {
+        "fault_path_binding_sha256": _control_path_binding_sha256(
+            "fault", paths["fault"]
+        ),
+        "genesis_high_water": locator["genesis_high_water"],
+        "genesis_inventory_sha256": locator[
+            "genesis_inventory_sha256"
+        ],
+        "head_path_binding_sha256": _control_path_binding_sha256(
+            "head", paths["head"]
+        ),
+        "head_sha256": "0" * 64,
+        "locator_path_binding_sha256": _control_path_binding_sha256(
+            "locator", paths["locator"]
+        ),
+        "locator_sha256": locator_sha256,
+        "lock_path_binding_sha256": lock_context["path_binding_sha256"],
+        "marker_sha256": hashlib.sha256(marker_raw).hexdigest(),
+        "namespace_id": locator["namespace_id"],
+        "state_root_binding_sha256": locator[
+            "state_root_binding_sha256"
+        ],
+    }
+    if paths["fault_pending"].exists() or paths["fault_pending"].is_symlink():
+        raise OperatorError("authority fault mutation is incomplete")
+    fault_raw, fault = _read_canonical_object(
+        paths["fault"], "authority fault state", repo=repo
+    )
+    if fault.get("status") != STATE_FAULT_CLEAR_STATUS:
+        raise OperatorError("durable authority fault latch requires manual review")
+    if (
+        fault
+        != _state_fault_clear_payload(
+            locator["namespace_id"], locator["state_root_binding_sha256"]
+        )
+        or hashlib.sha256(fault_raw).hexdigest()
+        != locator["clear_fault_sha256"]
+    ):
+        raise OperatorError("authority clear-fault state differs")
+    if paths["head_pending"].exists() or paths["head_pending"].is_symlink():
+        _fail_with_fault_latch(
+            "authority head mutation is incomplete",
+            stage="HEAD_PENDING_PRESENT",
+            state_authority=authority,
+        )
+    try:
+        head_raw, head = _read_canonical_object(
+            paths["head"],
+            "mutable authority head",
+            repo=repo,
+            maximum_bytes=1 << 20,
+        )
+    except BaseException:
+        _fail_with_fault_latch(
+            "mutable authority head cannot be validated",
+            stage="HEAD_VALIDATION_FAILED",
+            state_authority=authority,
+        )
+    head_keys = {
+        "high_water",
+        "inventory_sha256",
+        "namespace_id",
+        "schema_version",
+        "state_locator_sha256",
+        "state_root_binding_sha256",
+        "status",
+        "tail_sha256",
+    }
+    if (
+        set(head) != head_keys
+        or head.get("schema_version") != STATE_HEAD_SCHEMA_VERSION
+        or head.get("status") != STATE_HEAD_STATUS
+        or head.get("namespace_id") != locator["namespace_id"]
+        or head.get("state_locator_sha256") != locator_sha256
+        or head.get("state_root_binding_sha256")
+        != locator["state_root_binding_sha256"]
+        or type(head.get("high_water")) is not int
+        or not 1 <= head["high_water"] <= MAX_SEQUENCE_LEDGER_ENTRIES
+        or type(head.get("inventory_sha256")) is not str
+        or _SHA.fullmatch(head["inventory_sha256"]) is None
+        or type(head.get("tail_sha256")) is not str
+        or _SHA.fullmatch(head["tail_sha256"]) is None
+    ):
+        _fail_with_fault_latch(
+            "mutable authority head cannot be validated",
+            stage="HEAD_VALIDATION_FAILED",
+            state_authority=authority,
+        )
+    authority["head_sha256"] = hashlib.sha256(head_raw).hexdigest()
+    try:
+        ledger = _validate_sequence_ledger(
+            controlled_root / "ledger",
+            repo=repo,
+            state_authority={
+                **authority,
+                "declared_high_water": head["high_water"],
+            },
+        )
+    except BaseException:
+        _fail_with_fault_latch(
+            "sequence ledger validation failed",
+            stage="LEDGER_VALIDATION_FAILED",
+            state_authority=authority,
+        )
+    expected_head = _state_head_payload(
+        locator_sha256=locator_sha256,
+        namespace_id=locator["namespace_id"],
+        state_root_binding_sha256=locator["state_root_binding_sha256"],
+        ledger=ledger,
+    )
+    if head != expected_head:
+        _fail_with_fault_latch(
+            "ledger and mutable authority head differ",
+            stage="LEDGER_HEAD_MISMATCH",
+            state_authority=authority,
+        )
+    return {**authority, **ledger}
+
+
+def _revalidate_state_authority(
+    repo: Path,
+    state_root: Path,
+    expected: dict[str, Any],
+) -> dict[str, Any]:
+    observed = _load_state_authority(repo, state_root)
+    exact_fields = (
+        "fault_path_binding_sha256",
+        "genesis_high_water",
+        "genesis_inventory_sha256",
+        "head_path_binding_sha256",
+        "head_sha256",
+        "locator_sha256",
+        "locator_path_binding_sha256",
+        "lock_path_binding_sha256",
+        "marker_sha256",
+        "namespace_id",
+        "state_root_binding_sha256",
+        "high_water",
+        "inventory_sha256",
+        "tail_sha256",
+    )
+    if any(observed[name] != expected[name] for name in exact_fields):
+        raise OperatorError("state authority drifted during the operation")
+    return observed
+
+
 def _validate_campaign_and_ledger(
     campaign: dict[str, Any],
     *,
@@ -1785,7 +4511,13 @@ def _validate_campaign_and_ledger(
     run_id: str,
     commit: str,
     policy_binding_sha256: str,
+    state_authority: dict[str, Any],
 ) -> list[dict[str, Any]]:
+    _validate_sequence_ledger(
+        state_root / "ledger",
+        repo=repo,
+        state_authority=state_authority,
+    )
     if (
         set(campaign)
         != {
@@ -1837,19 +4569,24 @@ def _validate_campaign_and_ledger(
                 "capture_id",
                 "capture_sequence",
                 "git_commit",
+                "namespace_id",
                 "policy_binding_sha256",
+                "previous_inventory",
                 "reserved_at_utc",
                 "role_id",
                 "run_id",
                 "schema_version",
                 "status",
             }
-            or ledger_record["schema_version"] != SCHEMA_VERSION
+            or ledger_record["schema_version"]
+            != CHAINED_RESERVATION_SCHEMA_VERSION
             or ledger_record["status"] != "RESERVED_NEVER_REUSE"
             or ledger_record["run_id"] != run_id
             or ledger_record["git_commit"] != commit
             or ledger_record["policy_binding_sha256"]
             != policy_binding_sha256
+            or ledger_record["namespace_id"]
+            != state_authority["namespace_id"]
             or ledger_record["capture_id"] != capture["capture_id"]
             or ledger_record["capture_sequence"]
             != capture["capture_sequence"]
@@ -1865,9 +4602,84 @@ def _validate_campaign_and_ledger(
 def _transfer_only(arguments: argparse.Namespace) -> dict[str, Any]:
     _require_isolated_operator()
     repo = Path(os.path.abspath(arguments.repo))
+    with _authority_kernel_lock(repo):
+        return _transfer_only_locked(arguments, repo)
+
+
+def _reject_transfer_failure_authority(
+    run_directory: Path,
+    *,
+    expected_run_directory_snapshot: tuple[int, ...] | None = None,
+) -> tuple[int, ...]:
+    def directory_signature(item: os.stat_result) -> tuple[int, ...]:
+        return (
+            item.st_dev,
+            item.st_ino,
+            item.st_mode,
+            item.st_size,
+            item.st_mtime_ns,
+            item.st_ctime_ns,
+            getattr(item, "st_file_attributes", 0),
+        )
+
+    try:
+        before = run_directory.lstat()
+    except OSError as error:
+        raise OperatorError(
+            "campaign failure authority cannot be checked"
+        ) from error
+    if (
+        stat.S_ISLNK(before.st_mode)
+        or _is_reparse_stat(before)
+        or not stat.S_ISDIR(before.st_mode)
+    ):
+        raise OperatorError("campaign failure authority cannot be checked")
+    before_signature = directory_signature(before)
+    for filename in (
+        "deployment_campaign.failure.json",
+        "campaign.failure.json",
+    ):
+        try:
+            (run_directory / filename).lstat()
+        except FileNotFoundError:
+            continue
+        except OSError as error:
+            raise OperatorError(
+                "campaign failure authority cannot be checked"
+            ) from error
+        raise OperatorError("campaign failure record prevents transfer recovery")
+    if (
+        expected_run_directory_snapshot is not None
+        and before_signature != expected_run_directory_snapshot
+    ):
+        raise OperatorError("campaign failure authority cannot be checked")
+    try:
+        after = run_directory.lstat()
+    except OSError as error:
+        raise OperatorError(
+            "campaign failure authority cannot be checked"
+        ) from error
+    if (
+        before_signature != directory_signature(after)
+        or stat.S_ISLNK(after.st_mode)
+        or _is_reparse_stat(after)
+        or not stat.S_ISDIR(after.st_mode)
+    ):
+        raise OperatorError("campaign failure authority cannot be checked")
+    return before_signature
+
+
+def _transfer_only_locked(
+    arguments: argparse.Namespace, repo: Path
+) -> dict[str, Any]:
     state_root = _outside_repository(arguments.state_root, repo)
+    state_authority = _load_state_authority(repo, state_root)
     run_id = _safe_id(arguments.run_id, "run_id")
     capture_id = _safe_id(arguments.capture_id, "capture_id")
+    run_directory = state_root / "runs" / run_id
+    expected_run_directory_snapshot = _reject_transfer_failure_authority(
+        run_directory
+    )
     external_policy = _load_ssh_policy(
         repo, arguments.ssh_policy_manifest
     )
@@ -1877,7 +4689,6 @@ def _transfer_only(arguments: argparse.Namespace) -> dict[str, Any]:
     }
     _require_distinct_slot_targets(policies)
     policy_binding = _policy_binding(external_policy, policies)
-    run_directory = state_root / "runs" / run_id
     _campaign_raw, campaign = _read_canonical_object(
         run_directory / "campaign.json", "campaign", repo=repo
     )
@@ -1902,6 +4713,10 @@ def _transfer_only(arguments: argparse.Namespace) -> dict[str, Any]:
         run_id=run_id,
         commit=commit,
         policy_binding_sha256=policy_binding_sha256,
+        state_authority=state_authority,
+    )
+    state_authority = _revalidate_state_authority(
+        repo, state_root, state_authority
     )
     manifest_raw, manifest = _read_canonical_object(
         run_directory / "deployment_manifest.json",
@@ -1934,6 +4749,13 @@ def _transfer_only(arguments: argparse.Namespace) -> dict[str, Any]:
     slot_id = reservation["host_slot"]
     if slot_id not in policies:
         raise OperatorError("capture reservation host slot is invalid")
+    state_authority = _revalidate_state_authority(
+        repo, state_root, state_authority
+    )
+    _reject_transfer_failure_authority(
+        run_directory,
+        expected_run_directory_snapshot=expected_run_directory_snapshot,
+    )
     raw, session = _capture_remote(
         mode="transfer-only",
         repo=repo,
@@ -1948,6 +4770,32 @@ def _transfer_only(arguments: argparse.Namespace) -> dict[str, Any]:
         lock_raw=records[LOCK_RELATIVE_PATH]["raw"],
         controlled_records=records,
     )
+    state_authority = _revalidate_state_authority(
+        repo, state_root, state_authority
+    )
+    _reject_transfer_failure_authority(
+        run_directory,
+        expected_run_directory_snapshot=expected_run_directory_snapshot,
+    )
+    final_raw = _regular_nofollow_snapshot(
+        run_directory / "receipts" / f"{capture_id}.json",
+        repo=repo,
+        maximum_bytes=MAX_RECEIPT_BYTES,
+    )["raw"]
+    if final_raw != raw:
+        raise OperatorError("transfer-only final receipt exact readback differs")
+    expected_session_raw = _canonical_bytes(session)
+    observed_session_raw = _regular_nofollow_snapshot(
+        run_directory / "sessions" / f"{session['session_id']}.json",
+        repo=repo,
+        maximum_bytes=1 << 20,
+    )["raw"]
+    if observed_session_raw != expected_session_raw:
+        raise OperatorError("transfer-only session audit exact readback differs")
+    _reject_transfer_failure_authority(
+        run_directory,
+        expected_run_directory_snapshot=expected_run_directory_snapshot,
+    )
     return {
         "capture_id": capture_id,
         "domain_scope": DOMAIN_SCOPE,
@@ -1957,8 +4805,30 @@ def _transfer_only(arguments: argparse.Namespace) -> dict[str, Any]:
         "receipt_byte_count": len(raw),
         "receipt_sha256": hashlib.sha256(raw).hexdigest(),
         "run_id": run_id,
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": TRANSFER_RESULT_SCHEMA_VERSION,
+        "sequence_ledger_high_water": state_authority["high_water"],
+        "sequence_ledger_inventory_sha256": state_authority[
+            "inventory_sha256"
+        ],
+        "sequence_namespace_id": state_authority["namespace_id"],
         "session_id": session["session_id"],
+        "state_fault_path_binding_sha256": state_authority[
+            "fault_path_binding_sha256"
+        ],
+        "state_head_path_binding_sha256": state_authority[
+            "head_path_binding_sha256"
+        ],
+        "state_head_sha256": state_authority["head_sha256"],
+        "state_locator_path_binding_sha256": state_authority[
+            "locator_path_binding_sha256"
+        ],
+        "state_locator_sha256": state_authority["locator_sha256"],
+        "state_lock_path_binding_sha256": state_authority[
+            "lock_path_binding_sha256"
+        ],
+        "state_root_binding_sha256": state_authority[
+            "state_root_binding_sha256"
+        ],
         "traffic_process_started": False,
     }
 
@@ -1966,7 +4836,15 @@ def _transfer_only(arguments: argparse.Namespace) -> dict[str, Any]:
 def _execute(arguments: argparse.Namespace) -> dict[str, Any]:
     _require_isolated_operator()
     repo = Path(os.path.abspath(arguments.repo))
+    with _authority_kernel_lock(repo):
+        return _execute_locked(arguments, repo)
+
+
+def _execute_locked(
+    arguments: argparse.Namespace, repo: Path
+) -> dict[str, Any]:
     state_root = _outside_repository(arguments.state_root, repo)
+    state_authority = _load_state_authority(repo, state_root)
     external_policy = _load_ssh_policy(
         repo, arguments.ssh_policy_manifest
     )
@@ -1977,8 +4855,9 @@ def _execute(arguments: argparse.Namespace) -> dict[str, Any]:
     _require_distinct_slot_targets(policies)
     policy_binding = _policy_binding(external_policy, policies)
     _revalidate_all_policy_snapshots(repo, external_policy)
-    state_root.mkdir(parents=True, exist_ok=True)
-    _outside_repository(state_root, repo)
+    state_authority = _revalidate_state_authority(
+        repo, state_root, state_authority
+    )
     (
         run_directory,
         campaign,
@@ -1991,40 +4870,45 @@ def _execute(arguments: argparse.Namespace) -> dict[str, Any]:
         state_root,
         git_executable=external_policy["clients"]["git"]["path"],
         policy_binding=policy_binding,
+        state_authority=state_authority,
+    )
+    state_authority = _revalidate_state_authority(
+        repo, state_root, state_authority
     )
     _revalidate_all_policy_snapshots(repo, external_policy)
     commit = campaign["git_commit"]
-    deployment_sessions = []
-    for slot in ("GPU1", "GPU2"):
-        for record in _deploy(
-            repo=repo,
-            external_policy=external_policy,
-            slot_id=slot,
-            effective_policy=policies[slot],
-            run_id=campaign["run_id"],
-            commit=commit,
-            bundle_path=run_directory / "source.tar",
-            manifest_path=run_directory / "deployment_manifest.json",
-            bundle_sha256=hashlib.sha256(bundle).hexdigest(),
-            manifest_sha256=manifest_sha,
-            source_records=records,
-        ):
-            deployment_sessions.append({"host_slot": slot, **record})
-    _write_exclusive(
-        run_directory / "deployment_sessions.json",
-        _canonical_bytes(
-            {
-                "records": deployment_sessions,
-                "policy_binding_sha256": campaign["policy_binding_sha256"],
-                "schema_version": SCHEMA_VERSION,
-            }
-        ),
+    _deploy_campaign(
+        repo=repo,
+        run_directory=run_directory,
+        external_policy=external_policy,
+        policies=policies,
+        campaign=campaign,
+        commit=commit,
+        bundle=bundle,
+        manifest_sha=manifest_sha,
+        source_records=records,
     )
     lock_raw = records[LOCK_RELATIVE_PATH]["raw"]
     receipts: dict[str, bytes] = {}
+    expected_receipts: dict[str, bytes] = {}
+    expected_session_audits: dict[str, bytes] = {}
+    expected_verification_raw: bytes | None = None
+
+    def reject_campaign(stage: str, error: BaseException) -> NoReturn:
+        _persist_campaign_failure(
+            run_directory=run_directory,
+            campaign=campaign,
+            stage=stage,
+            error=error,
+            expected_receipts=expected_receipts,
+            expected_session_audits=expected_session_audits,
+            expected_verification=expected_verification_raw,
+        )
+        raise OperatorError(f"runtime campaign failed at {stage}") from error
+
     for reservation in campaign["captures"]:
         capture = {**reservation, "run_id": campaign["run_id"]}
-        raw, _session = _capture_remote(
+        raw, session_audit = _capture_remote(
             mode="capture",
             repo=repo,
             run_directory=run_directory,
@@ -2038,35 +4922,137 @@ def _execute(arguments: argparse.Namespace) -> dict[str, Any]:
             lock_raw=lock_raw,
             controlled_records=records,
         )
-        receipts[reservation["role_id"]] = raw
-    sv05 = _verify_sv05(
-        records,
-        lock_raw,
-        receipts,
-        campaign,
-        repo=repo,
-        external_policy=external_policy,
-    )
-    result = {
-        "deployment_manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
-        "domain_scope": DOMAIN_SCOPE,
-        "git_commit": commit,
-        "policy_binding_sha256": campaign["policy_binding_sha256"],
-        "research_authorized": False,
-        "run_id": campaign["run_id"],
-        "schema_version": SCHEMA_VERSION,
-        "sv05": sv05,
-        "traffic_process_started": False,
-    }
-    _write_exclusive(run_directory / "verification.json", _canonical_bytes(result))
+        try:
+            receipts[reservation["role_id"]] = raw
+            expected_receipts[reservation["capture_id"]] = raw
+            expected_session_audits[session_audit["session_id"]] = (
+                _canonical_bytes(session_audit)
+            )
+        except BaseException as error:
+            reject_campaign("campaign_capture_acceptance_binding", error)
+        try:
+            _revalidate_campaign_artifacts(
+                repo=repo,
+                run_directory=run_directory,
+                expected_receipts=expected_receipts,
+                expected_session_audits=expected_session_audits,
+            )
+        except BaseException as error:
+            reject_campaign("campaign_post_capture_revalidation", error)
+    stage = "campaign_pre_sv05_revalidation"
+    try:
+        state_authority = _revalidate_state_authority(
+            repo, state_root, state_authority
+        )
+        _revalidate_campaign_artifacts(
+            repo=repo,
+            run_directory=run_directory,
+            expected_receipts=expected_receipts,
+            expected_session_audits=expected_session_audits,
+        )
+        stage = "campaign_sv05_aggregation"
+        sv05 = _verify_sv05(
+            records,
+            lock_raw,
+            receipts,
+            campaign,
+            repo=repo,
+            external_policy=external_policy,
+        )
+        stage = "campaign_post_sv05_revalidation"
+        _revalidate_campaign_artifacts(
+            repo=repo,
+            run_directory=run_directory,
+            expected_receipts=expected_receipts,
+            expected_session_audits=expected_session_audits,
+        )
+        state_authority = _revalidate_state_authority(
+            repo, state_root, state_authority
+        )
+        stage = "campaign_verification_construction"
+        result = {
+            "deployment_manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
+            "domain_scope": DOMAIN_SCOPE,
+            "git_commit": commit,
+            "policy_binding_sha256": campaign["policy_binding_sha256"],
+            "research_authorized": False,
+            "run_id": campaign["run_id"],
+            "schema_version": EXECUTION_RESULT_SCHEMA_VERSION,
+            "sequence_ledger_high_water": state_authority["high_water"],
+            "sequence_ledger_inventory_sha256": state_authority[
+                "inventory_sha256"
+            ],
+            "sequence_namespace_id": state_authority["namespace_id"],
+            "state_fault_path_binding_sha256": state_authority[
+                "fault_path_binding_sha256"
+            ],
+            "state_head_path_binding_sha256": state_authority[
+                "head_path_binding_sha256"
+            ],
+            "state_head_sha256": state_authority["head_sha256"],
+            "state_locator_path_binding_sha256": state_authority[
+                "locator_path_binding_sha256"
+            ],
+            "state_locator_sha256": state_authority["locator_sha256"],
+            "state_lock_path_binding_sha256": state_authority[
+                "lock_path_binding_sha256"
+            ],
+            "state_root_binding_sha256": state_authority[
+                "state_root_binding_sha256"
+            ],
+            "sv05": sv05,
+            "traffic_process_started": False,
+        }
+        expected_verification_raw = _canonical_bytes(result)
+        stage = "campaign_pre_verification_revalidation"
+        _revalidate_campaign_artifacts(
+            repo=repo,
+            run_directory=run_directory,
+            expected_receipts=expected_receipts,
+            expected_session_audits=expected_session_audits,
+        )
+        stage = "campaign_verification_persistence"
+        verification_path = run_directory / "verification.json"
+        _write_exclusive(verification_path, expected_verification_raw)
+        stage = "campaign_verification_readback"
+        observed_verification_raw = _regular_nofollow_snapshot(
+            verification_path,
+            repo=repo,
+            maximum_bytes=1 << 20,
+        )["raw"]
+        if observed_verification_raw != expected_verification_raw:
+            raise OperatorError("campaign verification exact readback differs")
+        stage = "campaign_post_verification_revalidation"
+        _revalidate_campaign_artifacts(
+            repo=repo,
+            run_directory=run_directory,
+            expected_receipts=expected_receipts,
+            expected_session_audits=expected_session_audits,
+            expected_verification=expected_verification_raw,
+        )
+        stage = "campaign_final_state_revalidation"
+        state_authority = _revalidate_state_authority(
+            repo, state_root, state_authority
+        )
+        stage = "campaign_final_artifact_revalidation"
+        _revalidate_campaign_artifacts(
+            repo=repo,
+            run_directory=run_directory,
+            expected_receipts=expected_receipts,
+            expected_session_audits=expected_session_audits,
+            expected_verification=expected_verification_raw,
+        )
+    except BaseException as error:
+        reject_campaign(stage, error)
     return result
 
 
 def _default_state_root() -> Path:
-    base = os.environ.get("LOCALAPPDATA")
-    if base:
-        return Path(base) / "NaturePaper_PINN_ST" / "runtime-attestation-v05"
-    return Path.home() / ".local/state/NaturePaper_PINN_ST/runtime-attestation-v05"
+    return _authority_control_directory() / "runtime-attestation-v05"
+
+
+def _default_state_locator() -> Path:
+    return _authority_control_paths()["locator"]
 
 
 def _parser() -> argparse.ArgumentParser:

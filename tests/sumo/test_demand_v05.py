@@ -33,10 +33,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE_PATH = ROOT / "src" / "cascade_pinn" / "sumo" / "demand_v05.py"
 CONTRACT_PATH = DEFAULT_CONTRACT_PATH
 EXPECTED_CONTRACT_ARTIFACT_SHA256 = (
-    "7eef4f885a6374941a1c0ee1900419a97b4d1c4f393ed0cb9b7635b439cb954e"
+    "e53b81fe2d5ad0558066e86febae50a0e332d834ec310379a2656237541d36b6"
 )
 EXPECTED_CONTRACT_PAYLOAD_SHA256 = (
-    "36f53291b124d0e6df38907ca7bb303c919ce0a4a0802a197914ccf68782500a"
+    "a5b029ce03c99e9978d3085a945c06d8df431b41f33bfaf8abc6be28272e15e6"
 )
 AUTHORIZED = (
     ("NOMINAL", 26082701, "019d14803670d62f8c505a34705b610539338763adb78d4c40c4e58fb15d00ee"),
@@ -527,6 +527,12 @@ def _db_sv01_assumption_mutation(data: dict[str, object]) -> None:
     gates[0]["assumption"] = "forged"
 
 
+def _db_sv01_observation_scope_mutation(data: dict[str, object]) -> None:
+    gates = data["sumo_api_micro_gates"]["gates"]  # type: ignore[index]
+    observation = gates[0]["observation_contract"]
+    observation["comparison_semantics"]["binary64_fields"] = "tolerant"
+
+
 def _paired_difference_mutation(data: dict[str, object]) -> None:
     paired = data["paired_arm_identity"]  # type: ignore[assignment]
     paired["only_exogenous_pair_difference"] = "seed"  # type: ignore[index]
@@ -551,6 +557,7 @@ def _tls_pass_condition_mutation(data: dict[str, object]) -> None:
         _nested_behaviour_schema_mutation,
         _bool_source_order_mutation,
         _db_sv01_assumption_mutation,
+        _db_sv01_observation_scope_mutation,
         _paired_difference_mutation,
         _tls_pass_condition_mutation,
     ),
@@ -595,6 +602,26 @@ def test_contract_payload_and_execution_gates_are_independently_pinned() -> None
     assert authority["sumo_api_micro_gates"]["status"] == "NOT_RUN"
     assert [row["gate_id"] for row in authority["sumo_api_micro_gates"]["gates"]] == [
         f"DB-SV{index:02d}" for index in range(1, 14)
+    ]
+    db_sv01 = authority["sumo_api_micro_gates"]["gates"][0]
+    assert db_sv01["observation_contract"]["formal_coverage"] == {
+        "profile_seed_route_XML_artifacts_per_environment": 12,
+        "frozen_server_environments": 2,
+        "independent_zero_step_sessions_total": 24,
+        "canary_sessions_count_as_formal_evidence": False,
+    }
+    assert db_sv01["observation_contract"]["source_bytes_and_native_load_only"] == [
+        "vType.carFollowModel",
+        "vType.numeric_XML_lexemes",
+        "vehicle.type",
+        "vehicle.route",
+        "vehicle.depart",
+        "vehicle.departLane",
+        "vehicle.departPos",
+        "vehicle.departSpeed",
+        "vehicle.arrivalLane",
+        "vehicle.arrivalPos",
+        "vehicle.arrivalSpeed",
     ]
     assert authority["sumo_api_micro_gates"]["gates"][-1]["status"] == "NOT_RUN"
     assert authority["failure_governance"]["current_smoke_status"] == "NOT_RUN"

@@ -26,7 +26,7 @@ demand v0.5 bytes-only verifier, which completely regenerates the candidate
 under these module literals:
 
 - Demand/behaviour contract artifact SHA-256:
-  `7eef4f885a6374941a1c0ee1900419a97b4d1c4f393ed0cb9b7635b439cb954e`
+  `e53b81fe2d5ad0558066e86febae50a0e332d834ec310379a2656237541d36b6`
 - Structural contract artifact SHA-256:
   `e717f076bada5bd79095ee0b63cdc6c41eadcc5e415dbcc98391e91ee73c0ca0`
 
@@ -238,9 +238,42 @@ self-hashed demand forgery, wrong bundle pairing, semantic and canonical XML
 forgeries, prohibited XML features, and all declared resource limits.
 
 This evidence establishes deterministic projection and strict Python-side
-reverification only. It does not establish that either frozen SUMO version
-parses and reads back every explicit vType and vehicle attribute exactly. That
-is DB-SV01 and must run on the authorized servers. It also does not establish
-route completion, insertion timing, traffic dynamics, or any campaign result.
-Therefore DB-SV01, all other SUMO micro-gates, smoke, and campaign execution
-remain `NOT_RUN`, and the traffic-run decision remains `HOLD`.
+reverification only. DB-SV01 must run 24 independent zero-step sessions on the
+authorized servers: two frozen SUMO environments times all twelve frozen
+profile-seed route XML artifacts. Canary sessions are not formal evidence. Each
+formal session must preload the complete route file with `--route-steps 0` and
+`--ignore-route-errors false`, connect through TraCI, perform every observation
+before the first `simulationStep`, preserve exact time zero, and retain an empty
+active-vehicle set.
+
+Every formal SUMO process must also exit with code zero and emit exactly zero
+stderr bytes. Any warning, deprecation notice, route warning, error, fatal
+diagnostic, whitespace, or other nonempty stderr is a formal session failure;
+the collector retains the exact diagnostic bytes rather than reducing them to
+an error/fatal keyword test. The expected `passenger_v1` ID must occur exactly
+once in the observed vehicle-type ID list, and the verifier recomputes that
+count from the retained list. Additional unique built-in IDs such as
+`DEFAULT_VEHTYPE` do not violate this scoped criterion, while a duplicate of
+any ID remains invalid.
+
+Direct exact readback is limited to APIs documented in both frozen versions:
+membership of `passenger_v1` and its `vClass`; its numeric length, minGap,
+maxSpeed, accel, decel, emergencyDecel, tau, sigma, speedFactor, and speedDev;
+the exact eight-route ID set and each ordered edge sequence; and the complete
+loaded-vehicle ID set. Numeric comparisons use the finite IEEE-754 binary64 bit
+pattern obtained by parsing the frozen decimal, not the original XML lexeme.
+Unordered ID collections require exact set equality, exact cardinality, and no
+duplicates; route edges require exact order and membership.
+
+`carFollowModel`, numeric XML lexemes, and every vehicle-level type, route,
+depart, departLane, departPos, departSpeed, arrivalLane, arrivalPos, and
+arrivalSpeed value are source-byte-bound plus SUMO-native-load evidence only.
+They are not direct zero-step TraCI readback claims. Generic-parameter shadow
+fields, undocumented getters, and active-vehicle getters applied to future
+loaded vehicles are prohibited evidence surrogates. Any session mismatch fails
+the complete formal batch and keeps DB-SV01 `NOT_RUN`.
+
+This protocol also does not establish route completion, insertion timing,
+traffic dynamics, or any campaign result. Therefore DB-SV01, all other SUMO
+micro-gates, smoke, and campaign execution remain `NOT_RUN`, and the
+traffic-run decision remains `HOLD`.

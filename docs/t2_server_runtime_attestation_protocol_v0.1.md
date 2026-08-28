@@ -348,30 +348,118 @@ cryptographically prove that two physical machines, GPUs, or chassis are
 independent; that bounded physical-provenance claim remains outside this
 protocol.
 
-Before any connection, one CSPRNG run ID and three independent CSPRNG capture
-IDs are generated. Positive capture sequences are allocated by immutable
-canonical reservation files under an operator-state directory outside the
-repository. Each reservation uses exclusive creation, file fsync, directory
-fsync where supported, close, and byte-for-byte readback. Contending allocators
-retry the next observed global value. A sequence and capture ID remain consumed
-after every failure and are never reused. The reference, compatibility, and
-candidate reservations are allocated in that order, so the candidate sequence
-is greater than the reference sequence required by SV05. The allocator fails
-closed before integer wrap when the frozen signed-63-bit sequence domain is
-saturated.
+Before any authority read, connection, or reservation, `execute` and
+`transfer-only` open one pre-installed authority-lock anchor and acquire an
+exclusive, nonblocking operating-system file lock. Windows uses a one-byte
+`LockFileEx` range; POSIX uses `flock`. The descriptor and kernel lock remain live
+over the complete operation, including repository and policy validation,
+reservation, deployment or transfer, every SSH/SCP side effect, verification,
+and the final durable local write. Release occurs only while leaving the
+operation. This is a cross-process kernel lock over a persistent canonical
+anchor, not an O_EXCL lockfile that can become stale. Lock contention fails
+closed and does not inspect the authority state.
 
-For this study, the operator-state directory is one persistent sequence
-namespace across commits and runs. Selecting an empty replacement state root
-after any reservation exists is forbidden; a relocated state root is admissible
-only after an audited, byte-identical migration of the complete ledger. A
-fresh-root capture that resets the numerical sequence is non-authoritative even
-if every receipt otherwise verifies.
+The lock, locator, mutable head, and durable fault state have fixed paths below
+one non-overridable per-user platform-state base. On Windows the base comes
+from the `FOLDERID_LocalAppData` Known Folder API after balanced COM
+initialization. On POSIX it comes from `pwd.getpwuid(os.getuid()).pw_dir` plus
+`.local/state`. `LOCALAPPDATA`, `HOME`, `USERPROFILE`, `XDG_STATE_HOME`, and all
+other caller environment variables cannot redirect these paths. After
+obtaining the kernel lock, the operator validates the canonical lock-anchor
+bytes and loads the canonical locator. Locator schema
+`T2-SUMO-RUNTIME-STATE-LOCATOR-v0.2.0` binds the lock-anchor digest, initial
+clear-fault digest, normalized state-root realpath digest, one sequence-
+namespace identifier, exact namespace-marker digest, and a frozen genesis
+high-water mark plus byte inventory digest. The selected `--state-root` must
+match it. The marker must carry the same namespace and exact digest. A missing
+control file, uninitialized or empty root, changed marker, alternate path, and
+even a byte-identical copy at a different path all fail before SSH policy use.
+The operator has no initializer or migration operation and never creates a
+state root or authority anchor automatically.
+
+The fixed leaf names are
+`runtime-attestation-v05-state-locator.json`,
+`runtime-attestation-v05-state-head.json`,
+`runtime-attestation-v05-authority.lock`, and
+`runtime-attestation-v05-authority-fault.json`. Head and fault replacement use
+their respective fixed `.pending.json` names; either pending path must be
+absent at a clean startup.
+
+The retained authoritative ledger entries 1 through 6 form the frozen genesis
+prefix for this study. Its inventory digest is calculated from the ordered
+reservation filename, byte count, and raw-byte SHA-256 records under the
+`T2-SUMO-RUNTIME-LEDGER-INVENTORY-v1` domain. Installing the external locator,
+namespace marker, authority-lock anchor, initial clear-fault record, and
+initial mutable head is a one-time audited private-state action over that
+retained prefix; the excluded fresh-root entries are not copied, merged, or
+accepted. Relocation is deliberately unsupported in this operator revision.
+Any future relocation requires a separately reviewed revision and a
+byte-identical full-state migration before the locator can change.
+
+Before every new reservation, the operator validates every ledger directory
+entry. The names must be exactly the contiguous positive sequence range 1
+through N with no unexpected entry. Every entry must be a bounded canonical
+regular JSON file reached without a symlink or reparse point; its filename and
+payload sequence must agree; its schema, status, run, capture, role, commit,
+policy binding, and timestamp must be valid; and capture IDs and run/role pairs
+must be unique. The frozen genesis prefix must reproduce the locator inventory
+digest. Entries 1 through 6 retain their historical operator schema. Every
+post-genesis entry uses
+`T2-SUMO-RUNTIME-SEQUENCE-RESERVATION-v0.2.0` and additionally binds the exact
+namespace identifier and a `previous_inventory` object containing predecessor
+high-water, full-inventory digest, and tail-record digest. This forms a strict
+post-genesis byte-identity chain without rewriting the retained prefix.
+
+Ledger enumeration is streaming and fail-closed. The canonical mutable head is
+read first only to supply an untrusted scan bound; trust is established later by
+full ledger/head equality. The scanner never materializes a directory listing,
+stops at the declared high-water plus one observation, and also enforces a fixed
+limit of 4,096 reservations. Each reservation is limited to 16,384 bytes. The
+ledger directory identity is compared before and after enumeration and again
+after validation, while every accepted reservation receives an exact bounded
+second readback. Replacement, deletion, an unexpected first entry, or an
+over-limit inventory therefore fails before a result can be returned.
+
+The mutable canonical head binds the namespace identifier, state-root binding,
+locator digest, current high-water mark, complete 1-through-N inventory digest,
+and raw tail-record digest. Startup calculates the full ledger independently
+and requires field-for-field equality with this head. A post-genesis tail
+rollback, head ahead or behind, inventory drift, tail drift, malformed pending
+mutation, or any other ledger/head disagreement fails closed. Public execution
+and transfer results use distinct v0.2 schemas and report the head digest plus
+hashed path bindings for the head, locator, lock, and fault state, in addition
+to namespace, state-root, ledger, and locator bindings. Private filesystem
+paths are not disclosed.
+
+Positive capture sequence N+1 is committed ledger-first and head-second. The
+operator validates an exact startup head, creates the reservation by O_EXCL,
+writes and fsyncs it, fsyncs the ledger directory where supported, closes and
+reads back the bytes, and then revalidates the entire chain. Once O_EXCL has
+created a ledger pathname, no write, fsync, close, readback, validation,
+replacement, interruption, or later failure may unlink it. The head is written
+to a fixed pending path, fsynced, atomically replaced, parent-fsynced where
+supported, and read back. A write/fsync/replace failure leaves the created
+ledger and any pending evidence in place. It never advances the head first and
+never repairs a ledger/head mismatch automatically.
+
+An incomplete mutation or ledger/head disagreement attempts to replace the
+initial clear-fault record with a canonical durable
+`LATCHED_MANUAL_REVIEW_REQUIRED` record. A latched fault, fault pending file, or
+failed latch prohibits automatic recovery and all network side effects until a
+separate manual forensic review. The reference, compatibility, and candidate
+reservations are allocated in that order, so the candidate sequence exceeds
+the reference sequence required by SV05. The allocator fails closed before
+integer wrap. With the retained genesis at 6, the next failure-free three-role
+reservation is 7, 8, and 9; every created entry remains consumed after any
+later failure.
 
 Recovery treats the campaign as an exact schema, not a loose lookup table. It
 requires the original canonical policy-binding bytes and their campaign digest,
 the exact ordered three-capture registry, and all three canonical ledger files.
 Each ledger filename, run/commit/role/capture/sequence/status, timestamp, and
-policy-binding digest must agree. The currently supplied external manifest is
+policy-binding digest, namespace, and predecessor inventory must agree. The
+kernel lock, clear-fault state, locator, marker, full ledger, and exact mutable
+head remain continuously valid. The currently supplied external manifest is
 resolved and queried again, and its newly constructed policy binding must equal
 the retained object field for field. A different manifest path or bytes,
 client, effective target, host key, alias, config, known-hosts file, identity,
@@ -387,6 +475,30 @@ renamed, or changed members therefore fail deployment. The remote wrapper
 accepts no executable or scientific-runtime path. Its internal role registry
 selects exactly the three frozen role definitions; project-owned paths are
 derived from the authenticated account home without retaining an account name.
+
+Each completed host-slot deployment session set is written, fsynced, and read
+back before the next slot is attempted. A later slot failure therefore cannot
+erase the already completed slot's transport record. A slot failure, a
+per-slot persistence failure, or failure to write the final deployment-session
+aggregate creates a canonical run-level deployment failure record containing
+all durably recoverable prior sessions. Because deployment failure occurs
+before any capture, it is never eligible for `transfer-only` recovery.
+
+All local SSH and SCP subprocess streams are consumed concurrently under
+separate hard byte limits. Timeout or either-stream overflow terminates the
+child and retains only the bounded observed prefix together with a conservative
+lower bound on the observed byte count. No child stream is copied directly to
+a final evidence descriptor. A successful transport requires zero return,
+bounded stdout and stderr, the exact canonical summary, production byte
+verification, durable final receipt readback, and an independently verified
+session audit.
+
+The downstream TLS-SV01 and DB-SV01 operators use the same hard-bounded process
+runner for their SSH collection and SCP calls. Collection applies the declared
+stdout and stderr limits while SCP permits no stdout and only bounded stderr.
+Timeout, overflow, and process-error records retain bounded prefixes only and
+cannot create a successful session record.
+
 The operator starts the wrapper, and the wrapper starts the collector, under
 the fixed role Python with `-I -S -B`. Before and after collection, the wrapper
 remeasures the bundle, collector, runtime lock, wrapper, and absolute
@@ -435,14 +547,55 @@ newly received bytes are exactly identical. Thus a transport interruption can
 be recovered without rerunning a scientific measurement or overwriting either
 copy.
 
+The initial run-directory identity is retained across every recovery check.
+Both run-level failure filenames are checked before the identity comparison so
+that an extant failure record keeps unconditional precedence; replacement of
+the directory between checks still fails closed. After the remote transfer, the
+operator revalidates the state authority, rejects either failure record, reads
+back the final receipt and session audit as exact bounded bytes, rejects either
+failure record once more, and only then constructs the recovery result.
+
+The receipts and session-audit directories are exact, bounded inventories.
+Validation stops at the first unexpected item or after the expected count plus
+one observation; it does not materialize an unbounded directory. Before the
+operator returns a successful campaign result, it revalidates the state
+authority and then revalidates the complete receipt, session-audit, and
+verification byte set. Any final revalidation failure creates a canonical
+campaign failure record with bounded expected and observed copies. Unexpected
+regular files, nonregular entries, symlinks, reparse points, oversized files,
+or a truncated inventory are enumerated only within fixed limits and force the
+diagnostic-completeness claim to false.
+
+TLS-SV01 and DB-SV01 apply the same final-byte principle to their complete
+authoritative output sets. After control-state revalidation they re-read every
+accepted role artifact, the cross-environment or paired verdict, and
+`operator_result.json` and compare each with the expected bytes. They then make
+one final runtime-failure check before returning. A verdict or result changed
+after persistence cannot coexist with a returned PASS result.
+
+A run-level deployment or campaign failure record has unconditional precedence
+over any coexisting PASS-shaped verification file. Its presence prevents
+`transfer-only` and prevents downstream zero-step validators from accepting the
+runtime run. Likewise, a nonzero operator process exit invalidates any
+PASS-shaped file written before the later failure. Failure records are never
+reinterpreted as authorization evidence.
+
 All operator tests use commit-byte fixtures, fake subprocess results, local
 isolated verifier subprocesses, or in-process transport mocks. They open no SSH
-connection and launch neither SUMO nor netconvert. Negative tests cover equal
-slot aliases or fingerprints, dynamic SSH config, client-byte drift, reparse
-points, sequence saturation, failed-`ssh -G` final revalidation, interrupted
-recovery under changed manifests/targets/keys/clients, exact campaign-ledger
-binding, oversized SSH diagnostics, absolute deployment tools, exact tar-member/
-hash checks, and parent module/site customization poisoning. A real receipt is
+connection and launch neither SUMO nor netconvert. Authority tests cover
+environment-redirection resistance, balanced Windows COM handling, a live
+Windows Known Folder call, competing kernel-lock processes, automatic lock
+release after abrupt process/handle closure, full `execute` and `transfer-only`
+lock coverage, missing or relocated state, locator/marker drift, post-genesis
+tail rollback, head ahead/behind and digest drift, gaps, noncanonical entries,
+write/fsync/replace crash injection, durable fault latching, exact historical
+genesis compatibility, and chained continuation from sequence 6 through 9.
+Other negative tests cover equal slot aliases or fingerprints, dynamic SSH
+config, client-byte drift, reparse points, sequence saturation, failed `ssh -G`
+final revalidation, interrupted recovery under changed manifests/targets/keys/
+clients, exact campaign-ledger binding, oversized SSH diagnostics, absolute
+deployment tools, exact tar-member/hash checks, and parent module/site
+customization poisoning. A real receipt is
 accepted locally only after the production verifier reports SERVER_CAPTURE
 with SV01 through SV04 PASS for its reserved identity. After all three role
 receipts pass, the operator invokes the production SV05 aggregator for only
@@ -515,8 +668,11 @@ overwrite resistance, session continuity, and single-operator-domain replay
 discipline. They are not cryptographic remote-host attestation. Git and
 SHA-256 do not authenticate an author; an SSH host key authenticates possession
 of that key rather than a physical machine; filesystem exclusivity does not
-prevent privileged later modification or deletion; and the external sequence
-ledger is neither distributed nor tamper-proof. No TPM, TEE, secure-boot quote,
+prevent privileged later modification or deletion; and the external locator,
+namespace marker, mutable head, kernel-lock anchor, fault state, and sequence
+ledger are neither distributed nor tamper-proof. The kernel lock serializes
+cooperating operator processes but cannot exclude a privileged or deliberately
+noncooperating writer. No TPM, TEE, secure-boot quote,
 or server signature is asserted. These artifacts therefore remain bounded
 reproducibility and operations evidence and never become a traffic-launch or
 first-step authorization capability.

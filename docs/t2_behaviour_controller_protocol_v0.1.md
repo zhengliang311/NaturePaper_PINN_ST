@@ -34,7 +34,7 @@ Every controller entry point takes the exact raw bytes of:
 There are no contract-path or structural-path arguments. The controller:
 
 1. checks the contract raw-byte SHA-256 against
-   `7eef4f885a6374941a1c0ee1900419a97b4d1c4f393ed0cb9b7635b439cb954e`;
+   `e53b81fe2d5ad0558066e86febae50a0e332d834ec310379a2656237541d36b6`;
 2. resolves and reads the repository-fixed contract path;
 3. requires caller bytes to equal those onsite bytes exactly;
 4. invokes the production demand authority loader at its fixed paths;

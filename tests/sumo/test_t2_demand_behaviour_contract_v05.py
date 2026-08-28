@@ -40,6 +40,95 @@ FROZEN_SERVER_ENVIRONMENTS = [
     "frozen_server_sumo_1_25_reference",
     "frozen_server_sumo_1_18_compatibility",
 ]
+EXPECTED_DB_SV01_ASSUMPTION = (
+    "frozen_route_XML_native_load_and_scoped_official_TraCI_readback_are_exact"
+)
+EXPECTED_DB_SV01_OBSERVATION_CONTRACT = {
+    "formal_coverage": {
+        "profile_seed_route_XML_artifacts_per_environment": 12,
+        "frozen_server_environments": 2,
+        "independent_zero_step_sessions_total": 24,
+        "canary_sessions_count_as_formal_evidence": False,
+    },
+    "observation_boundary": "after_TraCI_connect_before_first_simulationStep",
+    "required_runtime_options": {
+        "route-steps": 0,
+        "ignore-route-errors": False,
+    },
+    "zero_step_invariants": {
+        "simulationStep_calls": 0,
+        "simulation_time_api": "traci.simulation.getTime",
+        "simulation_time_before_and_after_seconds": "exact_binary64_zero",
+        "active_vehicle_ID_api": "traci.vehicle.getIDList",
+        "active_vehicle_ID_set": "exact_empty_set",
+    },
+    "official_TraCI_readback": {
+        "vehicle_type_ID_membership": {
+            "api": "traci.vehicletype.getIDList",
+            "comparison": "expected_ID_present_exactly_once",
+        },
+        "vehicle_type_string_fields": {
+            "vClass": "traci.vehicletype.getVehicleClass",
+        },
+        "vehicle_type_binary64_fields": {
+            "length_m_decimal": "traci.vehicletype.getLength",
+            "minGap_m_decimal": "traci.vehicletype.getMinGap",
+            "maxSpeed_mps_decimal": "traci.vehicletype.getMaxSpeed",
+            "accel_mps2_decimal": "traci.vehicletype.getAccel",
+            "decel_mps2_decimal": "traci.vehicletype.getDecel",
+            "emergencyDecel_mps2_decimal": (
+                "traci.vehicletype.getEmergencyDecel"
+            ),
+            "tau_seconds_decimal": "traci.vehicletype.getTau",
+            "sigma_decimal": "traci.vehicletype.getImperfection",
+            "speedFactor_decimal": "traci.vehicletype.getSpeedFactor",
+            "speedDev_decimal": "traci.vehicletype.getSpeedDeviation",
+        },
+        "route_ID_set": {
+            "api": "traci.route.getIDList",
+            "comparison": "exact_expected_set_cardinality_and_no_duplicates",
+        },
+        "route_ordered_edge_sequences": {
+            "api": "traci.route.getEdges",
+            "comparison": "exact_ordered_edge_ID_sequence_for_every_route",
+        },
+        "loaded_vehicle_ID_set": {
+            "api": "traci.vehicle.getLoadedIDList",
+            "comparison": "exact_expected_set_cardinality_and_no_duplicates",
+        },
+    },
+    "comparison_semantics": {
+        "binary64_fields": (
+            "finite_exact_IEEE754_binary64_bits_of_frozen_decimal_parse"
+        ),
+        "unordered_ID_collections": "exact_set_cardinality_and_no_duplicates",
+        "ordered_edge_sequences": "exact_order_and_exact_membership",
+    },
+    "source_bytes_and_native_load_only": [
+        "vType.carFollowModel",
+        "vType.numeric_XML_lexemes",
+        "vehicle.type",
+        "vehicle.route",
+        "vehicle.depart",
+        "vehicle.departLane",
+        "vehicle.departPos",
+        "vehicle.departSpeed",
+        "vehicle.arrivalLane",
+        "vehicle.arrivalPos",
+        "vehicle.arrivalSpeed",
+    ],
+    "prohibited_surrogate_evidence": [
+        "generic_parameter_shadow_fields",
+        "undocumented_getters",
+        "active_vehicle_getters_for_future_loaded_vehicle_attributes",
+    ],
+    "native_load_acceptance": {
+        "complete_route_file_loaded_before_observation": True,
+        "SUMO_route_errors": 0,
+        "SUMO_process_exit_code": 0,
+    },
+    "failure_action": "ANY_SESSION_MISMATCH_FAILS_FORMAL_BATCH_AND_KEEPS_NOT_RUN",
+}
 STRUCTURAL_CONTRACT_PATH = (
     ROOT / "configs" / "physics" / "t2_sumo_structural_contract.yaml"
 )
@@ -1105,6 +1194,12 @@ def test_B0_route_mutation_is_zero_and_pending_API_is_not_assumed(
     assert [row["gate_id"] for row in gates["gates"]] == [
         f"DB-SV{index:02d}" for index in range(1, 14)
     ]
+    db_sv01 = gates["gates"][0]
+    assert db_sv01["assumption"] == EXPECTED_DB_SV01_ASSUMPTION
+    assert (
+        db_sv01["observation_contract"]
+        == EXPECTED_DB_SV01_OBSERVATION_CONTRACT
+    )
     route_gate = gates["gates"][10]["assumption"]
     assert "eight frozen routes" in route_gate
     assert "0-to-1 and 1-to-0 lane changes" in route_gate

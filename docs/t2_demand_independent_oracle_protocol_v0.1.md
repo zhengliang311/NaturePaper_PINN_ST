@@ -46,8 +46,8 @@ raw-byte identities:
 
 | Authority | Exact bytes | SHA-256 |
 |---|---:|---|
-| Demand/behaviour contract artifact | 36,004 | `7eef4f885a6374941a1c0ee1900419a97b4d1c4f393ed0cb9b7635b439cb954e` |
-| Demand contract canonical payload | n/a | `36f53291b124d0e6df38907ca7bb303c919ce0a4a0802a197914ccf68782500a` |
+| Demand/behaviour contract artifact | 39,302 | `e53b81fe2d5ad0558066e86febae50a0e332d834ec310379a2656237541d36b6` |
+| Demand contract canonical payload | n/a | `a5b029ce03c99e9978d3085a945c06d8df431b41f33bfaf8abc6be28272e15e6` |
 | Structural contract artifact | 66,238 | `e717f076bada5bd79095ee0b63cdc6c41eadcc5e415dbcc98391e91ee73c0ca0` |
 
 The artifact identities bind exact bytes. The payload identity is recomputed by

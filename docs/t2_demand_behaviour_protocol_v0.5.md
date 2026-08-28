@@ -86,9 +86,12 @@ destination，后 N/2 辆去跨走廊 destination，故两类 OD 各占恰好一
 唯一确定 profile、seed 下所有 planned vehicle records。每辆车的 `sink_edge_id`
 必须从已选中的完整 route record 派生，禁止按 U3/L3 字符串分支重新推断。
 
-车辆类型与 depart/arrival 属性必须逐项写入并由微测读回，不允许依赖未声明的 SUMO
-默认值。planned departure 若出现插入延迟、拒绝或非法 trip，run 与当前 batch 硬失败，
-不得通过换 seed 或放宽需求掩盖。
+车辆类型与 depart/arrival 属性必须逐项显式写入，不允许依赖未声明的 SUMO 默认值。
+DB-SV01 的直接读回范围仅限两版冻结 SUMO 均有官方 TraCI getter 的 vType 字段、八条
+route 的有序 edge sequence，以及完整 loaded-vehicle ID 集合。`carFollowModel`、车辆级
+type/route/depart/arrival 属性与数值 XML 字面量只由 canonical XML 源字节和 SUMO 原生
+完整加载共同约束，不得宣称为直接读回。planned departure 若出现插入延迟、拒绝或非法
+trip，run 与当前 batch 硬失败，不得通过换 seed 或放宽需求掩盖。
 
 ## 4. 完整 bundle 与配对身份
 
@@ -233,7 +236,8 @@ Dijkstra，刷写完整权重和 route table 后，才可 snapshot active 车辆
 
 本合同不把 wrapper 文档当作跨版本执行证据。以下均为 `NOT_RUN` 微测门：
 
-- 显式 vType 与 vehicle 属性可解析并精确读回；
+- `DB-SV01` 要求 canonical route XML 在两版 SUMO 中原生完整加载，并仅对官方 TraCI
+  支持的 vType 字段、八条 route edge sequence 和 loaded-vehicle ID 集合作精确读回；
 - 计划车辆在目标 500 ms step 插入且无 depart delay；
 - departed receipt 后、下一步前车辆可被 getter/mutator 访问；
 - `setRoute` 在首 edge 等于当前 source edge 时接受全部八条路径；
@@ -252,6 +256,17 @@ Dijkstra，刷写完整权重和 route table 后，才可 snapshot active 车辆
   authority 共存；该 P1 微门当前 `NOT_RUN`；
 - `T2-TLS-SV01` 验证两个编译 program、完整 plan bytes、显式 setup/readback receipt
   与 initial TLS state 的配对精确一致；该首步硬门当前 `NOT_RUN`。
+
+`DB-SV01` 的正式矩阵是 2 个冻结环境 × 12 个 profile–seed route XML，共 24 个相互
+独立的零步会话；canary 不计入正式证据。每个会话必须设置 `--route-steps 0` 与
+`--ignore-route-errors false`，在首次 `simulationStep` 前完成观测，且前后仿真时钟均为
+exact 0、active vehicle 集为空。vType 数值读回按冻结十进制解析所得的有限 IEEE-754
+binary64 位模式精确比较，不声称保留 XML 数值字面量；无序 ID 集合按 exact set、exact
+cardinality 且无重复比较，有序 edge sequence 按顺序逐项比较。`carFollowModel`、车辆级
+type/route/depart/departLane/departPos/departSpeed/arrivalLane/arrivalPos/arrivalSpeed 以及
+数值 XML 字面量均只属于 source-bytes + native-load evidence。禁止用 generic `<param>`
+影子字段、未文档化 getter 或 future loaded vehicle 上的 active-vehicle getter 代替直接
+读回。任一会话不一致都使整个正式 batch 失败并保持 `NOT_RUN`。
 
 这些 SV/DB-SV 及所有 smoke/campaign 只可在
 `frozen_server_sumo_1_25_reference` 和

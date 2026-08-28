@@ -18,15 +18,15 @@ from typing import Any
 
 
 CONTRACT_ARTIFACT_SHA256 = (
-    "7eef4f885a6374941a1c0ee1900419a97b4d1c4f393ed0cb9b7635b439cb954e"
+    "e53b81fe2d5ad0558066e86febae50a0e332d834ec310379a2656237541d36b6"
 )
 CONTRACT_PAYLOAD_SHA256 = (
-    "36f53291b124d0e6df38907ca7bb303c919ce0a4a0802a197914ccf68782500a"
+    "a5b029ce03c99e9978d3085a945c06d8df431b41f33bfaf8abc6be28272e15e6"
 )
 STRUCTURAL_ARTIFACT_SHA256 = (
     "e717f076bada5bd79095ee0b63cdc6c41eadcc5e415dbcc98391e91ee73c0ca0"
 )
-CONTRACT_ARTIFACT_BYTES = 36004
+CONTRACT_ARTIFACT_BYTES = 39302
 STRUCTURAL_ARTIFACT_BYTES = 66238
 MAX_AUTHORITY_BYTES = 100000
 MAX_YAML_DEPTH = 40
@@ -34,6 +34,34 @@ MAX_YAML_NODES = 250000
 MAX_STRING_UTF8_BYTES = 65536
 MAX_SEED = (1 << 63) - 1
 SOFTWARE_CROSSCHECK_STATUS = "AVAILABLE_SOFTWARE_CROSSCHECK_NOT_EXTERNAL"
+DB_SV01_ASSUMPTION = (
+    "frozen_route_XML_native_load_and_scoped_official_TraCI_readback_are_exact"
+)
+DB_SV01_OBSERVATION_FIELDS = (
+    "formal_coverage",
+    "observation_boundary",
+    "required_runtime_options",
+    "zero_step_invariants",
+    "official_TraCI_readback",
+    "comparison_semantics",
+    "source_bytes_and_native_load_only",
+    "prohibited_surrogate_evidence",
+    "native_load_acceptance",
+    "failure_action",
+)
+DB_SV01_SOURCE_ONLY_FIELDS = [
+    "vType.carFollowModel",
+    "vType.numeric_XML_lexemes",
+    "vehicle.type",
+    "vehicle.route",
+    "vehicle.depart",
+    "vehicle.departLane",
+    "vehicle.departPos",
+    "vehicle.departSpeed",
+    "vehicle.arrivalLane",
+    "vehicle.arrivalPos",
+    "vehicle.arrivalSpeed",
+]
 
 _ROOT = Path(__file__).resolve().parents[2]
 CONTRACT_PATH = _ROOT / "configs" / "physics" / "t2_demand_behaviour_contract_v0.5.yaml"
@@ -375,6 +403,36 @@ def _require_frozen_semantics(contract: dict[str, Any]) -> None:
         raise IndependentDemandOracleError("DB-SV identifiers drifted")
     if any(row.get("status", "NOT_RUN") != "NOT_RUN" for row in micro["gates"]):
         raise IndependentDemandOracleError("a DB-SV gate was rewritten")
+    db_sv01 = micro["gates"][0]
+    if db_sv01.get("assumption") != DB_SV01_ASSUMPTION:
+        raise IndependentDemandOracleError("DB-SV01 assumption drifted")
+    observation = db_sv01.get("observation_contract")
+    if type(observation) is not dict or tuple(observation) != DB_SV01_OBSERVATION_FIELDS:
+        raise IndependentDemandOracleError("DB-SV01 observation fields drifted")
+    if observation["formal_coverage"] != {
+        "profile_seed_route_XML_artifacts_per_environment": 12,
+        "frozen_server_environments": 2,
+        "independent_zero_step_sessions_total": 24,
+        "canary_sessions_count_as_formal_evidence": False,
+    }:
+        raise IndependentDemandOracleError("DB-SV01 formal coverage drifted")
+    if observation["required_runtime_options"] != {
+        "route-steps": 0,
+        "ignore-route-errors": False,
+    }:
+        raise IndependentDemandOracleError("DB-SV01 runtime options drifted")
+    if observation["source_bytes_and_native_load_only"] != DB_SV01_SOURCE_ONLY_FIELDS:
+        raise IndependentDemandOracleError("DB-SV01 source-only scope drifted")
+    if observation["prohibited_surrogate_evidence"] != [
+        "generic_parameter_shadow_fields",
+        "undocumented_getters",
+        "active_vehicle_getters_for_future_loaded_vehicle_attributes",
+    ]:
+        raise IndependentDemandOracleError("DB-SV01 surrogate policy drifted")
+    if observation["failure_action"] != (
+        "ANY_SESSION_MISMATCH_FAILS_FORMAL_BATCH_AND_KEEPS_NOT_RUN"
+    ):
+        raise IndependentDemandOracleError("DB-SV01 failure action drifted")
 
 
 def _ranked_ordinals(
