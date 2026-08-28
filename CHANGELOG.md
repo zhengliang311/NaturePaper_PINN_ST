@@ -19,6 +19,19 @@
   lane, route-index, lane-position, compiled-lane-length and all-12-via
   transitions. No local or remote SUMO traffic step was executed for this
   development checkpoint.
+- Added the server-only DB-SV07--12 diagnostic collector and independent raw
+  replay verifier. The replay now requires an exact empty-list return from
+  subscription-free `simulationStep`, derives every active lane length from
+  archived compiled-network bytes, covers all eight frozen routes and all four
+  `u_c` lane histories, and rejects lane-length/history mutations.
+- Closed diagnostic false-pass paths by enforcing an exact per-session vehicle
+  state machine, exact event/issue/departure call epochs, every authoritative
+  external--internal movement lane, and a compiled-length global route progress
+  bound of at most 6.945 m per 500 ms step through isolated completion.
+- Kept all six DB-SV07--12 formal states at `NOT_RUN/HOLD`; the current
+  cross-environment role pair is compatibility evidence only and cannot be
+  interpreted as an identifiable machine-configuration effect or a scientific
+  replicate.
 
 ## Runtime evidence correction — 2026-08-28
 
