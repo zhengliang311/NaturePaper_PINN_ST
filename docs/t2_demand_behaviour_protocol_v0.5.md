@@ -123,6 +123,14 @@ OD、车辆类型、潜在初始路径、seed、TLS 和初态任一不同都在�
 并精确匹配 initial TLS state。该门当前为 `NOT_RUN`；任一证据缺失或不等都禁止执行
 第一次 `simulationStep`。
 
+netconvert 原生输出与实际启动网络必须分别完整留存并绑定摘要。由于 netconvert 不保证
+保留输入 TLS program block 的顺序，实际启动网络只允许在原生输出上执行一次确定性的
+顶层 `tlLogic` 完整 block 置换，使选中 program 成为每个受控 TLS 的最后加载定义；
+block 内部字节、block 多重集和所有非 TLS 字节必须完全不变。离线验证器必须从原生输出
+重新执行该置换，并要求结果与启动网络逐 byte 相同；随后再次验证 program 全集、相位、
+offset 和最后加载顺序。显式 `setProgram` 因而是时间零点上的幂等确认，而不是对未知初态
+的修补。
+
 ## 5. B0 固定路径
 
 B0 使用冻结的初始路径，不读取事件信息、edge 动态观测或未来 SPaT。首步后

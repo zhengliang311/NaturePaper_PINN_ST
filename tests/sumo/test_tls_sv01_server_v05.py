@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tarfile
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 
@@ -161,6 +162,23 @@ def _rewrite_first_ustar_octal(raw: bytes, offset: int, value: int) -> bytes:
     return bytes(changed)
 
 
+def _compiled_network_fixture() -> bytes:
+    raw = original_two_corridor_asset_bytes()["original_two_corridor.tll.xml"]
+    return raw.replace(b"<tlLogics>\n", b'<net version="fixture">\n', 1).replace(
+        b"</tlLogics>\n", b"</net>\n", 1
+    )
+
+
+def _masked_compiled_tls(raw: bytes) -> bytes:
+    pieces: list[bytes] = []
+    cursor = 0
+    for start, end, _ in server._compiled_tls_block_spans(raw):
+        pieces.extend((raw[cursor:start], b"<TLS-BLOCK>"))
+        cursor = end
+    pieces.append(raw[cursor:])
+    return b"".join(pieces)
+
+
 @pytest.mark.parametrize("selected", tls.PROGRAM_IDS)
 def test_selected_program_transform_loads_target_last_without_changing_blocks(
     selected: str,
@@ -179,6 +197,94 @@ def test_selected_program_transform_loads_target_last_without_changing_blocks(
     assert text.count("<tlLogic ") == 8
     assert text.count("<phase ") == 48
     assert text.count("<connection ") == 12
+
+
+@pytest.mark.parametrize("selected", tls.PROGRAM_IDS)
+def test_compiled_network_transform_is_exact_deterministic_and_semantic(
+    selected: str,
+) -> None:
+    native = _compiled_network_fixture()
+    launch = server.selected_program_compiled_network_bytes(native, selected)
+    assert launch == server.selected_program_compiled_network_bytes(native, selected)
+    assert launch == server.selected_program_compiled_network_bytes(launch, selected)
+    assert tls._compiled_tls_projection(launch) == tls._compiled_tls_projection(native)
+    assert _masked_compiled_tls(launch) == _masked_compiled_tls(native)
+    native_blocks = [
+        native[start:end] for start, end, _ in server._compiled_tls_block_spans(native)
+    ]
+    launch_blocks = [
+        launch[start:end] for start, end, _ in server._compiled_tls_block_spans(launch)
+    ]
+    assert sorted(hashlib.sha256(block).digest() for block in native_blocks) == sorted(
+        hashlib.sha256(block).digest() for block in launch_blocks
+    )
+    text = launch.decode()
+    other = next(program for program in tls.PROGRAM_IDS if program != selected)
+    for tls_id in tls.TLS_IDS:
+        assert text.index(f'id="{tls_id}" type="static" programID="{other}"') < (
+            text.index(f'id="{tls_id}" type="static" programID="{selected}"')
+        )
+
+
+def test_compiled_network_transform_fails_closed_on_framing_mutations() -> None:
+    native = _compiled_network_fixture()
+    spans = server._compiled_tls_block_spans(native)
+    first_start, first_end, _ = spans[0]
+    second_start, second_end, _ = spans[1]
+    duplicate = native[:second_start] + native[first_start:first_end] + native[second_end:]
+    separated = native[:first_end] + b"    <edge id=\"intruder\"/>\n" + native[first_end:]
+    mutants = (
+        b"\xef\xbb\xbf" + native,
+        native.replace(b"\n", b"\r\n", 1),
+        native.replace(b'<net version="fixture">\n', b'<net version="fixture">\n<!DOCTYPE net>\n'),
+        native[:first_start] + native[first_end:],
+        duplicate,
+        separated,
+    )
+    for mutant in mutants:
+        with pytest.raises(server.TLSSV01ServerError):
+            server.selected_program_compiled_network_bytes(mutant, "OFFSET_0")
+    with pytest.raises(server.TLSSV01ServerError):
+        server.selected_program_compiled_network_bytes(native, "UNKNOWN")
+
+
+def test_compiled_network_transform_binds_real_elements_not_comment_lookalikes() -> None:
+    native = _compiled_network_fixture()
+    fake_blocks = b"\n".join(
+        native[start:end] for start, end, _ in server._compiled_tls_block_spans(native)
+    )
+    assert b"--" not in fake_blocks
+    compact = ElementTree.tostring(
+        ElementTree.fromstring(native), encoding="utf-8", short_empty_elements=True
+    ) + b"\n"
+    root_open_end = compact.index(b">") + 1
+    adversarial = (
+        compact[:root_open_end]
+        + b"\n<!--\n"
+        + fake_blocks
+        + b"\n-->\n"
+        + compact[root_open_end:]
+    )
+    launch = server.selected_program_compiled_network_bytes(adversarial, "OFFSET_0")
+    root = ElementTree.fromstring(launch)
+    last_by_tls: dict[str, str] = {}
+    for logic in root.findall("tlLogic"):
+        last_by_tls[logic.attrib["id"]] = logic.attrib["programID"]
+    assert last_by_tls == {tls_id: "OFFSET_0" for tls_id in tls.TLS_IDS}
+    assert b"<!--\n" + fake_blocks + b"\n-->" in launch
+
+
+def test_compile_receipt_rejects_non_integer_zero_encodings() -> None:
+    expected = {"return_code": 0, "status": "PASS"}
+    server._verify_exact_object_bytes(
+        _canonical(expected), expected, name="compile receipt"
+    )
+    for mutant_value in (False, 0.0, "0"):
+        mutant = {**expected, "return_code": mutant_value}
+        with pytest.raises(server.TLSSV01ServerError, match="differs"):
+            server._verify_exact_object_bytes(
+                _canonical(mutant), expected, name="compile receipt"
+            )
 
 
 def test_input_bundle_is_closed_hash_bound_and_runtime_verified(

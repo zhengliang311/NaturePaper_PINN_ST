@@ -20,17 +20,21 @@ from dataclasses import InitVar, dataclass
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType, SimpleNamespace
 from typing import Any, Mapping, Sequence
+from xml.parsers import expat
 
 from . import tls_sv01
 
 
 DOMAIN_SCOPE = "road_transportation_network_only"
 INPUT_SCHEMA_VERSION = "T2-TLS-SV01-SERVER-INPUT-v0.1.0"
-EVIDENCE_SCHEMA_VERSION = "T2-TLS-SV01-SERVER-EVIDENCE-v0.1.0"
+EVIDENCE_SCHEMA_VERSION = "T2-TLS-SV01-SERVER-EVIDENCE-v0.2.0"
 ROLE_SCHEMA_VERSION = "T2-TLS-SV01-SERVER-ROLE-v0.1.0"
 CROSS_ENV_SCHEMA_VERSION = "T2-TLS-SV01-CROSS-ENVIRONMENT-v0.1.0"
 PROCESS_SCHEMA_VERSION = "T2-TLS-SV01-SUMO-PROCESS-v0.1.0"
-COMPILE_SCHEMA_VERSION = "T2-TLS-SV01-NETCONVERT-COMPILE-v0.1.0"
+COMPILE_SCHEMA_VERSION = "T2-TLS-SV01-NETCONVERT-COMPILE-v0.2.0"
+COMPILED_NETWORK_TRANSFORM_ID = (
+    "T2-TLS-SV01-EXACT-TLLOGIC-BLOCK-PERMUTATION-v0.1.0"
+)
 CONNECT_DIAGNOSTIC_SCHEMA_VERSION = "T2-TRACI-CONNECT-DIAGNOSTICS-v0.1.0"
 COMBINED_STDOUT_SCHEMA_VERSION = "T2-SUMO-AND-TRACI-STDOUT-EVIDENCE-v0.1.0"
 
@@ -405,9 +409,131 @@ def selected_program_tls_input_bytes(raw: bytes, selected_program_id: str) -> by
     return "".join(ordered).encode("utf-8")
 
 
+def _compiled_tls_block_spans(
+    raw: bytes,
+) -> list[tuple[int, int, tuple[str, str]]]:
+    parser = expat.ParserCreate()
+    spans: list[tuple[int, int, tuple[str, str]]] = []
+    depth = 0
+    active: tuple[int, tuple[str, str]] | None = None
+
+    def start(name: str, attributes: dict[str, str]) -> None:
+        nonlocal active, depth
+        if name == "tlLogic":
+            if depth != 1 or active is not None:
+                raise TLSSV01ServerError("compiled TLS element is not a direct child")
+            tls_id = attributes.get("id")
+            program_id = attributes.get("programID")
+            if type(tls_id) is not str or type(program_id) is not str:
+                raise TLSSV01ServerError("compiled TLS identity is absent")
+            active = (parser.CurrentByteIndex, (tls_id, program_id))
+        depth += 1
+
+    def end(name: str) -> None:
+        nonlocal active, depth
+        depth -= 1
+        if name != "tlLogic":
+            return
+        if depth != 1 or active is None:
+            raise TLSSV01ServerError("compiled TLS element framing differs")
+        closing_start = parser.CurrentByteIndex
+        closing_end = raw.find(b">", closing_start)
+        if closing_end < closing_start:
+            raise TLSSV01ServerError("compiled TLS closing tag is absent")
+        spans.append((active[0], closing_end + 1, active[1]))
+        active = None
+
+    parser.StartElementHandler = start
+    parser.EndElementHandler = end
+    try:
+        parser.Parse(raw, True)
+    except expat.ExpatError as error:
+        raise TLSSV01ServerError("compiled network is not canonical XML") from error
+    if depth != 0 or active is not None:
+        raise TLSSV01ServerError("compiled TLS element framing differs")
+    return spans
+
+
+def selected_program_compiled_network_bytes(
+    raw: bytes, selected_program_id: str
+) -> bytes:
+    """Select the initial program by permuting only direct-child TLS elements.
+
+    ``netconvert`` is authoritative for every byte in the native network but it
+    does not promise to retain the input ``.tll.xml`` block order.  SUMO uses
+    the last loaded program as the initial program.  Expat byte offsets bind
+    each moved span to the actual direct-child XML element, so comments or
+    alternate legal tag formatting cannot substitute a lookalike block.
+    """
+
+    if selected_program_id not in tls_sv01.PROGRAM_IDS:
+        raise TLSSV01ServerError("selected program is outside the frozen programs")
+    if (
+        type(raw) is not bytes
+        or raw.startswith(b"\xef\xbb\xbf")
+        or b"\r" in raw
+        or not raw.endswith(b"\n")
+        or b"<!DOCTYPE" in raw
+        or b"<!ENTITY" in raw
+    ):
+        raise TLSSV01ServerError("compiled network is not canonical exact bytes")
+    try:
+        raw.decode("utf-8", errors="strict")
+        tls_sv01._compiled_tls_projection(raw)
+    except (UnicodeDecodeError, tls_sv01.TLSSV01Error) as error:
+        raise TLSSV01ServerError("compiled network semantics differ") from error
+
+    expected = {
+        (tls_id, program_id)
+        for tls_id in tls_sv01.TLS_IDS
+        for program_id in tls_sv01.PROGRAM_IDS
+    }
+    spans = _compiled_tls_block_spans(raw)
+    keys = [key for _, _, key in spans]
+    if len(keys) != len(expected) or set(keys) != expected:
+        raise TLSSV01ServerError("compiled TLS ID/program universe differs")
+    for before, after in zip(spans, spans[1:]):
+        if raw[before[1] : after[0]].strip():
+            raise TLSSV01ServerError("compiled TLS blocks are not one contiguous region")
+    blocks = {key: raw[start:end] for start, end, key in spans}
+
+    other = next(
+        item for item in tls_sv01.PROGRAM_IDS if item != selected_program_id
+    )
+    desired = [
+        (tls_id, program_id)
+        for program_id in (other, selected_program_id)
+        for tls_id in tls_sv01.TLS_IDS
+    ]
+    pieces: list[bytes] = []
+    cursor = 0
+    for (start, end, _), key in zip(spans, desired):
+        pieces.append(raw[cursor:start])
+        pieces.append(blocks[key])
+        cursor = end
+    pieces.append(raw[cursor:])
+    result = b"".join(pieces)
+    if len(result) != len(raw):
+        raise AssertionError("exact TLS block permutation changed the byte count")
+    return result
+
+
 def _verify_records(value: object, files: Mapping[str, bytes], *, name: str) -> None:
     if type(value) is not list or value != _file_records(files):
         raise TLSSV01ServerError(f"{name} file records differ")
+
+
+def _verify_exact_object_bytes(
+    raw: object, expected: Mapping[str, object], *, name: str
+) -> None:
+    expected_dict = dict(expected)
+    _exact_keys(
+        _canonical_object(raw, name=name),
+        set(expected_dict),
+        name=name,
+    )
+    if raw != _canonical_json(expected_dict):
+        raise TLSSV01ServerError(f"{name} differs")
 
 
 def _strict_binary_observation(
@@ -1043,9 +1169,30 @@ def verify_tls_sv01_role_evidence_bytes(
     network_digests: dict[str, str] = {}
     for program_id in tls_sv01.PROGRAM_IDS:
         base = f"compile/{program_id}"
+        native_network_raw = files.get(f"{base}/netconvert_native.net.xml")
         network_raw = files.get(f"{base}/original_two_corridor.net.xml")
-        if type(network_raw) is not bytes:
-            raise TLSSV01ServerError(f"compiled network is absent for {program_id}")
+        if type(native_network_raw) is not bytes or type(network_raw) is not bytes:
+            raise TLSSV01ServerError(
+                f"native/launch compiled network is absent for {program_id}"
+            )
+        try:
+            tls_sv01._compiled_tls_projection(native_network_raw)
+            tls_sv01._compiled_tls_projection(network_raw)
+        except tls_sv01.TLSSV01Error as error:
+            raise TLSSV01ServerError(
+                f"native/launch compiled network differs for {program_id}"
+            ) from error
+        expected_launch = selected_program_compiled_network_bytes(
+            native_network_raw, program_id
+        )
+        if (
+            network_raw != expected_launch
+            or selected_program_compiled_network_bytes(network_raw, program_id)
+            != network_raw
+        ):
+            raise TLSSV01ServerError(
+                f"launch network exact TLS permutation differs for {program_id}"
+            )
         networks[program_id] = network_raw
         network_digests[program_id] = _sha256(network_raw)
         effective_tls = files.get(f"{base}/selected_program.tll.xml")
@@ -1055,38 +1202,27 @@ def verify_tls_sv01_role_evidence_bytes(
         )
         if effective_tls != expected_tls:
             raise TLSSV01ServerError(f"selected TLS compiler input differs for {program_id}")
-        compile_receipt = _exact_keys(
-            _canonical_object(
-                files.get(f"{base}/compile_receipt.json"),
-                name=f"{program_id} compile receipt",
-            ),
+        _verify_exact_object_bytes(
+            files.get(f"{base}/compile_receipt.json"),
             {
-                "network_sha256",
-                "program_id",
-                "return_code",
-                "schema_version",
-                "selected_tls_input_sha256",
-                "simulation_step_called",
-                "stderr_sha256",
-                "stdout_sha256",
-                "xml_validation_mode",
+                "launch_network_sha256": network_digests[program_id],
+                "native_network_sha256": _sha256(native_network_raw),
+                "network_transform_id": COMPILED_NETWORK_TRANSFORM_ID,
+                "program_id": program_id,
+                "return_code": 0,
+                "schema_version": COMPILE_SCHEMA_VERSION,
+                "selected_tls_input_sha256": _sha256(expected_tls),
+                "simulation_step_called": False,
+                "stderr_sha256": _sha256(
+                    files.get(f"{base}/netconvert_stderr.bin", b"")
+                ),
+                "stdout_sha256": _sha256(
+                    files.get(f"{base}/netconvert_stdout.bin", b"")
+                ),
+                "xml_validation_mode": "local",
             },
             name=f"{program_id} compile receipt",
         )
-        if (
-            compile_receipt.get("program_id") != program_id
-            or compile_receipt.get("return_code") != 0
-            or compile_receipt.get("schema_version") != COMPILE_SCHEMA_VERSION
-            or compile_receipt.get("xml_validation_mode") != "local"
-            or compile_receipt.get("simulation_step_called") is not False
-            or compile_receipt.get("network_sha256") != network_digests[program_id]
-            or compile_receipt.get("selected_tls_input_sha256") != _sha256(expected_tls)
-            or compile_receipt.get("stdout_sha256")
-            != _sha256(files.get(f"{base}/netconvert_stdout.bin", b""))
-            or compile_receipt.get("stderr_sha256")
-            != _sha256(files.get(f"{base}/netconvert_stderr.bin", b""))
-        ):
-            raise TLSSV01ServerError(f"compile receipt differs for {program_id}")
     if manifest.get("compiled_network_sha256_by_program") != network_digests:
         raise TLSSV01ServerError("compiled network manifest bindings differ")
     role_receipt = _exact_keys(
@@ -1224,6 +1360,7 @@ def verify_tls_sv01_role_evidence_bytes(
             for program_id in tls_sv01.PROGRAM_IDS
             for name in (
                 "compile_receipt.json",
+                "netconvert_native.net.xml",
                 "netconvert_stderr.bin",
                 "netconvert_stdout.bin",
                 "original_two_corridor.net.xml",
@@ -1337,6 +1474,7 @@ def aggregate_tls_sv01_cross_environment(
 __all__ = (
     "COMPATIBILITY_ROLE_ID",
     "COMPILE_SCHEMA_VERSION",
+    "COMPILED_NETWORK_TRANSFORM_ID",
     "COMBINED_STDOUT_SCHEMA_VERSION",
     "CONNECT_DIAGNOSTIC_SCHEMA_VERSION",
     "CROSS_ENV_SCHEMA_VERSION",
@@ -1357,6 +1495,7 @@ __all__ = (
     "aggregate_tls_sv01_cross_environment",
     "derive_tls_sv01_scenario_pair_id",
     "derive_tls_sv01_session_run_id",
+    "selected_program_compiled_network_bytes",
     "verify_tls_sv01_input_bundle_bytes",
     "verify_tls_sv01_role_evidence_bytes",
 )

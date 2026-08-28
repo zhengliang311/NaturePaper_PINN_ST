@@ -36,8 +36,11 @@ DOMAIN_SCOPE = "road_transportation_network_only"
 COLLECTOR_SCHEMA_VERSION = "T2-TLS-SV01-SERVER-COLLECTOR-v0.1.0"
 COMMAND_SCHEMA_VERSION = "T2-TLS-SV01-SUMO-COMMAND-v0.1.0"
 PROCESS_SCHEMA_VERSION = "T2-TLS-SV01-SUMO-PROCESS-v0.1.0"
-COMPILE_SCHEMA_VERSION = "T2-TLS-SV01-NETCONVERT-COMPILE-v0.1.0"
-EVIDENCE_SCHEMA_VERSION = "T2-TLS-SV01-SERVER-EVIDENCE-v0.1.0"
+COMPILE_SCHEMA_VERSION = "T2-TLS-SV01-NETCONVERT-COMPILE-v0.2.0"
+COMPILED_NETWORK_TRANSFORM_ID = (
+    "T2-TLS-SV01-EXACT-TLLOGIC-BLOCK-PERMUTATION-v0.1.0"
+)
+EVIDENCE_SCHEMA_VERSION = "T2-TLS-SV01-SERVER-EVIDENCE-v0.2.0"
 ROLE_SCHEMA_VERSION = "T2-TLS-SV01-SERVER-ROLE-v0.1.0"
 MAX_ARCHIVE_BYTES = 32_000_000
 MAX_MEMBER_BYTES = 16_000_000
@@ -404,8 +407,11 @@ def _failure_candidate_specs(root: Path) -> list[tuple[Path, str, str]]:
     for program_id in _FAILURE_PROGRAM_IDS:
         for name in (
             "netconvert_output_capture.json",
+            "netconvert_native.net.xml",
             "netconvert_stderr.bin",
             "netconvert_stdout.bin",
+            "original_two_corridor.net.xml",
+            "selected_program.tll.xml",
         ):
             source_path = f"compile_work/{program_id}/{name}"
             archive_path = f"failure_evidence/compile/{program_id}/{name}"
@@ -1002,7 +1008,7 @@ def _compile_network(
         "--tllogic-files",
         "selected_program.tll.xml",
         "--output-file",
-        "original_two_corridor.net.xml",
+        "netconvert_native.net.xml",
         "--no-turnarounds",
         "true",
         "--offset.disable-normalization",
@@ -1041,11 +1047,21 @@ def _compile_network(
         or len(result.stderr) != len(stderr_raw)
     ):
         raise CollectionError(f"netconvert output differs for {program_id}")
-    network = _read_regular(
-        directory / "original_two_corridor.net.xml",
-        name=f"{program_id} compiled network",
+    native_network = _read_regular(
+        directory / "netconvert_native.net.xml",
+        name=f"{program_id} native compiled network",
         maximum=MAX_MEMBER_BYTES,
     )
+    tls_module._compiled_tls_projection(native_network)
+    try:
+        network = tls_server.selected_program_compiled_network_bytes(
+            native_network, program_id
+        )
+    except Exception as error:
+        raise CollectionError(
+            f"compiled network exact TLS permutation failed for {program_id}"
+        ) from error
+    _write_file(directory / "original_two_corridor.net.xml", network)
     tls_module._compiled_tls_projection(network)
     try:
         logic_rows = ElementTree.fromstring(network).findall("tlLogic")
@@ -1061,7 +1077,9 @@ def _compile_network(
         raise CollectionError(f"{program_id} is not the last-loaded initial TLS program")
     receipt = _canonical_json(
         {
-            "network_sha256": _sha256(network),
+            "launch_network_sha256": _sha256(network),
+            "native_network_sha256": _sha256(native_network),
+            "network_transform_id": COMPILED_NETWORK_TRANSFORM_ID,
             "program_id": program_id,
             "return_code": result.returncode,
             "schema_version": COMPILE_SCHEMA_VERSION,
@@ -1074,6 +1092,7 @@ def _compile_network(
     )
     files = {
         f"compile/{program_id}/compile_receipt.json": receipt,
+        f"compile/{program_id}/netconvert_native.net.xml": native_network,
         f"compile/{program_id}/netconvert_stderr.bin": stderr_raw,
         f"compile/{program_id}/netconvert_stdout.bin": stdout_raw,
         f"compile/{program_id}/original_two_corridor.net.xml": network,
@@ -1567,6 +1586,13 @@ def collect(arguments: argparse.Namespace) -> bytes:
             from cascade_pinn.sumo import tls_sv01_server_v05 as tls_server
         except Exception as error:
             raise CollectionError("controlled TLS-SV01 source cannot be imported") from error
+        if (
+            tls_server.COMPILE_SCHEMA_VERSION != COMPILE_SCHEMA_VERSION
+            or tls_server.COMPILED_NETWORK_TRANSFORM_ID
+            != COMPILED_NETWORK_TRANSFORM_ID
+            or tls_server.EVIDENCE_SCHEMA_VERSION != EVIDENCE_SCHEMA_VERSION
+        ):
+            raise CollectionError("controlled TLS-SV01 source schemas differ")
         source_digests = {
             path: _sha256(input_files[path]) for path in tls_server.SOURCE_PATHS
         }

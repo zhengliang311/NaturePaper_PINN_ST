@@ -16,6 +16,10 @@ from typing import Any
 
 import pytest
 
+import cascade_pinn.sumo.tls_sv01 as tls_model
+import cascade_pinn.sumo.tls_sv01_server_v05 as tls_server
+from cascade_pinn.sumo.toy_assets import original_two_corridor_asset_bytes
+
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / "scripts" / "sumo" / "collect_server_runtime_attestation_v05.py"
@@ -406,6 +410,13 @@ def test_tls_failure_archive_is_canonical_bounded_and_non_overwriting(
     oversized_stdout = b"x" * (namespace["MAX_FAILURE_FILE_BYTES"] + 17)
     (compile_root / "netconvert_stdout.bin").write_bytes(oversized_stdout)
     (compile_root / "netconvert_stderr.bin").write_bytes(b"compile warning\n")
+    compile_artifacts = {
+        "netconvert_native.net.xml": b"<net><tlLogic/></net>\n",
+        "original_two_corridor.net.xml": b"<net><tlLogic selected=\"true\"/></net>\n",
+        "selected_program.tll.xml": b"<tlLogics/>\n",
+    }
+    for name, payload in compile_artifacts.items():
+        (compile_root / name).write_bytes(payload)
     session_root = (
         root
         / "session_work"
@@ -513,6 +524,8 @@ def test_tls_failure_archive_is_canonical_bounded_and_non_overwriting(
     ]
     assert records[stdout_path]["truncated"] is True
     assert files[stdout_path] == oversized_stdout[: namespace["MAX_FAILURE_FILE_BYTES"]]
+    for name, payload in compile_artifacts.items():
+        assert files[f"failure_evidence/compile/OFFSET_0/{name}"] == payload
     assert (
         files[
             "failure_evidence/sessions/OFFSET_0--EVENT/core/"
@@ -593,6 +606,57 @@ def test_tls_compile_persists_abnormal_netconvert_output_before_rejection(
     assert capture["stdout"]["sha256"] == hashlib.sha256(result.stdout).hexdigest()
     assert capture["stderr"]["byte_count"] == len(result.stderr)
     assert capture["stderr"]["sha256"] == hashlib.sha256(result.stderr).hexdigest()
+
+
+def test_tls_compile_repairs_netconvert_order_and_retains_native_provenance(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    namespace = runpy.run_path(str(TLS))
+    globals_map = namespace["_compile_network"].__globals__
+    assets = original_two_corridor_asset_bytes()
+    native = assets["original_two_corridor.tll.xml"].replace(
+        b"<tlLogics>\n", b'<net version="fixture">\n', 1
+    ).replace(b"</tlLogics>\n", b"</net>\n", 1)
+
+    def fake_run(*_args: object, **kwargs: object) -> SimpleNamespace:
+        Path(kwargs["cwd"]).joinpath("netconvert_native.net.xml").write_bytes(native)
+        return SimpleNamespace(returncode=0, stdout=b"Success.\n", stderr=b"")
+
+    monkeypatch.setattr(globals_map["subprocess"], "run", fake_run)
+    input_files = {
+        "network/original_two_corridor.nod.xml": b"<nodes/>\n",
+        "network/original_two_corridor.edg.xml": b"<edges/>\n",
+        "network/original_two_corridor.con.xml": b"<connections/>\n",
+        "network/original_two_corridor.tll.xml": assets[
+            "original_two_corridor.tll.xml"
+        ],
+    }
+    root = tmp_path / "compile"
+    root.mkdir()
+    launch, files = namespace["_compile_network"](
+        program_id="OFFSET_0",
+        root=root,
+        input_files=input_files,
+        tls_server=tls_server,
+        tls_module=tls_model,
+        netconvert="/runtime/netconvert",
+        timeout_seconds=10,
+    )
+    expected = tls_server.selected_program_compiled_network_bytes(native, "OFFSET_0")
+    assert launch == expected
+    assert launch != native
+    assert files["compile/OFFSET_0/netconvert_native.net.xml"] == native
+    assert files["compile/OFFSET_0/original_two_corridor.net.xml"] == launch
+    receipt = json.loads(files["compile/OFFSET_0/compile_receipt.json"])
+    assert receipt["native_network_sha256"] == hashlib.sha256(native).hexdigest()
+    assert receipt["launch_network_sha256"] == hashlib.sha256(launch).hexdigest()
+    assert receipt["network_transform_id"] == (
+        tls_server.COMPILED_NETWORK_TRANSFORM_ID
+    )
+    work = root / "OFFSET_0"
+    assert (work / "netconvert_native.net.xml").read_bytes() == native
+    assert (work / "original_two_corridor.net.xml").read_bytes() == launch
 
 
 def test_tls_main_reports_canonical_failure_summary_and_archive(
