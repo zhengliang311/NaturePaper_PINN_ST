@@ -33,6 +33,14 @@ load fields changed as expected, and recomputed pair artifacts were
 byte-identical. This establishes diagnostic consistency only, not independent
 provenance or formal workload admission.
 
+The Python rows below identify only the profiles selected by this diagnostic
+inventory. Earlier T2 SUMO micro-validation records selected other
+task-specific interpreters on the same physical hosts. Those observations are
+not contradictory, but neither set may be substituted for the other: a host
+label is not a runtime identity. Moreover, evidence bound to an earlier Git
+object is historical evidence and must be replayed against the current clean
+Git object before it can support a current formal run.
+
 ## Sanitized observations
 
 | Field | GPU1 | GPU2 |
@@ -96,6 +104,10 @@ load/clock/power evidence.
 - **No silent pooling:** results from different runtime identities are not
   pooled as interchangeable replicates. Equivalent-runtime reproduction and
   full-runtime robustness are separate conclusions.
+- **No host-label substitution:** two runs carrying the same host alias are not
+  equivalent unless the exact workload-bound interpreter, package, numerical
+  library, SUMO/TraCI (when used), Git, input, and pre/post receipt identities
+  also match.
 - **Finite-value requirement:** NaN and infinite inputs, derived values, or
   metrics are hard failures.
 
@@ -105,11 +117,21 @@ load/clock/power evidence.
 - GPU1 lacks an admissible Python 3.11 PyTorch runtime.
 - GPU2 has a usable diagnostic PyTorch runtime, but it differs from GPU1 and is
   below the project's declared `torch>=2.6` PINN dependency.
+- Both selected diagnostic environments expose Pandas 3.x, outside the
+  project's declared `pandas>=2.2,<3` runtime range; neither environment may be
+  admitted by selectively ignoring that mismatch.
 - The common candidate is Python 3.11 with PyTorch 2.6.0 and CUDA 11.8 wheels,
   subject to exact wheel hashing, import/execution tests, selected-device
   readback, deterministic-operation checks, and a trusted launcher. PyTorch
   publishes an official CUDA 11.8 wheel for 2.6.0, and NVIDIA documents CUDA
   11.x minor-version compatibility for Linux drivers at or above 450.80.02.
+- The candidate CPython 3.11.15 Linux interpreter is separately identified by
+  `configs/environments/cpython_31115_linux_artifact_lock_v0.1.json`. It is an
+  Astral `python-build-standalone` third-party binary rather than a
+  python.org-published binary. Matching hashes identify bytes but do not prove
+  publisher authenticity, a reproducible build, host ELF compatibility, or
+  cross-host numerical equivalence; the artifact lock therefore remains a
+  non-authorizing draft.
 - No SUMO traffic campaign or PINN experiment may begin merely because this
   diagnostic inventory replayed successfully.
 
@@ -117,3 +139,5 @@ Official compatibility references:
 
 - https://docs.pytorch.org/get-started/previous-versions/
 - https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html
+- https://www.python.org/downloads/release/python-31115/
+- https://docs.astral.sh/uv/guides/install-python/

@@ -1,54 +1,162 @@
-schema_version: "2.2.0"
-document_id: "COMPUTE-INVENTORY-v2.2"
-status: "DRAFT"
-credential_policy: "Credentials, usernames, private keys, and tokens must never be stored in this repository."
-endpoint_policy: "Resolvable hostnames, SSH ports, and expected host-key fingerprints are supplied out of band through per-resource environment variables and are never stored in Git."
-probe:
-  checked_at: "2026-08-25"
-  method: "unauthenticated TCP Test-NetConnection and non-accepting SSH handshake"
-  interpretation: "Port reachability does not prove host identity, authorization, software, scheduler, or hardware."
+schema_version: "2.2.1"
+document_id: "COMPUTE-INVENTORY-v2.2.1"
+status: "DIAGNOSTIC_ONLY_NOT_FORMALLY_ADMITTED"
+checked_at: "2026-08-29"
+credential_policy: >-
+  Credentials, usernames, private keys, tokens, resolvable endpoints, ports,
+  private host-key records, and private filesystem paths must never be stored
+  in this repository.
+transport_policy: >-
+  Connection details and pinned transport policy are supplied out of band.
+  A successful authenticated read-only collection is diagnostic evidence, not
+  by itself proof of independent host identity or authorization for a formal
+  scientific workload.
+formal_admission_policy:
+  required_protocol: "configs/environments/compute_runtime_contract_v0.2.json"
+  candidate_interpreter_artifact_lock: "configs/environments/cpython_31115_linux_artifact_lock_v0.1.json"
+  candidate_gpu_wheel_lock: "configs/environments/pinn_gpu_runtime_lock_v0.1.json"
+  candidate_lock_status: "DRAFT_NOT_PROVISIONED"
+  trusted_launcher_required: true
+  pre_and_post_environment_receipts_required: true
+  raw_result_manifest_replay_required: true
+  complete_software_runtime_semantic_closure_required: true
+  current_formal_admission: false
+  pooling_across_nonidentical_runtime_identities: "FORBIDDEN"
+  cross_machine_role: "ENGINEERING_ROBUSTNESS_CHECK_NOT_SCIENTIFIC_REPLICATION"
+runtime_profile_boundary:
+  host_identity_is_not_runtime_identity: true
+  multiple_task_specific_python_and_sumo_profiles_may_exist_on_one_host: true
+  diagnostic_profile_must_not_be_substituted_for_a_workload_profile: true
+  prior_t2_sumo_profile_receipts_are_not_pinn_runtime_receipts: true
+  prior_receipts_bound_to_a_different_git_object_require_fresh_current_commit_replay: true
+  required_workload_binding: >-
+    Every formal run must identify the exact interpreter, package closure,
+    SUMO/TraCI closure when applicable, numerical policy, Git object, workload
+    bytes, scientific input bytes, and pre/post receipts actually consumed by
+    that run.
+diagnostic_collection:
+  method: >-
+    Authenticated read-only environment collection with no SUMO traffic step
+    and no PINN training; retained private evidence is summarized only through
+    non-secret identities in the reproducibility audit.
+  audit_document: "docs/audits/compute_environment_diagnostic_inventory_2026-08-29.md"
+  collection_scope:
+    - "operating_system_and_architecture"
+    - "cpu_model_microcode_and_logical_cpu_count"
+    - "gpu_model_memory_driver_and_compute_capability"
+    - "python_and_scientific_package_versions"
+    - "selected_numerical_library_identities"
+    - "SUMO_version_header_and_selected_binary_identity"
+  prohibited_interpretations:
+    - "FORMAL_EXPERIMENT_ADMISSION"
+    - "SCIENTIFIC_REPLICATION"
+    - "CROSS_MACHINE_POOLING"
+    - "PUBLICATION_READINESS"
 resources:
   - alias: "traffic_gpu1"
-    host_env: "TRAFFIC_GPU1_HOST"
-    port_env: "TRAFFIC_GPU1_PORT"
-    status: "PORT_REACHABLE_AUTH_UNVERIFIED"
-    tcp_reachable: true
-    host_key_fingerprint_env: "TRAFFIC_GPU1_HOSTKEY_SHA256"
-    host_key_observation_status: "OBSERVED_UNVERIFIED_VALUE_HELD_OUT_OF_BAND"
-    host_key_verified: false
-    authentication_verified: false
-    hardware_verified: false
+    resource_class: "GPU_HOST"
+    collection_status: "READ_ONLY_DIAGNOSTIC_OBSERVED"
+    authentication_observed: true
+    formal_admission: false
+    hardware_observation:
+      cpu_model: "Intel Xeon Silver 4310"
+      logical_cpu_count: 24
+      gpu_model: "NVIDIA GeForce RTX 3080 Ti"
+      gpu_count: 2
+      gpu_memory_gib_per_device: 12
+      gpu_compute_capability: "8.6"
+      cpu_microcode: "0xd000389"
+      nvidia_driver: "525.116.04"
+    selected_diagnostic_runtime:
+      profile_scope: "COMPUTE_INVENTORY_DIAGNOSTIC_NOT_T2_SUMO_OR_PINN_WORKLOAD_RUNTIME"
+      python: "3.11.13"
+      pytorch: "UNAVAILABLE_IN_SELECTED_DIAGNOSTIC_RUNTIME"
+      numpy: "2.4.4"
+      scipy: "1.17.1"
+      pandas: "3.0.3"
+      sumo_version_header: "Eclipse SUMO sumo 1.25.0"
+    blockers:
+      - "NO_ADMITTED_PYTORCH_RUNTIME"
+      - "PANDAS_OUTSIDE_DECLARED_PROJECT_RUNTIME_RANGE"
+      - "TRUSTED_WORKLOAD_LAUNCHER_NOT_YET_ADMITTED"
+      - "COMPLETE_RUNTIME_SEMANTIC_CLOSURE_NOT_YET_ADMITTED"
   - alias: "traffic_gpu2"
-    host_env: "TRAFFIC_GPU2_HOST"
-    port_env: "TRAFFIC_GPU2_PORT"
-    status: "PORT_REACHABLE_AUTH_UNVERIFIED"
-    tcp_reachable: true
-    host_key_fingerprint_env: "TRAFFIC_GPU2_HOSTKEY_SHA256"
-    host_key_observation_status: "OBSERVED_UNVERIFIED_VALUE_HELD_OUT_OF_BAND"
-    host_key_verified: false
-    authentication_verified: false
-    hardware_verified: false
+    resource_class: "GPU_HOST_AND_HPC_JUMP_HOST"
+    collection_status: "READ_ONLY_DIAGNOSTIC_OBSERVED"
+    authentication_observed: true
+    formal_admission: false
+    hardware_observation:
+      cpu_model: "Intel Xeon Silver 4310"
+      logical_cpu_count: 24
+      gpu_model: "NVIDIA GeForce RTX 3080 Ti"
+      gpu_count: 2
+      gpu_memory_gib_per_device: 12
+      gpu_compute_capability: "8.6"
+      cpu_microcode: "0xd000421"
+      nvidia_driver: "535.309.01"
+    selected_diagnostic_runtime:
+      profile_scope: "COMPUTE_INVENTORY_DIAGNOSTIC_NOT_T2_SUMO_OR_PINN_WORKLOAD_RUNTIME"
+      python: "3.11.15"
+      pytorch: "2.4.0+cu121"
+      pytorch_cuda: "12.1"
+      cudnn: "90100"
+      nccl: "2.20.5"
+      numpy: "2.4.4"
+      scipy: "1.17.1"
+      pandas: "3.0.2"
+      sumo_version_header: "Eclipse SUMO sumo 1.25.0"
+    blockers:
+      - "SELECTED_PYTORCH_BELOW_DECLARED_PROJECT_RUNTIME"
+      - "PANDAS_OUTSIDE_DECLARED_PROJECT_RUNTIME_RANGE"
+      - "TRUSTED_WORKLOAD_LAUNCHER_NOT_YET_ADMITTED"
+      - "COMPLETE_RUNTIME_SEMANTIC_CLOSURE_NOT_YET_ADMITTED"
   - alias: "traffic_cpu1"
-    host_env: "TRAFFIC_CPU1_HOST"
-    port_env: "TRAFFIC_CPU1_PORT"
-    status: "PORT_REACHABLE_AUTH_UNVERIFIED"
-    tcp_reachable: true
-    host_key_fingerprint_env: "TRAFFIC_CPU1_HOSTKEY_SHA256"
-    host_key_observation_status: "OBSERVED_UNVERIFIED_VALUE_HELD_OUT_OF_BAND"
-    host_key_verified: false
-    authentication_verified: false
-    hardware_verified: false
+    resource_class: "CPU_HOST"
+    collection_status: "MISSING_FROZEN_PRIVATE_TRANSPORT_POLICY"
+    authentication_observed: false
+    formal_admission: false
+    hardware_observation: null
+    blockers:
+      - "NO_CURRENT_READ_ONLY_ENVIRONMENT_RECEIPT"
+      - "NO_FORMAL_ADMISSION_EVIDENCE"
   - alias: "traffic_cpu2"
-    host_env: "TRAFFIC_CPU2_HOST"
-    port_env: "TRAFFIC_CPU2_PORT"
-    status: "PORT_REACHABLE_AUTH_UNVERIFIED"
-    tcp_reachable: true
-    host_key_fingerprint_env: "TRAFFIC_CPU2_HOSTKEY_SHA256"
-    host_key_observation_status: "OBSERVED_UNVERIFIED_VALUE_HELD_OUT_OF_BAND"
-    host_key_verified: false
-    authentication_verified: false
-    hardware_verified: false
-next_actions:
-  - "Rotate disclosed passwords and install project-specific SSH public keys."
-  - "Verify host-key fingerprints out of band with the server administrator."
-  - "Run read-only authenticated hardware/software preflight only after both controls pass."
+    resource_class: "CPU_HOST"
+    collection_status: "MISSING_FROZEN_PRIVATE_TRANSPORT_POLICY"
+    authentication_observed: false
+    formal_admission: false
+    hardware_observation: null
+    blockers:
+      - "NO_CURRENT_READ_ONLY_ENVIRONMENT_RECEIPT"
+      - "NO_FORMAL_ADMISSION_EVIDENCE"
+  - alias: "hpc_cpu_nodes_001_006"
+    resource_class: "SCHEDULER_MANAGED_CPU_NODES_VIA_PRIVATE_JUMP_HOST"
+    collection_status: "USER_DESCRIBED_NOT_INDEPENDENTLY_OBSERVED"
+    authentication_observed: false
+    formal_admission: false
+    hardware_observation:
+      user_described_node_count: 6
+      user_described_logical_or_physical_core_count_per_node: 192
+    blockers:
+      - "SCHEDULER_AND_NODE_IDENTITY_NOT_OBSERVED"
+      - "NO_READ_ONLY_ENVIRONMENT_RECEIPT"
+      - "NO_FORMAL_ADMISSION_EVIDENCE"
+  - alias: "hpc_gpu_node_007"
+    resource_class: "SCHEDULER_MANAGED_GPU_NODE_VIA_PRIVATE_JUMP_HOST"
+    collection_status: "USER_DESCRIBED_NOT_INDEPENDENTLY_OBSERVED"
+    authentication_observed: false
+    formal_admission: false
+    hardware_observation:
+      user_described_gpu_count: 4
+      user_described_gpu_memory_gib_per_device: 12
+      gpu_model: "UNOBSERVED"
+    blockers:
+      - "GPU_MODEL_DRIVER_AND_RUNTIME_NOT_OBSERVED"
+      - "SCHEDULER_AND_NODE_IDENTITY_NOT_OBSERVED"
+      - "NO_READ_ONLY_ENVIRONMENT_RECEIPT"
+      - "NO_FORMAL_ADMISSION_EVIDENCE"
+required_before_any_formal_result:
+  - "Complete a trusted-launcher-bound PRE/workload/POST evidence chain."
+  - "Bind the clean Git object, raw workload specification, raw scientific inputs, method bytes, and raw result artifacts."
+  - "Verify selected CPU affinity, thread controls, GPU device identity, dynamic libraries, numerical modes, and process environment."
+  - "Run within-machine repeatability and cross-machine candidate-versus-strongest-baseline sensitivity checks under the preregistered fixed-work design."
+  - "Exclude every result generated before admission or with a mismatched stable runtime identity from formal analysis."

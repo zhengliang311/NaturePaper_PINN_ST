@@ -1,0 +1,331 @@
+{
+  "schema_version": "CPYTHON_LINUX_ARTIFACT_LOCK-v0.1",
+  "lock_id": "cpython-3.11.15-linux-x86_64-gnu-astral-20260807-v0.1",
+  "status": "DRAFT_NOT_PROVISIONED",
+  "formal_eligible": false,
+  "research_execution_authorized": false,
+  "scope": {
+    "domain": "urban_road_traffic_network_pinn",
+    "host_roles": [
+      "GPU1",
+      "GPU2"
+    ],
+    "purpose": "candidate_interpreter_artifact_identity_and_future_receipt_contract_only",
+    "submission_material": false,
+    "remote_access_or_installation_performed": false,
+    "contains_machine_endpoint_account_or_credential": false
+  },
+  "research_target": {
+    "operating_system": "Linux",
+    "machine_architecture": "x86_64",
+    "python_implementation": "CPython",
+    "python_semver_exact": "3.11.15",
+    "python_abi": "cp311",
+    "project_minimum_glibc": "2.28",
+    "same_interpreter_artifact_bytes_required_across_hosts": true,
+    "same_unpacked_interpreter_tree_required_across_hosts": true,
+    "same_elf_runtime_closure_required_for_identical_environment_classification": true
+  },
+  "python_upstream_boundary": {
+    "publisher": "Python Software Foundation",
+    "release_page_url": "https://www.python.org/downloads/release/python-31115/",
+    "release_date": "2026-03-03",
+    "release_line_status_at_release": "SECURITY_FIXES_ONLY",
+    "official_binary_installer_for_3_11_15": false,
+    "official_distribution_for_3_11_15": "SOURCE_ONLY",
+    "last_3_11_release_with_official_binary_installers": "3.11.9",
+    "official_source_xz": {
+      "filename": "Python-3.11.15.tar.xz",
+      "url": "https://www.python.org/ftp/python/3.11.15/Python-3.11.15.tar.xz",
+      "sha256": "272179ddd9a2e41a0fc8e42e33dfbdca0b3711aa5abf372d3f2d51543d09b625"
+    },
+    "official_source_sigstore_and_gpg_links_advertised": true,
+    "official_source_signature_or_attestation_verified_by_this_draft": false,
+    "official_source_signature_not_used_as_selected_binary_authenticity": true,
+    "license_document_url": "https://docs.python.org/3.11/license.html",
+    "binary_trust_statement": "THE_SELECTED_RUNTIME_BINARY_IS_NOT_PUBLISHED_OR_ENDORSED_AS_AN_OFFICIAL_PYTHON_ORG_BINARY",
+    "third_party_binary_required_for_selected_plan": true
+  },
+  "third_party_builder_boundary": {
+    "publisher": "Astral",
+    "project": "python-build-standalone",
+    "repository_url": "https://github.com/astral-sh/python-build-standalone",
+    "release_tag": "20260807",
+    "release_page_url": "https://github.com/astral-sh/python-build-standalone/releases/tag/20260807",
+    "trust_classification": "TRUSTED_THIRD_PARTY_PREBUILT_BINARY_NOT_PYTHON_UPSTREAM_BINARY",
+    "build_reproduced_from_source_by_this_draft": false,
+    "transitive_build_inputs_independently_reproduced_by_this_draft": false,
+    "publisher_signature_verified": false,
+    "release_asset_attestation_availability_status": "UNKNOWN_NOT_VERIFIED",
+    "release_asset_attestation_verified_by_this_draft": false,
+    "artifact_sha256_is_identity_not_authenticity_proof": true,
+    "official_uv_python_installation_guide_url": "https://docs.astral.sh/uv/guides/install-python/",
+    "official_uv_python_version_concepts_url": "https://docs.astral.sh/uv/concepts/python-versions/",
+    "distribution_documentation_url": "https://github.com/astral-sh/python-build-standalone/blob/main/docs/distributions.rst",
+    "runtime_documentation_url": "https://github.com/astral-sh/python-build-standalone/blob/main/docs/running.rst"
+  },
+  "selected_candidate": {
+    "release_tag": "20260807",
+    "filename": "cpython-3.11.15+20260807-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260807/cpython-3.11.15%2B20260807-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "size_bytes": 30939767,
+    "sha256": "69dfac9d0f15a0b9281a38486f212cbf76421609228c184dc0d34a0533d57ba6",
+    "target_triple": "x86_64-unknown-linux-gnu",
+    "archive_flavor": "install_only_stripped",
+    "debug_symbols_removed": true,
+    "published_minimum_glibc": "2.17",
+    "published_platform_compatibility_class": "glibc_2_17_or_newer_baseline",
+    "project_requires_stricter_glibc_than_publisher_minimum": true,
+    "optimization_build": "pgo+lto",
+    "optimization_evidence": {
+      "member_path": "python/lib/python3.11/_sysconfigdata__linux_x86_64-linux-gnu.py",
+      "member_size_bytes": 42730,
+      "member_sha256": "23c2b11733d3542b69ba90598c10de5d6e416f381bc22e075f4e9f144e961000",
+      "observed_configure_build": "x86_64-unknown-linux-gnu",
+      "observed_configure_host": "x86_64-unknown-linux-gnu",
+      "observed_enable_optimizations": true,
+      "observed_with_lto": true,
+      "observed_profile_task": "-m test --pgo -j 4",
+      "observed_pgo_profile_use_flag": "-fprofile-instr-use=code.profclangd"
+    },
+    "embedded_member_evidence": {
+      "python_executable": {
+        "member_path": "python/bin/python3.11",
+        "member_size_bytes": 21726680,
+        "member_sha256": "0253b01a7f5d96a042a2b9f5e0f5ff5062707a1c75be2b089098e3111cd186d2"
+      },
+      "shared_libpython": {
+        "member_path": "python/lib/libpython3.11.so.1.0",
+        "member_size_bytes": 21756720,
+        "member_sha256": "3645fdb15c69a2191826fdccdba7b627152463dc4772592d3d8666c752934fa2"
+      },
+      "python_license": {
+        "member_path": "python/lib/python3.11/LICENSE.txt",
+        "member_size_bytes": 13936,
+        "member_sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+      },
+      "bundled_pip_version": "26.2.1",
+      "bundled_setuptools_version": "82.0.1"
+    },
+    "selection_basis": "EXACT_ARTIFACT_SELECTED_BY_UV_0_12_7_FROZEN_DOWNLOAD_METADATA",
+    "artifact_bytes_download_verified_locally": true,
+    "artifact_executed_locally": false,
+    "artifact_executed_on_research_hosts": false
+  },
+  "candidate_hash_cross_validation": {
+    "expected_sha256": "69dfac9d0f15a0b9281a38486f212cbf76421609228c184dc0d34a0533d57ba6",
+    "expected_size_bytes": 30939767,
+    "channels": [
+      {
+        "channel": "UV_0_12_7_FROZEN_DOWNLOAD_METADATA",
+        "sha256": "69dfac9d0f15a0b9281a38486f212cbf76421609228c184dc0d34a0533d57ba6",
+        "size_bytes": null
+      },
+      {
+        "channel": "GITHUB_RELEASE_ASSET_API_DIGEST_AND_SIZE",
+        "sha256": "69dfac9d0f15a0b9281a38486f212cbf76421609228c184dc0d34a0533d57ba6",
+        "size_bytes": 30939767
+      },
+      {
+        "channel": "INDEPENDENT_FRESH_DOWNLOAD_HASH_AND_SIZE_ON_VERIFICATION_HOST",
+        "sha256": "69dfac9d0f15a0b9281a38486f212cbf76421609228c184dc0d34a0533d57ba6",
+        "size_bytes": 30939767
+      }
+    ],
+    "all_available_hashes_agree": true,
+    "all_available_sizes_agree": true,
+    "cross_validation_is_not_a_signature_or_reproducible_build_attestation": true
+  },
+  "locked_provisioner": {
+    "name": "uv",
+    "publisher": "Astral",
+    "version": "0.12.7",
+    "release_page_url": "https://github.com/astral-sh/uv/releases/tag/0.12.7",
+    "archive": {
+      "filename": "uv-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.12.7/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "size_bytes": 19419908,
+      "sha256": "788f18abea7c5f55d6216e4f5613fd89d4d59b631efeec117b2b07fe72f1da21",
+      "github_release_digest_matches_local_hash": true
+    },
+    "uv_binary": {
+      "archive_member_path": "uv-x86_64-unknown-linux-gnu/uv",
+      "size_bytes": 49482464,
+      "sha256": "8264360c1b0a6f3df3d31620942216f57bba860179a2fc0916af1e5cf87c0d52"
+    },
+    "uvx_binary": {
+      "archive_member_path": "uv-x86_64-unknown-linux-gnu/uvx",
+      "size_bytes": 347064,
+      "sha256": "459528549fb6ecc4f4b8f3276b64a108557ef55b68451a21b84007e502c153b2"
+    },
+    "download_metadata": {
+      "registry_key": "cpython-3.11.15-linux-x86_64-gnu",
+      "url": "https://raw.githubusercontent.com/astral-sh/uv/0.12.7/crates/uv-python/download-metadata.json",
+      "size_bytes": 3111598,
+      "sha256": "f32af0997e9fa2cafeb3efe2b74efa83c3f905da00115283ffc22109799ceb08",
+      "mapping_release_tag": "20260807",
+      "mapping_artifact_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260807/cpython-3.11.15%2B20260807-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "mapping_artifact_sha256": "69dfac9d0f15a0b9281a38486f212cbf76421609228c184dc0d34a0533d57ba6"
+    },
+    "github_artifact_attestations_advertised_by_release": true,
+    "uv_artifact_attestation_verified_by_this_draft": false,
+    "same_uv_archive_and_uv_binary_bytes_required_across_hosts": true,
+    "same_download_metadata_bytes_required_across_hosts": true,
+    "network_resolution_or_unpinned_self_update_allowed": false
+  },
+  "platform_compatibility_boundary": {
+    "uv_platform_policy_url": "https://docs.astral.sh/uv/reference/policies/platforms/",
+    "publisher_baseline_statement": "MOST_LINUX_TARGETS_REQUIRE_GLIBC_2_17_OR_NEWER",
+    "publisher_target_class": "x86_64-unknown-linux-gnu",
+    "uv_binary_platform_class": "manylinux_2_17_x86_64",
+    "candidate_runtime_published_minimum_glibc": "2.17",
+    "project_required_minimum_glibc": "2.28",
+    "actual_gpu1_glibc_version": null,
+    "actual_gpu2_glibc_version": null,
+    "actual_candidate_elf_required_glibc_symbol_set_sha256": null,
+    "actual_dynamic_loader_and_needed_library_closure_verified": false,
+    "published_minimum_does_not_replace_host_elf_verification": true
+  },
+  "license_and_redistribution_boundary": {
+    "legal_review_completed": false,
+    "redistribution_authorized_by_this_draft": false,
+    "python_runtime_license_family": "PSF_LICENSE_AGREEMENT_AND_INCORPORATED_COMPONENT_LICENSES",
+    "python_license_document_url": "https://docs.python.org/3.11/license.html",
+    "python_embedded_license_sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+    "python_build_standalone_tooling_license": "MPL-2.0",
+    "python_build_standalone_license_url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20260807/LICENSE",
+    "python_build_standalone_license_sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+    "python_build_standalone_cpython_notice_url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/20260807/LICENSE.cpython.txt",
+    "python_build_standalone_cpython_notice_sha256": "86e61415828a8b5b06ec8d024e6f086ce155a8b85fd0c419c0ba4dc004e74fdd",
+    "python_build_standalone_source_tag_archive": {
+      "url": "https://codeload.github.com/astral-sh/python-build-standalone/tar.gz/refs/tags/20260807",
+      "size_bytes": 443039,
+      "sha256": "7381b66fd6674fb1f2d2fe6b8240a474f1d9b4ac1135c458943657c9cc2318ae",
+      "root_license_file_count": 20,
+      "root_license_total_size_bytes": 143993,
+      "root_license_manifest_sha256": "b96bd8a5fe152d9a06602aad6bd164809ae5d4d4f34b98b474514a4e34ab9533"
+    },
+    "uv_license_expression": "Apache-2.0 OR MIT",
+    "uv_apache_license_url": "https://raw.githubusercontent.com/astral-sh/uv/0.12.7/LICENSE-APACHE",
+    "uv_apache_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "uv_mit_license_url": "https://raw.githubusercontent.com/astral-sh/uv/0.12.7/LICENSE-MIT",
+    "uv_mit_license_sha256": "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c",
+    "python_json_build_metadata_present_in_install_only_archive": false,
+    "full_upstream_license_notice_bundle_must_be_retained_separately": true,
+    "all_notices_must_be_preserved_before_redistribution": true,
+    "license_inventory_is_evidence_not_legal_advice_or_approval": true
+  },
+  "scientific_environment_isolation": {
+    "base_archive_contains_pip_and_setuptools": true,
+    "base_pip_version": "26.2.1",
+    "base_setuptools_version": "82.0.1",
+    "formal_scientific_environment_must_be_a_separate_virtual_environment": true,
+    "include_system_site_packages_must_be_false": true,
+    "python_user_site_must_be_disabled": true,
+    "base_site_packages_must_not_satisfy_scientific_dependency_lock": true,
+    "scientific_wheel_closure_governed_by": "configs/environments/pinn_gpu_runtime_lock_v0.1.json"
+  },
+  "future_linux_receipt_contract": {
+    "receipt_schema_version": "CPYTHON_LINUX_ARTIFACT_HOST_RECEIPT-v0.1",
+    "collection_not_performed": true,
+    "canonical_unpacked_tree_hash_algorithm": "SHA256_OF_CONCATENATED_RECORDS_SORTED_BY_UTF8_PATH_BYTES_F_NUL_PATH_NUL_SIZE_NUL_FILE_SHA256_LF_OR_L_NUL_PATH_NUL_TARGET_LF",
+    "canonical_symlink_manifest_hash_algorithm": "SHA256_OF_CONCATENATED_RECORDS_SORTED_BY_UTF8_PATH_BYTES_PATH_NUL_TARGET_LF",
+    "canonical_executable_mode_manifest_hash_algorithm": "SHA256_OF_CONCATENATED_REGULAR_FILE_RECORDS_SORTED_BY_UTF8_PATH_BYTES_PATH_NUL_MODE_OCTAL_LF",
+    "canonical_elf_closure_hash_algorithm": "SHA256_OF_UTF8_LF_JOINED_KEY_SORTED_NO_WHITESPACE_JSON_RECORDS_SORTED_BY_ELF_PATH_WITH_ELF_HASH_INTERP_DT_NEEDED_RESOLVED_REALPATH_AND_LIBRARY_HASH",
+    "required_receipt_fields": [
+      "role",
+      "candidate_archive_filename",
+      "candidate_archive_size_bytes",
+      "candidate_archive_sha256",
+      "uv_archive_sha256",
+      "uv_executable_sha256",
+      "uv_version_readback",
+      "uv_download_metadata_sha256",
+      "uv_artifact_attestation_receipt_sha256",
+      "candidate_artifact_attestation_availability_status",
+      "candidate_artifact_attestation_receipt_sha256",
+      "selected_registry_key",
+      "install_root_logical_label",
+      "unpacked_tree_sha256",
+      "symlink_manifest_sha256",
+      "executable_mode_manifest_sha256",
+      "python_executable_sha256",
+      "libpython_sha256",
+      "sysconfig_sha256",
+      "python_version_readback",
+      "python_implementation_readback",
+      "python_abi_readback",
+      "elf_interpreter_readback",
+      "elf_needed_and_resolved_library_manifest_sha256",
+      "elf_dependency_closure_sha256",
+      "elf_required_glibc_symbol_set_sha256",
+      "host_glibc_version",
+      "host_glibc_library_sha256",
+      "host_dynamic_loader_sha256",
+      "base_site_packages_manifest_sha256",
+      "include_system_site_packages_readback",
+      "license_notice_bundle_manifest_sha256",
+      "collector_source_sha256",
+      "collector_output_sha256"
+    ],
+    "expected_archive_sha256": "69dfac9d0f15a0b9281a38486f212cbf76421609228c184dc0d34a0533d57ba6",
+    "expected_uv_archive_sha256": "788f18abea7c5f55d6216e4f5613fd89d4d59b631efeec117b2b07fe72f1da21",
+    "expected_uv_executable_sha256": "8264360c1b0a6f3df3d31620942216f57bba860179a2fc0916af1e5cf87c0d52",
+    "expected_download_metadata_sha256": "f32af0997e9fa2cafeb3efe2b74efa83c3f905da00115283ffc22109799ceb08",
+    "expected_python_member_sha256": "0253b01a7f5d96a042a2b9f5e0f5ff5062707a1c75be2b089098e3111cd186d2",
+    "expected_libpython_member_sha256": "3645fdb15c69a2191826fdccdba7b627152463dc4772592d3d8666c752934fa2",
+    "expected_sysconfig_sha256": "23c2b11733d3542b69ba90598c10de5d6e416f381bc22e075f4e9f144e961000",
+    "gpu1_receipt": null,
+    "gpu2_receipt": null,
+    "cross_host_pair_receipt_sha256": null,
+    "same_byte_equality_fields": [
+      "candidate_archive_sha256",
+      "uv_archive_sha256",
+      "uv_executable_sha256",
+      "uv_download_metadata_sha256",
+      "unpacked_tree_sha256",
+      "symlink_manifest_sha256",
+      "executable_mode_manifest_sha256",
+      "python_executable_sha256",
+      "libpython_sha256",
+      "sysconfig_sha256",
+      "elf_needed_and_resolved_library_manifest_sha256",
+      "elf_dependency_closure_sha256",
+      "elf_required_glibc_symbol_set_sha256",
+      "host_glibc_library_sha256",
+      "host_dynamic_loader_sha256",
+      "base_site_packages_manifest_sha256",
+      "license_notice_bundle_manifest_sha256",
+      "collector_source_sha256"
+    ],
+    "mismatch_action": "NOT_IDENTICAL_ENVIRONMENT_REQUIRES_PREDECLARED_CROSS_MACHINE_SENSITIVITY_AND_NO_REPLICATE_POOLING"
+  },
+  "rejected_alternative": {
+    "release_tag": "20260718",
+    "filename": "cpython-3.11.15+20260718-x86_64-unknown-linux-gnu-install_only.tar.gz",
+    "size_bytes": 49055232,
+    "sha256": "c2082e977138e307e3da4ea2c65421d3cb6b80f4890890b28b96fc6b422d4f0d",
+    "reason": "NOT_THE_ARTIFACT_SELECTED_BY_UV_0_12_7_FROZEN_DOWNLOAD_METADATA"
+  },
+  "admission": {
+    "decision": "HOLD",
+    "formal_eligible": false,
+    "fail_closed": true,
+    "future_promotion_requires_new_versioned_final_lock": true,
+    "in_place_promotion_or_receipt_backfill_allowed": false,
+    "blockers": [
+      "GPU1_ARTIFACT_AND_UNPACKED_TREE_RECEIPT_UNOBSERVED",
+      "GPU2_ARTIFACT_AND_UNPACKED_TREE_RECEIPT_UNOBSERVED",
+      "GPU1_ELF_GLIBC_AND_DYNAMIC_LIBRARY_CLOSURE_UNOBSERVED",
+      "GPU2_ELF_GLIBC_AND_DYNAMIC_LIBRARY_CLOSURE_UNOBSERVED",
+      "PROVISIONER_BINARY_AND_METADATA_NOT_EXECUTION_ATTESTED_ON_GPU1_OR_GPU2",
+      "UV_GITHUB_ARTIFACT_ATTESTATION_NOT_VERIFIED",
+      "PYTHON_BUILD_STANDALONE_ASSET_ATTESTATION_STATUS_UNKNOWN_NOT_VERIFIED",
+      "CROSS_HOST_SAME_BYTE_COMPARISON_NOT_PERFORMED",
+      "FULL_LICENSE_NOTICE_BUNDLE_NOT_RETAINED_WITH_HOST_RECEIPTS",
+      "LEGAL_REVIEW_FOR_BINARY_REDISTRIBUTION_NOT_COMPLETED",
+      "THIRD_PARTY_BUILD_NOT_INDEPENDENTLY_REPRODUCED",
+      "REMOTE_PROVISIONING_NOT_PERFORMED"
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "contract_id": "urban-traffic-compute-trusted-launcher-v0.3",
+  "environment_evidence": {
+    "contract_relative_path": "configs/environments/compute_runtime_contract_v0.2.json",
+    "contract_sha256": "9176dcd36526e6a6193952e9754f4a6e8d1581374e3c04f07b57999fa90d3f24",
+    "formal_reason_codes_closed_by_launcher": [
+      "PYTHONHASHSEED_PRELAUNCH_ATTESTATION_UNAVAILABLE",
+      "TRUSTED_LAUNCHER_ATTESTATION_UNAVAILABLE"
+    ],
+    "post_receipt_exit_code_required": 0,
+    "raw_pre_post_replay_required": true
+  },
+  "event_chain": {
+    "genesis": "SHA256_CANONICAL_LAUNCH_REQUEST_BYTES",
+    "hash_algorithm": "SHA-256",
+    "strict_monotonic_ns": true,
+    "strict_sequence": [
+      "SUPERVISOR_HELLO",
+      "GO_ACCEPTED",
+      "ENV_PRE",
+      "WORKLOAD_START",
+      "RESULT_CAPTURED",
+      "ENV_POST",
+      "SUPERVISOR_FINISH"
+    ]
+  },
+  "external_operator_challenge": {
+    "authentication_claim": "NONE",
+    "minimum_nonce_bits": 256,
+    "must_bind_source_commit": true,
+    "must_bind_workload_spec_raw_sha256": true,
+    "raw_bytes_required": true
+  },
+  "formal_scope": {
+    "accepted_operating_system": "Linux",
+    "accepted_workload_kinds": [
+      "PYTHON_RUNPY_MAIN"
+    ],
+    "captured_evidence_raw_materials_replayed_on_site": true,
+    "deliberate_forgery_resistance_claimed": false,
+    "linux_procfs_required": true,
+    "root_adversary_resistance_claimed": false,
+    "shell_execution_forbidden": true,
+    "threat_model": "ACCIDENTAL_REPLACEMENT_AND_SELF_CERTIFICATION_ERRORS",
+    "unsupported_semantics_fail_closed": true
+  },
+  "implementation_closure": {
+    "git_blob_binding_required": true,
+    "required_relative_paths": [
+      "configs/environments/compute_trusted_launcher_contract_v0.3.json",
+      "configs/environments/compute_runtime_contract_v0.2.json",
+      "scripts/remote/compute_audit_common.py",
+      "scripts/remote/collect_compute_environment_v01.py",
+      "scripts/remote/verify_compute_environment_v01.py",
+      "scripts/remote/collect_compute_environment_v02.py",
+      "scripts/remote/verify_compute_environment_v02.py",
+      "scripts/remote/compute_trusted_run_common_v03.py",
+      "scripts/remote/compute_trusted_supervisor_v03.py",
+      "scripts/remote/compute_trusted_launcher_v03.py",
+      "scripts/remote/verify_compute_trusted_run_v03.py"
+    ],
+    "raw_implementation_bytes_required": true
+  },
+  "numeric_prelaunch_environment": {
+    "allowed_keys": [
+      "BLIS_NUM_THREADS",
+      "CUBLAS_WORKSPACE_CONFIG",
+      "CUDA_VISIBLE_DEVICES",
+      "LANG",
+      "LC_ALL",
+      "LD_LIBRARY_PATH",
+      "MKL_DYNAMIC",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_DYNAMIC",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "PATH",
+      "PYTHONPATH",
+      "PYTHONHASHSEED",
+      "SUMO_HOME",
+      "TZ",
+      "VECLIB_MAXIMUM_THREADS",
+      "VIRTUAL_ENV"
+    ],
+    "dynamic_disabled_values": [
+      "0",
+      "FALSE"
+    ],
+    "fixed_one_keys": [
+      "BLIS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS"
+    ],
+    "minimal_environment_required": true,
+    "reserved_output_root_key": "COMPUTE_V03_OUTPUT_ROOT",
+    "required_keys": [
+      "BLIS_NUM_THREADS",
+      "CUBLAS_WORKSPACE_CONFIG",
+      "CUDA_VISIBLE_DEVICES",
+      "LANG",
+      "LC_ALL",
+      "MKL_DYNAMIC",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_DYNAMIC",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "PYTHONHASHSEED",
+      "TZ",
+      "VECLIB_MAXIMUM_THREADS"
+    ]
+  },
+  "process_binding": {
+    "argv_semantics_raw_spec_bound": true,
+    "child_self_observation_required": true,
+    "descendant_process_os_closure": "UNIMPLEMENTED_FAIL_CLOSED",
+    "launcher_parent_observation_required": true,
+    "linux_proc_fields": [
+      "boot_id_sha256",
+      "cmdline_sha256",
+      "environ_sha256",
+      "executable_sha256",
+      "pid",
+      "pid_namespace",
+      "ppid",
+      "start_ticks"
+    ],
+    "parent_go_after_child_observation": true,
+    "same_pid_env_pre_workload_env_post_required": true
+  },
+  "result_artifacts": {
+    "complete_recursive_manifest_required": true,
+    "forbid_symlinks_and_special_files": true,
+    "original_byte_copy_required": true,
+    "post_stat_must_equal_pre_stat": true,
+    "undeclared_outputs_forbidden_when_requested": true
+  },
+  "scientific_input_binding": {
+    "actual_byte_consumption_proof": "UNIMPLEMENTED_FAIL_CLOSED",
+    "checkpoint_and_initialization_binding": "UNIMPLEMENTED_FAIL_CLOSED",
+    "method_configuration_binding": "UNIMPLEMENTED_FAIL_CLOSED",
+    "raw_input_manifest_binding": "UNIMPLEMENTED_FAIL_CLOSED",
+    "seed_assignment_binding": "UNIMPLEMENTED_FAIL_CLOSED"
+  },
+  "schema_version": "COMPUTE_TRUSTED_LAUNCHER_CONTRACT-v0.3",
+  "source_policy": {
+    "clean_git_worktree_required": true,
+    "exact_preregistered_commit_required": true,
+    "git_object_formats": [
+      "sha1",
+      "sha256"
+    ],
+    "git_status_raw_bytes_required": true,
+    "git_tree_raw_bytes_required": true,
+    "implementation_and_entrypoint_must_be_tracked_blobs": true,
+    "pre_post_source_snapshot_equality_required": true
+  },
+  "workload_spec_schema_version": "COMPUTE_TRUSTED_WORKLOAD_SPEC-v0.3"
+}

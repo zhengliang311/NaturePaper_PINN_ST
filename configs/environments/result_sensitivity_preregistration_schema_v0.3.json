@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {"pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$", "type": "string"},
+        "blob_sha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+        "path": {"pattern": "^[A-Za-z0-9_.@+-]+(?:/[A-Za-z0-9_.@+-]+)*$", "type": "string"}
+      },
+      "required": ["artifact_id", "blob_sha256", "path"],
+      "type": "object"
+    },
+    "boundary": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {"pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$", "type": "string"},
+        "entry_id": {"pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$", "type": "string"},
+        "event_at_utc": {"format": "date-time", "type": "string"},
+        "event_kind": {"enum": ["ENV_PRE", "FIRST_RESULT"]},
+        "event_sequence_index": {"const": 0},
+        "execution_commit": {"oneOf": [{"pattern": "^[0-9a-f]{40}$", "type": "string"}, {"pattern": "^[0-9a-f]{64}$", "type": "string"}]},
+        "preregistration_commit": {"oneOf": [{"pattern": "^[0-9a-f]{40}$", "type": "string"}, {"pattern": "^[0-9a-f]{64}$", "type": "string"}]},
+        "process_nonce_sha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+        "schema_version": {"enum": ["PREREGISTRATION_ENV_PRE_BOUNDARY-v0.3", "PREREGISTRATION_FIRST_RESULT_BOUNDARY-v0.3"]}
+      },
+      "required": ["analysis_id", "entry_id", "event_at_utc", "event_kind", "event_sequence_index", "execution_commit", "preregistration_commit", "process_nonce_sha256", "schema_version"],
+      "type": "object"
+    },
+    "frozen_artifacts": {
+      "additionalProperties": false,
+      "properties": {
+        "budgets": {"items": {"$ref": "#/$defs/artifact"}, "minItems": 1, "type": "array"},
+        "inputs": {"items": {"$ref": "#/$defs/artifact"}, "minItems": 1, "type": "array"},
+        "methods": {"items": {"$ref": "#/$defs/artifact"}, "minItems": 1, "type": "array"},
+        "metrics": {"items": {"$ref": "#/$defs/artifact"}, "minItems": 1, "type": "array"}
+      },
+      "required": ["budgets", "inputs", "methods", "metrics"],
+      "type": "object"
+    },
+    "plan": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {"pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$", "type": "string"},
+        "first_environment_pre_not_before_utc": {"format": "date-time", "type": "string"},
+        "first_result_not_before_utc": {"format": "date-time", "type": "string"},
+        "frozen_artifacts": {"$ref": "#/$defs/frozen_artifacts"},
+        "planned_at_utc": {"format": "date-time", "type": "string"},
+        "schema_version": {"const": "RESULT_SENSITIVITY_PREREGISTRATION_PLAN-v0.3"},
+        "status": {"enum": ["DRAFT_EXAMPLE_DO_NOT_EXECUTE", "FROZEN_FOR_PREREGISTRATION"]}
+      },
+      "required": ["analysis_id", "first_environment_pre_not_before_utc", "first_result_not_before_utc", "frozen_artifacts", "planned_at_utc", "schema_version", "status"],
+      "type": "object"
+    },
+    "registry_entry": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {"pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$", "type": "string"},
+        "analysis_plan_blob_sha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+        "analysis_plan_path": {"pattern": "^[A-Za-z0-9_.@+-]+(?:/[A-Za-z0-9_.@+-]+)*$", "type": "string"},
+        "canonical_plan_commitment_sha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+        "entry_id": {"pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$", "type": "string"},
+        "first_environment_pre_not_before_utc": {"format": "date-time", "type": "string"},
+        "first_result_not_before_utc": {"format": "date-time", "type": "string"},
+        "frozen_artifacts": {"$ref": "#/$defs/frozen_artifacts"},
+        "planned_at_utc": {"format": "date-time", "type": "string"},
+        "registered_at_utc": {"format": "date-time", "type": "string"},
+        "status": {"const": "REGISTERED"}
+      },
+      "required": ["analysis_id", "analysis_plan_blob_sha256", "analysis_plan_path", "canonical_plan_commitment_sha256", "entry_id", "first_environment_pre_not_before_utc", "first_result_not_before_utc", "frozen_artifacts", "planned_at_utc", "registered_at_utc", "status"],
+      "type": "object"
+    },
+    "registry": {
+      "additionalProperties": false,
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "DRAFT_NO_REGISTERED_ANALYSIS"}}}, "then": {"properties": {"entries": {"maxItems": 0}}}},
+        {"if": {"properties": {"status": {"const": "ACTIVE"}}}, "then": {"properties": {"entries": {"minItems": 1}}}}
+      ],
+      "properties": {
+        "entries": {"items": {"$ref": "#/$defs/registry_entry"}, "type": "array"},
+        "policy": {
+          "additionalProperties": false,
+          "properties": {
+            "commit_oid_is_external_not_self_embedded": {"const": true},
+            "execution_commit_is_strict_descendant": {"const": true},
+            "raw_git_blob_replay_required": {"const": true},
+            "temporal_boundary_evidence_required_for_formal_post_execution_admission": {"const": true}
+          },
+          "required": ["commit_oid_is_external_not_self_embedded", "execution_commit_is_strict_descendant", "raw_git_blob_replay_required", "temporal_boundary_evidence_required_for_formal_post_execution_admission"],
+          "type": "object"
+        },
+        "registry_id": {"const": "urban-traffic-result-sensitivity-preregistration-v0.3"},
+        "schema_version": {"const": "RESULT_SENSITIVITY_PREREGISTRATION_REGISTRY-v0.3"},
+        "status": {"enum": ["ACTIVE", "DRAFT_NO_REGISTERED_ANALYSIS"]}
+      },
+      "required": ["entries", "policy", "registry_id", "schema_version", "status"],
+      "type": "object"
+    }
+  },
+  "$id": "https://example.invalid/urban-traffic/result-sensitivity-preregistration-v0.3.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {"$ref": "#/$defs/plan"},
+    {"$ref": "#/$defs/registry"},
+    {"$ref": "#/$defs/registry_entry"},
+    {"$ref": "#/$defs/boundary"}
+  ],
+  "title": "Urban traffic result-sensitivity preregistration v0.3 artifacts"
+}
