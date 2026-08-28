@@ -1,5 +1,16 @@
 # Changelog
 
+## Runtime evidence correction — 2026-08-28
+
+- Replaced the infeasible cached-grammar `netconvert` probe with local-only XSD
+  validation, removed warning suppression, froze exact successful stdout, and
+  bound the corrected semantics into the runtime lock and attestation receipt.
+- Hardened generated-network evidence to a stable, nonempty, bounded regular
+  file read through a no-follow descriptor, and rejected Boolean/integer type
+  aliases throughout the affected receipt fields.
+- Retained the failed formal attempt as historical evidence; no traffic process
+  or simulation step was started during diagnosis.
+
 ## v2.2-draft — 2026-08-25
 
 - 完成 v2.1 科学、执行、完整性和新颖性审计。

@@ -34,11 +34,11 @@ configs/environments/t2_sumo_server_runtime_lock_v0.1.yaml. The collector
 rejects any byte-count, artifact SHA-256, canonical-JSON, embedded payload
 SHA-256, scope, HOLD, or authorization mismatch. Its receipt binds:
 
-- runtime-lock artifact byte count 14543;
+- runtime-lock artifact byte count 15089;
 - artifact SHA-256
-  e24ffa133bb27a1e1f7a92fcf1d692a218fd231165c20c249a1bee239060189f;
+  ec191cc22a50e6af7f28f92406479a908ead0934d7100abd454c4dbcf08a41eb;
 - payload SHA-256
-  bc92929cca089f58e025f805c0e8a4895c8e3e50d44c58fb59bd78089a1a355f;
+  dfb09040cfc78642faf34c23e17f232ee773ad7f15b5a6ae9691902f665845b4;
 - one frozen role_id, its role_class, and its non-hostname host_id;
 - a caller-assigned run_id, unique capture_id, and positive
   capture_sequence; and
@@ -186,9 +186,12 @@ resolve under that same SUMO_HOME.
 By default the schema probe is NOT_RUN, so SV04 remains NOT_RUN. Passing
 --schema-probe runs one server-only compiler probe:
 
-    netconvert ... --xml-validation always
+    netconvert ... --xml-validation local
 
-The inputs are two frozen, minimal plain-XML node and edge documents. After
+The `local` mode resolves each declared `/xsd/` URI only through the frozen,
+hashed `SUMO_HOME/data/xsd` tree; it does not use the network as a fallback.
+The inputs are two frozen, minimal plain-XML node and edge documents. No
+warning-suppression option is passed. After
 writing them to disk, the collector measures initial byte counts and SHA-256
 values and requires exact equality with the built-in bytes. Immediately after
 netconvert exits, it rereads both actual input files and records final byte
@@ -197,7 +200,15 @@ receipt also binds the compiler return code, stdout/stderr hashes, and generated
 network byte count, SHA-256, and net root tag. This operation compiles a toy
 road network only. It does not start SUMO traffic, import TraCI in the collector
 process, open a TraCI connection, or advance simulation time. SV04 is PASS only
-if the frozen probe completes successfully. Any netconvert stderr byte,
+if the frozen probe completes successfully and stdout is exactly `Success.\n`.
+The generated network is opened with no-follow semantics, must be a nonempty
+regular file no larger than 1 MiB, and is read twice through the same descriptor
+with unchanged file metadata and bytes before XML parsing. The production
+verifier independently enforces the same byte-count cap.
+The receipt explicitly binds profile
+`T2-NETCONVERT-PLAINXML-LOCAL-XSD-v1`, local-only resolution, unsuppressed
+warnings, and stdout/stderr byte counts and hashes.
+Any netconvert stderr byte,
 including a warning with return code zero, is a hard collection failure; the
 verifier requires the PASS receipt's stderr SHA-256 to equal the empty-byte
 digest.
@@ -205,7 +216,7 @@ digest.
 ## Canonical receipt and durable write
 
 A role receipt uses schema
-T2-SUMO-SERVER-RUNTIME-ATTESTATION-v0.1.2 and canonical UTF-8 JSON with sorted
+T2-SUMO-SERVER-RUNTIME-ATTESTATION-v0.1.3 and canonical UTF-8 JSON with sorted
 keys, compact separators, no BOM/CR/TAB, and exactly one terminal LF. The parser
 rejects duplicate keys, floats, non-finite values, noncanonical bytes, non-NFC
 strings, control characters, endpoint- or credential-like text, unsafe POSIX
@@ -473,7 +484,9 @@ absolute no-follow ldd identity checkpoints, clean formal environment
 rejection, schema-probe warning rejection,
 executable and import-origin drift, tree-content and root drift, schema-input
 replacement, complete synthetic SERVER_CAPTURE validation, missing or changed
-final fields, and evidence ordering. They execute neither SUMO traffic nor a
+final fields, exact Boolean/integer typing, bounded no-follow schema-output
+reads, nonregular and symlink rejection, output drift, and evidence ordering.
+They execute neither SUMO traffic nor a
 real netconvert schema probe. Real gate status can change only after the
 collector has run on each frozen server role and the retained raw receipts pass
 the production verifier. Even then, a later paired-run authority must bind both

@@ -1,5 +1,9 @@
 # 审计目录
 
+- `t2_runtime_schema_probe_diagnosis_2026-08-28.md`: three-role diagnosis of
+  the failed cached-grammar probe and the validated local-only XSD correction;
+  no traffic process or simulation step was run.
+
 本目录保存版本化、可追踪的只读审计结论。审计记录不等于 Gate 通过；
 Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐全后才成立。
 

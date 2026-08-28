@@ -8,6 +8,7 @@ import json
 import os
 import pickle
 import runpy
+import stat
 import struct
 import sys
 import types
@@ -57,6 +58,9 @@ REMOTE_WRAPPER_PATH = (
     / "remote_server_runtime_capture_wrapper_v05.py"
 )
 EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
+NETCONVERT_SUCCESS_STDOUT_SHA256 = hashlib.sha256(b"Success.\n").hexdigest()
+SCHEMA_PROBE_PROFILE_ID = "T2-NETCONVERT-PLAINXML-LOCAL-XSD-v1"
+SCHEMA_RESOLUTION_POLICY = "SUMO_HOME_DATA_XSD_LOCAL_ONLY_NO_NETWORK_FALLBACK"
 TREE_KNOWN_ANSWER = (
     "d524b7bfd1dd051b93240da9edb75f92b7f23aa12722e070705df9e7828aeb4e"
 )
@@ -145,17 +149,20 @@ def _fixture(
         "role_id": role_id,
         "run_id": "SOFTWARE.RUNTIME.ATTESTATION.TEST",
         "runtime_lock": {
-            "artifact_byte_count": 14543,
+            "artifact_byte_count": 15089,
             "artifact_sha256": (
-                "e24ffa133bb27a1e1f7a92fcf1d692a218fd231165c20c249a1bee239060189f"
+                "ec191cc22a50e6af7f28f92406479a908ead0934d7100abd454c4dbcf08a41eb"
             ),
             "payload_sha256": (
-                "bc92929cca089f58e025f805c0e8a4895c8e3e50d44c58fb59bd78089a1a355f"
+                "dfb09040cfc78642faf34c23e17f232ee773ad7f15b5a6ae9691902f665845b4"
             ),
         },
         "schema_probe": {
+            "probe_profile_id": SCHEMA_PROBE_PROFILE_ID,
+            "schema_resolution_policy": SCHEMA_RESOLUTION_POLICY,
             "status": "NOT_RUN",
-            "xml_validation_mode": "always",
+            "warnings_suppressed": False,
+            "xml_validation_mode": "local",
         },
         "schema_version": ATTESTATION_SCHEMA_VERSION,
         "traffic_safety": {
@@ -400,9 +407,14 @@ def _server_capture_fixture() -> dict[str, object]:
             "nodes_plain_xml_sha256": TOY_NODES_SHA256,
             "return_code": 0,
             "status": "PASS",
+            "stderr_byte_count": 0,
             "stderr_sha256": EMPTY_SHA256,
-            "stdout_sha256": EMPTY_SHA256,
-            "xml_validation_mode": "always",
+            "stdout_byte_count": len(b"Success.\n"),
+            "stdout_sha256": NETCONVERT_SUCCESS_STDOUT_SHA256,
+            "probe_profile_id": SCHEMA_PROBE_PROFILE_ID,
+            "schema_resolution_policy": SCHEMA_RESOLUTION_POLICY,
+            "warnings_suppressed": False,
+            "xml_validation_mode": "local",
         },
         "schema_version": ATTESTATION_SCHEMA_VERSION,
         "traffic_safety": {
@@ -530,6 +542,49 @@ def test_not_run_fixture_cannot_carry_promoted_claims(
         )
 
 
+@pytest.mark.parametrize("invalid", (False, True, "0", None))
+def test_not_run_capture_sequence_requires_exact_integer(invalid: object) -> None:
+    payload = _fixture()
+    payload["capture_sequence"] = invalid
+    with pytest.raises(ServerRuntimeAttestationError, match="valid integer"):
+        verify_server_runtime_attestation_bytes(
+            _lock_raw(), _independent_canonical(payload)
+        )
+
+
+@pytest.mark.parametrize("invalid", (True, 0, 1, "false", None))
+def test_not_run_schema_warning_flag_requires_exact_false(
+    invalid: object,
+) -> None:
+    payload = _fixture()
+    payload["schema_probe"]["warnings_suppressed"] = invalid  # type: ignore[index]
+    with pytest.raises(ServerRuntimeAttestationError, match="probe is not frozen"):
+        verify_server_runtime_attestation_bytes(
+            _lock_raw(), _independent_canonical(payload)
+        )
+
+
+@pytest.mark.parametrize(
+    "field",
+    (
+        "netconvert_schema_probe_only",
+        "simulation_step_called",
+        "sumo_traffic_process_started",
+        "traci_imported_in_collector_process",
+    ),
+)
+@pytest.mark.parametrize("invalid", (True, 0, 1, "false", None))
+def test_not_run_traffic_safety_requires_exact_false(
+    field: str, invalid: object
+) -> None:
+    payload = _fixture()
+    payload["traffic_safety"][field] = invalid  # type: ignore[index]
+    with pytest.raises(ServerRuntimeAttestationError, match="traffic status"):
+        verify_server_runtime_attestation_bytes(
+            _lock_raw(), _independent_canonical(payload)
+        )
+
+
 def test_fixture_cannot_carry_runtime_evidence() -> None:
     payload = _fixture()
     payload["artifact_evidence"] = [{}]
@@ -585,6 +640,11 @@ def test_sv05_refuses_not_run_software_fixtures() -> None:
 def test_toy_probe_preimages_are_frozen_across_modules() -> None:
     collector = runpy.run_path(str(COLLECTOR_PATH))
     assert (
+        collector["MAX_SCHEMA_OUTPUT_BYTES"]
+        == attestation_module.MAX_SCHEMA_OUTPUT_BYTES
+        == 1 << 20
+    )
+    assert (
         hashlib.sha256(collector["_TOY_NODES"]).hexdigest()
         == TOY_NODES_SHA256
     )
@@ -614,11 +674,16 @@ def test_toy_probe_preimages_are_frozen_across_modules() -> None:
         "nodes_initial_byte_count": 0,
         "nodes_initial_sha256": EMPTY_SHA256,
         "nodes_plain_xml_sha256": TOY_NODES_SHA256,
+        "probe_profile_id": SCHEMA_PROBE_PROFILE_ID,
         "return_code": -1,
+        "schema_resolution_policy": SCHEMA_RESOLUTION_POLICY,
         "status": "NOT_RUN",
+        "stderr_byte_count": 0,
         "stderr_sha256": EMPTY_SHA256,
+        "stdout_byte_count": 0,
         "stdout_sha256": EMPTY_SHA256,
-        "xml_validation_mode": "always",
+        "warnings_suppressed": False,
+        "xml_validation_mode": "local",
     }
 
 
@@ -746,7 +811,8 @@ def test_collector_is_linux_server_only_and_has_no_traffic_step_api() -> None:
     source = COLLECTOR_PATH.read_text(encoding="utf-8")
     assert "platform.system() != \"Linux\"" in source
     assert "--xml-validation" in source
-    assert "\"always\"" in source
+    assert "\"local\"" in source
+    assert "--no-warnings" not in source
     assert "simulationStep(" not in source
     assert "traci.simulationStep" not in source
     assert "import socket" not in source
@@ -1230,6 +1296,28 @@ def test_validator_rejects_mismatched_final_file_rehash() -> None:
         attestation_module._file_record(drifted, "test_file")
 
 
+@pytest.mark.parametrize("field", ("byte_count", "final_byte_count"))
+@pytest.mark.parametrize("invalid", (False, True, "0", None))
+def test_virtual_dependency_counts_require_exact_integers(
+    field: str, invalid: object
+) -> None:
+    record = {
+        "byte_count": 0,
+        "final_byte_count": 0,
+        "final_sha256": "",
+        "logical_path": "",
+        "realpath": "",
+        "resolution_kind": "VIRTUAL",
+        "sha256": "",
+        "soname": "linux-vdso.so.1",
+    }
+    record[field] = invalid
+    with pytest.raises(ServerRuntimeAttestationError, match="valid integer"):
+        attestation_module._file_record(
+            record, "virtual_dependency", allow_virtual=True
+        )
+
+
 def test_collector_rejects_nonempty_version_stderr(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -1461,6 +1549,44 @@ def test_schema_probe_detects_input_replacement_after_launch(
         )
 
 
+def test_schema_probe_freezes_local_validation_and_exact_success_stdout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+
+    def successful_run(
+        argv: list[str], *, environment: dict[str, str]
+    ) -> object:
+        assert environment == {"PATH": "/usr/bin:/bin"}
+        assert argv[argv.index("--xml-validation") + 1] == "local"
+        assert "--no-warnings" not in argv
+        network = Path(argv[argv.index("--output-file") + 1])
+        network.write_bytes(b"<net/>\n")
+        return __import__("subprocess").CompletedProcess(
+            argv, 0, b"Success.\n", b""
+        )
+
+    monkeypatch.setitem(
+        collector["_schema_probe"].__globals__, "_run", successful_run
+    )
+    probe = collector["_schema_probe"](
+        enabled=True,
+        netconvert="/frozen/netconvert",
+        netconvert_path_id="GPU1_NETCONVERT",
+        environment={"PATH": "/usr/bin:/bin"},
+        output_parent=tmp_path,
+    )
+    assert probe["status"] == "PASS"
+    assert probe["probe_profile_id"] == SCHEMA_PROBE_PROFILE_ID
+    assert probe["schema_resolution_policy"] == SCHEMA_RESOLUTION_POLICY
+    assert probe["warnings_suppressed"] is False
+    assert probe["xml_validation_mode"] == "local"
+    assert probe["stdout_byte_count"] == 9
+    assert probe["stdout_sha256"] == NETCONVERT_SUCCESS_STDOUT_SHA256
+    assert probe["stderr_byte_count"] == 0
+    assert probe["stderr_sha256"] == EMPTY_SHA256
+
+
 def test_schema_probe_rejects_any_netconvert_stderr(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1487,6 +1613,140 @@ def test_schema_probe_rejects_any_netconvert_stderr(
             netconvert_path_id="GPU1_NETCONVERT",
             environment={"PATH": "/usr/bin:/bin"},
             output_parent=tmp_path,
+        )
+
+
+def test_schema_probe_reports_nonzero_return_as_compiler_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+
+    def failed_run(
+        argv: list[str], *, environment: dict[str, str]
+    ) -> object:
+        return __import__("subprocess").CompletedProcess(
+            argv, 1, b"", b"schema error\n"
+        )
+
+    monkeypatch.setitem(
+        collector["_schema_probe"].__globals__, "_run", failed_run
+    )
+    with pytest.raises(
+        collector["CollectionError"], match="schema probe failed"
+    ):
+        collector["_schema_probe"](
+            enabled=True,
+            netconvert="/frozen/netconvert",
+            netconvert_path_id="GPU1_NETCONVERT",
+            environment={"PATH": "/usr/bin:/bin"},
+            output_parent=tmp_path,
+        )
+
+
+def test_schema_probe_rejects_unexpected_success_stdout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+
+    def noisy_success_run(
+        argv: list[str], *, environment: dict[str, str]
+    ) -> object:
+        network = Path(argv[argv.index("--output-file") + 1])
+        network.write_bytes(b"<net/>\n")
+        return __import__("subprocess").CompletedProcess(
+            argv, 0, b"Success.\nextra\n", b""
+        )
+
+    monkeypatch.setitem(
+        collector["_schema_probe"].__globals__, "_run", noisy_success_run
+    )
+    with pytest.raises(
+        collector["CollectionError"], match="unexpected stdout"
+    ):
+        collector["_schema_probe"](
+            enabled=True,
+            netconvert="/frozen/netconvert",
+            netconvert_path_id="GPU1_NETCONVERT",
+            environment={"PATH": "/usr/bin:/bin"},
+            output_parent=tmp_path,
+        )
+
+
+def test_schema_output_reader_accepts_one_stable_bounded_regular_file(
+    tmp_path: Path,
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+    target = tmp_path / "network.xml"
+    target.write_bytes(b"<net/>\n")
+    assert collector["_read_nofollow_regular_file"](
+        target, label="schema output", max_bytes=8
+    ) == b"<net/>\n"
+
+
+def test_schema_output_reader_rejects_symlink_before_open(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+    target = tmp_path / "network.xml"
+    target.write_bytes(b"<net/>\n")
+    globals_ = collector["_read_nofollow_regular_file"].__globals__
+    monkeypatch.setattr(globals_["os"].path, "islink", lambda _path: True)
+    with pytest.raises(collector["CollectionError"], match="symlink"):
+        collector["_read_nofollow_regular_file"](
+            target, label="schema output", max_bytes=8
+        )
+
+
+def test_schema_output_reader_rejects_fifo_metadata(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+    target = tmp_path / "network.xml"
+    target.write_bytes(b"<net/>\n")
+    globals_ = collector["_read_nofollow_regular_file"].__globals__
+    fifo_stat = types.SimpleNamespace(st_mode=stat.S_IFIFO)
+    monkeypatch.setattr(globals_["os"], "fstat", lambda _fd: fifo_stat)
+    with pytest.raises(collector["CollectionError"], match="regular file"):
+        collector["_read_nofollow_regular_file"](
+            target, label="schema output", max_bytes=8
+        )
+
+
+@pytest.mark.parametrize("raw", (b"", b"123456789"))
+def test_schema_output_reader_rejects_empty_or_oversize_file(
+    tmp_path: Path, raw: bytes
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+    target = tmp_path / "network.xml"
+    target.write_bytes(raw)
+    with pytest.raises(collector["CollectionError"], match="outside cap"):
+        collector["_read_nofollow_regular_file"](
+            target, label="schema output", max_bytes=8
+        )
+
+
+def test_schema_output_reader_rejects_metadata_drift(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = runpy.run_path(str(COLLECTOR_PATH))
+    target = tmp_path / "network.xml"
+    target.write_bytes(b"<net/>\n")
+    globals_ = collector["_read_nofollow_regular_file"].__globals__
+    original_signature = globals_["_fstat_signature"]
+    calls = 0
+
+    def drifting_signature(value: os.stat_result) -> tuple[int, ...]:
+        nonlocal calls
+        calls += 1
+        signature = original_signature(value)
+        if calls == 2:
+            return (*signature[:-1], signature[-1] + 1)
+        return signature
+
+    monkeypatch.setitem(globals_, "_fstat_signature", drifting_signature)
+    with pytest.raises(collector["CollectionError"], match="metadata drifted"):
+        collector["_read_nofollow_regular_file"](
+            target, label="schema output", max_bytes=8
         )
 
 
@@ -1536,6 +1796,100 @@ def test_complete_synthetic_server_capture_verifies() -> None:
     )
 
 
+def test_old_attestation_schema_cannot_enter_current_verifier() -> None:
+    payload = _server_capture_fixture()
+    payload["schema_version"] = "T2-SUMO-SERVER-RUNTIME-ATTESTATION-v0.1.2"
+    with pytest.raises(ServerRuntimeAttestationError, match="schema version"):
+        verify_server_runtime_attestation_bytes(
+            _lock_raw(), _independent_canonical(payload)
+        )
+
+
+@pytest.mark.parametrize("artifact_index", range(4))
+@pytest.mark.parametrize("field", ("version_return_code", "ldd_exit_code"))
+@pytest.mark.parametrize("invalid", (False, True, "0", None))
+def test_artifact_process_return_codes_require_exact_integers(
+    artifact_index: int, field: str, invalid: object
+) -> None:
+    payload = _server_capture_fixture()
+    payload["artifact_evidence"][artifact_index][field] = invalid  # type: ignore[index]
+    with pytest.raises(ServerRuntimeAttestationError, match="valid integer"):
+        verify_server_runtime_attestation_bytes(
+            _lock_raw(), _independent_canonical(payload)
+        )
+
+
+@pytest.mark.parametrize("invalid", (False, True, "0", None))
+def test_import_probe_return_code_requires_exact_integer(invalid: object) -> None:
+    payload = _server_capture_fixture()
+    payload["import_probe"]["return_code"] = invalid  # type: ignore[index]
+    with pytest.raises(ServerRuntimeAttestationError, match="valid integer"):
+        verify_server_runtime_attestation_bytes(
+            _lock_raw(), _independent_canonical(payload)
+        )
+
+
+@pytest.mark.parametrize(
+    "field",
+    (
+        "edges_final_byte_count",
+        "edges_initial_byte_count",
+        "network_output_byte_count",
+        "nodes_final_byte_count",
+        "nodes_initial_byte_count",
+        "return_code",
+        "stderr_byte_count",
+        "stdout_byte_count",
+    ),
+)
+@pytest.mark.parametrize("invalid", (False, True, "0", None))
+def test_schema_probe_rejects_non_exact_integer_fields(
+    field: str, invalid: object
+) -> None:
+    payload = _server_capture_fixture()
+    payload["schema_probe"][field] = invalid  # type: ignore[index]
+    with pytest.raises(ServerRuntimeAttestationError, match="valid integer"):
+        verify_server_runtime_attestation_bytes(
+            _lock_raw(), _independent_canonical(payload)
+        )
+
+
+def test_schema_probe_rejects_network_output_above_frozen_cap() -> None:
+    payload = _server_capture_fixture()
+    payload["schema_probe"]["network_output_byte_count"] = (  # type: ignore[index]
+        attestation_module.MAX_SCHEMA_OUTPUT_BYTES + 1
+    )
+    with pytest.raises(ServerRuntimeAttestationError, match="PASS is incomplete"):
+        verify_server_runtime_attestation_bytes(
+            _lock_raw(), _independent_canonical(payload)
+        )
+
+
+@pytest.mark.parametrize(
+    ("field", "invalid"),
+    (
+        ("netconvert_schema_probe_only", 1),
+        ("netconvert_schema_probe_only", False),
+        ("netconvert_schema_probe_only", "true"),
+        ("simulation_step_called", 0),
+        ("simulation_step_called", True),
+        ("sumo_traffic_process_started", 0),
+        ("sumo_traffic_process_started", True),
+        ("traci_imported_in_collector_process", 0),
+        ("traci_imported_in_collector_process", True),
+    ),
+)
+def test_server_capture_traffic_safety_requires_exact_booleans(
+    field: str, invalid: object
+) -> None:
+    payload = _server_capture_fixture()
+    payload["traffic_safety"][field] = invalid  # type: ignore[index]
+    with pytest.raises(ServerRuntimeAttestationError, match="traffic safety"):
+        verify_server_runtime_attestation_bytes(
+            _lock_raw(), _independent_canonical(payload)
+        )
+
+
 @pytest.mark.parametrize(
     "case",
     (
@@ -1546,6 +1900,13 @@ def test_complete_synthetic_server_capture_verifies() -> None:
         "import-final-sha",
         "schema-final-input-sha",
         "schema-stderr-sha",
+        "schema-stderr-size",
+        "schema-stdout-sha",
+        "schema-stdout-size",
+        "schema-profile",
+        "schema-resolution-policy",
+        "schema-warning-suppression",
+        "schema-validation-mode",
         "environment-path",
         "environment-ld-library-path",
         "environment-ld-preload",
@@ -1579,6 +1940,20 @@ def test_complete_server_capture_rejects_final_tamper_or_order(
         payload["schema_probe"]["stderr_sha256"] = hashlib.sha256(  # type: ignore[index]
             b"warning\n"
         ).hexdigest()
+    elif case == "schema-stderr-size":
+        payload["schema_probe"]["stderr_byte_count"] = 1  # type: ignore[index]
+    elif case == "schema-stdout-sha":
+        payload["schema_probe"]["stdout_sha256"] = EMPTY_SHA256  # type: ignore[index]
+    elif case == "schema-stdout-size":
+        payload["schema_probe"]["stdout_byte_count"] = 8  # type: ignore[index]
+    elif case == "schema-profile":
+        payload["schema_probe"]["probe_profile_id"] = "OTHER"  # type: ignore[index]
+    elif case == "schema-resolution-policy":
+        payload["schema_probe"]["schema_resolution_policy"] = "WEB_FALLBACK"  # type: ignore[index]
+    elif case == "schema-warning-suppression":
+        payload["schema_probe"]["warnings_suppressed"] = True  # type: ignore[index]
+    elif case == "schema-validation-mode":
+        payload["schema_probe"]["xml_validation_mode"] = "always"  # type: ignore[index]
     elif case == "environment-path":
         payload["environment"]["path_raw"] = "/usr/bin"  # type: ignore[index]
     elif case == "environment-ld-library-path":

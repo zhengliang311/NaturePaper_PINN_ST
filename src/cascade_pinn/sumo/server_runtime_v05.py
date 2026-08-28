@@ -19,15 +19,15 @@ from typing import Any
 
 __all__ = ("VerifiedServerRuntimeLock", "verify_server_runtime_lock_bytes")
 
-RUNTIME_LOCK_SCHEMA_VERSION = "T2-SUMO-SERVER-RUNTIME-LOCK-v0.1.0"
-RUNTIME_LOCK_DOCUMENT_ID = "T2-SUMO-SERVER-RUNTIME-LOCK-2026-08-27"
+RUNTIME_LOCK_SCHEMA_VERSION = "T2-SUMO-SERVER-RUNTIME-LOCK-v0.1.1"
+RUNTIME_LOCK_DOCUMENT_ID = "T2-SUMO-SERVER-RUNTIME-LOCK-2026-08-28"
 FROZEN_RUNTIME_LOCK_PAYLOAD_SHA256 = (
-    "bc92929cca089f58e025f805c0e8a4895c8e3e50d44c58fb59bd78089a1a355f"
+    "dfb09040cfc78642faf34c23e17f232ee773ad7f15b5a6ae9691902f665845b4"
 )
 FROZEN_RUNTIME_LOCK_ARTIFACT_SHA256 = (
-    "e24ffa133bb27a1e1f7a92fcf1d692a218fd231165c20c249a1bee239060189f"
+    "ec191cc22a50e6af7f28f92406479a908ead0934d7100abd454c4dbcf08a41eb"
 )
-FROZEN_RUNTIME_LOCK_ARTIFACT_BYTE_COUNT = 14543
+FROZEN_RUNTIME_LOCK_ARTIFACT_BYTE_COUNT = 15089
 MAX_PARSE_ARTIFACT_BYTES = 65536
 MAX_JSON_DEPTH = 32
 MAX_JSON_NODES = 10000
@@ -103,6 +103,7 @@ _ROLE_KEYS = frozenset(
         "traci_tree_path_id",
         "typemap_tree_path_id",
         "xml_schema_resolution",
+        "xml_validation_mode",
         "xml_validation_required",
         "xsd_tree_path_id",
     }
@@ -131,7 +132,7 @@ _FROZEN_REGISTRY_SHA256 = {
     "artifact_records": "854186aa7b746587a86d7a5bfae944d77137653ab98b1a0cf6a88a785f369942",
     "tree_summary_records": "63e0e877262d3899d069c2a74f73c87c912c987f9b53df8c150563d037ee8645",
     "path_records": "43cd686dd4f33b7d95fde45e050ddab318123d33202660eaf1d57c6b32704885",
-    "role_records": "762944128b4670d51993ad839610a8c3f6cdf2f3c9c61849b74276fc4fb2eb08",
+    "role_records": "3c6c1118ef03ef59ed2cc28d6dc247f6faf58c4909a3330aff5c2d28357f60d4",
     "server_gate_records": "46fdf3b0f8e133c113bf0dc78a7454ca56bbc9998fd04b7621181a0bb3805a15",
     "cross_host_identity_constraints": (
         "ce6c6400e5e6aaf2ba4e0fce78fad931f580ea8241334266fe2649f2c570cbab"
@@ -154,14 +155,37 @@ _CANONICALIZATION = {
     "unicode_normalization": "NFC",
 }
 _SOURCE_AUTHORITY = {
-    "audit_document": "docs/audits/t2_remote_environment_probe_2026-08-27.md",
-    "evidence_class": "READ_ONLY_PROBE_NOT_EXECUTION_GATE",
-    "netconvert_compile_executed_for_this_lock": False,
+    "audit_records": [
+        {
+            "audit_document": (
+                "docs/audits/t2_remote_environment_probe_2026-08-27.md"
+            ),
+            "evidence_class": (
+                "SERVER_RUNTIME_IDENTITY_DIAGNOSTIC_NOT_EXECUTION_GATE"
+            ),
+            "observation_scope": [
+                "OS_AND_ARCH_READBACK",
+                "VERSION_READBACK",
+                "PYTHON_IMPORT_READBACK",
+                "FILE_AND_TREE_SHA256",
+            ],
+        },
+        {
+            "audit_document": (
+                "docs/audits/"
+                "t2_runtime_schema_probe_diagnosis_2026-08-28.md"
+            ),
+            "evidence_class": "SERVER_SCHEMA_DIAGNOSTIC_NOT_EXECUTION_GATE",
+            "observation_scope": ["NETCONVERT_LOCAL_SCHEMA_DIAGNOSTIC"],
+        },
+    ],
+    "netconvert_compile_executed_for_this_lock": True,
     "probe_operations_allowed": [
         "OS_AND_ARCH_READBACK",
         "VERSION_READBACK",
         "PYTHON_IMPORT_READBACK",
         "FILE_AND_TREE_SHA256",
+        "NETCONVERT_LOCAL_SCHEMA_DIAGNOSTIC",
     ],
     "sumo_process_started_for_traffic": False,
     "traffic_time_advanced": False,
@@ -745,7 +769,10 @@ def _validate_roles(
             "sumo_home_export_required": True,
             "sumo_semver": sumo_version,
             "sumo_version_first_line": version_line,
-            "xml_schema_resolution": "SUMO_HOME_DATA_XSD_REQUIRED",
+            "xml_schema_resolution": (
+                "SUMO_HOME_DATA_XSD_LOCAL_ONLY_NO_NETWORK_FALLBACK"
+            ),
+            "xml_validation_mode": "local",
             "xml_validation_required": True,
         }
         for key, expected in frozen.items():
@@ -801,7 +828,7 @@ def validate_server_runtime_lock_payload(
     if type(payload) is not dict or set(payload) != _TOP_KEYS:
         raise ServerRuntimeLockError("top-level keys are not exact")
     frozen = {
-        "decision_date": "2026-08-27",
+        "decision_date": "2026-08-28",
         "document_id": RUNTIME_LOCK_DOCUMENT_ID,
         "domain_scope": "road_transportation_network_only",
         "gate_decision": "HOLD",

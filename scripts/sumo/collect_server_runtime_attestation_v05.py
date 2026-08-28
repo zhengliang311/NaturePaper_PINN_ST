@@ -26,23 +26,24 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 
-SCHEMA_VERSION = "T2-SUMO-SERVER-RUNTIME-ATTESTATION-v0.1.2"
+SCHEMA_VERSION = "T2-SUMO-SERVER-RUNTIME-ATTESTATION-v0.1.3"
 DOMAIN_SCOPE = "road_transportation_network_only"
 CLEAN_PATH = "/usr/bin:/bin"
 LDD_LOGICAL_PATH = "/usr/bin/ldd"
 LDD_TOOL_ID = "LDD"
 LDD_FINAL_OBSERVATION_COUNT = 10
 LOCK_ARTIFACT_SHA256 = (
-    "e24ffa133bb27a1e1f7a92fcf1d692a218fd231165c20c249a1bee239060189f"
+    "ec191cc22a50e6af7f28f92406479a908ead0934d7100abd454c4dbcf08a41eb"
 )
 LOCK_PAYLOAD_SHA256 = (
-    "bc92929cca089f58e025f805c0e8a4895c8e3e50d44c58fb59bd78089a1a355f"
+    "dfb09040cfc78642faf34c23e17f232ee773ad7f15b5a6ae9691902f665845b4"
 )
-LOCK_BYTE_COUNT = 14543
+LOCK_BYTE_COUNT = 15089
 MAX_FILE_BYTES = 1 << 34
 MAX_TREE_FILES = 4096
 MAX_TREE_TOTAL_BYTES = 1 << 40
 MAX_SUBPROCESS_OUTPUT = 1 << 20
+MAX_SCHEMA_OUTPUT_BYTES = 1 << 20
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z", re.ASCII)
 ELF_PARSER_ALGORITHM = "T2-ELF-PT-INTERP-STDLIB-v1"
 ELF_PATH_MAX = 4096
@@ -106,6 +107,11 @@ _TOY_EDGES = (
     b"</edges>\n"
 )
 _EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
+_NETCONVERT_SUCCESS_STDOUT = b"Success.\n"
+_SCHEMA_PROBE_PROFILE_ID = "T2-NETCONVERT-PLAINXML-LOCAL-XSD-v1"
+_SCHEMA_RESOLUTION_POLICY = (
+    "SUMO_HOME_DATA_XSD_LOCAL_ONLY_NO_NETWORK_FALLBACK"
+)
 
 
 class CollectionError(RuntimeError):
@@ -329,7 +335,11 @@ def _measure_nofollow_regular_file(
     logical = _absolute_logical(path, label)
     if os.path.islink(logical):
         raise CollectionError(f"{label} symlink is forbidden")
-    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0)
+    flags = (
+        os.O_RDONLY
+        | getattr(os, "O_CLOEXEC", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+    )
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
     try:
@@ -365,6 +375,49 @@ def _measure_nofollow_regular_file(
             "realpath": opened_realpath,
             "sha256": initial_sha256,
         }
+    finally:
+        os.close(descriptor)
+
+
+def _read_nofollow_regular_file(
+    path: Path, *, label: str, max_bytes: int
+) -> bytes:
+    """Read one stable, bounded regular file through a no-follow descriptor."""
+
+    logical = os.path.abspath(os.fspath(path))
+    if os.name == "posix":
+        logical = _absolute_logical(logical, label)
+    if os.path.islink(logical):
+        raise CollectionError(f"{label} symlink is forbidden")
+    flags = (
+        os.O_RDONLY
+        | getattr(os, "O_CLOEXEC", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+    )
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    try:
+        descriptor = os.open(logical, flags)
+    except OSError as error:
+        raise CollectionError(f"{label} no-follow open failed") from error
+    try:
+        before = os.fstat(descriptor)
+        if not stat.S_ISREG(before.st_mode):
+            raise CollectionError(f"{label} is not a regular file")
+        if before.st_size <= 0 or before.st_size > max_bytes:
+            raise CollectionError(f"{label} byte count outside cap")
+        initial_raw = _pread_exact(descriptor, before.st_size, 0)
+        after = os.fstat(descriptor)
+        if _fstat_signature(after) != _fstat_signature(before):
+            raise CollectionError(f"{label} metadata drifted during read")
+        final_raw = _pread_exact(descriptor, before.st_size, 0)
+        final_stat = os.fstat(descriptor)
+        if (
+            _fstat_signature(final_stat) != _fstat_signature(before)
+            or final_raw != initial_raw
+        ):
+            raise CollectionError(f"{label} bytes drifted during read")
+        return initial_raw
     finally:
         os.close(descriptor)
 
@@ -922,15 +975,11 @@ def _measure_frozen_schema_input(
     expected_raw: bytes,
     label: str,
 ) -> tuple[int, str]:
-    if path.is_symlink():
-        raise CollectionError(f"{label} schema input is a symlink")
-    try:
-        mode = path.lstat().st_mode
-        raw = path.read_bytes()
-    except OSError as error:
-        raise CollectionError(f"{label} schema input cannot be read") from error
-    if not stat.S_ISREG(mode):
-        raise CollectionError(f"{label} schema input is not a regular file")
+    raw = _read_nofollow_regular_file(
+        path,
+        label=f"{label} schema input",
+        max_bytes=len(expected_raw),
+    )
     byte_count = len(raw)
     sha256 = hashlib.sha256(raw).hexdigest()
     if raw != expected_raw:
@@ -949,7 +998,10 @@ def _schema_probe(
         "edges_plain_xml_sha256": hashlib.sha256(_TOY_EDGES).hexdigest(),
         "netconvert_path_id": netconvert_path_id,
         "nodes_plain_xml_sha256": hashlib.sha256(_TOY_NODES).hexdigest(),
-        "xml_validation_mode": "always",
+        "probe_profile_id": _SCHEMA_PROBE_PROFILE_ID,
+        "schema_resolution_policy": _SCHEMA_RESOLUTION_POLICY,
+        "warnings_suppressed": False,
+        "xml_validation_mode": "local",
     }
     if not enabled:
         return {
@@ -967,7 +1019,9 @@ def _schema_probe(
             "network_root_tag": "",
             "return_code": -1,
             "status": "NOT_RUN",
+            "stderr_byte_count": 0,
             "stderr_sha256": _EMPTY_SHA256,
+            "stdout_byte_count": 0,
             "stdout_sha256": _EMPTY_SHA256,
         }
     with tempfile.TemporaryDirectory(
@@ -994,9 +1048,7 @@ def _schema_probe(
             "--output-file",
             str(network),
             "--xml-validation",
-            "always",
-            "--no-warnings",
-            "true",
+            "local",
         ]
         result = _run(argv, environment=environment)
         nodes_final_count, nodes_final_sha256 = (
@@ -1005,13 +1057,21 @@ def _schema_probe(
         edges_final_count, edges_final_sha256 = (
             _measure_frozen_schema_input(edges, _TOY_EDGES, "edges")
         )
+        if result.returncode != 0:
+            raise CollectionError("netconvert schema probe failed")
         if result.stderr:
             raise CollectionError(
                 "netconvert schema probe emitted non-empty stderr"
             )
-        if result.returncode != 0 or not network.is_file():
-            raise CollectionError("netconvert schema probe failed")
-        network_raw = network.read_bytes()
+        if result.stdout != _NETCONVERT_SUCCESS_STDOUT:
+            raise CollectionError(
+                "netconvert schema probe emitted unexpected stdout"
+            )
+        network_raw = _read_nofollow_regular_file(
+            network,
+            label="netconvert schema output",
+            max_bytes=MAX_SCHEMA_OUTPUT_BYTES,
+        )
         try:
             root_tag = ET.fromstring(network_raw).tag
         except ET.ParseError as error:
@@ -1037,9 +1097,11 @@ def _schema_probe(
             "nodes_initial_sha256": nodes_initial_sha256,
             "return_code": result.returncode,
             "status": "PASS",
+            "stderr_byte_count": len(result.stderr),
             "stderr_sha256": hashlib.sha256(
                 result.stderr
             ).hexdigest(),
+            "stdout_byte_count": len(result.stdout),
             "stdout_sha256": hashlib.sha256(
                 result.stdout
             ).hexdigest(),
@@ -1126,6 +1188,13 @@ def _build_receipt(
     if arguments.role_id not in roles:
         raise CollectionError("role_id is not frozen")
     role = roles[arguments.role_id]
+    if (
+        role.get("xml_validation_mode") != "local"
+        or role.get("xml_schema_resolution")
+        != "SUMO_HOME_DATA_XSD_LOCAL_ONLY_NO_NETWORK_FALLBACK"
+        or role.get("xml_validation_required") is not True
+    ):
+        raise CollectionError("runtime role schema policy is not local-only")
     if (
         platform.system() != role["operating_system"]["kernel_family"]
         or platform.machine()
@@ -1389,7 +1458,7 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help=(
             "Run only frozen toy netconvert compilation with "
-            "--xml-validation always; no SUMO traffic process is started."
+            "--xml-validation local; no SUMO traffic process is started."
         ),
     )
     return parser

@@ -31,7 +31,7 @@ __all__ = (
     "verify_server_runtime_attestation_bytes",
 )
 
-ATTESTATION_SCHEMA_VERSION = "T2-SUMO-SERVER-RUNTIME-ATTESTATION-v0.1.2"
+ATTESTATION_SCHEMA_VERSION = "T2-SUMO-SERVER-RUNTIME-ATTESTATION-v0.1.3"
 DOMAIN_SCOPE = "road_transportation_network_only"
 ELF_PARSER_ALGORITHM = "T2-ELF-PT-INTERP-STDLIB-v1"
 CLEAN_PATH = "/usr/bin:/bin"
@@ -44,8 +44,14 @@ MAX_JSON_NODES = 30000
 MAX_JSON_STRING_UTF8_BYTES = 32768
 MAX_DEPENDENCIES_PER_ARTIFACT = 256
 MAX_ENVIRONMENT_BYTES = 65536
+MAX_SCHEMA_OUTPUT_BYTES = 1 << 20
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z", re.ASCII)
 _SHA = re.compile(r"[0-9a-f]{64}\Z", re.ASCII)
+_NETCONVERT_SUCCESS_STDOUT_SHA256 = hashlib.sha256(b"Success.\n").hexdigest()
+_SCHEMA_PROBE_PROFILE_ID = "T2-NETCONVERT-PLAINXML-LOCAL-XSD-v1"
+_SCHEMA_RESOLUTION_POLICY = (
+    "SUMO_HOME_DATA_XSD_LOCAL_ONLY_NO_NETWORK_FALLBACK"
+)
 _TIMESTAMP = re.compile(
     r"20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:"
     r"[0-9]{2}\.[0-9]{6}Z\Z",
@@ -521,12 +527,27 @@ def _validate_not_run(
         raise ServerRuntimeAttestationError(
             "software fixture timestamp must be NOT_RUN"
         )
-    if receipt["capture_sequence"] != 0:
+    if _integer(receipt["capture_sequence"], "capture_sequence", 0) != 0:
         raise ServerRuntimeAttestationError("software fixture sequence must be zero")
-    if receipt["schema_probe"] != {
-        "status": "NOT_RUN",
-        "xml_validation_mode": "always",
-    }:
+    fixture_probe = _keys(
+        receipt["schema_probe"],
+        {
+            "probe_profile_id",
+            "schema_resolution_policy",
+            "status",
+            "warnings_suppressed",
+            "xml_validation_mode",
+        },
+        "schema_probe",
+    )
+    if (
+        fixture_probe["probe_profile_id"] != _SCHEMA_PROBE_PROFILE_ID
+        or fixture_probe["schema_resolution_policy"]
+        != _SCHEMA_RESOLUTION_POLICY
+        or fixture_probe["status"] != "NOT_RUN"
+        or fixture_probe["warnings_suppressed"] is not False
+        or fixture_probe["xml_validation_mode"] != "local"
+    ):
         raise ServerRuntimeAttestationError("software fixture probe is not frozen")
     if receipt["import_probe"] != {
         "argv_flags": ["-B", "-S"],
@@ -544,12 +565,17 @@ def _validate_not_run(
         "status": "NOT_RUN",
     }:
         raise ServerRuntimeAttestationError("software fixture durability is not frozen")
-    if receipt["traffic_safety"] != {
-        "netconvert_schema_probe_only": False,
-        "simulation_step_called": False,
-        "sumo_traffic_process_started": False,
-        "traci_imported_in_collector_process": False,
-    }:
+    fixture_safety = _keys(
+        receipt["traffic_safety"],
+        {
+            "netconvert_schema_probe_only",
+            "simulation_step_called",
+            "sumo_traffic_process_started",
+            "traci_imported_in_collector_process",
+        },
+        "traffic_safety",
+    )
+    if any(value is not False for value in fixture_safety.values()):
         raise ServerRuntimeAttestationError("software fixture traffic status is wrong")
     gates = _gate_results(receipt["gate_results"], ("NOT_RUN",) * 4)
     return gates, (), ()
@@ -575,13 +601,17 @@ def _file_record(
     kind = record["resolution_kind"]
     soname = _string(record["soname"], f"{name}.soname")
     if kind == "VIRTUAL":
+        byte_count = _integer(record["byte_count"], f"{name}.byte_count", 0)
+        final_byte_count = _integer(
+            record["final_byte_count"], f"{name}.final_byte_count", 0
+        )
         if (
             not allow_virtual
             or not soname.startswith(("linux-vdso.", "linux-gate."))
             or record["logical_path"] != ""
             or record["realpath"] != ""
-            or record["byte_count"] != 0
-            or record["final_byte_count"] != 0
+            or byte_count != 0
+            or final_byte_count != 0
             or record["sha256"] != ""
             or record["final_sha256"] != ""
         ):
@@ -821,7 +851,12 @@ def _validate_actual(
             raise ServerRuntimeAttestationError(
                 "artifact final rehash does not match initial identity"
             )
-        if record["version_return_code"] != 0:
+        if (
+            _integer(
+                record["version_return_code"], "version return code", 0
+            )
+            != 0
+        ):
             raise ServerRuntimeAttestationError("version readback did not complete")
         _digest(record["version_stdout_sha256"], "version stdout SHA-256")
         version_line = _string(record["version_first_line"], "version first line")
@@ -836,10 +871,11 @@ def _validate_actual(
             or role["sumo_semver"] not in version_line
         ):
             raise ServerRuntimeAttestationError("tool version line mismatch")
+        ldd_exit_code = _integer(record["ldd_exit_code"], "ldd exit code", 0)
         if (
             record["elf_parser_algorithm"] != ELF_PARSER_ALGORITHM
             or record["elf_parser_status"] != "PASS"
-            or record["ldd_exit_code"] != 0
+            or ldd_exit_code != 0
             or record["ldd_complete"] is not True
         ):
             raise ServerRuntimeAttestationError(
@@ -955,10 +991,13 @@ def _validate_actual(
         },
         "import_probe",
     )
+    import_return_code = _integer(
+        import_probe["return_code"], "import_probe.return_code", 0
+    )
     if (
         import_probe["argv_flags"] != ["-B", "-S"]
         or import_probe["python_path_id"] != role["python_path_id"]
-        or import_probe["return_code"] != 0
+        or import_return_code != 0
         or import_probe["status"] != "PASS"
         or import_probe["stderr_sha256"] != _EMPTY_SHA256
     ):
@@ -1185,19 +1224,38 @@ def _validate_actual(
             "nodes_initial_byte_count",
             "nodes_initial_sha256",
             "nodes_plain_xml_sha256",
+            "probe_profile_id",
             "return_code",
+            "schema_resolution_policy",
             "status",
+            "stderr_byte_count",
             "stderr_sha256",
+            "stdout_byte_count",
             "stdout_sha256",
+            "warnings_suppressed",
             "xml_validation_mode",
         },
         "schema_probe",
     )
+    for name in (
+        "edges_final_byte_count",
+        "edges_initial_byte_count",
+        "network_output_byte_count",
+        "nodes_final_byte_count",
+        "nodes_initial_byte_count",
+        "stderr_byte_count",
+        "stdout_byte_count",
+    ):
+        _integer(probe[name], f"schema_probe.{name}", 0)
+    _integer(probe["return_code"], "schema_probe.return_code", -1)
     if (
         probe["nodes_plain_xml_sha256"] != TOY_NODES_SHA256
         or probe["edges_plain_xml_sha256"] != TOY_EDGES_SHA256
         or probe["netconvert_path_id"] != role["netconvert_path_id"]
-        or probe["xml_validation_mode"] != "always"
+        or probe["probe_profile_id"] != _SCHEMA_PROBE_PROFILE_ID
+        or probe["schema_resolution_policy"] != _SCHEMA_RESOLUTION_POLICY
+        or probe["warnings_suppressed"] is not False
+        or probe["xml_validation_mode"] != "local"
     ):
         raise ServerRuntimeAttestationError("schema probe is not frozen")
     probe_status = probe["status"]
@@ -1213,8 +1271,13 @@ def _validate_actual(
             or probe["edges_initial_sha256"] != TOY_EDGES_SHA256
             or probe["edges_final_sha256"] != TOY_EDGES_SHA256
             or probe["network_output_byte_count"] <= 0
+            or probe["network_output_byte_count"] > MAX_SCHEMA_OUTPUT_BYTES
             or probe["network_root_tag"] != "net"
+            or probe["stderr_byte_count"] != 0
             or probe["stderr_sha256"] != _EMPTY_SHA256
+            or probe["stdout_byte_count"] != len(b"Success.\n")
+            or probe["stdout_sha256"]
+            != _NETCONVERT_SUCCESS_STDOUT_SHA256
         ):
             raise ServerRuntimeAttestationError(
                 "schema probe PASS is incomplete"
@@ -1240,7 +1303,9 @@ def _validate_actual(
             or probe["network_output_byte_count"] != 0
             or probe["network_output_sha256"] != _EMPTY_SHA256
             or probe["network_root_tag"] != ""
+            or probe["stderr_byte_count"] != 0
             or probe["stderr_sha256"] != _EMPTY_SHA256
+            or probe["stdout_byte_count"] != 0
             or probe["stdout_sha256"] != _EMPTY_SHA256
         ):
             raise ServerRuntimeAttestationError(
@@ -1252,12 +1317,23 @@ def _validate_actual(
             "schema probe status is invalid"
         )
 
-    if receipt["traffic_safety"] != {
-        "netconvert_schema_probe_only": probe_status == "PASS",
-        "simulation_step_called": False,
-        "sumo_traffic_process_started": False,
-        "traci_imported_in_collector_process": False,
-    }:
+    traffic_safety = _keys(
+        receipt["traffic_safety"],
+        {
+            "netconvert_schema_probe_only",
+            "simulation_step_called",
+            "sumo_traffic_process_started",
+            "traci_imported_in_collector_process",
+        },
+        "traffic_safety",
+    )
+    if (
+        traffic_safety["netconvert_schema_probe_only"]
+        is not (probe_status == "PASS")
+        or traffic_safety["simulation_step_called"] is not False
+        or traffic_safety["sumo_traffic_process_started"] is not False
+        or traffic_safety["traci_imported_in_collector_process"] is not False
+    ):
         raise ServerRuntimeAttestationError(
             "traffic safety record is inconsistent"
         )

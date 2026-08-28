@@ -38,10 +38,10 @@ CONTRACT_PATH = (
     ROOT / "configs" / "environments" / "t2_sumo_server_runtime_lock_v0.1.yaml"
 )
 EXPECTED_ARTIFACT_SHA256 = (
-    "e24ffa133bb27a1e1f7a92fcf1d692a218fd231165c20c249a1bee239060189f"
+    "ec191cc22a50e6af7f28f92406479a908ead0934d7100abd454c4dbcf08a41eb"
 )
 EXPECTED_PAYLOAD_SHA256 = (
-    "bc92929cca089f58e025f805c0e8a4895c8e3e50d44c58fb59bd78089a1a355f"
+    "dfb09040cfc78642faf34c23e17f232ee773ad7f15b5a6ae9691902f665845b4"
 )
 ABC_SHA256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 EMPTY_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -195,6 +195,15 @@ def test_any_byte_mutation_cannot_receive_verified_type() -> None:
         (("research_authorized",), 0),
         (("source_authority", "traffic_time_advanced"), True),
         (("source_authority", "sumo_process_started_for_traffic"), True),
+        (
+            (
+                "source_authority",
+                "audit_records",
+                0,
+                "observation_scope",
+            ),
+            ["NETCONVERT_LOCAL_SCHEMA_DIAGNOSTIC"],
+        ),
         (("server_only_policy", "local_simulation_step_calls"), "ALLOWED"),
         (("server_gate_records", 0, "status"), "PASS"),
         (("role_records", 0, "runtime_gate_status"), "PASS"),
@@ -202,6 +211,11 @@ def test_any_byte_mutation_cannot_receive_verified_type() -> None:
         (("role_records", 0, "python_semver"), "3.11.14"),
         (("role_records", 1, "sumo_semver"), "1.25.0"),
         (("role_records", 1, "xml_validation_required"), False),
+        (("role_records", 1, "xml_validation_mode"), "always"),
+        (
+            ("role_records", 1, "xml_schema_resolution"),
+            "SUMO_HOME_DATA_XSD_REQUIRED",
+        ),
         (("role_records", 2, "import_modules"), ["traci"]),
         (("cross_host_identity_constraints", 0, "gate_status"), "PASS"),
         (("tree_summary_records", 0, "file_count"), True),
@@ -222,6 +236,14 @@ def test_semantic_mutations_are_rejected(
     target[path[-1]] = value
     _rehash(payload)
     with pytest.raises(ServerRuntimeLockError):
+        validate_server_runtime_lock_payload(payload)
+
+
+def test_runtime_role_cannot_omit_local_validation_mode() -> None:
+    payload = _payload()
+    payload["role_records"][0].pop("xml_validation_mode")
+    _rehash(payload)
+    with pytest.raises(ServerRuntimeLockError, match="role keys are not exact"):
         validate_server_runtime_lock_payload(payload)
 
 
@@ -302,7 +324,7 @@ def test_verified_receipt_is_not_copyable_mutable_pickleable_or_token_issued() -
 
 def test_exact_artifact_length_is_checked_before_hashing() -> None:
     raw = _raw()
-    assert len(raw) == FROZEN_RUNTIME_LOCK_ARTIFACT_BYTE_COUNT == 14543
+    assert len(raw) == FROZEN_RUNTIME_LOCK_ARTIFACT_BYTE_COUNT == 15089
     with pytest.raises(ServerRuntimeLockError, match="byte count"):
         verify_server_runtime_lock_bytes(raw + b" ")
     with pytest.raises(ServerRuntimeLockError, match="byte count"):

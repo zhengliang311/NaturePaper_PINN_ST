@@ -11,7 +11,8 @@ The machine contract is
 contains canonical JSON, which is a YAML 1.2 subset. Its current governance is
 `DRAFT_NOT_RUN`, `HOLD`, and `research_authorized=false`. Every runtime gate is
 `NOT_RUN`. Validation does not authorize a SUMO launch or a first traffic
-step.
+step. The internal lock schema is
+`T2-SUMO-SERVER-RUNTIME-LOCK-v0.1.1`.
 
 ## Frozen logical roles
 
@@ -22,7 +23,8 @@ step.
 | `GPU2_ISOLATED_SUMO_1_25_CROSS_HOST_CANDIDATE` | `GPU2` | 1.25.0 | 3.12.3 | selected IDs |
 
 All roles require Linux on `x86_64`, explicit `SUMO_HOME`, the matching
-`SUMO_HOME/data/xsd` schema tree, XML validation, and an explicit tools-tree
+`SUMO_HOME/data/xsd` schema tree, `local` XML validation without a network
+fallback, and an explicit tools-tree
 prepend for importing `traci` and `sumolib`. Project-owned paths are expressed
 through logical root labels. No account name, address, domain, credential, or
 remote endpoint is stored. Logical roots require later server-side resolution;
@@ -32,19 +34,30 @@ The isolated wheel's environment-specific top-level launcher is not an
 authority object. The lock selects the executable under `sumo/bin/sumo`, plus
 `netconvert`, `duarouter`, and the selected Python executable.
 
+The 2026-08-28 source authority is a three-role server schema diagnostic, not a
+runtime-gate result. It established that plain node/edge XML must use
+`xml_validation_mode=local` and
+`SUMO_HOME_DATA_XSD_LOCAL_ONLY_NO_NETWORK_FALLBACK`. The diagnostic and its
+traffic-safety boundary are retained in
+`docs/audits/t2_runtime_schema_probe_diagnosis_2026-08-28.md`.
+The unchanged executable, source-tree, schema-tree, typemap-tree, platform,
+and logical-path observations retain their original provenance in
+`docs/audits/t2_remote_environment_probe_2026-08-27.md`; the schema diagnostic
+links that earlier record explicitly and does not supersede it.
+
 ## Trust and API boundary
 
 The verifier is `src/cascade_pinn/sumo/server_runtime_v05.py`. Its only exported
 pair/initial-state-facing operation is
 `verify_server_runtime_lock_bytes(raw: bytes)`. It accepts no path, expected
-hash, status, or authorization argument. Verification requires exactly 14,543
+hash, status, or authorization argument. Verification requires exactly 15,089
 canonical artifact bytes and the external artifact SHA-256:
 
-`e24ffa133bb27a1e1f7a92fcf1d692a218fd231165c20c249a1bee239060189f`
+`ec191cc22a50e6af7f28f92406479a908ead0934d7100abd454c4dbcf08a41eb`
 
 The self-excluding payload SHA-256 is:
 
-`bc92929cca089f58e025f805c0e8a4895c8e3e50d44c58fb59bd78089a1a355f`
+`dfb09040cfc78642faf34c23e17f232ee773ad7f15b5a6ae9691902f665845b4`
 
 The parser rejects duplicate keys, floats, non-finite values, BOM/CR/TAB
 bytes, noncanonical whitespace, non-NFC or surrogate strings, controls,
@@ -145,8 +158,9 @@ The module imports neither SUMO nor TraCI and provides no process-launch API.
 ## Remaining limitation
 
 This lock freezes selected candidate observations, not a completed execution
-environment. It has not run traffic, called `simulationStep`, compiled a road
-network for this lock, or passed a server gate. A later paired authority must
+environment. Its diagnostic compiled only frozen toy road networks to validate
+local XSD resolution; it has not run traffic, called `simulationStep`, or
+passed a server gate. A later paired authority must
 consume the raw contract bytes, verify them on site, bind the future durable
 receipts from both arms, and remain fail-closed until all required gates carry
 real evidence.
