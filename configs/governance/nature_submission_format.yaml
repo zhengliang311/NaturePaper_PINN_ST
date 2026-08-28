@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "NATURE-ARTICLE-SUBMISSION-FORMAT-2026-08-28",
+  "document_class": "INTERNAL_NON_SUBMITTABLE",
+  "checked_on": "2026-08-28",
+  "purpose": "Internal preparation constraints for a prospective Nature Article. This file, portable-preflight output, and project-control records are reproduction materials and must never enter a manuscript or Supplementary Information.",
+  "target": {
+    "mother_journal": "Nature",
+    "mother_content_type": "Article",
+    "mother_template_authoritative_for_preparation": true,
+    "child_journal_policy": {
+      "target_specific_override_recheck_required": true,
+      "override_must_be_based_on_current_official_author_instructions": true,
+      "unresolved_conflict_rule": "the selected child journal instruction prevails",
+      "submission_without_override_recheck": "PROHIBITED"
+    }
+  },
+  "official_sources": [
+    {"id": "NATURE_FORMAT", "url": "https://www.nature.com/nature/for-authors/formatting-guide", "applies_to": ["article_structure", "length", "references", "methods", "tables", "legends"]},
+    {"id": "NATURE_INITIAL", "url": "https://www.nature.com/nature/for-authors/initial-submission", "applies_to": ["initial_file", "line_numbers", "figures", "data_code", "ai_use"]},
+    {"id": "NATURE_FINAL", "url": "https://www.nature.com/nature/for-authors/final-submission", "applies_to": ["production_artwork", "extended_data", "naming"]},
+    {"id": "NATURE_SI", "url": "https://www.nature.com/nature/for-authors/supp-info", "applies_to": ["supplementary_information", "categories", "file_limits"]},
+    {"id": "NATURE_FIGURES", "url": "https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/", "applies_to": ["main_figure_size", "fonts", "editability", "formats", "accessibility"]},
+    {"id": "NATURE_EXTENDED_DATA", "url": "https://research-figure-guide.nature.com/figures/extended-data-formatting-guidelines/", "applies_to": ["extended_data_size", "tables", "formats"]},
+    {"id": "NATURE_AI", "url": "https://www.nature.com/nature/editorial-policies/ai", "applies_to": ["ai_authorship", "ai_use_disclosure", "human_accountability"]}
+  ],
+  "article": {
+    "title": {"maximum_characters_including_spaces": 75, "maximum_print_lines": 2, "avoid": ["numbers", "acronyms", "abbreviations", "punctuation", "unnecessary_technical_terms", "active_verbs"]},
+    "referenced_summary": {"target_words": 200, "counting_tolerance_words": 25, "fully_referenced": true, "broad_readership": true, "avoid_unless_essential": ["numbers", "abbreviations", "acronyms", "measurements"]},
+    "typical_layouts": [
+      {"print_pages": 6, "main_words": 2500, "display_items": 4},
+      {"print_pages": 8, "main_words": 4300, "display_items_min": 5, "display_items_max": 6}
+    ],
+    "main_references": {"guideline_maximum": 50, "methods_and_si_references_excluded_from_guideline": true},
+    "methods": {"typical_maximum_words": 3000, "concise_but_replication_complete": true, "figures_or_tables_permitted": false, "separate_data_availability_required": true, "separate_code_availability_required_when_custom_code_is_central": true},
+    "final_text_sequence": ["title", "authors", "affiliations_and_present_addresses", "referenced_summary_paragraph", "main_text", "main_references", "tables", "main_figure_legends", "methods", "data_availability", "code_availability", "methods_references", "acknowledgements", "funding_statement", "author_contributions", "competing_interests", "additional_information", "extended_data_figure_and_table_legends"]
+  },
+  "availability_and_ai": {
+    "data_availability": {"required": true, "repository_accessions_and_restrictions_when_applicable": true, "full_access_required_at_publication": true},
+    "code_availability": {"required_for_central_custom_code": true, "state_access_route_and_any_restrictions": true},
+    "ai_use": {"llm_authorship_permitted": false, "human_accountability_nontransferable": true, "disclose_material_llm_or_ai_use_in_methods_or_suitable_alternative": true, "do_not_fabricate_or_present_ai_generated_results_as_human_derived": true}
+  },
+  "initial_submission": {
+    "preferred_single_file": true,
+    "accepted_primary_formats": [".doc", ".docx", ".pdf"],
+    "maximum_primary_file_megabytes": 30,
+    "figures_with_legends_together": true,
+    "line_numbers": {"review_copy_required": true, "pdf_must_include": true, "word_submission_system_can_add": true},
+    "latex_before_acceptance": "submit PDF rather than source as the review file"
+  },
+  "main_figures": {
+    "widths_mm": [89, 183],
+    "maximum_height_mm": 170,
+    "color_space": "RGB",
+    "text": {"preferred_typefaces": ["Arial", "Helvetica"], "minimum_points": 5, "maximum_points": 7, "editable": true, "outline_text": false, "embed_fonts": true},
+    "accessibility": {"avoid_red_green_contrast": true, "avoid_rainbow_scale": true, "use_noncolor_cues_where_possible": true},
+    "artwork": {
+      "vector_editable_layers_preferred": true,
+      "preferred_final_formats": [".ai", ".eps", ".pdf"],
+      "acceptable_editable_final_formats": [".psd", ".ppt", ".svg", ".xlsx", ".ps"],
+      "initial_review_bitmap_formats": [".tif", ".tiff", ".png", ".jpg", ".jpeg"],
+      "initial_raster_minimum_dpi": 300,
+      "final_main_raster_policy": "Photographic raster content is acceptable; text, labels and line art must remain editable in the production artwork.",
+      "preferred_maximum_file_megabytes": 50
+    }
+  },
+  "legends": {"hard_maximum_words_exclusive": 300, "initial_submission_target_maximum_words_exclusive": 250, "begin_with_brief_figure_title": true, "describe_each_panel_and_symbols": true, "methods_details_permitted": false, "define_error_bars_statistics_and_exact_n_when_applicable": true, "final_legends_separate_from_figure_files": true},
+  "main_tables": {"each_on_separate_page": true, "orientation": "portrait and upright", "title": "short one-line title in bold", "small_as_clarity_allows": true, "define_symbols_and_abbreviations_below_table": true, "essential_descriptive_material_below_table": true, "double_spaced_text": true},
+  "extended_data": {
+    "maximum_total_display_items": 10,
+    "maximum_width_mm": 180,
+    "maximum_height_mm": 170,
+    "color_space": "RGB",
+    "maximum_dpi": 300,
+    "maximum_file_megabytes": 10,
+    "accepted_formats": [".jpg", ".jpeg", ".tif", ".tiff", ".eps"],
+    "figure_filename_pattern": "CorrespondingAuthorSurname_EDfigN.ext",
+    "table_filename_pattern": "CorrespondingAuthorSurname_EDtableN.ext",
+    "cite_each_item_in_main_text": true,
+    "legends_list_at_end_of_text_file": true,
+    "table_widths_mm": [89, 180],
+    "table_font": "Arial or Helvetica, 7 pt",
+    "one_display_item_per_page": true
+  },
+  "supplementary_information": {
+    "ordinary_figures_permitted": false,
+    "route_additional_figures_to": "Extended Data",
+    "flat_pdf_categories": ["Supplementary Methods", "Supplementary Tables", "Supplementary Discussion", "Supplementary Equations", "Supplementary Notes"],
+    "separate_file_categories": ["Supplementary Data", "Supplementary Videos", "Supplementary Audio", "Supplementary Video and Audio Legends"],
+    "tables_permitted_only_when_unsuitable_as_extended_data": true,
+    "separate_numbering_required": true,
+    "preferred_maximum_files": 10,
+    "per_pdf_or_audio_video_maximum_megabytes": 30,
+    "cumulative_maximum_megabytes": 150,
+    "si_guide_required_at_final_submission": true
+  },  "language_separation": {
+    "scan_only_explicit_submission_roots": true,
+    "repository_root_itself_permitted": false,
+    "forbidden_repository_prefixes": [".git", ".agents", ".codex", "configs", "docs/audits", "evidence_ledger", "reports", "scripts", "src", "tests"],
+    "scanned_plain_text_extensions": [".txt", ".csv", ".tsv"],
+    "portable_fail_closed_structured_text_extensions": [".tex", ".html", ".htm", ".md", ".rst", ".json", ".yaml", ".yml", ".xml"],
+    "main_file_policy": {"exact_names": ["main.txt", "main_manuscript.txt", "manuscript.txt", "article.txt", "main.docx", "main_manuscript.docx", "manuscript.docx", "article.docx"], "allowed_extensions": [".txt", ".docx"]},
+    "scanned_office_extensions": [".docx", ".xlsx", ".pptx"],
+    "portable_fail_closed_unscannable_extensions": [".ai", ".doc", ".eps", ".pdf", ".ps", ".rtf", ".svg", ".xls", ".ppt"],
+    "portable_raster_requires_independent_visual_review": [".jpg", ".jpeg", ".png", ".tif", ".tiff"],
+    "unicode_normalization": {"form": "NFKC", "remove_default_ignorable": true, "remove_soft_hyphen": true},
+    "office_package_policy": {"scan_all_xml_rels_and_vml": true, "aggregate_split_runs": true, "reject_encryption": true, "allowed_compression": ["stored", "deflated"], "reject_opaque_members": true, "ignored_standard_metadata_with_warning": ["docProps/thumbnail.jpeg"]},
+    "maximum_text_file_megabytes": 20,
+    "maximum_files_per_root": 5000,
+    "tool_role": "portable_preflight_only_not_final_package_validation",
+    "intended_scientific_scope": "urban road transportation networks only",
+    "professional_language_guidance": {
+      "enforcement": "human editorial review only; no crude allowlist",
+      "preferred_concepts": ["urban road traffic network", "traffic signal control", "resilience of urban traffic signal-control systems", "urban traffic-system simulation", "traffic-control resilience under extreme events", "physics-informed neural network"]
+    },
+    "allowed_contexts": ["ethics approval", "ethics approvals", "institutional review board approval", "municipal authority approval", "scientifically necessary critical thresholds", "traffic gridlock", "traffic phase P1", "scenario SV1", "Source Data schema"],
+    "forbidden_internal_language_rules": [
+      {"id": "VERSION_LANGUAGE", "pattern": "(?i)\\bversion(?:s|ed)?\\b|\\bv\\d+(?:\\.\\d+)+(?:[-_][A-Za-z0-9.]+)?|版本(?:号)?|第?\\d+(?:\\.\\d+)+版"},
+      {"id": "QUALIFICATION_STAGE", "pattern": "(?i)\\bqualification\\s+(?:stage|phase|tier)\\b|资格阶段"},
+      {"id": "LOCK_LANGUAGE", "pattern": "(?i)\\b(?:software|artifact|configuration|version|release)\\s+locks?\\b|\\blocks?\\s+(?:file|artifact|evidence|configuration|version)\\b|\\blocked\\s+(?:artifact|evidence|configuration|version)\\b|独立锁|软件锁|制品锁|锁定制品|加锁"},
+      {"id": "FINGERPRINT_LANGUAGE", "pattern": "(?i)\\bfingerprint(?:s|ed|ing)?\\b|指纹"},
+      {"id": "GATE_LANGUAGE", "pattern": "(?i)\\b(?:release|version|qualification|approval)\\s+gates?\\b|版本门|发布门|资格门"},
+      {"id": "PIPELINE_LANGUAGE", "pattern": "(?i)\\b(?:pipeline|pipelines)\\b|流水线|执行管线"},
+      {"id": "APPROVAL_LANGUAGE", "pattern": "(?i)\\bapproval\\s+(?:record|status|workflow|log|certificate)s?\\b|\\bapproved\\s+(?:gate|release|version)\\b|审批(?:记录|流程|状态)"},
+      {"id": "CERTIFICATE_LANGUAGE", "pattern": "(?i)\\b(?:certificate|certificates|certification)\\b|证书(?:记录)?"},
+      {"id": "AUDIT_LANGUAGE", "pattern": "(?i)\\b(?:audit|audits|audited|auditable|red[- ]?team)\\b|审计|红队"},
+      {"id": "LEDGER_LANGUAGE", "pattern": "(?i)\\b(?:ledger|ledgers)\\b|台账"},
+      {"id": "MANIFEST_LANGUAGE", "pattern": "(?i)\\b(?:manifest|manifests)\\b|清单记录"},
+      {"id": "INTERNAL_STATUS_TOKEN", "pattern": "\\b(?:PASS|HOLD|NOT_RUN|DRAFT_NOT_RUN|NOT_IMPLEMENTED(?:_FAIL_CLOSED)?|FAIL_CLOSED)\\b"},
+      {"id": "INTERNAL_PRIORITY_TOKEN", "pattern": "(?i)\\bpriority\\s+P[01]\\b|优先级\\s*P[01]"},
+      {"id": "INTERNAL_SERVER_VALIDATION_ID", "pattern": "(?i)\\bDB-SV[-_]?\\d+\\b|\\bserver[- ]validation(?:\\s+ID)?\\s+SV[-_]?\\d+\\b|服务器验证\\s*SV[-_]?\\d+"},
+      {"id": "INTERNAL_GATE_ID", "pattern": "(?i)\\bGate\\s+G\\d+\\b|\\bGP\\d+\\b"},
+      {"id": "SCHEMA_JARGON", "pattern": "(?i)\\b(?:internal|config(?:uration)?|execution|governance|validator)\\s+schemas?\\b|\\bschemas?\\s+(?:version|ID)\\b|内部模式|配置模式|执行模式"},
+      {"id": "INTERNAL_PATH", "pattern": "(?i)(?:(?<![A-Za-z0-9+.-])[A-Za-z]:[\\\\/]|(?<![A-Za-z0-9_])(?:configs|scripts|src|tests|docs|evidence_ledger|reports)[\\\\/]|(?<![A-Za-z0-9:/])/(?!/)[^\\s<>\\\"']+|(?<![A-Za-z0-9:])(?:\\\\{2}|//)[^\\\\/\\s]+[\\\\/][^\\\\/\\s]+(?:[\\\\/][^\\s]*)?|\\$(?:\\{[A-Za-z_][A-Za-z0-9_]*\\}|[A-Za-z_][A-Za-z0-9_]*)[\\\\/]|%[A-Za-z_][A-Za-z0-9_]*%[\\\\/]|~[\\\\/]|(?<![A-Za-z0-9_])\\.\\.?[\\\\/])", "exception_pattern": "(?i)\\bhttps?://[^\\s<>\\\"']+|\\bdoi:\\s*[^\\s]+|\\b10\\.\\d{4,9}/[^\\s]+"},
+      {"id": "HASH_JARGON", "pattern": "(?i)\\b(?:sha-?256|checksum|hash(?:es|ed|ing)?|digest)\\b|校验和|哈希"},
+      {"id": "HEX_DIGEST", "pattern": "(?i)(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])"},
+      {"id": "INTERNAL_STATUS_LANGUAGE", "pattern": "(?i)\\b(?:execution|qualification|approval|readiness|gate|release)\\s+status\\b"}
+    ]
+  }
+}

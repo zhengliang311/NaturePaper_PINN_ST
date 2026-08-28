@@ -1,0 +1,1589 @@
+schema_version: "0.4.0"
+document_id: "T2-SUMO-STRUCTURAL-CONTRACT-v0.4.0"
+decision_date: "2026-08-27"
+status: "DEVELOPMENT_FROZEN_BEFORE_EXECUTION"
+scientific_role: "DEVELOPMENT_ONLY_STRUCTURAL_FALSIFICATION"
+gate_decision: "NOT_ASSESSED"
+
+domain_scope:
+  network_meaning: "road_transportation_network_only"
+  included: "road_links_lanes_movements_vehicles_signals_and_local_supply_loss"
+  excluded: [computer_networks, cyber_attacks, vulnerability_exploitation, penetration_testing]
+
+claim_boundary:
+  permitted:
+    - "deterministic SUMO structure and bookkeeping verification on an original toy network"
+    - "development-only comparison of frozen B0, B1, and B2 traffic-behaviour semantics"
+  prohibited:
+    - "empirical cascade existence"
+    - "causal intervention benefit"
+    - "city-scale external validity"
+    - "G3 or GP2 passage"
+    - "Nature or Nature-subjournal readiness"
+
+freeze_governance:
+  mechanism: "version_control_development_freeze"
+  external_preregistration: false
+  result_values_recorded_in_contract: false
+  post_execution_change_requires_new_document_version: true
+  retain_null_reverse_failed_and_error_runs: true
+
+environment_contract:
+  local_development_probe:
+    observed_on: "2026-08-27"
+    operating_system_scope: "current_Windows_development_host_only"
+    sumo_cli_version: "1.25.0"
+    netconvert_cli_version: "1.25.0"
+    duarouter_cli_version: "1.25.0"
+    python_traci_import: "PASS"
+    python_sumolib_import: "PASS"
+    license_spdx: "EPL-2.0 OR GPL-2.0-or-later"
+    role: "availability_observation_not_campaign_environment_freeze"
+  remote_execution_environment:
+    status: "NOT_PROBED"
+    scientific_execution_ready: false
+    required_binaries: [sumo, netconvert, duarouter]
+    required_python_modules: [traci, sumolib]
+    exact_version: null
+    required_before_execution:
+      - "record verbatim version outputs without credentials"
+      - "verify all three executables report one semantic version"
+      - "freeze executable and Python-environment hashes in the run manifest"
+      - "run the SUMO-1.25.0 compatibility micro-suite if the remote version differs"
+    version_rule: >-
+      Freeze one remote version before any smoke run. SUMO 1.25.0 is the local
+      compatibility reference, not proof that a server has that version.
+  runtime_option_lock:
+    status: "FROZEN_NOT_RUN"
+    source_of_truth: "ordered_command_line_arguments"
+    listed_option_override_forbidden: true
+    ordered_options:
+      - order: 1
+        option_name: "route-steps"
+        cli_flag: "--route-steps"
+        raw_argument: "0"
+        normalized_type: integer
+        normalized_value: 0
+      - order: 2
+        option_name: "ignore-route-errors"
+        cli_flag: "--ignore-route-errors"
+        raw_argument: "false"
+        normalized_type: boolean
+        normalized_value: false
+      - order: 3
+        option_name: "no-internal-links"
+        cli_flag: "--no-internal-links"
+        raw_argument: "false"
+        normalized_type: boolean
+        normalized_value: false
+      - order: 4
+        option_name: "time-to-teleport"
+        cli_flag: "--time-to-teleport"
+        raw_argument: "-1"
+        normalized_type: integer
+        normalized_value: -1
+      - order: 5
+        option_name: "collision.action"
+        cli_flag: "--collision.action"
+        raw_argument: "warn"
+        normalized_type: string
+        normalized_value: "warn"
+      - order: 6
+        option_name: "collision.check-junctions"
+        cli_flag: "--collision.check-junctions"
+        raw_argument: "true"
+        normalized_type: boolean
+        normalized_value: true
+      - order: 7
+        option_name: "collision.mingap-factor"
+        cli_flag: "--collision.mingap-factor"
+        raw_argument: "1.0"
+        normalized_type: float
+        normalized_value: 1.0
+      - order: 8
+        option_name: "emergencydecel.warning-threshold"
+        cli_flag: "--emergencydecel.warning-threshold"
+        raw_argument: "1"
+        normalized_type: float
+        normalized_value: 1.0
+      - order: 9
+        option_name: "scale"
+        cli_flag: "--scale"
+        raw_argument: "1"
+        normalized_type: float
+        normalized_value: 1.0
+    ordered_argument_list_must_match_exactly: true
+    option_lock_sha256_required: true
+    startup_readback:
+      required: true
+      traci_method: "traci.simulation.getOption"
+      timing: "after_TraCI_connect_before_first_simulationStep"
+      option_names_in_frozen_order:
+        - "route-steps"
+        - "ignore-route-errors"
+        - "no-internal-links"
+        - "time-to-teleport"
+        - "collision.action"
+        - "collision.check-junctions"
+        - "collision.mingap-factor"
+        - "emergencydecel.warning-threshold"
+        - "scale"
+      record_fields:
+        - ordered_index
+        - option_name
+        - cli_flag
+        - raw_argument
+        - raw_readback
+        - normalized_type
+        - normalized_argument
+        - normalized_readback
+        - exact_normalized_match
+      raw_and_normalized_values_required: true
+      boolean_normalization: "casefold_true_false_then_parse"
+      numeric_normalization: "finite_decimal_then_declared_type"
+      string_normalization: "identity"
+      mismatch_action: "RUN_HARD_FAILURE_BEFORE_FIRST_SIMULATION_STEP"
+  campaign_status: "NOT_RUN"
+asset_isolation:
+  original_toy_only: true
+  nature_signalcontrol_current_decision: "NO_IMPORT"
+  sealed_candidates_no_access: [NSC-NET-LIS, NSC-NET-RIO]
+  permanently_development_only_after_clearance:
+    - NSC-NET-BERLIN
+    - NSC-NET-LUST
+    - NSC-NET-DUBLIN
+    - NSC-NET-NAGOYA
+    - NSC-NET-INTAS
+  development_assets_current_decision: "NO_IMPORT_UNTIL_LICENSE_AND_IMPORT_GATES_PASS"
+  legacy_result_numeric_access: "FORBIDDEN"
+  legacy_code_or_output_as_oracle: false
+
+simulation_clock:
+  unit: "physical_seconds"
+  begin_seconds: 0
+  end_seconds: 4500
+  duration_minutes: 75
+  step_length_seconds: 0.5
+  output_interval_seconds: 5
+  all_event_and_signal_times_must_be_step_multiples: true
+  time_intervals: "left_closed_right_open"
+  demand_release_window_seconds: [300, 3300]
+  event_onset_seconds: 1500
+  impairment_end_seconds: 2400
+  recovery_end_seconds: 3000
+  final_clearance_window_seconds: [3300, 4500]
+
+original_network:
+  topology_id: "ORIGINAL_TWO_CORRIDOR_2x3_GRID-v1"
+  provenance: "authored_in_this_project_without_external_network_bytes"
+  coordinate_unit: "metres"
+  nodes:
+    - {node_id: U0, x: 0, y: 300, type: priority}
+    - {node_id: U1, x: 500, y: 300, type: traffic_light}
+    - {node_id: U2, x: 1000, y: 300, type: traffic_light}
+    - {node_id: U3, x: 1500, y: 300, type: priority}
+    - {node_id: L0, x: 0, y: 0, type: priority}
+    - {node_id: L1, x: 500, y: 0, type: traffic_light}
+    - {node_id: L2, x: 1000, y: 0, type: traffic_light}
+    - {node_id: L3, x: 1500, y: 0, type: priority}
+  edge_defaults:
+    speed_metres_per_second: 13.89
+    vehicle_classes: [passenger]
+  edges:
+    - {edge_id: u_w, from: U0, to: U1, length_metres: 500, lanes: 2}
+    - {edge_id: u_c, from: U1, to: U2, length_metres: 500, lanes: 2}
+    - {edge_id: u_e, from: U2, to: U3, length_metres: 500, lanes: 1}
+    - {edge_id: l_w, from: L0, to: L1, length_metres: 500, lanes: 2}
+    - {edge_id: l_c, from: L1, to: L2, length_metres: 500, lanes: 2}
+    - {edge_id: l_e, from: L2, to: L3, length_metres: 500, lanes: 1}
+    - {edge_id: x1_down, from: U1, to: L1, length_metres: 300, lanes: 1}
+    - {edge_id: x1_up, from: L1, to: U1, length_metres: 300, lanes: 1}
+    - {edge_id: x2_down, from: U2, to: L2, length_metres: 300, lanes: 1}
+    - {edge_id: x2_up, from: L2, to: U2, length_metres: 300, lanes: 1}
+  topology_properties:
+    parallel_corridors: [[u_w, u_c, u_e], [l_w, l_c, l_e]]
+    diversion_connectors: [x1_down, x1_up, x2_down, x2_up]
+    explicit_external_source_edges: [u_w, l_w]
+    explicit_external_sink_edges: [u_e, l_e]
+    loop_free_vehicle_routes_required: true
+    repeated_node_or_edge_in_one_route: "FORBIDDEN"
+
+lane_movement_binding:
+  lane_id_rule: "SUMO_edge_id_plus_underscore_plus_zero_based_lane_index"
+  netconvert_implicit_connection_inference: "FORBIDDEN"
+  exact_connection_file_required: true
+  movement_records:
+    - {movement_id: U1_ST, tls_id: U1, from_lane: u_w_1, to_lane: u_c_1}
+    - {movement_id: U1_DIV, tls_id: U1, from_lane: u_w_0, to_lane: x1_down_0}
+    - {movement_id: U1_MERGE, tls_id: U1, from_lane: x1_up_0, to_lane: u_c_0}
+    - {movement_id: L1_ST, tls_id: L1, from_lane: l_w_0, to_lane: l_c_0}
+    - {movement_id: L1_DIV, tls_id: L1, from_lane: l_w_1, to_lane: x1_up_0}
+    - {movement_id: L1_MERGE, tls_id: L1, from_lane: x1_down_0, to_lane: l_c_1}
+    - {movement_id: U2_ST, tls_id: U2, from_lane: u_c_1, to_lane: u_e_0}
+    - {movement_id: U2_DIV, tls_id: U2, from_lane: u_c_0, to_lane: x2_down_0}
+    - {movement_id: U2_MERGE, tls_id: U2, from_lane: x2_up_0, to_lane: u_e_0}
+    - {movement_id: L2_ST, tls_id: L2, from_lane: l_c_0, to_lane: l_e_0}
+    - {movement_id: L2_DIV, tls_id: L2, from_lane: l_c_1, to_lane: x2_up_0}
+    - {movement_id: L2_MERGE, tls_id: L2, from_lane: x2_down_0, to_lane: l_e_0}
+  required_checks:
+    - "movement_id is unique and binds one exact from-lane/to-lane pair"
+    - "every route transition resolves to exactly one declared connection"
+    - "every TLS linkIndex resolves back to exactly one movement_id"
+    - "no undeclared positive-flow movement exists"
+
+tls_contract:
+  controlled_nodes: [U1, L1, U2, L2]
+  cycle_seconds: 60
+  plans:
+    - plan_id: OFFSET_0
+      offsets_seconds: {U1: 0, L1: 0, U2: 0, L2: 0}
+    - plan_id: OFFSET_STAGGERED
+      offsets_seconds: {U1: 0, L1: 15, U2: 30, L2: 45}
+  phase_sequence:
+    - {phase_role: CORRIDOR_GREEN, duration_seconds: 28, state_role: green}
+    - {phase_role: CORRIDOR_YELLOW, duration_seconds: 3, state_role: yellow}
+    - {phase_role: ALL_RED_1, duration_seconds: 2, state_role: all_red}
+    - {phase_role: CONNECTOR_GREEN, duration_seconds: 22, state_role: green}
+    - {phase_role: CONNECTOR_YELLOW, duration_seconds: 3, state_role: yellow}
+    - {phase_role: ALL_RED_2, duration_seconds: 2, state_role: all_red}
+  lost_time_definition: "sum_of_all_yellow_and_all_red_seconds_per_cycle"
+  lost_time_seconds_per_cycle: 10
+  all_red_positive_movement_count: 0
+  yellow_entry_rule: "no newly green movement after yellow begins"
+  exact_state_vector_bound_after_netconvert: true
+  conflict_matrix_required_before_smoke: true
+  unsafe_simultaneous_green_events_max: 0
+
+event_contract:
+  event_edge: u_c
+  event_information_available_delay_seconds: 60
+  severity_profiles:
+    - severity_id: PARTIAL_ONE_OF_TWO_LANES
+      impaired_lanes: [u_c_1]
+      unimpaired_lanes: [u_c_0]
+      entry_movements_into_impaired_lanes: [U1_ST]
+      exit_movements_from_impaired_lanes: [U2_ST]
+      unimpaired_movement_chain: [U1_MERGE, U2_DIV]
+      semantics: "registered_straight_movement_chain_closure_not_half_edge_capacity"
+      calibrated_capacity_loss_fraction: null
+    - severity_id: FULL_TWO_OF_TWO_LANES
+      impaired_lanes: [u_c_0, u_c_1]
+      unimpaired_lanes: []
+      entry_movements_into_impaired_lanes: [U1_MERGE, U1_ST]
+      exit_movements_from_impaired_lanes: [U2_DIV, U2_ST]
+      semantics: "all_registered_passenger_movement_chains_on_u_c_closed"
+      calibrated_capacity_loss_fraction: null
+  closure_semantics:
+    adapter_name: "TRACI_PERMISSION_SPEED_EXPOSURE"
+    adapter_version: "1.0.0"
+    adapter_id: "TRACI_PERMISSION_SPEED_EXPOSURE-v1.0.0"
+    reference_sumo_semantics: "1.25.0"
+    closure_vehicle_class: passenger
+    incident_is_vehicle_source_or_sink: false
+    allowed_mutators:
+      - "traci.lane.setDisallowed"
+      - "traci.lane.setAllowed"
+      - "traci.lane.setMaxSpeed"
+      - "traci.vehicle.updateBestLanes"
+    forbidden_mutators:
+      - "traci.vehicle.remove"
+      - "traci.vehicle.moveTo"
+      - "traci.vehicle.moveToXY"
+      - "traci.vehicle.setVehicleClass"
+      - "traci.vehicle.setSpeed"
+      - "traci.vehicle.setRoute"
+      - "traci.vehicle.rerouteTraveltime"
+      - "traci.vehicle.rerouteEffort"
+    baseline_capture:
+      time_seconds: 0
+      timing: >-
+        after_runtime_option_readback_before_plan_template_and_first_simulationStep
+      startup_preconditions:
+        runtime_option_lock_verified: true
+        runtime_option_readback_verified_and_flushed: true
+      lane_ids: [u_c_0, u_c_1]
+      lane_fields:
+        - allowed_classes
+        - disallowed_classes
+        - max_speed_mps
+        - max_speed_ieee754_hex
+      empty_allowed_classes_means: "all_vehicle_classes"
+      passenger_must_be_allowed: true
+      canonical_class_order: "sorted_unique"
+      baseline_state_binding:
+        schema_version: "2.0.0"
+        digest_field: "baseline_state_sha256"
+        digest_algorithm: "SHA-256"
+        canonical_serialization: "UTF-8_LF_canonical_JSON_sorted_object_keys"
+        mapping_schema_version: "T2-MAPPING-BINDING-v1.0.0"
+        mapping_normalization: >-
+          exact_UTF-8_identifiers_sorted_records_no_path_aliases_and_integer_link_indices
+        preimage_required_material_in_order:
+          - baseline_state_binding_schema_version
+          - mapping_schema_version
+          - mapping_normalization
+          - compiled_network_sha256
+          - verified_full_12_movement_via_records
+          - derived_via_to_affected_lane_pairs
+          - road_lane_model_to_sumo_mapping_records
+          - event_lane_baseline_records
+        compiled_network_sha256_required: true
+        verified_full_movement_via_mapping:
+          exact_record_count: 12
+          validation_status_required: "PASS"
+          sort_key: [movement_id]
+          required_fields:
+            - movement_id
+            - tls_id
+            - from_lane_id
+            - to_lane_id
+            - exact_via_lane_id
+            - tls_link_index
+          complete_records_embedded_in_preimage: true
+          record_hashes_without_records_are_insufficient: true
+        derived_via_to_affected_lane_pairs:
+          derived_only_from_verified_movement_via_records: true
+          sort_key: [severity_id, exact_via_lane_id, affected_lane_id]
+          required_fields:
+            - severity_id
+            - entry_movement_id
+            - exact_via_lane_id
+            - affected_lane_id
+          complete_records_embedded_in_preimage: true
+          missing_duplicate_or_ambiguous_pair_action: "HARD_FAILURE_BEFORE_TEMPLATE"
+        road_lane_model_to_sumo_mapping:
+          mapping_domains: [road, lane, movement, tls]
+          sort_key: [mapping_domain, model_identifier]
+          required_fields:
+            - mapping_domain
+            - model_identifier
+            - sumo_identifier
+          complete_records_embedded_in_preimage: true
+          all_references_must_resolve_in_compiled_network: true
+        event_lane_baseline_records:
+          sort_key: [lane_id]
+          exact_lane_ids: [u_c_0, u_c_1]
+          required_fields:
+            - allowed_classes
+            - disallowed_classes
+            - max_speed_mps
+            - max_speed_ieee754_hex
+          complete_records_embedded_in_preimage: true
+        mapping_bundle_digest_field: "mapping_bundle_sha256"
+        mapping_bundle_digest_excludes_event_lane_baseline_records: true
+        preimage_and_digest_must_be_retained: true
+    adapter_plan_binding:
+      status: "FROZEN_NOT_RUN"
+      plan_template_schema: "2.0.0"
+      execution_trace_schema: "1.0.0"
+      startup_order_before_first_simulationStep:
+        - "verify_ordered_runtime_option_lock"
+        - "capture_flush_and_verify_runtime_option_readback"
+        - "capture_and_verify_baseline_state_binding"
+        - "materialize_and_hash_static_plan_template"
+        - "write_and_flush_launch_manifest"
+      plan_template:
+        role: "static_pre_step_executable_template"
+        freeze_timing: >-
+          after_verified_baseline_binding_before_launch_manifest_and_first_simulationStep
+        canonical_serialization: "UTF-8_LF_canonical_JSON_sorted_object_keys"
+        digest_field: "adapter_plan_template_sha256"
+        digest_algorithm: "SHA-256"
+        digest_field_excluded_from_hashed_payload: true
+        bound_material_in_order:
+          - plan_template_schema
+          - execution_trace_schema
+          - adapter_name
+          - adapter_version
+          - contract_sha256
+          - runtime_option_lock_sha256
+          - runtime_option_readback_sha256
+          - prelaunch_traci_trace_head_sha256
+          - baseline_state_sha256
+          - mapping_bundle_sha256
+          - arm_id
+          - severity_id
+          - fixed_event_lane_ids
+          - fixed_impaired_lane_ids
+          - ordered_static_operation_rows
+          - runtime_selector_declarations
+          - expected_lane_states_sha256
+        concrete_runtime_content_forbidden:
+          - concrete_vehicle_ids
+          - selector_membership
+          - runtime_observed_values
+          - TraCI_return_values
+          - event_outcomes
+          - terminal_outcomes
+        digest_references_to_pre_step_artifacts_allowed: true
+        fixed_lane_operation_materialization:
+          event_lane_ids: [u_c_0, u_c_1]
+          one_row_per_concrete_lane_and_TraCI_method: true
+          lane_id_must_be_concrete_in_each_lane_row: true
+          runtime_lane_expansion_forbidden: true
+          event_setter_lanes_derive_from_frozen_severity: true
+          all_six_boundary_getters_expand_both_event_lanes: true
+          terminal_4500_template_required: true
+        operation_row_sort_key:
+          - boundary_time_seconds
+          - operation_index
+          - lane_id
+          - traci_method
+        absent_lane_id_sort_value: ""
+        operation_row_required_fields:
+          - template_operation_id
+          - boundary_time_seconds
+          - operation_index
+          - arm_scope
+          - operation_kind
+          - traci_method
+          - argument_source
+          - expected_readback_source
+        operation_row_conditionally_allowed_fields:
+          lane_id: "required_for_lane_call_otherwise_absent"
+          selector_id: "required_for_FOREACH_template_otherwise_absent"
+        operation_row_forbidden_fields:
+          - vehicle_id
+          - concrete_selector_members
+          - observed_value
+          - runtime_exception
+        all_static_setter_getter_and_terminal_rows_must_be_listed: true
+        outcome_values_forbidden_from_template: true
+        template_immutable_after_launch_manifest_flush: true
+      runtime_selector_templates:
+        FOREACH_ACTIVE_PASSENGER_SORTED:
+          boundaries_seconds: [1500, 2400]
+          role: "dynamic_FOREACH_vehicle_update_template"
+          id_source_call: "traci.vehicle.getIDList"
+          per_vehicle_type_call: "traci.vehicle.getTypeID"
+          per_unique_type_class_call: "traci.vehicletype.getVehicleClass"
+          type_id_iteration: "sorted_unique"
+          vehicle_id_iteration: "sorted_unique"
+          class_match: "exact_string_passenger"
+          forbidden_api_assumption: "traci.vehicle.getVehicleClass"
+          concrete_ids_forbidden_in_plan_template: true
+          runtime_snapshot_append_and_flush_before_FOREACH_calls: true
+          exactly_one_updateBestLanes_call_per_snapshot_member: true
+        GRANDFATHER_ONSET_RUNTIME_SNAPSHOT:
+          boundary_time_seconds: 1500
+          role: "runtime_snapshot_not_static_plan_membership"
+          reuses_exact_passenger_class_resolution: true
+          per_passenger_lane_call: "traci.vehicle.getLaneID"
+          lane_match_authority:
+            - frozen_impaired_lane_ids
+            - frozen_exact_via_to_affected_lane_pairs
+          concrete_ids_forbidden_in_plan_template: true
+          concrete_ids_recorded_in_execution_trace_hash_chain: true
+          capture_before_any_event_setter: true
+          receipt_required_fields:
+            - normalized_time_ms
+            - severity_id
+            - mapping_bundle_sha256
+            - baseline_state_sha256
+            - adapter_plan_template_sha256
+            - active_passenger_selector_snapshot_sha256
+            - grandfather_snapshot_sha256
+          receipt_exact_matches_required:
+            normalized_time_ms: 1500000
+            severity_id: "frozen_run_severity_id"
+            mapping_bundle_sha256: "frozen_baseline_mapping_bundle_sha256"
+            baseline_state_sha256: "frozen_baseline_state_sha256"
+            adapter_plan_template_sha256: "frozen_plan_template_sha256"
+          receipt_append_and_flush_before_any_event_setter: true
+          mismatch_or_flush_failure_action: "RUN_HARD_FAILURE_BEFORE_SETTER"
+      execution_trace:
+        role: "runtime_dynamic_evidence_and_call_ledger"
+        canonical_format: "UTF-8_LF_canonical_JSONL"
+        hash_chain_algorithm: "SHA-256"
+        genesis_predecessor: "adapter_plan_template_sha256"
+        required_record_fields:
+          - execution_trace_schema
+          - trace_sequence
+          - previous_record_sha256
+          - record_type
+          - normalized_time_ms
+          - template_operation_id
+          - canonical_payload_json
+          - record_sha256
+        concrete_selector_vehicle_ids_location: "execution_trace_hash_chain_only"
+        dynamic_observations_location: "execution_trace_hash_chain_only"
+        append_only_after_launch: true
+        plan_template_mutation_from_runtime_trace: "FORBIDDEN"
+        final_chain_head_field: "adapter_execution_trace_head_sha256"
+        final_record_count_field: "adapter_execution_trace_record_count"
+    close_permission_call: "setDisallowed"
+    close_permission_argument: >-
+      sorted_unique(baseline_disallowed_classes union [passenger])
+    restore_permission_call: "setAllowed"
+    restore_permission_argument: "exact_captured_baseline_allowed_classes"
+    unaffected_lane_setter_calls_allowed: false
+    permission_changes_are_logically_atomic_without_simulationStep: true
+    preexisting_vehicle_handling: "native_clearance_without_individual_vehicle_mutation"
+    via_lane_classification:
+      authority: "exact_netconvert_connection_via_attribute_values"
+      frozen_mapping_required_after_netconvert: true
+      exact_via_lane_id_match_required: true
+      exact_via_lane_ids_by_impaired_lane_required: true
+      colon_prefix_heuristic_forbidden: true
+      prefix_substring_or_regex_heuristic_forbidden: true
+      missing_duplicate_or_ambiguous_mapping_action: "HARD_FAILURE_BEFORE_SMOKE"
+      mapping_sha256_bound_into_baseline_state_sha256: true
+    incumbent_ids_at_onset: "passenger_ids_on_impaired_lanes_at_1500_seconds"
+    committed_incumbent_ids_at_onset: >-
+      passenger_ids_on_exact_frozen_connection_via_lanes_mapped_to_impaired_lanes
+    grandfathered_ids: "incumbent_ids_union_committed_incumbent_ids"
+    grandfather_authorization:
+      evaluation_time_seconds: 1500
+      id_set_is_evidence_not_permanent_permission: true
+      affected_lane_incumbent_rule: >-
+        may_remain_only_until_its_first_exit_from_the_affected_lane
+      exact_via_lane_incumbent_rule: >-
+        may_enter_its_exact_mapped_affected_lane_once_and_then_exit
+      authorization_expires_on_first_exit_from_affected_lane: true
+      exact_via_authorization_expires_if_next_lane_is_not_exact_mapped_target: true
+      grandfather_id_alone_never_authorizes_reentry: true
+      reentry_after_first_affected_lane_exit_before_2400_forbidden: true
+      state_machine:
+        onset_states:
+          - "ON_AFFECTED_AT_ONSET"
+          - "ON_EXACT_VIA_AT_ONSET"
+        transient_state: "ON_AFFECTED_UNTIL_FIRST_EXIT"
+        absorbing_state: "AUTHORIZATION_EXPIRED"
+      state_transition_trace_required: true
+    internal_links_enabled: true
+    incoming_internal_lane_mapping_frozen_after_netconvert: true
+    closure_entry_rule: >-
+      only_grandfathered_ids_with_unexpired_authorization_may_newly_appear_on_an
+      impaired_lane_during_1500_to_2400
+    congested_nonclearance_is_retained_outcome_not_hidden_repair: true
+    hidden_vaporization_or_removal: "FORBIDDEN"
+    lane_speed_multiplier_is_capacity_multiplier: false
+    capacity_restoration_fraction: null
+    route_steps_seconds: 0
+    all_routes_loaded_before_first_step: true
+    ignore_route_errors: false
+    adapter_may_change_vehicle_route: false
+    transient_permission_routing_mode_assumed_to_fix_traci_closure: false
+  transition_execution:
+    boundary_clock:
+      ordered_boundary_seconds: [1500, 2400, 2550, 2700, 3000, 4500]
+      authoritative_time_call: "traci.simulation.getTime"
+      normalized_comparison_unit: "integer_milliseconds"
+      required_normalized_times_ms:
+        - 1500000
+        - 2400000
+        - 2550000
+        - 2700000
+        - 3000000
+        - 4500000
+      exact_equality_required: true
+      time_readback_is_first_boundary_TraCI_transaction: true
+      boundary_order_must_match_frozen_order: true
+      exact_boundary_execution_count_per_arm: 1
+      skipped_duplicate_or_out_of_order_boundary_action: "RUN_HARD_FAILURE"
+      no_argument_simulationStep_required: true
+      simulationStep_between_boundary_operations: false
+      simulationStep_after_terminal_4500_allowed: false
+    traci_call_transaction:
+      applies_to_every_TraCI_call_including_simulationStep: true
+      trace_segment_rule:
+        before_plan_template: "prelaunch_traci_trace_jsonl"
+        after_launch_manifest: "adapter_execution_trace_jsonl"
+      ordered_actions:
+        - "append_and_flush_CALL_INTENT_to_execution_trace"
+        - "invoke_exactly_one_TraCI_call"
+        - "append_and_flush_CALL_RECEIPT_to_execution_trace"
+      intent_required_fields:
+        - template_operation_id
+        - normalized_time_ms
+        - fully_resolved_method
+        - canonical_resolved_arguments
+      receipt_required_fields:
+        - linked_intent_record_sha256
+        - call_status
+        - raw_return_or_null
+        - exception_type_or_null
+        - exception_message_or_null
+      call_status_values: [SUCCEEDED, RAISED]
+      call_without_flushed_intent: "FORBIDDEN"
+      duplicate_call_for_one_intent: "FORBIDDEN"
+      missing_receipt_after_return_or_exception: "RUN_HARD_FAILURE"
+      automatic_call_retry: "FORBIDDEN"
+    setter_boundary_authority:
+      setDisallowed_seconds: [1500]
+      setAllowed_seconds: [2400]
+      setMaxSpeed_seconds: [2400, 2550, 2700, 3000]
+      updateBestLanes_seconds: [1500, 2400]
+      only_recovery_permission_and_update_boundary_seconds: 2400
+    runtime_selector_execution:
+      active_passenger_resolution_calls_in_order:
+        - "traci.vehicle.getIDList"
+        - "traci.vehicle.getTypeID_for_each_sorted_vehicle_id"
+        - "traci.vehicletype.getVehicleClass_for_each_sorted_unique_type_id"
+      exact_passenger_rule: "resolved_vehicle_type_class_equals_passenger"
+      nonexistent_vehicle_getVehicleClass_assumption_forbidden: true
+      all_resolution_calls_use_intent_call_receipt: true
+      selector_snapshot_record_fields:
+        - selector_id
+        - normalized_time_ms
+        - ordered_vehicle_ids
+        - ordered_vehicle_id_to_type_id
+        - ordered_type_id_to_vehicle_class
+        - exact_passenger_vehicle_ids
+        - selector_snapshot_sha256
+      concrete_selector_ids_forbidden_outside_execution_trace_adapter_records: true
+      selector_snapshot_must_flush_before_first_FOREACH_call: true
+      FOREACH_iteration: "sorted_exact_passenger_vehicle_ids"
+      selector_snapshot_reuse_after_simulationStep: "FORBIDDEN"
+    onset_runtime_capture:
+      boundary_time_seconds: 1500
+      required_before_any_event_setter: true
+      base_selector_id: "FOREACH_ACTIVE_PASSENGER_SORTED_AT_1500"
+      additional_call: "traci.vehicle.getLaneID_for_each_exact_passenger_vehicle_id"
+      classification_sets:
+        - passenger_ids_on_frozen_impaired_lanes
+        - passenger_ids_on_frozen_exact_via_lanes
+      grandfather_set: "sorted_union_of_the_two_classification_sets"
+      exact_via_mapping_only: true
+      colon_prefix_substring_and_regex_matching: "FORBIDDEN"
+      snapshot_and_onset_receipt_use_execution_trace_hash_chain: true
+      onset_receipt_required_matches:
+        normalized_time_ms: 1500000
+        severity_id: "frozen_run_severity_id"
+        mapping_bundle_sha256: "frozen_baseline_mapping_bundle_sha256"
+        baseline_state_sha256: "frozen_baseline_state_sha256"
+        adapter_plan_template_sha256: "frozen_plan_template_sha256"
+      onset_receipt_must_bind:
+        - active_passenger_selector_snapshot_sha256
+        - grandfather_snapshot_sha256
+      onset_receipt_append_and_flush_before_first_setter: true
+      mismatch_or_flush_failure_action: "RUN_HARD_FAILURE_BEFORE_SETTER"
+    dual_event_lane_raw_snapshot:
+      fixed_lane_ids: [u_c_0, u_c_1]
+      lane_order: "sorted_lane_id"
+      getter_calls_per_lane_in_order:
+        - "traci.lane.getAllowed"
+        - "traci.lane.getDisallowed"
+        - "traci.lane.getMaxSpeed"
+      record_raw_return_before_normalization: true
+      max_speed_ieee754_hex_derived_and_recorded: true
+      all_getters_use_intent_call_receipt: true
+    event_arm_boundary_templates:
+      - boundary_seconds: 1500
+        transition_role: "INCIDENT_ONSET"
+        ordered_operations:
+          - "exact_time_readback"
+          - "runtime_grandfather_and_active_passenger_snapshot"
+          - "validate_append_and_flush_onset_receipt"
+          - "setDisallowed_each_fixed_impaired_lane"
+          - "dual_event_lane_raw_snapshot"
+          - "FOREACH_active_passenger_updateBestLanes"
+        lane_setter_method: "traci.lane.setDisallowed"
+        lane_setter_argument_source: "baseline_disallowed_union_passenger"
+        FOREACH_selector_id: "FOREACH_ACTIVE_PASSENGER_SORTED_AT_1500"
+      - boundary_seconds: 2400
+        transition_role: "RECOVERY_E25"
+        ordered_operations:
+          - "exact_time_readback"
+          - "setMaxSpeed_each_fixed_impaired_lane_to_E25"
+          - "setAllowed_each_fixed_impaired_lane_to_exact_baseline"
+          - "dual_event_lane_raw_snapshot"
+          - "capture_append_and_flush_active_passenger_selector_snapshot"
+          - "FOREACH_active_passenger_updateBestLanes"
+        lane_setter_methods:
+          - "traci.lane.setMaxSpeed"
+          - "traci.lane.setAllowed"
+        FOREACH_selector_id: "FOREACH_ACTIVE_PASSENGER_SORTED_AT_2400"
+      - boundary_seconds: 2550
+        transition_role: "RECOVERY_E50"
+        ordered_operations:
+          - "exact_time_readback"
+          - "setMaxSpeed_each_fixed_impaired_lane_to_E50"
+          - "dual_event_lane_raw_snapshot"
+        lane_setter_methods: ["traci.lane.setMaxSpeed"]
+      - boundary_seconds: 2700
+        transition_role: "RECOVERY_E75"
+        ordered_operations:
+          - "exact_time_readback"
+          - "setMaxSpeed_each_fixed_impaired_lane_to_E75"
+          - "dual_event_lane_raw_snapshot"
+        lane_setter_methods: ["traci.lane.setMaxSpeed"]
+      - boundary_seconds: 3000
+        transition_role: "RESTORED_E100_SPEED_ONLY"
+        ordered_operations:
+          - "exact_time_readback"
+          - "setMaxSpeed_each_fixed_impaired_lane_to_exact_baseline"
+          - "dual_event_lane_raw_snapshot"
+        lane_setter_methods: ["traci.lane.setMaxSpeed"]
+        setAllowed_call_count: 0
+        updateBestLanes_call_count: 0
+      - boundary_seconds: 4500
+        transition_role: "READ_ONLY_TERMINAL_AUDIT"
+        ordered_operations:
+          - "exact_time_readback"
+          - "dual_event_lane_raw_snapshot"
+          - "read_terminal_vehicle_partition_sets"
+        setter_call_count: 0
+        updateBestLanes_call_count: 0
+        simulationStep_after_boundary: false
+    failure_evidence:
+      trigger: "any_boundary_selector_call_receipt_or_validation_failure"
+      further_setter_or_update_calls_allowed: false
+      best_effort_dual_event_lane_snapshot_required: true
+      snapshot_lane_ids_even_for_partial_severity: [u_c_0, u_c_1]
+      continue_remaining_getters_after_one_getter_failure: true
+      each_attempt_uses_intent_call_receipt: true
+      required_record_fields:
+        - failure_trigger_record_sha256
+        - lane_id
+        - getter_method
+        - attempted
+        - call_status
+        - raw_value_or_null
+        - missing
+        - missing_reason_or_null
+      missing_values_must_be_explicit_not_fabricated: true
+      snapshot_record_append_and_flush_best_effort: true
+      snapshot_incomplete_is_retained_failure_evidence: true
+      simulation_must_not_advance_during_failure_snapshot: true
+    terminal_state_audit:
+      time_seconds: 4500
+      role: "read_only_terminal_audit_not_an_event_transition"
+      setter_calls_allowed: false
+      updateBestLanes_allowed: false
+      read_only_lane_fields:
+        - allowed_classes
+        - disallowed_classes
+        - max_speed_mps
+        - max_speed_ieee754_hex
+      read_only_vehicle_partition_sets:
+        - planned
+        - pending
+        - arrived
+        - removed
+        - on_network_active
+        - teleport_buffer
+        - registered
+      getter_records_and_hash_required: true
+      any_setter_or_vehicle_update_action: "RUN_HARD_FAILURE"
+  recovery_stages:
+    - stage_id: INCIDENT_CLOSED
+      begin_seconds: 1500
+      end_seconds: 2400
+      adapter_exposure_label: "CLOSED"
+      impaired_lane_permission_role: "passenger_disallowed_preserve_baseline"
+      impaired_lane_max_speed_multiplier_from_baseline: 1.00
+    - stage_id: RECOVERY_E25
+      begin_seconds: 2400
+      end_seconds: 2550
+      adapter_exposure_label: "E25"
+      restored_fraction_label: 0.25
+      restored_fraction_label_semantics: "adapter_exposure_only"
+      impaired_lane_permission_role: "exact_baseline"
+      impaired_lane_max_speed_multiplier_from_baseline: 0.25
+    - stage_id: RECOVERY_E50
+      begin_seconds: 2550
+      end_seconds: 2700
+      adapter_exposure_label: "E50"
+      restored_fraction_label: 0.50
+      restored_fraction_label_semantics: "adapter_exposure_only"
+      impaired_lane_permission_role: "exact_baseline"
+      impaired_lane_max_speed_multiplier_from_baseline: 0.50
+    - stage_id: RECOVERY_E75
+      begin_seconds: 2700
+      end_seconds: 3000
+      adapter_exposure_label: "E75"
+      restored_fraction_label: 0.75
+      restored_fraction_label_semantics: "adapter_exposure_only"
+      impaired_lane_permission_role: "exact_baseline"
+      impaired_lane_max_speed_multiplier_from_baseline: 0.75
+    - stage_id: RESTORED_E100
+      begin_seconds: 3000
+      end_seconds: 4500
+      adapter_exposure_label: "E100"
+      restored_fraction_label: 1.00
+      restored_fraction_label_semantics: "adapter_exposure_only"
+      impaired_lane_permission_role: "exact_baseline"
+      impaired_lane_max_speed_multiplier_from_baseline: 1.00
+  expected_lane_states:
+    PARTIAL_ONE_OF_TWO_LANES:
+      INCIDENT_CLOSED:
+        u_c_1: {permission_role: passenger_disallowed, speed_multiplier: 1.00}
+        u_c_0: {permission_role: exact_baseline, speed_multiplier: 1.00}
+      RECOVERY_E25:
+        u_c_1: {permission_role: exact_baseline, speed_multiplier: 0.25}
+        u_c_0: {permission_role: exact_baseline, speed_multiplier: 1.00}
+      RECOVERY_E50:
+        u_c_1: {permission_role: exact_baseline, speed_multiplier: 0.50}
+        u_c_0: {permission_role: exact_baseline, speed_multiplier: 1.00}
+      RECOVERY_E75:
+        u_c_1: {permission_role: exact_baseline, speed_multiplier: 0.75}
+        u_c_0: {permission_role: exact_baseline, speed_multiplier: 1.00}
+      RESTORED_E100:
+        u_c_1: {permission_role: exact_baseline, speed_multiplier: 1.00}
+        u_c_0: {permission_role: exact_baseline, speed_multiplier: 1.00}
+    FULL_TWO_OF_TWO_LANES:
+      INCIDENT_CLOSED:
+        u_c_0: {permission_role: passenger_disallowed, speed_multiplier: 1.00}
+        u_c_1: {permission_role: passenger_disallowed, speed_multiplier: 1.00}
+      RECOVERY_E25:
+        u_c_0: {permission_role: exact_baseline, speed_multiplier: 0.25}
+        u_c_1: {permission_role: exact_baseline, speed_multiplier: 0.25}
+      RECOVERY_E50:
+        u_c_0: {permission_role: exact_baseline, speed_multiplier: 0.50}
+        u_c_1: {permission_role: exact_baseline, speed_multiplier: 0.50}
+      RECOVERY_E75:
+        u_c_0: {permission_role: exact_baseline, speed_multiplier: 0.75}
+        u_c_1: {permission_role: exact_baseline, speed_multiplier: 0.75}
+      RESTORED_E100:
+        u_c_0: {permission_role: exact_baseline, speed_multiplier: 1.00}
+        u_c_1: {permission_role: exact_baseline, speed_multiplier: 1.00}
+  recovery_interpretation: >-
+    Labels describe a frozen permission-and-maximum-speed exposure schedule, not
+    empirically calibrated road capacity, saturation flow, or lane-count recovery.
+    Exact baseline permission is restored only at 2400 s. Exact baseline speed is
+    restored at 3000 s, when permission is read back but not written.
+  paired_no_event_control:
+    required: true
+    preserves_latent_event_edge_timing_and_severity: true
+    arm_id: "NO_EVENT"
+    exact_boundary_seconds: [1500, 2400, 2550, 2700, 3000, 4500]
+    each_boundary_execution_count: 1
+    boundary_order_is_frozen: true
+    getter_only_at_all_six_boundaries: true
+    ordered_operations_at_1500_through_3000:
+      - "exact_time_readback"
+      - "dual_event_lane_raw_snapshot"
+    ordered_operations_at_4500:
+      - "exact_time_readback"
+      - "dual_event_lane_raw_snapshot"
+      - "read_terminal_vehicle_partition_sets"
+    fixed_getter_lane_ids: [u_c_0, u_c_1]
+    all_getters_materialized_as_static_plan_template_rows: true
+    setter_calls_allowed: false
+    updateBestLanes_calls_allowed: false
+    runtime_FOREACH_selectors_allowed: false
+    grandfather_runtime_capture_allowed: false
+    mutated_lane_ids: []
+    every_boundary_must_read_exact_baseline: true
+    every_TraCI_getter_uses_intent_call_receipt: true
+    adapter_absent_traffic_output_equivalence_required: true
+    invariant_fields:
+      - demand_profile_id
+      - behavior_id
+      - tls_plan_id
+      - route_set_hash
+      - vehicle_generation_seed
+      - initial_state
+behaviour_contract:
+  B0:
+    name: "fixed_routes"
+    route_change_after_departure: false
+    event_information_used: false
+  B1:
+    name: "registered_incident_response"
+    issue_time_seconds: 1560
+    uses_future_information: false
+    eligible_vehicles: "not_departed_or_upstream_of_first_registered_decision_only"
+    maximum_reroutes_per_vehicle: 1
+    decision_map: "frozen_route_map_by_origin_destination_and_event_edge"
+  B2:
+    name: "destination_based_dynamic_path_choice"
+    origin_destination_pairs_fixed: true
+    routing_algorithm: "dijkstra"
+    update_period_seconds: 60
+    travel_time_observation_lag_seconds: 60
+    adaptation_weight: 0.5
+    adaptation_steps: 5
+    uses_future_information: false
+    loop_free_route_required: true
+  common:
+    route_set_hash_required: true
+    per_vehicle_decision_trace_required: true
+    hidden_oracle_closure_time_or_future_SPaT: "FORBIDDEN"
+
+demand_contract:
+  profiles_vehicles_per_hour_per_source:
+    NOMINAL: 900
+    HIGH: 1200
+  vehicle_type: passenger
+  departure_generation: "deterministic_given_profile_and_seed"
+  invalid_or_rejected_trip_count_max: 0
+
+integer_vehicle_ledger:
+  identity_key: vehicle_id
+  state_sets:
+    on_network_active: "vehicle_ids_physically_present_on_SUMO_lanes_or_internal_lanes"
+    teleport_buffer: "vehicle_ids_registered_by_SUMO_but_temporarily_off_network_during_teleport"
+    registered: "on_network_active_union_teleport_buffer"
+  state_partition_rule: "on_network_active_intersection_teleport_buffer_is_empty"
+  required_integer_fields:
+    - planned_vehicle_count
+    - departed_vehicle_count
+    - arrived_vehicle_count
+    - removed_vehicle_count
+    - pending_vehicle_count
+    - on_network_active_vehicle_count
+    - teleport_buffer_vehicle_count
+    - registered_vehicle_count
+    - teleport_start_event_count
+    - teleport_end_event_count
+    - cumulative_unique_teleported_vehicle_count
+  required_step_sets:
+    - planned_vehicle_ids
+    - pending_after_ids
+    - on_network_active_before_ids
+    - teleport_buffer_before_ids
+    - registered_before_ids
+    - departed_step_ids
+    - arrived_step_ids
+    - removed_step_ids
+    - teleport_start_ids
+    - teleport_end_ids
+    - on_network_active_after_ids
+    - teleport_buffer_after_ids
+    - registered_after_ids
+    - cumulative_unique_teleported_ids
+  event_sets_must_be_unique: true
+  terminal_sets_arrived_and_removed_must_be_disjoint: true
+  teleport_semantics: "diagnostic_event_subset_not_an_additive_terminal_category"
+  teleport_transfer_semantics: >-
+    teleport_start_and_teleport_end_are_internal_registered_state_events_not_terminal_subtractions
+  registered_before_identity: >-
+    registered_before = on_network_active_before union teleport_buffer_before
+  registered_after_identity: >-
+    registered_after = on_network_active_after union teleport_buffer_after
+  step_identity: >-
+    registered_after = (on_network_active_before union teleport_buffer_before union
+    departed_step) minus arrived_step minus removed_step
+  cumulative_identity: >-
+    initial_registered plus cumulative_departed minus cumulative_arrived minus
+    cumulative_removed equals final_registered
+  terminal_identity: >-
+    planned = pending plus arrived plus removed plus on_network_active_final plus
+    teleport_buffer_final when invalid_or_rejected = 0
+  terminal_partition_is_disjoint: true
+  teleport_hard_gate:
+    trigger_if_any:
+      - "teleport_buffer_before_ids_nonempty"
+      - "teleport_buffer_after_ids_nonempty"
+      - "teleport_start_ids_nonempty"
+      - "teleport_end_ids_nonempty"
+    outcome: "RUN_HARD_FAILURE"
+    evidence_policy: >-
+      retain_trigger_step_all_id_sets_counts_raw_outputs_and_versioned_failure_record
+    selective_failure_deletion_allowed: false
+  run_options:
+    time_to_teleport_seconds: -1
+    hidden_vehicle_vaporization: "FORBIDDEN"
+  final_hard_limits:
+    pending_vehicle_count: 0
+    on_network_active_vehicle_count: 0
+    teleport_buffer_vehicle_count: 0
+    registered_vehicle_count: 0
+    removed_vehicle_count: 0
+    teleport_start_event_count: 0
+    teleport_end_event_count: 0
+    cumulative_unique_teleported_vehicle_count: 0
+output_contract:
+  canonical_encoding: "UTF-8_LF"
+  required_files:
+    launch_manifest_json:
+      role: "immutable_pre_step_launch_authority"
+      write_timing: >-
+        after_option_readback_baseline_and_plan_template_flush_before_first_simulationStep
+      append_and_flush_before_first_simulationStep: true
+      mutation_after_flush: "FORBIDDEN"
+      dynamic_vehicle_ids_or_runtime_outcomes_allowed: false
+      keys:
+        - run_id
+        - source_commit
+        - contract_sha256
+        - config_sha256
+        - compiled_network_sha256
+        - route_sha256
+        - environment_sha256
+        - runtime_option_lock_sha256
+        - runtime_option_readback_sha256
+        - prelaunch_traci_trace_record_count
+        - prelaunch_traci_trace_head_sha256
+        - mapping_bundle_sha256
+        - baseline_state_sha256
+        - expected_lane_states_sha256
+        - plan_template_schema
+        - execution_trace_schema
+        - adapter_plan_template_sha256
+        - seed
+        - scenario_pair_id
+        - arm_id
+        - severity_id
+        - started_at_utc
+        - launch_manifest_sha256
+      forbidden_keys:
+        - ended_at_utc
+        - exit_code
+        - runtime_vehicle_ids
+        - terminal_state_audit_sha256
+        - adapter_execution_trace_head_sha256
+        - output_file_hashes
+    completion_manifest_json:
+      role: "post_close_completion_and_failure_evidence"
+      write_timing: "after_native_outputs_close_and_all_available_hashes_are_recorded"
+      launch_manifest_mutation_allowed: false
+      required_keys:
+        - run_id
+        - launch_manifest_sha256
+        - ended_at_utc
+        - exit_code
+        - completion_status
+        - execution_trace_schema
+        - adapter_execution_trace_record_count
+        - adapter_execution_trace_head_sha256
+        - terminal_state_audit_sha256_or_null
+        - statistic_output_sha256_or_null
+        - output_file_hashes
+        - hard_gate_summary
+        - completion_manifest_sha256
+      completion_status_values:
+        - "COMPLETED_PASS"
+        - "COMPLETED_HARD_FAILURE"
+        - "PROCESS_ABORTED_WITH_PARTIAL_EVIDENCE"
+      write_on_failure_when_process_can_write: true
+      missing_artifact_fields_are_explicit_null_with_reason: true
+      dynamic_vehicle_ids_allowed: false
+    runtime_option_readback_json:
+      grain: "one_ordered_record_per_locked_option"
+      fields:
+        - run_id
+        - ordered_index
+        - option_name
+        - cli_flag
+        - raw_argument
+        - raw_readback
+        - normalized_type
+        - normalized_argument
+        - normalized_readback
+        - exact_normalized_match
+        - runtime_option_lock_sha256
+        - call_intent_record_sha256
+        - call_receipt_record_sha256
+    baseline_state_binding_json:
+      grain: "one_verified_pre_step_baseline_binding_per_run"
+      required_fields:
+        - baseline_state_binding_schema_version
+        - mapping_schema_version
+        - mapping_normalization
+        - compiled_network_sha256
+        - verified_full_12_movement_via_records
+        - derived_via_to_affected_lane_pairs
+        - road_lane_model_to_sumo_mapping_records
+        - event_lane_baseline_records
+        - mapping_bundle_sha256
+        - baseline_state_sha256
+      full_preimage_records_required_not_only_subhashes: true
+    adapter_plan_template_json:
+      grain: "one_static_pre_step_template_per_run"
+      schema_field: "plan_template_schema"
+      required_schema_value: "2.0.0"
+      required_payload_fields:
+        - adapter_name
+        - adapter_version
+        - contract_sha256
+        - runtime_option_lock_sha256
+        - runtime_option_readback_sha256
+        - prelaunch_traci_trace_record_count
+        - prelaunch_traci_trace_head_sha256
+        - mapping_bundle_sha256
+        - baseline_state_sha256
+        - arm_id
+        - severity_id
+        - fixed_event_lane_ids
+        - fixed_impaired_lane_ids
+        - ordered_static_operation_rows
+        - runtime_selector_declarations
+        - expected_lane_states_sha256
+      concrete_vehicle_ids_or_runtime_observations_allowed: false
+      digest_field: "adapter_plan_template_sha256"
+    adapter_execution_trace_jsonl:
+      grain: "append_only_runtime_record"
+      schema_field: "execution_trace_schema"
+      required_schema_value: "1.0.0"
+      keys: [run_id, trace_sequence]
+      record_types:
+        - "CALL_INTENT"
+        - "CALL_RECEIPT"
+        - "SELECTOR_SNAPSHOT"
+        - "GRANDFATHER_ONSET_SNAPSHOT"
+        - "ONSET_RECEIPT"
+        - "BOUNDARY_RECEIPT"
+        - "DUAL_LANE_RAW_SNAPSHOT"
+        - "FAILURE_TRIGGER"
+        - "FAILURE_LANE_SNAPSHOT"
+      required_fields:
+        - previous_record_sha256
+        - record_type
+        - normalized_time_ms
+        - template_operation_id
+        - canonical_payload_json
+        - record_sha256
+      concrete_vehicle_id_field_is_conditional_not_required: true
+      selector_vehicle_ids_recorded_only_in_hash_chain_payload: true
+      dynamic_observations_recorded_only_in_hash_chain_payload: true
+      flush_acknowledgement_required_for_intent_selector_and_onset_records: true
+      chain_genesis_predecessor: "adapter_plan_template_sha256"
+      final_chain_head_bound_by_completion_manifest: true
+    prelaunch_traci_trace_jsonl:
+      grain: "append_only_prelaunch_TraCI_transaction_record"
+      required_schema_value: "1.0.0"
+      applies_to:
+        - "runtime_option_getOption_calls"
+        - "baseline_lane_and_mapping_validation_TraCI_calls"
+      transaction_order: [CALL_INTENT, EXACTLY_ONE_CALL, CALL_RECEIPT]
+      intent_and_receipt_flush_required: true
+      chain_genesis_predecessor: "contract_sha256"
+      final_head_bound_into_plan_template_and_launch_manifest: true
+    vehicle_ledger_csv:
+      grain: "simulation_step"
+      keys: [run_id, step_index]
+      id_set_encoding: "canonical_JSON_array_sorted_by_vehicle_id"
+      fields:
+        - time_seconds
+        - planned_vehicle_count
+        - planned_vehicle_ids
+        - pending_after_count
+        - pending_after_ids
+        - on_network_active_before_count
+        - on_network_active_before_ids
+        - teleport_buffer_before_count
+        - teleport_buffer_before_ids
+        - registered_before_count
+        - registered_before_ids
+        - departed_step_count
+        - departed_step_ids
+        - arrived_step_count
+        - arrived_step_ids
+        - removed_step_count
+        - removed_step_ids
+        - teleport_start_count
+        - teleport_start_ids
+        - teleport_end_count
+        - teleport_end_ids
+        - on_network_active_after_count
+        - on_network_active_after_ids
+        - teleport_buffer_after_count
+        - teleport_buffer_after_ids
+        - registered_after_count
+        - registered_after_ids
+        - cumulative_unique_teleported_count
+        - cumulative_unique_teleported_ids
+        - state_partition_pass
+        - registered_identity_pass
+    tls_trace_csv:
+      grain: "tls_phase_change_and_every_output_interval"
+      keys: [run_id, tls_id, time_seconds]
+      fields: [program_id, phase_index, phase_role, state_vector, lost_time_active]
+    movement_interval_csv:
+      grain: "movement_by_output_interval"
+      keys: [run_id, movement_id, interval_start_seconds]
+      fields:
+        - from_lane
+        - to_lane
+        - tls_id
+        - link_index
+        - signal_state
+        - entered_vehicle_count
+        - left_vehicle_count
+    lane_interval_csv:
+      grain: "lane_by_output_interval"
+      keys: [run_id, lane_id, interval_start_seconds]
+      fields:
+        - vehicle_count
+        - entered
+        - left
+        - mean_speed_mps
+        - occupancy
+        - halting_vehicle_count
+        - permission_state
+        - max_speed_mps
+    event_trace_csv:
+      grain: "event_state_change"
+      fields:
+        - run_id
+        - time_seconds
+        - event_edge
+        - severity_id
+        - stage
+        - planned_affected_lane_ids
+        - mutated_lane_ids
+        - adapter_plan_template_sha256
+        - execution_trace_record_sha256
+        - adapter_state_hash
+    event_lane_state_csv:
+      grain: "event_boundary_by_lane"
+      keys: [run_id, time_seconds, lane_id]
+      fields:
+        - pair_member
+        - severity_id
+        - stage_id
+        - adapter_exposure_label
+        - affected_lane
+        - setter_called
+        - setter_method
+        - expected_allowed_classes
+        - observed_allowed_classes
+        - expected_disallowed_classes
+        - observed_disallowed_classes
+        - baseline_max_speed_mps
+        - expected_max_speed_mps
+        - observed_max_speed_mps
+        - expected_max_speed_ieee754_hex
+        - observed_max_speed_ieee754_hex
+        - passenger_effectively_allowed
+        - grandfathered_vehicle_count
+        - adapter_plan_template_sha256
+        - readback_pass
+        - lane_state_hash
+        - execution_trace_record_sha256
+        - snapshot_origin
+        - raw_snapshot_complete
+        - missing_field_names
+        - failure_trigger_record_sha256_or_null
+    grandfather_state_trace_csv:
+      grain: "derived_vehicle_grandfather_state_transition_projection"
+      keys: [run_id, vehicle_trace_subject_sha256, transition_sequence]
+      concrete_vehicle_id_allowed: false
+      concrete_vehicle_id_source: "adapter_execution_trace_hash_chain_only"
+      fields:
+        - execution_trace_record_sha256
+        - time_seconds
+        - severity_id
+        - exact_via_lane_id
+        - exact_mapped_affected_lane_id
+        - prior_state
+        - next_state
+        - affected_lane_entry_count
+        - first_affected_lane_exit_time_seconds
+        - reentry_attempt
+        - authorization_pass
+    terminal_state_audit_json:
+      grain: "one_read_only_terminal_audit_per_run"
+      fields:
+        - run_id
+        - time_seconds
+        - adapter_plan_template_sha256
+        - observed_lane_permission_and_speed
+        - observed_vehicle_partition_sets_and_counts
+        - setter_call_count
+        - updateBestLanes_call_count
+        - terminal_state_audit_sha256
+    traci_emergency_stop_trace_csv:
+      grain: "one_raw_observation_per_simulation_step"
+      keys: [run_id, step_index]
+      fields:
+        - time_seconds
+        - raw_source_name
+        - raw_last_step_emergency_stop_ids
+        - raw_last_step_emergency_stop_count
+        - raw_record_flush_sequence
+        - raw_record_flush_acknowledged
+        - gate_evaluated_after_flush
+        - gate_pass
+      raw_source_name: "traci.simulation.getEmergencyStoppingVehiclesIDList"
+      only_stepwise_emergency_metric: true
+    native_statistic_safety_json:
+      grain: "one_post_close_native_statistic_safety_parse_per_run"
+      source_file: "statistic-output.xml"
+      source_element: "safety"
+      source_xsd_attributes:
+        - collisions
+        - emergencyStops
+        - emergencyBraking
+      fresh_SUMO_process_counter_origin:
+        collisions: 0
+        emergencyStops: 0
+        emergencyBraking: 0
+      required_fields:
+        - statistic_output_closed
+        - statistic_output_sha256
+        - xsd_validation_pass
+        - safety_element_count
+        - raw_collisions
+        - raw_emergencyStops
+        - raw_emergencyBraking
+        - parsed_collisions
+        - parsed_emergencyStops
+        - parsed_emergencyBraking
+        - collisions_delta_from_zero
+        - emergencyStops_delta_from_zero
+        - emergencyBraking_delta_from_zero
+        - traci_max_last_step_emergency_stop_count
+        - dual_source_zero_consistency_pass
+        - gate_pass
+      parse_type: "strict_nonnegative_integer"
+      exact_safety_element_count: 1
+      all_three_final_native_values_must_equal_zero: true
+      TraCI_last_step_and_native_emergencyStops_are_independent_sources: true
+      dual_source_consistency_definition: >-
+        traci_run_max_last_step_count_equals_zero_and_native_final_emergencyStops_equals_zero
+      numerical_equality_outside_the_zero_pass_case_required: false
+      missing_unclosed_unhashed_invalid_or_noninteger_action: "RUN_HARD_FAILURE"
+    route_decision_csv:
+      grain: "one_row_per_route_decision"
+      fields:
+        - run_id
+        - vehicle_id
+        - behavior_id
+        - decision_time_seconds
+        - information_cutoff_seconds
+        - old_route_id
+        - new_route_id
+        - reason
+    raw_outputs:
+      - "summary.xml"
+      - "tripinfo.xml"
+      - "statistic-output.xml"
+      - "stdout.log"
+      - "stderr.log"
+  safety_gate_evaluation_order:
+    stepwise_TraCI_emergency_stop:
+      source: "traci.simulation.getEmergencyStoppingVehiclesIDList"
+      ordered_actions:
+        - "capture_raw_last_step_identifier_list"
+        - "append_raw_identifiers_and_count_to_step_trace"
+        - "flush_step_trace_and_obtain_acknowledgement"
+        - "evaluate_zero_gate_only_after_successful_flush"
+      run_metric: "maximum_raw_last_step_count_over_all_simulation_steps"
+      pass_value: 0
+      raw_identifiers_must_be_retained_on_failure: true
+    final_native_statistic_safety:
+      source: "closed_statistic-output.xml_safety_element"
+      startup_TraCI_or_file_counter_read: "FORBIDDEN_AND_NOT_AVAILABLE"
+      declared_fresh_process_origin: 0
+      ordered_actions:
+        - "close_SUMO_normally"
+        - "retain_closed_native_statistic_output"
+        - "hash_closed_native_statistic_output"
+        - "validate_XSD_and_exactly_one_safety_element"
+        - "parse_three_raw_attributes_as_nonnegative_integers"
+        - "compute_each_final_value_minus_declared_zero_origin"
+        - "evaluate_three_independent_zero_gates"
+        - "evaluate_TraCI_native_emergency_stop_dual_source_zero_consistency"
+      required_zero_attributes:
+        - collisions
+        - emergencyStops
+        - emergencyBraking
+      parse_or_close_before_native_file_hash: "FORBIDDEN"
+      missing_unclosed_or_unhashed_file_action: "RUN_HARD_FAILURE"
+      missing_invalid_duplicate_or_noninteger_safety_action: "RUN_HARD_FAILURE"
+      native_file_and_parse_evidence_must_be_retained_on_failure: true
+    gate_before_required_raw_flush_or_native_hash_forbidden: true
+    flush_failure_action: "RUN_HARD_FAILURE_WITH_IN_MEMORY_AND_NATIVE_OUTPUT_RETENTION"
+  universal_checks:
+    - "all foreign keys resolve against frozen dictionaries"
+    - "all counts are nonnegative integers and cumulative counts are monotone"
+    - "all numeric values are finite and carry declared units"
+    - "the complete 0-to-4500-second output grid is present"
+    - "every file SHA-256 is recorded after successful close"
+campaign_design:
+  smoke_75_minute:
+    status: "NOT_RUN"
+    scenario_pair_count: 12
+    sumo_run_count: 24
+    factorial:
+      severity_profiles: [PARTIAL_ONE_OF_TWO_LANES, FULL_TWO_OF_TWO_LANES]
+      behaviours: [B0, B1, B2]
+      seeds: [26082701, 26082702]
+      demand_profile: NOMINAL
+      tls_plan: OFFSET_0
+    role: "development_smoke_only"
+  frozen_structural_campaign:
+    status: "NOT_RUN"
+    scenario_pair_count: 120
+    sumo_run_count: 240
+    factorial:
+      severity_profiles: [PARTIAL_ONE_OF_TWO_LANES, FULL_TWO_OF_TWO_LANES]
+      behaviours: [B0, B1, B2]
+      demand_profiles: [NOMINAL, HIGH]
+      tls_plans: [OFFSET_0, OFFSET_STAGGERED]
+      seeds: [26082811, 26082812, 26082813, 26082814, 26082815]
+    separation_from_smoke: "all scenario_pair_ids and seeds must be disjoint"
+    freeze_before_execution:
+      - "canonical ordered 120-pair manifest and SHA-256"
+      - "source commit, network, routes, TLS, event, behavior, and environment hashes"
+      - "all paired no-event arm definitions"
+      - "one write-once output root"
+
+statistical_contract:
+  technical_execution_unit: "scenario_pair_id"
+  pair_members: [localized_supply_loss, latent_matched_no_event]
+  scientific_inference_unit: null
+  not_units: [vehicle, simulation_step, lane_interval, detector_record, seed]
+  seeds_interpretation: "algorithmic_stability_only_not_scientific_sample_size"
+  permitted_summary: "paired_descriptive_effects_and_full_failure_counts"
+  confirmatory_inference: "FORBIDDEN"
+
+hard_gates:
+  adapter_micro_suite:
+    status: "NOT_RUN"
+    execution_environments:
+      - "local_SUMO_1.25.0_development_reference"
+      - "frozen_remote_campaign_environment"
+    pass_rule: "SV01_through_SV13_all_pass_in_each_environment"
+    research_outcome_access_during_suite: false
+    required_tests:
+      - test_id: SV01
+        name: "permission_and_speed_baseline_roundtrip"
+        hard_assertion: >-
+          permission_is_restored_only_at_2400_speed_is_restored_at_3000_and_both
+          read_back_exactly_equal_baseline
+      - test_id: SV02
+        name: "partial_incumbent_native_clearance_on_u_c_1"
+        hard_assertion: "identity_preserved_no_forced_mutation_and_single_vehicle_clears"
+      - test_id: SV03
+        name: "full_incumbent_native_clearance_each_lane"
+        hard_assertion: "one_vehicle_per_run_clears_u_c_0_and_u_c_1_without_removal"
+      - test_id: SV04
+        name: "exact_via_lane_one_shot_grandfathering"
+        hard_assertion: >-
+          exact_via_vehicle_may_enter_mapped_lane_once_and_cannot_reenter_after_exit
+      - test_id: SV05
+        name: "partial_upstream_entry_block"
+        hard_assertion: "unauthorized_passenger_never_enters_u_c_1_before_2400"
+      - test_id: SV06
+        name: "full_upstream_entry_block"
+        hard_assertion: "unauthorized_passenger_never_enters_either_u_c_lane_before_2400"
+      - test_id: SV07
+        name: "fixed_route_departure_during_closure"
+        hard_assertion: "no_auto_reroute_removal_rejection_or_ignored_route_error"
+      - test_id: SV08
+        name: "exact_recovery_and_terminal_readback"
+        hard_assertion: >-
+          2400_restores_permission_and_updates_once_2550_2700_are_speed_only_3000
+          is_setMaxSpeed_only_and_4500_is_getter_only
+      - test_id: SV09
+        name: "wait_then_reopen_at_E25"
+        hard_assertion: "entry_occurs_only_after_reopen_and_lane_speed_equals_E25_state"
+      - test_id: SV10
+        name: "latent_no_event_adapter_noop"
+        hard_assertion: "no_setter_calls_and_traffic_outputs_equal_adapter_absent_reference"
+      - test_id: SV11
+        name: "exact_onset_boundary_classification"
+        hard_assertion: >-
+          exact_connection_via_ids_classify_commitment_without_colon_prefix_heuristics
+      - test_id: SV12
+        name: "netconvert_movement_reachability_truth_table"
+        hard_assertion: "u_c_1_is_ST_chain_u_c_0_is_MERGE_DIV_and_severities_match"
+      - test_id: SV13
+        name: "native_statistic_safety_parse_and_metric_independence"
+        hard_assertion: >-
+          empty_and_controlled_emergency_deceleration_microcases_verify_post_close_hash_first
+          strict_three_attribute_parsing_and_independence_from_TraCI_last_step_identifiers
+  before_smoke:
+    - "remote environment lock complete and compatibility micro-suite passes"
+    - "all nine locked SUMO options pass startup raw and normalized getOption readback"
+    - "static plan template and launch manifest flush before the first step"
+    - "network build is deterministic and has zero undeclared connections"
+    - "lane-movement-TLS-linkIndex binding is bijective"
+    - "conflict audit, yellow, all-red, and lost-time golden traces pass"
+    - "SV01 through SV13 pass locally and in the frozen remote environment"
+    - "partial closure, full closure, and four-stage recovery adapter tests pass"
+    - "all B0/B1/B2 route semantics and information cutoffs pass"
+  safety_metric_definitions:
+    traci_last_step_emergency_stop:
+      raw_source: "traci.simulation.getEmergencyStoppingVehiclesIDList"
+      observation_frequency: "every_simulation_step"
+      run_value: "maximum_raw_last_step_identifier_count_over_all_steps"
+      raw_identifier_lists_required: true
+      append_and_flush_before_gate: true
+      pass_value: 0
+    native_statistic_output_safety:
+      raw_source: "closed_and_hashed_statistic-output.xml_safety_element"
+      counter_origin_for_fresh_SUMO_process: 0
+      strict_nonnegative_integer_attributes:
+        - collisions
+        - emergencyStops
+        - emergencyBraking
+      run_values:
+        native_collisions_delta_from_zero: "parsed_collisions_minus_zero"
+        native_emergency_stops_delta_from_zero: "parsed_emergencyStops_minus_zero"
+        native_emergency_braking_delta_from_zero: "parsed_emergencyBraking_minus_zero"
+      pass_value_for_each: 0
+      normal_close_retain_and_hash_before_parse: true
+      missing_unclosed_unhashed_or_invalid_action: "RUN_HARD_FAILURE"
+    emergency_stop_dual_source_rule:
+      independent_sources:
+        - "TraCI_last_step_identifier_run_maximum"
+        - "native_final_statistic_emergencyStops"
+      zero_consistency_requires_both_equal_zero: true
+      one_source_cannot_substitute_for_the_other: true
+      nonzero_values_are_not_required_to_be_numerically_equal: true
+    impossible_source_assumptions_forbidden:
+      - "TraCI_stepwise_stats.safety.emergencyBraking_getter"
+      - "startup_statistic-output_cumulative_baseline_read"
+  every_run:
+    exit_code: 0
+    collision_count: 0
+    invalid_or_rejected_trip_count: 0
+    unsafe_simultaneous_green_event_count: 0
+    nonfinite_value_count: 0
+    undeclared_movement_count: 0
+    vehicle_ledger_identity_error_count: 0
+    runtime_option_readback_error_count: 0
+    baseline_mapping_binding_error_count: 0
+    adapter_plan_template_hash_mismatch_count: 0
+    static_template_dynamic_content_violation_count: 0
+    launch_manifest_pre_step_flush_error_count: 0
+    completion_manifest_reference_error_count: 0
+    execution_trace_hash_chain_error_count: 0
+    traci_call_without_flushed_intent_count: 0
+    traci_call_without_receipt_count: 0
+    duplicate_traci_call_for_intent_count: 0
+    runtime_selector_snapshot_flush_error_count: 0
+    runtime_selector_class_resolution_error_count: 0
+    grandfather_onset_receipt_error_count: 0
+    event_boundary_time_mismatch_count: 0
+    event_boundary_order_error_count: 0
+    event_boundary_duplicate_or_skip_count: 0
+    event_lane_readback_error_count: 0
+    unauthorized_impaired_lane_entry_count: 0
+    grandfather_reentry_count: 0
+    unauthorized_event_setter_call_count: 0
+    no_event_non_getter_call_count: 0
+    terminal_state_setter_call_count: 0
+    adapter_route_mutation_count: 0
+    unreported_failure_snapshot_missing_field_count: 0
+    safety_raw_observation_flush_error_count: 0
+    traci_last_step_emergency_stop_run_max_count: 0
+    native_statistic_safety_parse_error_count: 0
+    native_collisions_delta_from_zero: 0
+    native_emergency_stops_delta_from_zero: 0
+    native_emergency_braking_delta_from_zero: 0
+    emergency_stop_dual_source_zero_consistency_error_count: 0
+  campaign_acceptance:
+    smoke_required_passed_pairs: 12
+    smoke_required_passed_runs: 24
+    frozen_required_retained_pairs: 120
+    frozen_required_retained_runs: 240
+    selective_pair_deletion_allowed: false
+    all_final_vehicle_ledger_limits_must_pass: true
+stopping_rules:
+  hard_failure_action: >-
+    stop_the_current_batch_retain_all_outputs_and_issue_a_versioned_failure_record
+  infrastructure_retry_limit_same_bits: 2
+  automatic_seed_or_threshold_change: "FORBIDDEN"
+  smoke_repair_policy: "source_or_contract_change_requires_new_revision_and_full_smoke_replay"
+  frozen_campaign_failure_policy: >-
+    Once any frozen outcome is accessed, the campaign is spent. Retain it as failed;
+    any changed design requires a new document version and disjoint scenario manifest.
+  maximum_version_controlled_structural_revisions: 2
+  after_two_structural_failures: "STOP_SUMO_STRUCTURAL_CLAIM_OR_PIVOT_WITHOUT_LOWERING_GATES"
+
+confirmation_isolation:
+  toy_results_are_permanently_development_only: true
+  may_select_real_city_endpoint_or_threshold: false
+  may_supply_power_or_effect_size_for_confirmation: false
+  may_enter_main_confirmatory_tables_or_figures: false
+  locked_city_or_sealed_candidate_access: false
+  required_future_confirmation: >-
+    A separately frozen, licensed, independent road-traffic dataset or city campaign with
+    its own event truth, endpoints, calibration, roles, statistics, and unlock chronology.

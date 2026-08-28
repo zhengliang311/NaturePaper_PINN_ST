@@ -1,10 +1,23 @@
 # 审计目录
 
-本目录保存版本化、可追踪的只读审计结论。审计记录不等于 Gate 通过；Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐全后才成立。
+本目录保存版本化、可追踪的只读审计结论。审计记录不等于 Gate 通过；
+Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐全后才成立。
 
 - `scientific_feasibility_audit_v2.1.md`：科学可行性、执行成熟度和阻断项。
--`novelty_matrix_2026-08-24.md`：截至日期的直接前沿碰撞与可辩护窗口。
--`nature_signalcontrol_asset_audit_v1.md`：已完成的外部项目资产、许可、污染和受控导入审计；当前结论为全部阻断导入。
+- `novelty_matrix_2026-08-24.md`：截至日期的直接前沿碰撞与可辩护窗口。
+- `nature_signalcontrol_asset_audit_v1.md`：已完成的外部项目资产、许可、污染和受控导入审计；当前结论为全部阻断导入。
 - `real_data_feasibility_v1.md`：公开现实数据的证据链适配、缺口和零结果导向可行性筛查。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
+- `t2_sumo_asset_role_freeze_2026-08-27.md`：原创双走廊 SUMO 结构活动的外部资产隔离、内部开发冻结、硬门与停止规则；当前活动未运行。
+- `t2_adapter_contract_redteam_2026-08-27.md`：T2 schema 0.3.0 的执行前反证、拒绝依据与 0.4.0 修正规则。
+- `t2_demand_behaviour_freeze_gap_2026-08-27.md`：T2 v0.4 需求生成、OD 路线与 B1/B2 行为语义的执行前缺口和 v0.5 必需冻结项。
+- `t2_demand_behaviour_contract_redteam_2026-08-27.md`：v0.5 初稿反例、修正后的规范级 P0 闭包与仍未运行的执行门。
+- `t2_route_xml_redteam_2026-08-27.md`：v0.5 路线 XML 原始字节边界的软件闭包、固定摘要与仍未运行的 DB-SV01。
+- `t2_v05_launch_evidence_gap_2026-08-27.md`：v0.4 manifest 不能直接授权 v0.5 成对首步的集成缺口和伴随证据要求。
+- `t2_initial_state_evidence_redteam_2026-08-27.md`：v0.5 初态取证首稿的可执行反例、拒绝决定与成对首步修正要求。
+- `t2_paired_authority_redteam_2026-08-27.md`：v0.5 成对首步权威首稿的可执行绕过、拒绝决定与独立双臂证据修正要求。
+- `t2_server_only_execution_amendment_2026-08-27.md`：所有会推进 SUMO 交通时间的微门、烟雾与正式实验仅在授权服务器执行的约束。
+- `t2_remote_environment_probe_2026-08-27.md`：四台远端节点的无密码密钥探测、
+  GPU2 SUMO 1.18 候选兼容性及 netconvert 原始字节非确定性反证。
+- `t2_server_runtime_lock_redteam_2026-08-27.md`：T2 服务器运行时锁首稿的原始字节消费边界、环境闭包缺口与五个未运行服务器门。
 - `../endpoint_adjudication_pilot_protocol_v1.md`：G2 前独立运营端点的试标、盲法与冻结规则。
