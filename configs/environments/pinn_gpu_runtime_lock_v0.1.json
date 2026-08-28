@@ -1,0 +1,464 @@
+{
+  "schema_version": "PINN_GPU_RUNTIME_LOCK-v0.1",
+  "lock_id": "pinn-gpu-cp311-torch260-cu118-v0.1",
+  "status": "DRAFT_NOT_PROVISIONED",
+  "formal_eligible": false,
+  "research_execution_authorized": false,
+  "scope": {
+    "domain": "urban_road_traffic_network_pinn",
+    "host_roles": [
+      "GPU1",
+      "GPU2"
+    ],
+    "intended_use": "candidate_environment_design_and_read_only_validation_only",
+    "submission_material": false,
+    "remote_provisioning_performed_for_this_lock": false
+  },
+  "candidate_resolution": {
+    "generated_at_utc": "2026-08-28T17:12:06Z",
+    "resolver": "uv 0.11.7",
+    "resolver_execution_platform": "x86_64-pc-windows-msvc",
+    "target_platform": "x86_64-manylinux_2_28",
+    "target_python": "3.11",
+    "torch_backend": "cu118",
+    "torch_constraint": "torch==2.6.0+cu118",
+    "project_extra": "pinn",
+    "resolution_class": "LOCAL_CANDIDATE_RESOLUTION_NOT_HOST_INSTALLATION_EVIDENCE"
+  },
+  "target_platform": {
+    "operating_system": "Linux",
+    "machine_architecture": "x86_64",
+    "minimum_glibc": "2.28",
+    "python_implementation": "CPython",
+    "python_semver_exact": "3.11.15",
+    "python_abi": "cp311",
+    "interpreter_distribution_artifact_sha256": null,
+    "interpreter_executable_sha256": null,
+    "interpreter_elf_dependency_set_sha256": null,
+    "interpreter_sysconfig_sha256": null,
+    "interpreter_observation_status": "UNOBSERVED_ON_GPU1_AND_GPU2",
+    "same_interpreter_bytes_required_across_hosts": true
+  },
+  "project_binding": {
+    "pyproject_relative_path": "pyproject.toml",
+    "pyproject_sha256": "9834bc63c8cb77c26791132baeead7efafd66341138dbe0adb43821d45f8a793",
+    "project_distribution_mode": "SOURCE_TREE_IMPORT_FROM_CLEAN_GIT_COMMIT_NO_EDITABLE_INSTALL",
+    "source_import_root_relative_path": "src",
+    "source_import_root_tree_sha256": null,
+    "source_import_origin_set_sha256": null,
+    "implementation_source_commit": null,
+    "implementation_source_tree_sha256": null,
+    "clean_worktree_required": true,
+    "exact_preregistered_commit_required": true,
+    "source_observation_status": "UNBOUND"
+  },
+  "wheel_closure": {
+    "record_count": 34,
+    "locked_wheel_identity_set_sha256": "b45605c83ad97d41c1277b7f7c8e9465977be0252ea403e1f55919c3c4917737",
+    "locked_distribution_name_version_set_sha256": "9bbaef1087d2ac54dd530af23ff36b93aeed0b42a7f46d96357b5d3c382c88ab",
+    "all_artifacts_sha256_pinned": true,
+    "sdists_allowed": false,
+    "dependency_resolution_complete_for_target": true,
+    "dependency_resolution_host_verified": false,
+    "installation_requires_hashes": true,
+    "offline_wheelhouse_required_for_formal_provisioning": true,
+    "wheelhouse_manifest_sha256_gpu1": null,
+    "wheelhouse_manifest_sha256_gpu2": null,
+    "installed_distribution_set_sha256_gpu1": null,
+    "installed_distribution_set_sha256_gpu2": null,
+    "wheel_records": [
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "filename": "annotated_types-0.8.0-py3-none-any.whl",
+        "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "filelock",
+        "version": "3.32.3",
+        "filename": "filelock-3.32.3-py3-none-any.whl",
+        "sha256": "7f0ca4bcc0e181c60dbbd8aa9ab5b120ebb99e4e064e83636340056f833a1f09",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.7.0",
+        "filename": "fsspec-2026.7.0-py3-none-any.whl",
+        "sha256": "b57ddbafedfaef7018c1ecab32aa200a9d7ca26b77965f64e48b70061249d279",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "jinja2",
+        "version": "3.1.6",
+        "filename": "jinja2-3.1.6-py3-none-any.whl",
+        "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "markupsafe",
+        "version": "3.0.3",
+        "filename": "markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "0bf2a864d67e76e5c9a34dc26ec616a66b9888e25e7b9460e1c76d3293bd9dbf",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0",
+        "filename": "mpmath-1.3.0-py3-none-any.whl",
+        "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "networkx",
+        "version": "3.6.1",
+        "filename": "networkx-3.6.1-py3-none-any.whl",
+        "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "numpy",
+        "version": "2.4.6",
+        "filename": "numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "89cd468399cfd2504718f0ba50e410dca55a170b61a02ad92bb18c8a65186e93",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-cublas-cu11",
+        "version": "11.11.3.6",
+        "filename": "nvidia_cublas_cu11-11.11.3.6-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "60252822adea5d0b10cd990a7dc7bedf7435f30ae40083c7a624a85a43225abc",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-cuda-cupti-cu11",
+        "version": "11.8.87",
+        "filename": "nvidia_cuda_cupti_cu11-11.8.87-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "4191a17913a706b5098681280cd089cd7d8d3df209a6f5cb79384974a96d24f2",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-cuda-nvrtc-cu11",
+        "version": "11.8.89",
+        "filename": "nvidia_cuda_nvrtc_cu11-11.8.89-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "a8d02f3cba345be56b1ffc3e74d8f61f02bb758dd31b0f20e12277a5a244f756",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-cuda-runtime-cu11",
+        "version": "11.8.89",
+        "filename": "nvidia_cuda_runtime_cu11-11.8.89-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "92d04069a987e1fbc9213f8376d265df0f7bb42617d44f5eda1f496acea7f2d1",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-cudnn-cu11",
+        "version": "9.1.0.70",
+        "filename": "nvidia_cudnn_cu11-9.1.0.70-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "e6135ac63fe9d5b0b89cfb35c3fc1c1349f2b995becadf2e9dc21bca89d9633d",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-cufft-cu11",
+        "version": "10.9.0.58",
+        "filename": "nvidia_cufft_cu11-10.9.0.58-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "e21037259995243cc370dd63c430d77ae9280bedb68d5b5a18226bfc92e5d748",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-curand-cu11",
+        "version": "10.3.0.86",
+        "filename": "nvidia_curand_cu11-10.3.0.86-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "cd4cffbf78bb06580206b4814d5dc696d1161c902aae37b2bba00056832379e6",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-cusolver-cu11",
+        "version": "11.4.1.48",
+        "filename": "nvidia_cusolver_cu11-11.4.1.48-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "ea9fb1ad8c644ca9ed55af13cc39af3b7ba4c3eb5aef18471fe1fe77d94383cb",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-cusparse-cu11",
+        "version": "11.7.5.86",
+        "filename": "nvidia_cusparse_cu11-11.7.5.86-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "8d7cf1628fd8d462b5d2ba6678fae34733a48ecb80495b9c68672ec6a6dde5ef",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-nccl-cu11",
+        "version": "2.21.5",
+        "filename": "nvidia_nccl_cu11-2.21.5-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "49d8350629c7888701d1fd200934942671cb5c728f49acc5a0b3a768820bed29",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "nvidia-nvtx-cu11",
+        "version": "11.8.86",
+        "filename": "nvidia_nvtx_cu11-11.8.86-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "979f5b2aef5da164c5c53c64c85c3dfa61b8b4704f4f963bb568bf98fa8472e8",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "pandas",
+        "version": "2.3.3",
+        "filename": "pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "b98560e98cb334799c0b07ca7967ac361a47326e9b4e5a7dfb5ab2b1c9d35a1b",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "pyarrow",
+        "version": "23.0.1",
+        "filename": "pyarrow-23.0.1-cp311-cp311-manylinux_2_28_x86_64.whl",
+        "sha256": "26d50dee49d741ac0e82185033488d28d35be4d763ae6f321f97d1140eb7a0e9",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.13.5",
+        "filename": "pydantic-2.13.5-py3-none-any.whl",
+        "sha256": "346a034f080da3755d8e9cb5e00e8b07de1d39e4f6e2c87d8ab7cafa0b269a73",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "pydantic-core",
+        "version": "2.46.5",
+        "filename": "pydantic_core-2.46.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "49776eab08766a08dfff7012f8b422dcd7e25e43b316eedf0477c24fcfa84b7c",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "2.9.0.post0",
+        "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+        "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "pytz",
+        "version": "2026.3.post1",
+        "filename": "pytz-2026.3.post1-py2.py3-none-any.whl",
+        "sha256": "dd95840dd199baea12d9cc096a1d452caa6596a1c1e4b5f3dbd1541855d5e815",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "pyyaml",
+        "version": "6.0.3",
+        "filename": "pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "b8bb0864c5a28024fac8a632c443c87c5aa6f215c0b126c449ae1a150412f31d",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.1",
+        "filename": "scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "43af8d1f3bea642559019edfe64e9b11192a8978efbd1539d7bc2aaa23d92de4",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "six",
+        "version": "1.17.0",
+        "filename": "six-1.17.0-py2.py3-none-any.whl",
+        "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "sympy",
+        "version": "1.13.1",
+        "filename": "sympy-1.13.1-py3-none-any.whl",
+        "sha256": "db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "torch",
+        "version": "2.6.0+cu118",
+        "filename": "torch-2.6.0+cu118-cp311-cp311-linux_x86_64.whl",
+        "sha256": "3e73419aab6dbcd888a3cc6a00d1f52f5950d918d7289ea6aeae751346613edc",
+        "source_registry": "PYTORCH_CU118"
+      },
+      {
+        "name": "triton",
+        "version": "3.2.0",
+        "filename": "triton-3.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "8009a1fb093ee8546495e96731336a33fb8856a38e45bb4ab6affd6dbc3ba220",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.4",
+        "filename": "typing_inspection-0.4.4-py3-none-any.whl",
+        "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147",
+        "source_registry": "PYPI"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.3",
+        "filename": "tzdata-2026.3-py2.py3-none-any.whl",
+        "sha256": "dc096730c87af6cab1b171c9d532be840741ff5d459015e7f6947bd7d7e54931",
+        "source_registry": "PYPI"
+      }
+    ]
+  },
+  "driver_and_gpu_policy": {
+    "wheel_cuda_runtime": "11.8",
+    "minimum_linux_driver_for_cuda_11_x_minor_compatibility": "450.80.02",
+    "minimum_driver_is_necessary_not_sufficient": true,
+    "exact_driver_version_required_across_equivalent_hosts": true,
+    "expected_exact_driver_version": null,
+    "driver_library_sha256": null,
+    "cuda_driver_api_canary_required": true,
+    "cuda_driver_api_canary_success_required": true,
+    "compiled_architecture_support_required": true,
+    "visible_cuda_device_count": 1,
+    "selected_process_device_index": 0,
+    "same_process_selected_device_binding_required": true,
+    "selected_device_binding_fields": [
+      "scheduler_assignment_digest",
+      "cuda_visible_devices_digest",
+      "runtime_selected_device_digest",
+      "pci_device_digest",
+      "compute_capability"
+    ],
+    "hardware_equivalence_fields": [
+      "gpu_model",
+      "pci_device_id",
+      "compute_capability",
+      "sm_count",
+      "total_memory_bytes",
+      "vbios_version",
+      "ecc_mode",
+      "mig_mode",
+      "locked_clock_policy",
+      "power_limit_policy"
+    ],
+    "expected_hardware_equivalence_record": null,
+    "gpu1_observation": null,
+    "gpu2_observation": null,
+    "mismatched_hardware_classification": "REQUIRES_CROSS_MACHINE_SENSITIVITY_NOT_IDENTICAL_REPLICATE"
+  },
+  "process_environment_policy": {
+    "must_be_set_before_python_start": true,
+    "prelaunch_environment_attestation_required": true,
+    "exact_static_values": {
+      "BLIS_NUM_THREADS": "1",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "MKL_DYNAMIC": "FALSE",
+      "MKL_NUM_THREADS": "1",
+      "NVIDIA_TF32_OVERRIDE": "0",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_DYNAMIC": "FALSE",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONSAFEPATH": "1",
+      "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE": "0",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "run_bound_values": {
+      "CUDA_VISIBLE_DEVICES": "EXACTLY_ONE_SCHEDULER_ASSIGNED_DEVICE_TOKEN",
+      "LD_LIBRARY_PATH": "EMPTY_OR_VERIFIED_LOCKED_RUNTIME_LIBRARY_ROOTS_RETAIN_AS_DIGEST",
+      "LD_PRELOAD": "EXPLICITLY_EMPTY",
+      "PATH": "VERIFIED_LOCKED_EXECUTABLE_ROOTS_RETAIN_AS_DIGEST",
+      "PYTHONHASHSEED": "REGISTERED_UINT32_DECIMAL_SEED",
+      "PYTHONPATH": "EXACT_DEPLOYED_REPOSITORY_SRC_ROOT_ONLY_RETAIN_AS_LOGICAL_LABEL"
+    },
+    "data_loader_num_workers": 0,
+    "distributed_training_allowed": false,
+    "actual_threadpool_readback_required": true,
+    "actual_loaded_blas_library_set_sha256_required": true,
+    "cpu_affinity_and_numa_readback_required": true,
+    "cpu_numeric_execution_class_and_dispatch_readback_required": true,
+    "sys_path_working_directory_and_library_path_readback_required": true,
+    "trusted_collector_raw_manifest_replay_required_for_diagnostic_equivalence": true,
+    "trusted_collector_raw_manifest_replay_implemented": false
+  },
+  "pytorch_numeric_policy": {
+    "torch_version": "2.6.0+cu118",
+    "torch_version_cuda": "11.8",
+    "default_dtype": "torch.float64",
+    "automatic_mixed_precision_allowed": false,
+    "torch_compile_allowed": false,
+    "deterministic_algorithms_enabled": true,
+    "deterministic_algorithms_warn_only": false,
+    "deterministic_debug_mode": "error",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "float32_matmul_precision": "highest",
+    "torch_num_threads": 1,
+    "torch_num_interop_threads": 1,
+    "seed_calls_required": [
+      "random.seed",
+      "numpy.random.Generator_from_registered_seed_sequence",
+      "torch.manual_seed",
+      "torch.cuda.manual_seed_all"
+    ],
+    "unsupported_nondeterministic_operation_action": "HARD_FAILURE",
+    "release_or_platform_independent_bitwise_reproducibility_claim_allowed": false
+  },
+  "runtime_closure_receipts_required": [
+    "python_executable_and_elf_dependency_hashes",
+    "provisioning_tool_binary_and_version_receipt",
+    "operating_system_glibc_dynamic_loader_readback",
+    "wheelhouse_filename_size_sha256_manifest",
+    "installed_distribution_name_version_record_hash_manifest",
+    "import_origin_and_extension_module_hash_manifest",
+    "post_cuda_canary_loaded_shared_object_hash_manifest",
+    "driver_version_and_driver_library_hash",
+    "same_process_selected_gpu_binding",
+    "thread_environment_and_actual_threadpool_readback",
+    "native_threadpool_blas_affinity_numa_receipt",
+    "cpu_numeric_execution_class_and_runtime_dispatch_receipt",
+    "sys_path_working_directory_and_library_path_receipt",
+    "pytorch_numeric_policy_readback",
+    "clean_source_commit_and_tree_manifest",
+    "same_host_repeat_canary",
+    "cross_host_same_seed_canary"
+  ],
+  "canary_policy": {
+    "same_host_repeats_per_role": 2,
+    "same_host_bitwise_checkpoint_equality_required": true,
+    "same_host_bitwise_prediction_equality_required": true,
+    "cross_host_bitwise_equality_required_for_identical_environment_classification": true,
+    "cross_host_non_bitwise_result_action": "PREDECLARED_SENSITIVITY_ANALYSIS_AND_NO_REPLICATE_POOLING",
+    "pinn_canary_spec_sha256": null,
+    "registered_seed_assignment_sha256": null,
+    "gpu1_receipt_sha256": null,
+    "gpu2_receipt_sha256": null,
+    "cross_host_pair_receipt_sha256": null,
+    "status": "NOT_RUN"
+  },
+  "admission": {
+    "decision": "HOLD",
+    "formal_eligible": false,
+    "fail_closed": true,
+    "future_promotion_requires_new_versioned_final_lock": true,
+    "blockers": [
+      "INTERPRETER_ARTIFACT_AND_RUNTIME_HASHES_UNOBSERVED",
+      "PROVISIONING_TOOL_BINARY_AND_VERSION_UNBOUND",
+      "GPU1_WHEELHOUSE_AND_INSTALLED_CLOSURE_UNOBSERVED",
+      "GPU2_WHEELHOUSE_AND_INSTALLED_CLOSURE_UNOBSERVED",
+      "DRIVER_VERSION_AND_LIBRARY_UNOBSERVED",
+      "GPU_HARDWARE_EQUIVALENCE_UNOBSERVED",
+      "SAME_PROCESS_SELECTED_GPU_BINDING_UNOBSERVED",
+      "THREADPOOL_AND_LOADED_LIBRARY_READBACK_UNOBSERVED",
+      "IMPLEMENTATION_SOURCE_COMMIT_AND_TREE_UNBOUND",
+      "PINN_CANARY_SPEC_UNBOUND",
+      "SAME_HOST_REPEAT_CANARIES_NOT_RUN",
+      "CROSS_HOST_SAME_SEED_CANARY_NOT_RUN",
+      "TRUSTED_COLLECTOR_RAW_MANIFEST_REPLAY_NOT_IMPLEMENTED",
+      "REMOTE_PROVISIONING_NOT_PERFORMED"
+    ]
+  }
+}

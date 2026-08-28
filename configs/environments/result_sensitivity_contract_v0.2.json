@@ -1,0 +1,71 @@
+{
+  "analysis_plan_schema_version": "RESULT_SENSITIVITY_ANALYSIS_PLAN-v0.2",
+  "contract_id": "urban-traffic-cross-machine-engineering-qc-v0.2",
+  "engineering_qc_only": true,
+  "environment_pair_schema_version": "COMPUTE_ENVIRONMENT_PAIR-v0.2",
+  "environment_result_manifest_schema_version": "ENVIRONMENT_RESULT_ARTIFACT_SET-v0.2",
+  "execution_binding_policy": {
+    "environment_workload_plan_binding_required": true,
+    "method_raw_artifact_required": true,
+    "result_process_nonce_binding_required": true,
+    "scientific_input_raw_artifact_required": true,
+    "seed_start_time_order_required": true,
+    "workload_spec_raw_artifact_required": true
+  },
+  "minimums": {
+    "r0_repeats_per_cell": 3,
+    "r1_independent_scientific_units": 3,
+    "wall_clock_qc_samples": 3
+  },
+  "observations_schema_version": "RESULT_SENSITIVITY_OBSERVATIONS-v0.2",
+  "output_schema_version": "RESULT_SENSITIVITY_REPORT-v0.2",
+  "preregistration": {
+    "commitment_algorithm": "SHA256_CANONICAL_JSON_WITH_ZEROED_PREREGISTERED_PLAN_SHA256-v1",
+    "external_operator_sha256_mode": "DIAGNOSTIC_ONLY",
+    "formal_git_blob_verification_implemented": false,
+    "registry_relative_path": "configs/environments/result_sensitivity_preregistration_registry_v0.2.json",
+    "registry_schema_version": "RESULT_SENSITIVITY_PREREGISTRATION_REGISTRY-v0.2",
+    "trusted_registry_sha256_source": "INDEPENDENT_REPOSITORY_PREREGISTRATION_AUDIT_INPUT"
+  },
+  "result_artifact_schema_version": "NORMALIZED_RESULT_ARTIFACT-v0.2",
+  "r0_policy": {
+    "independent_process_nonce_per_repeat": true,
+    "same_budget_across_repeats": true,
+    "same_scientific_input_across_repeats": true,
+    "same_seed_assignment_across_repeats": true
+  },
+  "r1_independence_policy": {
+    "distinct_scientific_input_sha256_required": true,
+    "distinct_scientific_unit_id_required": true,
+    "raw_input_hash_replay_required": true
+  },
+  "r2_policy": {
+    "all_nonidentical_classified_environments_are_robustness_checks": true,
+    "category_invariance_required": true,
+    "equivalent_runtime_requires_identical_stable_identity": true
+  },
+  "runtime_classifications": [
+    "FULL_RUNTIME_SENSITIVITY",
+    "HARDWARE_SENSITIVITY",
+    "IDENTICAL_STABLE_IDENTITY",
+    "SOFTWARE_RUNTIME_SENSITIVITY",
+    "UNCLASSIFIED_STABLE_IDENTITY_DIFFERENCE"
+  ],
+  "schema_version": "RESULT_SENSITIVITY_CONTRACT-v0.2",
+  "seed_start_binding_schema_version": "SEED_START_BINDING-v0.2",
+  "statistical_inference_replacement": false,
+  "three_class_outcomes": [
+    "BETTER",
+    "EQUIVALENT",
+    "WORSE"
+  ],
+  "wall_clock_policy": {
+    "actual_duration_matches_monotonic_window": true,
+    "actual_duration_matches_plan_within_preregistered_fraction": true,
+    "raw_sample_endpoints_equal_execution_window": true
+  },
+  "wall_clock_artifact_schemas": {
+    "clock_power": "CLOCK_POWER_SAMPLES-v0.2",
+    "load_envelope": "LOAD_ENVELOPE_SAMPLES-v0.2"
+  }
+}

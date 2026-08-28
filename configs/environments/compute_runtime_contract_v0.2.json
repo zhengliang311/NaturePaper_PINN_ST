@@ -1,0 +1,231 @@
+{
+  "contract_id": "urban-traffic-compute-runtime-formal-admission-v0.2",
+  "evidence_policy": {
+    "cli_evidence_mode": "OUT_OF_PROCESS_DIAGNOSTIC",
+    "formal_collection_api": "IMPORTABLE_IN_PROCESS_API",
+    "formal_evidence_mode": "IN_PROCESS_FORMAL",
+    "formal_requires_context_pid_equal_collector_pid": true,
+    "out_of_process_formal_eligibility": false,
+    "self_hash_semantics": "INTEGRITY_CHECK_NOT_REMOTE_SIGNATURE"
+  },
+  "numeric_environment_policy": {
+    "accepted_cublas_workspace_config": [
+      ":16:8",
+      ":4096:8"
+    ],
+    "accepted_dynamic_disabled_values": [
+      "0",
+      "FALSE"
+    ],
+    "actual_threadpool_readback_required": true,
+    "all_thread_environment_values_required": true,
+    "blas_loaded_library_readback_required": true,
+    "blas_probe_matrix_multiplication_required": true,
+    "cpu_cuda_visible_devices_exact_value": "",
+    "cpu_affinity_readback_required": true,
+    "cpu_identity_readback_required": true,
+    "dynamic_threading_environment_variables": [
+      "MKL_DYNAMIC",
+      "OMP_DYNAMIC"
+    ],
+    "dynamic_threading_forbidden": true,
+    "fixed_thread_count_environment_variables": [
+      "BLIS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS"
+    ],
+    "gpu_cuda_visible_devices_pattern": "[A-Za-z0-9_.:-]+",
+    "gpu_selected_device_runtime_binding_required": true,
+    "numa_topology_readback_required": true,
+    "omp_num_threads_required": true,
+    "pythonhashseed_maximum": 4294967295,
+    "pythonhashseed_prelaunch_attestation_implemented": false,
+    "pythonhashseed_required_before_launch": true,
+    "required_thread_count_value": "1"
+  },
+  "pair_policy": {
+    "formal_admission_from_raw_replay": false,
+    "internal_consistency_only": true,
+    "post_exit_code_required": 0,
+    "post_result_manifest_sha256_required": true,
+    "raw_receipt_replay_required": true,
+    "required_equal_bindings": [
+      "run_id",
+      "workload_id",
+      "workload_spec_sha256",
+      "source_identity",
+      "process_nonce",
+      "context_pid",
+      "collector_pid",
+      "profile",
+      "host_identifier_sha256",
+      "scheduler_job_id"
+    ],
+    "standalone_pair_artifact_sufficient": false,
+    "strict_monotonic_order": true,
+    "trusted_launcher_admission_implemented": false,
+    "trusted_launcher_attestation_required": true
+  },
+  "pair_schema_version": "COMPUTE_ENVIRONMENT_PAIR-v0.2",
+  "phases": [
+    "ENV_PRE",
+    "ENV_POST"
+  ],
+  "profiles": {
+    "STRICT_CPU_REF": {
+      "accepted_complete_locks": [
+        {
+          "document_status_field": "status",
+          "relative_path": "configs/environments/t2_sumo_server_runtime_lock_v0.1.yaml",
+          "required_document_status": "FINAL",
+          "sha256": "ec191cc22a50e6af7f28f92406479a908ead0934d7100abd454c4dbcf08a41eb"
+        }
+      ],
+      "accelerator_policy": "CPU_ONLY",
+      "amp_allowed": false,
+      "complete_lock_policy": "EXACT_PATH_SHA_AND_FINAL_DOCUMENT_STATUS_OR_TRUSTED_RUNTIME_CONTAINER",
+      "container_policy": "TRUSTED_RUNTIME_READBACK_ONLY_NO_CALLER_ASSERTION",
+      "deterministic_algorithms_required": true,
+      "required_capabilities": [
+        "BLAS_RUNTIME",
+        "PYTHON",
+        "SOFTWARE_IDENTITY",
+        "SUMO",
+        "THREAD_CONTROL"
+      ],
+      "tf32_allowed": false
+    },
+    "STRICT_GPU_REF": {
+      "accepted_complete_locks": [],
+      "accelerator_policy": "SINGLE_CUDA_DEVICE",
+      "amp_allowed": false,
+      "complete_lock_policy": "EXACT_PATH_SHA_AND_FINAL_DOCUMENT_STATUS_OR_TRUSTED_RUNTIME_CONTAINER",
+      "container_policy": "TRUSTED_RUNTIME_READBACK_ONLY_NO_CALLER_ASSERTION",
+      "deterministic_algorithms_required": true,
+      "required_capabilities": [
+        "BLAS_RUNTIME",
+        "CUDA_GPU",
+        "PYTHON",
+        "SELECTED_GPU_BINDING",
+        "SOFTWARE_IDENTITY",
+        "SUMO",
+        "THREAD_CONTROL",
+        "TORCH"
+      ],
+      "tf32_allowed": false
+    }
+  },
+  "receipt_schema_version": "COMPUTE_ENVIRONMENT_RECEIPT-v0.2",
+  "required_stable_sections": [
+    "blas_runtime",
+    "cpu",
+    "gpu",
+    "numa",
+    "operating_system",
+    "process_affinity",
+    "python_runtime",
+    "software_identity",
+    "sumo_runtime",
+    "thread_environment",
+    "threadpool_runtime",
+    "torch_runtime"
+  ],
+  "required_volatile_sections": [
+    "cpu_load",
+    "disk",
+    "gpu_load",
+    "memory"
+  ],
+  "runtime_import_failure_policy": {
+    "actual_import_readback_required": true,
+    "error_message_sha256_only": true,
+    "formal_ineligible_on_probe_exception": true,
+    "raw_exception_message_forbidden": true
+  },
+  "runtime_sensitivity_rules": {
+    "full_runtime_fields": [
+      "python_runtime.abi_tag",
+      "python_runtime.implementation",
+      "python_runtime.major_minor",
+      "sumo_runtime.binary_sha256",
+      "sumo_runtime.traci_origin_file_sha256",
+      "sumo_runtime.version"
+    ],
+    "hardware_fields": [
+      "cpu.identity_sha256",
+      "gpu.identity_sha256",
+      "numa.topology_sha256"
+    ],
+    "software_runtime_fields": [
+      "blas_runtime.loaded_library_set_sha256",
+      "python_runtime.executable_sha256",
+      "software_identity.lock_set_sha256",
+      "torch_runtime.build_fingerprint_sha256"
+    ]
+  },
+  "schema_version": "COMPUTE_RUNTIME_CONTRACT-v0.2",
+  "source_policy": {
+    "accepted_formal_source_mode": "CLEAN_GIT_EXACT_PREREGISTERED_COMMIT",
+    "deployment_manifest_admission_implemented": false,
+    "formal_requires_clean_worktree": true,
+    "formal_requires_exact_preregistered_commit": true,
+    "formal_requires_git_repository": true,
+    "git_snapshot_before_after_required": true,
+    "git_source_manifest_algorithm": "SHA256_GIT_LS_TREE_R_FULL_TREE_Z_V1",
+    "git_tree_must_use_observed_commit_not_head_symbol": true
+  },
+  "software_runtime_semantic_binding_policy": {
+    "formal_admission_implemented": false,
+    "reason_code": "SOFTWARE_RUNTIME_SEMANTIC_BINDING_UNIMPLEMENTED",
+    "required_bindings": [
+      "DYNAMIC_DEPENDENCY_CLOSURE_TO_LOCK",
+      "PYTHON_EXECUTABLE_TO_LOCK",
+      "SUMOLIB_ACTUAL_IMPORT_TREE_TO_LOCK",
+      "TRACI_ACTUAL_IMPORT_TREE_TO_LOCK"
+    ],
+    "single_read_lock_bytes_required": true
+  },
+  "sumo_runtime_policy": {
+    "accepted_binary_sha256": [
+      "19a464e239897f301436ede0a8a26ce5b84b6445d1fefb416625cf2f7d3adb85"
+    ],
+    "accepted_first_line_formats": [
+      "Eclipse SUMO sumo {SEMVER}",
+      "Eclipse SUMO sumo Version {SEMVER}"
+    ],
+    "accepted_full_output_sha256": [
+      "797402cabec10cb7358bd9d97881e6ec86756757b11a8f81d02c1407af79ba1f"
+    ],
+    "accepted_versions": [
+      "1.25.0"
+    ],
+    "additional_sumo_headers_forbidden": true,
+    "binary_sha256_required": true,
+    "full_output_sha256_required": true,
+    "traci_origin_sha256_required": true,
+    "unambiguous_three_component_semver_required": true
+  },
+  "thread_environment_allowlist": [
+    "BLIS_NUM_THREADS",
+    "CUBLAS_WORKSPACE_CONFIG",
+    "CUDA_VISIBLE_DEVICES",
+    "MKL_DYNAMIC",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "OMP_DYNAMIC",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "PYTHONHASHSEED",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "trusted_launcher_policy": {
+    "attestation_implemented": false,
+    "formal_admission_without_attestation": false,
+    "reason_code": "TRUSTED_LAUNCHER_ATTESTATION_UNAVAILABLE",
+    "result_artifact_replay_required": true,
+    "workload_process_start_binding_required": true
+  }
+}
