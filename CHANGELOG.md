@@ -1,5 +1,45 @@
 # Changelog
 
+## Compute-resource attribution and result-sensitivity closure - 2026-08-29
+
+- Added a seven-axis compute-environment identity model that separates the
+  physical host, numerical runtime equivalence, and exact scheduler/resource
+  allocation. Workload-exposed CPU topology, NUMA/memory capacity and cgroup
+  limits, selected GPU hardware class, and selected GPU firmware class are
+  replayed without placing instance identifiers in factor axes.
+- Bound strict GPU diagnostics to one canonical GPU UUID, rejected ordinal
+  visibility and known unavailable identifiers, linked hardware and firmware
+  through one hashed allocation-only device record, and retained the inability
+  to attest arbitrary identifier preimages as an explicit formal blocker.
+- Repaired pointer-width-safe Windows process-affinity and loaded-module API
+  calls. Windows hosts above one processor group, or hosts without complete
+  CPU-topology, memory-capacity, firmware, or group-aware evidence, remain
+  fail-closed rather than being treated as comparable resources.
+- Added exact PRE/workload/POST scientific-input binding, workload monotonic
+  bounds, selected-resource class hashes, strict namespace/cpuset/memset and
+  scheduler cross-checks, and anchored dynamic-library classification. Missing
+  BIOS or CPU-microcode evidence now blocks a common-runtime interpretation.
+- Added result-sensitivity replay with complete contrast-family crossing over
+  declared urban-traffic scientific units and algorithmic seeds, exact
+  scientific payload bytes, fixed-work counts, execution order, resource
+  placement, upstream compute reasons, and scalar tolerance calculations.
+- Closed diagnostic false-pass paths involving resource drift, scientific
+  input substitution, injected environment verifiers, block-label aliasing,
+  unequal fixed work, wall-clock window substitution, incomplete condition
+  coverage, negative-zero tolerances, and missing upstream evidence.
+- Kept scientific inference, candidate-versus-strongest-baseline
+  difference-in-differences, native SUMO/PINN estimand replay, formal compute
+  admission, and wall-clock performance comparability explicitly false. No
+  SUMO traffic step, TraCI traffic process, PINN training step, or remote
+  scientific experiment was executed for this engineering milestone.
+- Final independent validation used compute contract
+  `a209971e70ebf763a0a7767fca451f355d7c1d04f0cfbcfe40ab12f297c17a0f`
+  and result-sensitivity contract
+  `a3738193c2ae05c3ac1ced92c17e843deb6cb38fb8c42b306f8493d102f6307e`;
+  compute tests passed 70/70, result tests passed 42/42, the selected
+  compatibility suite passed 68/68, and both independent red teams reported
+  no remaining P0 or P1 false-pass path in their tested scope.
+
 ## Machine reproducibility and DB diagnostic closure — 2026-08-29
 
 - Recorded read-only GPU/CPU environment differences without storing private

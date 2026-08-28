@@ -199,11 +199,21 @@ def _process_affinity() -> dict[str, Any]:
     if affinity is None and sys.platform == "win32":
         try:
             import ctypes
+            from ctypes import wintypes
 
-            process = ctypes.windll.kernel32.GetCurrentProcess()
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel32.GetCurrentProcess.argtypes = []
+            kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+            kernel32.GetProcessAffinityMask.argtypes = [
+                wintypes.HANDLE,
+                ctypes.POINTER(ctypes.c_size_t),
+                ctypes.POINTER(ctypes.c_size_t),
+            ]
+            kernel32.GetProcessAffinityMask.restype = wintypes.BOOL
+            process = kernel32.GetCurrentProcess()
             process_mask = ctypes.c_size_t()
             system_mask = ctypes.c_size_t()
-            ok = ctypes.windll.kernel32.GetProcessAffinityMask(
+            ok = kernel32.GetProcessAffinityMask(
                 process,
                 ctypes.byref(process_mask),
                 ctypes.byref(system_mask),
@@ -364,18 +374,34 @@ def _loaded_library_paths() -> list[Path]:
             import ctypes
             from ctypes import wintypes
 
-            process = ctypes.windll.kernel32.GetCurrentProcess()
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            psapi = ctypes.WinDLL("psapi", use_last_error=True)
+            kernel32.GetCurrentProcess.argtypes = []
+            kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+            psapi.EnumProcessModules.argtypes = [
+                wintypes.HANDLE,
+                ctypes.POINTER(wintypes.HMODULE),
+                wintypes.DWORD,
+                ctypes.POINTER(wintypes.DWORD),
+            ]
+            psapi.EnumProcessModules.restype = wintypes.BOOL
+            psapi.GetModuleFileNameExW.argtypes = [
+                wintypes.HANDLE,
+                wintypes.HMODULE,
+                wintypes.LPWSTR,
+                wintypes.DWORD,
+            ]
+            psapi.GetModuleFileNameExW.restype = wintypes.DWORD
+            process = kernel32.GetCurrentProcess()
             modules = (wintypes.HMODULE * 4096)()
             needed = wintypes.DWORD()
-            if ctypes.windll.psapi.EnumProcessModules(
+            if psapi.EnumProcessModules(
                 process, modules, ctypes.sizeof(modules), ctypes.byref(needed)
             ):
                 count = min(needed.value // ctypes.sizeof(wintypes.HMODULE), len(modules))
                 for index in range(count):
                     buffer = ctypes.create_unicode_buffer(32768)
-                    if ctypes.windll.psapi.GetModuleFileNameExW(
-                        process, modules[index], buffer, len(buffer)
-                    ):
+                    if psapi.GetModuleFileNameExW(process, modules[index], buffer, len(buffer)):
                         paths.add(Path(buffer.value))
         except (AttributeError, OSError, ValueError):
             pass

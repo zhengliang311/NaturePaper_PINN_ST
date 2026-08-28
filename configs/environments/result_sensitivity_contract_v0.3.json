@@ -1,0 +1,269 @@
+{
+  "admission_policy": {
+    "diagnostic_design_environment_result_byte_replay_can_pass": true,
+    "diagnostic_engineering_qc_can_pass": false,
+    "formal_engineering_qc_implemented": false,
+    "formal_result_sensitivity_admission_implemented": false,
+    "scientific_independence_established": false,
+    "scientific_inference_supported": false
+  },
+  "axis_policy": {
+    "allocation_identity_is_a_run_identity_not_a_contrast_axis": true,
+    "axes": [
+      "PHYSICAL_HARDWARE",
+      "FIRMWARE_DRIVER",
+      "OS_KERNEL",
+      "INTERPRETER_RUNTIME",
+      "SUMO_TRACI_RUNTIME",
+      "SCIENTIFIC_LIBRARIES",
+      "NUMERICAL_POLICY"
+    ],
+    "joint_category_prefix": "JOINT__",
+    "multi_axis_must_not_receive_single_axis_label": true,
+    "physical_instance_is_host_relationship_not_causal_axis": true,
+    "runtime_equivalence_composite_includes_all_factor_axes": true
+  },
+  "contrast_types": {
+    "CROSS_HOST_HARDWARE_STACK_BUNDLE": {
+      "allowed_changed_axes": [
+        "PHYSICAL_HARDWARE",
+        "FIRMWARE_DRIVER"
+      ],
+      "host_relationship": "DIFFERENT_PHYSICAL_INSTANCE",
+      "minimum_changed_axis_count": 1,
+      "required_changed_axes": [
+        "PHYSICAL_HARDWARE"
+      ],
+      "required_equal_axes": [
+        "OS_KERNEL",
+        "INTERPRETER_RUNTIME",
+        "SUMO_TRACI_RUNTIME",
+        "SCIENTIFIC_LIBRARIES",
+        "NUMERICAL_POLICY"
+      ]
+    },
+    "CROSS_HOST_COMMON_RUNTIME": {
+      "allowed_changed_axes": [],
+      "host_relationship": "DIFFERENT_PHYSICAL_INSTANCE",
+      "minimum_changed_axis_count": 0,
+      "required_equal_axes": [
+        "PHYSICAL_HARDWARE",
+        "FIRMWARE_DRIVER",
+        "OS_KERNEL",
+        "INTERPRETER_RUNTIME",
+        "SUMO_TRACI_RUNTIME",
+        "SCIENTIFIC_LIBRARIES",
+        "NUMERICAL_POLICY"
+      ]
+    },
+    "MULTI_AXIS_ROBUSTNESS": {
+      "changed_axes": "DERIVED_AT_REPLAY",
+      "host_relationship": "PREREGISTERED_SAME_OR_DIFFERENT",
+      "minimum_changed_axis_count": 2
+    },
+    "SAME_HOST_REPEAT": {
+      "changed_axes": [],
+      "host_relationship": "SAME_PHYSICAL_INSTANCE",
+      "minimum_changed_axis_count": 0
+    },
+    "SAME_HOST_SUMO_VERSION": {
+      "changed_axes": [
+        "SUMO_TRACI_RUNTIME"
+      ],
+      "host_relationship": "SAME_PHYSICAL_INSTANCE",
+      "minimum_changed_axis_count": 1
+    }
+  },
+  "contrast_family_policy": {
+    "each_family_covers_full_seed_by_declared_unit_crossing": true,
+    "environment_executions_per_family_minimum": 12,
+    "method_pair_family_crossing_implemented": false
+  },
+  "contract_id": "urban-traffic-result-sensitivity-engineering-qc-v0.3",
+  "environment_verifier_adapter": {
+    "authoritative_input_sequence": [
+      "SCIENTIFIC_WORKLOAD_RAW",
+      "ENV_PRE_RAW",
+      "WORKLOAD_RECEIPT_RAW",
+      "ENV_POST_RAW"
+    ],
+    "callable": "verify_run",
+    "compatibility_pre_post_only_is_authoritative": false,
+    "keyword_arguments": [
+      "pre_raw",
+      "workload_raw",
+      "post_raw",
+      "expected_workload_spec_raw_sha256",
+      "scientific_workload_raw",
+      "contract",
+      "contract_raw"
+    ],
+    "module": "scripts.remote.verify_compute_environment_v03",
+    "report_schema_version": "COMPUTE_ENVIRONMENT_PAIR-v0.3",
+    "required_report_fields": [
+      "allocation_identity_sha256",
+      "cpuset_identity_sha256",
+      "workload_exposed_firmware_class_identity_sha256",
+      "workload_exposed_resource_class_identity_sha256",
+      "firmware_driver_identity_sha256",
+      "formal_admission",
+      "gpu_visible_set_identity_sha256",
+      "interpreter_runtime_identity_sha256",
+      "numerical_policy_identity_sha256",
+      "os_kernel_identity_sha256",
+      "physical_hardware_identity_sha256",
+      "physical_instance_identity_sha256",
+      "post_collected_at_utc",
+      "post_raw_sha256",
+      "pre_collected_at_utc",
+      "pre_raw_sha256",
+      "process_identity_sha256",
+      "process_nonce_sha256",
+      "result_manifest_sha256",
+      "run_id",
+      "runtime_equivalence_identity_sha256",
+      "schema_version",
+      "scientific_input_manifest_sha256",
+      "scientific_libraries_identity_sha256",
+      "selected_device_identity_sha256",
+      "sumo_traci_runtime_identity_sha256",
+      "upstream_pair_sha256",
+      "upstream_reason_codes",
+      "wall_clock_performance_controls_closed",
+      "wall_clock_unclosed_performance_controls",
+      "workload_end_monotonic_ns",
+      "workload_receipt_sha256",
+      "workload_spec_raw_sha256",
+      "workload_start_monotonic_ns"
+    ]
+  },
+  "execution_identity_policy": {
+    "allocation_identity_may_be_shared_within_preregistered_block": true,
+    "allocation_cpuset_and_visible_device_set_must_match_when_shared": true,
+    "cross_block_allocation_reuse_requires_explicit_plan_policy": true,
+    "process_identity_unique_across_executions": true,
+    "process_nonce_unique_across_executions": true,
+    "run_id_unique_across_executions": true
+  },
+  "execution_order_policy": {
+    "block_id_must_map_to_exactly_one_contrast_and_scientific_cell": true,
+    "block_members_must_be_contiguous": true,
+    "contrast_members_share_one_block": true,
+    "independent_trusted_timestamp_implemented": false,
+    "order_receipt_bound_before_first_environment_pre": true,
+    "ordered_execution_ids_must_follow_strict_nonoverlapping_pre_post_intervals": true,
+    "strategy": "BLOCK_RANDOMIZED_WITHIN_SCIENTIFIC_UNIT_SEED"
+  },
+  "formal_blockers": [
+    "CANDIDATE_STRONGEST_BASELINE_DIFFERENCE_IN_DIFFERENCES_UNIMPLEMENTED",
+    "EQUAL_WORK_PERFORMANCE_ESTIMAND_UNIMPLEMENTED",
+    "FORMAL_RESULT_SENSITIVITY_ADMISSION_NOT_IMPLEMENTED",
+    "INDEPENDENT_TRUSTED_TIMESTAMP_NOT_IMPLEMENTED",
+    "METHOD_PAIR_CONTRAST_FAMILY_CROSSING_UNIMPLEMENTED",
+    "PREREGISTRATION_REPORT_RAW_REPLAY_NOT_CONSUMED",
+    "RANDOMIZATION_SEED_REVEAL_AND_ORDER_REPLAY_UNIMPLEMENTED",
+    "SCIENTIFIC_SAMPLING_HIERARCHY_UNCLOSED",
+    "SCIENTIFIC_RESULT_ESTIMAND_SEMANTIC_REPLAY_UNIMPLEMENTED",
+    "SOURCE_OBJECT_REPLAY_NOT_BOUND_TO_RESULT_SENSITIVITY_V03",
+    "WORKLOAD_SPECIFIC_RAW_WORK_COUNT_REPLAY_UNIMPLEMENTED"
+  ],
+  "method_comparison_policy": {
+    "candidate_vs_strongest_baseline_difference_in_differences_implemented": false,
+    "method_pair_blocking_implemented": false
+  },
+  "minimums": {
+    "distinct_declared_scientific_units": 3,
+    "seeds_per_declared_scientific_unit": 2,
+    "wall_clock_samples": 30
+  },
+  "payload_policy": {
+    "compute_scientific_input_manifest_equals_exact_scientific_workload_raw_sha256": true,
+    "launcher_placement_is_not_scientific_payload": true,
+    "raw_payload_bytes_required": true,
+    "semantic_payload_manifest_required": true,
+    "semantic_payload_manifest_raw_bytes_identical_within_contrast": true,
+    "scientific_workload_raw_bytes_identical_within_contrast": true
+  },
+  "result_policy": {
+    "allowed_estimand_transformation": "IDENTITY",
+    "direction_required": true,
+    "missing_value_policy": "FAIL_CLOSED",
+    "negative_zero_tolerance_forbidden": true,
+    "raw_scientific_result_required": true,
+    "relative_tolerance_scale": "MAX_ABSOLUTE_CONTRAST_MEMBER_VALUE",
+    "semantic_result_manifest_required": true,
+    "workload_result_manifest_binding_required": true
+  },
+  "resource_attribution_policy": {
+    "common_resource_contrasts_require_equal_deinstantiated_classes": [
+      "SAME_HOST_REPEAT",
+      "SAME_HOST_SUMO_VERSION",
+      "CROSS_HOST_COMMON_RUNTIME"
+    ],
+    "cross_host_exact_cpuset_gpu_uuid_and_pci_may_differ": true,
+    "resource_firmware_class_change_requires_firmware_driver_axis_change": true,
+    "resource_hardware_class_change_requires_physical_hardware_axis_change": true,
+    "same_host_single_factor_contrasts_require_exact_compute_placement": true
+  },
+  "schema_version": "RESULT_SENSITIVITY_CONTRACT-v0.3",
+  "seed_scientific_unit_policy": {
+    "full_seed_by_declared_unit_crossing_required": true,
+    "seed_count_is_not_scientific_replicate_count": true,
+    "unit_count_label": "distinct_declared_scientific_unit_count"
+  },
+  "test_injection_policy": {
+    "injected_environment_verifier_allowed_only_with_explicit_test_flag": true,
+    "injected_environment_verifier_forces_all_diagnostics_false": true,
+    "production_environment_verifier_injection_forbidden": true
+  },
+  "upstream_compute_policy": {
+    "exact_sorted_pair_reason_codes_required": true,
+    "mandatory_global_reason_codes": [
+      "GPU_IDENTIFIER_PREIMAGE_FORMAT_ATTESTATION_UNIMPLEMENTED",
+      "WALL_CLOCK_RESOURCE_POLICY_INCOMPLETE"
+    ],
+    "nonformal_evidence_reasons_block_equivalence_interpretation": true,
+    "per_execution_pair_hash_and_reason_codes_reported": true,
+    "top_level_sorted_reason_code_union_reported": true
+  },
+  "wall_clock_policy": {
+    "allocation_and_process_identity_binding_required": true,
+    "cpuset_and_selected_device_binding_required": true,
+    "equal_fixed_scientific_work_budget_required": true,
+    "exclusive_allocation_observation_required": true,
+    "fixed_sampling_interval_preregistered": true,
+    "first_and_last_sample_equal_workload_window_endpoints": true,
+    "maximum_gap_and_deviation_fraction_preregistered": true,
+    "os_authoritative_exclusivity_implemented": false,
+    "performance_control_closure_implemented": false,
+    "performance_controls_unclosed": [
+      "CGROUP_MEMORY_MAX_HIGH_SWAP",
+      "CO_TENANCY_CLOSURE",
+      "CPU_FREQUENCY_GOVERNOR",
+      "CPU_SMT_STATE",
+      "CPU_TURBO_STATE",
+      "GPU_COMPUTE_MODE",
+      "GPU_ECC_MODE",
+      "GPU_MIG_MODE",
+      "GPU_PCIE_LINK_STATE",
+      "GPU_POWER_AND_CLOCK_LIMITS",
+      "HOST_RAM_CLASS",
+      "THERMAL_AND_WARMUP_TELEMETRY"
+    ],
+    "sampler_executable_raw_identity_required": true,
+    "sampler_receipt_required_for_wall_clock_budget": true,
+    "sampler_source_raw_identity_required": true,
+    "strict_monotonic_samples_required": true
+  },
+  "work_count_policy": {
+    "fixed_work_count_and_unit_frozen_in_analysis_plan": true,
+    "fixed_work_count_and_unit_equal_within_contrast": true,
+    "raw_trace_required": true,
+    "receipt_required": true,
+    "supported_formal_replay_adapters": [],
+    "workload_kinds": [
+      "PINN_TRAINING",
+      "SUMO_TRAFFIC_SIMULATION"
+    ]
+  }
+}

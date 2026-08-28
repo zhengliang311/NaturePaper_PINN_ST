@@ -1,0 +1,323 @@
+{
+  "$defs": {
+    "analysis_plan": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {"$ref": "#/$defs/id"},
+        "allocation_reuse_policy": {"additionalProperties": false, "properties": {"cross_block_reuse": {"const": "FORBIDDEN"}, "within_block_shared_allocation": {"const": "ALLOWED_PREFERRED"}}, "required": ["cross_block_reuse", "within_block_shared_allocation"], "type": "object"},
+        "contrasts": {"items": {"$ref": "#/$defs/contrast"}, "minItems": 1, "type": "array"},
+        "design": {"$ref": "#/$defs/design"},
+        "environment_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "execution_order_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "executions": {"items": {"$ref": "#/$defs/execution"}, "minItems": 1, "type": "array"},
+        "method_comparison_policy": {"additionalProperties": false, "properties": {"candidate_vs_strongest_baseline_difference_in_differences_implemented": {"const": false}, "method_pair_blocking_implemented": {"const": false}}, "required": ["candidate_vs_strongest_baseline_difference_in_differences_implemented", "method_pair_blocking_implemented"], "type": "object"},
+        "metrics": {"items": {"$ref": "#/$defs/metric"}, "minItems": 1, "type": "array"},
+        "preregistration_report_sha256": {"$ref": "#/$defs/sha256"},
+        "schema_version": {"const": "RESULT_SENSITIVITY_ANALYSIS_PLAN-v0.3"},
+        "source_commit": {"oneOf": [{"pattern": "^[0-9a-f]{40}$", "type": "string"}, {"pattern": "^[0-9a-f]{64}$", "type": "string"}]},
+        "status": {"enum": ["DRAFT_EXAMPLE_DO_NOT_EXECUTE", "FROZEN_FOR_EXECUTION"]}
+      },
+      "required": ["analysis_id", "allocation_reuse_policy", "contrasts", "design", "environment_contract_sha256", "execution_order_receipt_sha256", "executions", "method_comparison_policy", "metrics", "preregistration_report_sha256", "schema_version", "source_commit", "status"],
+      "type": "object"
+    },
+    "contrast": {
+      "additionalProperties": false,
+      "properties": {
+        "contrast_family_id": {"$ref": "#/$defs/id"},
+        "contrast_id": {"$ref": "#/$defs/id"},
+        "contrast_type": {"enum": ["SAME_HOST_REPEAT", "SAME_HOST_SUMO_VERSION", "CROSS_HOST_COMMON_RUNTIME", "CROSS_HOST_HARDWARE_STACK_BUNDLE", "MULTI_AXIS_ROBUSTNESS"]},
+        "member_execution_ids": {"items": {"$ref": "#/$defs/id"}, "maxItems": 2, "minItems": 2, "type": "array", "uniqueItems": true},
+        "preregistered_axis_category": {"$ref": "#/$defs/id"},
+        "preregistered_changed_axes": {"items": {"enum": ["PHYSICAL_HARDWARE", "FIRMWARE_DRIVER", "OS_KERNEL", "INTERPRETER_RUNTIME", "SUMO_TRACI_RUNTIME", "SCIENTIFIC_LIBRARIES", "NUMERICAL_POLICY"]}, "type": "array", "uniqueItems": true},
+        "preregistered_host_instance_relationship": {"enum": ["SAME_PHYSICAL_INSTANCE", "DIFFERENT_PHYSICAL_INSTANCE"]}
+      },
+      "required": ["contrast_family_id", "contrast_id", "contrast_type", "member_execution_ids", "preregistered_axis_category", "preregistered_changed_axes", "preregistered_host_instance_relationship"],
+      "type": "object"
+    },
+    "declared_unit": {
+      "additionalProperties": false,
+      "properties": {
+        "declared_scientific_unit_id": {"$ref": "#/$defs/id"},
+        "sampling_hierarchy_status": {"const": "DECLARED_NOT_PROVEN_INDEPENDENT"}
+      },
+      "required": ["declared_scientific_unit_id", "sampling_hierarchy_status"],
+      "type": "object"
+    },
+    "design": {
+      "additionalProperties": false,
+      "properties": {
+        "declared_scientific_units": {"items": {"$ref": "#/$defs/declared_unit"}, "minItems": 3, "type": "array"},
+        "full_seed_by_declared_unit_crossing_required": {"const": true},
+        "scientific_independence_claimed": {"const": false},
+        "seeds": {"items": {"$ref": "#/$defs/id"}, "minItems": 2, "type": "array", "uniqueItems": true},
+        "seeds_counted_as_scientific_replicates": {"const": false},
+        "unit_seed_cells": {"items": {"$ref": "#/$defs/unit_seed_cell"}, "minItems": 6, "type": "array"}
+      },
+      "required": ["declared_scientific_units", "full_seed_by_declared_unit_crossing_required", "scientific_independence_claimed", "seeds", "seeds_counted_as_scientific_replicates", "unit_seed_cells"],
+      "type": "object"
+    },
+    "evidence_catalog": {
+      "additionalProperties": false,
+      "properties": {
+        "executions": {"items": {"$ref": "#/$defs/evidence_catalog_execution"}, "minItems": 1, "type": "array"},
+        "schema_version": {"const": "RESULT_SENSITIVITY_EVIDENCE_CATALOG-v0.3"}
+      },
+      "required": ["executions", "schema_version"],
+      "type": "object"
+    },
+    "evidence_catalog_execution": {
+      "additionalProperties": false,
+      "properties": {
+        "execution_id": {"$ref": "#/$defs/id"},
+        "launcher_placement_path": {"$ref": "#/$defs/path"},
+        "post_path": {"$ref": "#/$defs/path"},
+        "pre_path": {"$ref": "#/$defs/path"},
+        "scientific_result_path": {"$ref": "#/$defs/path"},
+        "scientific_workload_path": {"$ref": "#/$defs/path"},
+        "semantic_result_manifest_path": {"$ref": "#/$defs/path"},
+        "semantic_payload_manifest_path": {"$ref": "#/$defs/path"},
+        "semantic_payload_paths": {"additionalProperties": {"$ref": "#/$defs/path"}, "minProperties": 1, "type": "object"},
+        "wall_clock_sampler_executable_path": {"oneOf": [{"$ref": "#/$defs/path"}, {"type": "null"}]},
+        "wall_clock_sampler_path": {"oneOf": [{"$ref": "#/$defs/path"}, {"type": "null"}]},
+        "wall_clock_sampler_source_path": {"oneOf": [{"$ref": "#/$defs/path"}, {"type": "null"}]},
+        "work_count_receipt_path": {"$ref": "#/$defs/path"},
+        "work_count_trace_path": {"$ref": "#/$defs/path"},
+        "workload_path": {"$ref": "#/$defs/path"}
+      },
+      "required": ["execution_id", "launcher_placement_path", "post_path", "pre_path", "scientific_result_path", "scientific_workload_path", "semantic_payload_manifest_path", "semantic_payload_paths", "semantic_result_manifest_path", "wall_clock_sampler_executable_path", "wall_clock_sampler_path", "wall_clock_sampler_source_path", "work_count_receipt_path", "work_count_trace_path", "workload_path"],
+      "type": "object"
+    },
+    "execution": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"wall_clock_telemetry_enabled": {"const": false}}, "required": ["wall_clock_telemetry_enabled"]},
+          "then": {"properties": {"wall_clock_max_gap_ns": {"type": "null"}, "wall_clock_max_interval_deviation_ppm": {"type": "null"}, "wall_clock_sampler_executable_raw_sha256": {"type": "null"}, "wall_clock_sampler_raw_sha256": {"type": "null"}, "wall_clock_sampler_source_raw_sha256": {"type": "null"}, "wall_clock_sampling_interval_ns": {"type": "null"}}},
+          "else": {"properties": {"wall_clock_max_gap_ns": {"minimum": 1, "type": "integer"}, "wall_clock_max_interval_deviation_ppm": {"maximum": 1000000, "minimum": 0, "type": "integer"}, "wall_clock_sampler_executable_raw_sha256": {"$ref": "#/$defs/sha256"}, "wall_clock_sampler_raw_sha256": {"$ref": "#/$defs/sha256"}, "wall_clock_sampler_source_raw_sha256": {"$ref": "#/$defs/sha256"}, "wall_clock_sampling_interval_ns": {"minimum": 1, "type": "integer"}}}
+        }
+      ],
+      "properties": {
+        "compute_workload_spec_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "contrast_id": {"$ref": "#/$defs/id"},
+        "environment_id": {"$ref": "#/$defs/id"},
+        "execution_id": {"$ref": "#/$defs/id"},
+        "expected_cpuset_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "expected_gpu_visible_set_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "expected_post_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "expected_pre_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "expected_selected_device_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "expected_work_count": {"minimum": 1, "type": "integer"},
+        "expected_work_count_unit": {"$ref": "#/$defs/id"},
+        "expected_workload_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "launcher_placement_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "scientific_cell_id": {"$ref": "#/$defs/id"},
+        "scientific_result_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "scientific_work_budget_kind": {"const": "FIXED_WORK"},
+        "scientific_workload_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "semantic_payload_manifest_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "semantic_result_manifest_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "wall_clock_max_gap_ns": {"oneOf": [{"minimum": 1, "type": "integer"}, {"type": "null"}]},
+        "wall_clock_max_interval_deviation_ppm": {"oneOf": [{"maximum": 1000000, "minimum": 0, "type": "integer"}, {"type": "null"}]},
+        "wall_clock_sampler_executable_raw_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "wall_clock_sampler_raw_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "wall_clock_sampler_source_raw_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "wall_clock_sampling_interval_ns": {"oneOf": [{"minimum": 1, "type": "integer"}, {"type": "null"}]},
+        "wall_clock_telemetry_enabled": {"type": "boolean"},
+        "work_count_receipt_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "work_count_trace_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "workload_kind": {"enum": ["PINN_TRAINING", "SUMO_TRAFFIC_SIMULATION"]}
+      },
+      "required": ["compute_workload_spec_raw_sha256", "contrast_id", "environment_id", "execution_id", "expected_cpuset_identity_sha256", "expected_gpu_visible_set_identity_sha256", "expected_post_raw_sha256", "expected_pre_raw_sha256", "expected_selected_device_identity_sha256", "expected_work_count", "expected_work_count_unit", "expected_workload_receipt_sha256", "launcher_placement_raw_sha256", "scientific_cell_id", "scientific_result_raw_sha256", "scientific_work_budget_kind", "scientific_workload_raw_sha256", "semantic_payload_manifest_raw_sha256", "semantic_result_manifest_raw_sha256", "wall_clock_max_gap_ns", "wall_clock_max_interval_deviation_ppm", "wall_clock_sampler_executable_raw_sha256", "wall_clock_sampler_raw_sha256", "wall_clock_sampler_source_raw_sha256", "wall_clock_sampling_interval_ns", "wall_clock_telemetry_enabled", "work_count_receipt_raw_sha256", "work_count_trace_raw_sha256", "workload_kind"],
+      "type": "object"
+    },
+    "execution_order": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {"$ref": "#/$defs/id"},
+        "block_assignments": {"items": {"additionalProperties": false, "properties": {"block_id": {"$ref": "#/$defs/id"}, "contrast_id": {"$ref": "#/$defs/id"}, "execution_id": {"$ref": "#/$defs/id"}, "scientific_cell_id": {"$ref": "#/$defs/id"}}, "required": ["block_id", "contrast_id", "execution_id", "scientific_cell_id"], "type": "object"}, "minItems": 1, "type": "array"},
+        "first_environment_pre_not_before_utc": {"format": "date-time", "type": "string"},
+        "generated_at_utc": {"format": "date-time", "type": "string"},
+        "ordered_execution_ids": {"items": {"$ref": "#/$defs/id"}, "minItems": 1, "type": "array", "uniqueItems": true},
+        "randomization_seed_commitment_sha256": {"$ref": "#/$defs/sha256"},
+        "receipt_nonce_sha256": {"$ref": "#/$defs/sha256"},
+        "schema_version": {"const": "RESULT_SENSITIVITY_EXECUTION_ORDER-v0.3"},
+        "strategy": {"const": "BLOCK_RANDOMIZED_WITHIN_SCIENTIFIC_UNIT_SEED"}
+      },
+      "required": ["analysis_id", "block_assignments", "first_environment_pre_not_before_utc", "generated_at_utc", "ordered_execution_ids", "randomization_seed_commitment_sha256", "receipt_nonce_sha256", "schema_version", "strategy"],
+      "type": "object"
+    },
+    "id": {"pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$", "type": "string"},
+    "launcher_placement": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {"$ref": "#/$defs/id"},
+        "environment_id": {"$ref": "#/$defs/id"},
+        "execution_id": {"$ref": "#/$defs/id"},
+        "placement_token_sha256": {"$ref": "#/$defs/sha256"},
+        "requested_cpuset_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "requested_device_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "requested_gpu_visible_set_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "requested_resource_class": {"$ref": "#/$defs/id"},
+        "schema_version": {"const": "LAUNCHER_PLACEMENT-v0.3"},
+        "scientific_workload_raw_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "required": ["analysis_id", "environment_id", "execution_id", "placement_token_sha256", "requested_cpuset_identity_sha256", "requested_device_identity_sha256", "requested_gpu_visible_set_identity_sha256", "requested_resource_class", "schema_version", "scientific_workload_raw_sha256"],
+      "type": "object"
+    },
+    "metric": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_equivalence_tolerance_hex": {"pattern": "^0x[0-9a-f]+(?:\\.[0-9a-f]+)?p[+-][0-9]+$", "type": "string"},
+        "direction": {"enum": ["HIGHER_IS_BETTER", "LOWER_IS_BETTER"]},
+        "estimand": {"$ref": "#/$defs/id"},
+        "metric_id": {"$ref": "#/$defs/id"},
+        "missing_value_policy": {"const": "FAIL_CLOSED"},
+        "relative_equivalence_tolerance_hex": {"pattern": "^0x[0-9a-f]+(?:\\.[0-9a-f]+)?p[+-][0-9]+$", "type": "string"},
+        "transformation": {"const": "IDENTITY"}
+      },
+      "required": ["absolute_equivalence_tolerance_hex", "direction", "estimand", "metric_id", "missing_value_policy", "relative_equivalence_tolerance_hex", "transformation"],
+      "type": "object"
+    },
+    "path": {"pattern": "^[A-Za-z0-9_.@+-]+(?:/[A-Za-z0-9_.@+-]+)*$", "type": "string"},
+    "scientific_result": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {"$ref": "#/$defs/id"},
+        "execution_id": {"$ref": "#/$defs/id"},
+        "metrics": {"items": {"additionalProperties": false, "properties": {"metric_id": {"$ref": "#/$defs/id"}, "value_hex": {"pattern": "^-?0x[0-9a-f]+(?:\\.[0-9a-f]+)?p[+-][0-9]+$", "type": "string"}}, "required": ["metric_id", "value_hex"], "type": "object"}, "minItems": 1, "type": "array"},
+        "schema_version": {"const": "SCIENTIFIC_RESULT_ARTIFACT-v0.3"},
+        "scientific_cell_id": {"$ref": "#/$defs/id"}
+      },
+      "required": ["analysis_id", "execution_id", "metrics", "schema_version", "scientific_cell_id"],
+      "type": "object"
+    },
+    "scientific_result_manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {"$ref": "#/$defs/id"},
+        "execution_id": {"$ref": "#/$defs/id"},
+        "metric_ids": {"items": {"$ref": "#/$defs/id"}, "minItems": 1, "type": "array", "uniqueItems": true},
+        "schema_version": {"const": "SCIENTIFIC_RESULT_MANIFEST-v0.3"},
+        "scientific_cell_id": {"$ref": "#/$defs/id"},
+        "scientific_result_raw_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "required": ["analysis_id", "execution_id", "metric_ids", "schema_version", "scientific_cell_id", "scientific_result_raw_sha256"],
+      "type": "object"
+    },
+    "scientific_workload": {
+      "additionalProperties": false,
+      "properties": {
+        "budget_artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "declared_scientific_unit_id": {"$ref": "#/$defs/id"},
+        "method_artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "schema_version": {"const": "SCIENTIFIC_WORKLOAD-v0.3"},
+        "scientific_cell_id": {"$ref": "#/$defs/id"},
+        "scientific_work_budget_kind": {"const": "FIXED_WORK"},
+        "seed_assignment_sha256": {"$ref": "#/$defs/sha256"},
+        "seed_id": {"$ref": "#/$defs/id"},
+        "semantic_payload_manifest_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "work_count_unit": {"$ref": "#/$defs/id"},
+        "workload_kind": {"enum": ["PINN_TRAINING", "SUMO_TRAFFIC_SIMULATION"]}
+      },
+      "required": ["budget_artifact_sha256", "declared_scientific_unit_id", "method_artifact_sha256", "schema_version", "scientific_cell_id", "scientific_work_budget_kind", "seed_assignment_sha256", "seed_id", "semantic_payload_manifest_raw_sha256", "work_count_unit", "workload_kind"],
+      "type": "object"
+    },
+    "semantic_payload_manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "declared_scientific_unit_id": {"$ref": "#/$defs/id"},
+        "payloads": {"items": {"$ref": "#/$defs/semantic_payload_row"}, "minItems": 1, "type": "array"},
+        "schema_version": {"const": "SCIENTIFIC_SEMANTIC_PAYLOAD_MANIFEST-v0.3"},
+        "scientific_cell_id": {"$ref": "#/$defs/id"},
+        "seed_assignment_sha256": {"$ref": "#/$defs/sha256"},
+        "seed_id": {"$ref": "#/$defs/id"}
+      },
+      "required": ["declared_scientific_unit_id", "payloads", "schema_version", "scientific_cell_id", "seed_assignment_sha256", "seed_id"],
+      "type": "object"
+    },
+    "semantic_payload_row": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_length": {"minimum": 1, "type": "integer"},
+        "payload_id": {"$ref": "#/$defs/id"},
+        "raw_sha256": {"$ref": "#/$defs/sha256"},
+        "semantic_role": {"enum": ["BUDGET_SPECIFICATION", "EXTREME_EVENT_SPECIFICATION", "METHOD_CONFIGURATION", "MODEL_INITIALIZATION", "SEED_ASSIGNMENT", "SIGNAL_CONTROL_SPECIFICATION", "TRAFFIC_DEMAND", "TRAFFIC_NETWORK"]}
+      },
+      "required": ["byte_length", "payload_id", "raw_sha256", "semantic_role"],
+      "type": "object"
+    },
+    "sha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "unit_seed_cell": {
+      "additionalProperties": false,
+      "properties": {
+        "declared_scientific_unit_id": {"$ref": "#/$defs/id"},
+        "scientific_cell_id": {"$ref": "#/$defs/id"},
+        "seed_assignment_sha256": {"$ref": "#/$defs/sha256"},
+        "seed_id": {"$ref": "#/$defs/id"}
+      },
+      "required": ["declared_scientific_unit_id", "scientific_cell_id", "seed_assignment_sha256", "seed_id"],
+      "type": "object"
+    },
+    "wall_clock_sampler": {
+      "additionalProperties": false,
+      "properties": {
+        "allocation_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "analysis_id": {"$ref": "#/$defs/id"},
+        "concurrent_scientific_workload_count_max": {"const": 1},
+        "cpuset_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "exclusive_allocation_observed": {"const": true},
+        "execution_id": {"$ref": "#/$defs/id"},
+        "fixed_sampling_interval_ns": {"minimum": 1, "type": "integer"},
+        "gpu_visible_set_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "maximum_gap_ns": {"minimum": 1, "type": "integer"},
+        "maximum_interval_deviation_ppm": {"maximum": 1000000, "minimum": 0, "type": "integer"},
+        "observed_maximum_gap_ns": {"minimum": 1, "type": "integer"},
+        "process_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "sample_monotonic_ns": {"items": {"minimum": 0, "type": "integer"}, "minItems": 30, "type": "array", "uniqueItems": true},
+        "sampler_executable_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "sampler_source_raw_sha256": {"$ref": "#/$defs/sha256"},
+        "schema_version": {"const": "WALL_CLOCK_SAMPLER-v0.3"},
+        "selected_device_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "workload_end_monotonic_ns": {"minimum": 1, "type": "integer"},
+        "workload_receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "workload_start_monotonic_ns": {"minimum": 0, "type": "integer"}
+      },
+      "required": ["allocation_identity_sha256", "analysis_id", "concurrent_scientific_workload_count_max", "cpuset_identity_sha256", "exclusive_allocation_observed", "execution_id", "fixed_sampling_interval_ns", "gpu_visible_set_identity_sha256", "maximum_gap_ns", "maximum_interval_deviation_ppm", "observed_maximum_gap_ns", "process_identity_sha256", "sample_monotonic_ns", "sampler_executable_raw_sha256", "sampler_source_raw_sha256", "schema_version", "selected_device_identity_sha256", "workload_end_monotonic_ns", "workload_receipt_sha256", "workload_start_monotonic_ns"],
+      "type": "object"
+    },
+    "work_count_receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "allocation_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "analysis_id": {"$ref": "#/$defs/id"},
+        "declared_work_count": {"minimum": 1, "type": "integer"},
+        "execution_id": {"$ref": "#/$defs/id"},
+        "gpu_visible_set_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "process_identity_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_trace_sha256": {"$ref": "#/$defs/sha256"},
+        "run_id": {"$ref": "#/$defs/id"},
+        "schema_version": {"const": "WORK_COUNT_RECEIPT-v0.3"},
+        "work_count_unit": {"$ref": "#/$defs/id"},
+        "workload_kind": {"enum": ["PINN_TRAINING", "SUMO_TRAFFIC_SIMULATION"]},
+        "workload_receipt_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "required": ["allocation_identity_sha256", "analysis_id", "declared_work_count", "execution_id", "gpu_visible_set_identity_sha256", "process_identity_sha256", "raw_trace_sha256", "run_id", "schema_version", "work_count_unit", "workload_kind", "workload_receipt_sha256"],
+      "type": "object"
+    }
+  },
+  "$id": "https://example.invalid/urban-traffic/result-sensitivity-v0.3.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {"$ref": "#/$defs/analysis_plan"},
+    {"$ref": "#/$defs/evidence_catalog"},
+    {"$ref": "#/$defs/execution_order"},
+    {"$ref": "#/$defs/launcher_placement"},
+    {"$ref": "#/$defs/scientific_result"},
+    {"$ref": "#/$defs/scientific_result_manifest"},
+    {"$ref": "#/$defs/scientific_workload"},
+    {"$ref": "#/$defs/semantic_payload_manifest"},
+    {"$ref": "#/$defs/wall_clock_sampler"},
+    {"$ref": "#/$defs/work_count_receipt"}
+  ],
+  "title": "Urban traffic result-sensitivity engineering-QC v0.3 artifacts"
+}

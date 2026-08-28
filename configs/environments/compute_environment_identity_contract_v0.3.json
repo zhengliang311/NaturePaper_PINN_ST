@@ -1,0 +1,209 @@
+{
+  "allocation_policy": {
+    "linux_cgroup_cpuset_readback_required": true,
+    "linux_cgroup_memory_high_max_and_swap_readback_required_for_wall_clock": true,
+    "linux_exact_topology_must_reproduce_physical_numa_class": true,
+    "linux_process_affinity_readback_required": true,
+    "linux_selected_cpu_socket_core_numa_topology_readback_required": true,
+    "nvidia_joint_instance_inventory_hardware_firmware_pairing_required": true,
+    "nvidia_probe_status_exit_failure_consistency_required": true,
+    "scheduler_job_id_must_match_exactly_one_scheduler_environment": true,
+    "scheduler_environment_values_hashed_only": true,
+    "selected_accelerator_exact_runtime_inventory_match_required_for_gpu": true,
+    "selected_accelerator_runtime_binding_required_for_gpu": true,
+    "strict_gpu_profile_requires_single_canonical_gpu_uuid_visibility_token": true,
+    "selected_accelerator_uuid_and_pci_known_placeholder_digests_forbidden": true,
+    "selected_accelerator_uuid_and_pci_raw_values_forbidden": true,
+    "selected_accelerator_uuid_and_pci_binding_required_for_gpu": true,
+    "windows_group_aware_evidence_required_above_logical_cpu_count": 64
+  },
+  "contract_id": "urban-traffic-compute-environment-identity-admission-v0.3",
+  "factor_axes": [
+    "physical_hardware",
+    "firmware_driver",
+    "os_kernel",
+    "interpreter_runtime",
+    "sumo_traci_runtime",
+    "scientific_libraries",
+    "numerical_policy"
+  ],
+  "formal_admission_policy": {
+    "formal_admission": false,
+    "hard_blockers": [
+      "CHECKPOINT_ARTIFACT_REPLAY_UNIMPLEMENTED",
+      "CONTAINER_NAMESPACE_BOUNDARY_ATTESTATION_UNIMPLEMENTED",
+      "DESCENDANT_PROCESS_OS_CLOSURE_UNIMPLEMENTED",
+      "DYNAMIC_LOADER_WORKLOAD_BOUNDARY_ATTESTATION_UNIMPLEMENTED",
+      "GPU_IDENTIFIER_PREIMAGE_FORMAT_ATTESTATION_UNIMPLEMENTED",
+      "PYTORCH_COMPILE_EXECUTION_BINDING_UNIMPLEMENTED",
+      "RNG_SEED_APPLICATION_ATTESTATION_UNIMPLEMENTED",
+      "SCIENTIFIC_INPUT_CONSUMPTION_BINDING_UNIMPLEMENTED",
+      "TRUSTED_SCHEDULER_ALLOCATION_ATTESTATION_UNIMPLEMENTED",
+      "WORKLOAD_EXECUTION_BINDING_UNIMPLEMENTED"
+    ],
+    "implementation_status": "UNIMPLEMENTED_FAIL_CLOSED",
+    "reason": "A self-observed process cannot attest its launcher, descendants, scientific-input consumption, scheduler allocation, compilation path, or checkpoint/RNG closure."
+  },
+  "identity_policy": {
+    "allocation_identity_excludes_physical_serials": true,
+    "firmware_completeness_required_for_common_runtime_interpretation": true,
+    "minimum_independent_physical_anchor_groups": 2,
+    "physical_anchor_group_by_kind": {
+      "DMI_BOARD_SERIAL": "SMBIOS",
+      "DMI_PRODUCT_UUID": "SMBIOS",
+      "LINUX_MACHINE_ID": "OS_INSTALLATION",
+      "WINDOWS_MACHINE_GUID": "OS_INSTALLATION",
+      "WINDOWS_SMBIOS_UUID": "SMBIOS"
+    },
+    "physical_anchor_values_hashed_only": true,
+    "physical_instance_identity_independent_from_runtime_equivalence": true,
+    "runtime_equivalence_excludes_allocation_identity": true,
+    "runtime_equivalence_excludes_physical_instance_anchors": true,
+    "runtime_equivalence_member_axes": [
+      "physical_hardware",
+      "firmware_driver",
+      "os_kernel",
+      "interpreter_runtime",
+      "sumo_traci_runtime",
+      "scientific_libraries",
+      "numerical_policy"
+    ],
+    "workload_exposed_resource_class_excludes_exact_cpu_ids": true,
+    "workload_exposed_resource_class_excludes_gpu_instance_identifiers": true,
+    "workload_exposed_resource_class_includes_deinstanced_selected_cpu_topology": true,
+    "workload_exposed_resource_class_includes_memory_capacity_and_cgroup_limits": true,
+    "workload_exposed_resource_class_required_in_physical_hardware_axis": true,
+    "workload_exposed_selected_gpu_firmware_required_in_firmware_driver_axis": true
+  },
+  "loaded_library_policy": {
+    "actual_loaded_mapping_readback_required": true,
+    "classification_uses_anchored_basename_patterns_only": true,
+    "lazy_loading_policy": {
+      "new_post_mapping_must_have_recognized_category": true,
+      "pre_mapping_removal_or_identity_change_forbidden": true,
+      "scientific_runtime_core_must_remain_equal": true,
+      "workload_specific_identity_uses_post_closure": true
+    },
+    "implemented_probe_methods": [
+      "PROC_SELF_MAPS",
+      "WINDOWS_ENUM_PROCESS_MODULES"
+    ],
+    "linux_primary_probe": "/proc/self/maps",
+    "path_values_hashed_only": true,
+    "probe_method_must_match_implemented_platform_probe": true,
+    "record_categories_recomputed_from_file_name": true,
+    "recognized_categories": [
+      "blas",
+      "cuda_compiler_runtime",
+      "cuda_driver",
+      "cuda_fft",
+      "cuda_jit_linker",
+      "cuda_profiler_runtime",
+      "cuda_random",
+      "cuda_runtime",
+      "cuda_solver",
+      "cuda_sparse",
+      "cublas",
+      "cudnn",
+      "elf_or_pe_loader",
+      "glibc_or_ucrt",
+      "libstdcxx_or_msvc_runtime",
+      "nccl",
+      "openmp_runtime",
+      "python_runtime",
+      "torch"
+    ],
+    "required_record_fields": [
+      "categories",
+      "file_name",
+      "file_sha256",
+      "resolved_path_sha256"
+    ]
+  },
+  "pair_schema_version": "COMPUTE_ENVIRONMENT_PAIR-v0.3",
+  "path_environment_policy": {
+    "environment_variables": [
+      "LD_LIBRARY_PATH",
+      "PYTHONPATH"
+    ],
+    "ordered_component_hashes_required": true,
+    "raw_paths_forbidden": true,
+    "sys_path_ordered_component_hashes_required": true
+  },
+  "phases": [
+    "ENV_PRE",
+    "WORKLOAD",
+    "ENV_POST"
+  ],
+  "profiles": {
+    "STRICT_CPU_REF": {
+      "accelerator_policy": "CPU_ONLY",
+      "default_required_post_loaded_library_categories": [
+        "elf_or_pe_loader",
+        "glibc_or_ucrt",
+        "libstdcxx_or_msvc_runtime",
+        "python_runtime"
+      ],
+      "nccl_policy": "NOT_APPLICABLE_CPU",
+      "required_pre_loaded_library_categories": [
+        "elf_or_pe_loader",
+        "glibc_or_ucrt",
+        "libstdcxx_or_msvc_runtime",
+        "python_runtime"
+      ],
+      "torch_required": false
+    },
+    "STRICT_GPU_REF": {
+      "accelerator_policy": "EXACTLY_ONE_CANONICAL_GPU_UUID_SELECTED_CUDA_DEVICE",
+      "default_required_post_loaded_library_categories": [
+        "cublas",
+        "cuda_driver",
+        "cuda_runtime",
+        "elf_or_pe_loader",
+        "glibc_or_ucrt",
+        "libstdcxx_or_msvc_runtime",
+        "python_runtime",
+        "torch"
+      ],
+      "nccl_policy": "REQUIRED_ONLY_WHEN_EXPLICITLY_BOUND_FOR_DISTRIBUTED_WORKLOAD",
+      "required_pre_loaded_library_categories": [
+        "cuda_driver",
+        "cuda_runtime",
+        "elf_or_pe_loader",
+        "glibc_or_ucrt",
+        "libstdcxx_or_msvc_runtime",
+        "python_runtime",
+        "torch"
+      ],
+      "torch_required": true
+    }
+  },
+  "pytorch_identity_policy": {
+    "checkpoint_input_and_output_manifest_sha256_required": true,
+    "compile_backend_dynamic_fullgraph_and_options_identity_required": true,
+    "cuda_visible_device_hardware_class_excluded_from_numerical_axis": true,
+    "cuda_visible_device_instance_tokens_excluded_from_numerical_axis": true,
+    "cuda_visible_device_semantics_required_in_numerical_axis": true,
+    "default_device_and_dtype_readback_required": true,
+    "deterministic_algorithms_and_debug_mode_readback_required": true,
+    "inductor_and_dynamo_configuration_identity_required": true,
+    "inter_op_and_intra_op_thread_readback_required": true,
+    "pre_and_post_python_numpy_torch_rng_state_sha256_required": true,
+    "seed_registry_sha256_required": true,
+    "tf32_amp_cudnn_benchmark_and_matmul_precision_readback_required": true,
+    "torchinductor_triton_and_nccl_environment_identity_required": true
+  },
+  "raw_replay_policy": {
+    "canonical_json_required": true,
+    "post_result_manifest_sha256_required": true,
+    "pre_workload_post_raw_replay_required": true,
+    "receipt_self_hash_semantics": "INTEGRITY_CHECK_NOT_SIGNATURE_OR_ATTESTATION",
+    "scientific_input_manifest_must_match_verifier_expected_raw_sha256": true,
+    "standalone_pair_artifact_sufficient": false,
+    "strict_monotonic_phase_order_required": true,
+    "workload_must_bind_exact_pre_and_post_raw_sha256": true
+  },
+  "receipt_schema_version": "COMPUTE_ENVIRONMENT_RECEIPT-v0.3",
+  "schema_version": "COMPUTE_ENVIRONMENT_IDENTITY_CONTRACT-v0.3",
+  "workload_schema_version": "COMPUTE_ENVIRONMENT_WORKLOAD-v0.3"
+}
