@@ -30,6 +30,11 @@
 - Hardened bootstrap readers with nonblocking POSIX opens and made the bundle
   verifier require the embedded expected stager SHA-256 before compilation or
   execution.
+- Ran the committed synthetic POSIX smoke on GPU1 under system CPython 3.6.9;
+  all retained byte, filesystem and negative-path checks passed while every
+  formal/scientific claim remained false. GPU2 remains not run because its SSH
+  service closed sessions, and the Windows CPU roles were not used as Linux
+  substitutes.
 - Added a diagnostic SUMO native-result adapter that binds a pre-execution run
   authority, planned traffic demand, extreme-event specification and native
   outputs; replays exact simulation steps and vehicle lifecycles; derives the
