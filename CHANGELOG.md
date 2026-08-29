@@ -1,5 +1,48 @@
 # Changelog
 
+## Native SUMO method-pair machine-audit bridge - 2026-08-29
+
+- Added a versioned, diagnostic-only bridge that re-derives every native SUMO
+  traffic result from the complete raw authority, manifest, trace, XML and
+  ledger evidence before placing it in a candidate-versus-strongest-baseline
+  reference/target four-run block. The legacy v0.4 verifier is not silently
+  changed and does not consume this projection.
+- Preserved the all-planned-demand finite-horizon system-time lower-bound sum
+  as an exact integer-millisecond rational. Completed-only time loss, runner
+  scalars, seconds conversion and binary64 rounding cannot replace the primary
+  traffic efficiency quantity, including above the exact binary64 integer
+  range.
+- Required the identical start time, terminal time, step length and exact
+  no-argument `simulationStep()` count across all four traffic simulations.
+  Binding, native-manifest, native replay and retained v0.3 work counts must
+  agree in the fixed unit `simulation_steps`.
+- Added canonical seven-axis compute-environment projections and explicit
+  same-host repeat, same-host SUMO-version, cross-host common-runtime,
+  cross-host hardware-stack and multi-axis robustness rules. Stable CPU/GPU
+  placement and runtime identities are separated from per-execution process,
+  allocation and PRE/POST identities.
+- Bound the analysis, scientific design, urban road-traffic unit, parent event
+  cluster, city, algorithmic repeat, method configuration, traffic inputs,
+  source revision and environment contract across the appropriate execution,
+  cell and bundle boundaries. Exact scientific-unit byte reuse under another
+  unit id is rejected, while machines and seeds remain excluded from the
+  scientific sample size.
+- Kept bridge, block and bundle selection eligibility, execution authority,
+  formal admission and scientific inference false. Native safety feasibility
+  is retained per run and aggregated across the four-run block, but cannot
+  promote status. External immutable roster chronology, failed-run omission
+  prevention, trusted launcher issuance and production v0.3 raw replay remain
+  explicit blockers.
+- Added duplicate-key and deep-JSON rejection, exact schemas, a 4,096-execution
+  roster limit, a 512 MiB per-execution native-artifact limit and a 1 GiB
+  bundle raw-evidence limit for the bounded in-memory diagnostic path.
+- Final associated local software verification passed 77/77 native-adapter and
+  bridge tests, 31/31 method-pair v0.4 tests, 42/42 result-sensitivity v0.3
+  tests, 70/70 compute-environment v0.3 tests and 29/29 paired-inference tests.
+  Ruff checks, format checks and `git diff --check` passed.
+- No SUMO traffic step, TraCI connection, PINN training, remote scientific
+  workload or scientific result generation was performed for this milestone.
+
 ## Paired inference and deterministic T2 roster preparation - 2026-08-29
 
 - Added paired, cluster-aware traffic-study inference primitives that assign

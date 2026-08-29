@@ -1,0 +1,212 @@
+{
+  "admission_policy": {
+    "authorizes_sumo_execution": false,
+    "bridge_selection_can_pass": false,
+    "diagnostic_bridge_replay_can_pass": true,
+    "formal_admission_can_pass": false,
+    "scientific_inference_can_pass": false,
+    "selection_eligibility_may_be_retained_but_cannot_grant_formal_status": true
+  },
+  "bridge_id": "SUMO-NATIVE-METHOD-PAIR-BRIDGE-v0.1",
+  "compute_environment_policy": {
+    "candidate_and_baseline_comparability_fields": [
+      "environment_id",
+      "factor_axis_identity_sha256",
+      "runtime_equivalence_identity_sha256",
+      "physical_instance_identity_sha256",
+      "cpuset_identity_sha256",
+      "gpu_visible_set_identity_sha256",
+      "selected_device_identity_sha256",
+      "v03_environment_contract_raw_sha256",
+      "workload_exposed_firmware_class_identity_sha256",
+      "workload_exposed_resource_class_identity_sha256"
+    ],
+    "canonical_raw_bytes_required": true,
+    "execution_specific_fields_retained_but_not_treated_as_causal_axes": [
+      "allocation_identity_sha256",
+      "launcher_placement_raw_sha256",
+      "post_raw_sha256",
+      "pre_raw_sha256",
+      "process_identity_sha256",
+      "process_nonce_sha256",
+      "run_id"
+    ],
+    "factor_axes": [
+      "physical_hardware",
+      "firmware_driver",
+      "os_kernel",
+      "interpreter_runtime",
+      "sumo_traci_runtime",
+      "scientific_libraries",
+      "numerical_policy"
+    ],
+    "runtime_equivalence_composite_recomputed_from_factor_axes": true,
+    "schema_version": "SUMO-METHOD-PAIR-COMPUTE-ENVIRONMENT-v0.1",
+    "upstream_compute_environment_formal_admission_must_be_false": true,
+    "upstream_v03_compute_raw_replay_performed_by_bridge": false,
+    "upstream_v03_projection_identity_retained": true,
+    "work_count_receipt_crosschecks": [
+      "allocation_identity_sha256",
+      "gpu_visible_set_identity_sha256",
+      "process_identity_sha256"
+    ]
+  },
+  "domain_scope": "urban_road_traffic_signal_control_simulation",
+  "execution_binding_policy": {
+    "compute_environment_record_raw_bytes_required": true,
+    "expected_run_authority_hash_must_come_from_external_binding_record": true,
+    "external_preexecution_chronology_is_not_established_by_bridge": true,
+    "maximum_aggregate_native_artifact_bytes": 536870912,
+    "maximum_bundle_all_raw_evidence_bytes": 1073741824,
+    "native_adapter_contract_raw_bytes_required": true,
+    "native_evidence_type": "SumoNativeResultEvidence",
+    "schema_version": "SUMO-METHOD-PAIR-EXECUTION-BINDING-v0.1",
+    "v03_work_count_receipt_raw_bytes_required": true,
+    "v03_workload_receipt_raw_bytes_required": true
+  },
+  "formal_blockers": [
+    "EXTERNAL_IMMUTABLE_EXECUTION_ROSTER_UNIMPLEMENTED",
+    "EXTERNAL_PREEXECUTION_AUTHORITY_CHRONOLOGY_NOT_ESTABLISHED",
+    "FAILED_RUN_OMISSION_PREVENTION_UNIMPLEMENTED",
+    "METHOD_PAIR_V04_NATIVE_ADAPTER_NOT_INTEGRATED",
+    "PARENT_CLUSTER_SAMPLING_INDEPENDENCE_NOT_ESTABLISHED",
+    "PINN_NATIVE_ADAPTER_NOT_IMPLEMENTED",
+    "SCIENTIFIC_INFERENCE_NOT_IMPLEMENTED",
+    "SHARED_TRAFFIC_INPUT_SEMANTIC_REPLAY_NOT_IMPLEMENTED",
+    "TRUSTED_LAUNCHER_ISSUANCE_NOT_VERIFIED",
+    "UPSTREAM_V03_COMPUTE_ENVIRONMENT_RAW_REPLAY_NOT_PERFORMED_BY_BRIDGE",
+    "UPSTREAM_V03_WORKLOAD_AND_WORK_COUNT_TRACE_RAW_REPLAY_NOT_PERFORMED_BY_BRIDGE"
+  ],
+  "machine_configuration_policy": {
+    "compute_environments_counted_as_scientific_replicates": false,
+    "configuration_record_equality_alone_establishes_numerical_equivalence": false,
+    "cross_machine_pooling_before_interaction_and_equivalence_analysis": false,
+    "method_by_environment_interaction_required_downstream": true,
+    "same_host_repeats_required_downstream": true,
+    "seeds_counted_as_scientific_replicates": false,
+    "sumo_cross_machine_byte_equivalence_assumed": false
+  },
+  "matrix_policy": {
+    "composite_execution_key": [
+      "method_role",
+      "execution_id"
+    ],
+    "execution_id_alone_is_globally_unique": false,
+    "four_run_block_per_scientific_cell_required": true,
+    "maximum_execution_records": 4096,
+    "required_environment_roles": [
+      "REFERENCE",
+      "TARGET"
+    ],
+    "required_method_roles": [
+      "CANDIDATE",
+      "STRONGEST_BASELINE"
+    ],
+    "roster_schema_version": "SUMO-METHOD-PAIR-BRIDGE-ROSTER-v0.1",
+    "run_ids_globally_unique": true
+  },
+  "metric_crosswalk": {
+    "all_native_metric_records_retained": true,
+    "denominator": 1,
+    "direction": "LOWER_IS_BETTER",
+    "method_pair_metric_id": "planned_demand_finite_horizon_system_time_lower_bound_sum_ms",
+    "native_metric_id": "planned_demand_finite_horizon_system_time_lower_bound_sum_ms",
+    "population": "ALL_PLANNED_VEHICLES_WITH_FINITE_HORIZON_TERMINAL_CENSORING",
+    "transformation": "IDENTITY_EXACT_INTEGER_RATIONAL",
+    "unit": "milliseconds"
+  },
+  "pairing_policy": {
+    "allowed_environment_contrast_types": [
+      "CROSS_HOST_COMMON_RUNTIME",
+      "CROSS_HOST_HARDWARE_STACK_BUNDLE",
+      "MULTI_AXIS_ROBUSTNESS",
+      "SAME_HOST_REPEAT",
+      "SAME_HOST_SUMO_VERSION"
+    ],
+    "bundle_global_exact_fields": [
+      "analysis_id",
+      "expected_simulation_step_count",
+      "primary_metric_direction",
+      "primary_metric_id",
+      "scientific_design_record_raw_sha256",
+      "simulation_protocol_raw_sha256",
+      "source_commit",
+      "start_time_ms",
+      "step_length_ms",
+      "terminal_time_ms",
+      "v03_environment_contract_raw_sha256",
+      "work_count_unit"
+    ],
+    "four_run_exact_shared_fields": [
+      "analysis_id",
+      "city_id",
+      "contrast_id",
+      "environment_contrast_type",
+      "expected_simulation_step_count",
+      "extreme_event_scenario_raw_sha256",
+      "family_id",
+      "parent_cluster_id",
+      "preregistered_changed_factor_axes",
+      "primary_metric_direction",
+      "primary_metric_id",
+      "road_traffic_network_raw_sha256",
+      "scientific_cell_id",
+      "scientific_design_record_raw_sha256",
+      "scientific_unit_id",
+      "scientific_unit_raw_identity_sha256",
+      "seed_id",
+      "simulation_protocol_raw_sha256",
+      "source_commit",
+      "start_time_ms",
+      "step_length_ms",
+      "terminal_time_ms",
+      "traffic_demand_raw_sha256",
+      "v03_environment_contract_raw_sha256",
+      "work_count_unit"
+    ],
+    "method_identity_equal_across_environments": [
+      "budget_specification_raw_sha256",
+      "expected_scientific_input_manifest_sha256",
+      "method_configuration_raw_sha256",
+      "method_id"
+    ],
+    "same_time_grid_and_finite_horizon_required_across_four_runs": true,
+    "same_host_sumo_version_requires_semantic_version_change": true,
+    "shared_traffic_input_hashes_are_identity_bindings_not_semantic_independence_proof": true
+  },
+  "replay_projection": {
+    "legacy_v04_summary_trajectory_ledger_crosscheck_conjunction": [
+      "fcd_vehicle_ledger_crosscheck_passed",
+      "route_vehicle_universe_replay_passed",
+      "summary_vehicle_partition_replay_passed",
+      "vehicle_lifecycle_replay_passed"
+    ],
+    "native_atomic_cross_source_flags": [
+      "bounded_execution_trace_replay_passed",
+      "fcd_time_grid_replay_passed",
+      "fcd_vehicle_ledger_crosscheck_passed",
+      "manifest_raw_binding_replay_passed",
+      "route_vehicle_universe_replay_passed",
+      "safety_vehicle_lifecycle_crosscheck_passed",
+      "statistic_summary_quality_safety_status_crosscheck_passed",
+      "summary_vehicle_partition_replay_passed",
+      "tripinfo_vehicle_universe_replay_passed",
+      "vehicle_lifecycle_replay_passed"
+    ],
+    "native_atomic_cross_source_flags_retained": true,
+    "native_receipt_raw_sha256_is_metric_derivation_report_raw_sha256": true,
+    "v04_integration_status": "DIAGNOSTIC_PROJECTION_NOT_CONSUMED_BY_V04_VERIFIER"
+  },
+  "schema_version": "SUMO-METHOD-PAIR-BRIDGE-CONTRACT-v0.1",
+  "status": "IMPLEMENTED_DIAGNOSTIC_NOT_INTEGRATED",
+  "work_count_policy": {
+    "authority_runtime_receipt_sha256_equals_v03_workload_receipt_raw_sha256": true,
+    "native_adapter_no_argument_simulation_step_replay_required": true,
+    "three_way_equality": [
+      "binding_expected_simulation_step_count",
+      "native_successful_simulation_step_count",
+      "v03_declared_simulation_step_count"
+    ],
+    "unit": "simulation_steps"
+  }
+}

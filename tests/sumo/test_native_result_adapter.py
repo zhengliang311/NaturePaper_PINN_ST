@@ -156,11 +156,17 @@ def _execution_trace(
     )
 
 
-def _fixture() -> module.SumoNativeResultEvidence:
-    run_id = "sumo_native_adapter_test"
+def _fixture(
+    *,
+    run_id: str = "sumo_native_adapter_test",
+    runtime_receipt_raw: bytes = b"synthetic-runtime-receipt",
+) -> module.SumoNativeResultEvidence:
     source_commit = "1" * 40
-    output_namespace_sha256 = module._sha256(b"synthetic-output-namespace")
-    prelaunch_trace_head_sha256 = module._sha256(b"synthetic-prelaunch-trace-head")
+    output_namespace_id = f"synthetic_output_namespace_{run_id}"
+    output_namespace_sha256 = module._sha256(output_namespace_id.encode("ascii"))
+    prelaunch_trace_head_sha256 = module._sha256(
+        f"synthetic-prelaunch-trace-head:{run_id}".encode("ascii")
+    )
     sumo_cli_argv = [
         "sumo",
         "--step-length",
@@ -209,14 +215,14 @@ def _fixture() -> module.SumoNativeResultEvidence:
     run_authority_raw = _canonical(
         {
             "adapter_contract_raw_sha256": module.EXPECTED_CONTRACT_SHA256,
-            "authority_id": "synthetic_run_authority",
+            "authority_id": f"synthetic_run_authority_{run_id}",
             "extreme_event_ledger_raw_sha256": module._sha256(event_raw),
-            "output_namespace_id": "synthetic_output_namespace",
+            "output_namespace_id": output_namespace_id,
             "output_namespace_sha256": output_namespace_sha256,
             "planned_route_ledger_raw_sha256": module._sha256(route_raw),
             "prelaunch_execution_trace_head_sha256": prelaunch_trace_head_sha256,
             "run_id": run_id,
-            "runtime_receipt_sha256": module._sha256(b"synthetic-runtime-receipt"),
+            "runtime_receipt_sha256": module._sha256(runtime_receipt_raw),
             "schema_version": module.RUN_AUTHORITY_SCHEMA_VERSION,
             "scientific_input_manifest_sha256": module._sha256(
                 b"synthetic-scientific-input-manifest"
