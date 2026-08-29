@@ -1,0 +1,108 @@
+{
+  "admission_policy": {
+    "authorizes_pinn_execution": false,
+    "authorizes_sumo_execution": false,
+    "formal_machine_admission_can_be_inferred_from_pin": false,
+    "scientific_inference_can_be_inferred_from_pin": false,
+    "trusted_chronology_can_be_inferred_from_pin": false
+  },
+  "binding_evidence_report_policy": {
+    "exact_pass_status": "PROJECT_BINDING_EVIDENCE_RAW_REPLAY_PASS",
+    "local_pass_shaped_report_is_execution_authority": false,
+    "raw_evidence_semantics_must_be_established_by_the_separately_pinned_replay_verifier": true,
+    "required_exact_true_fields": [
+      "baseline_selection_raw_replay_passed",
+      "binding_prerequisites_replayed_complete",
+      "environment_admission_raw_replay_passed",
+      "environment_host_role_mapping_raw_replay_passed",
+      "method_bindings_raw_replay_passed"
+    ],
+    "schema_version": "T2-EIGHT-SLOT-BINDING-EVIDENCE-REPORT-v0.6.0"
+  },
+  "contract_id": "T2-EIGHT-SLOT-RELEASE-PIN-v0.1",
+  "dependency_dag_policy": {
+    "directed_edges": [
+      [
+        "BASE_EXTERNAL_AUTHORITY_CONTRACT",
+        "BINDING_EVIDENCE_REPORT"
+      ],
+      [
+        "T2_V05_MANIFEST",
+        "BINDING_EVIDENCE_REPORT"
+      ],
+      [
+        "BASE_EXTERNAL_AUTHORITY_CONTRACT",
+        "PROJECT_BINDING_PLAN"
+      ],
+      [
+        "T2_V05_MANIFEST",
+        "PROJECT_BINDING_PLAN"
+      ],
+      [
+        "BINDING_EVIDENCE_REPORT",
+        "PROJECT_BINDING_PLAN"
+      ],
+      [
+        "BASE_EXTERNAL_AUTHORITY_CONTRACT",
+        "STRUCTURAL_COMPANION"
+      ],
+      [
+        "T2_V05_MANIFEST",
+        "STRUCTURAL_COMPANION"
+      ],
+      [
+        "PROJECT_BINDING_PLAN",
+        "STRUCTURAL_COMPANION"
+      ],
+      [
+        "BASE_EXTERNAL_AUTHORITY_CONTRACT",
+        "RELEASE_PIN_ENVELOPE"
+      ],
+      [
+        "T2_V05_MANIFEST",
+        "RELEASE_PIN_ENVELOPE"
+      ],
+      [
+        "PROJECT_BINDING_PLAN",
+        "RELEASE_PIN_ENVELOPE"
+      ],
+      [
+        "STRUCTURAL_COMPANION",
+        "RELEASE_PIN_ENVELOPE"
+      ],
+      [
+        "BINDING_EVIDENCE_REPORT",
+        "RELEASE_PIN_ENVELOPE"
+      ],
+      [
+        "RELEASE_SEMANTICS_OVERLAY",
+        "RELEASE_PIN_ENVELOPE"
+      ]
+    ],
+    "ordered_nodes": [
+      "BASE_EXTERNAL_AUTHORITY_CONTRACT",
+      "T2_V05_MANIFEST",
+      "BINDING_EVIDENCE_REPORT",
+      "PROJECT_BINDING_PLAN",
+      "STRUCTURAL_COMPANION",
+      "RELEASE_SEMANTICS_OVERLAY",
+      "RELEASE_PIN_ENVELOPE"
+    ],
+    "release_pin_envelope_binds_every_upstream_exact_raw_sha256": true,
+    "release_pin_is_a_terminal_leaf": true,
+    "upstream_artifact_may_bind_release_pin_raw_sha256": false
+  },
+  "release_pin_policy": {
+    "exact_status": "ONE_WAY_PROJECT_BINDING_PIN_FROZEN_NON_AUTHORIZING",
+    "frozen_slot_count": 1056,
+    "output_is_canonical_json_with_one_terminal_lf": true,
+    "payload_hash_excludes_only_release_pin_payload_sha256": true,
+    "release_pin_can_replace_raw_evidence_replay": false,
+    "release_pin_can_replace_signed_preexecution_authority": false,
+    "release_pin_generator_source_set_bound": true,
+    "schema_version": "T2-EIGHT-SLOT-RELEASE-PIN-v0.1.0",
+    "slot_union_hash_domain": "T2-EIGHT-SLOT-RELEASE-PIN-SLOT-UNION-v0.1"
+  },
+  "schema_version": "T2-EIGHT-SLOT-RELEASE-PIN-CONTRACT-v0.1.0",
+  "status": "SOFTWARE_CONTRACT_IMPLEMENTED_PROJECT_RELEASE_ABSENT_NON_AUTHORIZING"
+}

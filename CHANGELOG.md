@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-08-29 — one-way T2 release-pin dependency
+
+- Added a non-authorizing release-semantics overlay and T2 v0.6 terminal
+  release-pin contract that replace the impossible contract/companion
+  bidirectional hash dependency with an acyclic exact-byte dependency graph.
+- Added a pure release-pin generator/verifier that completely regenerates the
+  1,056-slot companion, cross-checks evidence-derived method/environment
+  bindings, derives the complete slot-union digest, and rejects downstream
+  references from upstream evidence.
+- Added fail-closed tests for evidence downgrades, byte substitution, graph
+  cycles, overlay drift, internal-hash recomputation and incomplete project
+  binding prerequisites. No project release pin or execution authority was
+  created.
+- Recorded a new zero-traffic server recapture failure at the GPU1 SSH
+  key-exchange boundary. No authentication, deployment, SUMO process, TraCI
+  session or traffic step occurred; the external authority ledger remains
+  healthy and preserves the failed reservations.
+
 ## External eight-slot machine audit and production raw replay - 2026-08-29
 
 - Recorded a sanitized, read-only access recheck for the designated compute

@@ -1,0 +1,25 @@
+{
+  "authorizes_sumo_execution": false,
+  "base_authority_contract_raw_sha256": "4d15bf62a36373fdcdbea070fb0f6fcecc15864d34abe1a04ada325c640fc086",
+  "base_authority_contract_relative_path": "configs/environments/sumo_external_execution_authority_contract_v0.2.json",
+  "base_authority_contract_schema_version": "SUMO-EXTERNAL-EXECUTION-AUTHORITY-CONTRACT-v0.2",
+  "expected_release_pin_raw_sha256_source": "FIXED_TRUSTED_DEPLOYMENT_NOT_ENVELOPE_RECORD_ROSTER_LAUNCHER_OR_CLI",
+  "inherited_base_semantics_exact": true,
+  "release_contract_id": "SUMO-EXTERNAL-EXECUTION-RELEASE-v0.1",
+  "release_instance_hash_forbidden_in_base_or_release_contract": true,
+  "release_pin_contract_raw_sha256": "dba7378e3aa78b903b9aa75ba47e936bd50262192312838be10cd7b2f7043dec",
+  "release_pin_contract_relative_path": "configs/environments/t2_eight_slot_release_pin_contract_v0.1.json",
+  "release_pin_raw_sha256_required_in_every_future_roster_and_authority_record": true,
+  "schema_version": "SUMO-EXTERNAL-EXECUTION-RELEASE-CONTRACT-v0.1.0",
+  "signature_policy": {
+    "envelope_embedded_key_is_trust_root": false,
+    "external_exact_raw_hash_root_required": true,
+    "signature_required_in_v0_1": false
+  },
+  "status": "SOFTWARE_OVERLAY_IMPLEMENTED_RELEASE_INSTANCE_ABSENT_NON_AUTHORIZING",
+  "superseded_base_json_pointers": [
+    "/companion_manifest_policy/fixed_companion_or_superseding_manifest_raw_sha256",
+    "/companion_manifest_policy/production_roster_requires_contract_level_non_null_exact_companion_hash_pin"
+  ],
+  "supersession_scope": "ARTIFACT_PIN_ROOT_ONLY"
+}

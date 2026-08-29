@@ -66,3 +66,29 @@ connection; the supercomputer requires non-interactive authentication plus
 scheduler allocation, node identity and per-execution PRE/workload/POST
 evidence.  Until those conditions are met, unavailable or incomparable
 resources are excluded from dispatch rather than silently substituted.
+
+## Controlled runtime recapture attempt
+
+A later controlled zero-traffic recapture at source commit
+`300cc3722abf30674901036e13ca08eca20f5b3b` passed the local frozen-policy,
+two-slot target-separation, clean-commit, state-authority and deployment-bundle
+checks. The persistent external sequence ledger advanced from 18 to 21 and
+retains all three reservations.
+
+The first GPU1 deployment session was closed by the remote side during SSH key
+exchange. Authentication did not complete, no deployment session succeeded,
+GPU2 was not contacted, SUMO was not started, no TraCI connection was opened,
+and no traffic step was advanced. The bounded stdout/stderr and canonical
+campaign-failure records were persisted outside the repository; the authority
+fault state remains clear. This is a current access-availability failure, not
+evidence that the earlier independently verified runtime receipts are false.
+It also demonstrates why a successful historical login cannot be used as a
+machine-admission decision for a later allocation.
+
+The retained diagnostic inventory further confirms that nominally similar
+machines are not interchangeable. GPU1 and GPU2 reported the same GPU model
+class but different NVIDIA driver versions, Python patch releases, CPU
+microcode identities and physical-instance digests. Those observed differences
+remain explicit machine-factor axes. The diagnostic inventory itself is
+formal-admission false and therefore informs contrast design only; it does not
+authorize pooling or workload dispatch.
