@@ -8,6 +8,13 @@ import stat
 import sys
 import types
 
+EXPECTED_STAGING_HELPER_SHA256 = "639eba0bea5b6771b014e278a6b0c18935f5ba612f51e204f3fe61309dc34e8d"
+MAX_STAGING_HELPER_SOURCE_BYTES = 1024 * 1024
+
+
+class VerificationBootstrapError(ValueError):
+    """The verifier could not authenticate its adjacent staging helper."""
+
 
 def _load_adjacent_staging_helper():
     path = os.path.join(
@@ -17,19 +24,31 @@ def _load_adjacent_staging_helper():
     flags = os.O_RDONLY
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
+    if hasattr(os, "O_NONBLOCK"):
+        flags |= os.O_NONBLOCK
     descriptor = os.open(path, flags)
     try:
         before = os.fstat(descriptor)
         if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
             raise ImportError("adjacent staging helper is not a unique regular file")
-        if before.st_size < 1 or before.st_size > 1024 * 1024:
+        if before.st_size < 1 or before.st_size > MAX_STAGING_HELPER_SOURCE_BYTES:
             raise ImportError("adjacent staging helper exceeds its source-size bound")
         chunks = []
+        byte_count = 0
         while True:
-            chunk = os.read(descriptor, 1024 * 1024)
+            chunk = os.read(
+                descriptor,
+                min(
+                    1024 * 1024,
+                    MAX_STAGING_HELPER_SOURCE_BYTES + 1 - byte_count,
+                ),
+            )
             if not chunk:
                 break
             chunks.append(chunk)
+            byte_count += len(chunk)
+            if byte_count > MAX_STAGING_HELPER_SOURCE_BYTES:
+                raise ImportError("adjacent staging helper exceeded its read bound")
         after = os.fstat(descriptor)
     finally:
         os.close(descriptor)
@@ -45,6 +64,11 @@ def _load_adjacent_staging_helper():
     if any(getattr(before, field) != getattr(after, field) for field in stable_fields):
         raise ImportError("adjacent staging helper changed while it was read")
     source = b"".join(chunks)
+    if len(source) != before.st_size:
+        raise ImportError("adjacent staging helper size changed while it was read")
+    observed_sha256 = hashlib.sha256(source).hexdigest()
+    if observed_sha256 != EXPECTED_STAGING_HELPER_SHA256:
+        raise ImportError("adjacent staging helper SHA-256 does not match the embedded expectation")
     try:
         code = compile(source.decode("utf-8"), path, "exec", dont_inherit=True)
     except (SyntaxError, UnicodeDecodeError) as exc:
@@ -52,21 +76,37 @@ def _load_adjacent_staging_helper():
     module = types.ModuleType("_adjacent_stage_locked_artifact_bundle_v01")
     module.__file__ = path
     exec(code, module.__dict__)
-    return module, path, hashlib.sha256(source).hexdigest()
+    return module, path, observed_sha256
 
 
-staging, STAGING_HELPER_PATH, STAGING_HELPER_SHA256 = _load_adjacent_staging_helper()
+try:
+    staging, STAGING_HELPER_PATH, STAGING_HELPER_SHA256 = _load_adjacent_staging_helper()
+except (ImportError, OSError):
+    staging = None
+    STAGING_HELPER_PATH = None
+    STAGING_HELPER_SHA256 = None
+    _STAGING_HELPER_AUTHENTICATED = False
+else:
+    _STAGING_HELPER_AUTHENTICATED = True
 
 
 REPORT_SCHEMA_VERSION = "LOCKED_ARTIFACT_BUNDLE_VERIFICATION-v0.1"
 
 
+def _require_staging_helper():
+    if not _STAGING_HELPER_AUTHENTICATED:
+        raise VerificationBootstrapError("adjacent staging helper could not be authenticated")
+
+
 def _regular_file_bytes(path, expected_size=None, expected_mode=None):
+    _require_staging_helper()
     if os.path.islink(path):
         raise staging.BundleError("bundle contains a symbolic link")
     flags = os.O_RDONLY
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
+    if hasattr(os, "O_NONBLOCK"):
+        flags |= os.O_NONBLOCK
     descriptor = os.open(path, flags)
     try:
         before = os.fstat(descriptor)
@@ -107,11 +147,14 @@ def _regular_file_bytes(path, expected_size=None, expected_mode=None):
 
 
 def _sha256_file(path, expected_size, expected_mode):
+    _require_staging_helper()
     if os.path.islink(path):
         raise staging.BundleError("bundle contains a symbolic link")
     flags = os.O_RDONLY
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
+    if hasattr(os, "O_NONBLOCK"):
+        flags |= os.O_NONBLOCK
     descriptor = os.open(path, flags)
     digest = hashlib.sha256()
     byte_count = 0
@@ -158,6 +201,8 @@ def _sha256_file(path, expected_size, expected_mode):
 
 def verify_bundle(manifest_raw, expected_manifest_sha256, bundle_dir):
     """Replay exact manifest, tree, artifact, and staging-receipt bytes."""
+
+    _require_staging_helper()
 
     expected_manifest_sha256 = staging._sha256(expected_manifest_sha256, "expected manifest hash")
     if staging._sha256_bytes(manifest_raw) != expected_manifest_sha256:
@@ -261,6 +306,8 @@ def verify_bundle(manifest_raw, expected_manifest_sha256, bundle_dir):
         "receipt_origin_authenticated": False,
         "schema_version": REPORT_SCHEMA_VERSION,
         "stager_code_identity_proven": False,
+        "staging_helper_sha256_expected": EXPECTED_STAGING_HELPER_SHA256,
+        "staging_helper_sha256_matched_before_execution": True,
         "staging_helper_sha256_observed": STAGING_HELPER_SHA256,
     }
 
@@ -276,13 +323,14 @@ def _parse_args(argv=None):
 def main(argv=None):
     arguments = _parse_args(argv)
     try:
+        _require_staging_helper()
         manifest_raw = staging._read_bounded_regular_file(
             arguments.manifest, staging.MAX_MANIFEST_BYTES
         )
         report = verify_bundle(
             manifest_raw, arguments.expected_manifest_sha256, arguments.bundle_dir
         )
-    except (staging.BundleError, OSError, ValueError) as exc:
+    except (OSError, ValueError) as exc:
         print(f"locked bundle verification failed: {exc}", file=sys.stderr)
         return 2
     sys.stdout.buffer.write(staging._canonical_json_bytes(report))

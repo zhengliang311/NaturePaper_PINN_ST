@@ -23,6 +23,13 @@
   ZIP structural drift, hidden raw-DEFLATE suffixes, expansion abuse and
   incomplete wheel metadata/RECORD coverage without extracting or loading a
   payload. Real bundle inspection remains not run.
+- Added a Python-3.6-compatible, standard-library Linux POSIX synthetic smoke
+  that reuses the pinned production stager, bundle verifier and Phase A0 safe
+  reader. It closes local platform skips without downloading, unpacking or
+  executing a runtime artifact and cannot grant formal or scientific status.
+- Hardened bootstrap readers with nonblocking POSIX opens and made the bundle
+  verifier require the embedded expected stager SHA-256 before compilation or
+  execution.
 - Added a diagnostic SUMO native-result adapter that binds a pre-execution run
   authority, planned traffic demand, extreme-event specification and native
   outputs; replays exact simulation steps and vehicle lifecycles; derives the

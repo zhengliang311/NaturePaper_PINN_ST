@@ -76,15 +76,19 @@ attempt uses a new empty directory.
 After every artifact succeeds, the bootstrap writes a deterministic canonical
 receipt containing the manifest hash, artifact identities, artifact-set hash,
 and explicit false execution claims. The receipt records no timestamp or
-ephemeral redirect token. The independent verifier rehashes every declared
-artifact, rejects missing or extra entries, symbolic links, external hard-link
-aliases, writable artifact bytes, non-private control-file or directory modes,
-and tree changes observed during verification. These are moment-in-time byte
-observations. A deterministic receipt can be constructed manually, so the
-verification report explicitly leaves receipt-origin authentication, staging
+ephemeral redirect token. Before compiling or executing the adjacent stager
+source, the verifier requires its SHA-256 to equal the verifier's embedded
+expected value. The verifier then rehashes every declared artifact, rejects
+missing or extra entries, symbolic links, external hard-link aliases, writable
+artifact bytes, non-private control-file or directory modes, and tree changes
+observed during verification. These are moment-in-time byte observations. A
+deterministic receipt can be constructed manually, so the verification report
+exposes the expected and observed helper hashes and a true pre-execution match
+flag while explicitly leaving receipt-origin authentication, external staging-
 code provenance, publisher authentication, absence of execution and formal
-runtime admission false. It reports only that deterministic receipt bytes
-matched the independently recomputed tree.
+runtime admission false. It reports only that helper execution was constrained
+to embedded hash-matched bytes and that deterministic receipt bytes matched the
+independently recomputed tree.
 
 ## Interface
 
@@ -99,6 +103,10 @@ python scripts/remote/verify_locked_artifact_bundle_v01.py \
   --expected-manifest-sha256 <externally-frozen-sha256> \
   --bundle-dir <completed-bundle-directory>
 ```
+
+An absent, nonregular, changed or hash-mismatched adjacent stager is rejected
+before compilation or execution. The standalone verifier reports this as a
+sanitized failure with exit status two rather than emitting a traceback.
 
 The artifact manifest must come from a separately versioned runtime lock.
 Preparing or downloading the manifest is not delegated to this bootstrap.

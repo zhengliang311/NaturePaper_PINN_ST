@@ -101,7 +101,52 @@ def test_verifier_replays_complete_bundle_without_overclaiming(
     assert report["deterministic_receipt_bytes_matched"] is True
     assert report["receipt_origin_authenticated"] is False
     assert report["stager_code_identity_proven"] is False
+    assert (
+        report["staging_helper_sha256_expected"] == hashlib.sha256(STAGER.read_bytes()).hexdigest()
+    )
+    assert report["staging_helper_sha256_matched_before_execution"] is True
+    assert report["staging_helper_sha256_observed"] == report["staging_helper_sha256_expected"]
     assert Path(verifier.STAGING_HELPER_PATH).resolve() == STAGER.resolve()
+
+
+def test_verifier_rejects_modified_adjacent_stager_before_execution(
+    tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    isolated = tmp_path / "isolated-verifier"
+    isolated.mkdir()
+    verifier_path = isolated / VERIFIER.name
+    stager_path = isolated / STAGER.name
+    sentinel = isolated / "must-not-be-created.txt"
+    verifier_path.write_bytes(VERIFIER.read_bytes())
+    stager_path.write_bytes(f"open({os.fspath(sentinel)!r}, 'w').write('executed')\n".encode())
+
+    verifier = _load(verifier_path, "verifier_modified_adjacent_stager")
+    assert not sentinel.exists()
+    assert verifier.staging is None
+    with pytest.raises(
+        verifier.VerificationBootstrapError,
+        match="could not be authenticated",
+    ):
+        verifier.verify_bundle(b"{}\n", "0" * 64, os.fspath(isolated / "unused"))
+    assert (
+        verifier.main(
+            [
+                "--manifest",
+                os.fspath(isolated / "unused-manifest.json"),
+                "--expected-manifest-sha256",
+                "0" * 64,
+                "--bundle-dir",
+                os.fspath(isolated / "unused-bundle"),
+            ]
+        )
+        == 2
+    )
+    captured = capfd.readouterr()
+    assert captured.out == ""
+    assert "could not be authenticated" in captured.err
+    assert "Traceback" not in captured.err
+    assert os.fspath(isolated) not in captured.err
+    assert not sentinel.exists()
 
 
 def test_verifier_rejects_artifact_tamper_and_manifest_substitution(

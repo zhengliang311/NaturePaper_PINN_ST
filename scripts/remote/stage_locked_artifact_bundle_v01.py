@@ -472,6 +472,8 @@ def _read_bounded_regular_file(path, maximum_bytes):
     flags = os.O_RDONLY
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
+    if hasattr(os, "O_NONBLOCK"):
+        flags |= os.O_NONBLOCK
     descriptor = os.open(path, flags)
     try:
         before = os.fstat(descriptor)
