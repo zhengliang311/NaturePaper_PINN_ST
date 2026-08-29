@@ -15,9 +15,17 @@ principles:
 
 information_set:
   feature_registry: "configs/governance/feature_availability_registry.csv"
-  decision_timestamp_definition: "TBD"
+  decision_timestamp_definition: >-
+    prediction_issue_time equals the available_at time of the first immutable,
+    lawfully usable and uniquely localizing operational incident report plus the
+    prospectively frozen tau0 once that candidate is approved; no retrospective
+    onset or later revision may redefine the clock.
   permitted_feature_ids: ["TBD"]
-  forbidden_feature_ids: ["TBD"]
+  forbidden_feature_ids:
+    - "FUTURE_CLEARANCE_ACTUAL"
+    - "FUTURE_SPAT_ACTUAL"
+    - "POSTHOC_INCIDENT_REVISION"
+    - "FUTURE_QUEUE_TRAJECTORY"
   shared_preprocessing_artifact: "TBD"
   shared_training_event_manifest: "TBD"
   shared_evaluation_event_manifest: "TBD"

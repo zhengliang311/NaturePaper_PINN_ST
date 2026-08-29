@@ -1,4 +1,4 @@
-# T2 machine-binding admission protocol v0.4
+# T2 machine-binding admission protocol v0.4 (schema patch v0.4.2)
 
 This document belongs only to the non-submission reproducibility archive for
 urban road traffic simulation, traffic-signal control resilience experiments
@@ -9,8 +9,13 @@ are outside scope.
 
 ## Decision and boundary
 
-Version 0.4 specifies a role-neutral, exact-raw-byte machine-binding layer. It
-answers a deliberately narrow question: do the complete evidence bytes show
+Version 0.4, with the v0.4.2 schema patch, specifies a role-neutral,
+exact-raw-byte machine-binding layer. The patch retains the acyclic
+report/release-pin design while closing the schema-registry trust bootstrap,
+artifact-count, exact-raw self-hash and general factor-sensitivity rules. It
+does not promote implementation or evidence status. The layer answers a
+deliberately narrow question: do the complete
+evidence bytes show
 that the `REFERENCE` and `TARGET` execution records came from the exact frozen
 execution instances, allocations and seven-axis compute environments required
 by one preregistered contrast?
@@ -28,7 +33,8 @@ Even a future report with `formal_machine_binding_admission=true` must retain:
 
 The authoritative specification is
 `configs/environments/t2_machine_binding_admission_contract_v0.4.json`.
-There is no implementation or production report at this milestone. The
+There is no implementation, frozen wire-schema registry or production output
+at this milestone. The
 default and current value of `formal_machine_binding_admission` is therefore
 `false`.
 
@@ -56,8 +62,10 @@ before parsing. Canonical JSON artifacts must re-encode to exactly the input
 bytes; native non-JSON artifacts are retained without normalization. Expected
 hashes and verification keys must come from an external write-once trust root,
 not from the evidence catalog being checked. The expected SHA-256 and signing-
-key fingerprint for that root must themselves be installed out of band; a root
-cannot authenticate its own replacement by carrying its own expected digest.
+key fingerprint for that root must themselves be installed out of band. The
+bootstrap also fixes the expected raw SHA-256 and bootstrap schema for the
+wire-schema freeze registry. A root or schema registry cannot authenticate its
+own replacement by carrying its own expected digest.
 
 Resource limits are part of the protocol, not implementation advice. Compressed
 or archive evidence is rejected. The contract fixes per-artifact, per-role and
@@ -65,29 +73,74 @@ whole-bundle byte limits, as well as JSON depth, per-object member count,
 per-array item count, aggregate node count, string and integer limits. Oversize
 evidence fails before parsing; it is never partially accepted.
 
-The global input set is:
+The core-replay global input set is:
 
 1. the external machine-binding trust-root bytes;
-2. the trusted evidence-issuer registry bytes;
-3. a frozen role-neutral pair specification;
-4. a frozen physical-instance registry;
-5. the compute-environment identity v0.3 contract;
-6. an externally frozen T2 server-runtime lock registry;
-7. an externally frozen portable-runtime lock registry indexed by platform,
+2. the externally pinned wire-schema freeze-registry bytes;
+3. the trusted evidence-issuer registry bytes;
+4. a frozen role-neutral pair specification;
+5. a frozen physical-instance registry;
+6. the compute-environment identity v0.3 contract;
+7. an externally frozen T2 server-runtime lock registry;
+8. an externally frozen portable-runtime lock registry indexed by platform,
    architecture, Python ABI, SUMO version and accelerator-runtime class;
-8. an externally signed machine-binding event journal;
-9. the locked-result identity manifest; and
-10. a post-run external release pin; and
+9. an externally signed machine-binding event journal;
+10. the locked-result identity manifest; and
 11. a manifest of the exact verifier source bytes.
 
-The pre-run static trust root fixes the contract, verifier, issuer and
-physical-instance registries, both runtime-lock registries and the pair
+The 11 core-global leaf instances plus 11 leaf instances for each of the two
+roles give 33 leaf-evidence instances for core replay (`11 + 2 x 11 = 33`).
+These leaves are distinct from the derived `CORE_REPLAY_REPORT` and external
+release pin that are ancestors of the final envelope, and from the final
+envelope itself. The final-envelope graph therefore has 33 leaf-evidence
+instances, two derived ancestor intermediates and one final-envelope instance,
+for 36 artifact instances in all (`33 + 2 + 1 = 36`). Leaf, ancestor-
+intermediate and final-envelope counts remain separate; no instance count is a
+claim about the number of distinct schema classes.
+
+Across the 11 global kinds, 11 reused per-role kinds and three derived DAG
+kinds, 25 artifact kinds require exact schema resolution. The wire-schema
+freeze registry must resolve all 36 instances, including its own core-leaf
+instance under the out-of-band bootstrap schema and expected raw hash. Those
+schemas and the registry remain unavailable. Production parsing is therefore
+forbidden and fails closed.
+
+The pre-run static trust root fixes the contract, verifier, wire-schema,
+issuer and physical-instance registries, both runtime-lock registries and the pair
 specification before execution. It does not pretend to know the bytes of future
 runtime receipts, journal entries or results. Those dynamic artifacts are
 authenticated under pre-trusted issuer keys, a gapless signed event chain and
 cross-artifact bindings. After execution, a separately signed write-once
-release pin fixes the final journal, locked-result manifest and machine-binding
-report; it cannot replace any pre-run key, registry or pair specification.
+release pin fixes the core-replay report, final journal and locked-result
+manifest, while also binding the pre-run root; it cannot replace any pre-run
+key, registry or pair specification.
+
+The output dependency is a three-stage directed acyclic graph:
+
+```text
+CORE_REPLAY_REPORT
+  -> EXTERNAL_MACHINE_BINDING_RELEASE_PIN
+  -> FINAL_ADMISSION_ENVELOPE
+CORE_REPLAY_REPORT -> FINAL_ADMISSION_ENVELOPE
+```
+
+`CORE_REPLAY_REPORT` binds only the 33 core leaf inputs. It contains neither release-
+pin bytes nor a release-pin hash nor `formal_machine_binding_admission`.
+`EXTERNAL_MACHINE_BINDING_RELEASE_PIN` binds the core-report hash, pre-run-root
+hash, final-journal hash and locked-result-manifest hash. It cannot bind or
+derive the later final envelope. `FINAL_ADMISSION_ENVELOPE` replays and binds
+the exact core-report and release-pin bytes and is the only artifact permitted
+to derive `formal_machine_binding_admission`. In particular, the same release
+pin never reverse-binds the final-envelope hash; adding that reverse edge would
+recreate the forbidden cycle.
+
+None of the three DAG artifacts embeds its own exact-raw SHA-256. Such a field
+would recursively depend on the bytes that contain it and therefore cannot
+define an exact-raw self digest. Every consumer instead obtains the complete
+exact bytes out of band and computes SHA-256 over those bytes. The release pin
+may bind the already complete core-report digest, and the final envelope may
+bind the already complete core-report and release-pin digests; neither pattern
+is a self hash.
 
 The pair specification itself fixes the two registry-record ids, contrast
 type, expected same/different-instance relation, complete expected changed-
@@ -298,12 +351,26 @@ The schema is `T2-STRUCTURED-SUMO-COMMAND-MANIFEST-v0.4`; the verifier derives
 the projection from the exact argv vector and bound environment rather than
 accepting caller classifications or a shell command string. Non-executable
 arguments and non-runtime environment bindings remain equal. Only the exact
-server/portable runtime records, SUMO executable/home and TraCI/sumolib registry
-selectors may differ for `SAME_HOST_SUMO_VERSION`. An ambiguous or unclassified
-token, unlisted environment drift or other workload difference fails closed and
-forbids a single-factor interpretation.
+axis-specific selector for each changed factor is required to differ; the set
+of differing axis-exclusive selectors must equal the derived changed-axis
+projection. A composite portable-runtime selector may differ only when at least
+one axis bound by that selector changes. SUMO executable/home and
+TraCI/sumolib selectors may differ only when `sumo_traci_runtime` changes.
+Thus an OS selector cannot explain a PyTorch/library change, and a numerical-
+policy selector cannot drift under an OS-only contrast. The exact manifests,
+not caller labels, derive all selector relations. An ambiguous or unclassified
+token, selector drift outside the changed-axis projection, unlisted environment
+drift or other workload difference fails closed and forbids a single-factor
+interpretation.
 
-## Five contrast classes
+The component mapping is explicit: OS distribution/kernel identity belongs to
+`os_kernel`; CPython build, ABI and loaded runtime closure belong to
+`interpreter_runtime`; PyTorch build, ABI, compiler flags and loaded scientific
+dependency closure belong to `scientific_libraries`; precision, determinism,
+threading, backend and reduction settings belong to `numerical_policy`; and
+accelerator driver/firmware identity belongs to `firmware_driver`.
+
+## Six contrast classes
 
 The changed-axis set is derived by component-wise comparison and must equal the
 set frozen before result access.
@@ -324,9 +391,15 @@ set frozen before result access.
   `physical_hardware` must change, `firmware_driver` may also change, and the
   other five axes and explicit SUMO identities remain equal. The runtime
   composite must differ.
+- `SINGLE_AXIS_FACTOR_SENSITIVITY`: exactly one of the seven replayed factor
+  axes changes and the other six remain equal, unless one of the more specific
+  SUMO or cross-host hardware classes already matches. This includes OS/kernel,
+  interpreter, PyTorch/scientific-library, numerical-policy and firmware/driver
+  sensitivity. Interpretation is limited to the preregistered axis bundle, not
+  an individual package or an uncontrolled causal effect.
 - `MULTI_AXIS_ROBUSTNESS`: at least two derived axes change. The same/different
   registry relationship and every expected changed axis are frozen in advance.
-  It is used only when none of the four specialized classes matches. This
+  It is used only when none of the preceding specialized classes matches. This
   contrast supports a robustness sensitivity description, not attribution to
   one hardware or software factor.
 
@@ -334,36 +407,60 @@ The same-host SUMO-version rule deliberately requires different runtime
 composites. Requiring equal composites while changing an included SUMO axis is
 logically impossible. The cross-host common-runtime class, conversely, permits
 different instance identities only when every factor axis is equal.
-The classification order is fixed, and specialized-class exclusions ensure
-that one evidence pair cannot simultaneously pass both a specialized contrast
-and `MULTI_AXIS_ROBUSTNESS`.
+The classification order is fixed. Zero-, one- and multi-axis comparisons are
+closed under the priority/exclusion rules: each resolves to exactly one class,
+and no evidence pair can simultaneously pass a more-specific class, the
+general single-axis class and `MULTI_AXIS_ROBUSTNESS`.
 
 ## Output and fail-closed semantics
 
-A future `T2-MACHINE-BINDING-ADMISSION-REPORT-v0.4` must retain every input's
-byte count and raw SHA-256, signature and issuer results, chronology results,
-the signed journal chain, clock and release-pin result, per-role v0.3
-consistency/completeness and hard-blocker disposition, instance/allocation/
-process bindings, runtime-lock selection, all seven derived axes, both
-recomputed composites, exact SUMO cross-source comparisons, the cross-role
-scientific-binding and structured-command comparison, the derived contrast and
-a sorted reason-code set. Upstream v0.3 reason codes remain visible in a
-separate namespace. Any v0.3 internal-consistency or evidence-completeness
-reason blocks v0.4. A named hard blocker is supplementable only by its exact
-mapped v0.4 evidence; unknown reasons block. Non-machine scientific blockers do
-not redefine the narrow machine-identity boolean, but they still prohibit
-formal scientific-run admission. The report's own self-hash is only an
-integrity check. Its trusted expected hash comes from the post-run release pin,
-which is parsed only after validating the pre-run root and release-pin
-signature.
+A future `T2-MACHINE-BINDING-CORE-REPLAY-REPORT-v0.4.2` must retain every core
+input's byte count and raw SHA-256, signature and issuer results, chronology
+results, the signed journal-chain and clock result, per-role v0.3 consistency/
+completeness and hard-blocker disposition, instance/allocation/process
+bindings, runtime-lock selection, all seven derived axes, both recomputed
+composites, exact SUMO cross-source comparisons, the cross-role scientific-
+binding and structured-command comparison, the derived contrast and a sorted
+reason-code set. It cannot contain release-pin bytes, a release-pin hash, its
+own exact-raw SHA-256 or a formal-admission field. The later
+`T2-EXTERNAL-MACHINE-BINDING-RELEASE-PIN-v0.4.2` authenticates the externally
+computed expected
+core-report raw hash after independently validating the pre-run root and
+release-pin signature. The release pin likewise contains no exact-raw self
+hash.
 
-`formal_machine_binding_admission` may become true only when every listed raw
-artifact is present and unique, every independent signature and time boundary
-replays, both roles map to their single frozen registry records, all allocation
-and cross-source bindings agree, exactly one contrast rule is satisfied, and
-no reason remains. Caller fields such as `admitted`, `same_machine`,
+The `T2-MACHINE-BINDING-FINAL-ADMISSION-ENVELOPE-v0.4.2` then consumes the exact
+core-report and release-pin bytes, recomputes both hashes, replays their
+bindings and derives the narrow formal boolean. It contains no exact-raw self
+hash and is not reverse-bound by the
+same release pin. A consumer that requires an expected final-envelope hash must
+obtain it out of band, never by inserting that hash into the already issued
+release pin.
+
+Upstream v0.3 reason codes remain visible in a separate namespace. Any v0.3
+internal-consistency or evidence-completeness reason blocks v0.4. A named hard
+blocker is supplementable only by its exact mapped v0.4 evidence; unknown
+reasons block. Non-machine scientific blockers do not redefine the narrow
+machine-identity boolean, but they still prohibit formal scientific-run
+admission.
+
+`formal_machine_binding_admission` may become true only in the final admission
+envelope, after all 33 leaf-evidence instances and both derived ancestor
+intermediates are present and unique, every schema needed for all 36 graph
+instances is externally frozen, every independent
+signature and time boundary replays, both roles map to their single frozen
+registry records, all allocation and cross-source bindings agree, exactly one
+contrast rule is satisfied, and no reason remains. Caller fields such as
+`admitted`, `same_machine`,
 `selected_before_results`, a timestamp string or a precomputed axis digest have
 no evidentiary effect.
+
+Any future result-sensitivity analysis must consume the exact formal final-
+admission-envelope bytes and recompute their SHA-256 externally. Passing that
+machine-binding envelope is only a prerequisite for a separately frozen
+estimand, analysis and inference authority. The envelope itself authorizes no
+SUMO or TraCI execution, PINN training, result-sensitivity inference or other
+scientific inference.
 
 ## Current real-evidence status
 
@@ -375,8 +472,11 @@ identity/access-release evidence, a post-run external release pin, project-bound
 v0.3 PRE/workload/POST triplets, same-window runtime receipts, portable-runtime
 host-completion receipts, independently signed launcher observations, trusted
 continuous process-lifecycle streams and authenticated scheduler/dedicated-
-allocation proofs for both roles. The cross-artifact verifier described here is
-also not implemented.
+allocation proofs for both roles. The wire-schema freeze registry needed to
+resolve the 33 leaf and three derived artifact instances is not frozen or
+available. The
+core-replay, release-pin and final-envelope verifier described here is also not
+implemented.
 
 Existing narrow runtime-attestation receipts and observed machine inventories
 remain useful diagnostics. They do not authenticate a physical-instance

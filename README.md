@@ -6,10 +6,26 @@
 
 当前状态：`DRAFT / P0`。研究方向经审计判定为**有条件科学可行**，但现实数据、主终点、城市角色、统计功效和确认性阈值尚未冻结，因此任何 Gate 均不得视为已经通过，也不得作 Nature 级结论。
 
+计算环境被视为数值测量条件而非科学样本。CPU/GPU、操作系统、SUMO/TraCI、
+Python/科学库和确定性策略的差异必须通过预先定义的成对机器敏感性设计、等价性区间
+与单元级异质性检查；机器、设备和随机种子都不增加科学样本量。在正式机器证据与
+等价性判据闭合前，禁止把不同机器输出当作同分布重复并直接汇总。
+
 ## v2.2 的核心收窄
 
 - 旗舰主线是“现实机制、事前预测、可干预性”，不是“提出一个更大的 PINN”。
-- 首要方法任务是稀疏异步观测下的状态—事件联合反演。
+- F-H1 的首要草案任务是：在首个合格位置记录的 `available_at` 加候选 `tau0` 所定义的
+  prediction issue time（`tau0` 当前未冻结，须在查看锁定结果前冻结），对尚未按当时
+  可用信息满足级联标准的供给损失事件进行回溢传播预后。issue-time landmark 状态必须
+  保留为 `PRESENT`、`ABSENT` 或 `UNKNOWN` 三态；仅 `ABSENT` 在其他前瞻资格条件
+  同时满足时进入主 prospective 风险集，landmark `UNKNOWN` 不得用事后记录或结局回填。
+- F-H2 的草案测量任务是在同一 incident-aware 信息制度下估计交通状态、局部供给
+  损失强度与恢复轨迹的边际预测分布。当前加权边际 CRPS 不支持联合后验依赖主张。
+- 任何 F-H3/equal-safety 旗舰判定都是运营获益、软伤害非劣、五项硬安全零观测违例
+  和目标运营分布风险上界低于冻结 `p_max` 的合取判定。冻结压力场景中的零硬违例只证明该 stress suite
+  的覆盖检查通过，不估计目标运营分布的违例概率；该分布下的风险上界阈值、暴露分母
+  和 cluster-aware 方法必须在查看结果前冻结。纯 stress-suite 报告可止于覆盖结论，
+  但不得作 F-H3 运营效应或 equal-safety 主张。
 - Pure PINN（P）是必须检验的科学分支；Hybrid（H）是默认工程候选；Reference（R）是独立强基线。
 - weak/entropy PINN、图神经算子和可微 LTM 已有直接前沿工作，不能单独作为首创。
 - 测试集失败后禁止反复调参“直到成功”；每个 Gate 最多两次预注册结构修订，且必须使用新的开发数据。
@@ -63,12 +79,15 @@ Pure-PINN 与快速算子是可证伪的可选分支；失败结果必须保留�
 ```powershell
 $env:PYTHONPATH="src"; python -m pytest -q
 python scripts/validate_pipeline_dag.py --strict
+python scripts/validate_p0_scientific_semantics.py --strict
 python scripts/verify_p0_readiness.py --strict
 python -I -B -X utf8 scripts/verify_t0_t1_evidence.py --help
 ```
 
-第三条 `verify_p0_readiness.py --strict` 在 G0/GP0 尚未冻结时应以非零状态退出；这正是
-fail-closed 行为，不是软件失败。第四条 `--help` 只检查正式证据验证器的命令行接口，
+第三条只验证当前科学候选在传播方向、时钟、缺失结局、效应尺度、科学单位和硬安全
+否决上的内部一致性，不构成 Gate、科学证据或实验授权。第四条
+`verify_p0_readiness.py --strict` 在 G0/GP0 尚未冻结时应以非零状态退出；这正是
+fail-closed 行为，不是软件失败。第五条 `--help` 只检查正式证据验证器的命令行接口，
 正常返回零，不构成正式证据验证。正式 v7 生成、index 验证和 committed 验证必须遵循
 [`reports/verification/README.md`](reports/verification/README.md) 的双提交协议。
 所有论文结果最终必须从注册数据、冻结配置和唯一运行清单经 CLI 重建。Notebook 只能用于探索。

@@ -57,7 +57,7 @@ def test_exact_contract_bytes_pass_only_as_a_nonresearch_draft() -> None:
     diagnostic = contract["host_compatibility_diagnostic"]
     assert diagnostic["gpu1"]["historically_observed_glibc_version"] == "2.27"
     assert diagnostic["gpu2"]["historically_observed_glibc_version"] == "2.39"
-    assert len(manifest["artifacts"]) == 39
+    assert len(manifest["artifacts"]) == 42
 
 
 def test_canonical_object_and_distribution_record_set_are_frozen() -> None:
@@ -71,10 +71,10 @@ def test_canonical_object_and_distribution_record_set_are_frozen() -> None:
     )
 
 
-def test_exact_36_distribution_name_version_closure() -> None:
+def test_exact_39_distribution_name_version_closure() -> None:
     contract, _, _ = _validated_contract()
     records = contract["distribution_closure"]["records"]
-    assert len(records) == 36
+    assert len(records) == 39
     assert {record["name"]: record["version"] for record in records} == (
         verifier.EXPECTED_DISTRIBUTIONS
     )
@@ -94,15 +94,24 @@ def test_full_project_resolution_and_ruamel_runtime_import_closure_are_bound() -
     import_source_raw = (ROOT / authority["runtime_import_source_relative_path"]).read_bytes()
     assert len(import_source_raw) == authority["runtime_import_source_raw_byte_count"]
     assert verifier.sha256_bytes(import_source_raw) == authority["runtime_import_source_raw_sha256"]
+    cryptography_import_source_raw = (
+        ROOT / authority["cryptography_runtime_import_source_relative_path"]
+    ).read_bytes()
+    assert len(cryptography_import_source_raw) == (
+        authority["cryptography_runtime_import_source_raw_byte_count"]
+    )
+    assert verifier.sha256_bytes(cryptography_import_source_raw) == (
+        authority["cryptography_runtime_import_source_raw_sha256"]
+    )
 
     resolver = contract["distribution_closure"]["resolver_evidence"]
     assert resolver["resolver"] == "uv"
     assert resolver["resolver_version_exact"] == "0.12.7"
     assert resolver["frozen_root_requirements"] == verifier.EXPECTED_FROZEN_ROOT_REQUIREMENTS
     assert resolver["dependency_edges"] == verifier.EXPECTED_DEPENDENCY_EDGES
-    assert resolver["resolved_distribution_count"] == 36
+    assert resolver["resolved_distribution_count"] == 39
     assert resolver["resolution_status"] == (
-        "PASS_FULL_36_NAME_VERSION_METADATA_RESOLUTION_NO_WHEEL_PAYLOAD_INSTALL"
+        "PASS_FULL_39_NAME_VERSION_METADATA_RESOLUTION_NO_WHEEL_PAYLOAD_INSTALL"
     )
     assert resolver["resolver_execution_identity_status"] == (
         "VERSION_AND_TARGET_ONLY_LOCAL_RESOLUTION_BINARY_NOT_HASH_ATTESTED"
@@ -146,6 +155,7 @@ def test_full_project_resolution_and_ruamel_runtime_import_closure_are_bound() -
     )
 
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert "cryptography>=46.0,<47" in project["project"]["dependencies"]
     assert "ruamel.yaml>=0.18.16,<0.19" in project["project"]["dependencies"]
     source = (ROOT / "src/cascade_pinn/sumo/run_evidence_v05.py").read_text(encoding="utf-8")
     assert "from ruamel.yaml import YAML" in source
@@ -194,23 +204,23 @@ def test_cpython_floor_uv_and_sumo_identities_are_exact() -> None:
     assert verifier.EXPECTED_CPYTHON["publisher_claimed_minimum_glibc"] == "2.17"
 
 
-def test_projected_manifest_has_39_unique_sorted_artifacts_and_exact_total_size() -> None:
+def test_projected_manifest_has_42_unique_sorted_artifacts_and_exact_total_size() -> None:
     _, manifest, _ = _validated_contract()
     artifacts = manifest["artifacts"]
-    assert len(artifacts) == 39
+    assert len(artifacts) == 42
     assert [record["artifact_id"] for record in artifacts] == sorted(
         record["artifact_id"] for record in artifacts
     )
-    assert len({record["artifact_id"] for record in artifacts}) == 39
-    assert len({record["filename"] for record in artifacts}) == 39
-    assert sum(record["size_bytes"] for record in artifacts) == 3_209_354_100
+    assert len({record["artifact_id"] for record in artifacts}) == 42
+    assert len({record["filename"] for record in artifacts}) == 42
+    assert sum(record["size_bytes"] for record in artifacts) == 3_214_046_749
 
 
 def test_projected_canonical_manifest_digest_and_size_are_exact() -> None:
     contract, manifest, _ = _validated_contract()
     raw = verifier.canonical_json_bytes(manifest)
     projection = contract["artifact_bundle_projection"]
-    assert len(raw) == verifier.EXPECTED_STAGE_MANIFEST_BYTE_COUNT == 16_573
+    assert len(raw) == verifier.EXPECTED_STAGE_MANIFEST_BYTE_COUNT == 17_825
     assert verifier.sha256_bytes(raw) == verifier.EXPECTED_STAGE_MANIFEST_SHA256
     assert projection["canonical_manifest_byte_count"] == len(raw)
     assert projection["canonical_manifest_sha256"] == verifier.sha256_bytes(raw)
@@ -288,6 +298,12 @@ def test_cli_emits_the_same_stager_valid_canonical_manifest() -> None:
             "3e73419aab6dbcd888a3cc6a00d1f52f5950d918d7289ea6aeae751346613edc",
             "EXACT_TORCH_LEGACY_LINUX_X86_64_EXCEPTION",
         ),
+        (
+            "cryptography-46.0.7-cp311-abi3-"
+            "manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "5ad9ef796328c5e3c4ceed237a183f5d41d21150f972455a9d926593a1dcb308",
+            "EXACT_CRYPTOGRAPHY_CP311_ABI3_MANYLINUX217_EXCEPTION",
+        ),
     ],
 )
 def test_compatible_wheel_tag_classes_are_accepted(
@@ -331,6 +347,15 @@ def test_torch_legacy_linux_tag_rejects_a_different_hash() -> None:
         )
 
 
+def test_cryptography_abi3_tag_rejects_a_different_hash() -> None:
+    with pytest.raises(verifier.PortableRuntimeLockError, match="exact frozen SHA-256"):
+        verifier.validate_wheel_compatibility(
+            "cryptography-46.0.7-cp311-abi3-"
+            "manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "1" * 64,
+        )
+
+
 def test_version_compatible_but_filename_tag_incompatible_record_is_rejected() -> None:
     contract, _ = _raw_contract()
     record = _record(contract, "numpy")
@@ -349,7 +374,7 @@ def test_missing_distribution_artifact_is_rejected(missing_name: str) -> None:
         for record in contract["distribution_closure"]["records"]
         if record["name"] != missing_name
     ]
-    with pytest.raises(verifier.PortableRuntimeLockError, match="36"):
+    with pytest.raises(verifier.PortableRuntimeLockError, match="39"):
         verifier.validate_contract_object(contract)
 
 
@@ -357,7 +382,7 @@ def test_missing_projected_stage_artifact_is_rejected() -> None:
     _, manifest, _ = _validated_contract()
     manifest = copy.deepcopy(manifest)
     manifest["artifacts"].pop()
-    with pytest.raises(verifier.PortableRuntimeLockError, match="39"):
+    with pytest.raises(verifier.PortableRuntimeLockError, match="42"):
         verifier.validate_stage_manifest(manifest)
 
 
@@ -365,7 +390,7 @@ def test_extra_projected_stage_artifact_is_rejected() -> None:
     _, manifest, _ = _validated_contract()
     manifest = copy.deepcopy(manifest)
     manifest["artifacts"].append(copy.deepcopy(manifest["artifacts"][-1]))
-    with pytest.raises(verifier.PortableRuntimeLockError, match="39"):
+    with pytest.raises(verifier.PortableRuntimeLockError, match="42"):
         verifier.validate_stage_manifest(manifest)
 
 
@@ -609,6 +634,7 @@ def test_repository_validation_replays_project_and_runtime_import_source_bytes(
         verifier.CONTRACT_RELATIVE_PATH,
         verifier.PYPROJECT_RELATIVE_PATH,
         verifier.RUNTIME_IMPORT_SOURCE_RELATIVE_PATH,
+        verifier.CRYPTOGRAPHY_RUNTIME_IMPORT_SOURCE_RELATIVE_PATH,
     ):
         target = tmp_path / relative_path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -629,6 +655,17 @@ def test_repository_validation_replays_project_and_runtime_import_source_bytes(
     ):
         verifier.validate_contract_file(repo=tmp_path)
 
+    import_source.write_bytes((ROOT / verifier.RUNTIME_IMPORT_SOURCE_RELATIVE_PATH).read_bytes())
+    cryptography_source = tmp_path / verifier.CRYPTOGRAPHY_RUNTIME_IMPORT_SOURCE_RELATIVE_PATH
+    cryptography_source.write_bytes(
+        cryptography_source.read_bytes().replace(b"InvalidSignature", b"InvalidSignaturE", 1)
+    )
+    with pytest.raises(
+        verifier.PortableRuntimeLockError,
+        match="cryptography runtime import source bytes differ",
+    ):
+        verifier.validate_contract_file(repo=tmp_path)
+
 
 def test_default_cli_reports_pass_draft_only_and_no_authority() -> None:
     completed = subprocess.run(
@@ -640,10 +677,10 @@ def test_default_cli_reports_pass_draft_only_and_no_authority() -> None:
     assert completed.returncode == 0, completed.stderr
     report = json.loads(completed.stdout)
     assert report == {
-        "artifact_count": 39,
+        "artifact_count": 42,
         "canonical_stage_manifest_sha256": verifier.EXPECTED_STAGE_MANIFEST_SHA256,
         "contract_raw_sha256": verifier.EXPECTED_CONTRACT_SHA256,
-        "distribution_count": 36,
+        "distribution_count": 39,
         "formal_eligible": False,
         "portable_glibc_floor": "2.17",
         "research_execution_authorized": False,
@@ -685,9 +722,9 @@ def test_verifier_has_no_network_download_or_process_execution_calls() -> None:
 def test_documentation_exists_and_keeps_claim_boundary_explicit() -> None:
     text = DOC_PATH.read_text(encoding="utf-8")
     for phrase in (
-        "36",
         "39",
-        "3,209,354,100",
+        "42",
+        "3,214,046,749",
         "manylinux_2_17",
         "manylinux2014",
         "manylinux_2_28-only",

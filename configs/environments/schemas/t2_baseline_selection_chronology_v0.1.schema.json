@@ -1,0 +1,618 @@
+{
+  "$defs": {
+    "calibration_authorities_issued": {
+      "additionalProperties": false,
+      "maxProperties": 4,
+      "minProperties": 4,
+      "properties": {
+        "authority_execution_roster_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "authority_record_count": {
+          "maximum": 512,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "final_authority_signed_line_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "record_type": {
+          "const": "CALIBRATION_AUTHORITIES_ISSUED"
+        }
+      },
+      "required": [
+        "authority_execution_roster_raw_sha256",
+        "authority_record_count",
+        "final_authority_signed_line_sha256",
+        "record_type"
+      ],
+      "type": "object"
+    },
+    "calibration_authority_issued": {
+      "additionalProperties": false,
+      "maxProperties": 9,
+      "minProperties": 9,
+      "properties": {
+        "attempt_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "attempt_index": {
+          "const": 1,
+          "type": "integer"
+        },
+        "calibration_case_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "execution_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "input_evidence_index_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "method_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "record_type": {
+          "const": "CALIBRATION_AUTHORITY_ISSUED"
+        },
+        "run_authority_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "scientific_input_manifest_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "attempt_index",
+        "calibration_case_id",
+        "execution_id",
+        "input_evidence_index_raw_sha256",
+        "method_id",
+        "record_type",
+        "run_authority_raw_sha256",
+        "scientific_input_manifest_raw_sha256"
+      ],
+      "type": "object"
+    },
+    "calibration_evidence_closed": {
+      "additionalProperties": false,
+      "maxProperties": 4,
+      "minProperties": 4,
+      "properties": {
+        "final_terminal_signed_line_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "record_type": {
+          "const": "CALIBRATION_EVIDENCE_CLOSED"
+        },
+        "terminal_execution_roster_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "terminal_record_count": {
+          "maximum": 512,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "final_terminal_signed_line_sha256",
+        "record_type",
+        "terminal_execution_roster_raw_sha256",
+        "terminal_record_count"
+      ],
+      "type": "object"
+    },
+    "calibration_execution_terminal": {
+      "additionalProperties": false,
+      "maxProperties": 4,
+      "minProperties": 4,
+      "properties": {
+        "authority_signed_line_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "execution_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "native_raw_evidence_sha256_by_role": {
+          "$ref": "#/$defs/native_raw_evidence_hashes"
+        },
+        "record_type": {
+          "const": "CALIBRATION_EXECUTION_TERMINAL"
+        }
+      },
+      "required": [
+        "authority_signed_line_sha256",
+        "execution_id",
+        "native_raw_evidence_sha256_by_role",
+        "record_type"
+      ],
+      "type": "object"
+    },
+    "calibration_case_artifact_hashes": {
+      "additionalProperties": false,
+      "maxProperties": 9,
+      "minProperties": 9,
+      "properties": {
+        "calibration_case_specification": {
+          "$ref": "#/$defs/sha256"
+        },
+        "extreme_event_specification": {
+          "$ref": "#/$defs/sha256"
+        },
+        "planned_route_vehicle_plan": {
+          "$ref": "#/$defs/sha256"
+        },
+        "random_seed_specification": {
+          "$ref": "#/$defs/sha256"
+        },
+        "road_network": {
+          "$ref": "#/$defs/sha256"
+        },
+        "signal_control_evaluation_specification": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sumo_command_specification": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sumo_configuration": {
+          "$ref": "#/$defs/sha256"
+        },
+        "traffic_demand": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "calibration_case_specification",
+        "extreme_event_specification",
+        "planned_route_vehicle_plan",
+        "random_seed_specification",
+        "road_network",
+        "signal_control_evaluation_specification",
+        "sumo_command_specification",
+        "sumo_configuration",
+        "traffic_demand"
+      ],
+      "type": "object"
+    },
+    "calibration_case_artifact_map": {
+      "additionalProperties": false,
+      "maxProperties": 512,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$": {
+          "$ref": "#/$defs/calibration_case_artifact_hashes"
+        }
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "type": "object"
+    },
+    "comparator_artifact_hashes": {
+      "additionalProperties": false,
+      "maxProperties": 6,
+      "minProperties": 6,
+      "properties": {
+        "budget_specification": {
+          "$ref": "#/$defs/sha256"
+        },
+        "build_manifest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "configuration": {
+          "$ref": "#/$defs/sha256"
+        },
+        "dependency_lock": {
+          "$ref": "#/$defs/sha256"
+        },
+        "entrypoint_argv": {
+          "$ref": "#/$defs/sha256"
+        },
+        "implementation_artifact": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "budget_specification",
+        "build_manifest",
+        "configuration",
+        "dependency_lock",
+        "entrypoint_argv",
+        "implementation_artifact"
+      ],
+      "type": "object"
+    },
+    "comparator_artifact_map": {
+      "additionalProperties": false,
+      "maxProperties": 512,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$": {
+          "$ref": "#/$defs/comparator_artifact_hashes"
+        }
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "type": "object"
+    },
+    "execution_hash_map": {
+      "additionalProperties": false,
+      "maxProperties": 512,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "type": "object"
+    },
+    "identifier": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+      "type": "string"
+    },
+    "inputs_frozen": {
+      "additionalProperties": false,
+      "maxProperties": 6,
+      "minProperties": 6,
+      "properties": {
+        "calibration_execution_count": {
+          "maximum": 512,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "calibration_execution_roster_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "calibration_roster_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "comparator_universe_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "input_evidence_index_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "record_type": {
+          "const": "INPUTS_FROZEN"
+        }
+      },
+      "required": [
+        "calibration_execution_count",
+        "calibration_execution_roster_raw_sha256",
+        "calibration_roster_id",
+        "comparator_universe_id",
+        "input_evidence_index_raw_sha256",
+        "record_type"
+      ],
+      "type": "object"
+    },
+    "locked_design_artifact_hashes": {
+      "additionalProperties": false,
+      "maxProperties": 9,
+      "minProperties": 9,
+      "properties": {
+        "analysis_plan": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidate_artifact_manifest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "eligibility_policy": {
+          "$ref": "#/$defs/sha256"
+        },
+        "inference_and_multiplicity_policy": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locked_case_roster": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locked_scientific_unit_weights": {
+          "$ref": "#/$defs/sha256"
+        },
+        "split_purge_embargo_manifest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "statistical_code_manifest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "terminal_horizon_and_sensitivity_plan": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "analysis_plan",
+        "candidate_artifact_manifest",
+        "eligibility_policy",
+        "inference_and_multiplicity_policy",
+        "locked_case_roster",
+        "locked_scientific_unit_weights",
+        "split_purge_embargo_manifest",
+        "statistical_code_manifest",
+        "terminal_horizon_and_sensitivity_plan"
+      ],
+      "type": "object"
+    },
+    "locked_result_identity_manifest": {
+      "additionalProperties": false,
+      "maxProperties": 5,
+      "minProperties": 5,
+      "properties": {
+        "locked_parent_event_cluster_ids": {
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "maxItems": 4096,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "locked_result_artifact_raw_sha256_values": {
+          "items": {
+            "$ref": "#/$defs/sha256"
+          },
+          "maxItems": 4096,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "locked_result_release_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "primary_comparator_candidate_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "schema_version": {
+          "const": "T2-BASELINE-LOCKED-RESULT-IDENTITY-MANIFEST-v0.1.0"
+        }
+      },
+      "required": [
+        "locked_parent_event_cluster_ids",
+        "locked_result_artifact_raw_sha256_values",
+        "locked_result_release_id",
+        "primary_comparator_candidate_raw_sha256",
+        "schema_version"
+      ],
+      "type": "object"
+    },
+    "locked_results_released": {
+      "additionalProperties": false,
+      "maxProperties": 8,
+      "minProperties": 8,
+      "properties": {
+        "locked_parent_event_cluster_count": {
+          "maximum": 4096,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "locked_parent_event_cluster_roster_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locked_result_artifact_count": {
+          "maximum": 4096,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "locked_result_artifact_roster_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locked_result_identity_manifest_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locked_result_release_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "primary_comparator_candidate_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "record_type": {
+          "const": "LOCKED_RESULTS_RELEASED"
+        }
+      },
+      "required": [
+        "locked_parent_event_cluster_count",
+        "locked_parent_event_cluster_roster_raw_sha256",
+        "locked_result_artifact_count",
+        "locked_result_artifact_roster_raw_sha256",
+        "locked_result_identity_manifest_raw_sha256",
+        "locked_result_release_id",
+        "primary_comparator_candidate_raw_sha256",
+        "record_type"
+      ],
+      "type": "object"
+    },
+    "native_raw_evidence_hashes": {
+      "additionalProperties": false,
+      "maxProperties": 12,
+      "minProperties": 12,
+      "properties": {
+        "event_ledger_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "execution_trace_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "fcd_xml_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "quality_ledger_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "route_ledger_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "run_authority_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "signal_ledger_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_output_manifest_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "statistic_xml_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "summary_xml_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "tripinfo_xml_raw": {
+          "$ref": "#/$defs/sha256"
+        },
+        "vehicle_ledger_raw": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "event_ledger_raw",
+        "execution_trace_raw",
+        "fcd_xml_raw",
+        "quality_ledger_raw",
+        "route_ledger_raw",
+        "run_authority_raw",
+        "signal_ledger_raw",
+        "source_output_manifest_raw",
+        "statistic_xml_raw",
+        "summary_xml_raw",
+        "tripinfo_xml_raw",
+        "vehicle_ledger_raw"
+      ],
+      "type": "object"
+    },
+    "preoutcome_evidence_index": {
+      "additionalProperties": false,
+      "maxProperties": 11,
+      "minProperties": 11,
+      "properties": {
+        "baseline_raw_replay_contract_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "calibration_case_artifact_raw_sha256_by_case": {
+          "$ref": "#/$defs/calibration_case_artifact_map"
+        },
+        "calibration_roster_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "comparator_artifact_raw_sha256_by_method": {
+          "$ref": "#/$defs/comparator_artifact_map"
+        },
+        "comparator_registry_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locked_design_artifact_raw_sha256_by_role": {
+          "$ref": "#/$defs/locked_design_artifact_hashes"
+        },
+        "main_experiment_template_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "native_adapter_contract_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "run_authority_raw_sha256_by_execution_id": {
+          "$ref": "#/$defs/execution_hash_map"
+        },
+        "schema_version": {
+          "const": "T2-BASELINE-SELECTION-PREOUTCOME-EVIDENCE-INDEX-v0.1.0"
+        },
+        "scientific_input_manifest_raw_sha256_by_execution_id": {
+          "$ref": "#/$defs/execution_hash_map"
+        }
+      },
+      "required": [
+        "baseline_raw_replay_contract_raw_sha256",
+        "calibration_case_artifact_raw_sha256_by_case",
+        "calibration_roster_raw_sha256",
+        "comparator_artifact_raw_sha256_by_method",
+        "comparator_registry_raw_sha256",
+        "locked_design_artifact_raw_sha256_by_role",
+        "main_experiment_template_raw_sha256",
+        "native_adapter_contract_raw_sha256",
+        "run_authority_raw_sha256_by_execution_id",
+        "schema_version",
+        "scientific_input_manifest_raw_sha256_by_execution_id"
+      ],
+      "type": "object"
+    },
+    "primary_comparator_committed": {
+      "additionalProperties": false,
+      "maxProperties": 4,
+      "minProperties": 4,
+      "properties": {
+        "diagnostic_primary_comparator_method_id_or_null": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exact_primary_co_winner_method_ids": {
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "maxItems": 128,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "record_type": {
+          "const": "PRIMARY_COMPARATOR_COMMITTED"
+        },
+        "selection_candidate_raw_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "diagnostic_primary_comparator_method_id_or_null",
+        "exact_primary_co_winner_method_ids",
+        "record_type",
+        "selection_candidate_raw_sha256"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://example.invalid/cascade-pinn/t2-baseline-selection-chronology-v0.1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Strict TEST_ONLY external evidence-index, diagnostic journal payload, and locked-result identity shapes. This schema grants no production or scientific authority.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/preoutcome_evidence_index"
+    },
+    {
+      "$ref": "#/$defs/inputs_frozen"
+    },
+    {
+      "$ref": "#/$defs/calibration_authority_issued"
+    },
+    {
+      "$ref": "#/$defs/calibration_authorities_issued"
+    },
+    {
+      "$ref": "#/$defs/calibration_execution_terminal"
+    },
+    {
+      "$ref": "#/$defs/calibration_evidence_closed"
+    },
+    {
+      "$ref": "#/$defs/primary_comparator_committed"
+    },
+    {
+      "$ref": "#/$defs/locked_results_released"
+    },
+    {
+      "$ref": "#/$defs/locked_result_identity_manifest"
+    }
+  ],
+  "title": "T2 baseline-selection TEST_ONLY signed chronology v0.1"
+}

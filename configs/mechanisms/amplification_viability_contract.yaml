@@ -50,16 +50,23 @@ differential_gain:
   derivative: "D_q Y_H"
   role: "DIAGNOSTIC_ONLY"
   required_checks: ["forward_vs_central", "epsilon_to_zero", "fixed_activity_set", "grid_convergence"]
-  nonsmooth_rule: "TBD_CLARKE_DIRECTIONAL_OR_SET_VALUED_BOUND"
+  nonsmooth_rule: >-
+    Use directional derivatives only within a fixed active set; at active-set
+    switches report Clarke or set-valued bounds and do not emit a spurious unique
+    gradient.
 
 joint_boundary:
-  selected_definition: "UNRESOLVED"
+  candidate_definition: "calibrated_cascade_risk"
+  candidate_status: "DRAFT_NOT_FROZEN"
+  candidate_must_not_be_interpreted_as_selected: true
   allowed_definitions: ["two_dimensional_frontier", "critical_event_dose", "calibrated_cascade_risk"]
   selection_must_precede_gp3: true
   mapping_from_A_and_m: "TBD"
-  target_event_and_endpoint_ids: ["TBD"]
+  target_event_and_endpoint_ids:
+    - "unplanned_abrupt_localized_supply_loss"
+    - "END-FH1-CASCADE-BINARY"
   calibration_partition: "C_D_CAL"
-  primary_score: "TBD"
+  primary_score: "Brier_score"
   threshold_or_frontier_rule: "TBD"
 
 feedback_viability:

@@ -1,5 +1,86 @@
 # Changelog
 
+## 2026-08-29 — prospective endpoint semantics and calibration chronology
+
+- Narrowed the draft flagship task to incident-aware prospective spillback
+  prognosis at the first qualifying immutable record's `available_at` plus a
+  candidate offset that remains to be frozen before locked-result access. The
+  same issue-time location unit now conditions the model,
+  defines the supply-loss origin and anchors endpoint propagation; later
+  geocoding and retrospective adjudication cannot backfill the landmark risk
+  set. The issue-time cascade status retains `PRESENT`, `ABSENT` and `UNKNOWN`
+  as immutable states; only `ABSENT` can enter the risk set after all other
+  prospective eligibility rules pass;
+  eligibility `UNKNOWN` and endpoint `UNKNOWN` remain distinct.
+- Aligned the v2.2 research plan, SOP and machine-readable governance records
+  on a cycle-safe upstream spillback-influence graph, parent-event-cluster
+  inference, the candidate-minus-comparator Brier direction, and a raw F-H3
+  finite-horizon delay endpoint whose treatment contrast occurs once in the
+  cluster-level ITT estimand. The exact five hard signal-safety vetoes cannot
+  be offset by benefit or by soft-harm noninferiority. Zero violations in a
+  stress suite establish coverage only. Every F-H3/equal-safety decision also
+  requires a target-operating-distribution upper confidence bound below a
+  pre-result-frozen maximum risk threshold, using a pre-result-frozen exposure
+  denominator and cluster-aware method. A coverage-only stress report may omit
+  that bound only by making no F-H3 operational-effect or equal-safety claim.
+- Defined F-H2 as three marginal predictive-distribution components—urban
+  traffic state, localized supply-loss severity and recovery—with exact
+  one-third weights. Its draft effect scale is one minus the ratio of
+  cluster-weighted candidate to comparator CRPS; marginal CRPS and marginal
+  coverage do not establish joint posterior dependence.
+- Added an independent fail-closed semantic validator and integrated it into
+  P0 readiness. Structural semantic validity remains non-authorizing: the
+  project freeze, city roles, licences, independent signoffs, endpoint pilot,
+  power assumptions and G0/GP0 decisions remain unresolved.
+- Added narrowly scoped diagnostic primitives for the exact F-H1 Brier-sign
+  mapping, the F-H2 equal-parent-cluster ratio of three marginal CRPS blocks,
+  and the F-H3 raw-input structural conjunction. Independent adversarial
+  review found no remaining P0/P1 semantic contradiction, while retaining two
+  explicit implementation limits: F-H2 still needs typed upstream score and
+  failure-roster evidence, and F-H3 still needs its target-operating risk bound
+  recomputed from frozen exposure and event records. None of these primitives
+  authorizes confirmatory inference or a scientific claim.
+- Added a permanent TEST_ONLY Ed25519 canonical-JSONL journal primitive and a
+  signed baseline-calibration chronology adapter. The adapter binds an
+  external content-addressed pre-outcome index, enforces six strict verified
+  time boundaries, requires complete native-SUMO v0.5 raw regeneration and
+  keeps calibration and locked parent-event clusters disjoint. Its explicit
+  diagnostic domain is capped at 512 executions and grants no production,
+  execution, baseline-admission or scientific authority.
+- Patch-bumped the machine-binding specification to v0.4.2. Its acyclic graph
+  now contains 33 leaf-evidence instances, two derived ancestors and one final
+  envelope; the wire-schema registry is part of the trust root, derived
+  artifacts cannot embed their own exact-raw hash, single-axis software and
+  numerical contrasts are mutually classified, and later sensitivity
+  inference must consume the externally hashed final envelope. Machines and
+  random seeds remain measurement conditions rather than scientific samples.
+- Independently audited cross-machine reproducibility. The current contracts
+  correctly fail closed, but production machine binding, strict numerical-
+  policy enforcement, SUMO seed/thread binding, PINN workload/checkpoint/RNG
+  binding and a frozen statistical-analysis runtime remain incomplete. CPU and
+  accelerator hosts therefore remain separate diagnostic environments; no
+  cross-host scientific pooling or formal server workload was authorized.
+- Patch-bumped the common Linux portable-runtime candidate to v0.2.1 after
+  adding the TEST_ONLY journal's `cryptography` dependency. The exact offline
+  closure now contains 39 distributions and 42 artifacts, including `cffi`
+  and `pycparser`; downstream static-inspection, POSIX-smoke, historical-GPU
+  supersession and scientific-runtime bindings were re-pinned without
+  admitting the candidate or authorizing scientific execution.
+- Rechecked official public-source metadata without importing outcome data.
+  The public-only evidence chain still cannot establish prospective
+  availability, capacity loss, clearance, signal state and independent
+  cascade truth, so no city role was assigned. Tightened the credential
+  scanner so only explicitly enumerated policy metadata can be exempted.
+- Recorded an internal Nature-family submission-format and journal-fit audit.
+  Nature remains the high-risk reach target; Nature Computational Science is
+  the current best-fit specialist route, with Nature Machine Intelligence and
+  Nature Cities conditional on the eventual contribution. The record defines
+  a clean scientific figure and manuscript architecture without importing
+  internal versioning, admission or review vocabulary into submission text.
+- No SUMO traffic step, TraCI traffic connection, PINN training, remote
+  scientific workload, locked-result access or scientific result generation
+  occurred in this milestone.
+
 ## 2026-08-29 - paired primary-comparator replay and machine-binding hardening
 
 - Added a backward-compatible paired-event native SUMO adapter contract. The

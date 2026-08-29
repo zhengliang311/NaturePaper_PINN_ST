@@ -7,11 +7,13 @@ narrative and does not authorize an experiment.
 ## Supersession and current decision
 
 This v0.1 runtime is a historical draft, not a current-project candidate. The
-current base dependencies include `ruamel.yaml>=0.18.16,<0.19`; on CPython 3.11
-that closure also requires `ruamel-yaml-clib`. Neither distribution exists in
-the immutable 34-wheel v0.1 closure. The original lock bytes are therefore
-preserved, but current-project applicability is rejected rather than inferred
-from the old `dependency_resolution_complete_for_target=true` field.
+current base dependencies include `ruamel.yaml>=0.18.16,<0.19` and
+`cryptography>=46.0,<47`; on CPython 3.11 their selected closures also require
+`ruamel-yaml-clib`, `cffi`, and `pycparser`. None of those five distributions
+exists in the immutable 34-wheel v0.1 closure. The original lock bytes are
+therefore preserved, but current-project applicability is rejected rather
+than inferred from the old `dependency_resolution_complete_for_target=true`
+field.
 
 The historical authority file is
 `configs/environments/pinn_gpu_runtime_lock_v0.1.json`; its exact original
@@ -19,6 +21,11 @@ project binding is preserved at
 `configs/environments/history/pinn_gpu_runtime_v0.1/pyproject.bound.toml`.
 The canonical transition record is
 `configs/environments/pinn_gpu_runtime_lock_v0.1_supersession_v0.1.json`.
+Its second content-addressed revision binds the first record's SHA-256 and byte
+count, preserves the prior `ruamel.yaml` transition digest, and then binds the
+subsequent `cryptography`/project-description transition to the current
+`pyproject.toml` bytes. Changing current project metadata therefore cannot
+silently make the historical lock applicable or erase the earlier transition.
 The frozen historical state remains:
 
 - `status=DRAFT_NOT_PROVISIONED`;
@@ -26,7 +33,7 @@ The frozen historical state remains:
 - `research_execution_authorized=false`;
 - `admission.decision=HOLD`.
 
-The integrated portable v0.2 lock is the current successor candidate, but its
+The integrated portable v0.2.1 lock is the current successor candidate, but its
 `DRAFT_BYTES_FROZEN_NOT_STAGED` state is not formal admission and does not
 authorize research. No remote connection, remote write, package installation,
 CUDA call, or PINN training run was performed to create v0.1. A locally
@@ -54,7 +61,8 @@ they were not added merely because the official release example showed the
 three packages together. The lock closed that historical project's `pinn`
 extra and the exact transitive dependencies of the selected torch wheel: 34
 wheels, no source distributions, with filename and SHA-256 for every artifact.
-It does not close the current base dependency on `ruamel.yaml`. The 34-record
+It does not close the current base dependencies on `ruamel.yaml` or
+`cryptography`. The 34-record
 name/version projection and full wheel-identity projection each have an
 independent digest. This is a candidate resolver closure for the declared
 target, not a host installation receipt. Project source is not installed in
@@ -285,7 +293,7 @@ thread-pool, same-process PID and compiled-architecture evidence, but always
 reports `diagnostic_equivalent=false` and `formal_eligible=false`. Matching
 untrusted objects establish structural agreement only. A future trusted
 collector and replay of the raw manifests are prerequisites for any diagnostic
-equivalence label. The portable v0.2 successor must independently satisfy its
+equivalence label. The portable v0.2.1 successor must independently satisfy its
 staging and admission evidence; it is not promoted by the existence of this
 record. Do not rewrite this historical draft from `HOLD` to `PASS`.
 
@@ -315,8 +323,9 @@ produced the preferred result.
 
 ## Current hard blockers
 
-The v0.1 closure omits the current `ruamel.yaml` and CPython-specific
-`ruamel-yaml-clib` requirements and is superseded for current-project use. In
+The v0.1 closure omits the current `ruamel.yaml`, `ruamel-yaml-clib`,
+`cryptography`, `cffi`, and `pycparser` requirements and is superseded for
+current-project use. In
 addition, the interpreter artifact, both installed wheel closures, driver and GPU
 records, thread-pool/native-library readbacks, source commit, canary authority,
 provisioning-tool binary, same-host repeats and cross-host canary are all unobserved. In addition, the

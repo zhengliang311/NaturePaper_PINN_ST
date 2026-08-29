@@ -1,10 +1,17 @@
 schema_version: "1.0.0"
 registry_id: "PUBLIC-DATA-FEASIBILITY-v1"
-observed_at_utc: "2026-08-25T00:00:00Z"
+observed_at_utc: "2026-08-29T13:35:26Z"
 status: "SCREENED_NOT_IMPORTED"
 purpose: >-
   Pre-access feasibility screen for candidate real-world evidence. Registration does not
   authorize download, assign a city role, or establish event/end-point validity.
+
+metadata_recheck:
+  rechecked_at_utc: "2026-08-29T13:35:26Z"
+  mode: "OFFICIAL_METADATA_AND_DOCUMENTATION_ONLY_NO_OUTCOME_IMPORT"
+  audit_document: "docs/audits/public_data_metadata_recheck_2026-08-29.md"
+  city_role_assigned: false
+  confirmatory_eligibility_established: false
 
 decision_rules:
   required_for_flagship_event_chain:
@@ -63,6 +70,7 @@ sources:
       - "independent operational endpoint and recovery truth"
       - "full-data access, reviewer access, and reuse terms"
       - "comparability between New York City and Tampa deployments"
+      - "the official public NYC EVENT description says records are warning-centred message bundles with time and location obfuscated or aggregated, which prevents treating them as exact incident onset/location truth"
     provisional_role: "PRIORITY_FEASIBILITY_AUDIT"
     flagship_chain_sufficient_alone: false
     import_decision: "BLOCKED_PENDING_SCHEMA_SAMPLE_AND_ACCESS_DECISION"
@@ -85,6 +93,7 @@ sources:
       - "complete signal phase/timing trajectory"
       - "sensor receipt/available-at time distinct from event/data time"
       - "coverage bias, outage semantics, and archive continuity"
+      - "official metadata defines DataAsOf as the last time data was received from the link, but no separate public issue-time, publication-time, or revision-history field was identified"
     provisional_role: "DISCOVERY_FEASIBILITY_CANDIDATE"
     flagship_chain_sufficient_alone: false
     import_decision: "BLOCKED_PENDING_SMALL_SCHEMA_PROBE"
@@ -105,6 +114,7 @@ sources:
       - "actual lane blockage/capacity loss, onset, clearance, and recovery"
       - "reporting delay and available-at timestamp"
       - "events without police report and crashes without traffic disruption"
+      - "official metadata currently warns that automated updates are temporarily interrupted and that records are preliminary and may change after police-report amendment"
     provisional_role: "EVENT_CANDIDATE_GENERATOR_NOT_EVENT_TRUTH"
     flagship_chain_sufficient_alone: false
     import_decision: "BLOCKED_PENDING_LINKAGE_AND_LABEL_VALIDATION_PROTOCOL"

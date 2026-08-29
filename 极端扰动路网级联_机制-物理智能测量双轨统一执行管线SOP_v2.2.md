@@ -111,6 +111,8 @@ P0 只有在以下产物无主字段 TBD、经唯一 accountable owner 和独立
 6. 敏感等级采用 Public/Controlled/Restricted/Prohibited；
 7. 生成 Data Card、schema、质量和选择流程图。
 
+F-H1/F-H2 当前采用 `incident-aware prognosis` 作为 `DRAFT_NOT_FROZEN` 的主信息制度候选，而不是已冻结决定。主抽样框只纳入经独立事件内在证据确认的 `unplanned_abrupt_localized_supply_loss`；计划性施工或封道只进入独立的计划扰动/控制验证总体，不得进入 F-H1/F-H2 主总体。`t0` 候选定义为首个不可变、带版本且可合法使用、并把供给损失唯一定位到一个冻结有向路段、movement 或预指定连续走廊的运营记录版本的 `available_at`；issue time 为 `t0 + tau0`，其中 `tau0` 当前是未冻结候选，须在查看锁定结果前冻结。该位置单元必须同时用于模型条件化、供给损失构造和端点传播起点，后续更细 geocode 或修订不得倒签。issue-time landmark 筛查必须机器保留 `PRESENT`、`ABSENT`、`UNKNOWN` 三态：仅 `ABSENT` 在其他前瞻资格条件同时满足时进入 prospective 主风险集，`PRESENT` 作为既有级联事前排除，`UNKNOWN` 保留在筛选分母和不确定性核算中且其主规则须在查看结局前冻结；三态不得用 issue time 后的修订、结局裁决或模型输出回填。资格 `UNKNOWN`、issue-time 级联状态 `UNKNOWN` 和随访端点 `UNKNOWN` 分别登记。
+
 ## 4.2 split
 
 - 四层：train、tune、calibration、locked_test；
@@ -142,6 +144,8 @@ P0 只有在以下产物无主字段 TBD、经唯一 accountable owner 和独立
 
 必须报告：参数量、训练/校准/推理、内存、能耗代理、失败率、维护成本、一次性场景和 many-query 摊销 `N*`。消融需要在相同预算下独立重调，不能只拆模块却保留原超参。
 若候选只在人为等 GPU 小时或等网格约束下胜出、却输给 best-practice R/H，不得称必要增量。
+
+机器环境不是科学样本或独立复现单位。不同 CPU/GPU、操作系统、数值精度和软件栈的结果不得朴素混池；跨机器敏感性必须报告环境特异结果、按事前等价界实施的 cluster-aware TOST、method-by-environment 交互，以及单位级和 seed 级交互的异质性分位数/上界。差异不显著不等于等价，平均 TOST 通过也不能单独支持“配置无关”。成对候选—比较器仍须在同一环境内执行。
 
 # 6. T0/T1 参考物理 SOP
 
@@ -194,9 +198,11 @@ Go：约束违例 0；质量漂移 <= 0.1%；激波跨节点到达误差不超�
 
 ## 8.1 GP3
 
-覆盖 5%/10%/20% 观测、异步、MNAR、漂移和不同传感器类型。在 G1 前从 sensor-only detection/localisation 与 incident-aware prognosis 中冻结唯一主任务；后者若读取初报位置，位置不得再作主端点。
+候选场景覆盖 5%/10%/20% 观测、异步、MNAR、漂移和不同传感器类型；这些覆盖水平仍须在确认性运行前冻结。当前主任务候选是 `incident-aware prognosis`，状态为 `DRAFT_NOT_FROZEN`；只能读取逐字段登记并在 issue time 已 `available` 的初报信息，初报位置采用首个合格记录中的冻结位置单元且不得再作 F-H2 主端点。`sensor-only detection/localisation` 不读取事故报告、按固定监测周期发报，仅作为支持性任务。端点开发先导必须对候选模型输出盲化且锁定评估结果保持封存；用于端点开发的事件不得进入锁定复现或确认总体。
 
-GP3/F-H2：P/H 胜者必须在唯一冻结的 dimensionless weighted-mean CRPS 上胜过最强 R+同化与纯数据比较器并达到 MIE；覆盖、OOD 和 p95 时延同时过门。不得在 error/CRPS 或多个任务之间事后择优。
+GP3/F-H2：主对象是 issue-time 路网交通状态、局部供给损失严重度和恢复轨迹的多分量边际预测分布。当前候选规则要求 P/H 胜者在三个语义分量拟定权重严格各为 `1/3` 的 dimensionless weighted-mean marginal CRPS 上胜过最强 R+同化与纯数据比较器并达到 MIE；先在分量内汇总，再在母事件簇内折叠区间和算法重复，较长事件和额外重复不得获得更大科学权重。候选主效应尺度是 `1 - cluster-weighted mean candidate CRPS / cluster-weighted mean comparator CRPS`，正值有益；边际覆盖、OOD 和 p95 时延同时过门。该 score、效应尺度、各分量无量纲化、missing-truth 规则和比较器集合须由最终 SAP 与独立统计审查在结果前冻结。边际 CRPS 不识别联合后验依赖，联合依赖主张须另冻 multivariate proper score；不得在 error/CRPS 或多个任务之间事后择优。
+
+`gp_test_matrix.csv` 中 GP3/GP3P 的 `10%` 相对改善和 `5` 个百分点边际覆盖偏差是明确的未冻结候选，不是现行确认门槛。score、效应尺度、两项阈值、p95 周期和推断规则未在查看锁定结果前冻结时，GP3/GP3P 确认性运行与 Go 决策均保持阻断。
 
 GP3P/S-CORE-P：P 单独在完全相同的主任务、proper score、信息和预算下胜过最强 H、R+同化与纯数据比较器。H 胜出只能支持 F-H2，不能支持 PINN 必要性；GP3P 失败不阻断 H/R 路线。
 
@@ -204,7 +210,11 @@ GP3P/S-CORE-P：P 单独在完全相同的主任务、proper score、信息和�
 
 G5F 必须先于 GP3 冻结增广输入、有限幅增益、非预知反馈可生存裕度和唯一联合边界定义。GP3 run manifest 携带合同 hash；P10 只能验证冻结定义。必须有活动集/网格/范数/行为敏感性和反证集。
 
-Go：冻结的配对 Brier 差及区间超过唯一 MIE；校准、提前量和净获益同时过门。机制措辞另需剂量—响应、局部容量干预、拓扑/位置负对照、参数消融和经验算子闭环；Brier 改善不能单独证明机制。
+F-H1 当前主任务候选是 incident-aware prospective spillback prognosis，并未冻结。风险集由 issue time 可得证据建立；landmark 筛查必须输出 `PRESENT`、`ABSENT`、`UNKNOWN` 三态，只有 `ABSENT` 在其他前瞻资格条件同时满足时进入 prospective 主风险集。`PRESENT` 事前排除；`UNKNOWN` 保留且其主处理规则须在查看结局前冻结，不得用 issue time 后信息或随访端点裁决回填，也不得强制为二元状态。结局候选要求回溢沿冻结的有向上游影响图的一条 simple path 依次穿越 `K` 个不同物理交叉口边界，每个阻塞持续 `D` 且完整落在 `H` 内。图允许环，不采用全局拓扑序；合流/分流按冻结 lane-to-lane 转向连通性，回环、振荡和重复边界不得重复计数。
+
+资格 `UNKNOWN` 与端点 `UNKNOWN` 必须分别保留和核算：资格未解决者不进入主风险集，其他方面合格但端点不明者留在风险集核算，均不得把 UNKNOWN 强制为 0/1 或静默删除。Brier 只对独立裁决的二元结局定义；missing-outcome/partial-identification 规则尚未冻结时 fail closed。
+
+Go：母事件簇内预测重复折叠后的配对 Brier 差（candidate minus comparator）的冻结决策上界低于 `-MIE`；校准、提前量和净获益同时过门。机制措辞另需剂量—响应、局部容量干预、拓扑/位置负对照、参数消融和经验算子闭环；Brier 改善不能单独证明机制。
 
 ## 8.3 GP5/G9
 
@@ -212,18 +222,23 @@ Go：冻结的配对 Brier 差及区间超过唯一 MIE；校准、提前量和�
 - 每个候选动作独立前向重算；
 - p95 求解低于控制周期 50%，p99 低于 80%；
 - 超时/OOD/通信失败 100% 回退；
-- 压力场景只证明冻结 suite 覆盖；只有来自明确运营分布的有效独立样本才可给概率风险上界；
+- 超时/OOD 回退保留原分配并进入 F-H3 的 ITT 与失败率核算；
+- 压力场景零硬违例只证明冻结 suite 覆盖；不能据此估计目标运营分布的违例概率或风险上界；
+- 只有来自结果前冻结的目标运营分布之有效独立样本才可给概率风险上界；目标分布、聚类/独立抽样单元、暴露分母、cluster-aware 一侧上界方法与置信水平、最大可接受阈值和多重性必须在查看结果前冻结；
 - “100% 回退”仅限已测试场景，formal guarantee、运营分布风险界与 stress-suite coverage 必须分开报告；
-- 相对最强 best-practice 与资源 Pareto 控制，唯一冻结主效应达到 MIE，CVaR 和全部救援/公平 harm 同时过门。
+- 相对最强 best-practice 与资源 Pareto 控制，唯一冻结主效应达到 MIE，CVaR 和全部救援/公平 soft harm 同时过门；
+- `phase_conflict_violation`、`minimum_green_rule_violation`、`yellow_clearance_rule_violation`、`all_red_clearance_rule_violation`、`emergency_access_hard_violation` 是五项精确硬否决：任何一次观测违例均使 F-H3 失败并禁止部署，不能由收益、soft harm 非劣或失败运行最坏分数抵消；零观测仍须报告事前规定的一侧风险上界。
+
+任何 F-H3/equal-safety 旗舰判定都是无条件合取判定：冻结直接运营 ITT 达 MDE、全部 soft harm 满足非劣界、五项硬否决均无观测违例，以及目标运营分布一侧风险上界低于结果前冻结的 `p_max`，必须同时成立；任一项失败或所需风险界未事前定义即失败或保持不可判定。纯 stress-suite 报告可以只给覆盖结论，但不得作 F-H3 运营效应或 equal-safety 主张。
 
 失败时禁用梯度或现场路线，不强行输出绿信比。
 
 ## 8.4 G10/G11/G11B/G13
 
 - G10：独立生成器方向一致，冻结效应保留率及其区间超过 margin，无 harm；不能用事后“模型偏差解释”放过。
-- G11：两个锁定城市一次性解锁，Brier skill 区间下界均大于零，无结果后调参；分别报告失败城市。
+- G11：两个锁定城市一次性解锁；每个城市的 candidate-minus-comparator Brier 差的冻结决策上界均须低于该城市事前冻结的复制门槛，门槛沿用负值有益尺度，是否取 `-MIE` 由最终 SAP 在结果前冻结；无结果后调参并分别报告失败城市。
 - G11B：Nature 主刊路线需要 4–6 个异质城市的冻结广度证据，或覆盖适用域的强定理；两城只允许两地措辞。
-- G13：集群设计功效 >= 80%，ITT 达 MDE，所有伤害端点满足非劣界；零观察事件还必须报告风险上界和连续监测。
+- G13：F-H3 原始端点为前瞻固定需求队列的有限时域延误，分母是分配前固定且不受政策影响的预分配需求量或外生实测尝试需求量；端点内部不作 treatment-control 相减，集群 ITT 只计算一次对照差。采用无条件合取判定：设计功效 >= 80%、ITT 达 MDE、soft harm 满足非劣界、五项硬否决为零，且目标运营分布一侧风险上界低于结果前冻结的 `p_max`；任何一项失败均使 F-H3 失败并禁止部署。
 
 # 9. 远程服务器执行 SOP
 
@@ -242,11 +257,13 @@ Go：冻结的配对 Brier 差及区间超过唯一 MIE；校准、提前量和�
 - GPU1：开发训练；
 - GPU2：冻结配置独立复现和消融。
 
-若 GPU 型号不同，成对比较必须在同一主机复跑。主机分工不是盲法本身，独立复现者仍需隔离测试标签。
+成对候选—比较器必须在同一机器环境内复跑；跨机器只按预注册的计算环境等价性与异质性设计解释，不得把机器、设备或 seed 当作科学样本，也不得朴素混池。主机分工不是盲法本身，独立复现者仍需隔离测试标签。
+
+上述名称只是计划角色，不是机器准入证据。CPU1/CPU2 若为 Windows 环境，必须使用独立的 Windows runtime lock 与 processor-group aware 采集器，或提供可验证的 Linux 虚拟化/容器边界；不得直接复用 Linux 裸机锁。超算 node001--node006 必须逐物理节点建档，不能合并成一个“超算 CPU”角色；node007 的每个 GPU UUID 必须独立绑定。在分布式训练合同实现前，node007 只允许相互独立的单卡作业，不允许把四卡 DDP 结果作为正式科学输出。
 
 ## 9.3 作业清单
 
-每个 attempt 有唯一 run ID，并记录 commit、dirty、配置/数据/环境哈希、容器 digest、完整命令、主机/GPU UUID、调度 ID、父 run、UTC、stdout/stderr、退出码、资源、checkpoint 和输出 SHA256。
+每个 attempt 有唯一 run ID，并记录 commit、dirty、配置/数据/环境哈希、不可变容器 digest，或经准入的裸机 runtime-lock 与同一 allocation 的 host-completion receipt、完整命令、主机/GPU UUID、调度 ID、父 run、UTC、stdout/stderr、退出码、资源、checkpoint 和输出 SHA256。不适用字段必须显式记为 `NA` 并给出机器可读原因，不能用空值冒充已记录。
 
 - 基础设施失败：同配置最多自动重试 2 次；
 - NaN/数值失败：隔离产物，不自动改超参；

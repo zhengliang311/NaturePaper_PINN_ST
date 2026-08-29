@@ -22,11 +22,20 @@ EXPECTED_HISTORICAL_PYPROJECT_SHA256 = (
 )
 # Kept as a compatibility name for the immutable project binding inside the v0.1 lock.
 EXPECTED_PYPROJECT_SHA256 = EXPECTED_HISTORICAL_PYPROJECT_SHA256
-EXPECTED_CURRENT_PYPROJECT_SHA256 = (
+EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256 = (
     "dda199ab5e5a6e9276b8543fe066fa87ddfb34eb04f0c3a12e12739034cd31ac"
 )
-EXPECTED_SUPERSESSION_SHA256 = "890638ec5a07b484522d50ba38ee35899b5d15da6dce1636b7cd32ded5b26132"
-EXPECTED_SUPERSESSION_BYTE_COUNT = 2285
+EXPECTED_PRIOR_CURRENT_PYPROJECT_BYTE_COUNT = 903
+EXPECTED_CURRENT_PYPROJECT_SHA256 = (
+    "78fe161af28bcbe9c7ed1cdcd4f92942e0854ef6f39ba09166585d29da87448a"
+)
+EXPECTED_CURRENT_PYPROJECT_BYTE_COUNT = 953
+EXPECTED_PRIOR_SUPERSESSION_SHA256 = (
+    "890638ec5a07b484522d50ba38ee35899b5d15da6dce1636b7cd32ded5b26132"
+)
+EXPECTED_PRIOR_SUPERSESSION_BYTE_COUNT = 2285
+EXPECTED_SUPERSESSION_SHA256 = "c46ab5c2658ebb34ef51065ba99eaf1c632a7c606a74c77021b23f6711a3960e"
+EXPECTED_SUPERSESSION_BYTE_COUNT = 3351
 LOCK_RELATIVE_PATH = Path("configs/environments/pinn_gpu_runtime_lock_v0.1.json")
 HISTORICAL_PYPROJECT_RELATIVE_PATH = Path(
     "configs/environments/history/pinn_gpu_runtime_v0.1/pyproject.bound.toml"
@@ -36,12 +45,21 @@ SUPERSESSION_RELATIVE_PATH = Path(
 )
 CURRENT_PYPROJECT_RELATIVE_PATH = Path("pyproject.toml")
 SUCCESSOR_RELATIVE_PATH = Path("configs/environments/common_linux_portable_runtime_lock_v0.2.json")
-EXPECTED_SUCCESSOR_BYTE_COUNT = 43465
-EXPECTED_SUCCESSOR_SHA256 = "d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238"
+EXPECTED_SUCCESSOR_BYTE_COUNT = 46993
+EXPECTED_SUCCESSOR_SHA256 = "164f6ccbe231ae82a56ee37a3ae0ac1d19536b5d94ea462913aa4b6cb59f5786"
+EXPECTED_SUCCESSOR_SCHEMA_VERSION = "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2.1"
+EXPECTED_SUCCESSOR_LOCK_ID = (
+    "urban-road-traffic-common-linux-cp311-manylinux217-torch260-cu118-sumo125-v0.2.1"
+)
+EXPECTED_SUCCESSOR_DISTRIBUTION_COUNT = 39
+EXPECTED_SUCCESSOR_ARTIFACT_COUNT = 42
 
 SUPERSESSION_REASON_CODES = [
     "CURRENT_BASE_DEPENDENCY_RUAMEL_YAML_ABSENT_FROM_HISTORICAL_CLOSURE",
     "CPYTHON311_REQUIRED_RUAMEL_YAML_CLIB_ABSENT_FROM_HISTORICAL_CLOSURE",
+    "CURRENT_BASE_DEPENDENCY_CRYPTOGRAPHY_ABSENT_FROM_HISTORICAL_CLOSURE",
+    "CPYTHON311_REQUIRED_CFFI_ABSENT_FROM_HISTORICAL_CLOSURE",
+    "CFFI_REQUIRED_PYCPARSER_ABSENT_FROM_HISTORICAL_CLOSURE",
     "CURRENT_PYPROJECT_RAW_SHA_DIFFERS_FROM_HISTORICAL_BINDING",
 ]
 
@@ -218,6 +236,8 @@ def validate_supersession_bytes(raw: bytes) -> Mapping[str, Any]:
             "derived_historical_locks",
             "historical_lock",
             "historical_project_binding",
+            "prior_current_project_transition",
+            "prior_supersession_record",
             "reason_codes",
             "record_id",
             "schema_version",
@@ -232,7 +252,36 @@ def validate_supersession_bytes(raw: bytes) -> Mapping[str, Any]:
         "supersession schema differs",
     )
     _require(record["status"] == "ACTIVE_SUPERSESSION_RECORD", "supersession is inactive")
+    _require(
+        record["record_id"] == "pinn-gpu-runtime-v0.1-supersession-r2-2026-08-29",
+        "supersession record id differs",
+    )
     _require(record["reason_codes"] == SUPERSESSION_REASON_CODES, "reason codes differ")
+
+    prior_record = _require_exact_keys(
+        record["prior_supersession_record"],
+        {
+            "byte_count",
+            "raw_sha256",
+            "record_id",
+            "schema_version",
+            "source_git_blob",
+            "source_git_commit",
+        },
+        "prior_supersession_record",
+    )
+    _require(
+        prior_record
+        == {
+            "byte_count": EXPECTED_PRIOR_SUPERSESSION_BYTE_COUNT,
+            "raw_sha256": EXPECTED_PRIOR_SUPERSESSION_SHA256,
+            "record_id": "pinn-gpu-runtime-v0.1-supersession-2026-08-29",
+            "schema_version": "PINN_GPU_RUNTIME_LOCK_SUPERSESSION-v0.1",
+            "source_git_blob": "ea4a7ce281dade49bf3e5485ecbe566052d4b358",
+            "source_git_commit": "aeb28bf50ef9442f23ef61bc23b295fc2d3cc88b",
+        },
+        "prior supersession record binding differs",
+    )
 
     historical = _require_exact_keys(
         record["historical_lock"],
@@ -293,6 +342,8 @@ def validate_supersession_bytes(raw: bytes) -> Mapping[str, Any]:
             "current_pyproject_raw_sha256",
             "current_pyproject_relative_path",
             "current_pyproject_size_bytes",
+            "prior_current_pyproject_raw_sha256",
+            "prior_current_pyproject_size_bytes",
         },
         "current_project_transition",
     )
@@ -300,14 +351,55 @@ def validate_supersession_bytes(raw: bytes) -> Mapping[str, Any]:
         transition["current_pyproject_raw_sha256"] == EXPECTED_CURRENT_PYPROJECT_SHA256,
         "current pyproject transition hash differs",
     )
-    _require(transition["current_pyproject_size_bytes"] == 903, "current pyproject size differs")
+    _require(
+        transition["current_pyproject_size_bytes"] == EXPECTED_CURRENT_PYPROJECT_BYTE_COUNT,
+        "current pyproject size differs",
+    )
     _require(
         transition["current_pyproject_relative_path"] == CURRENT_PYPROJECT_RELATIVE_PATH.as_posix(),
         "current pyproject path differs",
     )
     _require(
-        transition["changed_dependency"] == "ruamel.yaml>=0.18.16,<0.19",
+        transition["changed_dependency"] == "cryptography>=46.0,<47",
         "changed dependency differs",
+    )
+    _require(
+        transition["change_type"]
+        == "ADDED_CRYPTOGRAPHY_BASE_RUNTIME_DEPENDENCY_AND_UPDATED_PROJECT_DESCRIPTION",
+        "current change type differs",
+    )
+    _require(
+        transition["prior_current_pyproject_raw_sha256"]
+        == EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256,
+        "prior-current pyproject transition hash differs",
+    )
+    _require(
+        transition["prior_current_pyproject_size_bytes"]
+        == EXPECTED_PRIOR_CURRENT_PYPROJECT_BYTE_COUNT,
+        "prior-current pyproject size differs",
+    )
+
+    prior_transition = _require_exact_keys(
+        record["prior_current_project_transition"],
+        {
+            "change_type",
+            "changed_dependency",
+            "current_pyproject_raw_sha256",
+            "current_pyproject_relative_path",
+            "current_pyproject_size_bytes",
+        },
+        "prior_current_project_transition",
+    )
+    _require(
+        prior_transition
+        == {
+            "change_type": "MOVED_RUAMEL_YAML_FROM_DEV_EXTRA_TO_BASE_RUNTIME_DEPENDENCIES",
+            "changed_dependency": "ruamel.yaml>=0.18.16,<0.19",
+            "current_pyproject_raw_sha256": EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256,
+            "current_pyproject_relative_path": CURRENT_PYPROJECT_RELATIVE_PATH.as_posix(),
+            "current_pyproject_size_bytes": EXPECTED_PRIOR_CURRENT_PYPROJECT_BYTE_COUNT,
+        },
+        "prior-current transition differs",
     )
 
     derived = record["derived_historical_locks"]
@@ -348,8 +440,14 @@ def validate_supersession_bytes(raw: bytes) -> Mapping[str, Any]:
         successor["byte_count"] == EXPECTED_SUCCESSOR_BYTE_COUNT,
         "successor byte count differs",
     )
-    _require(successor["distribution_count"] == 36, "successor distribution count differs")
-    _require(successor["artifact_count"] == 39, "successor artifact count differs")
+    _require(
+        successor["distribution_count"] == EXPECTED_SUCCESSOR_DISTRIBUTION_COUNT,
+        "successor distribution count differs",
+    )
+    _require(
+        successor["artifact_count"] == EXPECTED_SUCCESSOR_ARTIFACT_COUNT,
+        "successor artifact count differs",
+    )
     _require(
         successor["relative_path"] == SUCCESSOR_RELATIVE_PATH.as_posix(),
         "successor path differs",
@@ -358,6 +456,11 @@ def validate_supersession_bytes(raw: bytes) -> Mapping[str, Any]:
         successor["status"] == "DRAFT_BYTES_FROZEN_NOT_STAGED",
         "successor status differs",
     )
+    _require(
+        successor["schema_version"] == EXPECTED_SUCCESSOR_SCHEMA_VERSION,
+        "successor schema version differs",
+    )
+    _require(successor["lock_id"] == EXPECTED_SUCCESSOR_LOCK_ID, "successor lock id differs")
     _require(successor["formal_eligible"] is False, "successor cannot be formal")
     _require(
         successor["research_execution_authorized"] is False,
@@ -944,7 +1047,10 @@ def validate_lock_bytes(raw: bytes, *, pyproject_raw: bytes) -> Mapping[str, Any
 
     _validate_exact_lock_bytes(raw)
     project_digest = sha256_bytes(pyproject_raw)
-    if project_digest == EXPECTED_CURRENT_PYPROJECT_SHA256:
+    if project_digest in {
+        EXPECTED_CURRENT_PYPROJECT_SHA256,
+        EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256,
+    }:
         raise PinnGpuLockSupersededError
     if project_digest == EXPECTED_HISTORICAL_PYPROJECT_SHA256:
         raise PinnGpuLockError(

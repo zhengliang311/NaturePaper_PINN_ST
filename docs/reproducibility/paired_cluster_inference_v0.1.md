@@ -134,6 +134,41 @@ restricted wild-cluster bootstrap, or design-based randomization inference. Equa
 weighting and leave-one-city-out analysis remain required sensitivities where their
 assumptions are appropriate. These methods have not yet been implemented in v0.1.
 
+## Claim-specific effect and decision primitives
+
+For F-H1, the manuscript-scale Brier effect remains `candidate - comparator`, so negative
+values favour the candidate. The internal positive-direction primitive is exactly
+`comparator - candidate`; therefore the manuscript upper bound being below `-MIE` is
+equivalent to the internal lower bound being above `+MIE`. The
+`fh1_brier_difference_superiority_test` wrapper exposes both signs and both bounds and never
+silently re-labels the effect. It accepts only the exact canonical F-H1 Brier metric record:
+`Brier_score`, `LOWER_IS_BETTER`, score range `[0,1]`, and failed score `1`. A generic
+lower-is-better system-time metric, a negative retained score, a failed score other than one,
+or an MIE outside `[0,1)` is rejected.
+
+F-H2 is not an event-interval mean score difference. Its candidate effect is exactly one
+minus the arithmetic mean candidate CRPS over equally weighted parent event clusters divided
+by the arithmetic mean comparator CRPS over the same clusters. The dedicated primitive
+requires one upstream-collapsed row per unique parent event cluster, assigns the same
+pre-specified failed CRPS score before aggregation, and rejects a non-positive or
+insufficiently separated comparator mean. Its cluster-robust delta/Student-t calculation is
+only a draft diagnostic reference: ratio-Wald coverage can fail near a zero denominator, so
+the denominator-separation rule and a Fieller, identification-robust, or otherwise
+design-justified finite-cluster method remain TBD. The primitive neither verifies that its
+arrays were correctly collapsed upstream nor establishes scientific evidence or
+confirmatory authorization.
+
+F-H3 uses `fh3_raw_input_structural_conjunction`, deliberately named to describe its limited
+role. It checks only the supplied raw Boolean and numeric inputs: ITT benefit, every soft-harm
+non-inferiority result, zero violations for all five hard-safety endpoints in both the stress
+suite and target operational evaluation, and a cluster-aware target-operational one-sided
+risk upper bound no larger than a prospectively frozen `p_max`. A zero-violation stress suite
+is a deterministic coverage check, not an operational event-probability estimate. The iid
+Bernoulli rule-of-three is not used for clustered traffic-operation exposures. The pure
+function does not bind evidence records, verify an upstream freeze, establish scientific
+evidence, or authorize confirmatory analysis or field control; formal integration must do so
+separately.
+
 ## Compute-environment interaction
 
 For the identical unit and repeat roster in reference and target compute environments:
@@ -195,12 +230,13 @@ FH3 assignment design and exposure mapping must be fixed before an ITT estimator
 implemented. None of the positive software-test results is evidence that a traffic-control,
 resilience or PINN scientific claim is true.
 
-The pairing primitive currently covers FH1/FH2 candidate-versus-comparator score contrasts
-and compute-environment interactions. It does not implement FH3 merely because the FH3 unit
-is a randomized corridor or area. A conventional cluster-randomized trial observes one
-assignment per cluster and requires a randomization-aware ITT and interference estimator.
-The paired primitive applies only if a matched-pair randomized design is selected
-prospectively and the randomized pair is defined as the analysis unit.
+The generic pairing primitive covers F-H1's sign-normalized internal Brier contrast and
+compute-environment interactions. F-H2 instead uses its dedicated equal-parent-cluster ratio
+diagnostic. The F-H3 raw-input conjunction is not an ITT estimator: a conventional
+cluster-randomized trial still requires a prospectively frozen randomization-aware ITT,
+network-interference mapping, target-operational risk method, and evidence-binding
+integration. The old paired primitive applies to F-H3 only if a matched-pair randomized
+design is selected prospectively and the randomized pair is defined as the analysis unit.
 
 ## Statistical references
 

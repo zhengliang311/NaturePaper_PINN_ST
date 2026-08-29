@@ -1,0 +1,275 @@
+schema_version: "0.1.0"
+document_id: "P0-SCIENTIFIC-DECISION-CANDIDATES-v0.1"
+status: "DRAFT_NON_GATE_PREOUTCOME_AND_BLINDED_ENDPOINT_DEVELOPMENT_CANDIDATES"
+created_at_utc: "2026-08-29T13:35:26Z"
+domain_scope: "urban road traffic networks under abrupt localized supply loss"
+
+admission_boundary:
+  freezes_project_protocol: false
+  passes_g0_or_gp0: false
+  authorizes_confirmatory_analysis: false
+  authorizes_locked_result_access: false
+  authorizes_field_control: false
+  purpose: >-
+    Record scientifically defensible candidates and their unresolved evidence
+    dependencies without replacing independent endpoint, statistical, data-owner,
+    traffic-operations or safety review.
+
+candidate_primary_task:
+  task_id: "INCIDENT_AWARE_SPILLBACK_PROGNOSIS"
+  claim_id: "F-H1"
+  registered_endpoint_id: "END-FH1-CASCADE-BINARY"
+  role: "PRIMARY_CANDIDATE"
+  frozen: false
+  question: >-
+    Conditional on an independently eligible abrupt localized road-supply loss,
+    predict at a prospective issue time whether junction-blocking spillback will
+    propagate through the directed urban road network within a fixed horizon.
+  excluded_primary_alternatives:
+    sensor_only_detection: "SUPPORTING_TASK_ONLY"
+    retrospective_onset_reconstruction: "SUPPORTING_MEASUREMENT_ONLY"
+    incident_location_as_primary_inverse_endpoint: "NOT_PRIMARY_BECAUSE_INCIDENT_AWARE_TASK_CONDITIONS_ON_LOCATION"
+
+candidate_clocks:
+  t0_definition:
+    candidate: >-
+      available_at of the first immutable versioned record of a lawfully usable
+      operational report that localizes the supply loss to one unique directed
+      link, movement or prespecified contiguous corridor; retrospective physical
+      onset time and later revisions are forbidden as t0.
+    decision_class: "B_REQUIRES_METADATA_AND_CLOCK_PROBE"
+    frozen: false
+  location_resolution_rule: >-
+    The first qualifying immutable record version must itself map to exactly one
+    frozen location unit at the resolution used by model conditioning, supply-loss
+    construction and endpoint propagation origin. A later geocode, correction or
+    finer localization receives its own available_at time and cannot be backdated;
+    a corridor-level report remains corridor-level throughout that prediction.
+  location_granularity_backfill_from_later_revision_allowed: false
+  tau0_minutes:
+    candidate: 5
+    decision_class: "B_REQUIRES_ZERO_OUTCOME_LATENCY_AND_FEATURE_WAVE_PROBE"
+    frozen: false
+  prediction_issue_time: "t0 + tau0"
+  primary_prediction_horizon_minutes:
+    candidate: 20
+    decision_class: "B_REQUIRES_ENDPOINT_RESOLUTION_AND_OPERATIONS_PILOT"
+    frozen: false
+  operational_follow_up_minutes:
+    candidate: 90
+    decision_class: "B_REQUIRES_RECOVERY_COVERAGE_AND_CENSORING_PILOT"
+    frozen: false
+  prohibited_selection_basis:
+    - "candidate-model performance"
+    - "headline figure appearance"
+    - "statistical significance"
+    - "post-outcome event retention"
+
+candidate_binary_endpoint:
+  endpoint_id: "END-FH1-CASCADE-BINARY"
+  frozen: false
+  eligible_risk_set: >-
+    Independently eligible supply-loss events that have not already met the cascade
+    definition at prediction issue time.
+  landmark_eligibility_rule: >-
+    Risk-set membership at prediction issue time is determined by a frozen,
+    model-independent operational rule using only records available by that time.
+    Retrospective cascade adjudication may audit but may not redefine or delete the
+    evaluated landmark population.
+  issue_time_cascade_state_values: ["PRESENT", "ABSENT", "UNKNOWN"]
+  issue_time_cascade_state_risk_set_action:
+    PRESENT: "EXCLUDE_AS_PREVALENT_CASCADE"
+    ABSENT: "ADMIT_IF_ALL_OTHER_PROSPECTIVE_ELIGIBILITY_RULES_PASS"
+    UNKNOWN: "UNRESOLVED_FAIL_CLOSED_PENDING_PROSPECTIVE_RULE"
+  issue_time_unknown_primary_strategy: "TBD_PROSPECTIVE_RULE_BEFORE_OUTCOME_ACCESS"
+  issue_time_state_uses_only_records_available_by_issue_time: true
+  later_endpoint_adjudication_may_change_issue_time_state_or_risk_set: false
+  directed_boundary_crossings_K:
+    candidate: 2
+    decision_class: "B_REQUIRES_BLINDED_ENDPOINT_ADJUDICATION_PILOT"
+  minimum_junction_blocking_duration_minutes_D:
+    candidate: 5
+    decision_class: "B_REQUIRES_BLINDED_ENDPOINT_ADJUDICATION_PILOT"
+  operational_definition_candidate: >-
+    Within H after prediction issue time, junction-blocking spillback traverses at
+    least K distinct physical junction boundaries along one simple path in a
+    pre-frozen directed spillback-influence graph, with strictly increasing
+    boundary first-passage times and each qualifying obstruction lasting at least
+    D entirely within the issue-time-to-H window. Graph arcs point from a downstream
+    obstruction to each immediately upstream movement whose discharge it can
+    obstruct; no global topological order is assumed.
+  propagation_graph_rule_candidate:
+    orientation: "upstream influence, opposite the affected traffic discharge direction"
+    merge_and_diverge_rule: >-
+      Eligible influence arcs are derived prospectively from frozen lane-to-lane
+      turning connectivity; any branch may qualify, but one endpoint path cannot
+      repeat a physical junction boundary.
+    cycle_rule: >-
+      Cyclic road networks are allowed; endpoint evaluation uses simple
+      first-passage paths and cannot count recirculation or oscillation twice.
+    decision_class: "B_REQUIRES_BLINDED_ENDPOINT_ADJUDICATION_PILOT"
+  evidence_rule_candidate:
+    minimum_independent_evidence_families: 2
+    spatial_propagation_evidence_family_required: true
+    independence_definition: >-
+      Records derived from one raw acquisition or measurement pipeline constitute
+      one evidence family even if exposed through multiple files, vendors or human
+      summaries; qualifying families require distinct acquisition chains.
+    candidate_model_output_may_label_endpoint: false
+    mechanism_score_or_amplification_may_label_endpoint: false
+  missing_or_conflicting_evidence:
+    eligibility_unknown: >-
+      Retain in the screened-event manifest and flow accounting, but do not place
+      in the eligible primary risk set unless eligibility is independently resolved.
+    endpoint_unknown: >-
+      Retain every otherwise eligible event in risk-set accounting; never encode
+      UNKNOWN as zero or one and never silently delete it.
+    brier_score_rule: >-
+      Brier score is defined only for independently adjudicated binary outcomes.
+      Partial-identification or missing-outcome inference, its denominator, and a
+      maximum tolerable UNKNOWN rate must be frozen before confirmatory use.
+    current_primary_strategy: "UNRESOLVED_FAIL_CLOSED"
+    partial_identification_candidate: >-
+      Compute paired candidate-minus-comparator Brier differences for both possible
+      binary assignments of every endpoint-UNKNOWN event and propagate the
+      cluster-level worst-case bounds. A confirmatory benefit claim would require
+      the upper confidence bound of the adverse bound to be below the negative
+      frozen MIE; this candidate is not frozen.
+    prevalence_bounds: "YES/N through (YES+ENDPOINT_UNKNOWN)/N among the frozen eligible risk set"
+  event_eligibility_conditioned_on_endpoint_positive: false
+  event_eligibility_state_values: ["ELIGIBLE", "INELIGIBLE", "UNKNOWN"]
+  cascade_endpoint_state_values: ["YES", "NO", "UNKNOWN"]
+  eligibility_unknown_and_endpoint_unknown_are_distinct: true
+  endpoint_unknown_encoded_as_binary_outcome: false
+
+candidate_continuous_endpoint:
+  endpoint_id: "END-FH3-DIRECT-OPERATIONS"
+  role: "RAW_FH3_CLUSTER_OUTCOME_CANDIDATE"
+  frozen: false
+  numerator_candidate: >-
+    Sum over the prospectively fixed demand cohort of time from scheduled demand
+    attempt to network exit minus the frozen free-flow trip time, using a
+    prospectively frozen finite-horizon lower-bound or censoring rule for vehicles
+    not entered or not completed by the horizon.
+  denominator_candidate: >-
+    Preassigned demand count or an externally measured attempted-demand quantity
+    fixed before policy assignment and unaffected by the assigned signal-control
+    policy.
+  treatment_or_control_contrast_inside_endpoint: false
+  contrast_location: "EST-FH3 cluster-level intention-to-treat analysis"
+  post_assignment_entered_or_completed_vehicle_count_allowed_as_denominator: false
+  candidate_model_counterfactual_allowed: false
+  matched_or_randomized_control_trajectory_subtracted_inside_endpoint: false
+  zero_demand_missing_coverage_and_censoring_rules: "REQUIRES_PREOUTCOME_PILOT"
+  decision_class: "B_REQUIRES_DATA_COVERAGE_BASELINE_AND_CENSORING_PILOT"
+
+candidate_measurement_estimand:
+  endpoint_id: "END-FH2-JOINT-INVERSE"
+  claim_id: "F-H2"
+  scientific_construct: "multicomponent marginal predictive-distribution quality"
+  primary_score: "candidate weighted mean marginal CRPS; not frozen"
+  candidate_semantic_block_weights:
+    network_state: {numerator: 1, denominator: 3}
+    supply_loss_severity: {numerator: 1, denominator: 3}
+    recovery_trajectory: {numerator: 1, denominator: 3}
+  incident_location_primary_weight: 0
+  reason_incident_location_weight_zero: >-
+    The proposed primary task is incident-aware and conditions on a prospectively
+    available operational localization; localization can remain a supporting task.
+  primary_effect_scale_candidate: "one_minus_ratio_of_cluster_weighted_mean_candidate_CRPS_to_cluster_weighted_mean_comparator_CRPS"
+  direction_of_benefit: "positive"
+  zero_comparator_score_rule: >-
+    A comparator aggregate score of zero cannot support a positive relative
+    improvement claim; exact inferential handling must be frozen before outcomes.
+  candidate_relative_improvement_over_every_frozen_strong_comparator: "10_percent"
+  candidate_absolute_coverage_deviation_limit_percentage_points: 5
+  coverage_target: "marginal_95_percent_interval_coverage_within_each_semantic_block"
+  simultaneous_coverage_claimed: false
+  joint_posterior_dependence_identified_by_marginal_crps: false
+  joint_dependence_claim_requires_separately_frozen_multivariate_proper_score: true
+  decision_class: "A_METHOD_CANDIDATE_BUT_REQUIRES_SAP_AND_COMPARATOR_FREEZE"
+  frozen: false
+
+candidate_minimum_important_effects:
+  fh1_absolute_brier_score_improvement:
+    candidate: {numerator: 2, denominator: 100}
+    use: "POWER_AND_UTILITY_PILOT_ONLY"
+    decision_class: "B_REQUIRES_EVENT_PREVALENCE_OPERATING_UTILITY_AND_STATISTICAL_REVIEW"
+    frozen: false
+  fh2_relative_weighted_crps_improvement:
+    candidate: "10_percent"
+    decision_class: "A_EXISTING_METHOD_FALSIFICATION_CANDIDATE_REQUIRES_FINAL_SAP"
+    frozen: false
+  fh3_direct_operational_benefit:
+    candidate: null
+    missing_reason: "REQUIRES_TRAFFIC_OPERATIONS_DATA_OWNER_AND_SAFETY_UTILITY_DEFINITION"
+    decision_class: "C_REQUIRES_EXTERNAL_OPERATIONAL_AUTHORITY"
+    frozen: false
+  fh3_harm_noninferiority_margin:
+    candidate: null
+    missing_reason: "REQUIRES_SITE_SPECIFIC_SAFETY_AND_OPERATIONS_JUSTIFICATION"
+    decision_class: "C_REQUIRES_EXTERNAL_OPERATIONAL_AND_SAFETY_AUTHORITY"
+    frozen: false
+
+safety_principles:
+  zero_tolerance_hard_violations:
+    - "phase_conflict_violation"
+    - "minimum_green_rule_violation"
+    - "yellow_clearance_rule_violation"
+    - "all_red_clearance_rule_violation"
+    - "emergency_access_hard_violation"
+  benefit_may_compensate_harm: false
+  hard_safety_violation_may_be_replaced_by_failed_run_worst_score: false
+  zero_observed_hard_events_requires_one_sided_risk_upper_bound: true
+  stress_suite_zero_violation_role: "DETERMINISTIC_COVERAGE_CHECK_NOT_OPERATIONAL_EVENT_PROBABILITY"
+  target_operational_distribution_hard_event_rule:
+    any_observed_hard_violation_fails_fh3: true
+    zero_observed_still_requires_cluster_aware_one_sided_upper_bound: true
+    maximum_acceptable_risk_p_max: "TBD_BY_INDEPENDENT_SAFETY_AND_TRAFFIC_OPERATIONS_ROLES"
+    exposure_unit_and_denominator: "TBD_BEFORE_OUTCOME_ACCESS"
+    dependence_and_one_sided_confidence_method: "TBD_CLUSTER_AWARE_METHOD_BEFORE_OUTCOME_ACCESS"
+    iid_bernoulli_rule_of_three_allowed_under_cluster_dependence: false
+    confirmatory_ready: false
+  timeout_or_out_of_distribution_action: "FROZEN_SAFE_FALLBACK"
+  timeout_or_out_of_distribution_remains_in_itt_and_failure_accounting: true
+  field_action_before_independent_safety_authorization: "FORBIDDEN"
+
+decision_classes:
+  A_now_specifiable_without_outcomes:
+    - "incident-aware prognosis as the primary candidate task"
+    - "prospective available_at rather than retrospective onset as the clock basis"
+    - "candidate-model outputs cannot define event eligibility or endpoints"
+    - "all eligible events enter the sampling frame before endpoint adjudication"
+    - "missing or conflicting endpoint evidence remains UNKNOWN"
+    - "scientific units are event clusters or cities, not seeds, machines or time steps"
+    - "algorithmic repeats do not increase scientific sample size"
+    - "hard safety violations have zero tolerance and cannot be offset by benefit"
+  B_requires_zero_outcome_pilot_or_metadata_probe:
+    - "tau0, prediction horizon and operational follow-up in a locked-evaluation-result-sealed, model-output-blinded endpoint-development pilot"
+    - "K and D for the binary cascade endpoint"
+    - "endpoint evidence hierarchy and adjudicator reliability"
+    - "continuous-endpoint integration grid, exposure denominator and censoring"
+    - "event prevalence, MIE, power, calibration and multiplicity"
+    - "feature availability and received_at/available_at reconstruction"
+    - "baseline implementation, search-space, stopping and compute budgets"
+  C_requires_external_commitment_or_independent_role:
+    - "discovery, replication and intervention city assignments"
+    - "data licences, retention, reviewer access and privacy clearance"
+    - "independent endpoint, statistical and safety signoffs"
+    - "traffic-operations utility and harm margins"
+    - "planned perturbation or field-control authorization"
+
+next_non_outcome_actions:
+  - "complete official schema and access probes with a frozen feature-availability table"
+  - "run blinded endpoint-adjudication training and reliability pilots"
+  - "simulate power and precision across plausible prevalence and cluster dependence"
+  - "freeze baseline implementations and equal-compute budgets before calibration"
+  - "obtain independently accountable data, statistics, operations and safety review"
+
+candidate_s_core_information_regime:
+  claim_id: "F-H2"
+  candidate: "incident_aware_prognosis"
+  status: "DRAFT_NOT_FROZEN"
+  clock: "first_qualifying_location_record_available_at_plus_frozen_tau0"
+  discovery_endpoint_development_only: true
+  endpoint_development_events_may_enter_locked_replication_or_confirmation: false

@@ -9,10 +9,34 @@ primary_population:
   ontology_version: "TBD"
   geography_and_calendar: "TBD"
   ascertainment_sources: ["TBD"]
-  inclusion_rule: "TBD"
-  exclusion_rule: "TBD"
-  event_identity_rule: "TBD"
-  correlated_event_cluster_rule: "TBD"
+  inclusion_rule: >-
+    Model-independent event-intrinsic operational evidence confirms an unplanned,
+    abrupt, localized and spatially identifiable road-supply loss. Eligibility is
+    adjudicated before access to the cascade label and cannot depend on downstream
+    congestion, spillback, a candidate-model reconstruction or eventual outcome.
+  exclusion_rule: >-
+    Exclude pure demand surges, pure signal failures, planned works, inseparable
+    simultaneous multi-location disturbances and permanent road-network destruction
+    only when the frozen independent eligibility review establishes that class.
+  eligibility_state_values: ["ELIGIBLE", "INELIGIBLE", "UNKNOWN"]
+  eligibility_unknown_policy: >-
+    Retain the event in the screened-event manifest and reason counts; do not place
+    it in the primary eligible risk set unless independent eligibility review
+    resolves it.
+  unknown_eligibility_primary_analysis_rule: "TBD_PARTIAL_IDENTIFICATION_OR_FROZEN_SENSITIVITY"
+  event_adjudication_blinded_to_cascade_endpoint: true
+  event_intrinsic_evidence_only: true
+  post_event_congestion_or_spillback_may_establish_event_eligibility: false
+  candidate_model_reconstruction_may_establish_event_eligibility: false
+  event_identity_rule: >-
+    Revisions and reports referring to one continuing supply-loss process are one
+    event; a new identifier requires an independently supported new causal episode,
+    not a new report, sensor record or algorithmic reconstruction.
+  correlated_event_cluster_rule: >-
+    Events or reports with overlapping influence intervals and a shared affected
+    directed corridor are assigned to one parent event cluster before endpoint or
+    model-result access; precise temporal and spatial thresholds require a
+    zero-outcome data pilot.
   report_probability_model: "TBD"
   first_report_and_revision_timestamps_required: true
 

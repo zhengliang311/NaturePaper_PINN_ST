@@ -14,7 +14,9 @@ estimands:
 analysis_units:
   numerical: "independent initial-boundary-value problem"
   scenario: "independent event scenario or network"
-  observational: "event"
+  FH1: "parent event cluster after within-cluster prediction-repeat collapse"
+  FH2: "parent event cluster after interval and algorithmic-repeat collapse"
+  FH3: "randomised corridor or area cluster"
   cross_city_outer_unit: "city"
   field: "corridor or area cluster"
   random_seed_is_replication: false
@@ -37,6 +39,10 @@ hierarchy_and_multiplicity:
   primary_family_order: ["TEST-FH1-PRED", "TEST-FH2-INVERSE", "TEST-FH3-ITT"]
   global_conjunctive_thesis: "INTERSECTION_UNION_ALL_REQUIRED_FLAGSHIP_COMPONENTS_PASS"
   separately_interpretable_claim_method: "HOLM_STEP_DOWN_ACROSS_FROZEN_FLAGSHIP_FAMILY"
+  interpretation_rule: >-
+    The intersection-union rule governs only the global flagship thesis; Holm
+    controls multiplicity when individual claim-specific results are interpreted.
+    primary_family_order is an identifier order, not a fixed Holm rejection order.
   confirmatory_stopping_rule: "SINGLE_FINAL_ANALYSIS_UNLESS_ALPHA_SPENDING_SEQUENCE_IS_FROZEN_BEFORE_FIRST_ACCESS"
   secondary_results_label: "SUPPORTIVE_OR_EXPLORATORY"
 
@@ -44,8 +50,8 @@ models:
   implementation_contract: "configs/governance/statistical_inference_contract_v0.1.yaml"
   primary_model: "claim-specific; no single paired model is asserted for all flagship claims"
   claim_specific_models:
-    FH1: "event-cluster paired candidate-versus-comparator score effect after within-unit algorithmic-repeat collapse"
-    FH2: "event-interval-cluster paired candidate-versus-comparator score effect after within-unit algorithmic-repeat collapse"
+    FH1: "event-cluster candidate-minus-comparator Brier effect mapped explicitly to the sign-reversed positive-direction implementation primitive after within-unit algorithmic-repeat collapse"
+    FH2: "dedicated equal-parent-event-cluster one-minus-ratio-of-mean-CRPS estimator; an event-interval paired mean difference is not the primary estimand"
     FH3: "TBD_RANDOMIZATION_AWARE_CLUSTER_ITT_WITH_FROZEN_INTERFERENCE_MAPPING; paired primitive applies only if a matched-pair randomized design is prospectively selected"
   city_effect_handling: "city-specific estimates always; city is the outer inference cluster for city-population claims"
   event_cluster_handling: "parent-cluster robust inference when parent cluster is the outer independent level"
@@ -67,11 +73,51 @@ uncertainty_and_reporting:
 
 missingness:
   mechanisms_considered: ["MCAR", "MAR", "MNAR", "communication_outage", "sensor_drift", "maintenance", "map_matching_failure"]
-  primary_strategy: "retain the registered denominator; distinguish method failure from unavailable reference truth"
+  primary_strategy: >-
+    Retain all registered eligibility and risk-set accounting; distinguish method
+    failure, eligibility uncertainty, endpoint-outcome uncertainty and unavailable
+    reference truth. Never coerce UNKNOWN to a binary outcome or silently delete it.
+  binary_endpoint_unknown_primary_strategy: "TBD_PROSPECTIVE_MISSING_OUTCOME_OR_PARTIAL_IDENTIFICATION_RULE"
+  current_fh1_authorization_state: "UNRESOLVED_FAIL_CLOSED"
+  endpoint_unknown_encoded_as_zero_or_one: false
+  later_endpoint_adjudication_may_change_issue_time_eligibility: false
   sensitivity_analyses: ["delta-adjusted MNAR", "inverse-reporting-probability weighting", "worst-case bounds", "complete-case sensitivity labelled potentially biased"]
   interpolated_values_are_truth: false
   identical_missingness_mask_across_models: true
   failed_run_accounting: "replace each failed method score with the same claim-specific worst allowable score frozen before locked access"
+
+hard_safety_gate:
+  endpoints:
+    - "phase_conflict_violation"
+    - "minimum_green_rule_violation"
+    - "yellow_clearance_rule_violation"
+    - "all_red_clearance_rule_violation"
+    - "emergency_access_hard_violation"
+  any_observed_violation_fails_fh3_and_forbids_deployment: true
+  evaluated_separately_from_benefit_and_harm_noninferiority: true
+  benefit_or_average_harm_may_offset_hard_violation: false
+  failed_run_worst_score_may_replace_hard_safety_accounting: false
+  zero_observed_hard_events_requires_one_sided_risk_upper_bound: true
+  fh3_conjunctive_components:
+    - "ITT_BENEFIT_SUPERIORITY"
+    - "ALL_SOFT_HARM_NONINFERIORITY"
+    - "ZERO_HARD_SAFETY_VIOLATIONS_IN_STRESS_SUITE"
+    - "ZERO_HARD_SAFETY_VIOLATIONS_IN_TARGET_OPERATIONAL_DISTRIBUTION"
+    - "TARGET_OPERATIONAL_CLUSTER_AWARE_ONE_SIDED_HARD_EVENT_RISK_UCB_AT_OR_BELOW_FROZEN_P_MAX"
+  every_component_must_pass: true
+  stress_suite:
+    zero_violation_role: "DETERMINISTIC_COVERAGE_CHECK_ONLY"
+    estimates_target_operational_event_probability: false
+  target_operational_distribution:
+    any_observed_hard_violation_fails_fh3: true
+    zero_observed_events_still_require_cluster_aware_one_sided_ucb: true
+    maximum_acceptable_risk_p_max: "TBD_BY_INDEPENDENT_SAFETY_AND_TRAFFIC_OPERATIONS_ROLES"
+    exposure_unit_and_denominator: "TBD_BEFORE_OUTCOME_ACCESS"
+    correlation_structure: "TBD_BEFORE_OUTCOME_ACCESS"
+    cluster_aware_one_sided_confidence_method: "TBD_BEFORE_OUTCOME_ACCESS"
+    iid_bernoulli_rule_of_three_allowed_under_cluster_dependence: false
+  confirmatory_authorized: false
+  timeout_or_ood_safe_fallback_remains_in_itt_and_failure_rate: true
 
 calibration_and_prediction:
   metrics: ["Brier_score", "log_score", "calibration_slope", "calibration_intercept", "coverage", "sharpness"]
@@ -79,15 +125,61 @@ calibration_and_prediction:
   recalibration_on_blind_test: false
   abstention_and_ood_rule: "retain and score as failure unless the operational triage estimand and abstention cost were frozen prospectively"
 
+fh1_primary_score_inference:
+  manuscript_effect: "candidate_Brier_minus_comparator_Brier"
+  manuscript_direction_of_benefit: "negative"
+  internal_direction_normalized_effect: "comparator_Brier_minus_candidate_Brier"
+  exact_sign_mapping: "internal_effect_equals_negative_manuscript_effect"
+  equivalent_decision_boundary: "manuscript_upper_bound_below_negative_MIE_if_and_only_if_internal_lower_bound_above_positive_MIE"
+  implementation: "fh1_brier_difference_superiority_test"
+  silent_effect_sign_reversal_allowed: false
+
+fh1_landmark_risk_set:
+  issue_time_cascade_state_values: ["PRESENT", "ABSENT", "UNKNOWN"]
+  admission_rule:
+    PRESENT: "EXCLUDE_AS_PREVALENT_CASCADE"
+    ABSENT: "ADMIT_IF_ALL_OTHER_PROSPECTIVE_ELIGIBILITY_RULES_PASS"
+    UNKNOWN: "TBD_PROSPECTIVE_RULE_BEFORE_OUTCOME_ACCESS"
+  state_uses_issue_time_available_records_only: true
+  later_endpoint_backfill_may_change_state_or_membership: false
+
 joint_inverse_primary_score:
+  status: "DRAFT_CANDIDATE_NOT_FROZEN"
   implementation: "src/cascade_pinn/evaluation/proper_scores.py"
-  score: "dimensionless weighted-mean CRPS"
+  scientific_scope: "multicomponent marginal predictive-distribution quality"
+  score: "dimensionless weighted-mean marginal CRPS"
   ensemble_estimator: "empirical_cdf_of_the_predictive_distribution_actually_issued"
-  state_event_recovery_component_weights: ["TBD"]
+  state_event_recovery_component_weights:
+    network_state: {numerator: 1, denominator: 3}
+    supply_loss_severity: {numerator: 1, denominator: 3}
+    recovery_trajectory: {numerator: 1, denominator: 3}
   component_scales: ["TBD"]
-  active_truth_mask_rule: "TBD"
+  active_truth_mask_rule: >-
+    The primary score requires usable reference truth for all three semantic blocks
+    under the frozen hierarchy. Retain incomplete events in flow and missing-truth
+    accounting, perform no silent interpolation, do not renormalize the remaining
+    block weights, and do not calculate a primary score until a separately frozen
+    missing-truth strategy permits it. Average within each complete block before
+    applying the equal one-third weights.
   missing_truth_handling: "FAIL_CLOSED_UNLESS_PRE_REGISTERED_MASK"
-  aggregation_unit: "event"
+  aggregation_unit: "parent_event_cluster"
+  scientific_inference_unit: "parent_event_cluster_after_interval_and_repeat_collapse"
+  longer_events_receive_more_scientific_weight: false
+  primary_effect_scale: "one_minus_ratio_of_cluster_weighted_mean_candidate_CRPS_to_cluster_weighted_mean_comparator_CRPS"
+  dedicated_estimator_implementation: "fh2_equal_parent_cluster_relative_crps_diagnostic"
+  exact_estimator_formula: "one_minus_arithmetic_mean_over_equal_parent_event_clusters_of_candidate_CRPS_divided_by_arithmetic_mean_over_the_same_equal_parent_event_clusters_of_comparator_CRPS"
+  paired_event_interval_mean_difference_is_primary_estimator: false
+  exactly_one_collapsed_score_row_per_parent_event_cluster: true
+  comparator_mean_crps_must_be_strictly_positive: true
+  denominator_separation_threshold: "TBD_BEFORE_OUTCOME_ACCESS"
+  claim_specific_failed_crps_score: "TBD_FROM_BLINDED_DEVELOPMENT_RANGE"
+  draft_reference_inference: "CLUSTER_ROBUST_DELTA_CR1_STUDENT_T_DIAGNOSTIC_ONLY"
+  draft_delta_reference_authorizes_few_cluster_confirmatory_inference: false
+  confirmatory_finite_cluster_ratio_method: "TBD_FIELLER_IDENTIFICATION_ROBUST_OR_DESIGN_JUSTIFIED_METHOD"
+  minimum_independent_inference_clusters: "TBD_BY_CLAIM_SPECIFIC_POWER_AND_COVERAGE_ANALYSIS"
+  confirmatory_authorized: false
+  joint_posterior_dependence_identified_by_primary_score: false
+  joint_dependence_claim_requires_separately_frozen_multivariate_proper_score: true
   estimator_choice_must_precede_tuning: true
   scale_weight_or_mask_change_after_locked_access: "NEW_EXPLORATORY_VERSION_ONLY"
   report_unaggregated_component_scores: true

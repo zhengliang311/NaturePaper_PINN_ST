@@ -5,7 +5,7 @@
     "status": "DRAFT_SYNTHETIC_TESTS_ONLY"
   },
   "archive_limits": {
-    "maximum_artifact_count": 39,
+    "maximum_artifact_count": 42,
     "maximum_artifact_size_bytes": 2147483648,
     "maximum_archive_member_count": 200000,
     "maximum_archive_payload_bytes": 12884901888,
@@ -22,7 +22,7 @@
     "ELF_DYNAMIC_LOADING_AND_DEPENDENCY_RESOLUTION_NOT_PERFORMED",
     "FORMAL_RUNTIME_ADMISSION_NOT_IMPLEMENTED",
     "PUBLISHER_AUTHENTICATION_AND_REPRODUCIBLE_BUILD_PROOF_UNAVAILABLE",
-    "REAL_39_ARTIFACT_BUNDLE_NOT_INSPECTED",
+    "REAL_42_ARTIFACT_BUNDLE_NOT_INSPECTED",
     "TRUSTED_PROCESS_EXECUTION_ATTESTATION_UNAVAILABLE"
   ],
   "filesystem_input_policy": {
@@ -33,11 +33,11 @@
     "unique_regular_file_required": true
   },
   "input_authority": {
-    "artifact_count": 39,
+    "artifact_count": 42,
     "bundle_receipt_external_sha256_required": true,
     "bundle_verification_report_external_sha256_required": true,
-    "expected_portable_contract_raw_sha256": "d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238",
-    "expected_stage_manifest_raw_sha256": "e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462",
+    "expected_portable_contract_raw_sha256": "164f6ccbe231ae82a56ee37a3ae0ac1d19536b5d94ea462913aa4b6cb59f5786",
+    "expected_stage_manifest_raw_sha256": "84710197aa93a21b43f4bb3c2016889f54dcc3e39ab4448cd89f7b4597004ac4",
     "portable_contract_relative_path": "configs/environments/common_linux_portable_runtime_lock_v0.2.json",
     "stage_manifest_schema_version": "LOCKED_ARTIFACT_BUNDLE-v0.1"
   },

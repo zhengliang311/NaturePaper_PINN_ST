@@ -15,8 +15,12 @@ estimands:
   - estimand_id: "EST-FH1-PRED"
     claim_id: "F-H1"
     question: "Does the frozen joint amplification-viability boundary improve prospective cascade prediction over the strongest pre-registered simple/statistical predictor?"
-    target_population: "Unplanned abrupt localized supply-loss events satisfying the frozen event ontology and data-availability contract."
-    sampling_unit: "event_cluster"
+    target_population: >-
+      Unplanned abrupt localized supply-loss events with a qualifying location
+      record available by the frozen issue-time landmark and classified by a
+      model-independent issue-time rule as not yet cascade-positive. Later endpoint
+      adjudication cannot redefine this landmark population.
+    sampling_unit: "parent_event_cluster"
     prediction_issue_time: "t0_plus_tau0_from_issue_time_clock"
     horizon: "TBD"
     exposure_or_candidate: "frozen_joint_boundary_predictor"
@@ -25,17 +29,44 @@ estimands:
     primary_score: "Brier_score"
     summary_measure: "paired_event_cluster_mean_Brier_difference_candidate_minus_comparator"
     direction_of_benefit: "negative"
+    internal_implementation_effect: "comparator_Brier_minus_candidate_Brier"
+    manuscript_to_internal_mapping: "internal_effect_equals_negative_manuscript_effect"
+    equivalent_decision_boundary: "manuscript_upper_bound_below_negative_MIE_if_and_only_if_internal_lower_bound_above_positive_MIE"
+    silent_effect_sign_reversal_allowed: false
     minimum_important_effect: "TBD"
-    intercurrent_event_strategy: "TBD"
+    endpoint_unknown_primary_strategy: "TBD_PROSPECTIVE_MISSING_OUTCOME_OR_PARTIAL_IDENTIFICATION_RULE"
+    issue_time_cascade_state_values: ["PRESENT", "ABSENT", "UNKNOWN"]
+    issue_time_cascade_state_risk_set_action:
+      PRESENT: "EXCLUDE_AS_PREVALENT_CASCADE"
+      ABSENT: "ADMIT_IF_ALL_OTHER_PROSPECTIVE_ELIGIBILITY_RULES_PASS"
+      UNKNOWN: "TBD_PROSPECTIVE_RULE_BEFORE_OUTCOME_ACCESS"
+    issue_time_unknown_cannot_be_resolved_by_later_endpoint_backfill: true
+    intercurrent_event_strategy: >-
+      Reports belonging to the same supply-loss process are retained in one frozen
+      parent event cluster; independently eligible second events are retained and
+      handled by a prespecified sensitivity analysis rather than outcome-dependent
+      censoring or deletion.
     planned_event_role: "SUPPORTIVE_OR_INTERVENTION_ONLY"
 
   - estimand_id: "EST-FH2-INVERSE"
     claim_id: "F-H2"
-    question: "Can the frozen physics-informed measurement branch recover state, event and recovery under sparse asynchronous observations better than the strongest R-plus-assimilation or data-only comparator?"
-    target_population: "Frozen sparse asynchronous sensor intervals with pre-specified MNAR and outage strata."
-    sampling_unit: "event_interval_cluster"
-    prediction_issue_time: "fixed_monitoring_cycle_issue_time"
-    primary_task_selection: "TBD_BEFORE_G1_ONE_OF_SENSOR_ONLY_OR_INCIDENT_AWARE"
+    question: "Can the frozen physics-informed measurement branch recover the marginal predictive distributions of traffic state, localized supply-loss severity and recovery under sparse asynchronous observations better than the strongest R-plus-assimilation or data-only comparator?"
+    target_population: >-
+      Pre-registered sparse asynchronous sensor intervals nested within independently
+      eligible parent event clusters of unplanned abrupt localized supply-loss events;
+      the population roster, interval rules, MNAR strata and outage strata are draft
+      candidates to be frozen before outcome access.
+    target_population_status: "DRAFT_CANDIDATE_NOT_FROZEN"
+    planned_event_role: "SUPPORTIVE_ONLY_NOT_PRIMARY"
+    sampling_unit: "parent_event_cluster"
+    within_scientific_unit_collapse: >-
+      Collapse registered interval-level scores and algorithmic repeats within each
+      parent event cluster before cross-cluster estimation; longer events and extra
+      intervals do not receive greater scientific weight.
+    parent_event_cluster_collapse_before_analysis: true
+    prediction_issue_time: "first_qualifying_location_record_available_at_plus_frozen_tau0"
+    primary_task_candidate: "incident_aware_prognosis"
+    primary_task_status: "DRAFT_NOT_FROZEN"
     task_definitions:
       sensor_only_detection_localisation:
         event_report_fields_allowed: []
@@ -43,16 +74,34 @@ estimands:
         location_is_primary_target: true
       incident_aware_prognosis:
         event_report_fields_allowed: ["TBD_FIELD_LEVEL_AVAILABLE_AT_REGISTRATION"]
-        clock: "first_report_available_at_plus_tau0"
+        clock: "first_qualifying_location_record_available_at_plus_frozen_tau0"
         location_is_primary_target: false
+        location_resolution_rule: >-
+          Condition only on the location unit present in the first qualifying
+          immutable record version. A later correction or finer geocode receives a
+          new available_at time and cannot be backdated; model conditioning and
+          endpoint origin use the same frozen location unit.
     comparator: "strongest_frozen_R_plus_assimilation_or_data_only_model"
     endpoint_id: "END-FH2-JOINT-INVERSE"
-    primary_score: "dimensionless_weighted_mean_CRPS_over_frozen_components"
-    summary_measure: "paired_event_interval_mean_score_difference_candidate_minus_comparator"
-    direction_of_benefit: "negative"
+    primary_score: "candidate_dimensionless_weighted_mean_marginal_CRPS_over_components_to_be_frozen"
+    primary_score_status: "DRAFT_CANDIDATE_NOT_FROZEN"
+    summary_measure: "one_minus_ratio_of_cluster_weighted_mean_candidate_CRPS_to_cluster_weighted_mean_comparator_CRPS"
+    direction_of_benefit: "positive"
+    dedicated_estimator: "fh2_equal_parent_cluster_relative_crps_diagnostic"
+    exact_estimator_formula: "one_minus_arithmetic_mean_over_equal_parent_event_clusters_of_candidate_CRPS_divided_by_arithmetic_mean_over_the_same_equal_parent_event_clusters_of_comparator_CRPS"
+    paired_interval_mean_difference_may_substitute_for_primary_estimator: false
+    comparator_mean_crps_must_be_strictly_positive: true
+    denominator_separation_threshold: "TBD_BEFORE_OUTCOME_ACCESS"
+    confirmatory_finite_cluster_ratio_method: "TBD_FIELLER_IDENTIFICATION_ROBUST_OR_DESIGN_JUSTIFIED_METHOD"
+    minimum_independent_inference_clusters: "TBD_BY_CLAIM_SPECIFIC_POWER_AND_COVERAGE_ANALYSIS"
+    claim_specific_failed_crps_score: "TBD_FROM_BLINDED_DEVELOPMENT_RANGE"
+    diagnostic_delta_cr1_authorizes_confirmatory_inference: false
+    confirmatory_authorized: false
     minimum_important_effect: "10_percent_relative_improvement_subject_to_independent_power_review"
+    zero_comparator_score_rule: "NO_POSITIVE_RELATIVE_IMPROVEMENT_CLAIM; exact inference frozen before outcomes"
     calibration_requirement: "absolute_95_percent_coverage_deviation_at_most_5_percentage_points"
-    latency_requirement: "p95_within_frozen_operational_cycle"
+    latency_requirement: "candidate_p95_within_operational_cycle_to_be_frozen_before_outcome_access"
+    latency_requirement_status: "DRAFT_CANDIDATE_NOT_FROZEN"
 
   - estimand_id: "EST-FH3-ITT"
     claim_id: "F-H3"
@@ -69,6 +118,21 @@ estimands:
     direction_of_benefit: "negative"
     minimum_important_effect: "TBD"
     harm_noninferiority_margins: "TBD"
+    conjunctive_decision_components:
+      - "ITT_BENEFIT_SUPERIORITY"
+      - "ALL_SOFT_HARM_NONINFERIORITY"
+      - "ZERO_HARD_SAFETY_VIOLATIONS_IN_STRESS_SUITE"
+      - "ZERO_HARD_SAFETY_VIOLATIONS_IN_TARGET_OPERATIONAL_DISTRIBUTION"
+      - "TARGET_OPERATIONAL_CLUSTER_AWARE_ONE_SIDED_HARD_EVENT_RISK_UCB_AT_OR_BELOW_FROZEN_P_MAX"
+    stress_suite_zero_violation_role: "DETERMINISTIC_COVERAGE_CHECK_NOT_OPERATIONAL_EVENT_PROBABILITY"
+    target_operational_hard_event_risk:
+      maximum_acceptable_risk_p_max: "TBD_BY_INDEPENDENT_SAFETY_AND_TRAFFIC_OPERATIONS_ROLES"
+      exposure_unit_and_denominator: "TBD_BEFORE_OUTCOME_ACCESS"
+      correlation_structure: "TBD_BEFORE_OUTCOME_ACCESS"
+      cluster_aware_one_sided_confidence_method: "TBD_BEFORE_OUTCOME_ACCESS"
+      zero_observed_events_still_require_ucb_at_or_below_p_max: true
+      iid_bernoulli_rule_of_three_allowed_under_cluster_dependence: false
+    confirmatory_authorized: false
     operator_veto_handling: "retain_original_assignment_in_ITT"
     noncompliance_strategy: "ITT_primary; per_protocol_supportive_under_explicit_identification_assumptions"
     design: "TBD_PARALLEL_CLUSTER_OR_STEPPED_WEDGE"
@@ -77,7 +141,14 @@ endpoints:
   - endpoint_id: "END-FH1-CASCADE-BINARY"
     claim_id: "F-H1"
     type: "binary"
-    definition: "TBD_INDEPENDENT_OPERATIONAL_DEFINITION"
+    definition: >-
+      Junction-blocking spillback traverses a blinded-pilot-frozen number of
+      distinct physical junction boundaries along a simple, temporally ordered
+      path in a frozen directed upstream spillback-influence graph for a
+      blinded-pilot-frozen minimum duration completed within the frozen horizon. Cycles,
+      merges and diverges follow frozen turning-connectivity rules; endpoint evidence
+      is independent of candidate-model output, and conflicting or insufficient
+      endpoint evidence is retained as UNKNOWN without binary coercion.
     time_origin: "prediction_issue_time"
     horizon: "TBD"
     adjudication: "two_blinded_raters_plus_pre_registered_disagreement_resolution"
@@ -85,41 +156,70 @@ endpoints:
 
   - endpoint_id: "END-FH2-JOINT-INVERSE"
     claim_id: "F-H2"
-    type: "multicomponent_probabilistic"
-    components: ["dimensionless_network_state", "event_parameter_or_detection", "recovery_parameter"]
-    component_weights: "TBD"
+    type: "multicomponent_marginal_probabilistic"
+    components: ["network_state", "supply_loss_severity", "recovery_trajectory"]
+    component_weights:
+      network_state: {numerator: 1, denominator: 3}
+      supply_loss_severity: {numerator: 1, denominator: 3}
+      recovery_trajectory: {numerator: 1, denominator: 3}
     reference_truth_protocol: "TBD"
     unavailable_truth_handling: "TBD"
+    joint_posterior_dependence_identified_by_primary_score: false
+    all_three_semantic_blocks_required_for_primary_score: true
+    incomplete_block_weights_renormalized: false
 
   - endpoint_id: "END-FH3-DIRECT-OPERATIONS"
     claim_id: "F-H3"
     type: "continuous_cluster_level"
-    definition: "TBD_DIRECT_OPERATIONAL_HARM_OR_DELAY_PER_EXPOSED_DEMAND"
+    definition_status: "DRAFT_NOT_FROZEN"
+    definition: >-
+      Prospectively fixed-demand finite-horizon delay: sum over the preassigned
+      demand cohort of scheduled-attempt-to-exit time minus frozen free-flow trip
+      time, with a frozen lower-bound or censoring rule for unentered or unfinished
+      trips, divided by a preassignment attempted-demand quantity unaffected by the
+      assigned policy. The endpoint contains no treatment-control subtraction.
     measurement_window: "TBD"
     independent_source: "TBD"
-    safety_endpoints: ["hard_signal_conflict", "emergency_access_impairment", "severe_queue_or_equity_harm"]
+    post_assignment_entered_or_completed_count_allowed_as_denominator: false
+    hard_safety_veto_endpoints:
+      - "phase_conflict_violation"
+      - "minimum_green_rule_violation"
+      - "yellow_clearance_rule_violation"
+      - "all_red_clearance_rule_violation"
+      - "emergency_access_hard_violation"
+    soft_harm_endpoints:
+      - "severe_queue_or_equity_harm"
+    hard_safety_gate: "ANY_HARD_VIOLATION_FAILS_FH3_AND_FORBIDS_DEPLOYMENT"
+    hard_safety_gate_is_not_a_harm_noninferiority_margin: true
+    hard_safety_violation_may_be_replaced_by_failed_run_worst_score: false
+    zero_observed_hard_events_requires_one_sided_risk_upper_bound: true
+    stress_suite_zero_violation_estimates_target_operational_event_probability: false
+    target_operational_any_observed_hard_violation_fails_fh3: true
+    target_operational_zero_events_still_require_cluster_aware_ucb: true
+    timeout_or_ood_safe_fallback_remains_in_itt_and_failure_rate: true
 
 primary_tests:
   - test_id: "TEST-FH1-PRED"
     estimand_id: "EST-FH1-PRED"
     endpoint_id: "END-FH1-CASCADE-BINARY"
     test_or_model: "TBD_CLUSTER_AWARE_PAIRED_SCORE_MODEL"
-    null_hypothesis: "candidate_Brier_minus_comparator_Brier_greater_than_or_equal_to_zero"
-    alternative_hypothesis: "candidate_Brier_minus_comparator_Brier_less_than_zero_and_beyond_MIE"
+    null_hypothesis: "candidate_Brier_minus_comparator_Brier_greater_than_or_equal_to_negative_MIE"
+    alternative_hypothesis: "candidate_Brier_minus_comparator_Brier_less_than_negative_MIE"
   - test_id: "TEST-FH2-INVERSE"
     estimand_id: "EST-FH2-INVERSE"
     endpoint_id: "END-FH2-JOINT-INVERSE"
-    test_or_model: "TBD_CLUSTER_AWARE_PAIRED_SCORE_MODEL"
-    null_hypothesis: "relative_score_improvement_less_than_required_margin"
-    alternative_hypothesis: "relative_score_improvement_meets_margin_with_calibration_and_latency"
+    test_or_model: "TBD_EQUAL_PARENT_CLUSTER_RATIO_FINITE_CLUSTER_INFERENCE"
+    null_hypothesis: "relative_CRPS_improvement_does_not_meet_frozen_margin_or_calibration_requirement_fails_or_latency_requirement_fails"
+    alternative_hypothesis: "relative_CRPS_improvement_meets_frozen_margin_and_calibration_requirement_passes_and_latency_requirement_passes"
   - test_id: "TEST-FH3-ITT"
     estimand_id: "EST-FH3-ITT"
     endpoint_id: "END-FH3-DIRECT-OPERATIONS"
     test_or_model: "TBD_RANDOMISATION_AWARE_CLUSTER_ITT_MODEL"
-    null_hypothesis: "ITT_does_not_meet_benefit_MIE_or_any_harm_noninferiority_margin_fails"
-    alternative_hypothesis: "ITT_meets_benefit_MIE_and_all_harm_noninferiority_margins"
+    null_hypothesis: "ITT_benefit_fails_or_any_soft_harm_noninferiority_fails_or_any_hard_safety_violation_occurs_or_target_operational_cluster_aware_one_sided_hard_event_risk_UCB_exceeds_frozen_p_max"
+    alternative_hypothesis: "ITT_benefit_passes_and_all_soft_harm_noninferiority_tests_pass_and_all_five_hard_safety_veto_counts_are_zero_in_stress_and_target_operational_evaluation_and_target_operational_cluster_aware_one_sided_hard_event_risk_UCB_is_at_or_below_frozen_p_max"
+    benefit_or_soft_harm_may_offset_hard_safety_failure: false
 
 multiplicity:
   flagship_rule: "INTERSECTION_UNION_ALL_THREE_PRIMARY_TESTS_MUST_PASS"
-  individual_claim_method: "TBD_CLOSED_TESTING_OR_HOLM"
+  individual_claim_method: "HOLM_STEP_DOWN_ACROSS_FROZEN_FLAGSHIP_FAMILY"
   secondary_metrics: "SUPPORTIVE_ONLY"

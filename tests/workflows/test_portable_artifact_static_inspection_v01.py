@@ -157,7 +157,7 @@ def _must_fail(function: Callable[[], Any]) -> None:
         function()
 
 
-def test_contract_and_39_artifact_authority_are_exactly_bound() -> None:
+def test_contract_and_42_artifact_authority_are_exactly_bound() -> None:
     contract_raw = CONTRACT_PATH.read_bytes()
     assert hashlib.sha256(contract_raw).hexdigest() == inspector.CONTRACT_SHA256
     contract = inspector._validate_contract(contract_raw)
@@ -182,7 +182,7 @@ def test_contract_and_39_artifact_authority_are_exactly_bound() -> None:
     manifest_raw = inspector.canonical_json_bytes(manifest)
     observed, total_bytes = inspector._validate_stage_manifest(manifest_raw, _limits())
     assert portable["formal_eligible"] is False
-    assert len(observed["artifacts"]) == 39
+    assert len(observed["artifacts"]) == 42
     assert total_bytes == sum(item["size_bytes"] for item in manifest["artifacts"])
     assert hashlib.sha256(manifest_raw).hexdigest() == inspector.STAGE_MANIFEST_SHA256
 
@@ -232,8 +232,8 @@ def test_same_implementation_verifier_requires_external_hashes_and_exact_replay(
 ) -> None:
     inspection_raw = inspector.canonical_json_bytes(
         {
-            "artifact_count": 39,
-            "artifacts": [{} for _ in range(39)],
+            "artifact_count": 42,
+            "artifacts": [{} for _ in range(42)],
             "blockers": ["FORMAL_RUNTIME_ADMISSION_NOT_IMPLEMENTED"],
             "claims": {"archive_extraction_performed": False},
             "formal_eligible": False,
@@ -274,7 +274,7 @@ def test_same_implementation_verifier_requires_external_hashes_and_exact_replay(
         operation_raw,
         hashlib.sha256(operation_raw).hexdigest(),
     )
-    assert report["artifact_count"] == 39
+    assert report["artifact_count"] == 42
     assert report["static_inspection_replay_passed"] is True
     assert report["configuration_independence_proven"] is False
     assert report["formal_eligible"] is False
@@ -826,7 +826,7 @@ def test_document_declares_static_only_machine_and_submission_boundaries() -> No
     text = DOC_PATH.read_text(encoding="utf-8")
     for phrase in (
         "848,725,913",
-        "39",
+        "42",
         "O_NOFOLLOW",
         "不解包",
         "不执行",

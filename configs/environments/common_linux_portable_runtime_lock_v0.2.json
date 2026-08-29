@@ -1,6 +1,6 @@
 {
-  "schema_version": "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2",
-  "lock_id": "urban-road-traffic-common-linux-cp311-manylinux217-torch260-cu118-sumo125-v0.2",
+  "schema_version": "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2.1",
+  "lock_id": "urban-road-traffic-common-linux-cp311-manylinux217-torch260-cu118-sumo125-v0.2.1",
   "status": "DRAFT_BYTES_FROZEN_NOT_STAGED",
   "formal_eligible": false,
   "research_execution_authorized": false,
@@ -21,9 +21,10 @@
   },
   "project_resolution_authority": {
     "pyproject_relative_path": "pyproject.toml",
-    "pyproject_raw_byte_count": 903,
-    "pyproject_raw_sha256": "dda199ab5e5a6e9276b8543fe066fa87ddfb34eb04f0c3a12e12739034cd31ac",
+    "pyproject_raw_byte_count": 953,
+    "pyproject_raw_sha256": "78fe161af28bcbe9c7ed1cdcd4f92942e0854ef6f39ba09166585d29da87448a",
     "base_requirement_declarations": [
+      "cryptography>=46.0,<47",
       "numpy>=2.0,<3",
       "scipy>=1.13,<2",
       "pandas>=2.2,<3",
@@ -50,6 +51,14 @@
     "runtime_import_source_raw_byte_count": 109023,
     "runtime_import_source_raw_sha256": "6cae927e6093a8dcfd73f9392fa8b372acc2d53fd74278cc0862183001aadc8b",
     "required_runtime_import_statement": "from ruamel.yaml import YAML",
+    "cryptography_runtime_import_source_relative_path": "src/cascade_pinn/sumo/test_only_signed_journal_v01.py",
+    "cryptography_runtime_import_source_raw_byte_count": 33451,
+    "cryptography_runtime_import_source_raw_sha256": "502573610461090f020a51ec3de2e4538adbf54184292adc01dbb1722fdcbba2",
+    "required_cryptography_import_statements": [
+      "from cryptography.exceptions import InvalidSignature",
+      "from cryptography.hazmat.primitives import serialization",
+      "from cryptography.hazmat.primitives.asymmetric.ed25519 import ("
+    ],
     "current_project_binding_verified_by_repository_cli": true
   },
   "target_platform": {
@@ -129,16 +138,23 @@
       "static_elf_closure_pass_required_before_execution": true,
       "dynamic_load_receipts_required_before_runtime_admission": true
     },
+    "cryptography_cp311_abi3_exception": {
+      "filename_exact": "cryptography-46.0.7-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "allowed_only_with_exact_frozen_sha256": "5ad9ef796328c5e3c4ceed237a183f5d41d21150f972455a9d926593a1dcb308",
+      "controlled_static_unpack_without_execution_allowed_after_hash_verification": true,
+      "static_elf_closure_pass_required_before_execution": true,
+      "dynamic_load_receipts_required_before_runtime_admission": true
+    },
     "multi_platform_tag_semantics": "ACCEPT_WHEN_AT_LEAST_ONE_DECLARED_PLATFORM_TAG_INTERSECTS_ALLOWED_LINUX_TAGS",
     "manylinux_2_28_or_higher_only_action": "HARD_FAILURE",
     "manylinux_2_28_alternative_tag_alongside_allowed_2_17_or_2014": "ACCEPT_AS_COMPATIBLE_ALTERNATIVE_TAG_SET",
     "version_compatible_but_filename_tag_incompatible_action": "HARD_FAILURE"
   },
   "distribution_closure": {
-    "record_count": 36,
+    "record_count": 39,
     "ordering": "NORMALIZED_DISTRIBUTION_NAME_ASCENDING",
     "record_schema": "name_version_filename_size_sha256_url_source_kind_metadata_url_packagetype_compatibility_class_artifact_id",
-    "canonical_record_set_sha256": "a0a74af1db315ffcf02b104ebc2134a1c41c7719de92dd8aa13093407ad31b97",
+    "canonical_record_set_sha256": "880f78a862eb914cf0713fa95ed0ea958249febc739bda192a11e29ca58d714a",
     "resolver_evidence": {
       "resolver": "uv",
       "resolver_version_exact": "0.12.7",
@@ -154,6 +170,7 @@
       "index_resolution_is_not_artifact_source_authority": true,
       "root_selection_policy": "EXACT_PINS_WITH_HASHED_DIRECT_TORCH_URL_WITHIN_CURRENT_PROJECT_RANGES",
       "frozen_root_requirements": [
+        "cryptography==46.0.7",
         "numpy==2.0.2",
         "scipy==1.13.1",
         "pandas==2.2.3",
@@ -164,12 +181,13 @@
         "threadpoolctl==3.6.0",
         "torch @ https://download.pytorch.org/whl/cu118/torch-2.6.0%2Bcu118-cp311-cp311-linux_x86_64.whl#sha256=3e73419aab6dbcd888a3cc6a00d1f52f5950d918d7289ea6aeae751346613edc"
       ],
-      "canonical_root_requirement_set_sha256": "9c54674f3427f0b3a82dfa39ada2a01f4220b6487e7c531344f3789591c0bad1",
+      "canonical_root_requirement_set_sha256": "122f254062584e5ec5d646ac36cbebd86625d55429a6b84b1c7e18a3998eca15",
       "resolution_command_projection_sha256": "1c1c94859353c4d1d3cf55c6fed4980e8a6154d717e75ce2ac77812b1a6e42d4",
-      "resolved_distribution_count": 36,
-      "canonical_resolved_name_version_projection_sha256": "5993052ba6cd739b2d3ac25030078d9e5435d86ac47283ca8cea2a2de77c7dae",
+      "resolved_distribution_count": 39,
+      "canonical_resolved_name_version_projection_sha256": "3bc8aa33e2c7e2a40162d1c6327a87a654f56b87c71d2ed5758e10993ec1424a",
       "dependency_edges": [
         {"dependency": "annotated-types", "required_by": "pydantic"},
+        {"dependency": "cffi", "required_by": "cryptography"},
         {"dependency": "filelock", "required_by": "torch"},
         {"dependency": "fsspec", "required_by": "torch"},
         {"dependency": "jinja2", "required_by": "torch"},
@@ -192,6 +210,7 @@
         {"dependency": "nvidia-cusparse-cu11", "required_by": "torch"},
         {"dependency": "nvidia-nccl-cu11", "required_by": "torch"},
         {"dependency": "nvidia-nvtx-cu11", "required_by": "torch"},
+        {"dependency": "pycparser", "required_by": "cffi"},
         {"dependency": "pydantic-core", "required_by": "pydantic"},
         {"dependency": "python-dateutil", "required_by": "pandas"},
         {"dependency": "pytz", "required_by": "pandas"},
@@ -204,13 +223,16 @@
         {"dependency": "typing-extensions", "required_by": "torch"},
         {"dependency": "tzdata", "required_by": "pandas"}
       ],
-      "canonical_dependency_edge_projection_sha256": "b877529badd7be9e4f9f4c7954581766adc85232187d4523bd7d0a9d08800abe",
+      "canonical_dependency_edge_projection_sha256": "7711680b2cc71e6fffb29201534ae3868bc9ca1e4fa220aba3399cbc1d13b04e",
       "resolved_runtime_import_additions": {
+        "cffi": "2.1.1",
+        "cryptography": "46.0.7",
+        "pycparser": "3.0",
         "ruamel-yaml": "0.18.17",
         "ruamel-yaml-clib": "0.2.15"
       },
       "ruamel_yaml_requires_dist_for_target": "ruamel.yaml.clib>=0.2.15; platform_python_implementation == \"CPython\" and python_version < \"3.15\"",
-      "resolution_status": "PASS_FULL_36_NAME_VERSION_METADATA_RESOLUTION_NO_WHEEL_PAYLOAD_INSTALL"
+      "resolution_status": "PASS_FULL_39_NAME_VERSION_METADATA_RESOLUTION_NO_WHEEL_PAYLOAD_INSTALL"
     },
     "records": [
       {
@@ -225,6 +247,32 @@
         "packagetype": "bdist_wheel",
         "compatibility_class": "PURE_PYTHON_ANY",
         "artifact_id": "artifact-010-dist-annotated-types"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1",
+        "filename": "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "size_bytes": 217807,
+        "sha256": "34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632",
+        "url": "https://files.pythonhosted.org/packages/f7/a4/4399daaf8f7dfee9d7c3327fdb0426ee041cc63edc358b93911ceb2bfc7a/cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "source_kind": "PYPI_WHEEL",
+        "official_metadata_url": "https://pypi.org/pypi/cffi/2.1.1/json",
+        "packagetype": "bdist_wheel",
+        "compatibility_class": "CP311_ALLOWED_PLATFORM_TAG_INTERSECTION",
+        "artifact_id": "artifact-010a-dist-cffi"
+      },
+      {
+        "name": "cryptography",
+        "version": "46.0.7",
+        "filename": "cryptography-46.0.7-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "size_bytes": 4426670,
+        "sha256": "5ad9ef796328c5e3c4ceed237a183f5d41d21150f972455a9d926593a1dcb308",
+        "url": "https://files.pythonhosted.org/packages/4a/9a/1765afe9f572e239c3469f2cb429f3ba7b31878c893b246b4b2994ffe2fe/cryptography-46.0.7-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "source_kind": "PYPI_WHEEL",
+        "official_metadata_url": "https://pypi.org/pypi/cryptography/46.0.7/json",
+        "packagetype": "bdist_wheel",
+        "compatibility_class": "EXACT_CRYPTOGRAPHY_CP311_ABI3_MANYLINUX217_EXCEPTION",
+        "artifact_id": "artifact-010b-dist-cryptography"
       },
       {
         "name": "filelock",
@@ -487,6 +535,19 @@
         "artifact_id": "artifact-030-dist-pyarrow"
       },
       {
+        "name": "pycparser",
+        "version": "3.0",
+        "filename": "pycparser-3.0-py3-none-any.whl",
+        "size_bytes": 48172,
+        "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+        "url": "https://files.pythonhosted.org/packages/0c/c3/44f3fbbfa403ea2a7c779186dc20772604442dde72947e7d01069cbe98e3/pycparser-3.0-py3-none-any.whl",
+        "source_kind": "PYPI_WHEEL",
+        "official_metadata_url": "https://pypi.org/pypi/pycparser/3.0/json",
+        "packagetype": "bdist_wheel",
+        "compatibility_class": "PURE_PYTHON_ANY",
+        "artifact_id": "artifact-030a-dist-pycparser"
+      },
+      {
         "name": "pydantic",
         "version": "2.10.6",
         "filename": "pydantic-2.10.6-py3-none-any.whl",
@@ -686,8 +747,8 @@
   "artifact_bundle_projection": {
     "compatible_stage_script": "scripts/remote/stage_locked_artifact_bundle_v01.py",
     "manifest_schema_version": "LOCKED_ARTIFACT_BUNDLE-v0.1",
-    "bundle_id": "common_linux_portable_runtime_v0.2",
-    "artifact_count": 39,
+    "bundle_id": "common_linux_portable_runtime_v0.2.1",
+    "artifact_count": 42,
     "artifact_sources": [
       "publisher_artifacts.cpython",
       "publisher_artifacts.uv",
@@ -695,8 +756,8 @@
       "publisher_artifacts.eclipse_sumo"
     ],
     "artifact_id_order": "LEXICOGRAPHIC_ASCENDING",
-    "canonical_manifest_sha256": "e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462",
-    "canonical_manifest_byte_count": 16573,
+    "canonical_manifest_sha256": "84710197aa93a21b43f4bb3c2016889f54dcc3e39ab4448cd89f7b4597004ac4",
+    "canonical_manifest_byte_count": 17825,
     "materialization_interface": "verify_common_linux_portable_runtime_v02.py --repo REPOSITORY --emit-stage-manifest",
     "network_policy": {
       "allowed_https_hosts": [
@@ -779,7 +840,7 @@
     ]
   },
   "equivalence_and_claim_boundary": {
-    "common_userspace_candidate_definition": "SAME_LOCKED_CPYTHON_UV_36_WHEELS_SUMO_BYTES_AND_FUTURE_INSTALLED_TREE_RECEIPTS",
+    "common_userspace_candidate_definition": "SAME_LOCKED_CPYTHON_UV_39_WHEELS_SUMO_BYTES_AND_FUTURE_INSTALLED_TREE_RECEIPTS",
     "common_userspace_candidate_established_now": false,
     "common_userspace_implies_seven_axis_runtime_equivalence": false,
     "seven_axis_runtime_equivalence_requires_separate_observed_equality": true,
@@ -800,7 +861,7 @@
     "future_promotion_requires_new_versioned_receipt_lock": true,
     "in_place_status_promotion_allowed": false,
     "blockers": [
-      "CANONICAL_39_ARTIFACT_BUNDLE_NOT_STAGED",
+      "CANONICAL_42_ARTIFACT_BUNDLE_NOT_STAGED",
       "CPYTHON_SELECTED_ARCHIVE_HOST_ELF_LOAD_NOT_VERIFIED_ON_GPU1",
       "CPYTHON_SELECTED_ARCHIVE_HOST_ELF_LOAD_NOT_VERIFIED_ON_GPU2",
       "UV_SELECTED_ARCHIVE_HOST_ELF_LOAD_NOT_VERIFIED_ON_GPU1",

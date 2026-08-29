@@ -9,7 +9,7 @@ import sys
 import types
 
 EXPECTED_INSPECTOR_SOURCE_SHA256 = (
-    "aed3e1efc2644d341d3751a60194b8cde7c522a44af355c88228edf8f7ebbd05"
+    "1cdb30b58be5054cce891dbf0f11f442074202b4a43a4a52f0764da821a1f6c7"
 )
 
 
@@ -113,9 +113,9 @@ def verify_inspection(
         "operation receipt schema differs",
     )
     inspector._require(
-        inspection_value.get("artifact_count") == 39
+        inspection_value.get("artifact_count") == 42
         and type(inspection_value.get("artifacts")) is list
-        and len(inspection_value["artifacts"]) == 39,
+        and len(inspection_value["artifacts"]) == 42,
         "inspection receipt artifact count differs",
     )
     inspector._require(

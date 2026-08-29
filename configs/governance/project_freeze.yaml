@@ -1,9 +1,15 @@
 schema_version: "2.2.0"
 document_id: "PROJECT-FREEZE-v2.2"
 status: "DRAFT"
-status_note: "TBD values are unresolved and this document is not Gate-ready."
+status_note: >-
+  Scientifically defensible zero-outcome candidates are recorded, but unresolved
+  pilot-, city-, access- and independent-review-dependent values remain; this
+  document is not Gate-ready.
 protocol_version: "v2.2"
-supersedes: "v2.1 planning documents where explicitly stated by v2.2"
+supersedes: >-
+  v2.1 documents remain immutable historical inputs; the current v2.2 drafts
+  control wherever they explicitly conflict, but are not frozen and authorize
+  neither confirmatory execution nor scientific claims.
 created_at_utc: "2026-08-25T00:00:00Z"
 frozen_at_utc: "TBD"
 freeze_hash_sha256: "TBD"
@@ -17,13 +23,36 @@ freeze_hash_policy:
     Each required role signs the computed freeze_hash_sha256 after the canonical
     hash is fixed
 
+source_document_policy:
+  historical_input_status: "IMMUTABLE_AUDIT_INPUT_NOT_CURRENT_PROTOCOL"
+  current_draft_status: "CURRENT_AUTHORITATIVE_DRAFT_NOT_FROZEN"
+  exact_hash_rule: >-
+    Historical v2.1 hashes are retained as audit facts. Current v2.2 paths are
+    bound here, while their exact SHA-256 values remain TBD until the complete
+    draft package is finalized and hashed before signoff.
 source_documents:
   - path: "极端扰动下城市路网级联_机制-PINN双核心科学研究方案_v2.1.md"
     sha256: "9edd4f3e47cf3ee9b6000d6f061084da7ad8730ef8789bc550dc3b437a6264a0"
+    lineage_role: "HISTORICAL_V2_1_INPUT"
+    authority_status: "SUPERSEDED_WHERE_CURRENT_V2_2_CONFLICTS"
   - path: "极端扰动路网级联_机制-PINN双轨统一执行管线SOP_v2.1.md"
     sha256: "6e5cdd1dbf3e55caae6e35bb72733e207117018de5116ae53b7cfb171b733c38"
+    lineage_role: "HISTORICAL_V2_1_INPUT"
+    authority_status: "SUPERSEDED_WHERE_CURRENT_V2_2_CONFLICTS"
   - path: "极端扰动路网机制_PINN双核心_v2.1_核验完整包_SHA256.txt"
     sha256: "9ddb0fb6e25862d950bb818234590511747d3e6b873a3fb0db2394a10f90a48e"
+    lineage_role: "HISTORICAL_V2_1_INTEGRITY_INPUT"
+    authority_status: "AUDIT_ONLY"
+  - path: "极端扰动下城市路网级联_机制-物理智能测量双核心科学研究方案_v2.2.md"
+    sha256: "TBD"
+    lineage_role: "CURRENT_V2_2_PROTOCOL_DRAFT"
+    authority_status: "AUTHORITATIVE_DRAFT_NOT_FROZEN_NONAUTHORIZING"
+    binding_status: "PATH_BOUND_EXACT_HASH_TBD_UNTIL_FREEZE"
+  - path: "极端扰动路网级联_机制-物理智能测量双轨统一执行管线SOP_v2.2.md"
+    sha256: "TBD"
+    lineage_role: "CURRENT_V2_2_EXECUTION_DRAFT"
+    authority_status: "AUTHORITATIVE_DRAFT_NOT_FROZEN_NONAUTHORIZING"
+    binding_status: "PATH_BOUND_EXACT_HASH_TBD_UNTIL_FREEZE"
 
 project:
   title: "Urban spillback cascades under abrupt localized supply loss: mechanism and physics-informed measurement"
@@ -44,7 +73,7 @@ project:
 hypotheses:
   flagship:
     - {id: "F-H1", statement: "The joint boundary improves prospective decisions.", failure_wording: "Report a conditional risk indicator rather than a boundary."}
-    - {id: "F-H2", statement: "Physics-informed measurement estimates state, event, and boundary with timely calibration.", failure_wording: "Use H or R and do not claim PINN necessity."}
+    - {id: "F-H2", statement: "Under the frozen information regime, physics-informed measurement estimates issue-time network state, localized supply-loss magnitude, and recovery trajectory with calibrated marginal uncertainty and operational latency; these estimates support but do not establish F-H1.", failure_wording: "Use H or R and do not claim PINN necessity or joint-posterior dependence."}
     - {id: "F-H3", statement: "Equal-safety and equal-budget actions reduce direct operational harm.", failure_wording: "Retain only offline prediction or methodological findings."}
   mechanism:
     id: "M-CORE"
@@ -55,10 +84,21 @@ hypotheses:
 
 design_freeze:
   event_ontology_version: "TBD"
-  primary_event_class: "abrupt_localized_supply_loss"
-  prediction_origin_definition: "TBD"
+  primary_event_class: "unplanned_abrupt_localized_supply_loss"
+  prediction_origin_definition: >-
+    t0 is the available_at time of the first immutable versioned record of a
+    lawfully usable operational report that maps the supply loss to exactly one
+    frozen model-conditioning and endpoint-origin location unit; prediction_issue_time
+    is t0 plus a candidate tau0 that must be frozen before locked-result access.
+    Retrospective physical onset, later geocoding and post-event revision time are
+    forbidden from being backdated.
+  tau0_minutes: "TBD"
+  tau0_status: "CANDIDATE_TO_BE_FROZEN_BEFORE_LOCKED_RESULT_ACCESS"
   prediction_horizon_minutes: "TBD"
-  primary_endpoints: ["TBD"]
+  primary_endpoints:
+    - "END-FH1-CASCADE-BINARY"
+    - "END-FH2-JOINT-INVERSE"
+    - "END-FH3-DIRECT-OPERATIONS"
   secondary_endpoints: ["TBD"]
   negative_controls: ["no_event", "demand_surge_only", "signal_failure", "event_time_permutation", "event_location_permutation"]
   reference_truth_protocol: "TBD"
@@ -98,6 +138,12 @@ readiness_checks:
   baselines_and_budgets_frozen: false
   gp0_matrix_complete: false
   safety_veto_roles_assigned: false
+
+authorization:
+  confirmatory_scientific_execution_authorized: false
+  locked_result_access_authorized: false
+  real_world_signal_control_authorized: false
+  publication_claim_authorized: false
 
 approvals:
   required_roles: ["PI", "STAT", "MATH", "PHY", "PINN", "DATA", "SAFETY"]

@@ -1,4 +1,4 @@
-# Common Linux portable scientific runtime v0.2
+# Common Linux portable scientific runtime v0.2.1
 
 This is a **non-submission reproducibility record** for the urban road traffic
 network simulation and PINN study. Internal terms such as contract version,
@@ -8,8 +8,8 @@ Information.
 
 ## Result and boundary
 
-The v0.2 contract freezes a complete cross-GPU1/GPU2 *candidate* userspace:
-CPython 3.11.15, uv 0.12.7, 36 exact scientific distributions, PyTorch
+The v0.2.1 contract freezes a complete cross-GPU1/GPU2 *candidate* userspace:
+CPython 3.11.15, uv 0.12.7, 39 exact scientific distributions, PyTorch
 2.6.0+cu118 with its CUDA 11.8 closure, and eclipse-sumo 1.25.0. Every artifact
 has an exact filename, byte count, SHA-256 and publisher URL. The verifier
 deterministically projects those records into the canonical schema accepted by
@@ -22,7 +22,7 @@ TraCI connection was started, and no PINN training was run. All host receipts
 remain `NOT_RUN`; the only valid local result is `PASS_DRAFT_ONLY`. Formal
 eligibility and research-execution authority remain false.
 
-The v0.2 contract is an independent portable successor. It does not edit,
+The v0.2.1 contract is an independent portable successor. It does not edit,
 reinterpret or promote v0.1. In particular, it does not inherit the earlier
 project-selected glibc 2.28 floor.
 
@@ -32,22 +32,24 @@ project-selected glibc 2.28 floor.
 | --- | ---: | ---: |
 | CPython publisher archive | 1 | 30,939,767 |
 | uv publisher archive | 1 | 19,419,908 |
-| Scientific virtual-environment wheels | 36 | 3,053,177,531 |
+| Scientific virtual-environment wheels | 39 | 3,057,870,180 |
 | Isolated eclipse-sumo wheel | 1 | 105,816,894 |
-| **Complete projected bundle** | **39** | **3,209,354,100** |
+| **Complete projected bundle** | **42** | **3,214,046,749** |
 
-The canonical 39-artifact manifest is 16,573 bytes with SHA-256
-`e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462`.
-The source contract is 43,465 bytes with raw SHA-256
-`d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238`.
-Its canonical 36-record artifact set has SHA-256
-`a0a74af1db315ffcf02b104ebc2134a1c41c7719de92dd8aa13093407ad31b97`.
+The canonical 42-artifact manifest is 17,825 bytes with SHA-256
+`84710197aa93a21b43f4bb3c2016889f54dcc3e39ab4448cd89f7b4597004ac4`.
+The source contract is 46,993 bytes with raw SHA-256
+`164f6ccbe231ae82a56ee37a3ae0ac1d19536b5d94ea462913aa4b6cb59f5786`.
+Its canonical 39-record artifact set has SHA-256
+`880f78a862eb914cf0713fa95ed0ea958249febc739bda192a11e29ca58d714a`.
 
 The exact installed-distribution target is:
 
 | Distribution | Version | Wheel class |
 | --- | --- | --- |
 | annotated-types | 0.8.0 | pure Python |
+| cffi | 2.1.1 | CPython 3.11, manylinux_2_17/manylinux2014 |
+| cryptography | 46.0.7 | exact CPython 3.11 `abi3`, manylinux_2_17/manylinux2014 exception |
 | filelock | 3.32.4 | pure Python |
 | fsspec | 2026.7.0 | pure Python |
 | jinja2 | 3.1.6 | pure Python |
@@ -68,6 +70,7 @@ The exact installed-distribution target is:
 | nvidia-nvtx-cu11 | 11.8.86 | CUDA 11, manylinux2014 |
 | pandas | 2.2.3 | CPython 3.11, manylinux_2_17/manylinux2014 |
 | pyarrow | 17.0.0 | CPython 3.11, manylinux_2_17/manylinux2014 |
+| pycparser | 3.0 | pure Python |
 | pydantic | 2.10.6 | pure Python |
 | pydantic-core | 2.27.2 | CPython 3.11, manylinux_2_17/manylinux2014 |
 | python-dateutil | 2.9.0.post0 | pure Python (`py2.py3-none-any`) |
@@ -84,7 +87,7 @@ The exact installed-distribution target is:
 | typing-extensions | 4.16.0 | pure Python |
 | tzdata | 2026.3 | pure Python (`py2.py3-none-any`) |
 
-The SUMO wheel is deliberately outside the 36-distribution scientific virtual
+The SUMO wheel is deliberately outside the 39-distribution scientific virtual
 environment and is intended for a separately frozen target tree.
 
 The two ruamel distributions are runtime dependencies, not development-only
@@ -96,16 +99,16 @@ wheel-only resolution for CPython 3.11 on `x86_64-manylinux_2_17` selected
 no ruamel.yaml or ruamel.yaml.clib wheel payload was downloaded or installed
 for this metadata resolution.
 
-The contract also binds the current 903-byte `pyproject.toml`, its seven base
+The contract also binds the current 953-byte `pyproject.toml`, its eight base
 requirement declarations, the requested `pinn` extra, the exact source bytes
-containing the runtime ruamel import, and the additional operational
+containing the runtime ruamel and cryptography imports, and the additional operational
 `threadpoolctl` readback requirement. A full uv 0.12.7 target resolution was
 replayed for CPython 3.11 on `x86_64-manylinux_2_17`, with wheel-only mode and
-the exact nine frozen root requirements. PyTorch was supplied as its exact
+the exact ten frozen root requirements. PyTorch was supplied as its exact
 hash-fragmented CUDA 11.8 wheel URL, while all registry dependencies used the
 default PyPI index with the safer `first-index` strategy. The replay returned
-the same 36 name/version pairs. The canonical root-requirement,
-resolved-name/version and 34-edge
+the same 39 name/version pairs. The canonical root-requirement,
+resolved-name/version and 36-edge
 dependency projections are all hashed in the contract; the repository CLI
 also rejects a changed `pyproject.toml` or import-source byte sequence.
 
@@ -137,7 +140,10 @@ advertises a newer alternative.
 Universal `py3-none-any` and `py2.py3-none-any` wheels are accepted as pure
 Python. NVIDIA CUDA 11 wheels use `py3-none-manylinux2014_x86_64`. The pinned
 PyTorch wheel predates its publisher's manylinux tag transition and uses
-`cp311-cp311-linux_x86_64`; this is a one-filename, one-hash exception. After
+`cp311-cp311-linux_x86_64`; this is a one-filename, one-hash exception. The
+selected cryptography 46.0.7 wheel uses `cp311-abi3` and declares both allowed
+Linux tags; it is accepted only for its exact filename and exact official
+SHA-256, while all other `abi3` filenames remain rejected. After
 hash verification, a separately authorized diagnostic may perform controlled
 static unpack without executing any extracted byte. Execution of the locked
 CPython remains forbidden until the unpacked archive/tree and static ELF
@@ -156,6 +162,10 @@ its official
 the [uv 0.12.7 release](https://github.com/astral-sh/uv/releases/tag/0.12.7),
 and the official
 [eclipse-sumo 1.25.0 metadata](https://pypi.org/pypi/eclipse-sumo/1.25.0/json).
+The three newly required distribution identities were checked against the
+official [cryptography 46.0.7](https://pypi.org/pypi/cryptography/46.0.7/json),
+[cffi 2.1.1](https://pypi.org/pypi/cffi/2.1.1/json), and
+[pycparser 3.0](https://pypi.org/pypi/pycparser/3.0/json) release metadata.
 URLs alone are not installation authority: filename, size and SHA-256 must all
 match the contract. These metadata checks are neither publisher authentication
 nor a reproducible-build proof.
@@ -163,7 +173,7 @@ nor a reproducible-build proof.
 ## Canonical stager projection
 
 The verifier constructs the complete manifest in memory from the three
-publisher artifacts and 36 distribution records. It uses the exact
+publisher artifacts and 39 distribution records. It uses the exact
 `LOCKED_ARTIFACT_BUNDLE-v0.1` schema, seven-host HTTPS allowlist, sorted unique
 artifact IDs and five false execution-policy flags required by the existing
 stager. The projection validator mirrors the stager's 246-character filename,
@@ -184,7 +194,7 @@ python -c "import pathlib,subprocess,sys; pathlib.Path('bundle_manifest.canonica
 ```
 
 Emission only materializes contract-derived JSON. It does not download or
-stage the 3,209,354,100 artifact bytes. Any future invocation of the downloader
+stage the 3,214,046,749 artifact bytes. Any future invocation of the downloader
 requires separate operational authority and must provide the externally
 expected canonical manifest SHA-256. The stager itself still forbids artifact
 unpacking and execution, SUMO traffic, TraCI connections and PINN training.
@@ -235,5 +245,5 @@ future workflow must first demonstrate same-host repeatability, retain the
 machine configuration as an experimental factor, and treat cross-host results
 as a predeclared multi-axis robustness analysis unless every relevant axis is
 observed equal. Performance claims additionally require exclusive-resource,
-clock, power, thermal and load evidence. This v0.2 record supports none of
+clock, power, thermal and load evidence. This v0.2.1 record supports none of
 those scientific claims by itself.

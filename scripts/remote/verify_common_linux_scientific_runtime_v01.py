@@ -28,8 +28,12 @@ EXPECTED_CANONICAL_OBJECT_SHA256 = (
 SUPERSESSION_RELATIVE_PATH = Path(
     "configs/environments/pinn_gpu_runtime_lock_v0.1_supersession_v0.1.json"
 )
-EXPECTED_SUPERSESSION_BYTE_COUNT = 2285
-EXPECTED_SUPERSESSION_SHA256 = "890638ec5a07b484522d50ba38ee35899b5d15da6dce1636b7cd32ded5b26132"
+EXPECTED_PRIOR_SUPERSESSION_BYTE_COUNT = 2285
+EXPECTED_PRIOR_SUPERSESSION_SHA256 = (
+    "890638ec5a07b484522d50ba38ee35899b5d15da6dce1636b7cd32ded5b26132"
+)
+EXPECTED_SUPERSESSION_BYTE_COUNT = 3351
+EXPECTED_SUPERSESSION_SHA256 = "c46ab5c2658ebb34ef51065ba99eaf1c632a7c606a74c77021b23f6711a3960e"
 HISTORICAL_PYPROJECT_RELATIVE_PATH = Path(
     "configs/environments/history/pinn_gpu_runtime_v0.1/pyproject.bound.toml"
 )
@@ -38,17 +42,30 @@ EXPECTED_HISTORICAL_PYPROJECT_SHA256 = (
     "9834bc63c8cb77c26791132baeead7efafd66341138dbe0adb43821d45f8a793"
 )
 CURRENT_PYPROJECT_RELATIVE_PATH = Path("pyproject.toml")
-EXPECTED_CURRENT_PYPROJECT_BYTE_COUNT = 903
-EXPECTED_CURRENT_PYPROJECT_SHA256 = (
+EXPECTED_PRIOR_CURRENT_PYPROJECT_BYTE_COUNT = 903
+EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256 = (
     "dda199ab5e5a6e9276b8543fe066fa87ddfb34eb04f0c3a12e12739034cd31ac"
 )
+EXPECTED_CURRENT_PYPROJECT_BYTE_COUNT = 953
+EXPECTED_CURRENT_PYPROJECT_SHA256 = (
+    "78fe161af28bcbe9c7ed1cdcd4f92942e0854ef6f39ba09166585d29da87448a"
+)
 SUCCESSOR_RELATIVE_PATH = Path("configs/environments/common_linux_portable_runtime_lock_v0.2.json")
-EXPECTED_SUCCESSOR_BYTE_COUNT = 43465
-EXPECTED_SUCCESSOR_SHA256 = "d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238"
+EXPECTED_SUCCESSOR_BYTE_COUNT = 46993
+EXPECTED_SUCCESSOR_SHA256 = "164f6ccbe231ae82a56ee37a3ae0ac1d19536b5d94ea462913aa4b6cb59f5786"
+EXPECTED_SUCCESSOR_SCHEMA_VERSION = "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2.1"
+EXPECTED_SUCCESSOR_LOCK_ID = (
+    "urban-road-traffic-common-linux-cp311-manylinux217-torch260-cu118-sumo125-v0.2.1"
+)
+EXPECTED_SUCCESSOR_DISTRIBUTION_COUNT = 39
+EXPECTED_SUCCESSOR_ARTIFACT_COUNT = 42
 SUPERSESSION_REASON_CODES = [
     "DERIVED_COMMON_RUNTIME_BINDS_SUPERSEDED_PINN_GPU_LOCK",
     "CURRENT_BASE_DEPENDENCY_RUAMEL_YAML_ABSENT_FROM_HISTORICAL_CLOSURE",
     "CPYTHON311_REQUIRED_RUAMEL_YAML_CLIB_ABSENT_FROM_HISTORICAL_CLOSURE",
+    "CURRENT_BASE_DEPENDENCY_CRYPTOGRAPHY_ABSENT_FROM_HISTORICAL_CLOSURE",
+    "CPYTHON311_REQUIRED_CFFI_ABSENT_FROM_HISTORICAL_CLOSURE",
+    "CFFI_REQUIRED_PYCPARSER_ABSENT_FROM_HISTORICAL_CLOSURE",
     "CURRENT_PYPROJECT_RAW_SHA_DIFFERS_FROM_HISTORICAL_BINDING",
 ]
 MAX_JSON_BYTES = 131_072
@@ -478,11 +495,94 @@ def validate_supersession_evidence(*, repo: Path, current: bool) -> Mapping[str,
     )
     record = _parse_strict_json(raw, label="supersession record")
     _require(raw == _canonical_json_bytes(record), "supersession record is not canonical")
+    _exact_keys(
+        record,
+        {
+            "current_project_transition",
+            "derived_historical_locks",
+            "historical_lock",
+            "historical_project_binding",
+            "prior_current_project_transition",
+            "prior_supersession_record",
+            "reason_codes",
+            "record_id",
+            "schema_version",
+            "status",
+            "successor_candidate",
+            "supersession_effect",
+        },
+        "supersession record",
+    )
     _require(
         record.get("schema_version") == "PINN_GPU_RUNTIME_LOCK_SUPERSESSION-v0.1",
         "supersession schema differs",
     )
     _require(record.get("status") == "ACTIVE_SUPERSESSION_RECORD", "supersession is inactive")
+    _require(
+        record.get("record_id") == "pinn-gpu-runtime-v0.1-supersession-r2-2026-08-29",
+        "supersession record id differs",
+    )
+    _require(
+        record.get("reason_codes") == SUPERSESSION_REASON_CODES[1:],
+        "supersession reason codes differ",
+    )
+    prior_record = _mapping(record.get("prior_supersession_record"), "prior supersession record")
+    _exact_keys(
+        prior_record,
+        {
+            "byte_count",
+            "raw_sha256",
+            "record_id",
+            "schema_version",
+            "source_git_blob",
+            "source_git_commit",
+        },
+        "prior supersession record",
+    )
+    _require(
+        prior_record.get("byte_count") == EXPECTED_PRIOR_SUPERSESSION_BYTE_COUNT
+        and prior_record.get("raw_sha256") == EXPECTED_PRIOR_SUPERSESSION_SHA256,
+        "prior supersession raw binding differs",
+    )
+    transition = _mapping(record.get("current_project_transition"), "current transition")
+    _exact_keys(
+        transition,
+        {
+            "change_type",
+            "changed_dependency",
+            "current_pyproject_raw_sha256",
+            "current_pyproject_relative_path",
+            "current_pyproject_size_bytes",
+            "prior_current_pyproject_raw_sha256",
+            "prior_current_pyproject_size_bytes",
+        },
+        "current transition",
+    )
+    _require(
+        transition.get("current_pyproject_raw_sha256") == EXPECTED_CURRENT_PYPROJECT_SHA256
+        and transition.get("current_pyproject_size_bytes") == EXPECTED_CURRENT_PYPROJECT_BYTE_COUNT
+        and transition.get("current_pyproject_relative_path")
+        == CURRENT_PYPROJECT_RELATIVE_PATH.as_posix(),
+        "current pyproject transition binding differs",
+    )
+    _require(
+        transition.get("prior_current_pyproject_raw_sha256")
+        == EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256
+        and transition.get("prior_current_pyproject_size_bytes")
+        == EXPECTED_PRIOR_CURRENT_PYPROJECT_BYTE_COUNT,
+        "prior-current pyproject transition binding differs",
+    )
+    prior_transition = _mapping(
+        record.get("prior_current_project_transition"),
+        "prior current transition",
+    )
+    _require(
+        prior_transition.get("current_pyproject_raw_sha256")
+        == EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256
+        and prior_transition.get("current_pyproject_size_bytes")
+        == EXPECTED_PRIOR_CURRENT_PYPROJECT_BYTE_COUNT,
+        "prior current transition differs",
+    )
     effect = _mapping(record.get("supersession_effect"), "supersession effect")
     _require(effect.get("current_project_applicable") is False, "current use was enabled")
     _require(
@@ -490,6 +590,10 @@ def validate_supersession_evidence(*, repo: Path, current: bool) -> Mapping[str,
         "historical verification was disabled",
     )
     _require(effect.get("in_place_upgrade_allowed") is False, "in-place upgrade was enabled")
+    _require(
+        effect.get("successor_candidate_formally_admitted") is False,
+        "draft successor was admitted",
+    )
     derived = record.get("derived_historical_locks")
     _require(type(derived) is list and len(derived) == 1, "derived lock list differs")
     _require(
@@ -500,6 +604,27 @@ def validate_supersession_evidence(*, repo: Path, current: bool) -> Mapping[str,
             "relative_path": CONTRACT_RELATIVE_PATH.as_posix(),
         },
         "derived common runtime binding differs",
+    )
+    successor_record = _mapping(record.get("successor_candidate"), "successor candidate")
+    _require(
+        successor_record.get("byte_count") == EXPECTED_SUCCESSOR_BYTE_COUNT
+        and successor_record.get("raw_sha256") == EXPECTED_SUCCESSOR_SHA256
+        and successor_record.get("relative_path") == SUCCESSOR_RELATIVE_PATH.as_posix(),
+        "successor candidate raw binding differs",
+    )
+    _require(
+        successor_record.get("schema_version") == EXPECTED_SUCCESSOR_SCHEMA_VERSION
+        and successor_record.get("lock_id") == EXPECTED_SUCCESSOR_LOCK_ID
+        and successor_record.get("distribution_count")
+        == EXPECTED_SUCCESSOR_DISTRIBUTION_COUNT
+        and successor_record.get("artifact_count") == EXPECTED_SUCCESSOR_ARTIFACT_COUNT,
+        "successor candidate identity differs",
+    )
+    _require(
+        successor_record.get("status") == "DRAFT_BYTES_FROZEN_NOT_STAGED"
+        and successor_record.get("formal_eligible") is False
+        and successor_record.get("research_execution_authorized") is False,
+        "successor candidate authority boundary differs",
     )
 
     historical_project = _read_bound_file(

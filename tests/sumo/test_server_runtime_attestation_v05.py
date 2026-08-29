@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import copy
 import base64
+import copy
 import hashlib
 import inspect
 import json
@@ -21,9 +21,9 @@ import cascade_pinn.sumo.server_runtime_attestation_v05 as attestation_module
 from cascade_pinn.sumo.server_runtime_attestation_v05 import (
     ATTESTATION_SCHEMA_VERSION,
     MAX_ATTESTATION_BYTES,
-    ServerRuntimeAttestationError,
     TOY_EDGES_SHA256,
     TOY_NODES_SHA256,
+    ServerRuntimeAttestationError,
     VerifiedServerRuntimeAttestation,
     VerifiedSV05SelectedIdentity,
     aggregate_sv05_selected_identity,
@@ -31,7 +31,7 @@ from cascade_pinn.sumo.server_runtime_attestation_v05 import (
     parse_canonical_attestation_bytes,
     verify_server_runtime_attestation_bytes,
 )
-
+from cascade_pinn.sumo.server_runtime_v05 import ServerRuntimeLockError
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK_PATH = (
@@ -507,7 +507,7 @@ def test_verified_types_are_immutable_nonserializable_and_verifier_only() -> Non
 def test_exact_runtime_lock_bytes_are_reverified() -> None:
     mutated = bytearray(_lock_raw())
     mutated[100] ^= 1
-    with pytest.raises(Exception):
+    with pytest.raises((ServerRuntimeAttestationError, ServerRuntimeLockError)):
         verify_server_runtime_attestation_bytes(
             bytes(mutated), _fixture_raw()
         )
@@ -2403,8 +2403,7 @@ def test_operator_windows_known_folder_smoke_under_preinitialized_com() -> None:
         [sys.executable, "-I", "-S", "-B", "-c", code, str(OPERATOR_PATH)],
         check=False,
         stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        capture_output=True,
         timeout=10,
     )
     assert result.returncode == 0, result.stderr
@@ -2905,8 +2904,8 @@ def test_operator_client_environment_is_real_platform_minimal_whitelist(
         "GIT_SSH_COMMAND": "untrusted-command",
         "SSH_AUTH_SOCK": r"C:\agent.sock",
         "SSH_ASKPASS": r"C:\askpass.exe",
-        "PASSWORD": "credential-like-value",
-        "AWS_SECRET_ACCESS_KEY": "credential-like-value",
+        "PASSWORD": "dummy_credential_like_value",
+        "AWS_SECRET_ACCESS_KEY": "dummy_credential_like_value",
     }
     for name, value in forbidden.items():
         monkeypatch.setenv(name, value)

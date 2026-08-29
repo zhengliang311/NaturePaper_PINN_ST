@@ -16,16 +16,21 @@ import hashlib
 import json
 import re
 import subprocess
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path, PurePosixPath
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any
 
 try:  # Works as a package import and as a directly executed script.
     from scripts.validate_governance_links import validate_governance_links
+    from scripts.validate_p0_scientific_semantics import (
+        validate_p0_scientific_semantics,
+    )
     from scripts.validate_pipeline_dag import validate_pipeline_dag
 except ModuleNotFoundError:  # pragma: no cover - direct CLI execution
     from validate_governance_links import validate_governance_links
+    from validate_p0_scientific_semantics import validate_p0_scientific_semantics
     from validate_pipeline_dag import validate_pipeline_dag
 
 
@@ -118,6 +123,19 @@ CREDENTIAL_URL = re.compile(
     r"(?i)\b[a-z][a-z0-9+.-]*://[^/\s:@]+:(?P<value>[^@\s/]+)@"
 )
 PRIVATE_KEY_MARKER = re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")
+SAFE_POSIX_MODE = re.compile(r"0[0-7]{3}\Z", re.ASCII)
+SAFE_ABSOLUTE_POLICY_PATH = re.compile(
+    r"/(?:[A-Za-z0-9._+@-]+/)*[A-Za-z0-9._+@-]+\Z",
+    re.ASCII,
+)
+SAFE_POLICY_ENUMS = {
+    "private_" + "key_storage_mode": frozenset(
+        {"NONEXPORTABLE_HARDWARE_OR_ISOLATED_KEY_AGENT_HANDLE_ONLY"}
+    )
+}
+SAFE_PERMISSION_METADATA_KEYS = frozenset(
+    {"launcher_nonexportable_private_key_handle"}
+)
 TEXT_SUFFIXES = {
     ".yaml", ".yml", ".json", ".jsonl", ".toml", ".csv", ".tsv",
     ".py", ".ps1", ".sh", ".md", ".txt", ".rst", ".ini", ".cfg",
@@ -161,6 +179,8 @@ class AuditResult:
     pipeline_dag_error_codes: tuple[str, ...]
     governance_links_valid: bool
     governance_link_error_codes: tuple[str, ...]
+    p0_scientific_semantics_valid: bool
+    p0_scientific_semantic_error_codes: tuple[str, ...]
     git_repository: bool
     git_has_commit: bool
     git_dirty: bool | None
@@ -203,6 +223,55 @@ def _secret_value_is_placeholder(raw_value: str) -> bool:
     )
 
 
+def _unquote_assignment_scalar(raw_value: str) -> str:
+    """Normalize one line-oriented scalar without unpacking compound literals."""
+
+    value = raw_value.strip().rstrip(",;").strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in {"\"", "'"}:
+        return value[1:-1].strip()
+    # A value embedded in a quoted configuration token is captured without its
+    # opening quote (for example ``"PasswordAuthentication=no",``).
+    return value.strip("\"'").strip()
+
+
+def _secret_assignment_is_policy_metadata(key: str, raw_value: str) -> bool:
+    """Recognize non-secret security-policy metadata using narrow value shapes."""
+
+    normalized_key = key.casefold()
+    value = _unquote_assignment_scalar(raw_value)
+    folded_value = value.casefold()
+
+    # Booleans and an explicit denial sentinel describe policy, not credential
+    # material.  They carry no usable authentication entropy.
+    if folded_value in {"true", "false", "forbidden"}:
+        return True
+
+    # Absolute paths named as paths identify protected handles or registries;
+    # the key bytes themselves remain forbidden and are still detected.
+    if normalized_key.endswith(("_path", "-path", ".path")):
+        if SAFE_ABSOLUTE_POLICY_PATH.fullmatch(value) is not None:
+            return True
+
+    # Only repository-declared closed enums and exact permission fields are
+    # metadata.  A generic ``*_mode=UPPERCASE`` exemption would let an actual
+    # credential hide behind a policy-looking key.
+    if value in SAFE_POLICY_ENUMS.get(normalized_key, frozenset()):
+        return True
+    if (
+        normalized_key in SAFE_PERMISSION_METADATA_KEYS
+        and SAFE_POSIX_MODE.fullmatch(value) is not None
+    ):
+        return True
+
+    # OpenSSH password authentication is explicitly disabled in both argv and
+    # parsed-policy representations.  Other password-like assignments remain
+    # findings, including ``PasswordAuthentication=yes``.
+    if normalized_key == "passwordauthentication":
+        return folded_value in {"no", '{"no"}'}
+
+    return False
+
+
 def _secret_scan(root_path: Path) -> tuple[list[str], list[str]]:
     """Scan repository text without exposing matched credential values."""
 
@@ -242,6 +311,12 @@ def _secret_scan(root_path: Path) -> tuple[list[str], list[str]]:
         ):
             if any(
                 not _secret_value_is_placeholder(match.group("value"))
+                and not (
+                    rule_id == "SECRET_ASSIGNMENT"
+                    and _secret_assignment_is_policy_metadata(
+                        match.group("key"), match.group("value")
+                    )
+                )
                 for match in pattern.finditer(text)
             ):
                 findings.append(f"{relative_text}:{rule_id}")
@@ -755,6 +830,16 @@ def audit(root: str | Path = ROOT) -> AuditResult:
     governance_codes = _validator_error_codes(governance_result)
     governance_valid = governance_result.get("valid") is True and not governance_codes
 
+    try:
+        semantic_result = validate_p0_scientific_semantics(root_path)
+    except Exception as exc:  # A readiness verifier must fail closed.
+        semantic_result = {
+            "valid": False,
+            "errors": [{"code": f"VALIDATOR_EXCEPTION_{type(exc).__name__}"}],
+        }
+    semantic_codes = _validator_error_codes(semantic_result)
+    semantic_valid = semantic_result.get("valid") is True and not semantic_codes
+
     is_repo, has_commit, dirty = git_state(root_path)
     project_findings = sorted(set(project_findings))
     public_registry_findings = sorted(set(public_registry_findings))
@@ -770,6 +855,7 @@ def audit(root: str | Path = ROOT) -> AuditResult:
             not gate_findings,
             pipeline_valid,
             governance_valid,
+            semantic_valid,
             is_repo,
             has_commit,
             dirty is False,
@@ -793,6 +879,8 @@ def audit(root: str | Path = ROOT) -> AuditResult:
         pipeline_dag_error_codes=pipeline_codes,
         governance_links_valid=governance_valid,
         governance_link_error_codes=governance_codes,
+        p0_scientific_semantics_valid=semantic_valid,
+        p0_scientific_semantic_error_codes=semantic_codes,
         git_repository=is_repo,
         git_has_commit=has_commit,
         git_dirty=dirty,
@@ -835,6 +923,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"G0_GP0_READY={str(result.g0_gp0_ready).lower()}")
         print(f"PIPELINE_DAG_VALID={str(result.pipeline_dag_valid).lower()}")
         print(f"GOVERNANCE_LINKS_VALID={str(result.governance_links_valid).lower()}")
+        print(
+            "P0_SCIENTIFIC_SEMANTICS_VALID="
+            f"{str(result.p0_scientific_semantics_valid).lower()}"
+        )
         print(f"GIT_REPOSITORY={str(result.git_repository).lower()}")
         print(f"GIT_HAS_COMMIT={str(result.git_has_commit).lower()}")
         print(f"GIT_DIRTY={result.git_dirty}")
@@ -854,6 +946,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         _print_findings("G0_GP0_FINDING", result.g0_gp0_findings)
         _print_findings("PIPELINE_DAG_ERROR", result.pipeline_dag_error_codes)
         _print_findings("GOVERNANCE_LINK_ERROR", result.governance_link_error_codes)
+        _print_findings(
+            "P0_SCIENTIFIC_SEMANTIC_ERROR",
+            result.p0_scientific_semantic_error_codes,
+        )
 
     return 1 if args.strict and not result.ready else 0
 

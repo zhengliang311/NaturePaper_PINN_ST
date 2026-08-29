@@ -9,7 +9,9 @@ credential, private path, or raw accelerator identifier.
 
 This v0.1 contract is superseded for current-project use because it composes the
 historical PINN GPU lock whose 34-wheel closure omits the current base
-`ruamel.yaml` dependency and its CPython 3.11 `ruamel-yaml-clib` dependency.
+`ruamel.yaml` and `cryptography` dependencies, together with the required
+CPython 3.11 `ruamel-yaml-clib`, `cffi`, and `pycparser` transitive
+dependencies.
 The authority file is
 `configs/environments/common_linux_scientific_runtime_lock_v0.1.json`. Its
 state is `DRAFT_NOT_PROVISIONED / HOLD`; `formal_eligible=false` and
@@ -25,9 +27,11 @@ training.
 The contract composes, but does not rewrite, the exact raw bytes of the
 historical CPython, PINN and SUMO draft locks. Each source path, byte count and
 SHA-256 is fixed. A source-lock change requires a new integrated version; a
-receipt cannot be backfilled into v0.1. The portable v0.2 contract is the
-current successor candidate, but its draft state is not formal admission and
-does not authorize scientific execution.
+receipt cannot be backfilled into v0.1. The supersession record preserves the
+prior project-transition record by exact byte count and SHA-256 before binding
+the current `pyproject.toml` bytes. The portable v0.2.1 artifact is the current
+successor candidate, but its draft state is not formal admission and does not
+authorize scientific execution.
 
 ## Artifact choice
 
@@ -161,9 +165,10 @@ Three future choices remain, each requiring a new versioned lock:
 
 The v0.1 embedded diagnostic recorded an earlier 34-distribution
 `x86_64-manylinux_2_17` discovery. That diagnostic is historical. The separate
-portable v0.2 successor now freezes a 36-distribution scientific closure,
-including `ruamel.yaml` and `ruamel-yaml-clib`, within a 39-artifact integrated
-contract. Its exact contract bytes are frozen, but its artifact bundle is not
+portable v0.2.1 successor now freezes a 39-distribution scientific closure,
+including `ruamel.yaml`, `ruamel-yaml-clib`, `cryptography`, `cffi`, and
+`pycparser`, within a 42-artifact integrated contract. Its exact contract bytes
+are frozen, but its artifact bundle is not
 staged and its host receipts are not complete. It remains
 `DRAFT_BYTES_FROZEN_NOT_STAGED`, is not selected by v0.1, and is not formally
 admitted.

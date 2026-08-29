@@ -2,7 +2,7 @@ schema_version: "2.2.0"
 report_id: "G0-GP0-READINESS-v2.2-draft"
 status: "DRAFT"
 decision: "NOT_ASSESSED"
-generated_at_utc: "2026-08-26T00:00:00Z"
+generated_at_utc: "2026-08-29T14:08:06Z"
 g0_passed: false
 gp0_passed: false
 confirmatory_runs_authorized: false
@@ -16,12 +16,13 @@ resolved:
   - "a multi-node merge-trunk-diverge DAG now exercises heterogeneous links, finite storage, spillback, priorities, full-FIFO, and time-varying movement capacity"
   - "topology-aware matched local supply-loss event generator has deterministic manifest and negative controls"
   - "public-data feasibility screen completed without importing outcomes or assigning city roles"
+  - "official NYC and USDOT metadata were rechecked without outcome import; current public streams still do not establish a complete incident-SPaT-state-available_at-endpoint-control chain"
   - "four declared server ports were reachable, but authentication, host identity, and hardware remain unverified"
 unresolved:
   - "discovery, replication, and intervention city commitments"
   - "complete real incident-SPaT-state-available_at-endpoint-control evidence chain"
   - "independent binary and continuous endpoint definitions and adjudication reliability"
-  - "prediction task, t0, tau0, H, follow-up clock, and issue-time feature set"
+  - "tau0, H, follow-up duration, field-level issue-time feature set, and blinded endpoint K/D thresholds; the task candidate and t0 semantics are drafted but not independently frozen"
   - "MDE, power, multiplicity, calibration, MNAR, censoring, and harm margins"
   - "baseline implementations, search spaces, stopping rules, and compute budgets"
   - "data contracts, licenses, split hashes, reviewer access, and contamination clearance"
@@ -29,6 +30,16 @@ unresolved:
   - "topology-bound partial-FIFO plus SPaT plus cyclic-network integration, lane-group-expanded or SUMO structural reference, calibrated counterfactual campaign, behavior/path choice, and independent-person replication"
   - "rotation of disclosed passwords, out-of-band host-key verification, project SSH keys, and remote preflight"
   - "independent accountable-owner and auditor signoffs"
+draft_candidates_not_gate_resolved:
+  - >-
+    An incident-aware spillback-prognosis candidate and a prospective available_at
+    anti-leakage clock principle are drafted; neither the task, location resolution,
+    clock offset nor landmark risk-set rule is independently frozen or Gate-resolved.
+  - >-
+    Draft endpoint semantics separate eligibility UNKNOWN from outcome UNKNOWN,
+    prohibit model-defined eligibility, use a cycle-safe upstream spillback-influence
+    graph, and propose equal typed weights for marginal state, supply-loss-severity
+    and recovery CRPS; none is an endpoint or statistical signoff.
 software_evidence:
   report: "reports/verification/t0_t1_software_verification.json"
   verification_status: "PASSED_WITH_BLOCKED_SCOPE"

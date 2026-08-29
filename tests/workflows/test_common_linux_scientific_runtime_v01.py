@@ -74,7 +74,30 @@ def test_supersession_evidence_binds_history_current_project_and_successor() -> 
         }
     ]
     assert record["supersession_effect"]["current_project_applicable"] is False
-    assert record["successor_candidate"]["formal_eligible"] is False
+    transition = record["current_project_transition"]
+    assert transition["current_pyproject_size_bytes"] == (
+        verifier.EXPECTED_CURRENT_PYPROJECT_BYTE_COUNT
+    )
+    assert transition["current_pyproject_raw_sha256"] == (
+        verifier.EXPECTED_CURRENT_PYPROJECT_SHA256
+    )
+    assert transition["prior_current_pyproject_size_bytes"] == (
+        verifier.EXPECTED_PRIOR_CURRENT_PYPROJECT_BYTE_COUNT
+    )
+    assert transition["prior_current_pyproject_raw_sha256"] == (
+        verifier.EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256
+    )
+    assert record["prior_supersession_record"]["raw_sha256"] == (
+        verifier.EXPECTED_PRIOR_SUPERSESSION_SHA256
+    )
+    successor = record["successor_candidate"]
+    assert successor["byte_count"] == verifier.EXPECTED_SUCCESSOR_BYTE_COUNT
+    assert successor["raw_sha256"] == verifier.EXPECTED_SUCCESSOR_SHA256
+    assert successor["schema_version"] == verifier.EXPECTED_SUCCESSOR_SCHEMA_VERSION
+    assert successor["distribution_count"] == verifier.EXPECTED_SUCCESSOR_DISTRIBUTION_COUNT
+    assert successor["artifact_count"] == verifier.EXPECTED_SUCCESSOR_ARTIFACT_COUNT
+    assert successor["formal_eligible"] is False
+    assert successor["research_execution_authorized"] is False
 
 
 def test_three_source_locks_are_bound_by_path_size_and_exact_raw_sha() -> None:

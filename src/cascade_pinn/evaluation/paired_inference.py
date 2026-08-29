@@ -15,7 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal
 
@@ -26,6 +26,19 @@ from scipy import stats
 MetricDirection = Literal["LOWER_IS_BETTER", "HIGHER_IS_BETTER"]
 ClusterLevel = Literal["PARENT_CLUSTER", "CITY"]
 EffectKind = Literal["METHOD_EFFECT", "ENVIRONMENT_INTERACTION"]
+FH1_BRIER_METRIC_DEFINITION_RECORD = (
+    b'{"direction":"LOWER_IS_BETTER","failed_score":1,"metric_id":"Brier_score",'
+    b'"schema_version":"FH1-BRIER-METRIC-v0.1","score_range":[0,1]}\n'
+)
+FH3_HARD_SAFETY_ENDPOINTS = frozenset(
+    {
+        "all_red_clearance_rule_violation",
+        "emergency_access_hard_violation",
+        "minimum_green_rule_violation",
+        "phase_conflict_violation",
+        "yellow_clearance_rule_violation",
+    }
+)
 _MAX_IDENTITY_RECORD_BYTES = 16_000_000
 _SCIENTIFIC_DESIGN_SCHEMA_VERSION = "PAIRED-CLUSTER-SCIENTIFIC-DESIGN-v0.1"
 
@@ -777,6 +790,116 @@ class SuperioritySummary:
     reliability_eligible: bool
 
 
+@dataclass(frozen=True, slots=True)
+class FH1BrierDifferenceSummary:
+    """Exact manuscript-to-internal sign mapping for the F-H1 Brier effect.
+
+    The manuscript estimand is candidate Brier minus comparator Brier, for which
+    negative values favour the candidate.  The generic implementation primitive
+    uses comparator minus candidate so that positive values favour the candidate.
+    These are exact additive inverses; the decision boundary is not silently
+    re-oriented.
+    """
+
+    manuscript_candidate_minus_comparator_estimate: float
+    internal_comparator_minus_candidate_estimate: float
+    manuscript_negative_minimum_important_effect: float
+    internal_positive_minimum_important_effect: float
+    manuscript_upper_confidence_bound: float
+    internal_lower_confidence_bound: float
+    one_sided_p_value: float
+    alpha: float
+    benefit_established: bool
+    internal_summary: SuperioritySummary
+
+    @property
+    def establishes_scientific_evidence_by_itself(self) -> bool:
+        return False
+
+
+@dataclass(frozen=True, slots=True)
+class FH2RelativeCRPSDiagnosticSummary:
+    """Diagnostic inference for the equal-parent-cluster F-H2 CRPS ratio.
+
+    This summary is deliberately non-authorizing while the confirmatory
+    finite-cluster method remains unresolved in the statistical analysis plan.
+    """
+
+    mean_candidate_crps: float
+    mean_comparator_crps: float
+    relative_crps_improvement: float
+    standard_error: float
+    lower_confidence_bound: float
+    minimum_relative_improvement: float
+    one_sided_p_value: float
+    alpha: float
+    diagnostic_margin_pass: bool
+    n_parent_event_clusters: int
+    n_inference_clusters: int
+    degrees_of_freedom: int
+    failed_score: float
+    minimum_comparator_mean_crps_for_ratio: float
+    candidate_failure_rate: float
+    comparator_failure_rate: float
+
+    @property
+    def estimator(self) -> str:
+        return "one_minus_mean_candidate_crps_over_mean_comparator_crps"
+
+    @property
+    def reference_variance(self) -> str:
+        return "cluster_robust_delta_cr1_student_t_diagnostic_only"
+
+    @property
+    def confirmatory_inference_authorized(self) -> bool:
+        return False
+
+    @property
+    def establishes_scientific_evidence_by_itself(self) -> bool:
+        return False
+
+    @property
+    def verifies_upstream_collapse_or_evidence_bindings(self) -> bool:
+        return False
+
+    @property
+    def input_scope(self) -> str:
+        return "unverified_upstream_collapsed_parent_cluster_score_arrays"
+
+
+@dataclass(frozen=True, slots=True)
+class FH3RawInputConjunctiveSummary:
+    """Structural conjunction of unbound F-H3 scalar and Boolean inputs."""
+
+    itt_benefit_pass: bool
+    all_soft_harm_noninferiority_pass: bool
+    stress_suite_zero_hard_violations: bool
+    target_operational_zero_hard_violations: bool
+    target_operational_one_sided_risk_upper_bound: float
+    frozen_maximum_acceptable_operational_risk: float
+    operational_risk_upper_bound_pass: bool
+    operational_exposure_count: int
+    operational_risk_inputs_frozen: bool
+    hard_safety_conjunction_pass: bool
+    raw_input_structural_conjunction_pass: bool
+
+    @property
+    def stress_suite_establishes_operational_event_probability(self) -> bool:
+        return False
+
+    @property
+    def establishes_scientific_evidence_by_itself(self) -> bool:
+        return False
+
+    @property
+    def confirmatory_authorized(self) -> bool:
+        return False
+
+    @property
+    def verifies_upstream_evidence_or_freeze_bindings(self) -> bool:
+        return False
+
+
 def direction_normalized_paired_effects(
     candidate_scores: ArrayLike,
     comparator_scores: ArrayLike,
@@ -1473,6 +1596,355 @@ def clustered_superiority_test(
             unit_effects.maximum_environment_comparator_failure_rate
         ),
         reliability_eligible=reliability_eligible,
+    )
+
+
+def fh1_brier_difference_superiority_test(
+    unit_effects: UnitEffects,
+    *,
+    minimum_brier_reduction: float,
+    cluster_level: ClusterLevel,
+    minimum_clusters: int,
+    maximum_candidate_failure_rate: float,
+    alpha: float,
+) -> FH1BrierDifferenceSummary:
+    """Test F-H1 without hiding the manuscript effect's negative orientation.
+
+    For Brier score, ``unit_effects`` must use the lower-is-better internal
+    primitive ``comparator - candidate``.  If ``delta`` denotes the manuscript
+    effect ``candidate - comparator`` and ``m`` the positive minimum important
+    Brier reduction, the exact hypotheses are ``H0: delta >= -m`` versus
+    ``H1: delta < -m``.  They are equivalent to the internal hypotheses
+    ``H0: -delta <= m`` versus ``H1: -delta > m``.
+    """
+
+    if (
+        isinstance(minimum_brier_reduction, bool)
+        or not math.isfinite(minimum_brier_reduction)
+        or not (0.0 <= minimum_brier_reduction < 1.0)
+    ):
+        raise ValueError("minimum_brier_reduction must be finite and lie in [0, 1)")
+    snapshot = _validated_unit_effects_snapshot(unit_effects)
+    if snapshot.metric_direction != "LOWER_IS_BETTER":
+        raise ValueError("F-H1 Brier inference requires a lower-is-better score")
+    if snapshot.identity_records.metric_definition_record != FH1_BRIER_METRIC_DEFINITION_RECORD:
+        raise ValueError("F-H1 requires the exact canonical Brier metric-definition record")
+    if snapshot.failed_score != 1.0:
+        raise ValueError("F-H1 canonical Brier inference requires failed_score exactly equal to 1")
+    for retained_scores in (
+        snapshot.environment_candidate_scores,
+        snapshot.environment_comparator_scores,
+    ):
+        if np.any((retained_scores < 0.0) | (retained_scores > 1.0)):
+            raise ValueError("all retained F-H1 Brier scores must lie in [0, 1]")
+    internal = clustered_superiority_test(
+        snapshot,
+        minimum_effect=minimum_brier_reduction,
+        cluster_level=cluster_level,
+        minimum_clusters=minimum_clusters,
+        maximum_candidate_failure_rate=maximum_candidate_failure_rate,
+        alpha=alpha,
+    )
+    manuscript_estimate = -internal.estimate
+    manuscript_upper_bound = -internal.lower_confidence_bound
+    manuscript_boundary = -internal.minimum_effect
+    benefit = bool(
+        internal.superior
+        and manuscript_upper_bound < manuscript_boundary
+        and manuscript_estimate == -internal.estimate
+    )
+    return FH1BrierDifferenceSummary(
+        manuscript_candidate_minus_comparator_estimate=manuscript_estimate,
+        internal_comparator_minus_candidate_estimate=internal.estimate,
+        manuscript_negative_minimum_important_effect=manuscript_boundary,
+        internal_positive_minimum_important_effect=internal.minimum_effect,
+        manuscript_upper_confidence_bound=manuscript_upper_bound,
+        internal_lower_confidence_bound=internal.lower_confidence_bound,
+        one_sided_p_value=internal.p_value,
+        alpha=internal.alpha,
+        benefit_established=benefit,
+        internal_summary=internal,
+    )
+
+
+def fh2_equal_parent_cluster_relative_crps_diagnostic(
+    candidate_parent_cluster_crps: ArrayLike,
+    comparator_parent_cluster_crps: ArrayLike,
+    *,
+    candidate_success: ArrayLike,
+    comparator_success: ArrayLike,
+    failed_score: float,
+    parent_event_cluster_ids: Sequence[str],
+    inference_cluster_ids: Sequence[str],
+    minimum_relative_improvement: float,
+    minimum_comparator_mean_crps_for_ratio: float,
+    minimum_inference_clusters: int,
+    alpha: float,
+) -> FH2RelativeCRPSDiagnosticSummary:
+    """Estimate F-H2 as one minus the ratio of equal-cluster mean CRPS.
+
+    Inputs contain exactly one already-collapsed score per parent event cluster.
+    Duplicate parent identifiers are rejected, preventing interval rows from being
+    passed to this scientific-unit estimator.  Failures receive the same frozen
+    worst score before the two equal-weight means are computed.  The returned
+    CR1/delta-method t bound is diagnostic only; it cannot substitute for the
+    unresolved confirmatory finite-cluster method.
+    """
+
+    candidate = _one_dimensional_array(
+        "candidate_parent_cluster_crps", candidate_parent_cluster_crps
+    )
+    comparator = _one_dimensional_array(
+        "comparator_parent_cluster_crps", comparator_parent_cluster_crps
+    )
+    if comparator.shape != candidate.shape:
+        raise ValueError("candidate and comparator parent-cluster CRPS must align")
+    candidate_ok = _boolean_array("candidate_success", candidate_success, candidate.shape)
+    comparator_ok = _boolean_array("comparator_success", comparator_success, candidate.shape)
+    parent_ids = _identifier_tuple(
+        "parent_event_cluster_ids", parent_event_cluster_ids, int(candidate.size)
+    )
+    if len(set(parent_ids)) != len(parent_ids):
+        raise ValueError("F-H2 requires exactly one collapsed row per parent event cluster")
+    outer_ids = _identifier_tuple(
+        "inference_cluster_ids", inference_cluster_ids, int(candidate.size)
+    )
+    if isinstance(minimum_inference_clusters, bool) or not isinstance(
+        minimum_inference_clusters, int
+    ):
+        raise TypeError("minimum_inference_clusters must be an integer")
+    if minimum_inference_clusters < 2:
+        raise ValueError("minimum_inference_clusters must be at least two")
+    unique_outer = tuple(sorted(set(outer_ids)))
+    if len(unique_outer) < minimum_inference_clusters:
+        raise ValueError(
+            f"only {len(unique_outer)} inference clusters are available; "
+            f"the pre-specified minimum is {minimum_inference_clusters}"
+        )
+    if not math.isfinite(failed_score) or failed_score < 0.0:
+        raise ValueError("failed_score must be finite and non-negative on the CRPS scale")
+    if not np.all(np.isfinite(candidate[candidate_ok])) or np.any(candidate[candidate_ok] < 0.0):
+        raise ValueError("successful candidate CRPS values must be finite and non-negative")
+    if not np.all(np.isfinite(comparator[comparator_ok])) or np.any(
+        comparator[comparator_ok] < 0.0
+    ):
+        raise ValueError("successful comparator CRPS values must be finite and non-negative")
+    if np.any(candidate[candidate_ok] > failed_score) or np.any(
+        comparator[comparator_ok] > failed_score
+    ):
+        raise ValueError("failed_score must be no better than every successful CRPS value")
+    if not math.isfinite(minimum_relative_improvement) or not (
+        0.0 <= minimum_relative_improvement < 1.0
+    ):
+        raise ValueError("minimum_relative_improvement must be finite and lie in [0, 1)")
+    if (
+        not math.isfinite(minimum_comparator_mean_crps_for_ratio)
+        or minimum_comparator_mean_crps_for_ratio <= 0.0
+    ):
+        raise ValueError(
+            "minimum_comparator_mean_crps_for_ratio must be finite and strictly positive"
+        )
+    if not 0.0 < alpha < 0.5:
+        raise ValueError("alpha must lie strictly between zero and one half")
+
+    penalized_candidate = np.where(candidate_ok, candidate, failed_score)
+    penalized_comparator = np.where(comparator_ok, comparator, failed_score)
+    n_clusters = int(candidate.size)
+    try:
+        candidate_mean = math.fsum(float(value) for value in penalized_candidate) / n_clusters
+        comparator_mean = math.fsum(float(value) for value in penalized_comparator) / n_clusters
+    except OverflowError as exc:
+        raise FloatingPointError("F-H2 parent-cluster CRPS mean overflowed") from exc
+    if not math.isfinite(candidate_mean) or not math.isfinite(comparator_mean):
+        raise FloatingPointError("F-H2 parent-cluster CRPS mean is non-finite")
+    if comparator_mean <= 0.0:
+        raise ValueError(
+            "mean comparator CRPS must be strictly positive; a non-positive denominator "
+            "cannot support an F-H2 relative-improvement claim"
+        )
+    if comparator_mean <= minimum_comparator_mean_crps_for_ratio:
+        raise ValueError(
+            "mean comparator CRPS does not exceed the pre-specified denominator-separation "
+            "threshold required for the draft delta diagnostic"
+        )
+
+    relative_improvement = 1.0 - candidate_mean / comparator_mean
+    gradient_candidate = -1.0 / comparator_mean
+    gradient_comparator = candidate_mean / (comparator_mean**2)
+    with np.errstate(over="ignore", invalid="ignore"):
+        unit_influence = gradient_candidate * (penalized_candidate - candidate_mean) + (
+            gradient_comparator * (penalized_comparator - comparator_mean)
+        )
+    if not math.isfinite(relative_improvement) or not np.all(np.isfinite(unit_influence)):
+        raise FloatingPointError("F-H2 ratio estimate or delta influence is non-finite")
+    cluster_sums = []
+    for cluster_id in unique_outer:
+        try:
+            cluster_sum = math.fsum(
+                float(value)
+                for value, observed_id in zip(unit_influence, outer_ids, strict=True)
+                if observed_id == cluster_id
+            )
+        except OverflowError as exc:
+            raise FloatingPointError("F-H2 cluster influence sum overflowed") from exc
+        if not math.isfinite(cluster_sum):
+            raise FloatingPointError("F-H2 cluster influence sum is non-finite")
+        cluster_sums.append(cluster_sum)
+    outer_count = len(unique_outer)
+    try:
+        variance = (
+            outer_count
+            / (outer_count - 1)
+            * math.fsum(value * value for value in cluster_sums)
+            / (n_clusters**2)
+        )
+    except OverflowError as exc:
+        raise FloatingPointError("F-H2 diagnostic variance overflowed") from exc
+    if not math.isfinite(variance) or variance < 0.0:
+        raise FloatingPointError("F-H2 diagnostic variance is invalid")
+    standard_error = math.sqrt(variance)
+    degrees_of_freedom = outer_count - 1
+    if standard_error == 0.0:
+        p_value = 0.0 if relative_improvement > minimum_relative_improvement else 1.0
+    else:
+        statistic = (relative_improvement - minimum_relative_improvement) / standard_error
+        if not math.isfinite(statistic):
+            raise FloatingPointError("F-H2 diagnostic test statistic is non-finite")
+        p_value = float(stats.t.sf(statistic, df=degrees_of_freedom))
+    critical = float(stats.t.ppf(1.0 - alpha, df=degrees_of_freedom))
+    lower_bound = relative_improvement - critical * standard_error
+    if not math.isfinite(critical) or not math.isfinite(lower_bound):
+        raise FloatingPointError("F-H2 diagnostic confidence bound is non-finite")
+    diagnostic_pass = bool(p_value < alpha and lower_bound > minimum_relative_improvement)
+    return FH2RelativeCRPSDiagnosticSummary(
+        mean_candidate_crps=candidate_mean,
+        mean_comparator_crps=comparator_mean,
+        relative_crps_improvement=relative_improvement,
+        standard_error=standard_error,
+        lower_confidence_bound=lower_bound,
+        minimum_relative_improvement=float(minimum_relative_improvement),
+        one_sided_p_value=p_value,
+        alpha=float(alpha),
+        diagnostic_margin_pass=diagnostic_pass,
+        n_parent_event_clusters=n_clusters,
+        n_inference_clusters=outer_count,
+        degrees_of_freedom=degrees_of_freedom,
+        failed_score=float(failed_score),
+        minimum_comparator_mean_crps_for_ratio=float(minimum_comparator_mean_crps_for_ratio),
+        candidate_failure_rate=float(np.count_nonzero(~candidate_ok) / n_clusters),
+        comparator_failure_rate=float(np.count_nonzero(~comparator_ok) / n_clusters),
+    )
+
+
+def _fh3_hard_event_counts(name: str, values: Mapping[str, int]) -> dict[str, int]:
+    if not isinstance(values, Mapping) or set(values) != FH3_HARD_SAFETY_ENDPOINTS:
+        raise ValueError(f"{name} must contain exactly the five F-H3 hard-safety endpoints")
+    counts = dict(values)
+    if any(
+        isinstance(value, bool) or not isinstance(value, int) or value < 0
+        for value in counts.values()
+    ):
+        raise ValueError(f"{name} values must be non-negative integer event counts")
+    return counts
+
+
+def fh3_raw_input_structural_conjunction(
+    *,
+    itt_benefit_pass: bool,
+    all_soft_harm_noninferiority_pass: bool,
+    stress_suite_hard_event_counts: Mapping[str, int],
+    target_operational_hard_event_counts: Mapping[str, int],
+    target_operational_one_sided_risk_upper_bound: float,
+    maximum_acceptable_operational_risk: float,
+    operational_exposure_count: int,
+    maximum_acceptable_operational_risk_frozen_by_independent_roles: bool,
+    operational_exposure_definition_frozen: bool,
+    operational_dependence_and_confidence_method_frozen: bool,
+) -> FH3RawInputConjunctiveSummary:
+    """Check an unbound, non-authorizing F-H3 input conjunction.
+
+    This pure function does not bind or verify upstream evidence, frozen analysis
+    records, safety review, or scientific authorization.  A zero-violation stress
+    suite is only a deterministic coverage check.  It does
+    not estimate target-operational event probability.  In the target operational
+    distribution, even zero observed events require a cluster-aware one-sided risk
+    upper bound no larger than a prospectively frozen ``p_max``.  Any observed hard
+    violation fails F-H3 and cannot be offset by benefit or soft-harm performance.
+    """
+
+    for name, value in (
+        ("itt_benefit_pass", itt_benefit_pass),
+        ("all_soft_harm_noninferiority_pass", all_soft_harm_noninferiority_pass),
+        (
+            "maximum_acceptable_operational_risk_frozen_by_independent_roles",
+            maximum_acceptable_operational_risk_frozen_by_independent_roles,
+        ),
+        ("operational_exposure_definition_frozen", operational_exposure_definition_frozen),
+        (
+            "operational_dependence_and_confidence_method_frozen",
+            operational_dependence_and_confidence_method_frozen,
+        ),
+    ):
+        if type(value) is not bool:
+            raise TypeError(f"{name} must be boolean")
+    stress_counts = _fh3_hard_event_counts(
+        "stress_suite_hard_event_counts", stress_suite_hard_event_counts
+    )
+    operational_counts = _fh3_hard_event_counts(
+        "target_operational_hard_event_counts", target_operational_hard_event_counts
+    )
+    if (
+        isinstance(target_operational_one_sided_risk_upper_bound, bool)
+        or not math.isfinite(target_operational_one_sided_risk_upper_bound)
+        or not 0.0 <= target_operational_one_sided_risk_upper_bound <= 1.0
+    ):
+        raise ValueError("target operational one-sided risk upper bound must lie in [0, 1]")
+    if (
+        isinstance(maximum_acceptable_operational_risk, bool)
+        or not math.isfinite(maximum_acceptable_operational_risk)
+        or not 0.0 <= maximum_acceptable_operational_risk < 1.0
+    ):
+        raise ValueError("maximum acceptable operational risk must lie in [0, 1)")
+    if (
+        isinstance(operational_exposure_count, bool)
+        or not isinstance(operational_exposure_count, int)
+        or operational_exposure_count < 1
+    ):
+        raise ValueError("operational_exposure_count must be a positive integer")
+    if any(value > operational_exposure_count for value in operational_counts.values()):
+        raise ValueError(
+            "each target-operational hard-event count must not exceed the bound exposure count"
+        )
+
+    stress_zero = not any(stress_counts.values())
+    operational_zero = not any(operational_counts.values())
+    risk_inputs_frozen = bool(
+        maximum_acceptable_operational_risk_frozen_by_independent_roles
+        and operational_exposure_definition_frozen
+        and operational_dependence_and_confidence_method_frozen
+    )
+    risk_bound_pass = bool(
+        risk_inputs_frozen
+        and target_operational_one_sided_risk_upper_bound <= maximum_acceptable_operational_risk
+    )
+    hard_safety_pass = bool(stress_zero and operational_zero and risk_bound_pass)
+    conjunctive_pass = bool(
+        itt_benefit_pass and all_soft_harm_noninferiority_pass and hard_safety_pass
+    )
+    return FH3RawInputConjunctiveSummary(
+        itt_benefit_pass=itt_benefit_pass,
+        all_soft_harm_noninferiority_pass=all_soft_harm_noninferiority_pass,
+        stress_suite_zero_hard_violations=stress_zero,
+        target_operational_zero_hard_violations=operational_zero,
+        target_operational_one_sided_risk_upper_bound=float(
+            target_operational_one_sided_risk_upper_bound
+        ),
+        frozen_maximum_acceptable_operational_risk=float(maximum_acceptable_operational_risk),
+        operational_risk_upper_bound_pass=risk_bound_pass,
+        operational_exposure_count=operational_exposure_count,
+        operational_risk_inputs_frozen=risk_inputs_frozen,
+        hard_safety_conjunction_pass=hard_safety_pass,
+        raw_input_structural_conjunction_pass=conjunctive_pass,
     )
 
 

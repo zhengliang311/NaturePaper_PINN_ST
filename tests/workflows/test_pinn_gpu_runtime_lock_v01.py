@@ -162,10 +162,16 @@ def _observation(role: str, lock: dict[str, Any]) -> dict[str, Any]:
 
 def test_exact_historical_draft_passes_only_against_immutable_bound_project_bytes() -> None:
     lock, raw = _lock()
+    current_pyproject_raw = (ROOT / "pyproject.toml").read_bytes()
     assert verifier.sha256_bytes(raw) == verifier.EXPECTED_LOCK_SHA256
     assert (
         verifier.sha256_bytes(HISTORICAL_PYPROJECT_PATH.read_bytes())
         == verifier.EXPECTED_HISTORICAL_PYPROJECT_SHA256
+    )
+    assert len(current_pyproject_raw) == verifier.EXPECTED_CURRENT_PYPROJECT_BYTE_COUNT
+    assert (
+        verifier.sha256_bytes(current_pyproject_raw)
+        == verifier.EXPECTED_CURRENT_PYPROJECT_SHA256
     )
     assert lock["status"] == "DRAFT_NOT_PROVISIONED"
     assert lock["formal_eligible"] is False
@@ -245,6 +251,48 @@ def test_supersession_record_is_canonical_and_fails_closed_on_tampering() -> Non
         "successor_candidate_formally_admitted": False,
     }
     assert record["reason_codes"] == verifier.SUPERSESSION_REASON_CODES
+    assert record["prior_supersession_record"] == {
+        "byte_count": verifier.EXPECTED_PRIOR_SUPERSESSION_BYTE_COUNT,
+        "raw_sha256": verifier.EXPECTED_PRIOR_SUPERSESSION_SHA256,
+        "record_id": "pinn-gpu-runtime-v0.1-supersession-2026-08-29",
+        "schema_version": "PINN_GPU_RUNTIME_LOCK_SUPERSESSION-v0.1",
+        "source_git_blob": "ea4a7ce281dade49bf3e5485ecbe566052d4b358",
+        "source_git_commit": "aeb28bf50ef9442f23ef61bc23b295fc2d3cc88b",
+    }
+    assert record["prior_current_project_transition"] == {
+        "change_type": "MOVED_RUAMEL_YAML_FROM_DEV_EXTRA_TO_BASE_RUNTIME_DEPENDENCIES",
+        "changed_dependency": "ruamel.yaml>=0.18.16,<0.19",
+        "current_pyproject_raw_sha256": verifier.EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256,
+        "current_pyproject_relative_path": "pyproject.toml",
+        "current_pyproject_size_bytes": verifier.EXPECTED_PRIOR_CURRENT_PYPROJECT_BYTE_COUNT,
+    }
+    assert record["current_project_transition"] == {
+        "change_type": (
+            "ADDED_CRYPTOGRAPHY_BASE_RUNTIME_DEPENDENCY_AND_UPDATED_PROJECT_DESCRIPTION"
+        ),
+        "changed_dependency": "cryptography>=46.0,<47",
+        "current_pyproject_raw_sha256": verifier.EXPECTED_CURRENT_PYPROJECT_SHA256,
+        "current_pyproject_relative_path": "pyproject.toml",
+        "current_pyproject_size_bytes": verifier.EXPECTED_CURRENT_PYPROJECT_BYTE_COUNT,
+        "prior_current_pyproject_raw_sha256": (
+            verifier.EXPECTED_PRIOR_CURRENT_PYPROJECT_SHA256
+        ),
+        "prior_current_pyproject_size_bytes": (
+            verifier.EXPECTED_PRIOR_CURRENT_PYPROJECT_BYTE_COUNT
+        ),
+    }
+    assert record["successor_candidate"] == {
+        "artifact_count": verifier.EXPECTED_SUCCESSOR_ARTIFACT_COUNT,
+        "byte_count": verifier.EXPECTED_SUCCESSOR_BYTE_COUNT,
+        "distribution_count": verifier.EXPECTED_SUCCESSOR_DISTRIBUTION_COUNT,
+        "formal_eligible": False,
+        "lock_id": verifier.EXPECTED_SUCCESSOR_LOCK_ID,
+        "raw_sha256": verifier.EXPECTED_SUCCESSOR_SHA256,
+        "relative_path": verifier.SUCCESSOR_RELATIVE_PATH.as_posix(),
+        "research_execution_authorized": False,
+        "schema_version": verifier.EXPECTED_SUCCESSOR_SCHEMA_VERSION,
+        "status": "DRAFT_BYTES_FROZEN_NOT_STAGED",
+    }
     with pytest.raises(verifier.PinnGpuLockError, match="supersession raw-byte SHA-256"):
         verifier.validate_supersession_bytes(raw.replace(b"ACTIVE", b"INACTV", 1))
 

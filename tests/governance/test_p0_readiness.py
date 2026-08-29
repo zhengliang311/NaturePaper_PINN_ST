@@ -11,7 +11,6 @@ import pytest
 
 import scripts.verify_p0_readiness as verifier
 
-
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -216,6 +215,11 @@ def build_ready_bundle(root: Path) -> None:
 
 def audit_as_clean_repo(root: Path, monkeypatch: pytest.MonkeyPatch) -> verifier.AuditResult:
     monkeypatch.setattr(verifier, "git_state", lambda _root: (True, True, False))
+    monkeypatch.setattr(
+        verifier,
+        "validate_p0_scientific_semantics",
+        lambda _root: {"valid": True, "errors": []},
+    )
     return verifier.audit(root)
 
 
@@ -231,6 +235,7 @@ def test_ready_bundle_passes_and_template_tbd_is_ignored(
     assert result.public_data_registry_valid is True
     assert result.pipeline_dag_valid is True
     assert result.governance_links_valid is True
+    assert result.p0_scientific_semantics_valid is True
     assert result.unresolved_placeholders == {}
     assert result.template_files_skipped == (
         "configs/governance/run_manifest_template.yaml",
@@ -238,6 +243,29 @@ def test_ready_bundle_passes_and_template_tbd_is_ignored(
     assert result.future_stage_placeholder_files_skipped == (
         "configs/governance/submission_materials_checklist.yaml",
         "data/registry/public_data_feasibility.yaml",
+    )
+
+
+def test_p0_scientific_semantic_validator_failure_blocks_readiness(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    build_ready_bundle(tmp_path)
+    monkeypatch.setattr(verifier, "git_state", lambda _root: (True, True, False))
+    monkeypatch.setattr(
+        verifier,
+        "validate_p0_scientific_semantics",
+        lambda _root: {
+            "valid": False,
+            "errors": [{"code": "FH2_WEIGHT_SCHEMA_MISMATCH"}],
+        },
+    )
+
+    result = verifier.audit(tmp_path)
+
+    assert result.ready is False
+    assert result.p0_scientific_semantics_valid is False
+    assert result.p0_scientific_semantic_error_codes == (
+        "FH2_WEIGHT_SCHEMA_MISMATCH",
     )
 
 
@@ -467,6 +495,75 @@ def test_secret_scan_ignores_explicit_placeholders_and_excluded_trees(
 
     assert result.ready is True
     assert result.sensitive_assignments == ()
+
+
+def test_secret_scan_ignores_noncredential_security_policy_metadata(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    build_ready_bundle(tmp_path)
+    policy = tmp_path / "configs" / "security-policy.json"
+    policy.parent.mkdir(parents=True, exist_ok=True)
+    policy.write_text(
+        "\n".join(
+            (
+                "{",
+                '  "private_key_access": "FORBIDDEN",',
+                '  "issuer_service_holds_private_key": true,',
+                '  "private_key_handle_path": "/etc/example/key_handle.json",',
+                '  "private_key_storage_mode": '
+                '"NONEXPORTABLE_HARDWARE_OR_ISOLATED_KEY_AGENT_HANDLE_ONLY",',
+                '  "launcher_nonexportable_private_key_handle": "0400"',
+                "}",
+            )
+        ),
+        encoding="utf-8",
+    )
+    ssh_policy = tmp_path / "scripts" / "ssh_policy.py"
+    ssh_policy.parent.mkdir(parents=True, exist_ok=True)
+    ssh_policy.write_text(
+        '    "PasswordAuthentication=no",\n'
+        '    "passwordauthentication": {"no"},\n',
+        encoding="utf-8",
+    )
+
+    result = audit_as_clean_repo(tmp_path, monkeypatch)
+
+    assert result.ready is True
+    assert result.sensitive_assignments == ()
+
+
+@pytest.mark.parametrize(
+    ("credential_key", "literal_value"),
+    [
+        ("pass" + "word", '"literal-secret-canary"'),
+        ("private_" + "key", 'SecretStr("literal-secret-canary")'),
+        ("api_" + "key", '{"value":"literal-secret-canary"}'),
+        ("Password" + "Authentication", "yes"),
+        ("pass" + "word", "0400"),
+        ("pass" + "word_mode", "ALLCAPSSECRETCANARY"),
+    ],
+)
+def test_secret_scan_policy_metadata_exemption_does_not_hide_real_literals(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    credential_key: str,
+    literal_value: str,
+) -> None:
+    build_ready_bundle(tmp_path)
+    path = tmp_path / "docs" / "credential-canary.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        f"{credential_key}={literal_value}\n",
+        encoding="utf-8",
+    )
+
+    result = audit_as_clean_repo(tmp_path, monkeypatch)
+
+    assert result.ready is False
+    assert "docs/credential-canary.txt:SECRET_ASSIGNMENT" in (
+        result.sensitive_assignments
+    )
+    assert "literal-secret-canary" not in "\n".join(result.sensitive_assignments)
 
 
 @pytest.mark.parametrize(

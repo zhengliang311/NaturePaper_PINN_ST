@@ -23,7 +23,7 @@ RECEIPT_FILENAME = "posix_smoke_receipt.canonical.json"
 MAX_SOURCE_BYTES = 1024 * 1024
 PINNED_SOURCES = {
     "inspect_portable_artifact_archives_v01.py": (
-        "aed3e1efc2644d341d3751a60194b8cde7c522a44af355c88228edf8f7ebbd05"
+        "1cdb30b58be5054cce891dbf0f11f442074202b4a43a4a52f0764da821a1f6c7"
     ),
     "stage_locked_artifact_bundle_v01.py": (
         "639eba0bea5b6771b014e278a6b0c18935f5ba612f51e204f3fe61309dc34e8d"

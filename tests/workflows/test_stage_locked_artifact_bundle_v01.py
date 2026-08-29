@@ -107,7 +107,7 @@ def test_manifest_validation_and_exact_policy() -> None:
     [
         "http://files.pythonhosted.org/artifact.whl",
         "https://evil.example/artifact.whl",
-        "https://user:password@files.pythonhosted.org/artifact.whl",
+        "https://user:dummy_password@files.pythonhosted.org/artifact.whl",
         "https://files.pythonhosted.org/artifact.whl?token=secret",
         "https://files.pythonhosted.org/artifact.whl#sha256=" + "1" * 64,
     ],

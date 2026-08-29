@@ -1,9 +1,14 @@
 """Evaluation primitives that require a separately frozen statistical protocol."""
 
 from .paired_inference import (
+    FH1_BRIER_METRIC_DEFINITION_RECORD,
+    FH3_HARD_SAFETY_ENDPOINTS,
     ClusterMeanSummary,
     EnvironmentReliability,
     EquivalenceSummary,
+    FH1BrierDifferenceSummary,
+    FH2RelativeCRPSDiagnosticSummary,
+    FH3RawInputConjunctiveSummary,
     InferenceIdentityRecords,
     PairedEffects,
     SuperioritySummary,
@@ -13,6 +18,9 @@ from .paired_inference import (
     clustered_superiority_test,
     collapse_algorithmic_repeats,
     direction_normalized_paired_effects,
+    fh1_brier_difference_superiority_test,
+    fh2_equal_parent_cluster_relative_crps_diagnostic,
+    fh3_raw_input_structural_conjunction,
     holm_adjust,
     paired_environment_interaction,
 )
@@ -22,6 +30,11 @@ __all__ = [
     "ClusterMeanSummary",
     "EnvironmentReliability",
     "EquivalenceSummary",
+    "FH1BrierDifferenceSummary",
+    "FH2RelativeCRPSDiagnosticSummary",
+    "FH3RawInputConjunctiveSummary",
+    "FH1_BRIER_METRIC_DEFINITION_RECORD",
+    "FH3_HARD_SAFETY_ENDPOINTS",
     "InferenceIdentityRecords",
     "PairedEffects",
     "ScoreSummary",
@@ -34,6 +47,9 @@ __all__ = [
     "collapse_algorithmic_repeats",
     "direction_normalized_paired_effects",
     "ensemble_crps",
+    "fh1_brier_difference_superiority_test",
+    "fh2_equal_parent_cluster_relative_crps_diagnostic",
+    "fh3_raw_input_structural_conjunction",
     "holm_adjust",
     "paired_environment_interaction",
 ]

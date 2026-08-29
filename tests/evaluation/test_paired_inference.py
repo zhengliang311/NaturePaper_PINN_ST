@@ -22,6 +22,13 @@ from cascade_pinn.evaluation import (
     holm_adjust,
     paired_environment_interaction,
 )
+from cascade_pinn.evaluation.paired_inference import (
+    FH1_BRIER_METRIC_DEFINITION_RECORD,
+    FH3_HARD_SAFETY_ENDPOINTS,
+    fh1_brier_difference_superiority_test,
+    fh2_equal_parent_cluster_relative_crps_diagnostic,
+    fh3_raw_input_structural_conjunction,
+)
 
 
 def _scientific_design_record(
@@ -173,6 +180,24 @@ def _interaction_effects(values: list[float]) -> UnitEffects:
     reference = _unit_effects([0.0] * len(values))
     target = _unit_effects(values, compute_environment_record=TARGET_ENVIRONMENT_RECORD)
     return paired_environment_interaction(reference, target)
+
+
+def _brier_unit_effects(values: list[float]) -> UnitEffects:
+    base = _unit_effects(values)
+    repeat_effects = base.environment_method_repeat_effects
+    candidate_scores = np.zeros_like(repeat_effects)
+    comparator_scores = np.array(repeat_effects, copy=True)
+    return replace(
+        base,
+        environment_candidate_scores=candidate_scores,
+        environment_comparator_scores=comparator_scores,
+        identity_records=InferenceIdentityRecords(
+            scientific_design_record=base.identity_records.scientific_design_record,
+            method_pair_record=base.identity_records.method_pair_record,
+            metric_definition_record=FH1_BRIER_METRIC_DEFINITION_RECORD,
+        ),
+        failed_score=1.0,
+    )
 
 
 def _paired_effects(values: list[float]) -> PairedEffects:
@@ -1006,6 +1031,334 @@ def test_holm_adjustment_is_monotone_and_preserves_input_order() -> None:
     assert np.allclose(holm_adjust([0.01, 0.01, 0.50]), np.array([0.03, 0.03, 0.50]))
     with pytest.raises(ValueError, match="finite"):
         holm_adjust([0.1, np.nan])
+
+
+def test_fh1_brier_wrapper_preserves_the_explicit_manuscript_sign_and_boundary() -> None:
+    result = fh1_brier_difference_superiority_test(
+        _brier_unit_effects([0.30] * 8),
+        minimum_brier_reduction=0.20,
+        cluster_level="PARENT_CLUSTER",
+        minimum_clusters=8,
+        maximum_candidate_failure_rate=0.10,
+        alpha=0.025,
+    )
+
+    assert result.manuscript_candidate_minus_comparator_estimate == -0.30
+    assert result.internal_comparator_minus_candidate_estimate == 0.30
+    assert result.manuscript_negative_minimum_important_effect == -0.20
+    assert result.manuscript_upper_confidence_bound == -result.internal_lower_confidence_bound
+    assert result.benefit_established is True
+    assert result.internal_summary.superior is True
+
+    boundary = fh1_brier_difference_superiority_test(
+        _brier_unit_effects([0.20] * 8),
+        minimum_brier_reduction=0.20,
+        cluster_level="PARENT_CLUSTER",
+        minimum_clusters=8,
+        maximum_candidate_failure_rate=0.10,
+        alpha=0.025,
+    )
+    assert boundary.manuscript_upper_confidence_bound == -0.20
+    assert boundary.benefit_established is False
+
+    lower_effects = _unit_effects([0.30] * 8)
+    higher_effects = replace(
+        lower_effects,
+        environment_candidate_scores=-lower_effects.environment_candidate_scores,
+        environment_comparator_scores=-lower_effects.environment_comparator_scores,
+        metric_direction="HIGHER_IS_BETTER",
+    )
+    with pytest.raises(ValueError, match="lower-is-better"):
+        fh1_brier_difference_superiority_test(
+            higher_effects,
+            minimum_brier_reduction=0.20,
+            cluster_level="PARENT_CLUSTER",
+            minimum_clusters=8,
+            maximum_candidate_failure_rate=0.10,
+            alpha=0.025,
+        )
+
+    with pytest.raises(ValueError, match="canonical Brier metric-definition"):
+        fh1_brier_difference_superiority_test(
+            _unit_effects([0.30] * 8),
+            minimum_brier_reduction=0.20,
+            cluster_level="PARENT_CLUSTER",
+            minimum_clusters=8,
+            maximum_candidate_failure_rate=0.10,
+            alpha=0.025,
+        )
+
+    valid_brier = _brier_unit_effects([0.30] * 8)
+    negative_scores = replace(
+        valid_brier,
+        environment_candidate_scores=-valid_brier.environment_method_repeat_effects,
+        environment_comparator_scores=np.zeros_like(valid_brier.environment_method_repeat_effects),
+    )
+    with pytest.raises(ValueError, match=r"Brier scores must lie in \[0, 1\]"):
+        fh1_brier_difference_superiority_test(
+            negative_scores,
+            minimum_brier_reduction=0.20,
+            cluster_level="PARENT_CLUSTER",
+            minimum_clusters=8,
+            maximum_candidate_failure_rate=0.10,
+            alpha=0.025,
+        )
+
+    with pytest.raises(ValueError, match="failed_score exactly equal to 1"):
+        fh1_brier_difference_superiority_test(
+            replace(valid_brier, failed_score=2.0),
+            minimum_brier_reduction=0.20,
+            cluster_level="PARENT_CLUSTER",
+            minimum_clusters=8,
+            maximum_candidate_failure_rate=0.10,
+            alpha=0.025,
+        )
+
+    with pytest.raises(ValueError, match=r"\[0, 1\)"):
+        fh1_brier_difference_superiority_test(
+            valid_brier,
+            minimum_brier_reduction=1.0,
+            cluster_level="PARENT_CLUSTER",
+            minimum_clusters=8,
+            maximum_candidate_failure_rate=0.10,
+            alpha=0.025,
+        )
+
+
+def test_fh2_uses_equal_parent_cluster_ratio_not_a_mean_score_difference() -> None:
+    candidate = np.asarray([1.0, 3.0, 5.0, 7.0])
+    comparator = np.asarray([2.0, 4.0, 6.0, 8.0])
+    result = fh2_equal_parent_cluster_relative_crps_diagnostic(
+        candidate,
+        comparator,
+        candidate_success=np.ones(4, dtype=np.bool_),
+        comparator_success=np.ones(4, dtype=np.bool_),
+        failed_score=10.0,
+        parent_event_cluster_ids=("event_1", "event_2", "event_3", "event_4"),
+        inference_cluster_ids=("city_1", "city_1", "city_2", "city_2"),
+        minimum_relative_improvement=0.10,
+        minimum_comparator_mean_crps_for_ratio=0.10,
+        minimum_inference_clusters=2,
+        alpha=0.025,
+    )
+
+    assert result.mean_candidate_crps == 4.0
+    assert result.mean_comparator_crps == 5.0
+    assert result.relative_crps_improvement == pytest.approx(0.20)
+    assert result.relative_crps_improvement != float(np.mean(comparator - candidate))
+    assert result.estimator == "one_minus_mean_candidate_crps_over_mean_comparator_crps"
+    assert result.n_parent_event_clusters == 4
+    assert result.n_inference_clusters == 2
+    assert result.confirmatory_inference_authorized is False
+    assert result.establishes_scientific_evidence_by_itself is False
+    assert result.verifies_upstream_collapse_or_evidence_bindings is False
+    assert result.input_scope == "unverified_upstream_collapsed_parent_cluster_score_arrays"
+
+
+def test_fh2_failure_scoring_denominator_and_cluster_boundaries_fail_closed() -> None:
+    failed = fh2_equal_parent_cluster_relative_crps_diagnostic(
+        [np.nan, 1.0],
+        [2.0, 2.0],
+        candidate_success=np.asarray([False, True]),
+        comparator_success=np.asarray([True, True]),
+        failed_score=10.0,
+        parent_event_cluster_ids=("event_1", "event_2"),
+        inference_cluster_ids=("city_1", "city_2"),
+        minimum_relative_improvement=0.0,
+        minimum_comparator_mean_crps_for_ratio=0.10,
+        minimum_inference_clusters=2,
+        alpha=0.025,
+    )
+    assert failed.mean_candidate_crps == 5.5
+    assert failed.candidate_failure_rate == 0.5
+    assert failed.relative_crps_improvement < 0.0
+
+    common = {
+        "candidate_success": np.asarray([True, True]),
+        "comparator_success": np.asarray([True, True]),
+        "failed_score": 10.0,
+        "minimum_relative_improvement": 0.0,
+        "minimum_comparator_mean_crps_for_ratio": 0.10,
+        "minimum_inference_clusters": 2,
+        "alpha": 0.025,
+    }
+    with pytest.raises(ValueError, match="strictly positive"):
+        fh2_equal_parent_cluster_relative_crps_diagnostic(
+            [0.0, 0.0],
+            [0.0, 0.0],
+            parent_event_cluster_ids=("event_1", "event_2"),
+            inference_cluster_ids=("city_1", "city_2"),
+            **common,
+        )
+    with pytest.raises(ValueError, match="exactly one collapsed row"):
+        fh2_equal_parent_cluster_relative_crps_diagnostic(
+            [1.0, 1.0],
+            [2.0, 2.0],
+            parent_event_cluster_ids=("event_1", "event_1"),
+            inference_cluster_ids=("city_1", "city_2"),
+            **common,
+        )
+    with pytest.raises(ValueError, match="only 1 inference clusters"):
+        fh2_equal_parent_cluster_relative_crps_diagnostic(
+            [1.0, 1.0],
+            [2.0, 2.0],
+            parent_event_cluster_ids=("event_1", "event_2"),
+            inference_cluster_ids=("city_1", "city_1"),
+            **common,
+        )
+    impossible_margin = dict(common)
+    impossible_margin["minimum_relative_improvement"] = 1.0
+    with pytest.raises(ValueError, match=r"\[0, 1\)"):
+        fh2_equal_parent_cluster_relative_crps_diagnostic(
+            [1.0, 1.0],
+            [2.0, 2.0],
+            parent_event_cluster_ids=("event_1", "event_2"),
+            inference_cluster_ids=("city_1", "city_2"),
+            **impossible_margin,
+        )
+
+
+def _zero_fh3_hard_events() -> dict[str, int]:
+    assert FH3_HARD_SAFETY_ENDPOINTS == {
+        "phase_conflict_violation",
+        "minimum_green_rule_violation",
+        "yellow_clearance_rule_violation",
+        "all_red_clearance_rule_violation",
+        "emergency_access_hard_violation",
+    }
+    return {name: 0 for name in FH3_HARD_SAFETY_ENDPOINTS}
+
+
+def test_fh3_requires_the_full_noncompensable_conjunction_and_operational_ucb() -> None:
+    result = fh3_raw_input_structural_conjunction(
+        itt_benefit_pass=True,
+        all_soft_harm_noninferiority_pass=True,
+        stress_suite_hard_event_counts=_zero_fh3_hard_events(),
+        target_operational_hard_event_counts=_zero_fh3_hard_events(),
+        target_operational_one_sided_risk_upper_bound=0.004,
+        maximum_acceptable_operational_risk=0.005,
+        operational_exposure_count=500,
+        maximum_acceptable_operational_risk_frozen_by_independent_roles=True,
+        operational_exposure_definition_frozen=True,
+        operational_dependence_and_confidence_method_frozen=True,
+    )
+    assert result.stress_suite_zero_hard_violations is True
+    assert result.stress_suite_establishes_operational_event_probability is False
+    assert result.target_operational_zero_hard_violations is True
+    assert result.operational_risk_upper_bound_pass is True
+    assert result.raw_input_structural_conjunction_pass is True
+    assert result.establishes_scientific_evidence_by_itself is False
+    assert result.confirmatory_authorized is False
+    assert result.verifies_upstream_evidence_or_freeze_bindings is False
+
+    operational_violation = _zero_fh3_hard_events()
+    operational_violation["phase_conflict_violation"] = 1
+    vetoed = fh3_raw_input_structural_conjunction(
+        itt_benefit_pass=True,
+        all_soft_harm_noninferiority_pass=True,
+        stress_suite_hard_event_counts=_zero_fh3_hard_events(),
+        target_operational_hard_event_counts=operational_violation,
+        target_operational_one_sided_risk_upper_bound=0.001,
+        maximum_acceptable_operational_risk=0.005,
+        operational_exposure_count=500,
+        maximum_acceptable_operational_risk_frozen_by_independent_roles=True,
+        operational_exposure_definition_frozen=True,
+        operational_dependence_and_confidence_method_frozen=True,
+    )
+    assert vetoed.operational_risk_upper_bound_pass is True
+    assert vetoed.hard_safety_conjunction_pass is False
+    assert vetoed.raw_input_structural_conjunction_pass is False
+
+
+@pytest.mark.parametrize(
+    ("overrides", "failed_component"),
+    [
+        ({"itt_benefit_pass": False}, "itt"),
+        ({"all_soft_harm_noninferiority_pass": False}, "soft_harm"),
+        ({"target_operational_one_sided_risk_upper_bound": 0.006}, "risk_bound"),
+        (
+            {"maximum_acceptable_operational_risk_frozen_by_independent_roles": False},
+            "p_max_freeze",
+        ),
+        ({"operational_exposure_definition_frozen": False}, "exposure_freeze"),
+        (
+            {"operational_dependence_and_confidence_method_frozen": False},
+            "method_freeze",
+        ),
+    ],
+)
+def test_fh3_each_conjunct_fails_independently(
+    overrides: dict[str, object], failed_component: str
+) -> None:
+    arguments: dict[str, object] = {
+        "itt_benefit_pass": True,
+        "all_soft_harm_noninferiority_pass": True,
+        "stress_suite_hard_event_counts": _zero_fh3_hard_events(),
+        "target_operational_hard_event_counts": _zero_fh3_hard_events(),
+        "target_operational_one_sided_risk_upper_bound": 0.004,
+        "maximum_acceptable_operational_risk": 0.005,
+        "operational_exposure_count": 500,
+        "maximum_acceptable_operational_risk_frozen_by_independent_roles": True,
+        "operational_exposure_definition_frozen": True,
+        "operational_dependence_and_confidence_method_frozen": True,
+    }
+    arguments.update(overrides)
+    result = fh3_raw_input_structural_conjunction(**arguments)  # type: ignore[arg-type]
+    assert result.raw_input_structural_conjunction_pass is False, failed_component
+
+
+def test_fh3_rejects_an_incomplete_hard_safety_endpoint_roster() -> None:
+    incomplete = _zero_fh3_hard_events()
+    incomplete.pop("emergency_access_hard_violation")
+    with pytest.raises(ValueError, match="exactly the five"):
+        fh3_raw_input_structural_conjunction(
+            itt_benefit_pass=True,
+            all_soft_harm_noninferiority_pass=True,
+            stress_suite_hard_event_counts=incomplete,
+            target_operational_hard_event_counts=_zero_fh3_hard_events(),
+            target_operational_one_sided_risk_upper_bound=0.004,
+            maximum_acceptable_operational_risk=0.005,
+            operational_exposure_count=500,
+            maximum_acceptable_operational_risk_frozen_by_independent_roles=True,
+            operational_exposure_definition_frozen=True,
+            operational_dependence_and_confidence_method_frozen=True,
+        )
+
+    excessive = _zero_fh3_hard_events()
+    excessive["phase_conflict_violation"] = 501
+    with pytest.raises(ValueError, match="must not exceed"):
+        fh3_raw_input_structural_conjunction(
+            itt_benefit_pass=True,
+            all_soft_harm_noninferiority_pass=True,
+            stress_suite_hard_event_counts=_zero_fh3_hard_events(),
+            target_operational_hard_event_counts=excessive,
+            target_operational_one_sided_risk_upper_bound=0.004,
+            maximum_acceptable_operational_risk=0.005,
+            operational_exposure_count=500,
+            maximum_acceptable_operational_risk_frozen_by_independent_roles=True,
+            operational_exposure_definition_frozen=True,
+            operational_dependence_and_confidence_method_frozen=True,
+        )
+
+    for field in (
+        "target_operational_one_sided_risk_upper_bound",
+        "maximum_acceptable_operational_risk",
+    ):
+        arguments: dict[str, object] = {
+            "itt_benefit_pass": True,
+            "all_soft_harm_noninferiority_pass": True,
+            "stress_suite_hard_event_counts": _zero_fh3_hard_events(),
+            "target_operational_hard_event_counts": _zero_fh3_hard_events(),
+            "target_operational_one_sided_risk_upper_bound": 0.004,
+            "maximum_acceptable_operational_risk": 0.005,
+            "operational_exposure_count": 500,
+            "maximum_acceptable_operational_risk_frozen_by_independent_roles": True,
+            "operational_exposure_definition_frozen": True,
+            "operational_dependence_and_confidence_method_frozen": True,
+        }
+        arguments[field] = False
+        with pytest.raises(ValueError, match=r"risk.*must lie in"):
+            fh3_raw_input_structural_conjunction(**arguments)  # type: ignore[arg-type]
 
 
 def test_decision_test_alpha_must_be_passed_explicitly() -> None:

@@ -23,16 +23,19 @@ from typing import Any
 CONTRACT_RELATIVE_PATH = Path("configs/environments/common_linux_portable_runtime_lock_v0.2.json")
 PYPROJECT_RELATIVE_PATH = Path("pyproject.toml")
 RUNTIME_IMPORT_SOURCE_RELATIVE_PATH = Path("src/cascade_pinn/sumo/run_evidence_v05.py")
-EXPECTED_CONTRACT_BYTE_COUNT = 43_465
-EXPECTED_CONTRACT_SHA256 = "d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238"
+CRYPTOGRAPHY_RUNTIME_IMPORT_SOURCE_RELATIVE_PATH = Path(
+    "src/cascade_pinn/sumo/test_only_signed_journal_v01.py"
+)
+EXPECTED_CONTRACT_BYTE_COUNT = 46_993
+EXPECTED_CONTRACT_SHA256 = "164f6ccbe231ae82a56ee37a3ae0ac1d19536b5d94ea462913aa4b6cb59f5786"
 EXPECTED_CANONICAL_OBJECT_SHA256 = (
-    "07119f6f80a1a3d666272beeb3083c6d84728d61c682ffb5a5dc36cd3c2e014e"
+    "51f9df9e0fe48020d6873cd2487ed9473a88957066b19051a594a7f1816c5826"
 )
 EXPECTED_DISTRIBUTION_RECORD_SET_SHA256 = (
-    "a0a74af1db315ffcf02b104ebc2134a1c41c7719de92dd8aa13093407ad31b97"
+    "880f78a862eb914cf0713fa95ed0ea958249febc739bda192a11e29ca58d714a"
 )
-EXPECTED_STAGE_MANIFEST_BYTE_COUNT = 16_573
-EXPECTED_STAGE_MANIFEST_SHA256 = "e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462"
+EXPECTED_STAGE_MANIFEST_BYTE_COUNT = 17_825
+EXPECTED_STAGE_MANIFEST_SHA256 = "84710197aa93a21b43f4bb3c2016889f54dcc3e39ab4448cd89f7b4597004ac4"
 MAX_CONTRACT_BYTES = 131_072
 
 SAFE_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z")
@@ -74,9 +77,10 @@ EXPECTED_TOP_LEVEL_KEYS = {
 
 EXPECTED_PROJECT_RESOLUTION_AUTHORITY = {
     "pyproject_relative_path": "pyproject.toml",
-    "pyproject_raw_byte_count": 903,
-    "pyproject_raw_sha256": "dda199ab5e5a6e9276b8543fe066fa87ddfb34eb04f0c3a12e12739034cd31ac",
+    "pyproject_raw_byte_count": 953,
+    "pyproject_raw_sha256": "78fe161af28bcbe9c7ed1cdcd4f92942e0854ef6f39ba09166585d29da87448a",
     "base_requirement_declarations": [
+        "cryptography>=46.0,<47",
         "numpy>=2.0,<3",
         "scipy>=1.13,<2",
         "pandas>=2.2,<3",
@@ -101,10 +105,23 @@ EXPECTED_PROJECT_RESOLUTION_AUTHORITY = {
         "6cae927e6093a8dcfd73f9392fa8b372acc2d53fd74278cc0862183001aadc8b"
     ),
     "required_runtime_import_statement": "from ruamel.yaml import YAML",
+    "cryptography_runtime_import_source_relative_path": (
+        "src/cascade_pinn/sumo/test_only_signed_journal_v01.py"
+    ),
+    "cryptography_runtime_import_source_raw_byte_count": 33_451,
+    "cryptography_runtime_import_source_raw_sha256": (
+        "502573610461090f020a51ec3de2e4538adbf54184292adc01dbb1722fdcbba2"
+    ),
+    "required_cryptography_import_statements": [
+        "from cryptography.exceptions import InvalidSignature",
+        "from cryptography.hazmat.primitives import serialization",
+        "from cryptography.hazmat.primitives.asymmetric.ed25519 import (",
+    ],
     "current_project_binding_verified_by_repository_cli": True,
 }
 
 EXPECTED_FROZEN_ROOT_REQUIREMENTS = [
+    "cryptography==46.0.7",
     "numpy==2.0.2",
     "scipy==1.13.1",
     "pandas==2.2.3",
@@ -122,6 +139,7 @@ EXPECTED_FROZEN_ROOT_REQUIREMENTS = [
 
 EXPECTED_DEPENDENCY_EDGES = [
     {"dependency": "annotated-types", "required_by": "pydantic"},
+    {"dependency": "cffi", "required_by": "cryptography"},
     {"dependency": "filelock", "required_by": "torch"},
     {"dependency": "fsspec", "required_by": "torch"},
     {"dependency": "jinja2", "required_by": "torch"},
@@ -144,6 +162,7 @@ EXPECTED_DEPENDENCY_EDGES = [
     {"dependency": "nvidia-cusparse-cu11", "required_by": "torch"},
     {"dependency": "nvidia-nccl-cu11", "required_by": "torch"},
     {"dependency": "nvidia-nvtx-cu11", "required_by": "torch"},
+    {"dependency": "pycparser", "required_by": "cffi"},
     {"dependency": "pydantic-core", "required_by": "pydantic"},
     {"dependency": "python-dateutil", "required_by": "pandas"},
     {"dependency": "pytz", "required_by": "pandas"},
@@ -159,6 +178,8 @@ EXPECTED_DEPENDENCY_EDGES = [
 
 EXPECTED_DISTRIBUTIONS = {
     "annotated-types": "0.8.0",
+    "cffi": "2.1.1",
+    "cryptography": "46.0.7",
     "filelock": "3.32.4",
     "fsspec": "2026.7.0",
     "jinja2": "3.1.6",
@@ -179,6 +200,7 @@ EXPECTED_DISTRIBUTIONS = {
     "nvidia-nvtx-cu11": "11.8.86",
     "pandas": "2.2.3",
     "pyarrow": "17.0.0",
+    "pycparser": "3.0",
     "pydantic": "2.10.6",
     "pydantic-core": "2.27.2",
     "python-dateutil": "2.9.0.post0",
@@ -254,7 +276,7 @@ EXPECTED_SUMO = {
 }
 
 EXPECTED_BLOCKERS = [
-    "CANONICAL_39_ARTIFACT_BUNDLE_NOT_STAGED",
+    "CANONICAL_42_ARTIFACT_BUNDLE_NOT_STAGED",
     "CPYTHON_SELECTED_ARCHIVE_HOST_ELF_LOAD_NOT_VERIFIED_ON_GPU1",
     "CPYTHON_SELECTED_ARCHIVE_HOST_ELF_LOAD_NOT_VERIFIED_ON_GPU2",
     "UV_SELECTED_ARCHIVE_HOST_ELF_LOAD_NOT_VERIFIED_ON_GPU1",
@@ -443,6 +465,20 @@ def validate_wheel_compatibility(filename: str, sha256: str) -> str:
         _require(sha256 == torch_sha256, "legacy Torch tag requires its exact frozen SHA-256")
         return "EXACT_TORCH_LEGACY_LINUX_X86_64_EXCEPTION"
 
+    cryptography_filename = (
+        "cryptography-46.0.7-cp311-abi3-"
+        "manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    )
+    cryptography_sha256 = (
+        "5ad9ef796328c5e3c4ceed237a183f5d41d21150f972455a9d926593a1dcb308"
+    )
+    if filename == cryptography_filename:
+        _require(
+            sha256 == cryptography_sha256,
+            "cryptography abi3 tag requires its exact frozen SHA-256",
+        )
+        return "EXACT_CRYPTOGRAPHY_CP311_ABI3_MANYLINUX217_EXCEPTION"
+
     platform_tags = set(platform_tag.split("."))
     allowed_intersection = platform_tags & ALLOWED_PLATFORM_TAGS
     _require(
@@ -487,7 +523,7 @@ def _validate_distribution_records(closure: Any) -> list[dict[str, Any]]:
         },
         "distribution closure",
     )
-    _require(closure["record_count"] == 36, "distribution record count declaration differs")
+    _require(closure["record_count"] == 39, "distribution record count declaration differs")
     _require(
         closure["ordering"] == "NORMALIZED_DISTRIBUTION_NAME_ASCENDING",
         "distribution ordering policy differs",
@@ -565,7 +601,7 @@ def _validate_distribution_records(closure: Any) -> list[dict[str, Any]]:
     _require(
         sha256_bytes(canonical_json_bytes(resolver["frozen_root_requirements"]))
         == resolver["canonical_root_requirement_set_sha256"]
-        == "9c54674f3427f0b3a82dfa39ada2a01f4220b6487e7c531344f3789591c0bad1",
+        == "122f254062584e5ec5d646ac36cbebd86625d55429a6b84b1c7e18a3998eca15",
         "resolver root-requirement projection differs",
     )
     command_projection = {
@@ -592,16 +628,22 @@ def _validate_distribution_records(closure: Any) -> list[dict[str, Any]]:
     _require(
         sha256_bytes(canonical_json_bytes(resolver["dependency_edges"]))
         == resolver["canonical_dependency_edge_projection_sha256"]
-        == "b877529badd7be9e4f9f4c7954581766adc85232187d4523bd7d0a9d08800abe",
+        == "7711680b2cc71e6fffb29201534ae3868bc9ca1e4fa220aba3399cbc1d13b04e",
         "resolver dependency-edge projection differs",
     )
     _require(
-        resolver["resolved_distribution_count"] == 36,
+        resolver["resolved_distribution_count"] == 39,
         "resolver distribution count differs",
     )
     _require(
         resolver["resolved_runtime_import_additions"]
-        == {"ruamel-yaml": "0.18.17", "ruamel-yaml-clib": "0.2.15"},
+        == {
+            "cffi": "2.1.1",
+            "cryptography": "46.0.7",
+            "pycparser": "3.0",
+            "ruamel-yaml": "0.18.17",
+            "ruamel-yaml-clib": "0.2.15",
+        },
         "resolver runtime-import additions differ",
     )
     _require(
@@ -614,11 +656,11 @@ def _validate_distribution_records(closure: Any) -> list[dict[str, Any]]:
     )
     _require(
         resolver["resolution_status"]
-        == "PASS_FULL_36_NAME_VERSION_METADATA_RESOLUTION_NO_WHEEL_PAYLOAD_INSTALL",
+        == "PASS_FULL_39_NAME_VERSION_METADATA_RESOLUTION_NO_WHEEL_PAYLOAD_INSTALL",
         "resolver status differs",
     )
     records = closure["records"]
-    _require(type(records) is list and len(records) == 36, "exactly 36 records are required")
+    _require(type(records) is list and len(records) == 39, "exactly 39 records are required")
 
     names: list[str] = []
     artifact_ids: list[str] = []
@@ -663,7 +705,7 @@ def _validate_distribution_records(closure: Any) -> list[dict[str, Any]]:
     _require(
         sha256_bytes(canonical_json_bytes(resolved_projection))
         == resolver["canonical_resolved_name_version_projection_sha256"]
-        == "5993052ba6cd739b2d3ac25030078d9e5435d86ac47283ca8cea2a2de77c7dae",
+        == "3bc8aa33e2c7e2a40162d1c6327a87a654f56b87c71d2ed5758e10993ec1424a",
         "resolver name/version projection differs from the frozen records",
     )
 
@@ -691,7 +733,7 @@ def _stage_artifact(record: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def build_stage_manifest(contract: Mapping[str, Any]) -> dict[str, Any]:
-    """Project one complete 39-artifact manifest without any I/O."""
+    """Project one complete 42-artifact manifest without any I/O."""
 
     publisher = contract["publisher_artifacts"]
     artifacts = [_stage_artifact(publisher["cpython"]), _stage_artifact(publisher["uv"])]
@@ -719,7 +761,7 @@ def validate_stage_manifest(manifest: Any) -> dict[str, Any]:
         "stage manifest",
     )
     _require(manifest["schema_version"] == "LOCKED_ARTIFACT_BUNDLE-v0.1", "schema differs")
-    _require(manifest["bundle_id"] == "common_linux_portable_runtime_v0.2", "bundle differs")
+    _require(manifest["bundle_id"] == "common_linux_portable_runtime_v0.2.1", "bundle differs")
     _require(
         manifest["network_policy"]
         == {
@@ -741,7 +783,7 @@ def validate_stage_manifest(manifest: Any) -> dict[str, Any]:
         "stage execution policy differs",
     )
     artifacts = manifest["artifacts"]
-    _require(type(artifacts) is list and len(artifacts) == 39, "39 artifacts are required")
+    _require(type(artifacts) is list and len(artifacts) == 42, "42 artifacts are required")
     _require(
         len(artifacts) <= MAX_STAGE_ARTIFACT_COUNT,
         "stage artifact count exceeds the bootstrap bound",
@@ -791,7 +833,7 @@ def _validate_projection(contract: Mapping[str, Any]) -> dict[str, Any]:
         == "scripts/remote/stage_locked_artifact_bundle_v01.py",
         "stage script path differs",
     )
-    _require(projection["artifact_count"] == 39, "projected artifact count differs")
+    _require(projection["artifact_count"] == 42, "projected artifact count differs")
     _require(
         projection["artifact_sources"]
         == [
@@ -984,7 +1026,7 @@ def _validate_nonexecution_boundaries(contract: Mapping[str, Any]) -> None:
     )
     _require(
         boundary["common_userspace_candidate_definition"]
-        == "SAME_LOCKED_CPYTHON_UV_36_WHEELS_SUMO_BYTES_AND_FUTURE_INSTALLED_TREE_RECEIPTS",
+        == "SAME_LOCKED_CPYTHON_UV_39_WHEELS_SUMO_BYTES_AND_FUTURE_INSTALLED_TREE_RECEIPTS",
         "common userspace definition differs",
     )
     _require(
@@ -1107,12 +1149,12 @@ def validate_contract_object(contract: Mapping[str, Any]) -> dict[str, Any]:
 
     contract = _exact_keys(contract, EXPECTED_TOP_LEVEL_KEYS, "portable runtime contract")
     _require(
-        contract["schema_version"] == "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2",
+        contract["schema_version"] == "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2.1",
         "contract schema differs",
     )
     _require(
         contract["lock_id"]
-        == "urban-road-traffic-common-linux-cp311-manylinux217-torch260-cu118-sumo125-v0.2",
+        == "urban-road-traffic-common-linux-cp311-manylinux217-torch260-cu118-sumo125-v0.2.1",
         "lock id differs",
     )
     _require(contract["status"] == "DRAFT_BYTES_FROZEN_NOT_STAGED", "status differs")
@@ -1187,6 +1229,7 @@ def validate_contract_object(contract: Mapping[str, Any]) -> dict[str, Any]:
         contract["wheel_tag_policy"],
         {
             "allowed_linux_platform_tags",
+            "cryptography_cp311_abi3_exception",
             "manylinux_2_28_alternative_tag_alongside_allowed_2_17_or_2014",
             "manylinux_2_28_or_higher_only_action",
             "multi_platform_tag_semantics",
@@ -1225,6 +1268,22 @@ def validate_contract_object(contract: Mapping[str, Any]) -> dict[str, Any]:
             "static_elf_closure_pass_required_before_execution": True,
         },
         "Torch legacy tag exception differs",
+    )
+    _require(
+        policy["cryptography_cp311_abi3_exception"]
+        == {
+            "allowed_only_with_exact_frozen_sha256": (
+                "5ad9ef796328c5e3c4ceed237a183f5d41d21150f972455a9d926593a1dcb308"
+            ),
+            "controlled_static_unpack_without_execution_allowed_after_hash_verification": True,
+            "dynamic_load_receipts_required_before_runtime_admission": True,
+            "filename_exact": (
+                "cryptography-46.0.7-cp311-abi3-"
+                "manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+            ),
+            "static_elf_closure_pass_required_before_execution": True,
+        },
+        "cryptography abi3 tag exception differs",
     )
     _require(
         policy["multi_platform_tag_semantics"]
@@ -1333,6 +1392,23 @@ def validate_contract_file(*, repo: Path) -> tuple[dict[str, Any], dict[str, Any
         authority["required_runtime_import_statement"].encode("ascii") in import_source_raw,
         "bound runtime import source omits the required ruamel import",
     )
+    cryptography_import_source_raw = _read_bound_repository_file(
+        repo=repo,
+        relative_path=CRYPTOGRAPHY_RUNTIME_IMPORT_SOURCE_RELATIVE_PATH,
+        name="bound cryptography runtime import source",
+    )
+    _require(
+        len(cryptography_import_source_raw)
+        == authority["cryptography_runtime_import_source_raw_byte_count"]
+        and sha256_bytes(cryptography_import_source_raw)
+        == authority["cryptography_runtime_import_source_raw_sha256"],
+        "bound cryptography runtime import source bytes differ",
+    )
+    for statement in authority["required_cryptography_import_statements"]:
+        _require(
+            statement.encode("ascii") in cryptography_import_source_raw,
+            "bound cryptography runtime import source omits a required import",
+        )
     return contract, manifest
 
 
@@ -1342,7 +1418,7 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--emit-stage-manifest",
         action="store_true",
-        help="write the validated canonical 39-artifact manifest to stdout",
+        help="write the validated canonical 42-artifact manifest to stdout",
     )
     return parser.parse_args(argv)
 

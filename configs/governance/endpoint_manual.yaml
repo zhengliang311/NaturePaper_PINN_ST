@@ -9,26 +9,78 @@ pilot_protocol: "docs/endpoint_adjudication_pilot_protocol_v1.md"
 endpoints:
   - endpoint_id: "END-FH1-CASCADE-BINARY"
     construct: "network spillback cascade within the frozen horizon"
-    operational_definition: "TBD"
+    operational_definition: >-
+      Among independently eligible supply-loss events that have not already met the
+      cascade definition at prediction issue time, junction-blocking spillback
+      traverses at least K distinct physical junction boundaries along a simple
+      path in the frozen directed spillback-influence graph within H. Graph arcs
+      point from a downstream obstruction to immediately upstream movements whose
+      discharge can be obstructed; qualifying first-passage times are strictly
+      ordered, every obstruction lasts at least D entirely within the issue-time-to-H
+      window, and no global topological order or repeated-boundary count is used. K,
+      D and H remain blinded-pilot candidates until independently frozen.
     time_origin: "prediction_issue_time"
     horizon: "TBD"
     source_systems: ["TBD_INDEPENDENT_OF_MODEL"]
     adjudication: "two blinded raters plus frozen disagreement resolution"
-    ambiguous_case_policy: "TBD"
+    ambiguous_case_policy: >-
+      UNKNOWN_NOT_FORCED; retain otherwise eligible events in risk-set and event-flow
+      accounting, never encode UNKNOWN as zero or one, and forbid silent exclusion.
+      Brier scoring and primary inference require a prospectively frozen
+      missing-outcome or partial-identification strategy and a failure threshold.
+    eligibility_unknown_policy: >-
+      Retain in the screened-event manifest and reason counts, but do not place in
+      the eligible risk set unless the independent eligibility review resolves it.
     prevalence_reporting_required: true
   - endpoint_id: "END-FH2-JOINT-INVERSE"
-    construct: "joint state event and recovery reference truth"
-    component_definitions: "TBD"
+    construct: "multicomponent state, supply-loss-severity and recovery reference truth"
+    component_definitions: >-
+      network traffic state, localized supply-loss severity conditional on the
+      prospectively available incident localization, and recovery trajectory;
+      incident location is a supporting diagnostic rather than a primary component
+      for the incident-aware prognosis task.
     component_units_and_scales: "TBD"
     truth_source_hierarchy: ["TBD"]
     truth_uncertainty_propagated: true
     unavailable_truth_policy: "TBD"
+    primary_score_scope: "weighted_mean_marginal_CRPS_across_three_semantic_blocks"
+    joint_posterior_dependence_identified_by_primary_score: false
   - endpoint_id: "END-FH3-DIRECT-OPERATIONS"
-    construct: "direct operational delay or harm per exposed demand"
-    operational_definition: "TBD"
+    construct: "direct finite-horizon operational delay per preassignment attempted demand"
+    definition_status: "DRAFT_NOT_FROZEN"
+    operational_definition: >-
+      Finite-horizon delay summed over a prospectively fixed demand cohort from
+      scheduled demand attempt to network exit relative to frozen free-flow trip
+      time, with a frozen lower-bound or censoring rule for unentered or unfinished
+      trips, divided by an attempted-demand quantity fixed before assignment and
+      unaffected by the assigned traffic-signal policy. Treatment-control
+      subtraction occurs only in the intention-to-treat estimand, not in this
+      endpoint.
     aggregation_window: "TBD"
     independent_measurement_source: "TBD"
-    safety_endpoints: ["hard_signal_conflict", "emergency_access_impairment", "severe_queue_or_equity_harm"]
+    post_assignment_entered_or_completed_count_allowed_as_denominator: false
+    hard_safety_veto_endpoints:
+      - "phase_conflict_violation"
+      - "minimum_green_rule_violation"
+      - "yellow_clearance_rule_violation"
+      - "all_red_clearance_rule_violation"
+      - "emergency_access_hard_violation"
+    soft_harm_endpoints:
+      - "severe_queue_or_equity_harm"
+    hard_safety_gate: "ANY_HARD_VIOLATION_FAILS_FH3_AND_FORBIDS_DEPLOYMENT"
+    hard_safety_gate_is_not_a_harm_noninferiority_margin: true
+    hard_safety_violation_may_be_replaced_by_failed_run_worst_score: false
+    zero_observed_hard_events_requires_one_sided_risk_upper_bound: true
+    stress_suite_zero_violation_role: "DETERMINISTIC_COVERAGE_CHECK_NOT_OPERATIONAL_EVENT_PROBABILITY"
+    stress_suite_zero_violation_estimates_target_operational_event_probability: false
+    target_operational_distribution_hard_event_risk:
+      any_observed_hard_violation_fails_fh3: true
+      zero_observed_events_still_require_cluster_aware_one_sided_ucb: true
+      maximum_acceptable_risk_p_max: "TBD_BY_INDEPENDENT_SAFETY_AND_TRAFFIC_OPERATIONS_ROLES"
+      exposure_unit_and_denominator: "TBD_BEFORE_OUTCOME_ACCESS"
+      correlation_structure: "TBD_BEFORE_OUTCOME_ACCESS"
+      cluster_aware_one_sided_confidence_method: "TBD_BEFORE_OUTCOME_ACCESS"
+      iid_bernoulli_rule_of_three_allowed_under_cluster_dependence: false
 
 reliability_protocol:
   binary:
@@ -37,7 +89,7 @@ reliability_protocol:
     target_kappa: 0.80
     lower_95_percent_bound: 0.70
   continuous:
-    icc_type: "TBD_ONE_OF_ICC_2_1_OR_JUSTIFIED_ALTERNATIVE"
+    icc_type: "ICC_2_1"
     agreement_or_consistency: "absolute_agreement"
     single_or_average_measure: "single_measure"
     target_icc: 0.85

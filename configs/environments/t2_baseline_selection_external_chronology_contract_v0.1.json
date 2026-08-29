@@ -1,0 +1,93 @@
+{
+  "admission_policy": {
+    "authorizes_pinn_execution": false,
+    "authorizes_sumo_execution": false,
+    "formal_baseline_selection_admission": false,
+    "production_or_trusted_chronology_established": false,
+    "scientifically_supported_primary_comparator_established": false
+  },
+  "candidate_policy": {
+    "complete_native_v0_5_raw_regeneration_required": true,
+    "diagnostic_unique_primary_is_method_id_or_null": true,
+    "exact_co_winner_set_bound": true,
+    "generic_selected_or_strongest_field_allowed": false,
+    "schema_version": "T2-BASELINE-SELECTION-RAW-REPLAY-CANDIDATE-v0.5.0"
+  },
+  "canonicalization_policy": {
+    "chronology_payload": "UTF8_NFC_SORTED_KEYS_COMPACT_ONE_TERMINAL_LF",
+    "duplicate_json_keys": "FORBIDDEN",
+    "floating_point_json_numbers": "FORBIDDEN",
+    "unknown_payload_fields": "FORBIDDEN"
+  },
+  "contract_id": "t2-baseline-selection-external-chronology-v0.1",
+  "diagnostic_scale_domain": {
+    "claim_covers_full_baseline_v0_5_execution_domain": false,
+    "execution_count_checked_before_index_build_or_candidate_regeneration": true,
+    "maximum_calibration_executions": 512,
+    "native_baseline_v0_5_maximum_executions": 8192,
+    "shared_test_only_journal_maximum_bytes": 8388608,
+    "shared_test_only_line_maximum_bytes": 262144,
+    "status": "BOUNDED_TEST_ONLY_DIAGNOSTIC_SUBDOMAIN"
+  },
+  "input_freeze_policy": {
+    "complete_preoutcome_index_roles": [
+      "baseline_raw_replay_contract",
+      "calibration_case_artifacts",
+      "calibration_roster",
+      "comparator_artifacts",
+      "comparator_registry",
+      "locked_design_artifacts_nine_roles",
+      "main_experiment_template",
+      "native_adapter_contract",
+      "run_authorities",
+      "scientific_input_manifests"
+    ],
+    "complete_preoutcome_index_embedded_in_signed_line": false,
+    "complete_preoutcome_index_form": "EXTERNAL_DETERMINISTIC_CANONICAL_EXACT_BYTES",
+    "complete_preoutcome_index_hash_bound_by_inputs_frozen": true,
+    "locked_design_role_count": 9,
+    "raw_hash_algorithm": "SHA-256"
+  },
+  "journal_policy": {
+    "domain": "TEST_ONLY/CASCADE_PINN/T2_BASELINE_SELECTION_CHRONOLOGY/v0.1",
+    "no_hidden_prior_attempts_established": false,
+    "purpose": "TEST_ONLY_T2_BASELINE_SELECTION_CHRONOLOGY_V0.1",
+    "record_sequence": [
+      "INPUTS_FROZEN",
+      "CALIBRATION_AUTHORITY_ISSUED_PER_EXECUTION",
+      "CALIBRATION_AUTHORITIES_ISSUED",
+      "CALIBRATION_EXECUTION_TERMINAL_PER_EXECUTION",
+      "CALIBRATION_EVIDENCE_CLOSED",
+      "PRIMARY_COMPARATOR_COMMITTED",
+      "OPTIONAL_LOCKED_RESULTS_RELEASED"
+    ],
+    "semantic_group_boundary_count": 6,
+    "semantic_group_boundary_rule": "VERIFIED_JOURNAL_TIME_STRICT_LESS_THAN",
+    "same_journal_time_within_authority_or_terminal_group_allowed": true,
+    "signature_scheme": "Ed25519",
+    "test_only_signed_journal_schema": "TEST-ONLY-SIGNED-JOURNAL-RECORD-v0.1.0"
+  },
+  "locked_result_policy": {
+    "calibration_and_locked_parent_event_clusters_must_be_disjoint": true,
+    "maximum_cluster_or_artifact_identities_per_manifest": 4096,
+    "release_after_primary_commit_only": true,
+    "release_signed_payload_binds_external_identity_manifest_hash_and_roster_hashes": true,
+    "separate_identity_manifest_required": true
+  },
+  "payload_schema": {
+    "path": "configs/environments/schemas/t2_baseline_selection_chronology_v0.1.schema.json",
+    "raw_sha256": "187ee3a41ee87cac687c9297b35b1ad4cc6bc9eb4a9386fd8449fc8bada3e5ef"
+  },
+  "production_eligibility": "PERMANENTLY_TEST_ONLY_DIAGNOSTIC_NON_AUTHORIZING",
+  "schema_version": "T2-BASELINE-SELECTION-EXTERNAL-CHRONOLOGY-CONTRACT-v0.1.0",
+  "status": "TEST_ONLY_SIGNED_CHRONOLOGY_ADAPTER_IMPLEMENTED_NON_AUTHORIZING",
+  "trust_policy": {
+    "caller_boolean_can_establish_trust": false,
+    "caller_key_status_can_establish_trust": false,
+    "caller_timestamp_can_establish_trust": false,
+    "formal_external_baseline_admission_possible": false,
+    "production_key_or_trust_root_supported": false,
+    "test_only_registry_can_establish_external_world_completeness": false,
+    "test_only_signature_can_establish_scientific_authority": false
+  }
+}

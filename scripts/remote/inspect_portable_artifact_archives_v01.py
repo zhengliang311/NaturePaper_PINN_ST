@@ -30,9 +30,9 @@ import zlib
 from email.parser import Parser
 
 CONTRACT_SCHEMA = "PORTABLE-ARTIFACT-STATIC-INSPECTION-CONTRACT-v0.1"
-CONTRACT_SHA256 = "c212d5228a6dbf7e448d7e0b786aa79bfeaa71bff59b063fa5d40ce6eefe9a36"
-PORTABLE_CONTRACT_SHA256 = "d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238"
-STAGE_MANIFEST_SHA256 = "e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462"
+CONTRACT_SHA256 = "640c57f51308563773f28a5b4d9d20a6ae2826aef7f9b2f04fe7bf0ec1186a2d"
+PORTABLE_CONTRACT_SHA256 = "164f6ccbe231ae82a56ee37a3ae0ac1d19536b5d94ea462913aa4b6cb59f5786"
+STAGE_MANIFEST_SHA256 = "84710197aa93a21b43f4bb3c2016889f54dcc3e39ab4448cd89f7b4597004ac4"
 INSPECTION_SCHEMA = "PORTABLE-ARTIFACT-STATIC-INSPECTION-RECEIPT-v0.1"
 OPERATION_SCHEMA = "PORTABLE-ARTIFACT-STATIC-INSPECTION-OPERATION-v0.1"
 STAGE_SCHEMA = "LOCKED_ARTIFACT_BUNDLE-v0.1"
@@ -1337,7 +1337,7 @@ def _validate_contract(raw):
     _require(type(limits) is dict, "inspection archive limits are absent")
     for key, value in limits.items():
         _positive_int(value, "inspection limit " + key)
-    _require(limits["maximum_artifact_count"] == 39, "inspection artifact count limit differs")
+    _require(limits["maximum_artifact_count"] == 42, "inspection artifact count limit differs")
     _require(
         limits["maximum_zip_central_directory_bytes"] <= limits["maximum_artifact_size_bytes"],
         "ZIP central-directory limit exceeds the artifact-size limit",
@@ -1354,7 +1354,7 @@ def _validate_contract(raw):
         "inspection filesystem-input policy differs",
     )
     authority = contract.get("input_authority")
-    _require(authority.get("artifact_count") == 39, "inspection authority artifact count differs")
+    _require(authority.get("artifact_count") == 42, "inspection authority artifact count differs")
     _require(
         authority.get("expected_portable_contract_raw_sha256") == PORTABLE_CONTRACT_SHA256,
         "inspection authority portable contract hash differs",
@@ -1400,7 +1400,7 @@ def _validate_portable_contract(raw):
     _require(sha256_bytes(raw) == PORTABLE_CONTRACT_SHA256, "portable contract raw hash differs")
     value = strict_json_bytes(raw, "portable contract", canonical=False)
     _require(
-        value.get("schema_version") == "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2",
+        value.get("schema_version") == "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2.1",
         "portable contract schema differs",
     )
     _require(value.get("formal_eligible") is False, "portable contract formal flag differs")
@@ -1417,7 +1417,7 @@ def _validate_portable_contract(raw):
     )
     projection = value.get("artifact_bundle_projection")
     _require(type(projection) is dict, "portable artifact projection is absent")
-    _require(projection.get("artifact_count") == 39, "portable projection count differs")
+    _require(projection.get("artifact_count") == 42, "portable projection count differs")
     _require(
         projection.get("canonical_manifest_sha256") == STAGE_MANIFEST_SHA256,
         "portable projection manifest hash differs",
@@ -1447,7 +1447,7 @@ def _validate_stage_manifest(raw, limits):
         "stage execution policy differs",
     )
     artifacts = manifest["artifacts"]
-    _require(type(artifacts) is list and len(artifacts) == 39, "stage artifact count differs")
+    _require(type(artifacts) is list and len(artifacts) == 42, "stage artifact count differs")
     _require(
         len(artifacts) <= limits["maximum_artifact_count"],
         "stage count exceeds inspection limit",
@@ -1558,7 +1558,7 @@ def _validate_bundle_report(raw, expected_sha256, manifest, total_artifact_bytes
         value["artifact_byte_count"] == total_artifact_bytes,
         "bundle report byte count differs",
     )
-    _require(value["artifact_count"] == 39, "bundle report artifact count differs")
+    _require(value["artifact_count"] == 42, "bundle report artifact count differs")
     _require(value["bundle_id"] == manifest["bundle_id"], "bundle report id differs")
     _require(value["manifest_sha256"] == STAGE_MANIFEST_SHA256, "bundle report manifest differs")
     _require(
@@ -1712,7 +1712,7 @@ def inspect_bundle(
         "bundle directory changed during inspection",
     )
     blockers = [
-        value for value in contract["blockers"] if value != "REAL_39_ARTIFACT_BUNDLE_NOT_INSPECTED"
+        value for value in contract["blockers"] if value != "REAL_42_ARTIFACT_BUNDLE_NOT_INSPECTED"
     ]
     inspection_receipt = {
         "archive_member_set_sha256": sha256_bytes(

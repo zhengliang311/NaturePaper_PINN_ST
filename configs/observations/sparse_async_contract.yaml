@@ -4,6 +4,7 @@ status: "DRAFT"
 scope: "development software verification and future GP3 input governance"
 scientific_evidence_status: "DEVELOPMENT_ONLY_NOT_GP3_EVIDENCE"
 gp3_scientific_evidence: false
+confirmatory_execution_authorized: false
 warning: >-
   Passing the associated unit tests establishes only clock/mask software behaviour.
   It does not establish F-H2, GP3, GP3P, an empirical missingness mechanism, or
@@ -12,6 +13,8 @@ warning: >-
 primary_task_freeze:
   deadline_gate: "G1"
   exactly_one_primary_required: true
+  draft_candidate_primary_task: "incident_aware_prognosis"
+  draft_candidate_status: "DRAFT_CANDIDATE_NOT_G1_FROZEN"
   allowed_primary_tasks:
     - "sensor_only_detection_localisation"
     - "incident_aware_prognosis"
@@ -21,7 +24,17 @@ primary_task_freeze:
     incident_report_features_allowed: false
     incident_location_may_be_primary_endpoint: true
   incident_aware_prognosis:
-    issue_schedule: "fixed offsets from first lawfully available initial report; TBD before G1"
+    clock_id: "first_qualifying_location_record_available_at_plus_frozen_tau0"
+    clock_id_status: "IDENTIFIER_FOR_INTENDED_POST_FREEZE_CLOCK_NOT_CURRENT_FREEZE_EVIDENCE"
+    tau0_minutes: "TBD"
+    tau0_status: "CANDIDATE_TO_BE_FROZEN_BEFORE_LOCKED_RESULT_ACCESS"
+    issue_schedule: >-
+      Candidate fixed offset from the available_at time of the first immutable
+      versioned record that lawfully maps to exactly one frozen model-conditioning
+      and endpoint-origin location unit. Later geocoding or correction cannot be
+      backdated. The numeric offset is not frozen and requires a
+      locked-evaluation-result-sealed, model-output-blinded discovery-partition
+      latency and feature-wave pilot before G1 and locked-result access.
     incident_report_features_allowed: "only individually registered fields with available_time <= issue_time"
     incident_location_may_be_primary_endpoint: false
   nonprimary_task_use: "supportive_only; labelled and multiplicity-governed"
@@ -55,6 +68,21 @@ record_contract:
   revision_rule: >-
     Each revision is a new immutable record with the same logical_observation_id,
     a strictly versioned revision_sequence, and its own received_time/available_time.
+
+clock_field_semantics:
+  available_at:
+    record_field: "available_time"
+    mapping: "available_at == record.available_time"
+    cardinality: "one_to_one_per_immutable_record_version"
+    definition: >-
+      Earliest UTC instant at which this exact immutable record version is lawfully
+      usable by the prospective prediction system; it is not measurement_time,
+      event_time, received_time, or the availability time of a later revision.
+    retrospective_backfill_allowed: false
+  issue_time_filter:
+    semantic_clock: "available_at"
+    executable_field: "available_time"
+    predicate: "record.available_time <= issue_time"
 
 snapshot_contract:
   cutoff_rule: "available_time <= issue_time"

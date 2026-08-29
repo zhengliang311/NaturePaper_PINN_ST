@@ -16,6 +16,12 @@ effect_orientation:
   higher_is_better_effect: "candidate_score_minus_comparator_score"
   method_by_compute_environment_interaction: "target_environment_effect_minus_reference_environment_effect"
   compute_environment_interaction_is_real_world_causal_effect: false
+  FH1_manuscript_effect: "candidate_Brier_minus_comparator_Brier"
+  FH1_manuscript_direction_of_benefit: "negative"
+  FH1_internal_direction_normalized_effect: "comparator_Brier_minus_candidate_Brier"
+  FH1_exact_sign_mapping: "internal_effect_equals_negative_manuscript_effect"
+  FH1_equivalent_decision_boundary: "manuscript_upper_bound_below_negative_MIE_if_and_only_if_internal_lower_bound_above_positive_MIE"
+  FH1_silent_effect_sign_reversal_allowed: false
 
 pairing:
   exact_shared_fields:
@@ -30,7 +36,7 @@ pairing:
   incomplete_registered_pair_deletion_allowed: false
   primitive_scope:
     FH1: "paired event-cluster score comparison"
-    FH2: "paired event-interval-cluster score comparison"
+    FH2: "dedicated equal-parent-event-cluster ratio of candidate and comparator mean CRPS; not a paired event-interval mean difference"
     FH3: "NOT_IMPLEMENTED_UNLESS_PROSPECTIVE_MATCHED_PAIR_RANDOMIZATION_MAKES_PAIR_THE_ANALYSIS_UNIT"
   exact_identity_bindings:
     - "exact validated scientific-design record bytes, SHA-256 recomputed by the inference integration"
@@ -71,7 +77,7 @@ sampling_hierarchy:
   inference_input: "one collapsed effect per scientific unit"
   scientific_units:
     FH1: "independently adjudicated extreme-event cluster"
-    FH2: "pre-specified event-interval cluster"
+    FH2: "parent event cluster after interval and algorithmic-repeat collapse"
     FH3: "randomized corridor or area cluster"
   dependence_levels:
     within_parent_cluster: "handled by parent-cluster inference when this is the outer independent level"
@@ -96,6 +102,56 @@ primary_inference:
     - "worst-case failed-run scoring"
   p_value_alone_can_establish_claim: false
   superiority_rule: "at explicitly registered one-sided alpha 0.025, the lower confidence bound must exceed a non-negative frozen minimum important effect and candidate failure-rate limit must pass"
+
+claim_specific_inference:
+  FH1:
+    implementation: "fh1_brier_difference_superiority_test"
+    manuscript_effect: "candidate_Brier_minus_comparator_Brier"
+    internal_effect: "comparator_Brier_minus_candidate_Brier"
+    exact_sign_mapping: "internal_effect_equals_negative_manuscript_effect"
+    manuscript_hypotheses: "H0 manuscript_effect >= negative_MIE versus H1 manuscript_effect < negative_MIE"
+    internal_equivalent_hypotheses: "H0 internal_effect <= positive_MIE versus H1 internal_effect > positive_MIE"
+    equivalent_interval_decision: "manuscript_upper_bound_below_negative_MIE_if_and_only_if_internal_lower_bound_above_positive_MIE"
+    silent_effect_sign_reversal_allowed: false
+  FH2:
+    implementation: "fh2_equal_parent_cluster_relative_crps_diagnostic"
+    scientific_unit: "parent_event_cluster"
+    exactly_one_collapsed_score_row_per_parent_event_cluster: true
+    input_arrays_are_upstream_collapsed_but_verified_by_this_primitive: false
+    establishes_scientific_evidence_by_itself: false
+    estimator: "one_minus_arithmetic_mean_over_equal_parent_event_clusters_of_candidate_CRPS_divided_by_arithmetic_mean_over_the_same_equal_parent_event_clusters_of_comparator_CRPS"
+    paired_event_interval_mean_difference_may_substitute: false
+    comparator_mean_crps_must_be_strictly_positive: true
+    denominator_separation_threshold: "TBD_BEFORE_OUTCOME_ACCESS"
+    nonpositive_or_insufficiently_separated_denominator_rule: "NO_RELATIVE_IMPROVEMENT_ESTIMATE_OR_CLAIM"
+    failed_crps_score: "TBD_FROM_BLINDED_DEVELOPMENT_RANGE"
+    failure_assignment: "same frozen worst CRPS score before equal-parent-cluster means"
+    draft_reference_variance: "CLUSTER_ROBUST_DELTA_CR1_STUDENT_T_DIAGNOSTIC_ONLY"
+    ratio_wald_or_delta_reference_can_have_unboundedly_poor_near_zero_denominator_coverage: true
+    draft_delta_reference_authorizes_few_cluster_confirmatory_inference: false
+    confirmatory_finite_cluster_ratio_method: "TBD_FIELLER_IDENTIFICATION_ROBUST_OR_DESIGN_JUSTIFIED_METHOD"
+    minimum_independent_inference_clusters: "TBD_BY_CLAIM_SPECIFIC_POWER_AND_COVERAGE_ANALYSIS"
+    confirmatory_authorized: false
+  FH3:
+    implementation: "fh3_raw_input_structural_conjunction"
+    required_conjunctive_components:
+      - "ITT_BENEFIT_SUPERIORITY"
+      - "ALL_SOFT_HARM_NONINFERIORITY"
+      - "ZERO_HARD_SAFETY_VIOLATIONS_IN_STRESS_SUITE"
+      - "ZERO_HARD_SAFETY_VIOLATIONS_IN_TARGET_OPERATIONAL_DISTRIBUTION"
+      - "TARGET_OPERATIONAL_CLUSTER_AWARE_ONE_SIDED_HARD_EVENT_RISK_UCB_AT_OR_BELOW_FROZEN_P_MAX"
+    any_hard_violation_cannot_be_offset: true
+    stress_suite_zero_violation_role: "DETERMINISTIC_COVERAGE_CHECK_NOT_OPERATIONAL_EVENT_PROBABILITY"
+    target_operational_distribution:
+      zero_events_still_require_cluster_aware_one_sided_ucb: true
+      maximum_acceptable_risk_p_max: "TBD_BY_INDEPENDENT_SAFETY_AND_TRAFFIC_OPERATIONS_ROLES"
+      exposure_unit_and_denominator: "TBD_BEFORE_OUTCOME_ACCESS"
+      correlation_structure: "TBD_BEFORE_OUTCOME_ACCESS"
+      cluster_aware_one_sided_confidence_method: "TBD_BEFORE_OUTCOME_ACCESS"
+      iid_bernoulli_rule_of_three_allowed_under_cluster_dependence: false
+    pure_function_boolean_or_numeric_inputs_verify_upstream_evidence_bindings: false
+    establishes_scientific_evidence_by_itself: false
+    confirmatory_authorized: false
 
 compute_environment_sensitivity:
   same_host_repeats_required: true
@@ -152,6 +208,9 @@ unresolved_before_confirmatory_use:
   - "truth-missingness, censoring, and MNAR sensitivity parameters"
   - "city-population target and minimum heterogeneous city count"
   - "claim-specific finite-cluster method selected after inspecting design structure but before locked outcomes"
+  - "FH1 issue-time cascade UNKNOWN risk-set rule and endpoint-outcome partial-identification strategy"
+  - "FH2 denominator-separation threshold and finite-cluster ratio method"
+  - "FH3 target-operational p_max, exposure denominator, correlation structure, and cluster-aware one-sided risk-bound method"
 
 confirmatory_readiness:
   authorized: false
@@ -166,6 +225,14 @@ confirmatory_readiness:
     - "configs/governance/statistical_inference_contract_v0.1.yaml::failed_runs.comparator_failure_rate_limit_for_machine_equivalence"
     - "configs/governance/statistical_inference_contract_v0.1.yaml::primary_inference.confirmatory_finite_cluster_method"
     - "configs/governance/statistical_inference_contract_v0.1.yaml::primary_inference.minimum_independent_clusters"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::claim_specific_inference.FH2.denominator_separation_threshold"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::claim_specific_inference.FH2.failed_crps_score"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::claim_specific_inference.FH2.confirmatory_finite_cluster_ratio_method"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::claim_specific_inference.FH2.minimum_independent_inference_clusters"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::claim_specific_inference.FH3.target_operational_distribution.maximum_acceptable_risk_p_max"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::claim_specific_inference.FH3.target_operational_distribution.exposure_unit_and_denominator"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::claim_specific_inference.FH3.target_operational_distribution.correlation_structure"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::claim_specific_inference.FH3.target_operational_distribution.cluster_aware_one_sided_confidence_method"
     - "configs/governance/statistical_inference_contract_v0.1.yaml::compute_environment_sensitivity.equivalence_margin"
     - "configs/governance/statistical_inference_contract_v0.1.yaml::compute_environment_sensitivity.heterogeneity_guard.quantile"
     - "configs/governance/statistical_inference_contract_v0.1.yaml::compute_environment_sensitivity.heterogeneity_guard.maximum_allowed_value"
@@ -175,9 +242,17 @@ confirmatory_readiness:
     - "configs/governance/statistical_analysis_plan.yaml::frozen_at_utc"
     - "configs/governance/statistical_analysis_plan.yaml::sap_hash_sha256"
     - "configs/governance/statistical_analysis_plan.yaml::models.claim_specific_models.FH3"
-    - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.state_event_recovery_component_weights.0"
+    - "configs/governance/statistical_analysis_plan.yaml::missingness.binary_endpoint_unknown_primary_strategy"
+    - "configs/governance/statistical_analysis_plan.yaml::fh1_landmark_risk_set.admission_rule.UNKNOWN"
+    - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.denominator_separation_threshold"
+    - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.claim_specific_failed_crps_score"
+    - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.confirmatory_finite_cluster_ratio_method"
+    - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.minimum_independent_inference_clusters"
+    - "configs/governance/statistical_analysis_plan.yaml::hard_safety_gate.target_operational_distribution.maximum_acceptable_risk_p_max"
+    - "configs/governance/statistical_analysis_plan.yaml::hard_safety_gate.target_operational_distribution.exposure_unit_and_denominator"
+    - "configs/governance/statistical_analysis_plan.yaml::hard_safety_gate.target_operational_distribution.correlation_structure"
+    - "configs/governance/statistical_analysis_plan.yaml::hard_safety_gate.target_operational_distribution.cluster_aware_one_sided_confidence_method"
     - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.component_scales.0"
-    - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.active_truth_mask_rule"
     - "configs/governance/statistical_analysis_plan.yaml::compute_environment_sensitivity.candidate_and_comparator_failure_rate_limits"
     - "configs/governance/statistical_analysis_plan.yaml::sample_size.assumptions_file"
     - "configs/governance/statistical_analysis_plan.yaml::sample_size.target_power"
@@ -190,9 +265,13 @@ confirmatory_readiness:
     - "configs/governance/estimand_registry.yaml::frozen_at_utc"
     - "configs/governance/estimand_registry.yaml::estimands.0.horizon"
     - "configs/governance/estimand_registry.yaml::estimands.0.minimum_important_effect"
-    - "configs/governance/estimand_registry.yaml::estimands.0.intercurrent_event_strategy"
-    - "configs/governance/estimand_registry.yaml::estimands.1.primary_task_selection"
+    - "configs/governance/estimand_registry.yaml::estimands.0.endpoint_unknown_primary_strategy"
+    - "configs/governance/estimand_registry.yaml::estimands.0.issue_time_cascade_state_risk_set_action.UNKNOWN"
     - "configs/governance/estimand_registry.yaml::estimands.1.task_definitions.incident_aware_prognosis.event_report_fields_allowed.0"
+    - "configs/governance/estimand_registry.yaml::estimands.1.claim_specific_failed_crps_score"
+    - "configs/governance/estimand_registry.yaml::estimands.1.confirmatory_finite_cluster_ratio_method"
+    - "configs/governance/estimand_registry.yaml::estimands.1.denominator_separation_threshold"
+    - "configs/governance/estimand_registry.yaml::estimands.1.minimum_independent_inference_clusters"
     - "configs/governance/estimand_registry.yaml::estimands.2.assignment_unit"
     - "configs/governance/estimand_registry.yaml::estimands.2.assignment_probability"
     - "configs/governance/estimand_registry.yaml::estimands.2.treatment_policy"
@@ -201,15 +280,15 @@ confirmatory_readiness:
     - "configs/governance/estimand_registry.yaml::estimands.2.minimum_important_effect"
     - "configs/governance/estimand_registry.yaml::estimands.2.harm_noninferiority_margins"
     - "configs/governance/estimand_registry.yaml::estimands.2.design"
-    - "configs/governance/estimand_registry.yaml::endpoints.0.definition"
+    - "configs/governance/estimand_registry.yaml::estimands.2.target_operational_hard_event_risk.maximum_acceptable_risk_p_max"
+    - "configs/governance/estimand_registry.yaml::estimands.2.target_operational_hard_event_risk.exposure_unit_and_denominator"
+    - "configs/governance/estimand_registry.yaml::estimands.2.target_operational_hard_event_risk.correlation_structure"
+    - "configs/governance/estimand_registry.yaml::estimands.2.target_operational_hard_event_risk.cluster_aware_one_sided_confidence_method"
     - "configs/governance/estimand_registry.yaml::endpoints.0.horizon"
-    - "configs/governance/estimand_registry.yaml::endpoints.1.component_weights"
     - "configs/governance/estimand_registry.yaml::endpoints.1.reference_truth_protocol"
     - "configs/governance/estimand_registry.yaml::endpoints.1.unavailable_truth_handling"
-    - "configs/governance/estimand_registry.yaml::endpoints.2.definition"
     - "configs/governance/estimand_registry.yaml::endpoints.2.measurement_window"
     - "configs/governance/estimand_registry.yaml::endpoints.2.independent_source"
     - "configs/governance/estimand_registry.yaml::primary_tests.0.test_or_model"
     - "configs/governance/estimand_registry.yaml::primary_tests.1.test_or_model"
     - "configs/governance/estimand_registry.yaml::primary_tests.2.test_or_model"
-    - "configs/governance/estimand_registry.yaml::multiplicity.individual_claim_method"
