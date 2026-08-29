@@ -1,0 +1,216 @@
+{
+  "adapter_id": "SUMO-SIMULATION-STEP-TRAJECTORY-PAIRED-EVENT-v0.2",
+  "admission_policy": {
+    "diagnostic_native_derivation_can_pass": true,
+    "formal_admission_can_pass": false,
+    "scientific_inference_can_pass": false
+  },
+  "artifact_bindings": {
+    "exact_raw_bytes_required": true,
+    "maximum_raw_artifact_bytes": 268435456,
+    "required_artifact_ids": [
+      "event_ledger",
+      "execution_trace",
+      "fcd_xml",
+      "quality_ledger",
+      "route_ledger",
+      "signal_ledger",
+      "statistic_xml",
+      "summary_xml",
+      "tripinfo_xml",
+      "vehicle_ledger"
+    ],
+    "run_authority_required": true,
+    "runner_reported_scalar_substitution_allowed": false,
+    "source_output_manifest_required": true
+  },
+  "cross_source_requirements": {
+    "collision_and_emergency_stop_ids_subset_of_step_on_network_active": true,
+    "event_start_end_affected_road_element_ids_equal": true,
+    "event_universe_nonempty": false,
+    "fcd_vehicle_ids_equal_vehicle_ledger_step_ids": true,
+    "manifest_hash_length_binding_required": true,
+    "route_and_vehicle_planned_universe_equal": true,
+    "statistic_collision_zero_status_equal_summary_and_quality_ledger": true,
+    "statistic_emergency_stop_zero_status_equal_quality_ledger": true,
+    "statistic_nonzero_safety_events_retained_as_constraint_outcomes": true,
+    "summary_final_counts_equal_vehicle_ledger_terminal_partition": true,
+    "teleport_buffer_terminal_event_requires_same_step_end": true,
+    "teleport_buffer_update_excludes_terminal_subtraction": true,
+    "teleport_start_disjoint_from_arrival_and_removal": true,
+    "teleport_state_machine_replayed_and_terminally_closed": true,
+    "tripinfo_inserted_universe_equal_departed_vehicle_universe": true,
+    "tripinfo_vaporized_ids_equal_vehicle_ledger_removed_ids": true
+  },
+  "event_arm_policy": {
+    "empty_event_ledger_allowed_for_no_event_control": true,
+    "event_arm_semantics_must_be_bound_by_upstream_scientific_input": true,
+    "nonempty_event_ledger_still_requires_complete_start_end_pairs": true
+  },
+  "execution_trace_replay": {
+    "allowed_record_types": [
+      "BOUNDARY_RECEIPT",
+      "CALL_INTENT",
+      "CALL_RECEIPT"
+    ],
+    "boundary_payload_exact_keys": [
+      "boundary_kind",
+      "boundary_time_ms",
+      "prelaunch_execution_trace_head_sha256",
+      "run_authority_raw_sha256",
+      "source_output_namespace_sha256"
+    ],
+    "campaign_end_boundary_required_last": true,
+    "campaign_start_boundary_required_first": true,
+    "bounded_mixed_execution_trace_required": true,
+    "control_action_evidence_integrated": false,
+    "exact_call_pair_order": [
+      "CALL_INTENT",
+      "CALL_RECEIPT"
+    ],
+    "exact_operation_id_order_required": true,
+    "execution_trace_genesis_source": "EXTERNALLY_HASH_PINNED_RUN_AUTHORITY_PRELAUNCH_TRACE_HEAD",
+    "execution_trace_schema_version": "1.0.0",
+    "method": "traci.simulationStep",
+    "no_argument_resolved_arguments": {},
+    "post_time_getter_required": true,
+    "pre_time_getter_required": true,
+    "record_self_hash_semantics": "EXISTING_EXECUTION_TRACE_SHA256_CANONICAL_LINE_WITHOUT_RECORD_SHA256",
+    "return_value": null,
+    "step_only_rechained_projection_allowed": false,
+    "successful_receipt_required": true,
+    "target_time_argument_allowed": false,
+    "terminal_step_after_end_allowed": false,
+    "unexpected_traci_call_action": "HARD_FAILURE"
+  },
+  "formal_blockers": [
+    "CITY_SCALE_STREAMING_FCD_ADAPTER_UNIMPLEMENTED",
+    "FORMAL_SUMO_NATIVE_ADAPTER_ADMISSION_NOT_IMPLEMENTED",
+    "FOUR_STAGE_SIX_BOUNDARY_CONTROL_READBACK_UNIMPLEMENTED",
+    "REAL_SERVER_CAMPAIGN_CLOSURE_UNIMPLEMENTED",
+    "TRUSTED_LAUNCHER_CLOSURE_UNIMPLEMENTED",
+    "TRUSTED_OUTPUT_CHRONOLOGY_UNIMPLEMENTED"
+  ],
+  "json_policy": {
+    "all_json_integer_fields_require_exact_int_not_bool": true,
+    "canonical_json_objects_required": true,
+    "canonical_jsonl_records_required": true,
+    "duplicate_keys_allowed": false,
+    "existing_execution_trace_payload_numeric_policy": "EXISTING_SCHEMA_FINITE_FLOATS_ALLOWED",
+    "line_endings": "LF",
+    "new_ledger_json_binary_floats_allowed": false,
+    "terminal_lf_required": true
+  },
+  "ledger_schema_versions": {
+    "event_ledger": "SUMO-EVENT-LEDGER-v0.1",
+    "quality_ledger": "SUMO-QUALITY-LEDGER-v0.1",
+    "route_ledger": "SUMO-ROUTE-LEDGER-v0.1",
+    "signal_ledger": "SUMO-SIGNAL-LEDGER-v0.1",
+    "vehicle_ledger": "SUMO-VEHICLE-LEDGER-v0.1"
+  },
+  "metric_derivation": {
+    "completion_definition": "tripinfo_arrival_nonnegative_and_not_vaporized",
+    "departed_only_tripinfo_efficiency_sums_comparison_eligible": false,
+    "efficiency_metric_derivation_valid_independent_of_feasibility": true,
+    "fcd_vehicle_space_time_coverage_required": true,
+    "primary_efficiency_metric": {
+      "direction": "LOWER_IS_BETTER",
+      "metric_id": "planned_demand_finite_horizon_system_time_lower_bound_sum_ms",
+      "non_arrived_vehicle_contribution": "terminal_time_ms_minus_planned_depart_time_ms",
+      "population": "ALL_PLANNED_VEHICLES",
+      "successfully_arrived_vehicle_contribution": "arrival_time_ms_minus_planned_depart_time_ms"
+    },
+    "primary_efficiency_metric_comparison_requires_joint_feasibility": true,
+    "runner_scalar_metrics_accepted": false
+  },
+  "run_authority_policy": {
+    "expected_raw_sha256_must_be_supplied_outside_manifest": true,
+    "manifest_must_repeat_exact_authority_fields": [
+      "extreme_event_ledger_raw_sha256",
+      "output_namespace_id",
+      "output_namespace_sha256",
+      "planned_route_ledger_raw_sha256",
+      "run_id",
+      "runtime_receipt_sha256",
+      "scientific_input_manifest_sha256",
+      "source_commit",
+      "start_time_ms",
+      "step_length_ms",
+      "sumo_binary_sha256",
+      "sumo_cli_argv_sha256",
+      "sumo_semantic_version",
+      "terminal_time_ms"
+    ],
+    "required_fields": [
+      "adapter_contract_raw_sha256",
+      "authority_id",
+      "extreme_event_ledger_raw_sha256",
+      "output_namespace_id",
+      "output_namespace_sha256",
+      "planned_route_ledger_raw_sha256",
+      "prelaunch_execution_trace_head_sha256",
+      "run_id",
+      "runtime_receipt_sha256",
+      "schema_version",
+      "scientific_input_manifest_sha256",
+      "source_commit",
+      "start_time_ms",
+      "step_length_ms",
+      "sumo_binary_sha256",
+      "sumo_cli_argv",
+      "sumo_cli_argv_sha256",
+      "sumo_semantic_version",
+      "terminal_time_ms"
+    ],
+    "schema_version": "SUMO-NATIVE-RUN-AUTHORITY-v0.1",
+    "trusted_external_chronology_established": false
+  },
+  "safety_event_policy": {
+    "constraint_rule": "ZERO_COLLISIONS_ZERO_EMERGENCY_STOPS_ZERO_EMERGENCY_BRAKING",
+    "joint_feasibility_required_for_primary_comparison": true,
+    "joint_zero_requirements": [
+      "COLLISIONS",
+      "EMERGENCY_BRAKING",
+      "EMERGENCY_STOPS",
+      "TELEPORT_ENDS",
+      "TELEPORT_STARTS"
+    ],
+    "malformed_or_cross_source_inconsistent_action": "HARD_FAILURE",
+    "nonzero_action": "RETAIN_RESULT_AND_MARK_PREDEFINED_CONSTRAINT_VIOLATION",
+    "penalty_policy": "FLAG_REQUIRED_NO_POST_HOC_NUMERIC_MAGNITUDE",
+    "teleport_nonzero_action": "RETAIN_RESULT_AND_MARK_JOINT_INFEASIBLE"
+  },
+  "scale_boundary": {
+    "city_scale_result_derivation_supported": false,
+    "city_scale_streaming_fcd_adapter_implemented": false,
+    "current_parser_class": "BOUNDED_IN_MEMORY_BYTES_AND_ELEMENTTREE_DIAGNOSTIC_ONLY"
+  },
+  "source_output_manifest_schema_version": "SUMO-NATIVE-SOURCE-OUTPUT-MANIFEST-v0.1",
+  "time_policy": {
+    "decimal_exponent_notation_allowed": false,
+    "nonfinite_numeric_values_allowed": false,
+    "simulation_times_replayed_as_integer_milliseconds": true,
+    "step_count_equation": "(terminal_time_ms-start_time_ms)/step_length_ms"
+  },
+  "tripinfo_policy": {
+    "departed_vehicle_entry_required": true,
+    "pending_vehicle_entry_required": false,
+    "tripinfo_device_probability_decimal": "1",
+    "write_unfinished_required": true
+  },
+  "xml_policy": {
+    "doctype_allowed": false,
+    "entity_declarations_allowed": false,
+    "fcd_required_vehicle_attributes": [
+      "edge",
+      "id",
+      "lane",
+      "pos",
+      "speed",
+      "x",
+      "y"
+    ],
+    "strict_utf8_required": true
+  },
+  "schema_version": "SUMO-NATIVE-RESULT-ADAPTER-PAIRED-EVENT-CONTRACT-v0.2"
+}

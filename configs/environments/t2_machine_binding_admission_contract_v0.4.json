@@ -1,0 +1,625 @@
+{
+  "admission_policy": {
+    "authorizes_pinn_training": false,
+    "authorizes_scientific_inference": false,
+    "authorizes_sumo_execution": false,
+    "authorizes_traci_connection": false,
+    "caller_admission_booleans_are_evidence": false,
+    "formal_machine_binding_admission_default": false,
+    "formal_machine_binding_admission_may_be_true_only_after_complete_raw_replay": true,
+    "formal_scientific_run_admission": false,
+    "machine_binding_is_not_execution_authority": true,
+    "machine_binding_is_not_scientific_result_admission": true,
+    "missing_evidence_action": "FAIL_CLOSED_FALSE",
+    "self_hash_is_authentication": false
+  },
+  "canonicalization_policy": {
+    "caller_supplied_digest_without_exact_raw_bytes": "FORBIDDEN",
+    "digest_algorithm": "SHA-256",
+    "duplicate_json_keys": "FORBIDDEN",
+    "json_encoding": "UTF-8",
+    "json_floats_and_non_finite_numbers": "FORBIDDEN",
+    "json_key_order": "UTF-8_CODEPOINT_ASCENDING",
+    "json_newlines": "LF",
+    "json_separators": [
+      ",",
+      ":"
+    ],
+    "json_terminal_lf_count": 1,
+    "native_non_json_artifacts": "RETAIN_AND_HASH_EXACT_BYTES_WITHOUT_NORMALIZATION",
+    "unicode_normalization": "NFC"
+  },
+  "contract_id": "t2-urban-road-traffic-machine-binding-admission-v0.4",
+  "contrast_policy": {
+    "CROSS_HOST_COMMON_RUNTIME": {
+      "allocation_relation": "INSTANCE_SPECIFIC_IDENTIFIERS_MAY_DIFFER_BUT_DEINSTANCED_RESOURCE_CLASSES_MUST_EQUAL",
+      "allowed_changed_axes": [],
+      "explicit_sumo_command_binary_and_version_relation": "EQUAL",
+      "physical_instance_relation": "DIFFERENT",
+      "required_changed_axes": [],
+      "runtime_equivalence_relation": "EQUAL"
+    },
+    "CROSS_HOST_HARDWARE_STACK_BUNDLE": {
+      "allocation_relation": "ANY_DEINSTANCED_RESOURCE_CLASS_CHANGE_MUST_BE_PRESENT_IN_PHYSICAL_HARDWARE_AXIS",
+      "allowed_changed_axes": [
+        "physical_hardware",
+        "firmware_driver"
+      ],
+      "explicit_sumo_command_binary_and_version_relation": "EQUAL",
+      "physical_instance_relation": "DIFFERENT",
+      "required_changed_axes": [
+        "physical_hardware"
+      ],
+      "required_equal_axes": [
+        "os_kernel",
+        "interpreter_runtime",
+        "sumo_traci_runtime",
+        "scientific_libraries",
+        "numerical_policy"
+      ],
+      "runtime_equivalence_relation": "DIFFERENT"
+    },
+    "MULTI_AXIS_ROBUSTNESS": {
+      "allocation_relation": "PREREGISTERED_AND_REPLAYED",
+      "changed_axes": "DERIVED_FROM_RAW_EVIDENCE",
+      "excluded_if_evidence_matches_any_specialized_contrast": [
+        "CROSS_HOST_COMMON_RUNTIME",
+        "CROSS_HOST_HARDWARE_STACK_BUNDLE",
+        "SAME_HOST_REPEAT",
+        "SAME_HOST_SUMO_VERSION"
+      ],
+      "minimum_changed_axis_count": 2,
+      "physical_instance_relation": "PREREGISTERED_SAME_OR_DIFFERENT",
+      "single_axis_attribution_allowed": false,
+      "sumo_identity_relation": "DERIVED_FROM_SUMO_TRACI_RUNTIME_AXIS"
+    },
+    "SAME_HOST_REPEAT": {
+      "allocation_relation": "NORMALIZED_RESOURCE_CONTROL_CPUSET_MEMORYSET_LIMITS_AND_SELECTED_ACCELERATOR_BINDING_EQUAL",
+      "allowed_changed_axes": [],
+      "explicit_sumo_command_binary_and_version_relation": "EQUAL",
+      "physical_instance_relation": "SAME",
+      "required_changed_axes": [],
+      "runtime_equivalence_relation": "EQUAL"
+    },
+    "SAME_HOST_SUMO_VERSION": {
+      "allocation_relation": "NORMALIZED_RESOURCE_CONTROL_CPUSET_MEMORYSET_LIMITS_AND_SELECTED_ACCELERATOR_BINDING_EQUAL",
+      "allowed_changed_axes": [
+        "sumo_traci_runtime"
+      ],
+      "explicit_sumo_command_binary_and_version_relation": "ALL_DIFFERENT",
+      "physical_instance_relation": "SAME",
+      "required_changed_axes": [
+        "sumo_traci_runtime"
+      ],
+      "required_equal_axes": [
+        "physical_hardware",
+        "firmware_driver",
+        "os_kernel",
+        "interpreter_runtime",
+        "scientific_libraries",
+        "numerical_policy"
+      ],
+      "runtime_equivalence_relation": "DIFFERENT",
+      "scientific_interpretation": "SUMO_TRACI_RUNTIME_BUNDLE_SENSITIVITY_NOT_SEMANTIC_VERSION_ONLY",
+      "structured_command_projection_may_differ_only_in": [
+        "executable_identity",
+        "runtime_selector"
+      ]
+    },
+    "classification_priority": [
+      "SAME_HOST_REPEAT",
+      "SAME_HOST_SUMO_VERSION",
+      "CROSS_HOST_COMMON_RUNTIME",
+      "CROSS_HOST_HARDWARE_STACK_BUNDLE",
+      "MULTI_AXIS_ROBUSTNESS"
+    ],
+    "derived_evidence_must_match_exactly_one_contrast_after_exclusions": true,
+    "changed_axis_list_must_equal_componentwise_comparison": true,
+    "contrast_type_is_frozen_before_result_access": true,
+    "declared_host_labels_do_not_establish_instance_relation": true,
+    "physical_instance_is_a_relationship_not_an_eighth_factor_axis": true,
+    "runtime_composite_equality_if_and_only_if_all_seven_axes_equal": true
+  },
+  "cross_role_scientific_pairing_policy": {
+    "canonical_command_requires_structured_projection_replay": true,
+    "caller_supplied_argument_or_environment_classification_is_authoritative": false,
+    "command_manifest_schema_version": "T2-STRUCTURED-SUMO-COMMAND-MANIFEST-v0.4",
+    "exact_equal_scientific_bindings": [
+      "road_network_raw_sha256",
+      "traffic_demand_raw_sha256",
+      "extreme_event_specification_raw_sha256",
+      "signal_control_method_and_configuration_raw_sha256",
+      "random_seed_and_rng_roster_raw_sha256",
+      "scientific_input_manifest_raw_sha256",
+      "fixed_work_budget_specification_raw_sha256",
+      "start_step_terminal_time_grid",
+      "route_and_vehicle_type_inputs_raw_sha256",
+      "measurement_and_output_configuration_raw_sha256"
+    ],
+    "executable_or_runtime_selector_difference_allowed_only_for": [
+      "SAME_HOST_SUMO_VERSION"
+    ],
+    "non_runtime_environment_bindings_must_be_exactly_equal": true,
+    "non_executable_command_arguments_must_be_exactly_equal": true,
+    "pairing_failure_action": "FAIL_CLOSED_AND_FORBID_SINGLE_FACTOR_INTERPRETATION",
+    "runtime_selector_fields_allowed_to_differ": [
+      "portable_runtime_lock_registry_record_id",
+      "server_runtime_lock_registry_record_id",
+      "sumo_executable_registry_record_id",
+      "sumo_home_registry_record_id",
+      "traci_sumolib_registry_record_ids"
+    ],
+    "scientific_workload_bytes_may_differ_between_roles": false,
+    "shell_command_string_instead_of_exact_argv": "FORBIDDEN",
+    "structured_projection_is_derived_by_verifier_from_exact_argv_and_environment": true,
+    "unclassified_or_ambiguous_command_token_action": "FAIL_CLOSED"
+  },
+  "current_evidence_state": {
+    "formal_machine_binding_admission": false,
+    "formal_scientific_run_admission": false,
+    "implementation_status": "SPECIFIED_NOT_IMPLEMENTED_FAIL_CLOSED",
+    "missing_real_evidence": [
+      "EXTERNAL_TRUSTED_MACHINE_EVIDENCE_ISSUER_REGISTRY_NOT_PINNED",
+      "FROZEN_ROLE_NEUTRAL_PAIR_SPEC_NOT_AVAILABLE",
+      "FROZEN_PHYSICAL_INSTANCE_REGISTRY_NOT_AVAILABLE",
+      "RUNTIME_LOCK_REGISTRIES_NOT_AVAILABLE",
+      "EXTERNAL_SIGNED_MACHINE_BINDING_EVENT_JOURNAL_NOT_AVAILABLE",
+      "LOCKED_RESULT_IDENTITY_AND_ACCESS_RELEASE_EVIDENCE_NOT_AVAILABLE",
+      "POST_RUN_EXTERNAL_RELEASE_PIN_NOT_AVAILABLE",
+      "PROJECT_BOUND_V03_PRE_WORKLOAD_POST_TRIPLES_NOT_AVAILABLE",
+      "SAME_WINDOW_RUNTIME_ATTESTATION_NOT_AVAILABLE_FOR_EACH_ROLE",
+      "PORTABLE_RUNTIME_HOST_COMPLETION_RECEIPT_NOT_AVAILABLE_FOR_EACH_ROLE",
+      "INDEPENDENTLY_SIGNED_LAUNCHER_OBSERVATION_NOT_AVAILABLE_FOR_EACH_ROLE",
+      "TRUSTED_CONTINUOUS_PROCESS_LIFECYCLE_EVENT_STREAM_NOT_AVAILABLE_FOR_EACH_ROLE",
+      "TRUSTED_SCHEDULER_OR_DEDICATED_ALLOCATION_PROOF_NOT_AVAILABLE_FOR_EACH_ROLE",
+      "CROSS_ARTIFACT_RAW_REPLAY_VERIFIER_NOT_IMPLEMENTED",
+      "VERIFIER_SOURCE_SET_AND_OUTPUT_REPORT_RAW_HASH_NOT_EXTERNALLY_PINNED"
+    ],
+    "narrow_runtime_attestation_alone_is_machine_binding": false,
+    "observed_machine_labels_or_version_inventory_are_formal_evidence": false,
+    "production_report_available": false
+  },
+  "domain_scope": {
+    "included": [
+      "urban_road_traffic_simulation_compute_environment_identity",
+      "traffic_signal_control_resilience_experiment_machine_binding",
+      "physics_informed_neural_network_compute_environment_identity"
+    ],
+    "network_meaning": "ROAD_TRANSPORTATION_NETWORK_ONLY",
+    "out_of_scope": [
+      "computer_networks",
+      "computer_network_attacks",
+      "vulnerability_exploitation",
+      "penetration_testing"
+    ]
+  },
+  "factor_axis_policy": {
+    "axis_order": [
+      "physical_hardware",
+      "firmware_driver",
+      "os_kernel",
+      "interpreter_runtime",
+      "sumo_traci_runtime",
+      "scientific_libraries",
+      "numerical_policy"
+    ],
+    "caller_supplied_axis_digest_is_authoritative": false,
+    "companion_factor_identity_domain": "T2-COMPUTE-FACTOR-AXIS-IDENTITY-v0.6.1",
+    "companion_runtime_equivalence_domain": "T2-COMPUTE-RUNTIME-EQUIVALENCE-v0.6.1",
+    "each_axis_digest_source": "FRESH_COMPUTE_ENVIRONMENT_V03_PRE_WORKLOAD_POST_RAW_REPLAY",
+    "factor_identity_preimage": {
+      "domain_field": "companion_factor_identity_domain",
+      "factor_axis_component_sha256_by_axis": "EXACT_CLOSED_AXIS_OBJECT_IN_AXIS_ORDER"
+    },
+    "factor_identity_recomputed_by_verifier": true,
+    "runtime_equivalence_preimage": {
+      "domain_field": "companion_runtime_equivalence_domain",
+      "factor_axis_component_sha256_by_axis": "EXACT_CLOSED_AXIS_OBJECT_IN_AXIS_ORDER"
+    },
+    "runtime_equivalence_recomputed_by_verifier": true,
+    "v03_report_runtime_composite_must_be_consistent_with_all_seven_replayed_axes": true
+  },
+  "formal_success_conditions": [
+    "EXTERNAL_TRUST_ROOT_BINDS_EXACT_CONTRACT_VERIFIER_PAIR_SPEC_AND_REGISTRY_BYTES",
+    "ALL_REQUIRED_GLOBAL_AND_PER_ROLE_RAW_ARTIFACTS_ARE_PRESENT_UNIQUE_AND_WITHIN_SIZE_LIMITS",
+    "ALL_CANONICAL_ARTIFACTS_REENCODE_TO_THEIR_EXACT_INPUT_BYTES",
+    "ALL_PRE_RUN_STATIC_EXPECTED_RAW_SHA256_VALUES_AND_PUBLIC_KEYS_ARE_READ_FROM_THE_EXTERNAL_FROZEN_ROOT_NOT_THE_EVIDENCE_CATALOG",
+    "ALL_DYNAMIC_RUN_ARTIFACTS_VERIFY_UNDER_PRETRUSTED_KEYS_A_GAPLESS_SIGNED_EVENT_CHAIN_AND_CROSS_ARTIFACT_BINDINGS",
+    "THE_POST_RUN_EXTERNAL_RELEASE_PIN_BINDS_THE_FINAL_EVENT_JOURNAL_LOCKED_RESULT_MANIFEST_AND_MACHINE_BINDING_REPORT_WITHOUT_REDEFINING_PRE_RUN_AUTHORITY",
+    "ALL_SIGNATURES_VERIFY_AGAINST_KEYS_AND_VALIDITY_INTERVALS_IN_THE_EXTERNAL_TRUSTED_ISSUER_REGISTRY",
+    "THE_PAIR_SPEC_PREDATES_ANY_LOCKED_SCIENTIFIC_RESULT_ACCESS_USING_INDEPENDENTLY_VERIFIED_CHRONOLOGY",
+    "SIGNED_EVENT_JOURNAL_AND_CLOCK_UNCERTAINTY_REPLAY_ESTABLISH_PAIR_SPEC_LAUNCH_WORKLOAD_AND_RESULT_RELEASE_ORDER",
+    "EACH_ROLE_V03_PRE_WORKLOAD_POST_TRIPLE_REPLAYS_FROM_EXACT_BYTES",
+    "EACH_ROLE_V03_INTERNAL_CONSISTENCY_AND_EVIDENCE_COMPLETENESS_CHECKS_PASS_AND_EVERY_HARD_BLOCKER_HAS_EXACT_POLICY_DISPOSITION",
+    "EACH_ROLE_WORKLOAD_INPUT_AND_COMMAND_MANIFEST_BINDINGS_REPLAY_FROM_EXACT_BYTES",
+    "CROSS_ROLE_SCIENTIFIC_BINDINGS_AND_VERIFIER_DERIVED_STRUCTURED_COMMAND_PROJECTIONS_SATISFY_THE_FROZEN_PAIRING_POLICY",
+    "EACH_ROLE_RUNTIME_ATTESTATION_AND_PORTABLE_HOST_COMPLETION_RECEIPT_REPLAY_ON_THE_SAME_PHYSICAL_INSTANCE_AND_ALLOCATION_WINDOW",
+    "EACH_ROLE_LAUNCHER_ALLOCATION_AND_GAPLESS_PROCESS_LIFECYCLE_EVIDENCE_BIND_THE_COMPLETE_PYTHON_SUMO_TRACI_PROCESS_TREE_CGROUP_CPUSET_MEMORYSET_AND_ACCELERATOR",
+    "EACH_ROLE_MAPS_TO_EXACTLY_ONE_FROZEN_PHYSICAL_INSTANCE_REGISTRY_RECORD",
+    "ALL_SEVEN_FACTOR_AXES_AND_BOTH_COMPOSITES_ARE_DERIVED_AND_RECOMPUTED",
+    "SUMO_COMMAND_BINARY_AND_SEMANTIC_VERSION_BINDINGS_AGREE_ACROSS_ALL_INDEPENDENT_EVIDENCE_SOURCES",
+    "THE_DERIVED_PHYSICAL_INSTANCE_RELATION_CHANGED_AXES_ALLOCATION_RELATION_AND_EXPLICIT_SUMO_RELATION_MATCH_EXACTLY_ONE_FROZEN_CONTRAST_TYPE",
+    "NO_MACHINE_BINDING_BLOCKING_REASON_CODE_REMAINS"
+  ],
+  "identity_and_allocation_policy": {
+    "allocation_authority_modes": [
+      "TRUSTED_SCHEDULER_CONTROLLER",
+      "TRUSTED_DEDICATED_HOST_ALLOCATION_CONTROLLER"
+    ],
+    "allocation_identity_is_not_a_factor_axis": true,
+    "allocation_proof_must_bind": [
+      "opaque_allocation_id",
+      "allocation_authority_id",
+      "physical_instance_registry_record_id",
+      "allocation_start_and_end_monotonic_or_signed_time_bounds",
+      "process_pid_start_ticks_boot_identity_and_pid_namespace",
+      "complete_python_launcher_sumo_and_descendant_process_tree_with_parent_child_edges",
+      "each_process_executable_raw_sha256_loader_identity_and_start_ticks",
+      "traci_endpoint_ownership_and_python_sumo_process_pairing",
+      "trusted_process_lifecycle_event_stream_raw_sha256",
+      "process_lifecycle_observation_start_and_end_bounds",
+      "process_lifecycle_gap_loss_and_overflow_counters",
+      "cgroup_or_equivalent_resource_boundary",
+      "exact_cpu_affinity_and_cpuset",
+      "exact_memory_node_set_and_memory_limits",
+      "selected_accelerator_visibility_uuid_and_pci_commitments_when_applicable",
+      "launcher_observation_raw_sha256",
+      "workload_spec_raw_sha256",
+      "command_manifest_raw_sha256"
+    ],
+    "allocation_proof_requires_controller_and_node_observation_agreement": true,
+    "allocation_window_must_enclose_runtime_attestation_pre_workload_and_post": true,
+    "cgroup_affinity_cpuset_memoryset_and_gpu_bindings_must_agree_across_sources": true,
+    "cross_host_exact_cpu_ids_gpu_uuid_and_pci_may_differ": true,
+    "cgroup_path_or_transient_job_id_equality_required_across_independent_jobs": false,
+    "dedicated_host_claim_without_authenticated_allocation_controller": "REJECT",
+    "environment_variable_scheduler_ids_are_authentication": false,
+    "exclusive_allocation_or_wall_clock_comparability_inferred": false,
+    "linux_processor_and_cgroup_readback_required": true,
+    "same_host_contrasts_require_exact_placement_identity": true,
+    "same_host_independent_jobs_compare_authenticated_normalized_resource_control_configuration": true,
+    "scheduler_or_controller_signature_required": true,
+    "complete_process_tree_requires_continuous_exec_exit_and_cgroup_membership_observation": true,
+    "point_in_time_process_snapshot_is_complete_process_tree_evidence": false,
+    "process_lifecycle_event_sequence_must_be_gapless_and_loss_counters_zero": true,
+    "process_lifecycle_observation_must_cover_pre_launcher_through_workload_close": true,
+    "windows_above_64_logical_processors_requires_complete_processor_group_and_cpu_set_evidence": true
+  },
+  "physical_instance_policy": {
+    "active_record_alias_or_duplicate_detection_action": "FAIL_CLOSED",
+    "active_registry_records_are_globally_injective_over_anchor_combinations": true,
+    "anchor_commitment_algorithm": "SHA-256",
+    "anchor_commitment_domain": "T2-PHYSICAL-INSTANCE-ANCHOR-COMMITMENT-v0.4",
+    "anchor_commitment_preimage_fields": [
+      "domain",
+      "platform_family",
+      "anchor_kind",
+      "canonical_anchor_preimage_utf8"
+    ],
+    "anchor_commitments_are_authenticated_by_signed_observation": true,
+    "anchor_preimage_format_is_kind_specific_canonical_and_placeholder_free": true,
+    "anchor_preimage_values_retained_in_public_report": false,
+    "minimum_independent_anchor_groups": 2,
+    "one_environment_role_may_map_to_a_node_pool": false,
+    "one_environment_role_maps_to_exactly_one_registry_record": true,
+    "physical_instance_equality_derived_from_registry_record_identity": true,
+    "physical_instance_registry_frozen_before_pair_spec_and_result_access": true,
+    "reinstallation_key_rotation_and_replacement_require_explicit_predecessor_successor_lineage": true,
+    "physical_instance_registry_must_bind": [
+      "opaque_physical_instance_id",
+      "independent_OS_installation_anchor_commitment",
+      "independent_SMBIOS_or_platform_anchor_commitment",
+      "scheduler_or_allocation_controller_node_identity_commitment",
+      "collector_and_signature_key_id",
+      "validity_interval",
+      "retirement_and_replacement_history"
+    ],
+    "registry_conflict_rules": {
+      "same_controller_node_and_stable_platform_anchor_with_new_os_anchor": "REQUIRE_REINSTALLATION_LINEAGE",
+      "same_stable_anchor_in_overlapping_active_records": "FAIL_CLOSED_ALIAS_OR_DUPLICATE",
+      "stable_anchor_disagreement_for_claimed_same_record": "FAIL_CLOSED",
+      "unknown_or_null_anchor": "FAIL_CLOSED"
+    },
+    "physical_or_virtual_instance_substitution_within_one_role": "FORBIDDEN",
+    "role_label_hostname_endpoint_account_gpu_model_or_cpu_model_establishes_identity": false,
+    "same_model_hardware_is_same_physical_instance": false,
+    "same_physical_instance_may_have_two_overlapping_active_registry_record_ids": false,
+    "unregistered_instance_or_registry_record_validity_gap": "FAIL_CLOSED"
+  },
+  "portable_runtime_host_completion_policy": {
+    "current_receipt_available_for_each_role": false,
+    "current_runtime_lock_registry_available": false,
+    "minimum_replayed_bindings": [
+      "portable_runtime_lock_registry_record_raw_sha256",
+      "physical_instance_registry_record_id",
+      "allocation_proof_raw_sha256",
+      "signed_launcher_observation_raw_sha256",
+      "installed_tree_manifest_raw_sha256",
+      "cpython_executable_loader_and_dynamic_mapping_identity",
+      "sumo_binary_loader_and_dynamic_mapping_identity",
+      "traci_and_sumolib_import_origin_and_tree_identity",
+      "scientific_library_import_origin_and_dynamic_mapping_identity",
+      "selected_cuda_driver_and_runtime_identity_when_applicable",
+      "receipt_collection_time_bounds"
+    ],
+    "must_be_collected_on_bound_instance_inside_allocation_window": true,
+    "role_lock_selection_key": [
+      "platform_family",
+      "machine_architecture",
+      "python_abi",
+      "sumo_semantic_version",
+      "accelerator_runtime_class_or_cpu_only",
+      "runtime_variant_id"
+    ],
+    "role_may_bind_different_externally_frozen_lock_records": true,
+    "runtime_lock_registry_record_must_bind": [
+      "runtime_variant_id",
+      "platform_family_and_machine_architecture",
+      "python_semantic_version_build_id_abi_and_executable_raw_sha256",
+      "sumo_semantic_version_build_id_source_commit_or_declared_unavailable_and_binary_raw_sha256",
+      "traci_and_sumolib_tree_raw_sha256_values",
+      "accelerator_runtime_class_and_exact_runtime_artifacts_or_cpu_only",
+      "record_validity_interval_and_signing_key_id"
+    ],
+    "selection_tuple_must_resolve_to_exactly_one_active_registry_record": true,
+    "same_platform_version_tuple_with_distinct_builds_requires_distinct_runtime_variant_ids": true,
+    "unsupported_platform_or_runtime_tuple_action": "FAIL_CLOSED",
+    "portable_lock_or_static_bundle_identity_alone_is_host_completion": false,
+    "receipt_self_hash_or_unsigned_status_is_host_authentication": false
+  },
+  "raw_evidence_catalog": {
+    "global_exact_raw_artifacts": [
+      "EXTERNAL_MACHINE_BINDING_TRUST_ROOT_RAW",
+      "TRUSTED_MACHINE_EVIDENCE_ISSUER_REGISTRY_RAW",
+      "FROZEN_ROLE_NEUTRAL_PAIR_SPEC_RAW",
+      "FROZEN_PHYSICAL_INSTANCE_REGISTRY_RAW",
+      "COMPUTE_ENVIRONMENT_IDENTITY_CONTRACT_V03_RAW",
+      "T2_SERVER_RUNTIME_LOCK_REGISTRY_RAW",
+      "PORTABLE_RUNTIME_LOCK_REGISTRY_RAW",
+      "EXTERNAL_SIGNED_MACHINE_BINDING_EVENT_JOURNAL_RAW",
+      "LOCKED_RESULT_IDENTITY_MANIFEST_RAW",
+      "EXTERNAL_MACHINE_BINDING_RELEASE_PIN_RAW",
+      "MACHINE_BINDING_VERIFIER_SOURCE_MANIFEST_RAW"
+    ],
+    "per_role_exact_raw_artifacts": [
+      "COMPUTE_ENVIRONMENT_V03_ENV_PRE_RAW",
+      "COMPUTE_ENVIRONMENT_V03_WORKLOAD_RECEIPT_RAW",
+      "COMPUTE_ENVIRONMENT_V03_ENV_POST_RAW",
+      "SCIENTIFIC_WORKLOAD_SPEC_RAW",
+      "SCIENTIFIC_INPUT_MANIFEST_RAW",
+      "CANONICAL_COMMAND_MANIFEST_RAW",
+      "SAME_WINDOW_T2_SERVER_RUNTIME_ATTESTATION_RAW",
+      "PORTABLE_RUNTIME_HOST_COMPLETION_RECEIPT_RAW",
+      "INDEPENDENTLY_SIGNED_LAUNCHER_OBSERVATION_RAW",
+      "TRUSTED_PROCESS_LIFECYCLE_EVENT_STREAM_RAW",
+      "TRUSTED_SCHEDULER_OR_DEDICATED_ALLOCATION_PROOF_RAW"
+    ],
+    "raw_bytes_loaded_once_and_hashed_before_parse": true,
+    "report_must_retain_every_input_byte_count_and_raw_sha256": true,
+    "role_set": [
+      "REFERENCE",
+      "TARGET"
+    ],
+    "standalone_preparsed_report_or_digest_catalog_sufficient": false,
+    "symmetric_validation_for_both_roles": true
+  },
+  "resource_limits": {
+    "compressed_or_archive_evidence_input_allowed": false,
+    "maximum_canonical_json_depth": 64,
+    "maximum_canonical_json_integer_absolute_value": 9223372036854775807,
+    "maximum_canonical_json_aggregate_nodes_per_artifact": 2000000,
+    "maximum_canonical_json_array_items_per_array": 1000000,
+    "maximum_canonical_json_object_members_per_object": 100000,
+    "maximum_canonical_json_string_utf8_bytes": 1048576,
+    "maximum_global_artifact_bytes": 268435456,
+    "maximum_native_artifact_bytes": 1073741824,
+    "maximum_per_role_evidence_bytes": 2147483648,
+    "maximum_total_evidence_bytes": 5368709120,
+    "oversize_or_resource_limit_violation_action": "FAIL_BEFORE_PARSE"
+  },
+  "report_policy": {
+    "caller_may_set_formal_machine_binding_admission": false,
+    "consumer_must_pin_expected_report_raw_sha256_before_parse": true,
+    "formal_machine_binding_admission_is_verifier_derived": true,
+    "required_derived_sections": [
+      "all_input_byte_counts_and_raw_sha256",
+      "signature_issuer_validity_and_chronology_results",
+      "signed_event_journal_chain_clock_and_release_pin_results",
+      "per_role_v03_internal_consistency_evidence_completeness_and_hard_blocker_disposition",
+      "per_role_physical_instance_allocation_process_and_time_window_bindings",
+      "per_role_seven_factor_axis_hashes_and_recomputed_composites",
+      "per_role_runtime_lock_registry_selection_and_host_completion_results",
+      "per_role_cross_source_sumo_command_binary_and_version_comparisons",
+      "cross_role_scientific_binding_and_structured_command_projection_comparison",
+      "derived_physical_instance_relation_and_changed_axis_set",
+      "frozen_contrast_comparison",
+      "sorted_reason_codes"
+    ],
+    "report_self_hash_semantics": "INTEGRITY_ONLY_NOT_AUTHENTICATION_OR_AUTHORITY",
+    "schema_version": "T2-MACHINE-BINDING-ADMISSION-REPORT-v0.4"
+  },
+  "role_pair_spec_policy": {
+    "caller_status_or_chronology_flag_is_authority": false,
+    "exact_role_count": 2,
+    "expected_role_order": [
+      "REFERENCE",
+      "TARGET"
+    ],
+    "minimum_required_fields": [
+      "pair_spec_id",
+      "schema_version",
+      "exact_contract_and_verifier_source_raw_sha256_values",
+      "exact_pre_run_static_trust_root_raw_sha256",
+      "exact_physical_instance_registry_and_issuer_registry_raw_sha256_values",
+      "contrast_type",
+      "preregistered_physical_instance_relation",
+      "preregistered_changed_factor_axes",
+      "per_role_physical_instance_registry_record_id",
+      "per_role_expected_allocation_resource_class",
+      "per_role_expected_workload_input_and_command_raw_sha256_values",
+      "per_role_expected_runtime_lock_registry_record_ids_and_raw_sha256_values",
+      "structured_command_manifest_schema_version",
+      "independently_signed_freeze_event_and_result_release_boundary"
+    ],
+    "must_be_signed_and_frozen_before_locked_result_release": true,
+    "role_assignment_may_be_changed_after_freeze": false,
+    "schema_version": "T2-MACHINE-BINDING-PAIR-SPEC-v0.4"
+  },
+  "role_neutrality_policy": {
+    "availability_or_queue_time_may_reassign_a_frozen_role": false,
+    "evidence_requirements_identical_for_reference_and_target": true,
+    "reference_and_target_are_positional_analysis_roles_only": true,
+    "reference_role_has_higher_trust_or_scientific_priority": false,
+    "result_aware_role_selection": "FORBIDDEN",
+    "target_role_is_presumed_perturbed": false
+  },
+  "schema_versions": {
+    "contract": "T2-MACHINE-BINDING-ADMISSION-CONTRACT-v0.4",
+    "expected_pair_spec": "T2-MACHINE-BINDING-PAIR-SPEC-v0.4",
+    "expected_report": "T2-MACHINE-BINDING-ADMISSION-REPORT-v0.4"
+  },
+  "server_runtime_lock_registry_policy": {
+    "current_registry_available": false,
+    "pair_spec_must_preselect_exact_record_id_and_raw_sha256_for_each_role": true,
+    "record_must_bind": [
+      "runtime_variant_id",
+      "platform_family_and_machine_architecture",
+      "python_semantic_version_build_id_abi_and_executable_raw_sha256",
+      "sumo_semantic_version_build_id_source_commit_or_declared_unavailable_and_binary_raw_sha256",
+      "traci_sumolib_and_schema_tree_raw_sha256_values",
+      "dynamic_loader_and_dependency_closure_policy",
+      "record_validity_interval_and_signing_key_id"
+    ],
+    "same_selection_tuple_with_distinct_builds_requires_distinct_runtime_variant_ids": true,
+    "selection_tuple_must_resolve_to_exactly_one_active_registry_record": true,
+    "unsupported_or_ambiguous_record_action": "FAIL_CLOSED"
+  },
+  "sumo_cross_source_binding_policy": {
+    "canonical_command_raw_sha256_sources": [
+      "frozen_role_pair_spec",
+      "scientific_workload_spec",
+      "canonical_command_manifest",
+      "compute_environment_v03_workload_receipt",
+      "signed_launcher_observation"
+    ],
+    "exact_binary_raw_sha256_and_semantic_version_sources": [
+      "compute_environment_v03_raw_replay",
+      "same_window_t2_server_runtime_attestation",
+      "portable_runtime_host_completion_receipt",
+      "signed_launcher_observation"
+    ],
+    "source_disagreement_action": "FAIL_CLOSED",
+    "sumo_axis_changed_requires_command_binary_and_semantic_version_all_different_between_roles": true,
+    "sumo_axis_equal_requires_command_binary_and_semantic_version_all_equal_between_roles": true
+  },
+  "runtime_attestation_policy": {
+    "current_same_window_receipt_available_for_each_role": false,
+    "historical_or_different_allocation_receipt_is_formal_binding_evidence": false,
+    "must_bind_exact_role_selected_server_runtime_lock_registry_record": true,
+    "must_bind_exact_sumo_binary_semantic_version_traci_sumolib_and_dependency_closure": true,
+    "must_be_bound_by_signed_launcher_observation": true,
+    "must_be_collected_on_bound_instance_inside_allocation_window": true,
+    "narrow_runtime_receipt_authorizes_traffic_execution": false
+  },
+  "trust_and_chronology_policy": {
+    "caller_or_evidence_bundle_may_supply_its_own_trust_key": false,
+    "dynamic_run_artifacts_are_prehashed_in_pre_run_static_trust_root": false,
+    "dynamic_run_artifacts_authentication": "PRETRUSTED_ISSUER_SIGNATURES_GAPLESS_EVENT_CHAIN_AND_CROSS_ARTIFACT_BINDINGS",
+    "evidence_catalog_path_or_order_is_authority": false,
+    "external_trust_root_bootstrap": "OUT_OF_BAND_PREINSTALLED_EXPECTED_RAW_SHA256_AND_SIGNING_KEY_FINGERPRINT",
+    "externally_signed_event_sequence": [
+      "PHYSICAL_INSTANCE_REGISTRY_FROZEN",
+      "ROLE_PAIR_SPEC_FROZEN",
+      "ROLE_ALLOCATIONS_ISSUED",
+      "ROLE_LAUNCHERS_OBSERVED",
+      "ROLE_WORKLOADS_STARTED",
+      "ROLE_WORKLOADS_CLOSED",
+      "LOCKED_RESULT_BYTES_FINALIZED",
+      "LOCKED_RESULT_IDENTITY_COMMITTED",
+      "LOCKED_RESULT_ACCESS_RELEASED"
+    ],
+    "independent_signature_verification_required": true,
+    "issuer_separation_policy": {
+      "allocation_controller_and_physical_instance_registry_signing_keys_must_differ": true,
+      "allocation_controller_and_workload_launcher_signing_keys_must_differ": true,
+      "event_journal_signing_key_must_differ_from_all_workload_launcher_signing_keys": true,
+      "physical_instance_registry_and_workload_launcher_signing_keys_must_differ": true,
+      "result_access_controller_signing_key_must_differ_from_workload_and_launcher_keys": true,
+      "single_trust_root_may_certify_distinct_role_keys": true,
+      "workload_process_may_not_hold_any_authority_signing_key": true
+    },
+    "journal_entries_must_bind": [
+      "journal_id_gapless_sequence_number_and_previous_entry_raw_sha256",
+      "pair_spec_id_and_pair_spec_raw_sha256",
+      "event_type_role_execution_and_allocation_ids",
+      "signed_time_domain_clock_source_and_uncertainty_interval",
+      "event_payload_raw_sha256",
+      "issuer_key_id_signature_and_registry_validity_evidence"
+    ],
+    "journal_gap_duplicate_fork_or_nonzero_loss_counter_action": "FAIL_CLOSED",
+    "journal_entry_order_must_place_pair_spec_before_both_launcher_and_workload_start_events": true,
+    "locked_result_finalization_identity_commitment_and_access_release_events_bind_locked_result_identity_manifest": true,
+    "launcher_and_allocation_authorities_must_be_distinct_from_workload_process": true,
+    "pair_spec_must_be_frozen_before_any_locked_scientific_result_is_released": true,
+    "post_run_release_pin_cannot_redefine_pre_run_contract_keys_registries_or_pair_spec": true,
+    "post_run_release_pin_must_bind": [
+      "pre_run_static_trust_root_raw_sha256",
+      "final_signed_event_journal_raw_sha256",
+      "locked_result_identity_manifest_raw_sha256",
+      "machine_binding_report_raw_sha256",
+      "release_pin_issuer_key_id_and_signature"
+    ],
+    "post_run_report_expected_raw_sha256_source": "EXTERNAL_WRITE_ONCE_MACHINE_BINDING_RELEASE_PIN",
+    "pre_run_static_expected_raw_hashes_and_public_keys_source": "EXTERNAL_WRITE_ONCE_MACHINE_BINDING_TRUST_ROOT",
+    "pre_run_static_trust_root_must_bind": [
+      "machine_binding_contract_raw_sha256",
+      "verifier_source_manifest_raw_sha256",
+      "trusted_machine_evidence_issuer_registry_raw_sha256",
+      "physical_instance_registry_raw_sha256",
+      "server_runtime_lock_registry_raw_sha256",
+      "portable_runtime_lock_registry_raw_sha256",
+      "role_pair_spec_raw_sha256"
+    ],
+    "self_declared_status_timestamp_or_chronology_flag_is_evidence": false,
+    "signature_validity_and_revocation_state_replayed_at_evidence_time": true,
+    "trust_root_currently_available": false
+  },
+  "time_semantics_policy": {
+    "allocation_interval_boundary_convention": "CLOSED_START_OPEN_END",
+    "cross_authority_order_requires_signed_utc_or_tai": true,
+    "cross_authority_time_must_bind_clock_source_sync_evidence_and_maximum_error_ns": true,
+    "cross_machine_monotonic_values_are_directly_comparable": false,
+    "same_host_monotonic_comparison_requires_equal_boot_identity_and_clock_id": true,
+    "time_domain_or_uncertainty_missing_action": "FAIL_CLOSED",
+    "verified_order_requires_nonoverlapping_uncertainty_intervals": true
+  },
+  "upstream_v03_reason_code_policy": {
+    "evidence_completeness_reason_codes_must_be_empty": true,
+    "internal_consistency_must_be_true": true,
+    "internal_consistency_reason_codes_must_be_empty": true,
+    "machine_binding_hard_blockers_supplementable_only_by_named_v04_evidence": {
+      "CONTAINER_NAMESPACE_BOUNDARY_ATTESTATION_UNIMPLEMENTED": "SIGNED_LAUNCHER_PROCESS_TREE_AND_NAMESPACE_OBSERVATION",
+      "DESCENDANT_PROCESS_OS_CLOSURE_UNIMPLEMENTED": "SIGNED_LAUNCHER_COMPLETE_DESCENDANT_PROCESS_TREE",
+      "DYNAMIC_LOADER_WORKLOAD_BOUNDARY_ATTESTATION_UNIMPLEMENTED": "PORTABLE_RUNTIME_HOST_COMPLETION_AND_SIGNED_PROCESS_IMAGE_OBSERVATION",
+      "GPU_IDENTIFIER_PREIMAGE_FORMAT_ATTESTATION_UNIMPLEMENTED": "SIGNED_ACCELERATOR_UUID_PCI_AND_VISIBILITY_OBSERVATION",
+      "TRUSTED_SCHEDULER_ALLOCATION_ATTESTATION_UNIMPLEMENTED": "TRUSTED_SCHEDULER_OR_DEDICATED_ALLOCATION_PROOF",
+      "WORKLOAD_EXECUTION_BINDING_UNIMPLEMENTED": "SIGNED_LAUNCHER_WORKLOAD_COMMAND_AND_PROCESS_TREE_OBSERVATION"
+    },
+    "non_machine_scientific_hard_blockers_retained_without_promotion": [
+      "CHECKPOINT_ARTIFACT_REPLAY_UNIMPLEMENTED",
+      "PYTORCH_COMPILE_EXECUTION_BINDING_UNIMPLEMENTED",
+      "RNG_SEED_APPLICATION_ATTESTATION_UNIMPLEMENTED",
+      "SCIENTIFIC_INPUT_CONSUMPTION_BINDING_UNIMPLEMENTED"
+    ],
+    "non_machine_scientific_hard_blockers_continue_to_block_formal_scientific_run_admission": true,
+    "supplemental_evidence_must_be_externally_signed_and_cross_bound": true,
+    "unknown_or_unclassified_reason_code_action": "BLOCK_MACHINE_BINDING_ADMISSION"
+  },
+  "upstream_semantics": {
+    "compute_environment_v03_formal_admission_is_not_promoted_or_rewritten": true,
+    "compute_environment_v03_reason_codes_retained_verbatim": true,
+    "machine_specific_v03_limitations_require_independent_v04_evidence": true,
+    "non_machine_scientific_execution_limitations_continue_to_block_formal_scientific_run_admission": true,
+    "v04_machine_binding_scope_is_narrower_than_v03_scientific_execution_admission": true
+  }
+}

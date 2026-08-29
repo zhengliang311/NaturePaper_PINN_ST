@@ -23,6 +23,16 @@ configs/physics/sumo_native_result_adapter_contract_v0.1.json. Its exact raw
 SHA-256 is pinned in
 src/cascade_pinn/sumo/native_result_adapter.py.
 
+The same implementation now also accepts the separately pinned paired-event
+contract
+`configs/physics/sumo_native_result_adapter_paired_event_contract_v0.2.json`
+with raw SHA-256
+`426bae0ab51ba82803560d9af986e74465d27c6ec2629f5c80b88375cb72f981`.
+The legacy contract still requires a nonempty extreme-event universe. The
+paired-event contract permits an exactly empty event ledger for a `NO_EVENT`
+control; an upstream scientific-input protocol must bind the arm identity and
+the expected event records. A caller boolean cannot switch this behavior.
+
 ## Independently pinned run authority
 
 The adapter now requires canonical `SUMO-NATIVE-RUN-AUTHORITY-v0.1` bytes and a
@@ -141,8 +151,10 @@ The adapter replays:
 - complete FCD vehicle-space-time coverage, edge/lane coverage, coordinate
   bounds, and observation counts;
 - traffic-signal state coverage at every interval start;
-- a non-empty extreme-event universe, paired START/END records, identical
-  affected road-element sets for each pair, and canonical record order;
+- under the legacy contract, a non-empty extreme-event universe; under the
+  paired-event contract, either an exact empty `NO_EVENT` ledger or a nonempty
+  universe; every nonempty universe still requires paired START/END records,
+  identical affected road-element sets for each pair, and canonical order;
 - final summary counts against the replayed vehicle partition;
 - tripinfo coverage for every departed vehicle, including unfinished and
   vaporized vehicles;
@@ -159,6 +171,10 @@ emergency-braking outcome is **not discarded**: the full result is retained with
 `CONSTRAINT_VIOLATION_RETAINED`, explicit violation codes, and
 `SAFETY_PENALTY_FLAG_REQUIRED_NO_NUMERIC_MAGNITUDE`. This freezes feasibility
 handling without inventing a post-hoc numerical penalty.
+Joint violation codes are emitted as a sorted unique list. A coherent
+teleport START/END pair is therefore retained as an auditable infeasible
+outcome rather than being mistaken for malformed evidence by downstream
+method-pair or baseline-selection replay.
 
 Structural derivation and scientific feasibility are separate. The efficiency
 quantity remains derivable for a retained nonzero-safety or teleport result,

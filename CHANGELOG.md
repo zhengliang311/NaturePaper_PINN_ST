@@ -1,5 +1,51 @@
 # Changelog
 
+## 2026-08-29 - paired primary-comparator replay and machine-binding hardening
+
+- Added a backward-compatible paired-event native SUMO adapter contract. The
+  legacy contract still requires a nonempty extreme-event ledger, while the
+  paired contract admits an exact empty ledger for a `NO_EVENT` control only
+  when upstream scientific-input evidence binds the event arm. Both paths keep
+  formal admission, city-scale use and scientific inference false.
+- Implemented a bounded, non-authorizing v0.5 primary-comparator replay. Every
+  comparator's configuration, dependencies, implementation, budget, build and
+  entry point are bound through a per-execution scientific-input manifest to
+  the native run authority. Complete method-by-case Cartesian replay is
+  required; partial or corrupt evidence emits no candidate.
+- Replaced absolute-case ranking with a paired urban-traffic calibration
+  hierarchy. Nominal `EVENT` and `NO_EVENT` inputs are paired within scientific
+  unit and controller-initialization repeat; all traffic, SUMO and event inputs
+  stay fixed across repeats while only a unique controller seed changes.
+  Repeats are averaged before externally frozen unit weights are applied, and
+  event, no-event and paired-degradation quantities remain exact rationals.
+  Feasibility, three-level reference-relative normal-condition guards and an
+  absolute ceiling are applied before ranking nominal event-arm performance.
+- Closed the diagnostic comparison's method-specific SUMO-configuration gap:
+  each case now binds exact SUMO configuration bytes, complete argv and a
+  planned-route vehicle plan, and every native run must reproduce them. Added
+  a raw-hash-checked locked-design bundle, a single frozen attempt per
+  method-case coordinate, explicit event/control actuation-readback false
+  boundaries and fail-closed near-tie/stability claims.
+- Removed the generic selected-method field. Exact co-winners are retained, a
+  unique diagnostic primary comparator is null on ties, and ASCII ordering is
+  identified only as an administrative representative. The locked-evaluation
+  template retains every frozen public baseline; no global strongest,
+  strongest-resilience or state-of-the-art claim is supported.
+- Hardened the machine-binding v0.4 specification with mutually exclusive
+  contrast classification, exact cross-role traffic-workload pairing,
+  explicit v0.3 reason-code treatment, platform/version-indexed runtime-lock
+  registries, signed chronology through locked-result access, clock-domain
+  uncertainty rules, globally injective instance records, a lossless signed
+  process-lifecycle stream, complete Python/SUMO/TraCI process-tree binding,
+  pairwise authority-key separation, static/dynamic/release trust layers and
+  bounded input resources. The verifier and real evidence remain absent and
+  all admission and execution decisions remain false.
+- Added fail-closed tests for legacy versus paired event semantics,
+  method-to-authority relabelling, exact ties, native safety outcomes,
+  threshold ineligibility, contract drift and the corrected machine-binding
+  invariants. No SUMO traffic step, TraCI connection, PINN training, remote
+  scientific workload or scientific result generation occurred.
+
 ## 2026-08-29 — pre-freeze T2 compute-identity correction
 
 - Corrected the non-authorizing eight-slot companion to schema v0.6.1. Both

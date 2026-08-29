@@ -1,0 +1,245 @@
+{
+  "admission_policy": {
+    "authorizes_pinn_execution": false,
+    "authorizes_sumo_execution": false,
+    "formal_baseline_selection_admission": false,
+    "production_baseline_selection_established": false,
+    "scientific_inference_supported": false
+  },
+  "artifact_schema_policy": {
+    "calibration_case_specification": {
+      "event_arm_values": [
+        "EVENT",
+        "NO_EVENT"
+      ],
+      "extreme_event_specification_schema": "T2-BASELINE-EXTREME-EVENT-SPECIFICATION-v0.5.0",
+      "native_event_ledger_records_must_equal_frozen_event_specification_records": true,
+      "exact_raw_case_artifact_roles": [
+        "extreme_event_specification",
+        "planned_route_vehicle_plan",
+        "random_seed_specification",
+        "road_network",
+        "signal_control_evaluation_specification",
+        "sumo_command_specification",
+        "sumo_configuration",
+        "traffic_demand"
+      ],
+      "algorithmic_repeat_type": "CONTROLLER_INITIALIZATION_ONLY",
+      "planned_route_plan_schema": "T2-BASELINE-PLANNED-ROUTE-PLAN-v0.5.0",
+      "random_seed_specification_schema": "T2-BASELINE-RANDOM-SEED-SPECIFICATION-v0.5.0",
+      "sumo_command_specification_schema": "T2-BASELINE-SUMO-COMMAND-SPECIFICATION-v0.5.0",
+      "sumo_configuration_and_exact_cli_argv_must_be_common_across_methods_and_paired_arms": true,
+      "actual_native_route_vehicles_must_equal_the_frozen_planned_route_plan": true,
+      "different_algorithmic_repeats_may_change_only_controller_initialization_seed": true,
+      "schema_version": "T2-BASELINE-CALIBRATION-CASE-SPECIFICATION-v0.5.0"
+    },
+    "calibration_roster": {
+      "calibration_case_order": [
+        "scientific_unit_id",
+        "algorithmic_repeat_id",
+        "event_arm",
+        "calibration_case_id"
+      ],
+      "execution_order": [
+        "method_id",
+        "calibration_case_order"
+      ],
+      "exact_cartesian_product_required": true,
+      "exact_event_arm_pair_per_unit_repeat_required": true,
+      "identical_repeat_roster_across_units_required": true,
+      "only_split_role": "CALIBRATION",
+      "schema_version": "T2-BASELINE-CALIBRATION-ROSTER-v0.5.0",
+      "unit_weights_must_be_positive_reduced_rationals_summing_to_one": true
+    },
+    "comparator_registry": {
+      "artifact_raw_hash_fields": [
+        "budget_specification_raw_sha256",
+        "build_manifest_raw_sha256",
+        "configuration_raw_sha256",
+        "dependency_lock_raw_sha256",
+        "entrypoint_argv_raw_sha256",
+        "implementation_artifact_raw_sha256"
+      ],
+      "minimum_comparator_count": 2,
+      "raw_bytes_required_for_every_artifact_hash": true,
+      "schema_version": "T2-BASELINE-COMPARATOR-REGISTRY-v0.5.0"
+    },
+    "scientific_input_manifest": {
+      "authority_must_bind_exact_raw_sha256": true,
+      "binds_calibration_case_specification": true,
+      "binds_complete_comparator_artifact_set": true,
+      "binds_main_experiment_template": true,
+      "binds_method_id_output_namespace_and_source_commit": true,
+      "binds_attempt_identity_and_exact_sumo_command_specification": true,
+      "schema_version": "T2-BASELINE-CALIBRATION-SCIENTIFIC-INPUT-v0.5.0"
+    }
+  },
+  "canonicalization_policy": {
+    "canonical_evidence_json": "UTF8_NFC_SORTED_KEYS_COMPACT_ONE_TERMINAL_LF",
+    "contract_bytes_may_be_pretty_printed_but_are_exact_hash_pinned": true,
+    "duplicate_json_keys": "FORBIDDEN",
+    "floating_point_json_numbers": "FORBIDDEN",
+    "non_finite_json_numbers": "FORBIDDEN",
+    "raw_non_json_artifacts_are_hashed_without_normalization": true
+  },
+  "chronology_policy": {
+    "caller_supplied_key_status_timestamp_or_boolean_establishes_chronology": false,
+    "future_external_sequence": [
+      "INPUTS_FROZEN",
+      "CALIBRATION_AUTHORITIES_ISSUED",
+      "CALIBRATION_EVIDENCE_CLOSED",
+      "PRIMARY_COMPARATOR_COMMITTED",
+      "LOCKED_RESULTS_RELEASED"
+    ],
+    "future_issuer_key_source": "SEPARATELY_PINNED_EXTERNAL_TRUST_ROOT",
+    "future_signature_scheme": "Ed25519",
+    "trusted_external_chronology_established": false
+  },
+  "contract_id": "t2-baseline-selection-raw-replay-v0.5",
+  "failure_policy": {
+    "adapter_or_raw_evidence_failure_action": "NO_CANDIDATE_EMITTED_FAIL_CLOSED",
+    "complete_case_deletion_allowed": false,
+    "failed_or_missing_execution_replacement_allowed": false,
+    "infrastructure_or_evidence_failure_is_a_scientific_score": false,
+    "method_level_scientific_ineligibility_is_retained_in_output": true,
+    "native_safety_or_traffic_feasibility_failure_excludes_method_from_primary_selection": true,
+    "partial_raw_matrix_ranking_allowed": false,
+    "roster_reconstruction_after_outcome_access_allowed": false
+  },
+  "attempt_policy": {
+    "attempt_policy_id": "ONE_FROZEN_ATTEMPT_PER_METHOD_CASE_v0.5",
+    "attempt_index": 1,
+    "frozen_attempts_per_method_case": 1,
+    "infrastructure_or_unattributed_failure_action": "NO_CANDIDATE_NEW_CAMPAIGN_REQUIRED",
+    "no_hidden_prior_attempts_established": false,
+    "outcome_conditional_retry_allowed": false,
+    "same_campaign_replacement_allowed": false,
+    "trusted_attempt_chronology_established": false,
+    "trusted_failure_attribution_established": false
+  },
+  "actuation_and_input_consumption_policy": {
+    "event_ledger_is_event_actuation_readback": false,
+    "extreme_event_actuation_and_readback_closure_established": false,
+    "four_stage_six_boundary_control_readback_established": false,
+    "signal_ledger_is_controller_implementation_readback": false,
+    "traffic_signal_control_action_closure_established": false,
+    "trusted_launcher_input_consumption_established": false
+  },
+  "implementation_status": {
+    "bounded_raw_replay_verifier": "IMPLEMENTED_DIAGNOSTIC_ONLY",
+    "city_scale_streaming_native_adapter_v0_3": "NOT_IMPLEMENTED_FAIL_CLOSED",
+    "external_signed_chronology": "NOT_IMPLEMENTED_FAIL_CLOSED",
+    "formal_machine_binding": "NOT_IMPLEMENTED_FAIL_CLOSED",
+    "production_baseline_selection": "NOT_IMPLEMENTED_FAIL_CLOSED",
+    "trusted_launcher_method_execution_closure": "NOT_IMPLEMENTED_FAIL_CLOSED"
+  },
+  "machine_binding_policy": {
+    "different_runtime_receipt_hashes_are_allowed_and_retained": true,
+    "formal_cross_machine_equivalence_established": false,
+    "matching_source_sumo_binary_and_version_strings_establish_machine_equivalence": false,
+    "production_use_requires_t2_machine_binding_admission": true,
+    "runtime_receipt_reuse_across_distinct_executions_required": false
+  },
+  "main_experiment_template_policy": {
+    "all_frozen_baseline_method_ids_must_be_retained_in_locked_evaluation": true,
+    "event_arms": [
+      "EVENT",
+      "NO_EVENT"
+    ],
+    "locked_result_artifact_hash_list_must_be_empty_at_selection_time": true,
+    "calibration_and_locked_parent_event_clusters_must_be_disjoint": true,
+    "candidate_method_id_must_not_be_a_baseline_method_id": true,
+    "exact_locked_design_artifact_roles": [
+      "analysis_plan",
+      "candidate_artifact_manifest",
+      "eligibility_policy",
+      "inference_and_multiplicity_policy",
+      "locked_case_roster",
+      "locked_scientific_unit_weights",
+      "split_purge_embargo_manifest",
+      "statistical_code_manifest",
+      "terminal_horizon_and_sensitivity_plan"
+    ],
+    "locked_design_artifact_contents_structurally_replayed": false,
+    "external_preoutcome_locked_design_commitment_established": false,
+    "schema_version": "T2-MAIN-EXPERIMENT-TEMPLATE-v0.5.0"
+  },
+  "metric_policy": {
+    "aggregation_rule": "EXACT_RATIONAL_REPEAT_MEAN_THEN_PREREGISTERED_SCIENTIFIC_UNIT_WEIGHTED_MEAN",
+    "algorithmic_repeats_do_not_increase_scientific_sample_size": true,
+    "completion_and_failure_thresholds_are_exact_frozen_rationals": true,
+    "event_and_no_event_absolute_performance_must_both_be_reported": true,
+    "finite_horizon_metric_is_not_complete_trip_time_or_recovery_time": true,
+    "lower_is_better": true,
+    "no_event_performance_ceiling_required": true,
+    "no_event_reference_guard_cross_repeat_or_unit_compensation_allowed": false,
+    "no_event_reference_guard_required_at_repeat_case_scientific_unit_and_weighted_levels": true,
+    "formal_no_event_noninferiority_established": false,
+    "paired_degradation_definition": "EVENT_MINUS_NO_EVENT_PER_PLANNED_VEHICLE",
+    "primary_metric_id": "planned_demand_finite_horizon_system_time_lower_bound_sum_ms",
+    "primary_metric_unit": "milliseconds",
+    "primary_ranking_rule": "LOWEST_WEIGHTED_NOMINAL_EVENT_ARM_MEAN_AMONG_FULLY_FEASIBLE_METHODS",
+    "primary_score_unit": "milliseconds_per_planned_vehicle",
+    "planned_vehicle_crosschecks": [
+      "completion_rate_denominator",
+      "arrived_plus_failed_plus_unfinished",
+      "unique_route_ledger_vehicle_count"
+    ],
+    "scientific_unit_weights_define_the_frozen_calibration_target_distribution": true,
+    "tie_break_rule": "ASCENDING_ASCII_BYTE_ORDER",
+    "tie_break_rule_is_administrative_not_scientific": true
+  },
+  "native_adapter_policy": {
+    "adapter_call": "native_result_adapter.derive_native_result_receipt",
+    "adapter_receipt_may_be_supplied_by_caller": false,
+    "city_scale_streaming_v0_3_implemented": false,
+    "contract_raw_sha256": "426bae0ab51ba82803560d9af986e74465d27c6ec2629f5c80b88375cb72f981",
+    "contract_relative_path": "configs/physics/sumo_native_result_adapter_paired_event_contract_v0.2.json",
+    "required_true_receipt_fields": [
+      "diagnostic_native_result_derivation_pass",
+      "efficiency_metric_derivation_valid",
+      "native_work_count_replay_passed"
+    ],
+    "source_raw_sha256": "69e80889da6a5941d5a566bd7da329e4b78e8aedd8fd76de14da1d526e3b5d9a",
+    "source_relative_path": "src/cascade_pinn/sumo/native_result_adapter.py",
+    "v0_1_is_bounded_in_memory_diagnostic_only": true
+  },
+  "output_policy": {
+    "administrative_representative_is_not_a_stronger_scientific_claim": true,
+    "all_admission_values_are_false": true,
+    "all_exact_primary_co_winners_are_reported": true,
+    "diagnostic_primary_comparator_is_null_when_no_unique_winner_exists": true,
+    "no_generic_selected_method_id_field": true,
+    "scientifically_supported_primary_comparator_must_be_null": true,
+    "scientifically_unique_primary_comparator_established": false,
+    "selection_stability_established": false,
+    "schema_version": "T2-BASELINE-SELECTION-RAW-REPLAY-CANDIDATE-v0.5.0",
+    "status": "RAW_NATIVE_REPLAY_COMPLETE_EXTERNAL_CHRONOLOGY_ABSENT_NON_AUTHORIZING"
+  },
+  "scale_and_inference_boundary": {
+    "calibration_results_are_not_confirmatory_effect_evidence": true,
+    "cluster_robust_selection_uncertainty_implemented": false,
+    "locked_test_must_report_all_major_public_baselines": true,
+    "minimum_real_city_event_cluster_and_repeat_design_not_fixed_here": true,
+    "multiple_terminal_horizon_sensitivity_required_for_scientific_reporting": true,
+    "production_city_scale_replay_supported": false,
+    "scientific_inference_supported": false
+  },
+  "selection_uncertainty_policy": {
+    "cluster_level_selection_stability_implemented": false,
+    "exact_unique_minimum_is_diagnostic_only": true,
+    "near_tie_analysis_implemented": false,
+    "near_tie_margin_prespecified": false,
+    "scientifically_unique_primary_comparator_established": false,
+    "selection_stability_established": false
+  },
+  "selection_claim_policy": {
+    "allowed_scope": "PRIMARY_NOMINAL_EVENT_ARM_PERFORMANCE_COMPARATOR_WITHIN_FROZEN_FEASIBLE_UNIVERSE",
+    "global_strongest_or_state_of_the_art_claim_allowed": false,
+    "paired_event_degradation_is_reported_but_not_the_sole_ranking_objective": true,
+    "strongest_resilience_baseline_claim_allowed": false,
+    "unique_winner_requires_exactly_one_method_at_the_minimum_primary_score": true
+  },
+  "schema_version": "T2-BASELINE-SELECTION-RAW-REPLAY-CONTRACT-v0.5.0",
+  "status": "SOFTWARE_RAW_REPLAY_IMPLEMENTED_EXTERNAL_CHRONOLOGY_AND_STREAMING_ADAPTER_ABSENT"
+}

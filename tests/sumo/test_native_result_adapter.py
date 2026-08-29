@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import json
 from dataclasses import replace
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from cascade_pinn.sumo import baseline_selection_raw_replay_v05 as baseline_module
 from cascade_pinn.sumo import native_result_adapter as module
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1221,8 +1223,8 @@ def test_retains_teleport_end_then_same_step_arrival_but_marks_joint_ineligible(
     assert receipt["diagnostic_native_result_derivation_pass"] is True
     assert receipt["efficiency_metric_derivation_valid"] is True
     assert receipt["joint_constraint_violation_codes"] == [
-        "TELEPORT_STARTS_NONZERO",
         "TELEPORT_ENDS_NONZERO",
+        "TELEPORT_STARTS_NONZERO",
     ]
     assert receipt["joint_feasibility_for_primary_comparison"] is False
     assert receipt["selection_eligible"] is False
@@ -1436,3 +1438,1107 @@ def test_contract_is_pinned_and_cannot_enable_formal_admission() -> None:
     ]
     assert contract["cross_source_requirements"]["teleport_start_disjoint_from_arrival_and_removal"]
     assert contract["scale_boundary"]["city_scale_streaming_fcd_adapter_implemented"] is False
+
+
+def _reauthorize_scientific_input(
+    evidence: module.SumoNativeResultEvidence,
+    scientific_input_raw: bytes,
+) -> module.SumoNativeResultEvidence:
+    authority = json.loads(evidence.run_authority_raw)
+    authority["adapter_contract_raw_sha256"] = module.EXPECTED_PAIRED_EVENT_CONTRACT_SHA256
+    authority["scientific_input_manifest_sha256"] = module._sha256(scientific_input_raw)
+    authority_raw = _canonical(authority)
+    authority_raw_sha256 = module._sha256(authority_raw)
+    records = _records(evidence.execution_trace_raw)
+    for index in (0, len(records) - 1):
+        payload = _trace_payload(records[index])
+        payload["run_authority_raw_sha256"] = authority_raw_sha256
+        records[index]["canonical_payload_json"] = _canonical_text(payload)
+    trace_raw = _rehash_records(
+        records,
+        genesis=authority["prelaunch_execution_trace_head_sha256"],
+    )
+    manifest = json.loads(evidence.source_output_manifest_raw)
+    manifest["adapter_contract_raw_sha256"] = module.EXPECTED_PAIRED_EVENT_CONTRACT_SHA256
+    manifest["run_authority_raw_sha256"] = authority_raw_sha256
+    manifest["scientific_input_manifest_sha256"] = module._sha256(scientific_input_raw)
+    trace_row = next(
+        item for item in manifest["artifacts"] if item["artifact_id"] == "execution_trace"
+    )
+    trace_row["byte_length"] = len(trace_raw)
+    trace_row["raw_sha256"] = module._sha256(trace_raw)
+    manifest["execution_trace_head_sha256"] = records[-1]["record_sha256"]
+    manifest["execution_trace_record_count"] = len(records)
+    return replace(
+        evidence,
+        execution_trace_raw=trace_raw,
+        run_authority_raw=authority_raw,
+        source_output_manifest_raw=_canonical(manifest),
+    )
+
+
+def _reauthorize_sumo_cli(
+    evidence: module.SumoNativeResultEvidence,
+    argv: list[str],
+) -> module.SumoNativeResultEvidence:
+    authority = json.loads(evidence.run_authority_raw)
+    authority["sumo_cli_argv"] = argv
+    authority["sumo_cli_argv_sha256"] = module._sha256(_canonical(argv))
+    authority_raw = _canonical(authority)
+    authority_raw_sha256 = module._sha256(authority_raw)
+    records = _records(evidence.execution_trace_raw)
+    for index in (0, len(records) - 1):
+        payload = _trace_payload(records[index])
+        payload["run_authority_raw_sha256"] = authority_raw_sha256
+        records[index]["canonical_payload_json"] = _canonical_text(payload)
+    trace_raw = _rehash_records(
+        records,
+        genesis=authority["prelaunch_execution_trace_head_sha256"],
+    )
+    manifest = json.loads(evidence.source_output_manifest_raw)
+    manifest["run_authority_raw_sha256"] = authority_raw_sha256
+    manifest["sumo_cli_argv_sha256"] = authority["sumo_cli_argv_sha256"]
+    trace_row = next(
+        item for item in manifest["artifacts"] if item["artifact_id"] == "execution_trace"
+    )
+    trace_row["byte_length"] = len(trace_raw)
+    trace_row["raw_sha256"] = module._sha256(trace_raw)
+    manifest["execution_trace_head_sha256"] = records[-1]["record_sha256"]
+    manifest["execution_trace_record_count"] = len(records)
+    return replace(
+        evidence,
+        execution_trace_raw=trace_raw,
+        run_authority_raw=authority_raw,
+        source_output_manifest_raw=_canonical(manifest),
+    )
+
+
+def _baseline_selection_fixture() -> tuple[
+    baseline_module.BaselineSelectionRawEvidenceV05,
+    str,
+]:
+    source_commit = "1" * 40
+    methods = ["alternate_baseline", "strongest_baseline"]
+    configurations = {method_id: f"configuration:{method_id}".encode() for method_id in methods}
+    dependencies = {method_id: f"dependency:{method_id}".encode() for method_id in methods}
+    implementations = {method_id: f"implementation:{method_id}".encode() for method_id in methods}
+    budgets = {method_id: b"fixed-work:two-sumo-steps" for method_id in methods}
+    builds = {method_id: f"build:{method_id}".encode() for method_id in methods}
+    entrypoints = {method_id: f"entrypoint:{method_id}".encode() for method_id in methods}
+    registry_raw = _canonical(
+        {
+            "comparator_universe_id": "baseline-universe-test",
+            "comparators": [
+                {
+                    "budget_specification_raw_sha256": module._sha256(budgets[method_id]),
+                    "build_manifest_raw_sha256": module._sha256(builds[method_id]),
+                    "configuration_raw_sha256": module._sha256(configurations[method_id]),
+                    "dependency_lock_raw_sha256": module._sha256(dependencies[method_id]),
+                    "entrypoint_argv_raw_sha256": module._sha256(entrypoints[method_id]),
+                    "implementation_artifact_raw_sha256": module._sha256(
+                        implementations[method_id]
+                    ),
+                    "method_id": method_id,
+                }
+                for method_id in methods
+            ],
+            "frozen_source_commit": source_commit,
+            "schema_version": baseline_module.REGISTRY_SCHEMA_VERSION,
+        }
+    )
+    locked_design_artifacts = {
+        role: f"locked-design:{role}".encode()
+        for role in baseline_module.LOCKED_DESIGN_ARTIFACT_ROLES
+    }
+    main_template_raw = _canonical(
+        {
+            "baseline_method_ids_retained_in_locked_evaluation": methods,
+            "calibration_parent_event_cluster_ids": [
+                "event-cluster-001",
+                "event-cluster-002",
+            ],
+            "candidate_method_id": "cascade_pinn_candidate",
+            "event_arms": ["EVENT", "NO_EVENT"],
+            "frozen_source_commit": source_commit,
+            "locked_design_artifact_raw_sha256_by_role": {
+                role: module._sha256(locked_design_artifacts[role])
+                for role in baseline_module.LOCKED_DESIGN_ARTIFACT_ROLES
+            },
+            "locked_design_id": "locked-design-test",
+            "locked_parent_event_cluster_ids": ["locked-event-cluster-001"],
+            "locked_result_artifact_raw_sha256_values": [],
+            "primary_metric_id": baseline_module.PRIMARY_METRIC_ID,
+            "schema_version": baseline_module.MAIN_TEMPLATE_SCHEMA_VERSION,
+        }
+    )
+    case_template_native = _fixture(run_id="event_record_template")
+    event_records = json.loads(case_template_native.event_ledger_raw)["records"]
+    planned_route_vehicles = json.loads(case_template_native.route_ledger_raw)["vehicles"]
+    case_rows: list[dict[str, Any]] = []
+    case_specs: dict[str, bytes] = {}
+    road_networks: dict[str, bytes] = {}
+    traffic_demands: dict[str, bytes] = {}
+    planned_route_plans: dict[str, bytes] = {}
+    event_specifications: dict[str, bytes] = {}
+    signal_specifications: dict[str, bytes] = {}
+    seed_specifications: dict[str, bytes] = {}
+    sumo_configurations: dict[str, bytes] = {}
+    sumo_command_specifications: dict[str, bytes] = {}
+    exact_sumo_cli_argv = [
+        "sumo",
+        "--step-length",
+        "0.5",
+        "--summary-output",
+        "summary.xml",
+    ]
+    unit_weights = {
+        "unit-001": {"denominator": 3, "numerator": 1},
+        "unit-002": {"denominator": 3, "numerator": 2},
+    }
+    for unit_number in (1, 2):
+        unit_id = f"unit-{unit_number:03d}"
+        city_id = f"city-{unit_number:03d}"
+        cluster_id = f"event-cluster-{unit_number:03d}"
+        demand_replicate_id = f"demand-replicate-{unit_number:03d}"
+        for repeat_number in (1, 2):
+            repeat_id = f"repeat-{repeat_number:03d}"
+            seed_raw = _canonical(
+                {
+                    "algorithmic_initialization_seed": repeat_number,
+                    "event_realization_seed": 40 + 10 * unit_number + 3,
+                    "route_choice_seed": 40 + 10 * unit_number + 2,
+                    "schema_version": baseline_module.RANDOM_SEED_SPEC_SCHEMA_VERSION,
+                    "sumo_simulation_seed": 40 + 10 * unit_number + 4,
+                    "traffic_demand_seed": 40 + 10 * unit_number + 1,
+                }
+            )
+            for event_arm in ("EVENT", "NO_EVENT"):
+                arm_id = event_arm.lower().replace("_", "-")
+                case_id = f"{unit_id}-{repeat_id}-{arm_id}"
+                road_networks[case_id] = f"road-network:{unit_id}".encode()
+                traffic_demands[case_id] = f"traffic-demand:{unit_id}".encode()
+                planned_route_plans[case_id] = _canonical(
+                    {
+                        "schema_version": baseline_module.PLANNED_ROUTE_PLAN_SCHEMA_VERSION,
+                        "vehicles": planned_route_vehicles,
+                    }
+                )
+                signal_specifications[case_id] = (
+                    f"signal-evaluation-context:{unit_id}".encode()
+                )
+                seed_specifications[case_id] = seed_raw
+                sumo_configurations[case_id] = f"sumo-configuration:{unit_id}".encode()
+                sumo_command_specifications[case_id] = _canonical(
+                    {
+                        "caller_classified_semantic_tokens_allowed": False,
+                        "exact_sumo_cli_argv": exact_sumo_cli_argv,
+                        "output_namespace_transport": (
+                            "OUT_OF_BAND_ISOLATED_WORKING_DIRECTORY"
+                        ),
+                        "schema_version": baseline_module.SUMO_COMMAND_SPEC_SCHEMA_VERSION,
+                        "shell_command_allowed": False,
+                        "sumo_configuration_raw_sha256": module._sha256(
+                            sumo_configurations[case_id]
+                        ),
+                    }
+                )
+                event_specifications[case_id] = _canonical(
+                    {
+                        "event_arm": event_arm,
+                        "records": event_records if event_arm == "EVENT" else [],
+                        "schema_version": (
+                            "T2-BASELINE-EXTREME-EVENT-SPECIFICATION-v0.5.0"
+                        ),
+                    }
+                )
+                case_specs[case_id] = _canonical(
+                    {
+                        "algorithmic_repeat_id": repeat_id,
+                        "algorithmic_repeat_type": baseline_module.ALGORITHMIC_REPEAT_TYPE,
+                        "calibration_case_id": case_id,
+                        "city_id": city_id,
+                        "event_arm": event_arm,
+                        "extreme_event_specification_raw_sha256": module._sha256(
+                            event_specifications[case_id]
+                        ),
+                        "parent_event_cluster_id": cluster_id,
+                        "planned_route_vehicle_plan_raw_sha256": module._sha256(
+                            planned_route_plans[case_id]
+                        ),
+                        "random_seed_specification_raw_sha256": module._sha256(
+                            seed_specifications[case_id]
+                        ),
+                        "road_network_raw_sha256": module._sha256(road_networks[case_id]),
+                        "schema_version": baseline_module.CASE_SPEC_SCHEMA_VERSION,
+                        "scientific_unit_id": unit_id,
+                        "signal_control_evaluation_specification_raw_sha256": (
+                            module._sha256(signal_specifications[case_id])
+                        ),
+                        "start_time_ms": 0,
+                        "step_length_ms": 500,
+                        "sumo_command_specification_raw_sha256": module._sha256(
+                            sumo_command_specifications[case_id]
+                        ),
+                        "sumo_configuration_raw_sha256": module._sha256(
+                            sumo_configurations[case_id]
+                        ),
+                        "terminal_time_ms": 1000,
+                        "traffic_demand_raw_sha256": module._sha256(
+                            traffic_demands[case_id]
+                        ),
+                        "traffic_demand_replicate_id": demand_replicate_id,
+                    }
+                )
+                case_rows.append(
+                    {
+                        "algorithmic_repeat_id": repeat_id,
+                        "algorithmic_repeat_type": (
+                            baseline_module.ALGORITHMIC_REPEAT_TYPE
+                        ),
+                        "calibration_case_id": case_id,
+                        "case_specification_raw_sha256": module._sha256(
+                            case_specs[case_id]
+                        ),
+                        "city_id": city_id,
+                        "event_arm": event_arm,
+                        "parent_event_cluster_id": cluster_id,
+                        "scientific_unit_id": unit_id,
+                        "split_role": "CALIBRATION",
+                        "traffic_demand_replicate_id": demand_replicate_id,
+                        "unit_weight": unit_weights[unit_id],
+                    }
+                )
+
+    native_by_execution: dict[str, module.SumoNativeResultEvidence] = {}
+    scientific_inputs: dict[str, bytes] = {}
+    execution_records: list[dict[str, Any]] = []
+    comparator_hash_fields = (
+        "budget_specification_raw_sha256",
+        "build_manifest_raw_sha256",
+        "configuration_raw_sha256",
+        "dependency_lock_raw_sha256",
+        "entrypoint_argv_raw_sha256",
+        "implementation_artifact_raw_sha256",
+    )
+    comparator_by_method = {
+        row["method_id"]: row for row in json.loads(registry_raw)["comparators"]
+    }
+    for method_id in methods:
+        for case_row in case_rows:
+            case_id = case_row["calibration_case_id"]
+            execution_id = f"{method_id}:{case_id}"
+            attempt_id = f"attempt:{execution_id}"
+            native = _fixture(run_id=f"baseline_{method_id}_{case_id}")
+            if case_row["event_arm"] == "NO_EVENT":
+                event_ledger = json.loads(native.event_ledger_raw)
+                event_ledger["records"] = []
+                native = _reauthorize_bound_artifact(
+                    native,
+                    field="event_ledger_raw",
+                    raw=_canonical(event_ledger),
+                )
+            authority = json.loads(native.run_authority_raw)
+            scientific_input_raw = _canonical(
+                {
+                    "attempt_id": attempt_id,
+                    "attempt_index": 1,
+                    "attempt_policy_id": "ONE_FROZEN_ATTEMPT_PER_METHOD_CASE_v0.5",
+                    "calibration_case_specification_raw_sha256": module._sha256(
+                        case_specs[case_id]
+                    ),
+                    "comparator_artifact_raw_sha256_by_role": {
+                        field: comparator_by_method[method_id][field]
+                        for field in comparator_hash_fields
+                    },
+                    "main_experiment_template_raw_sha256": module._sha256(main_template_raw),
+                    "method_id": method_id,
+                    "output_namespace_sha256": authority["output_namespace_sha256"],
+                    "schema_version": baseline_module.SCIENTIFIC_INPUT_SCHEMA_VERSION,
+                    "source_commit": source_commit,
+                    "sumo_command_specification_raw_sha256": module._sha256(
+                        sumo_command_specifications[case_id]
+                    ),
+                }
+            )
+            native = _reauthorize_scientific_input(native, scientific_input_raw)
+            authority = json.loads(native.run_authority_raw)
+            scientific_inputs[execution_id] = scientific_input_raw
+            native_by_execution[execution_id] = native
+            execution_records.append(
+                {
+                    "attempt_id": attempt_id,
+                    "attempt_index": 1,
+                    "attempt_policy_id": "ONE_FROZEN_ATTEMPT_PER_METHOD_CASE_v0.5",
+                    "calibration_case_id": case_id,
+                    "execution_id": execution_id,
+                    "expected_run_authority_raw_sha256": module._sha256(
+                        native.run_authority_raw
+                    ),
+                    "expected_scientific_input_manifest_raw_sha256": module._sha256(
+                        scientific_input_raw
+                    ),
+                    "method_id": method_id,
+                    "output_namespace_sha256": authority["output_namespace_sha256"],
+                }
+            )
+    roster_raw = _canonical(
+        {
+            "calibration_cases": case_rows,
+            "comparator_registry_raw_sha256": module._sha256(registry_raw),
+            "eligibility_policy": {
+                "maximum_failed_vehicle_fraction_per_case": {
+                    "denominator": 1,
+                    "numerator": 0,
+                },
+                "maximum_no_event_excess_per_repeat_case_ms_per_planned_vehicle": {
+                    "denominator": 1,
+                    "numerator": 0,
+                },
+                "maximum_no_event_excess_per_scientific_unit_mean_ms_per_planned_vehicle": {
+                    "denominator": 1,
+                    "numerator": 0,
+                },
+                "maximum_no_event_excess_weighted_mean_ms_per_planned_vehicle": {
+                    "denominator": 1,
+                    "numerator": 0,
+                },
+                "maximum_weighted_no_event_mean_ms_per_planned_vehicle": {
+                    "denominator": 1,
+                    "numerator": 1000,
+                },
+                "minimum_completion_rate_per_case": {"denominator": 2, "numerator": 1},
+                "no_event_guard_reference_method_id": "alternate_baseline",
+            },
+            "execution_records": execution_records,
+            "frozen_source_commit": source_commit,
+            "main_experiment_template_raw_sha256": module._sha256(main_template_raw),
+            "roster_id": "baseline-calibration-roster-test",
+            "schema_version": baseline_module.ROSTER_SCHEMA_VERSION,
+        }
+    )
+    return (
+        baseline_module.BaselineSelectionRawEvidenceV05(
+            comparator_registry_raw=registry_raw,
+            calibration_roster_raw=roster_raw,
+            main_experiment_template_raw=main_template_raw,
+            locked_design_artifact_raw_by_role=locked_design_artifacts,
+            calibration_case_specification_raw_by_case=case_specs,
+            road_network_raw_by_case=road_networks,
+            traffic_demand_raw_by_case=traffic_demands,
+            planned_route_vehicle_plan_raw_by_case=planned_route_plans,
+            extreme_event_specification_raw_by_case=event_specifications,
+            signal_control_evaluation_specification_raw_by_case=signal_specifications,
+            random_seed_specification_raw_by_case=seed_specifications,
+            sumo_configuration_raw_by_case=sumo_configurations,
+            sumo_command_specification_raw_by_case=sumo_command_specifications,
+            comparator_configuration_raw_by_method=configurations,
+            comparator_dependency_lock_raw_by_method=dependencies,
+            comparator_implementation_artifact_raw_by_method=implementations,
+            comparator_budget_specification_raw_by_method=budgets,
+            comparator_build_manifest_raw_by_method=builds,
+            comparator_entrypoint_argv_raw_by_method=entrypoints,
+            scientific_input_manifest_raw_by_execution_id=scientific_inputs,
+            native_evidence_by_execution_id=native_by_execution,
+        ),
+        source_commit,
+    )
+
+
+def _baseline_candidate() -> tuple[
+    bytes,
+    baseline_module.BaselineSelectionRawEvidenceV05,
+    str,
+]:
+    evidence, source_commit = _baseline_selection_fixture()
+    raw = baseline_module.generate_baseline_selection_candidate_v05(
+        evidence=evidence,
+        generator_source_commit=source_commit,
+    )
+    return raw, evidence, source_commit
+
+
+def test_baseline_selection_replays_native_metrics_with_exact_rational_tie_break() -> None:
+    raw, evidence, source_commit = _baseline_candidate()
+    candidate = json.loads(raw)
+    assert candidate["diagnostic_primary_comparator_method_id_or_null"] is None
+    assert candidate["exact_primary_co_winner_method_ids"] == [
+        "alternate_baseline",
+        "strongest_baseline",
+    ]
+    assert (
+        candidate["administrative_tie_break_representative_method_id_or_null"]
+        == "alternate_baseline"
+    )
+    assert candidate["selection_scope"] == baseline_module.SELECTION_SCOPE
+    assert candidate["aggregation_rule"] == baseline_module.AGGREGATION_RULE
+    assert candidate["external_selection_chronology_established"] is False
+    assert candidate["production_city_scale_native_replay_supported"] is False
+    assert candidate["extreme_event_actuation_and_readback_closure_established"] is False
+    assert candidate["traffic_signal_control_action_closure_established"] is False
+    assert candidate["formal_no_event_noninferiority_established"] is False
+    assert candidate["scientifically_supported_primary_comparator_method_id_or_null"] is None
+    assert candidate["scientifically_unique_primary_comparator_established"] is False
+    assert candidate["selection_stability_established"] is False
+    assert candidate["trusted_attempt_chronology_established"] is False
+    assert candidate["trusted_launcher_input_consumption_established"] is False
+    assert all(value is False for value in candidate["admission_policy"].values())
+    assert "score_hex" not in raw.decode("ascii")
+    assert '"selected_method_id"' not in raw.decode("ascii")
+    for record in candidate["method_score_records"]:
+        assert record["primary_selection_eligible"] is True
+        assert record["weighted_event_mean_ms_per_planned_vehicle"] == {
+            "denominator": 1,
+            "numerator": 750,
+        }
+        assert record["weighted_no_event_mean_ms_per_planned_vehicle"] == {
+            "denominator": 1,
+            "numerator": 750,
+        }
+        assert record["weighted_paired_degradation_ms_per_planned_vehicle"] == {
+            "denominator": 1,
+            "numerator": 0,
+        }
+        assert len(record["scientific_unit_records"]) == 2
+        assert all(
+            len(unit_record["repeat_records"]) == 2
+            for unit_record in record["scientific_unit_records"]
+        )
+    verified = baseline_module.verify_baseline_selection_candidate_v05(
+        raw,
+        expected_candidate_raw_sha256=module._sha256(raw),
+        evidence=evidence,
+        expected_generator_source_commit=source_commit,
+    )
+    assert verified == candidate
+
+
+def test_baseline_selection_rejects_incomplete_or_swapped_native_roster() -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    missing = dict(evidence.native_evidence_by_execution_id)
+    missing.pop(sorted(missing)[0])
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="complete frozen execution roster",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(evidence, native_evidence_by_execution_id=missing),
+            generator_source_commit=source_commit,
+        )
+
+    swapped = dict(evidence.native_evidence_by_execution_id)
+    first, second = sorted(swapped)[:2]
+    swapped[first], swapped[second] = swapped[second], swapped[first]
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="native calibration replay failed",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(evidence, native_evidence_by_execution_id=swapped),
+            generator_source_commit=source_commit,
+        )
+
+
+def test_baseline_selection_rejects_locked_split_and_comparator_byte_drift() -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    roster = json.loads(evidence.calibration_roster_raw)
+    roster["calibration_cases"][0]["split_role"] = "LOCKED_TEST"
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="locked or unknown split",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(evidence, calibration_roster_raw=_canonical(roster)),
+            generator_source_commit=source_commit,
+        )
+
+    configurations = dict(evidence.comparator_configuration_raw_by_method)
+    configurations["alternate_baseline"] += b":post-freeze-mutation"
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="configuration evidence raw hash differs",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(
+                evidence,
+                comparator_configuration_raw_by_method=configurations,
+            ),
+            generator_source_commit=source_commit,
+        )
+
+
+def test_baseline_selection_complete_regeneration_rejects_rehashed_selected_method() -> None:
+    raw, evidence, source_commit = _baseline_candidate()
+    forged = json.loads(raw)
+    forged["diagnostic_primary_comparator_method_id_or_null"] = "strongest_baseline"
+    forged.pop("selection_candidate_payload_sha256")
+    forged["selection_candidate_payload_sha256"] = baseline_module._payload_sha256(forged)
+    forged_raw = _canonical(forged)
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="complete native regeneration",
+    ):
+        baseline_module.verify_baseline_selection_candidate_v05(
+            forged_raw,
+            expected_candidate_raw_sha256=module._sha256(forged_raw),
+            evidence=evidence,
+            expected_generator_source_commit=source_commit,
+        )
+
+
+def test_baseline_selection_rejects_method_specific_sumo_traffic_semantics() -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    execution_id = next(
+        item
+        for item in evidence.native_evidence_by_execution_id
+        if item.startswith("strongest_baseline:")
+        and item.endswith("event")
+        and not item.endswith("no-event")
+    )
+    native = evidence.native_evidence_by_execution_id[execution_id]
+    authority = json.loads(native.run_authority_raw)
+    changed_native = _reauthorize_sumo_cli(
+        native,
+        [*authority["sumo_cli_argv"], "--time-to-teleport", "999"],
+    )
+    native_by_execution = dict(evidence.native_evidence_by_execution_id)
+    native_by_execution[execution_id] = changed_native
+    roster = json.loads(evidence.calibration_roster_raw)
+    roster_row = next(
+        row for row in roster["execution_records"] if row["execution_id"] == execution_id
+    )
+    roster_row["expected_run_authority_raw_sha256"] = module._sha256(
+        changed_native.run_authority_raw
+    )
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="native SUMO CLI argv differs",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(
+                evidence,
+                calibration_roster_raw=_canonical(roster),
+                native_evidence_by_execution_id=native_by_execution,
+            ),
+            generator_source_commit=source_commit,
+        )
+
+
+def test_baseline_case_validation_rejects_repeat_scenario_drift_and_seed_reuse() -> None:
+    evidence, _ = _baseline_selection_fixture()
+    roster = json.loads(evidence.calibration_roster_raw)
+    original_rows = {
+        row["calibration_case_id"]: dict(row) for row in roster["calibration_cases"]
+    }
+
+    case_specs = dict(evidence.calibration_case_specification_raw_by_case)
+    traffic_demands = dict(evidence.traffic_demand_raw_by_case)
+    drift_raw = b"traffic-demand:unit-001:forged-repeat-drift"
+    for case_id in original_rows:
+        if "unit-001-repeat-002" not in case_id:
+            continue
+        traffic_demands[case_id] = drift_raw
+        spec = json.loads(case_specs[case_id])
+        spec["traffic_demand_raw_sha256"] = module._sha256(drift_raw)
+        case_specs[case_id] = _canonical(spec)
+        original_rows[case_id]["case_specification_raw_sha256"] = module._sha256(
+            case_specs[case_id]
+        )
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="algorithmic repeats change frozen traffic or simulation inputs",
+    ):
+        baseline_module._case_specifications(
+            evidence=replace(
+                evidence,
+                calibration_case_specification_raw_by_case=case_specs,
+                traffic_demand_raw_by_case=traffic_demands,
+            ),
+            case_rows=original_rows,
+        )
+
+    case_specs = dict(evidence.calibration_case_specification_raw_by_case)
+    route_plans = dict(evidence.planned_route_vehicle_plan_raw_by_case)
+    rows = {
+        row["calibration_case_id"]: dict(row) for row in roster["calibration_cases"]
+    }
+    for case_id in rows:
+        if "unit-001-repeat-002" not in case_id:
+            continue
+        plan = json.loads(route_plans[case_id])
+        plan["vehicles"][0]["route_edge_ids"][-1] = "edge_forged"
+        route_plans[case_id] = _canonical(plan)
+        spec = json.loads(case_specs[case_id])
+        spec["planned_route_vehicle_plan_raw_sha256"] = module._sha256(
+            route_plans[case_id]
+        )
+        case_specs[case_id] = _canonical(spec)
+        rows[case_id]["case_specification_raw_sha256"] = module._sha256(case_specs[case_id])
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="algorithmic repeats change frozen traffic or simulation inputs",
+    ):
+        baseline_module._case_specifications(
+            evidence=replace(
+                evidence,
+                calibration_case_specification_raw_by_case=case_specs,
+                planned_route_vehicle_plan_raw_by_case=route_plans,
+            ),
+            case_rows=rows,
+        )
+
+    case_specs = dict(evidence.calibration_case_specification_raw_by_case)
+    seed_specifications = dict(evidence.random_seed_specification_raw_by_case)
+    repeat_one_seed = next(
+        raw
+        for case_id, raw in seed_specifications.items()
+        if "unit-001-repeat-001" in case_id
+    )
+    rows = {
+        row["calibration_case_id"]: dict(row) for row in roster["calibration_cases"]
+    }
+    for case_id in rows:
+        if "unit-001-repeat-002" not in case_id:
+            continue
+        seed_specifications[case_id] = repeat_one_seed
+        spec = json.loads(case_specs[case_id])
+        spec["random_seed_specification_raw_sha256"] = module._sha256(repeat_one_seed)
+        case_specs[case_id] = _canonical(spec)
+        rows[case_id]["case_specification_raw_sha256"] = module._sha256(case_specs[case_id])
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="algorithmic repeats reuse an initialization seed",
+    ):
+        baseline_module._case_specifications(
+            evidence=replace(
+                evidence,
+                calibration_case_specification_raw_by_case=case_specs,
+                random_seed_specification_raw_by_case=seed_specifications,
+            ),
+            case_rows=rows,
+        )
+
+
+def test_baseline_selection_rejects_locked_design_or_attempt_drift() -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    locked_artifacts = dict(evidence.locked_design_artifact_raw_by_role)
+    locked_artifacts["analysis_plan"] += b":post-freeze-drift"
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="locked-design artifact raw hash differs",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(evidence, locked_design_artifact_raw_by_role=locked_artifacts),
+            generator_source_commit=source_commit,
+        )
+
+    roster = json.loads(evidence.calibration_roster_raw)
+    roster["execution_records"][0]["attempt_index"] = 2
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="calibration attempt policy differs",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(evidence, calibration_roster_raw=_canonical(roster)),
+            generator_source_commit=source_commit,
+        )
+
+    evidence, source_commit = _baseline_selection_fixture()
+    manifests = dict(evidence.scientific_input_manifest_raw_by_execution_id)
+    execution_id = sorted(manifests)[0]
+    manifest = json.loads(manifests[execution_id])
+    manifest["attempt_index"] = True
+    manifests[execution_id] = _canonical(manifest)
+    native_by_execution = dict(evidence.native_evidence_by_execution_id)
+    native_by_execution[execution_id] = _reauthorize_scientific_input(
+        native_by_execution[execution_id], manifests[execution_id]
+    )
+    roster = json.loads(evidence.calibration_roster_raw)
+    execution_row = next(
+        row for row in roster["execution_records"] if row["execution_id"] == execution_id
+    )
+    execution_row["expected_scientific_input_manifest_raw_sha256"] = module._sha256(
+        manifests[execution_id]
+    )
+    execution_row["expected_run_authority_raw_sha256"] = module._sha256(
+        native_by_execution[execution_id].run_authority_raw
+    )
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="scientific-input manifest differs",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(
+                evidence,
+                calibration_roster_raw=_canonical(roster),
+                scientific_input_manifest_raw_by_execution_id=manifests,
+                native_evidence_by_execution_id=native_by_execution,
+            ),
+            generator_source_commit=source_commit,
+        )
+
+    roster["execution_records"][0]["attempt_index"] = True
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="calibration attempt policy differs",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(evidence, calibration_roster_raw=_canonical(roster)),
+            generator_source_commit=source_commit,
+        )
+
+
+@pytest.mark.parametrize(
+    ("excess_by_coordinate", "expected_reason", "unexpected_reason"),
+    [
+        (
+            {
+                ("unit-001", "repeat-001"): 10,
+                ("unit-001", "repeat-002"): -10,
+            },
+            "ONE_OR_MORE_NO_EVENT_REPEAT_CASE_GUARDS_EXCEEDED",
+            "ONE_OR_MORE_NO_EVENT_SCIENTIFIC_UNIT_GUARDS_EXCEEDED",
+        ),
+        (
+            {
+                ("unit-001", "repeat-001"): 10,
+                ("unit-001", "repeat-002"): 10,
+                ("unit-002", "repeat-001"): -5,
+                ("unit-002", "repeat-002"): -5,
+            },
+            "ONE_OR_MORE_NO_EVENT_SCIENTIFIC_UNIT_GUARDS_EXCEEDED",
+            "WEIGHTED_NO_EVENT_GUARD_EXCEEDED",
+        ),
+    ],
+)
+def test_no_event_guard_forbids_repeat_or_unit_compensation(
+    monkeypatch: pytest.MonkeyPatch,
+    excess_by_coordinate: dict[tuple[str, str], int],
+    expected_reason: str,
+    unexpected_reason: str,
+) -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    original_projection = baseline_module._native_projection
+
+    def changed_projection(**kwargs: Any) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+        record, traffic, environment = original_projection(**kwargs)
+        execution_id = kwargs["execution"]["execution_id"]
+        if execution_id.startswith("strongest_baseline:") and execution_id.endswith(
+            "no-event"
+        ):
+            case_id = kwargs["execution"]["calibration_case_id"]
+            parts = case_id.split("-")
+            coordinate = ("-".join(parts[:2]), "-".join(parts[2:4]))
+            excess = excess_by_coordinate.get(coordinate, 0)
+            fraction = record["primary_metric_per_planned_vehicle"]
+            value = Fraction(fraction["numerator"], fraction["denominator"]) + excess
+            record = dict(record)
+            record["primary_metric_per_planned_vehicle"] = {
+                "denominator": value.denominator,
+                "numerator": value.numerator,
+            }
+        return record, traffic, environment
+
+    monkeypatch.setattr(baseline_module, "_native_projection", changed_projection)
+    candidate = json.loads(
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=evidence,
+            generator_source_commit=source_commit,
+        )
+    )
+    strongest = next(
+        record
+        for record in candidate["method_score_records"]
+        if record["method_id"] == "strongest_baseline"
+    )
+    assert strongest["primary_selection_eligible"] is False
+    assert expected_reason in strongest["ineligibility_reason_codes"]
+    assert unexpected_reason not in strongest["ineligibility_reason_codes"]
+
+
+def test_no_event_guard_applies_distinct_weighted_margin(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    roster = json.loads(evidence.calibration_roster_raw)
+    for field in (
+        "maximum_no_event_excess_per_repeat_case_ms_per_planned_vehicle",
+        "maximum_no_event_excess_per_scientific_unit_mean_ms_per_planned_vehicle",
+    ):
+        roster["eligibility_policy"][field] = {"denominator": 1, "numerator": 10}
+    evidence = replace(evidence, calibration_roster_raw=_canonical(roster))
+    original_projection = baseline_module._native_projection
+
+    def changed_projection(**kwargs: Any) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+        record, traffic, environment = original_projection(**kwargs)
+        execution_id = kwargs["execution"]["execution_id"]
+        if execution_id.startswith("strongest_baseline:") and execution_id.endswith(
+            "no-event"
+        ):
+            fraction = record["primary_metric_per_planned_vehicle"]
+            value = Fraction(fraction["numerator"], fraction["denominator"]) + 1
+            record = dict(record)
+            record["primary_metric_per_planned_vehicle"] = {
+                "denominator": value.denominator,
+                "numerator": value.numerator,
+            }
+        return record, traffic, environment
+
+    monkeypatch.setattr(baseline_module, "_native_projection", changed_projection)
+    candidate = json.loads(
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=evidence,
+            generator_source_commit=source_commit,
+        )
+    )
+    strongest = next(
+        record
+        for record in candidate["method_score_records"]
+        if record["method_id"] == "strongest_baseline"
+    )
+    assert strongest["ineligibility_reason_codes"] == [
+        "WEIGHTED_NO_EVENT_GUARD_EXCEEDED"
+    ]
+    assert strongest["weighted_no_event_guard_pass"] is False
+
+
+def test_nonuniform_unit_weights_and_repeat_means_use_exact_rationals(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    event_score_by_coordinate = {
+        ("unit-001", "repeat-001"): Fraction(701, 2),
+        ("unit-001", "repeat-002"): Fraction(1000, 3),
+        ("unit-002", "repeat-001"): Fraction(901, 2),
+        ("unit-002", "repeat-002"): Fraction(1400, 3),
+    }
+    original_projection = baseline_module._native_projection
+
+    def changed_projection(**kwargs: Any) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+        record, traffic, environment = original_projection(**kwargs)
+        execution_id = kwargs["execution"]["execution_id"]
+        if execution_id.startswith("strongest_baseline:") and not execution_id.endswith(
+            "no-event"
+        ):
+            parts = kwargs["execution"]["calibration_case_id"].split("-")
+            value = event_score_by_coordinate[
+                ("-".join(parts[:2]), "-".join(parts[2:4]))
+            ]
+            record = dict(record)
+            record["primary_metric_per_planned_vehicle"] = {
+                "denominator": value.denominator,
+                "numerator": value.numerator,
+            }
+        return record, traffic, environment
+
+    monkeypatch.setattr(baseline_module, "_native_projection", changed_projection)
+    candidate = json.loads(
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=evidence,
+            generator_source_commit=source_commit,
+        )
+    )
+    strongest = next(
+        record
+        for record in candidate["method_score_records"]
+        if record["method_id"] == "strongest_baseline"
+    )
+    assert strongest["weighted_event_mean_ms_per_planned_vehicle"] == {
+        "denominator": 36,
+        "numerator": 15109,
+    }
+    assert strongest["weighted_paired_degradation_ms_per_planned_vehicle"] == {
+        "denominator": 36,
+        "numerator": -11891,
+    }
+    assert candidate["diagnostic_primary_comparator_method_id_or_null"] == (
+        "strongest_baseline"
+    )
+    assert candidate["scientifically_supported_primary_comparator_method_id_or_null"] is None
+
+
+def test_paired_event_contract_accepts_empty_control_ledger_but_legacy_contract_rejects() -> None:
+    native = _fixture(run_id="paired_no_event_control")
+    event_ledger = json.loads(native.event_ledger_raw)
+    event_ledger["records"] = []
+    empty_event = _reauthorize_bound_artifact(
+        native,
+        field="event_ledger_raw",
+        raw=_canonical(event_ledger),
+    )
+    with pytest.raises(module.SumoNativeResultAdapterError, match="non-empty list"):
+        module.derive_native_result_receipt(
+            evidence=empty_event,
+            expected_run_authority_sha256=module._sha256(empty_event.run_authority_raw),
+            contract_raw=CONTRACT_RAW,
+        )
+
+    paired = _reauthorize_scientific_input(empty_event, b"paired-scientific-input")
+    paired_contract_raw = (ROOT / module.PAIRED_EVENT_CONTRACT).read_bytes()
+    receipt = json.loads(
+        module.derive_native_result_receipt(
+            evidence=paired,
+            expected_run_authority_sha256=module._sha256(paired.run_authority_raw),
+            contract_raw=paired_contract_raw,
+        )
+    )
+    assert receipt["event_count"] == 0
+    assert (
+        receipt["adapter_contract_raw_sha256"]
+        == module.EXPECTED_PAIRED_EVENT_CONTRACT_SHA256
+    )
+
+
+def test_baseline_selection_threshold_ineligibility_is_retained_without_partial_ranking() -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    roster = json.loads(evidence.calibration_roster_raw)
+    roster["eligibility_policy"]["minimum_completion_rate_per_case"] = {
+        "denominator": 4,
+        "numerator": 3,
+    }
+    raw = baseline_module.generate_baseline_selection_candidate_v05(
+        evidence=replace(evidence, calibration_roster_raw=_canonical(roster)),
+        generator_source_commit=source_commit,
+    )
+    candidate = json.loads(raw)
+    assert candidate["diagnostic_primary_comparator_method_id_or_null"] is None
+    assert candidate["exact_primary_co_winner_method_ids"] == []
+    assert candidate["administrative_tie_break_representative_method_id_or_null"] is None
+    assert all(
+        record["ineligibility_reason_codes"]
+        == [
+            "ONE_OR_MORE_PAIRED_CELLS_INELIGIBLE",
+            "NO_EVENT_GUARD_REFERENCE_HAS_INELIGIBLE_CELL",
+            "ONE_OR_MORE_NO_EVENT_REPEAT_CASE_GUARDS_EXCEEDED",
+            "ONE_OR_MORE_NO_EVENT_SCIENTIFIC_UNIT_GUARDS_EXCEEDED",
+            "WEIGHTED_NO_EVENT_GUARD_EXCEEDED",
+        ]
+        for record in candidate["method_score_records"]
+    )
+    assert all(
+        record["selection_eligible_under_frozen_policy"] is False
+        for record in candidate["native_execution_records"]
+    )
+
+
+def test_absolute_weighted_no_event_ceiling_is_applied_separately() -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    roster = json.loads(evidence.calibration_roster_raw)
+    roster["eligibility_policy"][
+        "maximum_weighted_no_event_mean_ms_per_planned_vehicle"
+    ] = {"denominator": 1, "numerator": 749}
+    candidate = json.loads(
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(evidence, calibration_roster_raw=_canonical(roster)),
+            generator_source_commit=source_commit,
+        )
+    )
+    assert candidate["exact_primary_co_winner_method_ids"] == []
+    assert all(
+        record["ineligibility_reason_codes"]
+        == ["WEIGHTED_NO_EVENT_PERFORMANCE_EXCEEDS_FROZEN_CEILING"]
+        for record in candidate["method_score_records"]
+    )
+
+
+def test_baseline_selection_retains_safety_outcome_and_uses_feasible_method() -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    native = dict(evidence.native_evidence_by_execution_id)
+    execution_id = next(
+        item
+        for item in sorted(native)
+        if item.startswith("alternate_baseline:") and not item.endswith("no-event")
+    )
+    braking_raw = native[execution_id].statistic_xml_raw.replace(
+        b'emergencyBraking="0"', b'emergencyBraking="1"'
+    )
+    native[execution_id] = _rebind(
+        native[execution_id],
+        field="statistic_xml_raw",
+        raw=braking_raw,
+    )
+    raw = baseline_module.generate_baseline_selection_candidate_v05(
+        evidence=replace(evidence, native_evidence_by_execution_id=native),
+        generator_source_commit=source_commit,
+    )
+    candidate = json.loads(raw)
+    assert candidate["diagnostic_primary_comparator_method_id_or_null"] == "strongest_baseline"
+    assert candidate["exact_primary_co_winner_method_ids"] == ["strongest_baseline"]
+    alternate = next(
+        item
+        for item in candidate["method_score_records"]
+        if item["method_id"] == "alternate_baseline"
+    )
+    assert alternate["ineligibility_reason_codes"] == [
+        "ONE_OR_MORE_PAIRED_CELLS_INELIGIBLE"
+    ]
+    unsafe = next(
+        item
+        for item in candidate["native_execution_records"]
+        if item["execution_id"] == execution_id
+    )
+    assert unsafe["native_selection_eligible"] is False
+    assert unsafe["selection_eligible_under_frozen_policy"] is False
+
+
+def test_baseline_selection_rejects_scientific_input_method_relabel_and_contract_drift() -> None:
+    evidence, source_commit = _baseline_selection_fixture()
+    manifests = dict(evidence.scientific_input_manifest_raw_by_execution_id)
+    execution_id = sorted(manifests)[0]
+    manifest = json.loads(manifests[execution_id])
+    manifest["method_id"] = "strongest_baseline"
+    manifests[execution_id] = _canonical(manifest)
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="raw hash differs from the frozen roster",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=replace(
+                evidence,
+                scientific_input_manifest_raw_by_execution_id=manifests,
+            ),
+            generator_source_commit=source_commit,
+        )
+
+    contract_raw = baseline_module.DEFAULT_CONTRACT.read_bytes()
+    with pytest.raises(
+        baseline_module.BaselineSelectionRawReplayV05Error,
+        match="contract bytes differ",
+    ):
+        baseline_module.generate_baseline_selection_candidate_v05(
+            evidence=evidence,
+            generator_source_commit=source_commit,
+            contract_raw=contract_raw[:-2] + b" \n",
+        )
+
+
+def test_baseline_selection_contract_is_pinned_and_fail_closed() -> None:
+    raw = baseline_module.DEFAULT_CONTRACT.read_bytes()
+    contract = json.loads(raw)
+    assert module._sha256(raw) == baseline_module.EXPECTED_CONTRACT_RAW_SHA256
+    assert all(value is False for value in contract["admission_policy"].values())
+    assert contract["chronology_policy"]["trusted_external_chronology_established"] is False
+    assert (
+        contract["machine_binding_policy"]["formal_cross_machine_equivalence_established"]
+        is False
+    )
+    assert contract["native_adapter_policy"]["city_scale_streaming_v0_3_implemented"] is False
+    assert contract["native_adapter_policy"]["source_raw_sha256"] == module._sha256(
+        (ROOT / "src/cascade_pinn/sumo/native_result_adapter.py").read_bytes()
+    )
+    assert (
+        contract["actuation_and_input_consumption_policy"][
+            "extreme_event_actuation_and_readback_closure_established"
+        ]
+        is False
+    )
+    assert (
+        contract["actuation_and_input_consumption_policy"][
+            "traffic_signal_control_action_closure_established"
+        ]
+        is False
+    )
+    assert contract["selection_uncertainty_policy"]["selection_stability_established"] is False
+    assert (
+        contract["selection_claim_policy"]["strongest_resilience_baseline_claim_allowed"]
+        is False
+    )

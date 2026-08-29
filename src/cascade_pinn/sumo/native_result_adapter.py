@@ -28,6 +28,12 @@ from .statistic_safety import (
 
 DEFAULT_CONTRACT = Path("configs/physics/sumo_native_result_adapter_contract_v0.1.json")
 EXPECTED_CONTRACT_SHA256 = "a5a6f231122d616507d92169f22ec3453270894d3c2de73ee8a595a10c9dbb49"
+PAIRED_EVENT_CONTRACT = Path(
+    "configs/physics/sumo_native_result_adapter_paired_event_contract_v0.2.json"
+)
+EXPECTED_PAIRED_EVENT_CONTRACT_SHA256 = (
+    "426bae0ab51ba82803560d9af986e74465d27c6ec2629f5c80b88375cb72f981"
+)
 REPORT_SCHEMA_VERSION = "SUMO-NATIVE-RESULT-DERIVATION-RECEIPT-v0.1"
 MANIFEST_SCHEMA_VERSION = "SUMO-NATIVE-SOURCE-OUTPUT-MANIFEST-v0.1"
 RUN_AUTHORITY_SCHEMA_VERSION = "SUMO-NATIVE-RUN-AUTHORITY-v0.1"
@@ -301,10 +307,17 @@ def execution_trace_record_sha256(record_without_hash: Mapping[str, Any]) -> str
 
 
 def _validate_contract(raw: bytes) -> dict[str, Any]:
-    if _sha256(raw) != EXPECTED_CONTRACT_SHA256:
+    raw_sha256 = _sha256(raw)
+    expected_schema_by_hash = {
+        EXPECTED_CONTRACT_SHA256: "SUMO-NATIVE-RESULT-ADAPTER-CONTRACT-v0.1",
+        EXPECTED_PAIRED_EVENT_CONTRACT_SHA256: (
+            "SUMO-NATIVE-RESULT-ADAPTER-PAIRED-EVENT-CONTRACT-v0.2"
+        ),
+    }
+    if raw_sha256 not in expected_schema_by_hash:
         raise SumoNativeResultAdapterError("SUMO native adapter contract differs from pinned bytes")
     contract = _decode_json(raw, name="SUMO native adapter contract", canonical=False)
-    if contract.get("schema_version") != "SUMO-NATIVE-RESULT-ADAPTER-CONTRACT-v0.1":
+    if contract.get("schema_version") != expected_schema_by_hash[raw_sha256]:
         raise SumoNativeResultAdapterError("SUMO native adapter contract schema differs")
     if contract.get("admission_policy") != {
         "diagnostic_native_derivation_can_pass": True,
@@ -367,6 +380,22 @@ def _validate_contract(raw: bytes) -> dict[str, Any]:
         or safety_policy.get("teleport_nonzero_action") != "RETAIN_RESULT_AND_MARK_JOINT_INFEASIBLE"
     ):
         raise SumoNativeResultAdapterError("joint safety-feasibility policy differs")
+    event_universe_nonempty = contract.get("cross_source_requirements", {}).get(
+        "event_universe_nonempty"
+    )
+    if raw_sha256 == EXPECTED_CONTRACT_SHA256:
+        if event_universe_nonempty is not True:
+            raise SumoNativeResultAdapterError("legacy event-universe policy differs")
+    elif (
+        event_universe_nonempty is not False
+        or contract.get("event_arm_policy")
+        != {
+            "empty_event_ledger_allowed_for_no_event_control": True,
+            "event_arm_semantics_must_be_bound_by_upstream_scientific_input": True,
+            "nonempty_event_ledger_still_requires_complete_start_end_pairs": True,
+        }
+    ):
+        raise SumoNativeResultAdapterError("paired event-arm policy differs")
     return contract
 
 
@@ -392,6 +421,7 @@ def _validate_run_authority(
     raw: bytes,
     *,
     expected_raw_sha256: str,
+    expected_contract_raw_sha256: str,
     contract: Mapping[str, Any],
 ) -> dict[str, Any]:
     expected = _sha256_value(
@@ -407,7 +437,7 @@ def _validate_run_authority(
     _exact_keys(authority, required_fields, name="run authority")
     if authority["schema_version"] != RUN_AUTHORITY_SCHEMA_VERSION:
         raise SumoNativeResultAdapterError("run-authority schema differs")
-    if authority["adapter_contract_raw_sha256"] != EXPECTED_CONTRACT_SHA256:
+    if authority["adapter_contract_raw_sha256"] != expected_contract_raw_sha256:
         raise SumoNativeResultAdapterError("run authority binds another adapter contract")
     _identifier(authority["authority_id"], name="run authority id")
     _identifier(authority["run_id"], name="run authority run id")
@@ -445,6 +475,7 @@ def _validate_manifest(
     artifacts: Mapping[str, bytes],
     authority: Mapping[str, Any],
     authority_raw_sha256: str,
+    expected_contract_raw_sha256: str,
     contract: Mapping[str, Any],
 ) -> dict[str, Any]:
     manifest = _decode_json(raw, name="source output manifest", canonical=True)
@@ -484,7 +515,7 @@ def _validate_manifest(
     )
     if manifest["schema_version"] != MANIFEST_SCHEMA_VERSION:
         raise SumoNativeResultAdapterError("source output manifest schema differs")
-    if manifest["adapter_contract_raw_sha256"] != EXPECTED_CONTRACT_SHA256:
+    if manifest["adapter_contract_raw_sha256"] != expected_contract_raw_sha256:
         raise SumoNativeResultAdapterError("source manifest binds another adapter contract")
     if manifest["run_authority_raw_sha256"] != authority_raw_sha256:
         raise SumoNativeResultAdapterError("source manifest binds another run authority")
@@ -1187,11 +1218,21 @@ def _validate_vehicle_ledger(
     }
 
 
-def _validate_event_ledger(raw: bytes, *, run_id: str, manifest: Mapping[str, Any]) -> int:
+def _validate_event_ledger(
+    raw: bytes,
+    *,
+    run_id: str,
+    manifest: Mapping[str, Any],
+    allow_empty: bool,
+) -> int:
     ledger = _load_ledger(raw, artifact_id="event_ledger", run_id=run_id)
     _exact_keys(ledger, {"records", "run_id", "schema_version"}, name="event ledger")
     rows = ledger["records"]
-    if type(rows) is not list or not rows:
+    if type(rows) is not list:
+        raise SumoNativeResultAdapterError("event records must be a list")
+    if not rows and allow_empty:
+        return 0
+    if not rows:
         raise SumoNativeResultAdapterError("event records must be a non-empty list")
     ordered: list[tuple[int, str, str]] = []
     states: dict[str, dict[str, tuple[int, tuple[str, ...]]]] = {}
@@ -1641,10 +1682,12 @@ def derive_native_result_receipt(
     if type(contract_raw) is not bytes:
         raise SumoNativeResultAdapterError("adapter contract must be exact bytes")
     contract = _validate_contract(contract_raw)
+    contract_raw_sha256 = _sha256(contract_raw)
     artifacts = _raw_artifacts(evidence)
     authority = _validate_run_authority(
         evidence.run_authority_raw,
         expected_raw_sha256=expected_run_authority_sha256,
+        expected_contract_raw_sha256=contract_raw_sha256,
         contract=contract,
     )
     authority_raw_sha256 = _sha256(evidence.run_authority_raw)
@@ -1656,6 +1699,7 @@ def derive_native_result_receipt(
         artifacts=artifacts,
         authority=authority,
         authority_raw_sha256=authority_raw_sha256,
+        expected_contract_raw_sha256=contract_raw_sha256,
         contract=contract,
     )
     run_id = manifest["run_id"]
@@ -1681,7 +1725,10 @@ def derive_native_result_receipt(
         quality=quality,
     )
     event_count = _validate_event_ledger(
-        evidence.event_ledger_raw, run_id=run_id, manifest=manifest
+        evidence.event_ledger_raw,
+        run_id=run_id,
+        manifest=manifest,
+        allow_empty=not contract["cross_source_requirements"]["event_universe_nonempty"],
     )
     tls_count = _validate_signal_ledger(
         evidence.signal_ledger_raw, run_id=run_id, manifest=manifest
@@ -1719,6 +1766,7 @@ def derive_native_result_receipt(
         joint_constraint_violation_codes.append("TELEPORT_STARTS_NONZERO")
     if quality["totals"]["teleport_end"]:
         joint_constraint_violation_codes.append("TELEPORT_ENDS_NONZERO")
+    joint_constraint_violation_codes = sorted(set(joint_constraint_violation_codes))
     joint_feasibility_for_primary_comparison = not joint_constraint_violation_codes
     planned_count = len(planned_ids)
     arrived_count = len(terminal["arrived"])
@@ -1759,7 +1807,7 @@ def derive_native_result_receipt(
     ]
     metrics.sort(key=lambda row: row["metric_id"])
     report = {
-        "adapter_contract_raw_sha256": EXPECTED_CONTRACT_SHA256,
+        "adapter_contract_raw_sha256": contract_raw_sha256,
         "artifact_raw_sha256": {
             artifact_id: _sha256(raw) for artifact_id, raw in sorted(artifacts.items())
         },
@@ -1834,6 +1882,8 @@ def derive_native_result_receipt(
 
 __all__ = [
     "EXPECTED_CONTRACT_SHA256",
+    "EXPECTED_PAIRED_EVENT_CONTRACT_SHA256",
+    "PAIRED_EVENT_CONTRACT",
     "SumoNativeResultAdapterError",
     "SumoNativeResultEvidence",
     "derive_native_result_receipt",
