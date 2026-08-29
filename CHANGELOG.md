@@ -1,5 +1,46 @@
 # Changelog
 
+## External eight-slot machine audit and production raw replay - 2026-08-29
+
+- Recorded a sanitized, read-only access recheck for the designated compute
+  resources. Connectivity remains only a dispatch precondition: the Linux GPU
+  roles, Windows CPU role, temporarily unreachable CPU role and supercomputer
+  path cannot substitute for one another or inherit one another's evidence.
+- Defined the complete urban traffic resilience execution cell as two traffic
+  event arms by two traffic-control methods by two preregistered compute
+  environments. The resulting eight retained SUMO slots are coverage members,
+  not eight independent scientific observations; machines and seeds remain
+  technical repeats rather than additions to sample size.
+- Defined exact nested traffic contrasts for event-induced system-time loss,
+  candidate resilience advantage and method-by-compute-environment interaction.
+  Exact integer-millisecond arithmetic, complete failure retention, clustered
+  scientific units, superiority testing and machine-equivalence testing remain
+  separate requirements.
+- Added a non-authorizing external execution-authority design with a centrally
+  signed append-only journal, immutable eight-slot roster, two-stage start
+  chronology, one-shot action responses with safe closure, complete terminal
+  union, non-retroactive global-stop semantics, bounded checkpoint proofs,
+  contract-level companion-manifest pinning and fixed-path offline replay.
+  Role-specific deployment manifests must close every top-level versus inline
+  runtime, image, namespace and deployment-mode declaration and match the
+  process actually launched. All absent trust, transport, schema, roster and
+  deployment artifacts fail closed.
+- Added a diagnostic v0.2 raw-replay bridge that invokes the production-default
+  v0.3 PRE/workload/POST verifier for candidate and strongest-baseline bundles,
+  independently replays every native SUMO result, and cross-binds actual CPU
+  placement, visible and selected accelerator identities, SUMO binary/version,
+  scientific inputs, source revision and simulation-step counts. Candidate and
+  baseline now require the same canonical fixed-work budget and complete SUMO
+  time grid; method-configuration bytes remain distinct.
+- Bounded raw replay by aggregate bytes, per-execution bytes, global semantic
+  payload entries and total identifier bytes before any supplied-byte parse,
+  hash, snapshot or verifier call. Empty semantic payloads, unknown budget
+  schemas and object-count expansion fail before the production verifier.
+- Kept external execution, trusted chronology, method selection, formal
+  admission, scientific inference and the eight-slot resilience estimand false.
+  No SUMO traffic step, TraCI connection, PINN training, remote scientific
+  workload or scientific result generation was performed for this milestone.
+
 ## Native SUMO method-pair machine-audit bridge - 2026-08-29
 
 - Added a versioned, diagnostic-only bridge that re-derives every native SUMO

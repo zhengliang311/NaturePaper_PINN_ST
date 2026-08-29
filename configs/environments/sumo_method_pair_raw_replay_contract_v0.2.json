@@ -1,0 +1,87 @@
+{
+  "admission_policy": {
+    "actual_sumo_subprocess_execution_can_pass": false,
+    "formal_admission_can_pass": false,
+    "method_selection_can_pass": false,
+    "scientific_inference_can_pass": false,
+    "trusted_launcher_issuance_can_pass": false,
+    "trusted_preexecution_chronology_can_pass": false,
+    "work_count_semantic_reexecution_can_pass": false
+  },
+  "compute_identity_policy": {
+    "candidate_baseline_environment_contract_exact_bytes_required": true,
+    "candidate_baseline_same_environment_actual_placement_equal_required": true,
+    "direct_pair_actual_placement_to_report_bound_launcher_to_plan_three_way_required": true,
+    "factor_axes_source": "VERIFIED_COMPUTE_PAIR_COMPARISON_VALUES",
+    "sumo_binary_and_semantic_version_exact_cross_binding_required": true,
+    "sumo_identity_sources": [
+      "VERIFIED_COMPUTE_PAIR_SUMO_AXIS_EVIDENCE",
+      "NATIVE_RUN_AUTHORITY",
+      "NATIVE_SOURCE_OUTPUT_MANIFEST",
+      "NATIVE_RECEIPT_BOUND_AUTHORITY_AND_MANIFEST"
+    ]
+  },
+  "fair_simulation_policy": {
+    "budget_specification_exact_keys": [
+      "fixed_work_count",
+      "schema_version",
+      "work_budget_kind",
+      "work_count_unit"
+    ],
+    "budget_specification_schema_version": "METHOD-FIXED-WORK-BUDGET-SPECIFICATION-v0.4",
+    "candidate_baseline_canonical_budget_bytes_exact_equal_required": true,
+    "candidate_baseline_fixed_simulation_step_signature_equal_required": true,
+    "exactly_one_budget_specification_per_execution_required": true,
+    "four_run_expected_simulation_step_count_equal_required": true,
+    "four_run_start_step_terminal_time_grid_equal_required": true,
+    "four_run_successful_simulation_step_count_equal_required": true,
+    "time_grid_sources": [
+      "NATIVE_RUN_AUTHORITY",
+      "NATIVE_SOURCE_OUTPUT_MANIFEST",
+      "NATIVE_RECEIPT_BOUND_AUTHORITY_AND_MANIFEST"
+    ]
+  },
+  "input_policy": {
+    "caller_compute_projection_allowed": false,
+    "caller_v03_report_allowed": false,
+    "caller_verifier_callback_allowed": false,
+    "caller_work_count_projection_allowed": false,
+    "caller_workload_receipt_projection_allowed": false,
+    "native_evidence_roles": [
+      "CANDIDATE",
+      "STRONGEST_BASELINE"
+    ],
+    "production_v03_environment_verifier_mode": "PRODUCTION_DEFAULT",
+    "semantic_payload_raw_nonempty_required": true,
+    "snapshot_second_preflight_required": true,
+    "strict_execution_evidence_copy_required": true
+  },
+  "limits": {
+    "all_input_raw_bytes": 1073741824,
+    "bundle_control_raw_bytes": 16000000,
+    "executions_per_method": 4096,
+    "native_artifact_raw_bytes": 268435456,
+    "native_control_raw_bytes": 16000000,
+    "native_execution_raw_bytes": 536870912,
+    "semantic_payloads_per_execution": 4096,
+    "total_identifier_utf8_bytes": 8388608,
+    "total_semantic_payload_entries": 65536,
+    "total_candidate_baseline_executions": 4096,
+    "v03_evidence_field_raw_bytes": 268435456,
+    "v03_execution_raw_bytes": 536870912
+  },
+  "pins": {
+    "compute_environment_pair_schema_version": "COMPUTE_ENVIRONMENT_PAIR-v0.3",
+    "native_adapter_contract_raw_sha256": "a5a6f231122d616507d92169f22ec3453270894d3c2de73ee8a595a10c9dbb49",
+    "native_result_receipt_schema_version": "SUMO-NATIVE-RESULT-DERIVATION-RECEIPT-v0.1",
+    "result_sensitivity_contract_raw_sha256": "a3738193c2ae05c3ac1ced92c17e843deb6cb38fb8c42b306f8493d102f6307e",
+    "result_sensitivity_report_schema_version": "RESULT_SENSITIVITY_REPORT-v0.3"
+  },
+  "raw_replay_policy": {
+    "native_sumo_raw_replay_can_pass": true,
+    "scientific_result_to_native_metric_semantic_crosswalk_implemented": false,
+    "v03_compute_raw_replay_can_pass": true,
+    "work_count_raw_binding_replay_can_pass": true
+  },
+  "schema_version": "SUMO-METHOD-PAIR-RAW-REPLAY-CONTRACT-v0.2"
+}
