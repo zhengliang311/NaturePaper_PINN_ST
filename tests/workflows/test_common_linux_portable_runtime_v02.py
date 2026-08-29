@@ -54,6 +54,9 @@ def test_exact_contract_bytes_pass_only_as_a_nonresearch_draft() -> None:
     assert contract["formal_eligible"] is False
     assert contract["research_execution_authorized"] is False
     assert contract["admission"]["decision"] == "HOLD"
+    diagnostic = contract["host_compatibility_diagnostic"]
+    assert diagnostic["gpu1"]["historically_observed_glibc_version"] == "2.27"
+    assert diagnostic["gpu2"]["historically_observed_glibc_version"] == "2.39"
     assert len(manifest["artifacts"]) == 39
 
 

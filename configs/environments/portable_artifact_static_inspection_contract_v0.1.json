@@ -36,7 +36,7 @@
     "artifact_count": 39,
     "bundle_receipt_external_sha256_required": true,
     "bundle_verification_report_external_sha256_required": true,
-    "expected_portable_contract_raw_sha256": "5c3b257ed1aa257b886d4f5f2504db67b863dacf336bd68f78f6b62e1b7fde25",
+    "expected_portable_contract_raw_sha256": "d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238",
     "expected_stage_manifest_raw_sha256": "e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462",
     "portable_contract_relative_path": "configs/environments/common_linux_portable_runtime_lock_v0.2.json",
     "stage_manifest_schema_version": "LOCKED_ARTIFACT_BUNDLE-v0.1"

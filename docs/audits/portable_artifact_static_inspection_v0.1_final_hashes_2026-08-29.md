@@ -10,11 +10,11 @@ or PINN run was used.
 
 | Component | Bytes | SHA-256 |
 |---|---:|---|
-| `configs/environments/portable_artifact_static_inspection_contract_v0.1.json` | 4,704 | `4331a6955e56d580c10d3d5053083672ca8445680b9f8fe80265ec808ef44889` |
-| `scripts/remote/inspect_portable_artifact_archives_v01.py` | 82,283 | `c8f70c127a9d6a05f7a3f01235747e3d9cd1143c848e7e8b86e9334cfde0edeb` |
-| `scripts/remote/verify_portable_artifact_static_inspection_v01.py` | 10,964 | `e1a00e3fd55dfd23104dd30adc1144159b4e9b0fbeac98e220ee9944eebfb8ff` |
+| `configs/environments/portable_artifact_static_inspection_contract_v0.1.json` | 4,704 | `c212d5228a6dbf7e448d7e0b786aa79bfeaa71bff59b063fa5d40ce6eefe9a36` |
+| `scripts/remote/inspect_portable_artifact_archives_v01.py` | 82,283 | `aed3e1efc2644d341d3751a60194b8cde7c522a44af355c88228edf8f7ebbd05` |
+| `scripts/remote/verify_portable_artifact_static_inspection_v01.py` | 10,964 | `369eafe73c8165e6324acb4b7489af67d035470f26694e8d73a624b4020d2b2f` |
 | `tests/workflows/test_portable_artifact_static_inspection_v01.py` | 32,333 | `75148fd124d7a037dee68962dcb40dac974ed056cd66bb6cc6844b3d118c3814` |
-| `docs/reproducibility/portable_artifact_static_inspection_v0.1.md` | 8,311 | `012940f7de4d4b5b73fde71d2d29bfdb0d08cf1b8e27f52764c3f5e700e6aef9` |
+| `docs/reproducibility/portable_artifact_static_inspection_v0.1.md` | 8,311 | `0114aaa18193d6db4c71fde7992bb79b96f199003880e2be90adbdbc56c721f2` |
 
 The verifier pins the inspector source SHA-256 shown above before compiling or executing the
 adjacent source. This is a same-pinned-implementation replay, not an independent parser.

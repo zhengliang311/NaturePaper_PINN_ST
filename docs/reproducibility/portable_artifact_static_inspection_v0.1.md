@@ -11,9 +11,9 @@
 ## 精确输入绑定
 
 - Phase A0 合同：`configs/environments/portable_artifact_static_inspection_contract_v0.1.json`
-- Phase A0 合同原始 SHA-256：`4331a6955e56d580c10d3d5053083672ca8445680b9f8fe80265ec808ef44889`
-- 固定 inspector 源码 SHA-256：`c8f70c127a9d6a05f7a3f01235747e3d9cd1143c848e7e8b86e9334cfde0edeb`
-- 便携运行时合同原始 SHA-256：`5c3b257ed1aa257b886d4f5f2504db67b863dacf336bd68f78f6b62e1b7fde25`
+- Phase A0 合同原始 SHA-256：`c212d5228a6dbf7e448d7e0b786aa79bfeaa71bff59b063fa5d40ce6eefe9a36`
+- 固定 inspector 源码 SHA-256：`aed3e1efc2644d341d3751a60194b8cde7c522a44af355c88228edf8f7ebbd05`
+- 便携运行时合同原始 SHA-256：`d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238`
 - 规范化阶段清单 SHA-256：`e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462`
 - 清单制品数：39；清单中实际最大制品为 848,725,913 bytes，低于合同的 2,147,483,648-byte 单制品上限。
 - 真实运行还必须由调用者分别提供 bundle receipt 与先前独立 bundle verification report 的外部期望 SHA-256；仅相信文件内自报哈希会失败关闭。

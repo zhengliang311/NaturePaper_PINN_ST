@@ -24,9 +24,9 @@ CONTRACT_RELATIVE_PATH = Path("configs/environments/common_linux_portable_runtim
 PYPROJECT_RELATIVE_PATH = Path("pyproject.toml")
 RUNTIME_IMPORT_SOURCE_RELATIVE_PATH = Path("src/cascade_pinn/sumo/run_evidence_v05.py")
 EXPECTED_CONTRACT_BYTE_COUNT = 43_465
-EXPECTED_CONTRACT_SHA256 = "5c3b257ed1aa257b886d4f5f2504db67b863dacf336bd68f78f6b62e1b7fde25"
+EXPECTED_CONTRACT_SHA256 = "d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238"
 EXPECTED_CANONICAL_OBJECT_SHA256 = (
-    "1993ec7be64d336efebdd24358bdc8379e535ee77deb1d58abfab4b0e7487ce9"
+    "07119f6f80a1a3d666272beeb3083c6d84728d61c682ffb5a5dc36cd3c2e014e"
 )
 EXPECTED_DISTRIBUTION_RECORD_SET_SHA256 = (
     "a0a74af1db315ffcf02b104ebc2134a1c41c7719de92dd8aa13093407ad31b97"
@@ -1057,7 +1057,7 @@ def _validate_host_diagnostic(contract: Mapping[str, Any]) -> None:
     expected_hosts = {
         "gpu1": {
             "historically_observed_kernel_release": "5.4",
-            "historically_observed_glibc_version": "2.25",
+            "historically_observed_glibc_version": "2.27",
             "historically_observed_system_python_version": "3.6",
             "historically_observed_nvidia_driver_version": "525.116.04",
         },

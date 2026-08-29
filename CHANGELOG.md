@@ -6,6 +6,10 @@
   GPU1/GPU2. The exact CPython, uv, PyTorch CUDA 11.8, scientific-wheel and
   Eclipse SUMO bytes are frozen, while staging, installation, runtime
   admission and research execution remain explicitly false.
+- Corrected the pre-staging GPU1 glibc diagnostic from the earlier transcribed
+  2.25 value to the three-source-consistent 2.27 observation; GPU2 remains
+  2.39. Immutable v0.1 bytes retain 2.25 only as historical audit evidence and
+  no longer represent the current GPU1 host.
 - Superseded the earlier GPU runtime candidates for current-project use after
   `ruamel.yaml` moved into the base runtime dependency set. Their original
   bytes remain verifiable as historical evidence but cannot authorize a

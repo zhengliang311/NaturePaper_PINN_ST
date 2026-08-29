@@ -9,7 +9,7 @@ import sys
 import types
 
 EXPECTED_INSPECTOR_SOURCE_SHA256 = (
-    "c8f70c127a9d6a05f7a3f01235747e3d9cd1143c848e7e8b86e9334cfde0edeb"
+    "aed3e1efc2644d341d3751a60194b8cde7c522a44af355c88228edf8f7ebbd05"
 )
 
 

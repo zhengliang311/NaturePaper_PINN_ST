@@ -137,7 +137,14 @@ original two-role deployment assumption:
 | Role | Kernel | glibc | System Python | NVIDIA driver | Selected v0.1 disposition |
 | --- | --- | --- | --- | --- | --- |
 | GPU2 | 6.17 | 2.39 | 3.12 | 535.309.01 | only initial diagnostic candidate |
-| GPU1 | 5.4 | 2.25 | 3.6 | 525.116.04 | HOLD: glibc below required 2.28 |
+| GPU1 | 5.4 | 2.27 | 3.6 | 525.116.04 | HOLD: glibc below required 2.28 |
+
+The immutable v0.1 lock still contains the literal historical value 2.25. A
+later three-source read-only cross-check (`getconf`, the `ldd` package identity
+and the resolved libc file) corrected the current GPU1 observation to 2.27.
+The v0.1 bytes are deliberately not edited: their 2.25 value is archived audit
+evidence of the earlier transcription/diagnostic-reading error and no longer
+represents the current host.
 
 Both roles report an RTX 3080 Ti, but equal product names cannot override the
 platform and driver differences. The selected CPython source lock applies a
@@ -147,7 +154,7 @@ GPU1 and cannot claim a two-role common runtime.
 Three future choices remain, each requiring a new versioned lock:
 
 1. select and fully attest CPython 3.11.15 plus scientific wheels compatible
-   with a glibc 2.17/2.25 baseline;
+   with a glibc 2.17/2.27 baseline;
 2. use a separately attested container while retaining host driver, namespace,
    loader and scheduler boundaries as explicit factors; or
 3. keep this runtime GPU2-only and exclude GPU1.

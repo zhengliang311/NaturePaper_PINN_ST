@@ -39,7 +39,7 @@ project-selected glibc 2.28 floor.
 The canonical 39-artifact manifest is 16,573 bytes with SHA-256
 `e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462`.
 The source contract is 43,465 bytes with raw SHA-256
-`5c3b257ed1aa257b886d4f5f2504db67b863dacf336bd68f78f6b62e1b7fde25`.
+`d45fc02329c8f05b6174a79372ed2aa8885eeca7b77bf0393949d796405fa238`.
 Its canonical 36-record artifact set has SHA-256
 `a0a74af1db315ffcf02b104ebc2134a1c41c7719de92dd8aa13093407ad31b97`.
 
@@ -191,8 +191,12 @@ unpacking and execution, SUMO traffic, TraCI connections and PINN training.
 
 ## What the glibc floor does and does not prove
 
-Historical read-only diagnostics reported glibc 2.25 on GPU1 and 2.39 on GPU2.
-Both versions exceed the publisher's 2.17 floor, so both hosts are
+The corrected read-only diagnostics report glibc 2.27 on GPU1 and 2.39 on GPU2.
+GPU1 is corroborated by the runtime version query, the Ubuntu GLIBC 2.27-3ubuntu1.6
+`ldd` identity and the resolved `libc-2.27.so` bytes. The earlier 2.25 value was a
+transcription/diagnostic-reading error and is retained only inside immutable v0.1
+historical bytes; it does not represent the current GPU1 host. Both corrected versions
+exceed the publisher's 2.17 floor, so both hosts are
 *version-compatible candidates*. That statement does not prove that the exact
 CPython archive loads, that every native wheel resolves the same ELF closure,
 or that CUDA and SUMO behave correctly on either host.

@@ -66,21 +66,32 @@ for the task-specific diagnostic interpreters in the preceding table.
 | Field | GPU1 | GPU2 |
 |---|---|---|
 | Kernel | Linux 5.4.0-150, x86_64 | Linux 6.17.0-40, x86_64 |
-| glibc | 2.25 | 2.39 |
+| glibc | 2.27 | 2.39 |
 | System Python | CPython 3.6.9, 64 bit | CPython 3.12.3, 64 bit |
 | Free storage under the research account | 398,820,335,616 bytes | 495,619,731,456 bytes |
 | Existing project-isolated SUMO entries | `sumo-1.25-pytarget` | `sumo-1.25`, `sumo-1.25-pytarget` |
 
-This observation changes the deployment decision. The selected standalone
-CPython artifact advertises a glibc 2.17 baseline and is therefore not itself
-the limiting component, but the current PINN wheel closure deliberately sets
-a project minimum of glibc 2.28 and contains scientific wheels tagged for
-manylinux 2.27/2.28. GPU2 can proceed to a new, isolated diagnostic
-provisioning attempt. GPU1 cannot consume that wheel closure and remains
-`HOLD`; it requires a separately versioned manylinux2014/glibc-2.17-compatible
-scientific-wheel closure or a separately attested container boundary. This is
-an exact compatibility failure, not evidence that either host is unsuitable
-for the scientific problem.
+A pre-staging correction cross-check supersedes the earlier GPU1 value:
+`getconf` reported glibc 2.27, the `ldd` identity reported Ubuntu GLIBC
+2.27-3ubuntu1.6, and the resolved `libc-2.27.so` bytes had SHA-256
+`acf8ac6d219b657af09328abde95a6a52a3ce7019c6717cade77db5634498866`.
+The earlier 2.25 entry was a transcription/diagnostic-reading error. Literal
+2.25 fields remain unchanged inside the immutable v0.1 lock only to preserve
+its historical byte identity; those bytes no longer describe the current GPU1
+host. GPU2 was consistently observed as Ubuntu GLIBC 2.39-0ubuntu8.8, with
+resolved libc SHA-256
+`8db37cf3f2169f59a0f07ef1fea308c35656668c64c8ff294e1860f4121eb161`.
+
+The corrected observation refines but does not remove the v0.1 deployment
+hold. The selected standalone CPython artifact advertises a glibc 2.17
+baseline and is not itself limiting. GPU1 glibc 2.27 can satisfy
+manylinux-2.27 artifacts, but the v0.1 project policy and part of its PINN wheel
+closure require glibc 2.28; GPU1 therefore remains `HOLD` for v0.1. It requires
+the separately versioned manylinux2014/glibc-2.17 portable candidate, another
+closure whose maximum requirement does not exceed 2.27, or a separately
+attested container boundary. GPU2 can proceed only to an isolated diagnostic
+provisioning attempt. This compatibility distinction is not evidence that
+either host is unsuitable for the scientific problem.
 
 A subsequent portable-runtime v0.2 contract now freezes a distinct
 manylinux2014/manylinux-2.17 candidate closure rather than weakening or editing

@@ -724,7 +724,7 @@
     "publisher_glibc_floor_version_check_only": true,
     "gpu1": {
       "historically_observed_kernel_release": "5.4",
-      "historically_observed_glibc_version": "2.25",
+      "historically_observed_glibc_version": "2.27",
       "historically_observed_system_python_version": "3.6",
       "historically_observed_nvidia_driver_version": "525.116.04",
       "glibc_version_meets_publisher_floor_2_17": true,
