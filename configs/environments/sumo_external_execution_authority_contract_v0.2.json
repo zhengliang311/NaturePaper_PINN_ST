@@ -648,9 +648,17 @@
     "tombstone_is_failure_retention_not_substitute_for_raw_success_evidence": true
   },
   "companion_manifest_policy": {
-    "current_status": "ABSENT_NOT_IMPLEMENTED_FAIL_CLOSED",
+    "current_status": "LOCAL_PURE_GENERATOR_IMPLEMENTED_PROJECT_BINDING_PLAN_AND_CONTRACT_PIN_ABSENT_FAIL_CLOSED",
     "fixed_companion_or_superseding_manifest_path": "/var/lib/cascade-pinn/external-authority-v0.2/companion/t2_v05_eight_slot_companion.json",
     "fixed_companion_or_superseding_manifest_raw_sha256": null,
+    "local_generator_relative_path": "src/cascade_pinn/sumo/eight_slot_companion_v06.py",
+    "local_generator_raw_sha256": "5d3e193ff29f426acc5fd33971526b691165abdb947dadc0f0d35496d1329687",
+    "local_isolated_writer_relative_path": "scripts/sumo/generate_eight_slot_companion_v06.py",
+    "local_isolated_writer_raw_sha256": "85e98cf57ba7a6ddb0664c38c313f072c3841bf94f7aa254875720f60cde7514",
+    "local_protocol_relative_path": "docs/t2_eight_slot_companion_protocol_v0.6.md",
+    "local_protocol_raw_sha256": "a867ab8a898d712119ad7357ae5195425c2ac4f402f8afdae58ebdca93215e80",
+    "project_binding_plan_current_status": "ABSENT_NO_REAL_BASELINE_SELECTION_OR_MACHINE_ADMISSION_EVIDENCE",
+    "local_structural_regeneration_can_authorize_execution": false,
     "host_to_environment_role_mapping_must_be_frozen": true,
     "environment_contrast_family_and_type_must_be_frozen": true,
     "blocked_randomization_and_execution_order_must_be_frozen": true,
@@ -718,7 +726,7 @@
       "current_t2_launch_manifest_must_reuse_planned_run_id_verbatim": true,
       "eight_slot_expansion_requires_versioned_companion_or_superseding_manifest_explicit_refreeze": true,
       "execution_authorized_before_companion_or_superseding_manifest_exists": false,
-      "versioned_companion_or_superseding_manifest_current_status": "NOT_IMPLEMENTED_FAIL_CLOSED"
+      "versioned_companion_or_superseding_manifest_current_status": "LOCAL_PURE_GENERATOR_IMPLEMENTED_PROJECT_BINDING_PLAN_AND_CONTRACT_PIN_ABSENT_FAIL_CLOSED"
     }
   },
   "domain_scope": "urban_road_traffic_signal_control_simulation_under_extreme_events",
@@ -976,7 +984,7 @@
     "OFFLINE_VERIFIER_FIXED_CLOSED_EXPORT_REPLAY_UNIMPLEMENTED",
     "REMOTE_OUTPUT_ARTIFACT_SECURE_PATH_TRANSFER_AND_OFFLINE_RAW_REPLAY_UNIMPLEMENTED",
     "PER_SLOT_TRANSITION_AND_REFERENCE_VERIFIER_UNIMPLEMENTED",
-    "VERSIONED_T2_EIGHT_SLOT_COMPANION_OR_SUPERSEDING_MANIFEST_NOT_IMPLEMENTED",
+    "VERSIONED_T2_EIGHT_SLOT_PROJECT_BINDING_PLAN_AND_CONTRACT_PIN_ABSENT",
     "COMPLETE_TERMINAL_UNION_AND_CAMPAIGN_CLOSE_SEALS_ABSENT",
     "UPSTREAM_V03_PRODUCTION_RAW_REPLAY_NOT_INTEGRATED",
     "V04_METHOD_PAIR_VERIFIER_EXTERNAL_AUTHORITY_INTEGRATION_UNIMPLEMENTED",

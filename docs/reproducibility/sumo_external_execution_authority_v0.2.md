@@ -116,14 +116,23 @@ That new artifact must itself be externally pinned and independently reviewed.
 
 Authority v0.2 fixes the future companion location at
 `/var/lib/cascade-pinn/external-authority-v0.2/companion/t2_v05_eight_slot_companion.json`.
-Its contract-level raw SHA-256 pin is currently null. A slot or caller cannot supply an
-arbitrary companion hash. A later contract refreeze must replace null with the exact raw
-hash before any production roster is valid. The prospective roster fields
+The local pure v0.6 generator and isolated writer now deterministically preserve each T2
+planned-run id as the parent reference of exactly four method-by-environment descendants,
+produce 96 plus 960 structural slots, freeze a result-independent block permutation and
+recompute every declared machine-factor difference from closed per-axis component hashes.
+This closes only the structural generation problem. No project binding plan currently has
+trusted strongest-baseline chronology or admitted REFERENCE/TARGET machine evidence, and no
+generated project companion has been externally reviewed.
+
+The contract-level companion raw SHA-256 pin therefore remains null. A slot or caller cannot
+supply an arbitrary companion hash. A later contract refreeze must replace null with the
+exact reviewed raw hash before any production roster is valid. The prospective roster fields
 `t2_v05_planned_run_id` and `execution_run_id` only state what that future explicit
 crosswalk would have to bind; they do not establish it. No such companion or superseding
-manifest exists, so
-`VERSIONED_T2_EIGHT_SLOT_COMPANION_OR_SUPERSEDING_MANIFEST_NOT_IMPLEMENTED` is a hard
-blocker and authority v0.2 cannot authorize any execution.
+project manifest exists, so
+`VERSIONED_T2_EIGHT_SLOT_PROJECT_BINDING_PLAN_AND_CONTRACT_PIN_ABSENT` is a hard blocker and
+authority v0.2 cannot authorize any execution. A structurally valid local generator output
+cannot substitute for the absent externally frozen and contract-pinned artifact.
 
 Under that future companion, `execution_slot_id`, `execution_run_id`, authority nonce and
 output namespace must be unique across one fixed deployment namespace and every campaign

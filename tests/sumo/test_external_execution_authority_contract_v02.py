@@ -196,12 +196,24 @@ def test_t2_planned_run_identity_is_not_silently_relabelled() -> None:
     )
     assert t2["execution_authorized_before_companion_or_superseding_manifest_exists"] is False
     assert t2["versioned_companion_or_superseding_manifest_current_status"] == (
-        "NOT_IMPLEMENTED_FAIL_CLOSED"
+        "LOCAL_PURE_GENERATOR_IMPLEMENTED_PROJECT_BINDING_PLAN_AND_CONTRACT_PIN_ABSENT_FAIL_CLOSED"
     )
 
     companion = value["companion_manifest_policy"]
-    assert companion["current_status"] == "ABSENT_NOT_IMPLEMENTED_FAIL_CLOSED"
+    assert companion["current_status"] == (
+        "LOCAL_PURE_GENERATOR_IMPLEMENTED_PROJECT_BINDING_PLAN_AND_CONTRACT_PIN_ABSENT_FAIL_CLOSED"
+    )
     assert companion["fixed_companion_or_superseding_manifest_raw_sha256"] is None
+    assert companion["project_binding_plan_current_status"] == (
+        "ABSENT_NO_REAL_BASELINE_SELECTION_OR_MACHINE_ADMISSION_EVIDENCE"
+    )
+    assert companion["local_structural_regeneration_can_authorize_execution"] is False
+    for path_field, hash_field in (
+        ("local_generator_relative_path", "local_generator_raw_sha256"),
+        ("local_isolated_writer_relative_path", "local_isolated_writer_raw_sha256"),
+        ("local_protocol_relative_path", "local_protocol_raw_sha256"),
+    ):
+        assert _sha256((ROOT / companion[path_field]).read_bytes()) == companion[hash_field]
     assert companion["null_companion_hash_is_never_wildcard"] is True
     assert companion["per_record_or_per_slot_caller_selected_companion_hash"] == "FORBIDDEN"
     assert companion["production_roster_requires_contract_level_non_null_exact_companion_hash_pin"]

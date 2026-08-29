@@ -154,10 +154,13 @@ evidence.
 
 ## Current status
 
-The eight-run estimand and pairing semantics are specified here, but no bridge
-currently derives these contrasts from an externally sealed complete roster.
-Existing four-run method-by-environment diagnostics do not contain the two
-traffic-event arms and therefore cannot be promoted to this resilience
-estimand.  Production use requires a versioned companion campaign roster,
-pre-execution external authority, complete terminal coverage and raw
-PRE/workload/POST replay.
+The eight-run estimand and pairing semantics are specified here. A local pure
+v0.6 generator now enumerates the 1,056 structural arm-by-method-by-environment
+coordinates, but there is no project binding plan with trusted baseline and
+machine-admission evidence, no contract-pinned companion and no bridge that
+derives these contrasts from an externally sealed complete roster. Existing
+four-run method-by-environment diagnostics do not contain the two traffic-event
+arms and therefore cannot be promoted to this resilience estimand. Production
+use requires a reviewed versioned companion campaign roster, pre-execution
+external authority, complete terminal coverage and raw PRE/workload/POST
+replay.

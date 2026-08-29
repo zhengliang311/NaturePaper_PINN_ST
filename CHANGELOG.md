@@ -32,6 +32,17 @@
   scientific inputs, source revision and simulation-step counts. Candidate and
   baseline now require the same canonical fixed-work budget and complete SUMO
   time grid; method-configuration bytes remain distinct.
+- Implemented a pure, non-authorizing T2 v0.6 companion generator and isolated
+  writer. Each frozen EVENT or NO_EVENT planned run is preserved verbatim and
+  expanded to exactly four method-by-environment descendants; all 132 traffic
+  scenario cells therefore contain eight slots and the two campaigns contain
+  1,056 slots. Canonical identity order is separate from a deterministic,
+  result-independent blocked execution permutation.
+- Required closed per-axis compute-environment hashes whose aggregate identity
+  and preregistered changed-axis list are independently recomputed. Same-host,
+  cross-host common-runtime, SUMO-version, hardware-stack and multi-axis claims
+  now have distinct structural checks; duplicate aggregate versus explicit
+  runtime declarations fail closed.
 - Bounded raw replay by aggregate bytes, per-execution bytes, global semantic
   payload entries and total identifier bytes before any supplied-byte parse,
   hash, snapshot or verifier call. Empty semantic payloads, unknown budget
