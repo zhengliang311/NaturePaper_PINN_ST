@@ -236,6 +236,7 @@ def generation_inputs(
         "binding_evidence_report_raw": evidence_report_raw,
         "release_contract_raw": release_contract_raw,
         "external_release_contract_raw": external_release_contract_raw,
+        "test_only_allow_synthetic_evidence": True,
     }
 
 
@@ -252,6 +253,11 @@ def test_release_overlay_pins_base_and_schema_contract_exact_bytes(
     overlay = json.loads(external_release_contract_raw)
     assert overlay["base_authority_contract_raw_sha256"] == _sha(base_contract_raw)
     assert overlay["release_pin_contract_raw_sha256"] == _sha(release_contract_raw)
+    assert _sha(base_contract_raw) == module.EXPECTED_BASE_CONTRACT_RAW_SHA256
+    assert _sha(release_contract_raw) == module.EXPECTED_RELEASE_CONTRACT_RAW_SHA256
+    assert (
+        _sha(external_release_contract_raw) == module.EXPECTED_EXTERNAL_RELEASE_CONTRACT_RAW_SHA256
+    )
     assert overlay["authorizes_sumo_execution"] is False
     assert overlay["release_instance_hash_forbidden_in_base_or_release_contract"] is True
     assert overlay["expected_release_pin_raw_sha256_source"].startswith("FIXED_TRUSTED_DEPLOYMENT")
@@ -273,18 +279,23 @@ def test_release_pin_binds_complete_slot_union_but_authorizes_nothing(
 ) -> None:
     pin = json.loads(release_pin_raw)
     assert pin["schema_version"] == module.SCHEMA_VERSION
-    assert pin["status"] == module.PIN_STATUS
+    assert pin["status"] == module.TEST_PIN_STATUS
     assert pin["frozen_slot_count"] == 1056
     assert pin["release_pin_is_terminal_one_way_leaf"] is True
     assert pin["upstream_artifacts_bind_release_pin_raw_sha256"] is False
     assert all(value is False for value in pin["admission_policy"].values())
+    assert pin["binding_evidence_independently_replayed"] is False
+    assert pin["production_release_pin"] is False
+    assert pin["test_only_synthetic_evidence"] is True
     assert pin["dependency_direction"] == [
         "BASE_EXTERNAL_AUTHORITY_CONTRACT",
         "T2_V05_MANIFEST",
+        "RELEASE_PIN_CONTRACT",
         "BINDING_EVIDENCE_REPORT",
         "PROJECT_BINDING_PLAN",
         "STRUCTURAL_COMPANION",
         "RELEASE_SEMANTICS_OVERLAY",
+        "RELEASE_GENERATOR_SOURCE_SET",
         "RELEASE_PIN_ENVELOPE",
     ]
     assert "expected_release_pin_raw_sha256" not in pin
@@ -301,7 +312,11 @@ def test_release_pin_binds_complete_slot_union_but_authorizes_nothing(
 
 
 def test_release_pin_replays_exactly(release_pin_raw: bytes, generation_inputs: dict) -> None:
-    observed = verify_eight_slot_release_pin_v01(release_pin_raw, **generation_inputs)
+    observed = verify_eight_slot_release_pin_v01(
+        release_pin_raw,
+        expected_release_pin_raw_sha256=_sha(release_pin_raw),
+        **generation_inputs,
+    )
     assert (
         observed["release_pin_payload_sha256"]
         == json.loads(release_pin_raw)["release_pin_payload_sha256"]
@@ -384,11 +399,22 @@ def test_rejects_overlay_or_base_contract_drift(generation_inputs: dict) -> None
         changed["external_release_contract_raw"] = (
             json.dumps(overlay, ensure_ascii=False, indent=2).encode("utf-8") + b"\n"
         )
-        with pytest.raises(EightSlotReleasePinV01Error, match="overlay differs"):
+        with pytest.raises(EightSlotReleasePinV01Error, match="fixed exact bytes"):
             generate_eight_slot_release_pin_v01(**changed)
 
+    changed = deepcopy(generation_inputs)
+    base = json.loads(changed["external_authority_contract_raw"])
+    base["contract_id"] = "substituted-base-contract"
+    changed["external_authority_contract_raw"] = (
+        json.dumps(base, ensure_ascii=False, indent=2).encode("utf-8") + b"\n"
+    )
+    with pytest.raises(EightSlotReleasePinV01Error, match="fixed exact bytes"):
+        generate_eight_slot_release_pin_v01(**changed)
 
-def test_rejects_release_contract_cycle(generation_inputs: dict) -> None:
+
+def test_rejects_any_release_contract_mutation_before_cycle_reinterpretation(
+    generation_inputs: dict,
+) -> None:
     changed = deepcopy(generation_inputs)
     contract = json.loads(changed["release_contract_raw"])
     contract["dependency_dag_policy"]["directed_edges"].append(
@@ -402,7 +428,7 @@ def test_rejects_release_contract_cycle(generation_inputs: dict) -> None:
     changed["external_release_contract_raw"] = (
         json.dumps(overlay, ensure_ascii=False, indent=2).encode("utf-8") + b"\n"
     )
-    with pytest.raises(EightSlotReleasePinV01Error, match="not acyclic"):
+    with pytest.raises(EightSlotReleasePinV01Error, match="fixed exact bytes"):
         generate_eight_slot_release_pin_v01(**changed)
 
 
@@ -414,7 +440,11 @@ def test_rejects_release_pin_byte_or_payload_tampering(
     pin["release_id"] = "substituted-release"
     tampered = canonical_json_bytes(pin)
     with pytest.raises(EightSlotReleasePinV01Error, match="payload hash differs"):
-        verify_eight_slot_release_pin_v01(tampered, **generation_inputs)
+        verify_eight_slot_release_pin_v01(
+            tampered,
+            expected_release_pin_raw_sha256=_sha(tampered),
+            **generation_inputs,
+        )
 
     pin["release_pin_payload_sha256"] = _sha(
         canonical_json_bytes(
@@ -423,7 +453,32 @@ def test_rejects_release_pin_byte_or_payload_tampering(
     )
     recomputed = canonical_json_bytes(pin)
     with pytest.raises(EightSlotReleasePinV01Error, match="complete regeneration"):
-        verify_eight_slot_release_pin_v01(recomputed, **generation_inputs)
+        verify_eight_slot_release_pin_v01(
+            recomputed,
+            expected_release_pin_raw_sha256=_sha(recomputed),
+            **generation_inputs,
+        )
+
+
+def test_production_generation_is_fail_closed(generation_inputs: dict) -> None:
+    changed = deepcopy(generation_inputs)
+    changed["test_only_allow_synthetic_evidence"] = False
+    with pytest.raises(
+        EightSlotReleasePinV01Error, match="production release generation is blocked"
+    ):
+        generate_eight_slot_release_pin_v01(**changed)
+
+
+def test_verifier_requires_external_complete_raw_hash(
+    release_pin_raw: bytes,
+    generation_inputs: dict,
+) -> None:
+    with pytest.raises(EightSlotReleasePinV01Error, match="trusted deployment hash"):
+        verify_eight_slot_release_pin_v01(
+            release_pin_raw,
+            expected_release_pin_raw_sha256="0" * 64,
+            **generation_inputs,
+        )
 
 
 def test_invalid_release_identity_fails_before_generation(generation_inputs: dict) -> None:

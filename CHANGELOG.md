@@ -17,6 +17,12 @@
   key-exchange boundary. No authentication, deployment, SUMO process, TraCI
   session or traffic step occurred; the external authority ledger remains
   healthy and preserves the failed reservations.
+- Red-team hardening pins the base/release/overlay contracts to exact bytes,
+  includes the previously omitted contract/overlay/source-set dependency
+  edges, requires an externally supplied complete-object hash during
+  verification, and blocks production generation until a real raw-evidence
+  replay verifier is pinned. Synthetic positive fixtures can now create only a
+  permanently marked test candidate and can never claim project binding.
 
 ## External eight-slot machine audit and production raw replay - 2026-08-29
 

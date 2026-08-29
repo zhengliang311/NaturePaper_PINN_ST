@@ -9,6 +9,8 @@
   "binding_evidence_report_policy": {
     "exact_pass_status": "PROJECT_BINDING_EVIDENCE_RAW_REPLAY_PASS",
     "local_pass_shaped_report_is_execution_authority": false,
+    "production_release_pin_generation_current_status": "BLOCKED_UNTIL_RAW_REPLAY_VERIFIER_IS_PINNED",
+    "raw_evidence_replay_verifier_current_status": "NOT_IMPLEMENTED_FAIL_CLOSED",
     "raw_evidence_semantics_must_be_established_by_the_separately_pinned_replay_verifier": true,
     "required_exact_true_fields": [
       "baseline_selection_raw_replay_passed",
@@ -17,7 +19,8 @@
       "environment_host_role_mapping_raw_replay_passed",
       "method_bindings_raw_replay_passed"
     ],
-    "schema_version": "T2-EIGHT-SLOT-BINDING-EVIDENCE-REPORT-v0.6.0"
+    "schema_version": "T2-EIGHT-SLOT-BINDING-EVIDENCE-REPORT-v0.6.0",
+    "test_only_synthetic_evidence_can_become_production_release": false
   },
   "contract_id": "T2-EIGHT-SLOT-RELEASE-PIN-v0.1",
   "dependency_dag_policy": {
@@ -56,6 +59,14 @@
       ],
       [
         "BASE_EXTERNAL_AUTHORITY_CONTRACT",
+        "RELEASE_SEMANTICS_OVERLAY"
+      ],
+      [
+        "RELEASE_PIN_CONTRACT",
+        "RELEASE_SEMANTICS_OVERLAY"
+      ],
+      [
+        "BASE_EXTERNAL_AUTHORITY_CONTRACT",
         "RELEASE_PIN_ENVELOPE"
       ],
       [
@@ -75,17 +86,27 @@
         "RELEASE_PIN_ENVELOPE"
       ],
       [
+        "RELEASE_PIN_CONTRACT",
+        "RELEASE_PIN_ENVELOPE"
+      ],
+      [
         "RELEASE_SEMANTICS_OVERLAY",
+        "RELEASE_PIN_ENVELOPE"
+      ],
+      [
+        "RELEASE_GENERATOR_SOURCE_SET",
         "RELEASE_PIN_ENVELOPE"
       ]
     ],
     "ordered_nodes": [
       "BASE_EXTERNAL_AUTHORITY_CONTRACT",
       "T2_V05_MANIFEST",
+      "RELEASE_PIN_CONTRACT",
       "BINDING_EVIDENCE_REPORT",
       "PROJECT_BINDING_PLAN",
       "STRUCTURAL_COMPANION",
       "RELEASE_SEMANTICS_OVERLAY",
+      "RELEASE_GENERATOR_SOURCE_SET",
       "RELEASE_PIN_ENVELOPE"
     ],
     "release_pin_envelope_binds_every_upstream_exact_raw_sha256": true,
@@ -93,13 +114,15 @@
     "upstream_artifact_may_bind_release_pin_raw_sha256": false
   },
   "release_pin_policy": {
-    "exact_status": "ONE_WAY_PROJECT_BINDING_PIN_FROZEN_NON_AUTHORIZING",
+    "production_exact_status": "ONE_WAY_PROJECT_BINDING_PIN_FROZEN_NON_AUTHORIZING",
+    "current_emittable_status": "TEST_ONLY_ONE_WAY_RELEASE_PIN_CANDIDATE_NON_AUTHORIZING",
     "frozen_slot_count": 1056,
     "output_is_canonical_json_with_one_terminal_lf": true,
     "payload_hash_excludes_only_release_pin_payload_sha256": true,
     "release_pin_can_replace_raw_evidence_replay": false,
     "release_pin_can_replace_signed_preexecution_authority": false,
     "release_pin_generator_source_set_bound": true,
+    "test_only_candidate_has_permanent_non_promotable_marker": true,
     "schema_version": "T2-EIGHT-SLOT-RELEASE-PIN-v0.1.0",
     "slot_union_hash_domain": "T2-EIGHT-SLOT-RELEASE-PIN-SLOT-UNION-v0.1"
   },

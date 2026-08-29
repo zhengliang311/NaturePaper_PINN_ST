@@ -38,9 +38,19 @@ SOURCE_PATHS = (
 SCHEMA_VERSION = "T2-EIGHT-SLOT-RELEASE-PIN-v0.1.0"
 CONTRACT_SCHEMA_VERSION = "T2-EIGHT-SLOT-RELEASE-PIN-CONTRACT-v0.1.0"
 EVIDENCE_SCHEMA_VERSION = "T2-EIGHT-SLOT-BINDING-EVIDENCE-REPORT-v0.6.0"
-PIN_STATUS = "ONE_WAY_PROJECT_BINDING_PIN_FROZEN_NON_AUTHORIZING"
+PRODUCTION_PIN_STATUS = "ONE_WAY_PROJECT_BINDING_PIN_FROZEN_NON_AUTHORIZING"
+TEST_PIN_STATUS = "TEST_ONLY_ONE_WAY_RELEASE_PIN_CANDIDATE_NON_AUTHORIZING"
 EVIDENCE_STATUS = "PROJECT_BINDING_EVIDENCE_RAW_REPLAY_PASS"
 SLOT_UNION_DOMAIN = b"T2-EIGHT-SLOT-RELEASE-PIN-SLOT-UNION-v0.1\x00"
+EXPECTED_BASE_CONTRACT_RAW_SHA256 = (
+    "4d15bf62a36373fdcdbea070fb0f6fcecc15864d34abe1a04ada325c640fc086"
+)
+EXPECTED_RELEASE_CONTRACT_RAW_SHA256 = (
+    "027458dce76c3d79ddd06f4dfd56b20c14be8b1f477efb31b6d461d6b33a0ea7"
+)
+EXPECTED_EXTERNAL_RELEASE_CONTRACT_RAW_SHA256 = (
+    "22bed845ca5cab3168afa540dd1489da185a41ad510508632286061cc949fbc6"
+)
 
 MAX_CONTRACT_BYTES = 2_000_000
 MAX_T2_MANIFEST_BYTES = 4_000_000
@@ -152,6 +162,8 @@ def _commit(value: object, *, name: str) -> str:
 
 
 def _release_contract(raw: bytes) -> dict[str, Any]:
+    if _sha256(raw) != EXPECTED_RELEASE_CONTRACT_RAW_SHA256:
+        raise EightSlotReleasePinV01Error("release-pin contract is not the fixed exact bytes")
     contract = _strict_object(
         raw,
         name="release-pin contract",
@@ -165,18 +177,86 @@ def _release_contract(raw: bytes) -> dict[str, Any]:
         or any(value is not False for value in contract.get("admission_policy", {}).values())
     ):
         raise EightSlotReleasePinV01Error("release-pin contract is not fail-closed v0.1")
+    _exact_keys(
+        contract,
+        (
+            "admission_policy",
+            "binding_evidence_report_policy",
+            "contract_id",
+            "dependency_dag_policy",
+            "release_pin_policy",
+            "schema_version",
+            "status",
+        ),
+        name="release-pin contract",
+    )
     dag = contract.get("dependency_dag_policy")
     pin = contract.get("release_pin_policy")
     evidence = contract.get("binding_evidence_report_policy")
     if type(dag) is not dict or type(pin) is not dict or type(evidence) is not dict:
         raise EightSlotReleasePinV01Error("release-pin policy sections are absent")
+    _exact_keys(
+        contract["admission_policy"],
+        (
+            "authorizes_pinn_execution",
+            "authorizes_sumo_execution",
+            "formal_machine_admission_can_be_inferred_from_pin",
+            "scientific_inference_can_be_inferred_from_pin",
+            "trusted_chronology_can_be_inferred_from_pin",
+        ),
+        name="release-pin admission policy",
+    )
+    _exact_keys(
+        dag,
+        (
+            "directed_edges",
+            "ordered_nodes",
+            "release_pin_envelope_binds_every_upstream_exact_raw_sha256",
+            "release_pin_is_a_terminal_leaf",
+            "upstream_artifact_may_bind_release_pin_raw_sha256",
+        ),
+        name="release-pin dependency policy",
+    )
+    _exact_keys(
+        evidence,
+        (
+            "exact_pass_status",
+            "local_pass_shaped_report_is_execution_authority",
+            "production_release_pin_generation_current_status",
+            "raw_evidence_replay_verifier_current_status",
+            "raw_evidence_semantics_must_be_established_by_the_separately_pinned_replay_verifier",
+            "required_exact_true_fields",
+            "schema_version",
+            "test_only_synthetic_evidence_can_become_production_release",
+        ),
+        name="release-pin evidence-report policy",
+    )
+    _exact_keys(
+        pin,
+        (
+            "current_emittable_status",
+            "frozen_slot_count",
+            "output_is_canonical_json_with_one_terminal_lf",
+            "payload_hash_excludes_only_release_pin_payload_sha256",
+            "production_exact_status",
+            "release_pin_can_replace_raw_evidence_replay",
+            "release_pin_can_replace_signed_preexecution_authority",
+            "release_pin_generator_source_set_bound",
+            "schema_version",
+            "slot_union_hash_domain",
+            "test_only_candidate_has_permanent_non_promotable_marker",
+        ),
+        name="release-pin output policy",
+    )
     ordered_nodes = [
         "BASE_EXTERNAL_AUTHORITY_CONTRACT",
         "T2_V05_MANIFEST",
+        "RELEASE_PIN_CONTRACT",
         "BINDING_EVIDENCE_REPORT",
         "PROJECT_BINDING_PLAN",
         "STRUCTURAL_COMPANION",
         "RELEASE_SEMANTICS_OVERLAY",
+        "RELEASE_GENERATOR_SOURCE_SET",
         "RELEASE_PIN_ENVELOPE",
     ]
     expected_edges = [
@@ -188,12 +268,16 @@ def _release_contract(raw: bytes) -> dict[str, Any]:
         ["BASE_EXTERNAL_AUTHORITY_CONTRACT", "STRUCTURAL_COMPANION"],
         ["T2_V05_MANIFEST", "STRUCTURAL_COMPANION"],
         ["PROJECT_BINDING_PLAN", "STRUCTURAL_COMPANION"],
+        ["BASE_EXTERNAL_AUTHORITY_CONTRACT", "RELEASE_SEMANTICS_OVERLAY"],
+        ["RELEASE_PIN_CONTRACT", "RELEASE_SEMANTICS_OVERLAY"],
         ["BASE_EXTERNAL_AUTHORITY_CONTRACT", "RELEASE_PIN_ENVELOPE"],
         ["T2_V05_MANIFEST", "RELEASE_PIN_ENVELOPE"],
         ["PROJECT_BINDING_PLAN", "RELEASE_PIN_ENVELOPE"],
         ["STRUCTURAL_COMPANION", "RELEASE_PIN_ENVELOPE"],
         ["BINDING_EVIDENCE_REPORT", "RELEASE_PIN_ENVELOPE"],
+        ["RELEASE_PIN_CONTRACT", "RELEASE_PIN_ENVELOPE"],
         ["RELEASE_SEMANTICS_OVERLAY", "RELEASE_PIN_ENVELOPE"],
+        ["RELEASE_GENERATOR_SOURCE_SET", "RELEASE_PIN_ENVELOPE"],
     ]
     expected_admission = {
         "authorizes_pinn_execution": False,
@@ -211,19 +295,35 @@ def _release_contract(raw: bytes) -> dict[str, Any]:
     ]
     if (
         contract.get("admission_policy") != expected_admission
+        or contract.get("contract_id") != "T2-EIGHT-SLOT-RELEASE-PIN-v0.1"
         or dag.get("ordered_nodes") != ordered_nodes
         or dag.get("release_pin_is_a_terminal_leaf") is not True
         or dag.get("upstream_artifact_may_bind_release_pin_raw_sha256") is not False
         or dag.get("release_pin_envelope_binds_every_upstream_exact_raw_sha256") is not True
         or pin.get("schema_version") != SCHEMA_VERSION
-        or pin.get("exact_status") != PIN_STATUS
+        or pin.get("production_exact_status") != PRODUCTION_PIN_STATUS
+        or pin.get("current_emittable_status") != TEST_PIN_STATUS
         or pin.get("frozen_slot_count") != EXPECTED_SLOT_COUNT
         or pin.get("slot_union_hash_domain") != SLOT_UNION_DOMAIN[:-1].decode("ascii")
         or pin.get("release_pin_generator_source_set_bound") is not True
+        or pin.get("test_only_candidate_has_permanent_non_promotable_marker") is not True
+        or pin.get("output_is_canonical_json_with_one_terminal_lf") is not True
+        or pin.get("payload_hash_excludes_only_release_pin_payload_sha256") is not True
+        or pin.get("release_pin_can_replace_raw_evidence_replay") is not False
+        or pin.get("release_pin_can_replace_signed_preexecution_authority") is not False
         or evidence.get("schema_version") != EVIDENCE_SCHEMA_VERSION
         or evidence.get("exact_pass_status") != EVIDENCE_STATUS
         or evidence.get("required_exact_true_fields") != expected_pass_fields
         or evidence.get("local_pass_shaped_report_is_execution_authority") is not False
+        or evidence.get(
+            "raw_evidence_semantics_must_be_established_by_the_separately_pinned_replay_verifier"
+        )
+        is not True
+        or evidence.get("raw_evidence_replay_verifier_current_status")
+        != "NOT_IMPLEMENTED_FAIL_CLOSED"
+        or evidence.get("production_release_pin_generation_current_status")
+        != "BLOCKED_UNTIL_RAW_REPLAY_VERIFIER_IS_PINNED"
+        or evidence.get("test_only_synthetic_evidence_can_become_production_release") is not False
     ):
         raise EightSlotReleasePinV01Error("release-pin dependency policy differs")
     edges = dag.get("directed_edges")
@@ -249,6 +349,14 @@ def _base_contract(
     release_contract_raw: bytes,
     external_release_contract_raw: bytes,
 ) -> dict[str, Any]:
+    if _sha256(raw) != EXPECTED_BASE_CONTRACT_RAW_SHA256:
+        raise EightSlotReleasePinV01Error(
+            "base external authority contract is not the fixed exact bytes"
+        )
+    if _sha256(external_release_contract_raw) != EXPECTED_EXTERNAL_RELEASE_CONTRACT_RAW_SHA256:
+        raise EightSlotReleasePinV01Error(
+            "external release-semantics overlay is not the fixed exact bytes"
+        )
     contract = _strict_object(
         raw,
         name="base external authority contract",
@@ -319,6 +427,11 @@ def _base_contract(
         or overlay.get("release_pin_contract_raw_sha256") != _sha256(release_contract_raw)
         or overlay.get("superseded_base_json_pointers") != expected_pointers
         or overlay.get("release_instance_hash_forbidden_in_base_or_release_contract") is not True
+        or overlay.get("release_contract_id") != "SUMO-EXTERNAL-EXECUTION-RELEASE-v0.1"
+        or overlay.get(
+            "release_pin_raw_sha256_required_in_every_future_roster_and_authority_record"
+        )
+        is not True
         or overlay.get("expected_release_pin_raw_sha256_source")
         != "FIXED_TRUSTED_DEPLOYMENT_NOT_ENVELOPE_RECORD_ROSTER_LAUNCHER_OR_CLI"
         or type(signature) is not dict
@@ -464,6 +577,7 @@ def generate_eight_slot_release_pin_v01(
     binding_evidence_report_raw: bytes,
     release_contract_raw: bytes | None = None,
     external_release_contract_raw: bytes | None = None,
+    test_only_allow_synthetic_evidence: bool = False,
 ) -> bytes:
     """Construct a terminal one-way pin; never authorize a workload."""
 
@@ -477,12 +591,18 @@ def generate_eight_slot_release_pin_v01(
         release_contract_raw = DEFAULT_RELEASE_CONTRACT.read_bytes()
     if external_release_contract_raw is None:
         external_release_contract_raw = DEFAULT_EXTERNAL_RELEASE_CONTRACT.read_bytes()
+    if type(test_only_allow_synthetic_evidence) is not bool:
+        raise EightSlotReleasePinV01Error("test-only evidence control must be an exact boolean")
     _release_contract(release_contract_raw)
     _base_contract(
         external_authority_contract_raw,
         release_contract_raw=release_contract_raw,
         external_release_contract_raw=external_release_contract_raw,
     )
+    if not test_only_allow_synthetic_evidence:
+        raise EightSlotReleasePinV01Error(
+            "production release generation is blocked until raw evidence replay is implemented"
+        )
     try:
         companion = verify_eight_slot_companion_v06(
             companion_raw,
@@ -515,9 +635,11 @@ def generate_eight_slot_release_pin_v01(
         "admission_policy": {
             "authorizes_pinn_execution": False,
             "authorizes_sumo_execution": False,
+            "external_release_pin_hash_root_verified": False,
             "scientific_inference_supported_by_pin_alone": False,
             "signed_preexecution_authority_established": False,
         },
+        "binding_evidence_independently_replayed": False,
         "binding_evidence_report_raw_sha256": _sha256(binding_evidence_report_raw),
         "binding_evidence_verifier_source_commit": evidence["verifier_source_commit"],
         "binding_evidence_verifier_source_set_sha256": evidence["verifier_source_set_sha256"],
@@ -528,24 +650,28 @@ def generate_eight_slot_release_pin_v01(
         "dependency_direction": [
             "BASE_EXTERNAL_AUTHORITY_CONTRACT",
             "T2_V05_MANIFEST",
+            "RELEASE_PIN_CONTRACT",
             "BINDING_EVIDENCE_REPORT",
             "PROJECT_BINDING_PLAN",
             "STRUCTURAL_COMPANION",
             "RELEASE_SEMANTICS_OVERLAY",
+            "RELEASE_GENERATOR_SOURCE_SET",
             "RELEASE_PIN_ENVELOPE",
         ],
         "external_authority_contract_raw_sha256": _sha256(external_authority_contract_raw),
         "frozen_slot_count": slot_count,
         "frozen_slot_union_sha256": slot_union_sha256,
         "external_release_contract_raw_sha256": _sha256(external_release_contract_raw),
+        "production_release_pin": False,
         "release_contract_raw_sha256": _sha256(release_contract_raw),
         "release_id": release_id,
         "release_generator_source_binding": _source_binding(),
         "release_pin_is_terminal_one_way_leaf": True,
         "release_source_commit": release_source_commit,
         "schema_version": SCHEMA_VERSION,
-        "status": PIN_STATUS,
+        "status": TEST_PIN_STATUS,
         "t2_v05_manifest_raw_sha256": _sha256(t2_manifest_raw),
+        "test_only_synthetic_evidence": True,
         "upstream_artifacts_bind_release_pin_raw_sha256": False,
     }
     payload["release_pin_payload_sha256"] = _payload_sha256(payload)
@@ -557,10 +683,18 @@ def generate_eight_slot_release_pin_v01(
 
 def verify_eight_slot_release_pin_v01(
     raw: bytes,
+    *,
+    expected_release_pin_raw_sha256: str,
     **generation_inputs: Any,
 ) -> dict[str, Any]:
     """Regenerate the complete release pin and reject any byte drift."""
 
+    expected_release_pin_raw_sha256 = _sha256_value(
+        expected_release_pin_raw_sha256,
+        name="trusted deployment release-pin hash",
+    )
+    if _sha256(raw) != expected_release_pin_raw_sha256:
+        raise EightSlotReleasePinV01Error("release pin differs from the trusted deployment hash")
     pin = _strict_object(
         raw,
         name="T2 release pin",

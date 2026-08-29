@@ -21,7 +21,8 @@ The implementation is:
 - `tests/sumo/test_eight_slot_release_pin_v01.py`, software-only positive and
   fail-closed tests.
 
-No project release pin exists at present. The repository still lacks the real
+No project release pin exists at present. Production generation is deliberately
+blocked. The repository still lacks the real
 trusted baseline-selection chronology, formal reference/target machine
 admission, and exact candidate/baseline method evidence needed to construct a
 ready project binding plan.
@@ -51,7 +52,7 @@ remain unchanged.
 
 ## Exact replay performed by v0.1
 
-Before constructing a release pin, the generator:
+Before constructing a test-only candidate pin, the generator:
 
 1. verifies the fail-closed v0.2 base authority contract;
 2. verifies that the release overlay pins the exact base and release-contract
@@ -72,6 +73,16 @@ Before constructing a release pin, the generator:
 8. binds the exact byte count and SHA-256 of the release generator and both
    imported structural-verification modules as one ordered source set.
 
+The base authority contract, release-pin contract and release-semantics overlay
+are additionally pinned to exact v0.1 hashes in the implementation. A caller
+cannot substitute a self-consistent alternative contract bundle under the same
+schema identifiers. Until a separately pinned raw-evidence replay verifier is
+implemented, the default generation path fails closed. Unit tests must opt in
+through an explicit test-only control, and every resulting object permanently
+records `test_only_synthetic_evidence=true`,
+`binding_evidence_independently_replayed=false`, and
+`production_release_pin=false`.
+
 The output is canonical UTF-8 JSON with one terminal LF. Its payload digest
 excludes only the `release_pin_payload_sha256` field. Verification regenerates
 the complete output and compares every byte, so changing a field and merely
@@ -79,14 +90,16 @@ recomputing the internal payload digest still fails.
 
 ## Trust root and non-authority
 
-The expected complete raw SHA-256 of a future release pin must come from fixed
+The verifier requires an expected complete raw SHA-256 for every candidate pin
+and rejects the object before parsing when its bytes differ. In production that
+expected value must come from fixed
 trusted deployment. It may not come from the release envelope, execution
 record, roster, launcher, or command line. v0.1 uses that external exact-byte
 root and does not treat an envelope-embedded key as a trust root. A later
 signature layer, if added, must obtain its verification key from the same
 fixed trusted boundary rather than from the signed object.
 
-Every release pin records all admission and authorization fields as false. It
+Every test-only candidate pin records all admission and authorization fields as false. It
 is an immutable artifact-binding leaf, not a compute-environment admission,
 scientific inference result, pre-execution clearance, lease, or permission to
 launch SUMO/PINN. Synthetic PASS-shaped evidence used by unit tests proves only
