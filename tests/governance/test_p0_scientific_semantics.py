@@ -339,6 +339,74 @@ def test_fh2_weights_are_identical_exact_rational_mappings_summing_to_one(
     assert weight_sets[0] == weight_sets[1] == weight_sets[2]
 
 
+def test_typed_fh2_and_fh3_evidence_adapters_are_linked_but_non_authorizing(
+    inference: dict[str, Any],
+    sap: dict[str, Any],
+) -> None:
+    fh2 = inference["claim_specific_inference"]["FH2"]
+    assert fh2["typed_evidence_adapter"] == ("fh2_typed_evidence_relative_crps_diagnostic")
+    assert fh2["typed_evidence_adapter_derives_collapsed_arrays_from_bound_records"] is True
+    assert (
+        fh2["typed_evidence_adapter_requires_exact_three_component_blocks_and_one_third_weights"]
+        is True
+    )
+    assert fh2["typed_evidence_adapter_authorizes_confirmatory_inference"] is False
+    assert (
+        sap["joint_inverse_primary_score"]["typed_evidence_adapter"]
+        == (fh2["typed_evidence_adapter"])
+    )
+
+    fh3 = inference["claim_specific_inference"]["FH3"]
+    assert fh3["typed_evidence_diagnostic_adapter"] == (
+        "fh3_typed_evidence_conditional_cluster_binomial_reference"
+    )
+    assert (
+        fh3[
+            "typed_adapter_recomputes_conditional_iid_common_p_cluster_binomial_reference_from_bound_records"
+        ]
+        is True
+    )
+    assert fh3["typed_adapter_uses_iid_cluster_binomial_reference"] is True
+    assert fh3["typed_adapter_uses_iid_opportunity_level_rule_of_three"] is False
+    assert fh3["typed_adapter_verifies_between_cluster_independence"] is False
+    assert fh3["typed_adapter_verifies_common_cluster_event_probability"] is False
+    assert fh3["typed_adapter_verifies_target_population_sampling_or_transport"] is False
+    assert fh3["typed_adapter_verifies_correlation_structure"] is False
+    assert fh3["typed_adapter_establishes_population_risk_upper_bound"] is False
+    assert fh3["typed_adapter_authorizes_risk_threshold_decision"] is False
+    assert fh3["typed_adapter_verifies_policy_freeze_chronology"] is False
+    assert fh3["typed_adapter_verifies_itt_or_soft_harm_source_evidence"] is False
+    assert fh3["typed_adapter_authorizes_confirmatory_inference"] is False
+    sap_risk = sap["hard_safety_gate"]["target_operational_distribution"]
+    assert (
+        sap_risk["implemented_typed_evidence_diagnostic"]
+        == (fh3["typed_evidence_diagnostic_adapter"])
+    )
+    assert sap_risk["implemented_diagnostic_validates_freeze_chronology"] is False
+    assert sap_risk["implemented_reference_model_assumptions_verified"] is False
+    assert sap_risk["implemented_reference_establishes_population_risk_upper_bound"] is False
+    assert sap_risk["implemented_reference_authorizes_risk_threshold_decision"] is False
+    assert sap_risk["implemented_diagnostic_authorizes_confirmatory_inference"] is False
+
+
+def test_fh3_governance_and_reproducibility_text_do_not_overclaim_the_reference() -> None:
+    paths = (
+        ROOT / INFERENCE_PATH,
+        ROOT / SAP_PATH,
+        ROOT / "docs/reproducibility/paired_cluster_inference_v0.1.md",
+        ROOT / "docs/audits/p0_scientific_freeze_synthesis_2026-08-29.md",
+    )
+    forbidden = (
+        "fh3_typed_evidence_cluster_risk_diagnostic",
+        "CLUSTER_LEVEL_ONE_SIDED_EXACT_CLOPPER_PEARSON_DIAGNOSTIC",
+        "conservative software diagnostic",
+        "cluster-level exact one-sided risk bound",
+    )
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        assert all(term not in text for term in forbidden)
+
+
 def test_marginal_crps_does_not_authorize_joint_dependence(
     candidates: dict[str, Any],
     manual: dict[str, Any],

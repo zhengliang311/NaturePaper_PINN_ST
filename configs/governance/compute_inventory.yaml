@@ -16,6 +16,10 @@ formal_admission_policy:
   candidate_integrated_runtime_lock: "configs/environments/common_linux_portable_runtime_lock_v0.2.json"
   candidate_integrated_runtime_lock_status: "DRAFT_BYTES_FROZEN_NOT_STAGED"
   candidate_integrated_runtime_formally_admitted: false
+  strict_pinn_numerical_policy: "configs/environments/pinn_strict_numerical_policy_v0.1.json"
+  strict_pinn_numerical_policy_status: "CURRENT_PROJECT_DRAFT_NONAUTHORIZING"
+  strict_pinn_numerical_snapshot_compliance_is_diagnostic_only: true
+  strict_pinn_numerical_policy_formal_execution_authorized: false
   historical_interpreter_artifact_lock: "configs/environments/cpython_31115_linux_artifact_lock_v0.1.json"
   historical_gpu_wheel_lock: "configs/environments/pinn_gpu_runtime_lock_v0.1.json"
   historical_common_runtime_lock: "configs/environments/common_linux_scientific_runtime_lock_v0.1.json"

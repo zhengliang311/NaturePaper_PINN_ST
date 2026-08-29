@@ -158,6 +158,21 @@ design-justified finite-cluster method remain TBD. The primitive neither verifie
 arrays were correctly collapsed upstream nor establishes scientific evidence or
 confirmatory authorization.
 
+`fh2_typed_evidence_relative_crps_diagnostic` is the stricter integration path. It accepts
+only canonical exact-record bytes, recomputes the scientific-design, method-pair, metric,
+failure-roster and score-record identities, requires the complete registered interval by
+algorithmic-repeat roster, and requires all three marginal CRPS blocks with exact rational
+one-third weights. It collapses intervals and repeats within each parent event cluster, then
+passes exactly one row per parent cluster to the ratio diagnostic. Under this draft adapter,
+any registered component/interval/repeat failure sets that method's complete parent-cluster
+score to the record-specified failed score. Public numerical parameters are validated locally
+as exact built-in finite numbers before delegation, with Boolean and NumPy-Boolean aliases
+rejected; identifiers must already be NFC-normalized, have no surrounding whitespace or
+control characters, and use the conservative ASCII identifier alphabet. The adapter validates
+internal record hashes and this software evidence boundary but
+does not freeze the scientific population, failed score, denominator separation or
+finite-cluster inferential method and therefore remains non-authorizing.
+
 F-H3 uses `fh3_raw_input_structural_conjunction`, deliberately named to describe its limited
 role. It checks only the supplied raw Boolean and numeric inputs: ITT benefit, every soft-harm
 non-inferiority result, zero violations for all five hard-safety endpoints in both the stress
@@ -168,6 +183,33 @@ Bernoulli rule-of-three is not used for clustered traffic-operation exposures. T
 function does not bind evidence records, verify an upstream freeze, establish scientific
 evidence, or authorize confirmatory analysis or field control; formal integration must do so
 separately.
+
+`fh3_typed_evidence_conditional_cluster_binomial_reference` removes the caller-supplied
+operational-risk number from its arithmetic path. It binds exact draft scientific-design and
+method-pair records, a complete target-operational cluster roster, and one five-endpoint
+hard-event vector per cluster. Every operational row must explicitly state `evaluable: true` and
+`missingness_status: COMPLETE_OBSERVED`; a missing or non-evaluable endpoint vector cannot be
+represented as zero. Stress scenarios are declared in a separate complete roster record, and
+the event record must bind that roster's exact bytes and cover it once in order. Stress rows
+have the same explicit evaluability and missingness requirements.
+
+The ITT and soft-harm diagnostic decisions bind their respective exact source-result bytes,
+each other's source-result bytes, and the same policy, scientific-design and method-pair
+identities. A decision that differs from its source result, or mixing results from another
+design or method pair, fails closed. These are only internal record-hash and schema checks:
+the source records must explicitly say that external source provenance is unverified, and
+neither `evaluable` nor `COMPLETE_OBSERVED` proves that an external observation was actually
+complete. A cluster record is marked positive when any hard endpoint occurs. The adapter then
+recomputes the one-sided Clopper--Pearson endpoint that would apply *conditionally* under an
+iid, common-event-probability cluster-Bernoulli model. Aggregating within a cluster avoids the
+iid opportunity-level rule of three for correlated signal cycles, but it does not establish
+independence between clusters, a common cluster event probability, target-population sampling
+or transport, or a frozen correlation structure. Consequently, the computed value is only an
+arithmetic reference: it is not a target-operational population-risk upper bound and its
+comparison with the recorded draft threshold is not a risk pass. The adapter rejects
+self-asserted model, sampling and freeze evidence, does not verify the ITT or soft-harm source
+analysis, and cannot choose the still-TBD operational exposure, dependence structure,
+threshold or confirmatory cluster-aware method.
 
 ## Compute-environment interaction
 

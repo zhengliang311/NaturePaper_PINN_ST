@@ -1,5 +1,12 @@
 """Evaluation primitives that require a separately frozen statistical protocol."""
 
+from .flagship_evidence import (
+    FH2_MARGINAL_COMPONENTS,
+    FH2TypedEvidenceDiagnosticSummary,
+    FH3TypedEvidenceConditionalReferenceSummary,
+    fh2_typed_evidence_relative_crps_diagnostic,
+    fh3_typed_evidence_conditional_cluster_binomial_reference,
+)
 from .paired_inference import (
     FH1_BRIER_METRIC_DEFINITION_RECORD,
     FH3_HARD_SAFETY_ENDPOINTS,
@@ -32,7 +39,10 @@ __all__ = [
     "EquivalenceSummary",
     "FH1BrierDifferenceSummary",
     "FH2RelativeCRPSDiagnosticSummary",
+    "FH2TypedEvidenceDiagnosticSummary",
+    "FH2_MARGINAL_COMPONENTS",
     "FH3RawInputConjunctiveSummary",
+    "FH3TypedEvidenceConditionalReferenceSummary",
     "FH1_BRIER_METRIC_DEFINITION_RECORD",
     "FH3_HARD_SAFETY_ENDPOINTS",
     "InferenceIdentityRecords",
@@ -49,7 +59,9 @@ __all__ = [
     "ensemble_crps",
     "fh1_brier_difference_superiority_test",
     "fh2_equal_parent_cluster_relative_crps_diagnostic",
+    "fh2_typed_evidence_relative_crps_diagnostic",
     "fh3_raw_input_structural_conjunction",
+    "fh3_typed_evidence_conditional_cluster_binomial_reference",
     "holm_adjust",
     "paired_environment_interaction",
 ]

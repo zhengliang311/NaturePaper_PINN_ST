@@ -2,6 +2,31 @@
 
 ## 2026-08-29 — prospective endpoint semantics and calibration chronology
 
+- Added typed, canonical-record evidence adapters for the F-H2 and F-H3
+  diagnostics. F-H2 now recomputes five record identities, requires all three
+  marginal CRPS blocks with exact one-third weights, enforces the complete
+  interval/repeat/failure roster and performs parent-event-cluster collapse
+  internally, rejects Boolean numeric aliases and accepts only canonical safe
+  identifiers. F-H3 now recomputes only the conditional iid common-p
+  cluster-Bernoulli Clopper--Pearson arithmetic reference from bound operational
+  exposure and five-endpoint event records, requires a
+  separately bound complete stress roster, refuses non-evaluable or incomplete
+  rows, and cross-binds draft design/method and ITT/soft-harm source-result
+  records. The reference is not a population-risk upper bound and cannot produce
+  a risk pass because independence, common-p, sampling/transport and correlation
+  assumptions are unverified. These are internal record checks only. Both
+  adapters remain explicitly diagnostic: scientific freeze chronology, external
+  source evidence and confirmatory finite-cluster methods are still unresolved.
+- Added a current-project, non-authorizing strict PINN numerical-policy
+  validator. It requires float64, strict PyTorch/cuDNN determinism, disabled
+  AMP and TF32, fixed single-thread PyTorch/native thread pools and exact
+  intended prelaunch numerical environment values, including `PYTHONHASHSEED=0`.
+  A matching v0.3 snapshot remains diagnostic only: PyTorch compile execution,
+  workload lifetime, RNG application, checkpoint replay, prelaunch inheritance
+  and the live uninitialized-memory fill policy are still unbound, so no
+  training or research execution is authorized. The `NVIDIA_TF32_OVERRIDE=0`
+  interpretation is documented only for the pinned
+  PyTorch 2.6/CUDA 11.8 candidate and must be re-reviewed after runtime changes.
 - Narrowed the draft flagship task to incident-aware prospective spillback
   prognosis at the first qualifying immutable record's `available_at` plus a
   candidate offset that remains to be frozen before locked-result access. The
@@ -60,6 +85,16 @@
   binding and a frozen statistical-analysis runtime remain incomplete. CPU and
   accelerator hosts therefore remain separate diagnostic environments; no
   cross-host scientific pooling or formal server workload was authorized.
+- Added a canonical, independently hashed T2 baseline SUMO seed-registry
+  successor and a non-authorizing diagnostic adapter. Five baseline seed
+  fields now have distinct domains; only controller initialization varies by
+  algorithmic repeat. Exact argv intent requires the registered `--seed`, one
+  simulation thread, one RNG stream, disabled parallel rerouting and random
+  routing weights, rejects `--random`, `--load-state`, SUMO `+option` grammar and
+  meta-exit options, and cross-checks repeat-level command and seed-specification
+  hashes. Configuration semantics and startup readback remain explicit blockers,
+  so this companion neither changes frozen v0.5 authority nor authorizes a SUMO
+  execution.
 - Patch-bumped the common Linux portable-runtime candidate to v0.2.1 after
   adding the TEST_ONLY journal's `cryptography` dependency. The exact offline
   closure now contains 39 distributions and 42 artifacts, including `cffi`

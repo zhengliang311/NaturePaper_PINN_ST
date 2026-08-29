@@ -116,6 +116,15 @@ hard_safety_gate:
     correlation_structure: "TBD_BEFORE_OUTCOME_ACCESS"
     cluster_aware_one_sided_confidence_method: "TBD_BEFORE_OUTCOME_ACCESS"
     iid_bernoulli_rule_of_three_allowed_under_cluster_dependence: false
+    implemented_typed_evidence_diagnostic: "fh3_typed_evidence_conditional_cluster_binomial_reference"
+    implemented_diagnostic_method: "IID_COMMON_P_CLUSTER_BERNOULLI_ONE_SIDED_CLOPPER_PEARSON_REFERENCE_ONLY"
+    implemented_reference_aggregates_within_cluster_hard_events: true
+    implemented_reference_uses_iid_common_p_cluster_binomial_model: true
+    implemented_reference_model_assumptions_verified: false
+    implemented_reference_establishes_population_risk_upper_bound: false
+    implemented_reference_authorizes_risk_threshold_decision: false
+    implemented_diagnostic_validates_freeze_chronology: false
+    implemented_diagnostic_authorizes_confirmatory_inference: false
   confirmatory_authorized: false
   timeout_or_ood_safe_fallback_remains_in_itt_and_failure_rate: true
 
@@ -167,6 +176,10 @@ joint_inverse_primary_score:
   longer_events_receive_more_scientific_weight: false
   primary_effect_scale: "one_minus_ratio_of_cluster_weighted_mean_candidate_CRPS_to_cluster_weighted_mean_comparator_CRPS"
   dedicated_estimator_implementation: "fh2_equal_parent_cluster_relative_crps_diagnostic"
+  typed_evidence_adapter: "fh2_typed_evidence_relative_crps_diagnostic"
+  typed_evidence_adapter_scope: "diagnostic canonical-record binding and interval-repeat-parent collapse only"
+  typed_evidence_adapter_parent_method_failure_rule: "ANY_REGISTERED_COMPONENT_INTERVAL_REPEAT_FAILURE_SETS_PARENT_SCORE_TO_FAILED_SCORE"
+  typed_evidence_adapter_authorizes_confirmatory_inference: false
   exact_estimator_formula: "one_minus_arithmetic_mean_over_equal_parent_event_clusters_of_candidate_CRPS_divided_by_arithmetic_mean_over_the_same_equal_parent_event_clusters_of_comparator_CRPS"
   paired_event_interval_mean_difference_is_primary_estimator: false
   exactly_one_collapsed_score_row_per_parent_event_cluster: true

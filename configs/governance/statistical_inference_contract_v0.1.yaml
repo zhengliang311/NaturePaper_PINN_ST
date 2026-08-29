@@ -115,6 +115,13 @@ claim_specific_inference:
     silent_effect_sign_reversal_allowed: false
   FH2:
     implementation: "fh2_equal_parent_cluster_relative_crps_diagnostic"
+    typed_evidence_adapter: "fh2_typed_evidence_relative_crps_diagnostic"
+    typed_evidence_adapter_derives_collapsed_arrays_from_bound_records: true
+    typed_evidence_adapter_requires_exact_three_component_blocks_and_one_third_weights: true
+    typed_evidence_adapter_requires_complete_interval_repeat_and_failure_rosters: true
+    typed_evidence_adapter_recomputes_design_method_metric_failure_and_score_hashes: true
+    typed_evidence_adapter_parent_method_failure_rule: "ANY_REGISTERED_COMPONENT_INTERVAL_REPEAT_FAILURE_SETS_PARENT_SCORE_TO_FAILED_SCORE"
+    typed_evidence_adapter_authorizes_confirmatory_inference: false
     scientific_unit: "parent_event_cluster"
     exactly_one_collapsed_score_row_per_parent_event_cluster: true
     input_arrays_are_upstream_collapsed_but_verified_by_this_primitive: false
@@ -134,6 +141,21 @@ claim_specific_inference:
     confirmatory_authorized: false
   FH3:
     implementation: "fh3_raw_input_structural_conjunction"
+    typed_evidence_diagnostic_adapter: "fh3_typed_evidence_conditional_cluster_binomial_reference"
+    typed_adapter_recomputes_conditional_iid_common_p_cluster_binomial_reference_from_bound_records: true
+    typed_adapter_diagnostic_method: "IID_COMMON_P_CLUSTER_BERNOULLI_ONE_SIDED_CLOPPER_PEARSON_REFERENCE_ONLY"
+    typed_adapter_uses_iid_cluster_binomial_reference: true
+    typed_adapter_uses_iid_opportunity_level_rule_of_three: false
+    typed_adapter_verifies_between_cluster_independence: false
+    typed_adapter_verifies_common_cluster_event_probability: false
+    typed_adapter_verifies_target_population_sampling_or_transport: false
+    typed_adapter_verifies_correlation_structure: false
+    typed_adapter_establishes_population_risk_upper_bound: false
+    typed_adapter_authorizes_risk_threshold_decision: false
+    typed_reference_satisfies_required_confirmatory_risk_ucb_conjunct: false
+    typed_adapter_verifies_policy_freeze_chronology: false
+    typed_adapter_verifies_itt_or_soft_harm_source_evidence: false
+    typed_adapter_authorizes_confirmatory_inference: false
     required_conjunctive_components:
       - "ITT_BENEFIT_SUPERIORITY"
       - "ALL_SOFT_HARM_NONINFERIORITY"

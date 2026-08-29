@@ -101,6 +101,127 @@ def test_clean_repository_is_internally_consistent_but_never_authorizing() -> No
     )
 
 
+def test_typed_diagnostic_adapter_authorization_or_method_drift_fails(tmp_path: Path) -> None:
+    def fh2_authorization_mutation(document: dict[str, Any]) -> None:
+        document["claim_specific_inference"]["FH2"][
+            "typed_evidence_adapter_authorizes_confirmatory_inference"
+        ] = True
+
+    _assert_mutation_fails(
+        tmp_path,
+        "inference",
+        fh2_authorization_mutation,
+        "FH2_TYPED_EVIDENCE_ADAPTER_INVALID",
+        "typed_diagnostic_evidence_adapters_fail_closed",
+    )
+
+    def fh3_method_mutation(document: dict[str, Any]) -> None:
+        document["hard_safety_gate"]["target_operational_distribution"][
+            "implemented_diagnostic_method"
+        ] = "IID_RULE_OF_THREE"
+
+    _assert_mutation_fails(
+        tmp_path,
+        "sap",
+        fh3_method_mutation,
+        "FH3_CONDITIONAL_BINOMIAL_REFERENCE_SAP_INVALID",
+        "typed_diagnostic_evidence_adapters_fail_closed",
+    )
+
+    def fh3_population_bound_mutation(document: dict[str, Any]) -> None:
+        document["claim_specific_inference"]["FH3"][
+            "typed_adapter_establishes_population_risk_upper_bound"
+        ] = True
+
+    _assert_mutation_fails(
+        tmp_path,
+        "inference",
+        fh3_population_bound_mutation,
+        "FH3_CONDITIONAL_BINOMIAL_REFERENCE_MISREPRESENTED",
+        "typed_diagnostic_evidence_adapters_fail_closed",
+    )
+
+    def fh3_threshold_authority_mutation(document: dict[str, Any]) -> None:
+        document["hard_safety_gate"]["target_operational_distribution"][
+            "implemented_reference_authorizes_risk_threshold_decision"
+        ] = True
+
+    _assert_mutation_fails(
+        tmp_path,
+        "sap",
+        fh3_threshold_authority_mutation,
+        "FH3_CONDITIONAL_BINOMIAL_REFERENCE_SAP_INVALID",
+        "typed_diagnostic_evidence_adapters_fail_closed",
+    )
+
+
+@pytest.mark.parametrize(
+    ("document_name", "path", "alias", "expected_code"),
+    [
+        (
+            "inference",
+            (
+                "claim_specific_inference",
+                "FH2",
+                "typed_evidence_adapter_derives_collapsed_arrays_from_bound_records",
+            ),
+            1,
+            "FH2_TYPED_EVIDENCE_ADAPTER_INVALID",
+        ),
+        (
+            "inference",
+            (
+                "claim_specific_inference",
+                "FH2",
+                "typed_evidence_adapter_authorizes_confirmatory_inference",
+            ),
+            0,
+            "FH2_TYPED_EVIDENCE_ADAPTER_INVALID",
+        ),
+        (
+            "inference",
+            (
+                "claim_specific_inference",
+                "FH3",
+                "typed_adapter_recomputes_conditional_iid_common_p_cluster_binomial_reference_from_bound_records",
+            ),
+            1,
+            "FH3_CONDITIONAL_BINOMIAL_REFERENCE_MISREPRESENTED",
+        ),
+        (
+            "sap",
+            (
+                "hard_safety_gate",
+                "target_operational_distribution",
+                "implemented_reference_model_assumptions_verified",
+            ),
+            0,
+            "FH3_CONDITIONAL_BINOMIAL_REFERENCE_SAP_INVALID",
+        ),
+    ],
+)
+def test_typed_diagnostic_adapter_rejects_integer_boolean_aliases(
+    tmp_path: Path,
+    document_name: str,
+    path: tuple[str, ...],
+    alias: int,
+    expected_code: str,
+) -> None:
+    def mutation(document: dict[str, Any]) -> None:
+        target: dict[str, Any] = document
+        for key in path[:-1]:
+            target = target[key]
+        target[path[-1]] = alias
+
+    _assert_mutation_fails(
+        tmp_path,
+        document_name,
+        mutation,
+        expected_code,
+        "typed_diagnostic_evidence_adapters_fail_closed",
+    )
+
+
 def test_candidate_endpoint_foreign_key_mutation_fails(tmp_path: Path) -> None:
     def mutation(document: dict[str, Any]) -> None:
         document["candidate_continuous_endpoint"]["endpoint_id"] = "END-NOT-REGISTERED"

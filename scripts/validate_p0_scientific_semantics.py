@@ -55,6 +55,7 @@ CHECKS: tuple[str, ...] = (
     "incident_aware_clock_and_revision_boundary",
     "marginal_crps_claim_boundary",
     "primary_event_population_and_landmark_risk_set",
+    "typed_diagnostic_evidence_adapters_fail_closed",
     "unknown_state_separation",
 )
 
@@ -133,6 +134,12 @@ def _contains_all(value: Any, terms: Iterable[str]) -> bool:
 
 def _is_tbd(value: Any) -> bool:
     return isinstance(value, str) and value.startswith("TBD_")
+
+
+def _same_exact_scalar(actual: Any, expected: Any) -> bool:
+    """Compare governed scalars without bool/int or subclass aliases."""
+
+    return type(actual) is type(expected) and actual == expected
 
 
 def _record_by_id(records: Any, key: str, expected: str) -> dict[str, Any] | None:
@@ -255,6 +262,7 @@ class _Validator:
         self.check_fh3_endpoint()
         self.check_hard_safety()
         self.check_fh3_conjunctive_operational_safety()
+        self.check_typed_diagnostic_evidence_adapters()
         self.check_draft_not_resolved()
 
         ordered_issues = sorted(
@@ -2606,6 +2614,116 @@ class _Validator:
                 "the F-H3 null and alternative must be the exact complementary "
                 "benefit, harm, veto, and risk-bound logic",
             )
+
+    def check_typed_diagnostic_evidence_adapters(self) -> None:
+        check = "typed_diagnostic_evidence_adapters_fail_closed"
+        inference = self.documents.get("inference", {})
+        sap = self.documents.get("sap", {})
+        inference_claims = inference.get("claim_specific_inference", {})
+        fh2 = inference_claims.get("FH2", {})
+        fh3 = inference_claims.get("FH3", {})
+        sap_fh2 = sap.get("joint_inverse_primary_score", {})
+        sap_fh3 = (sap.get("hard_safety_gate", {}) or {}).get("target_operational_distribution", {})
+
+        fh2_expectations = {
+            "typed_evidence_adapter": "fh2_typed_evidence_relative_crps_diagnostic",
+            "typed_evidence_adapter_derives_collapsed_arrays_from_bound_records": True,
+            (
+                "typed_evidence_adapter_requires_exact_three_component_blocks_and_one_third_weights"
+            ): True,
+            "typed_evidence_adapter_requires_complete_interval_repeat_and_failure_rosters": True,
+            "typed_evidence_adapter_recomputes_design_method_metric_failure_and_score_hashes": True,
+            "typed_evidence_adapter_parent_method_failure_rule": (
+                "ANY_REGISTERED_COMPONENT_INTERVAL_REPEAT_FAILURE_SETS_PARENT_SCORE_TO_FAILED_SCORE"
+            ),
+            "typed_evidence_adapter_authorizes_confirmatory_inference": False,
+        }
+        for key, expected in fh2_expectations.items():
+            if not _same_exact_scalar(fh2.get(key), expected):
+                self.issue(
+                    "FH2_TYPED_EVIDENCE_ADAPTER_INVALID",
+                    check,
+                    FILES["inference"],
+                    f"$.claim_specific_inference.FH2.{key}",
+                    "the F-H2 typed adapter must bind complete canonical evidence and "
+                    "remain non-authorizing",
+                )
+        for key, expected in (
+            ("typed_evidence_adapter", fh2_expectations["typed_evidence_adapter"]),
+            (
+                "typed_evidence_adapter_parent_method_failure_rule",
+                fh2_expectations["typed_evidence_adapter_parent_method_failure_rule"],
+            ),
+            ("typed_evidence_adapter_authorizes_confirmatory_inference", False),
+        ):
+            if not _same_exact_scalar(sap_fh2.get(key), expected):
+                self.issue(
+                    "FH2_TYPED_EVIDENCE_SAP_LINK_INVALID",
+                    check,
+                    FILES["sap"],
+                    f"$.joint_inverse_primary_score.{key}",
+                    "the SAP must retain the non-authorizing F-H2 typed evidence adapter",
+                )
+
+        fh3_expectations = {
+            "typed_evidence_diagnostic_adapter": (
+                "fh3_typed_evidence_conditional_cluster_binomial_reference"
+            ),
+            (
+                "typed_adapter_recomputes_conditional_iid_common_p_cluster_binomial_"
+                "reference_from_bound_records"
+            ): True,
+            "typed_adapter_diagnostic_method": (
+                "IID_COMMON_P_CLUSTER_BERNOULLI_ONE_SIDED_CLOPPER_PEARSON_REFERENCE_ONLY"
+            ),
+            "typed_adapter_uses_iid_cluster_binomial_reference": True,
+            "typed_adapter_uses_iid_opportunity_level_rule_of_three": False,
+            "typed_adapter_verifies_between_cluster_independence": False,
+            "typed_adapter_verifies_common_cluster_event_probability": False,
+            "typed_adapter_verifies_target_population_sampling_or_transport": False,
+            "typed_adapter_verifies_correlation_structure": False,
+            "typed_adapter_establishes_population_risk_upper_bound": False,
+            "typed_adapter_authorizes_risk_threshold_decision": False,
+            "typed_reference_satisfies_required_confirmatory_risk_ucb_conjunct": False,
+            "typed_adapter_verifies_policy_freeze_chronology": False,
+            "typed_adapter_verifies_itt_or_soft_harm_source_evidence": False,
+            "typed_adapter_authorizes_confirmatory_inference": False,
+        }
+        for key, expected in fh3_expectations.items():
+            if not _same_exact_scalar(fh3.get(key), expected):
+                self.issue(
+                    "FH3_CONDITIONAL_BINOMIAL_REFERENCE_MISREPRESENTED",
+                    check,
+                    FILES["inference"],
+                    f"$.claim_specific_inference.FH3.{key}",
+                    "the F-H3 adapter may expose only a conditional iid common-p cluster-"
+                    "binomial reference and cannot establish a population-risk bound or pass",
+                )
+        sap_fh3_expectations = {
+            "implemented_typed_evidence_diagnostic": (
+                "fh3_typed_evidence_conditional_cluster_binomial_reference"
+            ),
+            "implemented_diagnostic_method": (
+                "IID_COMMON_P_CLUSTER_BERNOULLI_ONE_SIDED_CLOPPER_PEARSON_REFERENCE_ONLY"
+            ),
+            "implemented_reference_aggregates_within_cluster_hard_events": True,
+            "implemented_reference_uses_iid_common_p_cluster_binomial_model": True,
+            "implemented_reference_model_assumptions_verified": False,
+            "implemented_reference_establishes_population_risk_upper_bound": False,
+            "implemented_reference_authorizes_risk_threshold_decision": False,
+            "implemented_diagnostic_validates_freeze_chronology": False,
+            "implemented_diagnostic_authorizes_confirmatory_inference": False,
+        }
+        for key, expected in sap_fh3_expectations.items():
+            if not _same_exact_scalar(sap_fh3.get(key), expected):
+                self.issue(
+                    "FH3_CONDITIONAL_BINOMIAL_REFERENCE_SAP_INVALID",
+                    check,
+                    FILES["sap"],
+                    f"$.hard_safety_gate.target_operational_distribution.{key}",
+                    "the SAP must label the F-H3 computation as a conditional arithmetic "
+                    "reference with no population-risk or threshold authority",
+                )
 
     def check_draft_not_resolved(self) -> None:
         check = "draft_candidates_not_gate_resolved"

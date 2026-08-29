@@ -1685,7 +1685,7 @@ def fh2_equal_parent_cluster_relative_crps_diagnostic(
 
     Inputs contain exactly one already-collapsed score per parent event cluster.
     Duplicate parent identifiers are rejected, preventing interval rows from being
-    passed to this scientific-unit estimator.  Failures receive the same frozen
+    passed to this scientific-unit estimator.  Failures receive the same supplied
     worst score before the two equal-weight means are computed.  The returned
     CR1/delta-method t bound is diagnostic only; it cannot substitute for the
     unresolved confirmatory finite-cluster method.

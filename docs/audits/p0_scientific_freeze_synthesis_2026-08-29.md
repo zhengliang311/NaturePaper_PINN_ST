@@ -108,18 +108,29 @@ The machine-readable candidate register is
 
 Three implementation boundaries remain deliberately fail-closed:
 
-1. The F-H2 calculator currently accepts already-collapsed marginal-score
-   arrays. A formal evidence path must instead bind the three named marginal
-   blocks, enforce exact one-third weights, reject missing components, collapse
-   intervals once within each independently eligible parent event cluster,
-   apply the frozen failure roster and bind the design and metric-definition
-   hashes before exposing the ratio statistic.
-2. The F-H3 helper currently accepts raw benefit, harm, event-count and risk-
-   bound inputs. A formal evidence path must recompute the target-operating-
-   distribution upper confidence bound from bound operational exposure, hard-
-   event, clustering and protocol records, and must bind the separate stress-
-   coverage roster. Caller-supplied booleans or a zero-event count cannot
-   authorize an operational safety or equal-safety conclusion.
+1. A typed F-H2 diagnostic now binds the three named marginal blocks, exact
+   one-third weights, complete interval/repeat and failure rosters, parent-event-
+   cluster collapse, and design/method/metric/failure/score record hashes. It
+   remains non-confirmatory because the population, failed score, denominator
+   separation and finite-cluster ratio method are not frozen, and its
+   deliberately adverse whole-parent failure rule still requires independent review.
+2. A typed F-H3 adapter now recomputes only a conditional iid common-p
+   cluster-Bernoulli Clopper--Pearson arithmetic reference endpoint from bound
+   target-operational exposure and five-endpoint event records.
+   It requires exact draft design and method records, a separately bound complete
+   stress roster, exact ordered event coverage, and explicit `evaluable: true` /
+   `COMPLETE_OBSERVED` fields for operational and stress rows. ITT and soft-harm
+   decisions cross-bind both exact source-result records and the common design and
+   method identities. These are internal schema/hash assertions only: they do not
+   prove external observation completeness or source provenance. The adapter
+   deliberately rejects self-asserted model, sampling and freeze evidence and
+   does not validate the source analyses. Cluster aggregation does not prove
+   between-cluster independence, a common event probability, or representative
+   sampling/transport. The reference therefore is not a population-risk upper
+   bound, and a numeric threshold comparison is not a safety pass. The
+   operational population, risk threshold, dependence structure, exposure
+   denominator and confirmatory cluster-aware method remain unresolved; no
+   adapter output can authorize an equal-safety conclusion.
 3. The portable Python artifact inspection verifies archive integrity and
    installed-record closure but does not yet replay every wheel's
    `Requires-Dist` marker semantics against the declared dependency graph.

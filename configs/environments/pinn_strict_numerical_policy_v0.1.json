@@ -1,0 +1,108 @@
+{
+  "compile_execution_policy": {
+    "configuration_only_success_never_authorizes_workload_execution": true,
+    "eager_only_required": true,
+    "required_execution_binding_state_for_future_admission": "IMPLEMENTED_AND_EAGER_ONLY",
+    "torch_compile_allowed": false,
+    "v0_3_actual_workload_compile_invocations_observed_expected": false,
+    "v0_3_execution_binding_implemented_expected": false,
+    "v0_3_status": "UNIMPLEMENTED_FAIL_CLOSED"
+  },
+  "current_project_binding": {
+    "portable_runtime_candidate": {
+      "formal_eligible": false,
+      "raw_sha256": "164f6ccbe231ae82a56ee37a3ae0ac1d19536b5d94ea462913aa4b6cb59f5786",
+      "relative_path": "configs/environments/common_linux_portable_runtime_lock_v0.2.json",
+      "research_execution_authorized": false,
+      "schema_version": "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2.1",
+      "status": "DRAFT_BYTES_FROZEN_NOT_STAGED"
+    },
+    "pyproject": {
+      "byte_count": 953,
+      "raw_sha256": "78fe161af28bcbe9c7ed1cdcd4f92942e0854ef6f39ba09166585d29da87448a",
+      "relative_path": "pyproject.toml"
+    },
+    "superseded_historical_pinn_lock_must_not_authorize_current_project": true,
+    "supersession_record": {
+      "raw_sha256": "c46ab5c2658ebb34ef51065ba99eaf1c632a7c606a74c77021b23f6711a3960e",
+      "relative_path": "configs/environments/pinn_gpu_runtime_lock_v0.1_supersession_v0.1.json",
+      "status": "ACTIVE_SUPERSESSION_RECORD"
+    }
+  },
+  "decision_policy": {
+    "configuration_compliance_is_diagnostic_only": true,
+    "formal_execution_authorized": false,
+    "hard_blockers_retained": [
+      "PYTORCH_COMPILE_EXECUTION_BINDING_UNIMPLEMENTED",
+      "PRELAUNCH_ENVIRONMENT_INHERITANCE_ATTESTATION_UNIMPLEMENTED",
+      "WORKLOAD_EXECUTION_BINDING_UNIMPLEMENTED",
+      "RNG_SEED_APPLICATION_ATTESTATION_UNIMPLEMENTED",
+      "CHECKPOINT_ARTIFACT_REPLAY_UNIMPLEMENTED",
+      "UNINITIALIZED_MEMORY_POLICY_READBACK_UNIMPLEMENTED"
+    ],
+    "research_claim_authorized": false
+  },
+  "domain_scope": "URBAN_ROAD_TRAFFIC_PINN_NUMERICAL_EXECUTION_ONLY",
+  "evidence_adapter": {
+    "compute_environment_contract": {
+      "raw_sha256": "a209971e70ebf763a0a7767fca451f355d7c1d04f0cfbcfe40ab12f297c17a0f",
+      "relative_path": "configs/environments/compute_environment_identity_contract_v0.3.json",
+      "schema_version": "COMPUTE_ENVIRONMENT_IDENTITY_CONTRACT-v0.3"
+    },
+    "numerical_evidence_path": "factor_axes.numerical_policy.evidence",
+    "required_profile": "STRICT_GPU_REF",
+    "scientific_libraries_evidence_path": "factor_axes.scientific_libraries.evidence",
+    "supported_receipt_schema": "COMPUTE_ENVIRONMENT_RECEIPT-v0.3",
+    "threadpool_readback_path": "factor_axes.scientific_libraries.evidence.threadpool_runtime"
+  },
+  "limitations": {
+    "checkpoint_input_or_output_bound": false,
+    "compile_invocation_history_bound": false,
+    "configuration_snapshot_proves_workload_lifetime_policy": false,
+    "prelaunch_environment_inheritance_attestation_bound": false,
+    "rng_application_bound": false,
+    "scientific_input_consumption_bound": false,
+    "uninitialized_memory_policy_readback_bound": false,
+    "workload_execution_bound": false
+  },
+  "policy_id": "urban-road-traffic-pinn-strict-numerical-policy-v0.1",
+  "pytorch_policy": {
+    "amp_active": false,
+    "cudnn_allow_tf32": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "default_dtype": "torch.float64",
+    "deterministic_algorithms_enabled": true,
+    "deterministic_algorithms_warn_only": false,
+    "deterministic_debug_mode": 2,
+    "deterministic_debug_mode_semantics": "error",
+    "float32_matmul_precision": "highest",
+    "matmul_allow_tf32": false,
+    "torch_num_interop_threads": 1,
+    "torch_num_threads": 1
+  },
+  "schema_version": "PINN_STRICT_NUMERICAL_POLICY-v0.1",
+  "status": "CURRENT_PROJECT_DRAFT_NONAUTHORIZING",
+  "thread_policy": {
+    "actual_threadpool_readback_required": true,
+    "dynamic_thread_environment": {
+      "MKL_DYNAMIC": "FALSE",
+      "OMP_DYNAMIC": "FALSE"
+    },
+    "fixed_numerical_environment": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "NVIDIA_TF32_OVERRIDE": "0",
+      "PYTHONHASHSEED": "0"
+    },
+    "fixed_thread_environment": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "threadpool_record_num_threads": 1,
+    "threadpool_records_must_be_nonempty": true
+  }
+}
