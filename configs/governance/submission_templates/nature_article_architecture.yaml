@@ -1,0 +1,107 @@
+document_name: "Nature Article result-neutral preparation scaffold"
+submission_instruction: "Do not submit this scaffold. Replace every bracketed field with checked scientific content, then remove all instructional text."
+scientific_scope:
+  domain: "urban road traffic networks"
+  focus:
+    - "abrupt localized road-supply loss"
+    - "directed upstream queue spillback"
+    - "resilience of urban traffic signal-control systems"
+    - "urban traffic-system simulation"
+    - "traffic-control resilience under extreme events"
+    - "physics-informed neural networks"
+  network_meaning: "road links, lanes, junctions, turning movements, vehicles, demand, and traffic signals"
+content_rules:
+  findings_present: false
+  observed_values_present: false
+  comparative_outcomes_present: false
+  causal_outcomes_present: false
+  safety_outcomes_present: false
+  illustrative_data_rows_permitted: false
+  bracketed_fields_must_be_removed_before_submission: true
+  named_authors_must_check_all_completed_content: true
+article:
+  title: "[TITLE — no more than 75 characters including spaces; no abbreviations or outcome claim]"
+  authors: "[POPULATE FROM COMPLETED AUTHOR METADATA]"
+  affiliations: "[AFFILIATIONS AND PRESENT ADDRESSES]"
+  corresponding_author: "[NAME AND CONTACT]"
+  referenced_summary_slots:
+    - "[CONTEXT]"
+    - "[KNOWLEDGE GAP]"
+    - "[SCIENTIFIC QUESTION]"
+    - "[STUDY DESIGN]"
+    - "[EVIDENCE SUPPORTED BY COMPLETED ANALYSES]"
+    - "[INTERPRETATION LIMITED TO THE OBSERVED DOMAIN]"
+  main_text_sections:
+    - "Abrupt supply loss and cascading spillback in urban traffic networks"
+    - "Prospective event definition and information availability"
+    - "Finite-amplitude propagation and feedback feasibility"
+    - "Physics-informed measurement under sparse asynchronous observations"
+    - "Prospective cascade prognosis and external validity"
+    - "Mechanism-guided traffic signal control and system resilience"
+    - "Applicability, failure modes, and limitations"
+    - "Closing paragraph"
+methods_sections:
+  - "Study design and scientific scope"
+  - "Study sites and road-network representation"
+  - "Local road-supply-loss event population"
+  - "Information-availability clock and prediction origin"
+  - "Independent spillback and operational outcomes"
+  - "Traffic observations and missingness"
+  - "Reference traffic-flow model"
+  - "Physics-informed and hybrid measurement methods"
+  - "Comparator methods and resource parity"
+  - "Finite-amplitude and feedback-feasibility analysis"
+  - "Prospective cascade prognosis analysis"
+  - "Multicomponent marginal measurement analysis"
+  - "Traffic signal intervention and interference analysis"
+  - "Statistical analysis and sample size"
+  - "Computing-condition sensitivity"
+  - "Reproducibility and Source Data"
+  - "Ethics, privacy, and field operations"
+main_figures:
+  - number: 1
+    title: "Local supply loss and directed spillback cascade"
+    panels: ["road-network event location", "information-availability clock", "independent propagation outcome", "finite-amplitude and feedback-feasibility quantities", "negative controls and counterexamples"]
+  - number: 2
+    title: "Physics-informed measurement from sparse observations"
+    panels: ["issue-time observation coverage", "physical and statistical method representation", "component predictive distributions", "marginal proper-score comparison", "coverage, abstention, and latency"]
+  - number: 3
+    title: "Prospective prognosis and cross-city transportability"
+    panels: ["event and unknown-state accounting", "city-specific paired probability scores", "calibration", "warning time and decision utility", "heterogeneity and negative controls"]
+  - number: 4
+    title: "Traffic signal intervention and resilience outcomes"
+    panels: ["assignment and spillover exposure", "finite-horizon traffic delay", "intention-to-treat contrast", "soft harms", "hard safety outcomes and risk uncertainty"]
+  - number: 5
+    title: "Applicability and failure boundaries"
+    panels: ["represented transportation domain", "pure physics-informed necessity", "comparator trade-offs", "paired computing-condition sensitivity", "failure and transport limitations"]
+extended_data_routing:
+  maximum_items: 10
+  planned_roles:
+    - "event screening and unknown-state flow"
+    - "endpoint adjudication and inter-rater reliability"
+    - "traffic-flow and junction falsification"
+    - "observation timing and missingness"
+    - "comparator definitions and common-information assessment"
+    - "component calibration and abstention"
+    - "city and road-morphology heterogeneity"
+    - "traffic-signal fallback and safety diagnostics"
+    - "paired computing-condition sensitivity"
+    - "failure and transport sensitivity"
+supplementary_information_routing:
+  included_categories:
+    - "Supplementary Methods"
+    - "Supplementary Tables"
+    - "Supplementary Equations"
+    - "Supplementary Discussion"
+    - "Supplementary Notes"
+  ordinary_additional_figures_destination: "Extended Data"
+statements:
+  data_availability: "[REPOSITORIES, ACCESSIONS, CUSTODIANS, ACCESS CONDITIONS, AND LAWFUL RESTRICTIONS]"
+  code_availability: "[REPOSITORY AND ACCESS ROUTE FOR ANALYSIS, SIMULATION, MODELLING, INFERENCE, AND FIGURE GENERATION]"
+  ai_use: "[SYSTEMS USED, SCIENTIFIC OR EDITORIAL ROLE, NAMED-AUTHOR CHECKING, AND NAMED-AUTHOR RESPONSIBILITY]"
+  author_contributions: "[CONTRIBUTION TERMS AGREED BY ALL NAMED AUTHORS]"
+  competing_interests: "[STATEMENT COMPLETED BY THE NAMED AUTHORS]"
+  acknowledgements_and_funding: "[ACKNOWLEDGEMENTS, FUNDERS, AND AWARD IDENTIFIERS]"
+companion_empty_files:
+  source_data: "nature_source_data_empty.csv"
+  author_metadata: "nature_author_metadata_empty.csv"

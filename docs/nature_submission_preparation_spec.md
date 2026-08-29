@@ -2,7 +2,7 @@
 
 Status: internal, non-submittable preparation guidance
 Mother template: **Nature Article**
-Official instructions checked: **2026-08-28**
+Official instructions checked: **2026-08-29**
 
 This document separates scientific writing from project-control and reproduction
 records. It does not assert that the study is complete, that any result has been
@@ -15,6 +15,27 @@ Nature Article is the mother template. If a Nature Portfolio focus journal is
 selected, its current official author instructions must be checked again and a
 target-specific override prepared before submission. A child-journal rule
 prevails wherever it differs from the mother template.
+
+## Result-neutral working architecture
+
+The current working package is an empty scientific-content architecture, not a
+manuscript and not evidence of submission readiness:
+
+- `docs/submission_templates/nature_article_result_neutral_scaffold.md` defines
+  title, referenced-summary, main-text, Methods and declaration slots.
+- `docs/submission_templates/nature_display_item_architecture.md` defines the
+  scientific question, required input, sampling unit, uncertainty reporting and
+  minimum Source Data fields for every panel of five prospective main figures,
+  together with Extended Data and Supplementary Information routing.
+- `configs/governance/submission_templates/nature_article_architecture.yaml`
+  provides the same high-level structure in a machine-readable internal record.
+- The two CSV companions in that internal directory contain headers only. They
+  must never be populated with illustrative or invented results.
+
+Every bracketed field and all instructional prose must be replaced or removed
+before a future submission file is created. No numerical result, comparison,
+causal conclusion, safety conclusion or generality claim may be added until its
+corresponding analysis and independent evidence exist.
 
 ## Scientific narrative boundary
 
