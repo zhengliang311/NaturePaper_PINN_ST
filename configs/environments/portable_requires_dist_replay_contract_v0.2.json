@@ -1,0 +1,413 @@
+{
+  "admission": {
+    "execution_authorized": false,
+    "formal_eligible": false,
+    "production_evidence_collected": false,
+    "research_execution_authorized": false,
+    "status": "DESIGN_ONLY_NON_AUTHORIZING"
+  },
+  "artifact_domain_partition": {
+    "cross_domain_edge_inference_allowed": false,
+    "isolated_eclipse_sumo": {
+      "artifact_selector": "/publisher_artifacts/eclipse_sumo",
+      "dependency_edges_join_scientific_environment": false,
+      "role": "ISOLATED_TRAFFIC_SIMULATOR_WHEEL",
+      "wheel_count": 1
+    },
+    "non_wheel_archives": {
+      "artifact_selectors": [
+        "/publisher_artifacts/cpython",
+        "/publisher_artifacts/uv"
+      ],
+      "requires_dist_replay_applicable": false,
+      "tar_archive_count": 2
+    },
+    "partition_sum_must_equal_total": true,
+    "scientific_environment": {
+      "artifact_selector": "/distribution_closure/records",
+      "expected_dependency_edge_count": 36,
+      "role": "URBAN_ROAD_TRAFFIC_PINN_SCIENTIFIC_ENVIRONMENT_WHEELS",
+      "wheel_count": 39
+    },
+    "total_artifact_count": 42
+  },
+  "attack_negative_test_contract": {
+    "all_cases_must_preserve_false_authority": true,
+    "required_cases": [
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "ACTIVE_UNLOCKED_DEPENDENCY"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "AMBIENT_PACKAGING_FALLBACK"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "DUPLICATE_SINGLE_USE_METADATA_FIELD"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "EXTRAS_FIXPOINT_NONTERMINATION"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "LOCKED_VERSION_SPECIFIER_MISMATCH"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "MALFORMED_MARKER"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "MALFORMED_REQUIREMENT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "MARKER_AST_DEPTH_LIMIT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "MARKER_TOKEN_LIMIT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "METADATA_SIZE_LIMIT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "NON_NFC_PARSED_TEXT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "NON_UTF8_METADATA"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "NORMALIZED_NAME_OR_EXTRA_COLLISION"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "RAW_HEADER_HASH_OR_ORDINAL_DRIFT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "REQUIRES_DIST_COUNT_LIMIT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "REQUIRES_DIST_OCCURRENCE_SILENT_DEDUPLICATION"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "REQUIRES_DIST_VALUE_SIZE_LIMIT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "REQUIRES_PYTHON_TARGET_MISMATCH"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "SCIENTIFIC_EDGE_SET_DRIFT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "SCIENTIFIC_EDGE_TO_SUMO_DOMAIN_LEAKAGE"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "SUMO_NONEMPTY_UNLOCKED_REQUIRES_DIST"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "TORCH_ROOT_DIRECT_URL_DRIFT"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "UNDECLARED_EXTRA_REFERENCE"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "UNKNOWN_MARKER_VARIABLE"
+      },
+      {
+        "expected_action": "HOLD_BEFORE_EVALUATION",
+        "id": "UNFROZEN_PLATFORM_RELEASE_REFERENCE"
+      },
+      {
+        "expected_action": "HOLD_BEFORE_EVALUATION",
+        "id": "UNFROZEN_PLATFORM_VERSION_REFERENCE"
+      },
+      {
+        "expected_action": "FAIL_CLOSED",
+        "id": "WHEEL_INTERNAL_DIRECT_URL"
+      }
+    ],
+    "successful_negative_case_can_authorize": false
+  },
+  "blockers": [
+    "VENDORED_PYPA_PACKAGING_TCB_NOT_IMPLEMENTED_OR_HASH_VERIFIED",
+    "SYNTHETIC_REQUIREMENT_AND_MARKER_PARSER_TESTS_NOT_RUN",
+    "REAL_42_ARTIFACT_BUNDLE_REQUIRES_DIST_NOT_REPLAYED",
+    "ISOLATED_SUMO_REQUIRES_DIST_CLOSURE_NOT_REPLAYED",
+    "PRODUCTION_REPLAY_EVIDENCE_NOT_COLLECTED",
+    "PLATFORM_RELEASE_AND_PLATFORM_VERSION_NOT_FROZEN",
+    "FORMAL_RUNTIME_ADMISSION_NOT_IMPLEMENTED"
+  ],
+  "evidence_state": {
+    "production": {
+      "isolated_sumo_metadata_replayed": false,
+      "real_42_artifact_bundle_replayed": false,
+      "status": "NOT_COLLECTED",
+      "vendored_parser_tcb_verified": false
+    },
+    "synthetic": {
+      "contract_shape_and_policy_tests": "DEFINED_FOR_LOCAL_REPLAY",
+      "parser_implementation_present": false,
+      "requirement_and_marker_semantics_exercised": false,
+      "status": "CONTRACT_ONLY_NO_PARSER_EVIDENCE"
+    }
+  },
+  "extras_fixpoint_policy": {
+    "active_requirement_condition": "TRUE_IN_BASE_CONTEXT_OR_ANY_ACTIVATED_EXTRA_CONTEXT_FOR_ITS_OWN_DISTRIBUTION",
+    "dependency_requested_extras_propagate_to_target_distribution": true,
+    "evaluate_base_extra_context_as_empty_string": true,
+    "initial_distribution_extra_requests": {},
+    "per_distribution_extra_context_isolated": true,
+    "project_optional_extras_are_root_selection_only": true,
+    "project_requested_optional_extras": [
+      "pinn"
+    ],
+    "repeat_until_no_new_distribution_extra_activations": true,
+    "undeclared_or_ambiguous_extra_action": "FAIL_CLOSED"
+  },
+  "input_authority": {
+    "artifact_manifest_artifact_count": 42,
+    "artifact_manifest_canonical_sha256": "84710197aa93a21b43f4bb3c2016889f54dcc3e39ab4448cd89f7b4597004ac4",
+    "bundle_receipt_external_sha256_required_for_production": true,
+    "bundle_verification_report_external_sha256_required_for_production": true,
+    "existing_v0_1_inspector_relative_path": "scripts/remote/inspect_portable_artifact_archives_v01.py",
+    "existing_v0_1_inspector_raw_sha256": "1cdb30b58be5054cce891dbf0f11f442074202b4a43a4a52f0764da821a1f6c7",
+    "existing_v0_1_static_contract_relative_path": "configs/environments/portable_artifact_static_inspection_contract_v0.1.json",
+    "existing_v0_1_static_contract_raw_sha256": "640c57f51308563773f28a5b4d9d20a6ae2826aef7f9b2f04fe7bf0ec1186a2d",
+    "metadata_source": "EXACT_DIST_INFO_METADATA_MEMBER_BYTES_FROM_PRIOR_STATIC_ARCHIVE_INSPECTION",
+    "portable_runtime_lock_relative_path": "configs/environments/common_linux_portable_runtime_lock_v0.2.json",
+    "portable_runtime_lock_raw_sha256": "164f6ccbe231ae82a56ee37a3ae0ac1d19536b5d94ea462913aa4b6cb59f5786",
+    "portable_runtime_lock_schema_version": "COMMON_LINUX_PORTABLE_RUNTIME_LOCK-v0.2.1",
+    "prior_static_inspection_receipt_required_for_production": true,
+    "v0_1_contract_or_inspector_mutation_required": false
+  },
+  "isolated_sumo_closure_policy": {
+    "active_or_inactive_unlocked_requirement_name_action": "FAIL_CLOSED",
+    "any_requires_dist_occurrence_action_when_separate_lock_empty": "FAIL_CLOSED_BEFORE_MARKER_ACTIVATION",
+    "artifact_name": "eclipse-sumo",
+    "current_separate_locked_dependency_count": 0,
+    "dependency_edges_may_merge_into_scientific_36_edge_authority": false,
+    "direct_url_in_wheel_metadata_allowed": false,
+    "every_requires_dist_occurrence_must_be_parsed_and_recorded": true,
+    "nonempty_requires_dist_without_separate_exact_lock_action": "FAIL_CLOSED",
+    "separate_locked_dependencies": [],
+    "wheel_count": 1,
+    "zero_requires_dist_occurrences_required_while_separate_lock_empty": true
+  },
+  "marker_target_environment": {
+    "allowed_marker_variables": [
+      "extra",
+      "implementation_name",
+      "implementation_version",
+      "os_name",
+      "platform_machine",
+      "platform_python_implementation",
+      "platform_release",
+      "platform_system",
+      "platform_version",
+      "python_full_version",
+      "python_version",
+      "sys_platform"
+    ],
+    "extra_value_source": "PER_DISTRIBUTION_EXTRAS_FIXPOINT_CONTEXT_ONLY",
+    "frozen_values": {
+      "implementation_name": "cpython",
+      "implementation_version": "3.11.15",
+      "os_name": "posix",
+      "platform_machine": "x86_64",
+      "platform_python_implementation": "CPython",
+      "platform_system": "Linux",
+      "python_full_version": "3.11.15",
+      "python_version": "3.11",
+      "sys_platform": "linux"
+    },
+    "target_python_implementation": "CPython",
+    "unknown_marker_variable_action": "FAIL_CLOSED",
+    "unfrozen_values": {
+      "platform_release": null,
+      "platform_version": null
+    },
+    "unfrozen_variable_reference_action": "HOLD_BEFORE_EVALUATION"
+  },
+  "metadata_capture_contract": {
+    "duplicate_single_use_field_action": "FAIL_CLOSED",
+    "header_unfolding_allowed_only_after_original_hash": true,
+    "metadata_encoding": "UTF-8_STRICT",
+    "metadata_version": {
+      "cardinality": "EXACTLY_ONE",
+      "required_record_keys": [
+        "original_header_field_sha256",
+        "raw_value",
+        "normalized_value",
+        "decision"
+      ]
+    },
+    "original_header_hash_definition": "SHA256_EXACT_FIELD_NAME_COLON_VALUE_CONTINUATIONS_AND_TERMINATING_LINE_ENDING_BYTES",
+    "ordered_header_occurrences_must_be_preserved": true,
+    "per_wheel_projection_required_keys": [
+      "artifact_id",
+      "locked_wheel_filename",
+      "locked_wheel_sha256",
+      "dependency_domain",
+      "metadata_member_path",
+      "metadata_raw_sha256",
+      "metadata_version",
+      "name_raw",
+      "name_normalized",
+      "version_raw",
+      "version_canonical",
+      "requires_python",
+      "provides_extra",
+      "requires_dist",
+      "decision"
+    ],
+    "provides_extra": {
+      "cardinality": "ZERO_OR_MORE",
+      "required_record_keys": [
+        "ordinal",
+        "original_header_field_sha256",
+        "raw_value",
+        "normalized_extra",
+        "decision"
+      ]
+    },
+    "requires_dist": {
+      "cardinality": "ZERO_OR_MORE",
+      "required_record_keys": [
+        "ordinal",
+        "original_header_field_sha256",
+        "raw_value",
+        "normalized_name",
+        "requested_extras",
+        "specifier",
+        "direct_url",
+        "marker_raw",
+        "marker_normalized",
+        "marker_canonical",
+        "marker_absent",
+        "marker_variables",
+        "activation_contexts",
+        "activation",
+        "locked_version",
+        "locked_version_satisfaction",
+        "closure_domain",
+        "decision"
+      ],
+      "absent_marker_serialization": {
+        "marker_absent": true,
+        "marker_canonical": null,
+        "marker_normalized": null,
+        "marker_raw": null,
+        "marker_variables": []
+      },
+      "silent_occurrence_deduplication_allowed": false
+    },
+    "requires_python": {
+      "cardinality": "ZERO_OR_ONE",
+      "required_record_keys_when_present": [
+        "original_header_field_sha256",
+        "raw_value",
+        "normalized_specifier",
+        "target_python_full_version",
+        "target_satisfaction",
+        "decision"
+      ],
+      "target_mismatch_action": "FAIL_CLOSED"
+    },
+    "unicode_normalization_policy": "NFC_REQUIRED_AFTER_STRICT_UTF8_DECODE"
+  },
+  "operation_boundary": {
+    "ambient_site_packages_import_allowed": false,
+    "archive_extraction_allowed": false,
+    "artifact_execution_allowed": false,
+    "current_contract_has_executable_parser_entrypoint": false,
+    "dynamic_loading_allowed": false,
+    "network_access_allowed": false,
+    "scientific_package_import_allowed": false,
+    "subprocess_allowed": false,
+    "sumo_traffic_simulation_allowed": false,
+    "training_or_scientific_inference_allowed": false
+  },
+  "parser_tcb_successor_policy": {
+    "ambient_packaging_import_fallback_allowed": false,
+    "ambient_sys_path_search_allowed": false,
+    "exact_upstream_source_archive_sha256_required": true,
+    "exact_vendored_tree_sha256_required": true,
+    "implementation_status": "NOT_IMPLEMENTED",
+    "independent_isolated_import_namespace_required": true,
+    "metadata_parser_entrypoint": "packaging.metadata.Metadata.from_email(data, validate=True)",
+    "monkeypatch_or_alternate_parser_fallback_allowed": false,
+    "required_components": [
+      "packaging.markers.Marker",
+      "packaging.metadata.Metadata",
+      "packaging.requirements.Requirement",
+      "packaging.specifiers.SpecifierSet",
+      "packaging.utils.canonicalize_name",
+      "packaging.version.Version"
+    ],
+    "required_provider_and_distribution": "PyPA packaging",
+    "runtime_download_allowed": false,
+    "successor_contract_must_pin_exact_packaging_version": true,
+    "successor_contract_required_before_parser_implementation": true,
+    "tcb_manifest_and_license_required": true,
+    "vendored_copy_required": true
+  },
+  "replay_decision_policy": {
+    "any_hold_or_failure_preserves_all_false_authority": true,
+    "inactive_requires_dist_occurrences_must_remain_in_receipt": true,
+    "root_torch_direct_url_policy": {
+      "allowed_only_in_frozen_root_requirement_authority": true,
+      "exact_artifact_filename": "torch-2.6.0+cu118-cp311-cp311-linux_x86_64.whl",
+      "exact_artifact_sha256": "3e73419aab6dbcd888a3cc6a00d1f52f5950d918d7289ea6aeae751346613edc",
+      "root_direct_url_is_not_wheel_internal_requires_dist_authority": true
+    },
+    "scientific_environment_closure": {
+      "active_dependency_edge_comparison": "EXACT_SET_EQUALITY_AFTER_MARKER_AND_EXTRAS_FIXPOINT",
+      "active_dependency_must_exist_in_39_wheel_lock": true,
+      "active_locked_version_must_satisfy_specifier": true,
+      "dependency_edge_authority_json_pointer": "/distribution_closure/resolver_evidence/dependency_edges",
+      "expected_dependency_edge_count": 36,
+      "expected_locked_distribution_count": 39,
+      "isolated_sumo_included": false,
+      "tar_archives_included": false,
+      "unexpected_or_missing_edge_action": "FAIL_CLOSED"
+    },
+    "wheel_internal_direct_url_default_action": "FAIL_CLOSED"
+  },
+  "resource_limits": {
+    "maximum_extra_fixpoint_activations": 10000,
+    "maximum_headers_per_metadata": 8192,
+    "maximum_marker_ast_depth": 64,
+    "maximum_marker_ast_nodes": 8192,
+    "maximum_marker_tokens": 4096,
+    "maximum_marker_utf8_bytes": 65536,
+    "maximum_metadata_bytes_per_wheel": 8388608,
+    "maximum_normalized_name_utf8_bytes": 255,
+    "maximum_provides_extra_occurrences_per_wheel": 1024,
+    "maximum_raw_header_field_bytes": 131072,
+    "maximum_requires_dist_occurrences_across_40_wheels": 65536,
+    "maximum_requires_dist_occurrences_per_wheel": 4096,
+    "maximum_requirement_utf8_bytes": 65536,
+    "maximum_requested_extras_per_requirement": 256,
+    "maximum_specifier_utf8_bytes": 8192,
+    "maximum_url_utf8_bytes": 8192,
+    "resource_limit_exceeded_action": "FAIL_CLOSED_BEFORE_AUTHORITY_OR_CLOSURE_COMPARISON"
+  },
+  "schema_version": "PORTABLE-REQUIRES-DIST-REPLAY-CONTRACT-v0.2"
+}
