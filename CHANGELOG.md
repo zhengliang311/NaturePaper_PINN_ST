@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-08-29 — pre-freeze T2 compute-identity correction
+
+- Corrected the non-authorizing eight-slot companion to schema v0.6.1. Both
+  the factor identity and runtime-equivalence identity are now independently
+  rederived from the same closed seven-axis compute-environment object; a
+  caller-supplied composite can no longer conceal component drift.
+- Corrected the same-host SUMO-version contrast to require exactly one changed
+  SUMO/TraCI axis, different recomputed runtime composites and changes in the
+  command, binary and semantic-version identities. Cross-host common-runtime
+  now requires zero changed axes, while hardware-stack sensitivity permits
+  only physical hardware plus optional firmware/driver changes.
+- Kept the complete normalized execution-environment hash as a role-specific
+  deployment binding rather than comparing it directly across REFERENCE and
+  TARGET, because its canonical preimage contains the environment-role field.
+  Cross-role equivalence is instead decided by the replayed seven-axis
+  scientific-environment projection.
+- Added positive and fail-closed coverage for all five preregistered machine
+  contrasts and patch-bumped the binding-evidence/release contract so evidence
+  shaped under the earlier identity semantics cannot be silently reused. This
+  remains structural software validation only and grants no execution,
+  machine admission or scientific inference authority.
+
 ## 2026-08-29 — one-way T2 release-pin dependency
 
 - Added a non-authorizing release-semantics overlay and T2 v0.6 terminal

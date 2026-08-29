@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write one immutable, non-authorizing T2 v0.6 eight-slot companion."""
+"""Write one immutable, non-authorizing T2 v0.6.1 eight-slot companion."""
 
 from __future__ import annotations
 

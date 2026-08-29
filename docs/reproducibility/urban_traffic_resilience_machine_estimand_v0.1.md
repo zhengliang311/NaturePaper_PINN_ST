@@ -155,7 +155,7 @@ evidence.
 ## Current status
 
 The eight-run estimand and pairing semantics are specified here. A local pure
-v0.6 generator now enumerates the 1,056 structural arm-by-method-by-environment
+v0.6.1 generator now enumerates the 1,056 structural arm-by-method-by-environment
 coordinates, but there is no project binding plan with trusted baseline and
 machine-admission evidence, no contract-pinned companion and no bridge that
 derives these contrasts from an externally sealed complete roster. Existing

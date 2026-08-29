@@ -1,4 +1,4 @@
-# T2 eight-slot companion protocol v0.6
+# T2 eight-slot companion protocol v0.6.1
 
 Internal reproducibility and audit record only. This document and its internal
 version, binding, freeze, authorization and validation terminology must not
@@ -6,7 +6,7 @@ enter a manuscript or Supplementary Information.
 
 ## Purpose
 
-The v0.6 companion converts the contract-pinned T2 v0.5 paired urban road-
+The v0.6.1 companion converts the contract-pinned T2 v0.5 paired urban road-
 traffic scenario roster into the complete execution coordinates required to
 measure traffic-control resilience and compute-environment sensitivity. It is
 a pure file transformation. It imports neither SUMO nor TraCI, starts no
@@ -36,7 +36,7 @@ The generator accepts three exact byte inputs:
 
 1. the T2 v0.5 manifest whose raw SHA-256 is pinned by the external execution-
    authority contract;
-2. a canonical v0.6 binding plan; and
+2. a canonical v0.6.1 binding plan; and
 3. the fail-closed external execution-authority contract.
 
 The binding plan must define exactly two method rows, `CANDIDATE` and
@@ -56,19 +56,62 @@ environment-contract hashes. The declared contrast is limited to one of:
 - cross-host hardware-stack sensitivity; or
 - multi-axis robustness.
 
-Each environment carries one exact component hash for every frozen factor axis
-(physical hardware, firmware/driver, operating-system kernel, interpreter,
-SUMO/TraCI runtime, scientific libraries and numerical policy). The aggregate
-factor-axis identity is recomputed from that closed component object, and the
-component-wise reference/target differences must equal the preregistered
-changed-axis list exactly.
+Each environment carries one exact component hash for every frozen factor axis:
+`physical_hardware`, `firmware_driver`, `os_kernel`, `interpreter_runtime`,
+`sumo_traci_runtime`, `scientific_libraries` and `numerical_policy`. Both the
+factor-axis identity and the runtime-equivalence composite are independently
+recomputed from that same closed seven-axis component object under separate
+v0.6.1 domain separators. A runtime-equivalence digest supplied by the caller
+is therefore only a claimed value to be checked; it cannot override, omit or
+collapse any component-axis difference. The component-wise reference/target
+differences must equal the preregistered changed-axis list exactly.
 
-Same-host declarations require the same host and physical instance. Cross-host
-declarations require different ones. A common-runtime claim requires both the
-runtime-equivalence identity and every repeated explicit SUMO/command/v0.3
-runtime field to agree; one digest cannot conceal contradictory explicit
-fields. A multi-axis claim identifies at least two changed axes. No result may
-be attributed to one hardware or software component when multiple axes change.
+The five contrast types have the following fail-closed meanings:
+
+- `SAME_HOST_REPEAT` maps both roles to the same host and exact physical
+  instance. Zero factor axes may change. The recomputed factor identity,
+  runtime-equivalence composite, explicit SUMO command/binary/version, v0.3
+  environment-contract hash must all agree.
+- `SAME_HOST_SUMO_VERSION` also maps both roles to the same host and exact
+  physical instance, but exactly and only `sumo_traci_runtime` changes. The
+  SUMO command hash, binary hash and semantic version must each differ, the
+  recomputed runtime-equivalence composites must differ. Requiring an equal
+  composite here would contradict the seven-axis definition and is expressly
+  rejected.
+- `CROSS_HOST_COMMON_RUNTIME` maps the roles to different hosts and different
+  physical instances while changing zero factor axes. The recomputed runtime-
+  equivalence composites and all explicit SUMO command/binary/version and v0.3
+  environment-contract fields must agree.
+- `CROSS_HOST_HARDWARE_STACK_BUNDLE` maps the roles to different hosts and
+  different physical instances. `physical_hardware` must change;
+  `firmware_driver` may additionally change, but no other factor axis may
+  change. The recomputed factor identities and runtime-equivalence composites
+  must differ.
+- `MULTI_AXIS_ROBUSTNESS` preregisters at least two changed factor axes. It
+  may use the same or different physical instances, but that exact relationship
+  is fixed by the two environment bindings before execution. It cannot support
+  attribution to a single hardware or software component.
+
+The SUMO explicit-identity rule applies across all five contrasts: if
+`sumo_traci_runtime` changes, the command hash, binary hash and semantic
+version must all change; otherwise all three must agree. Same-host declarations
+require the same host and physical instance, whereas cross-host declarations
+require both to differ. A digest cannot conceal contradictory explicit fields.
+The normalized execution-environment hash is retained as a role-specific
+deployment binding and includes `environment_role`; it is therefore not used
+as a direct REFERENCE-versus-TARGET equivalence identity. Cross-role scientific
+environment equivalence is determined by the closed seven-axis projection.
+
+## Pre-freeze v0.6.1 correction
+
+Version 0.6.1 is a corrective schema revision made before any project binding
+plan or companion output was frozen for execution. It removes the possibility
+of accepting a self-consistent caller-supplied runtime composite and corrects
+the former same-host SUMO-version rule, which could not simultaneously require
+a changed SUMO/TraCI axis and an unchanged composite derived from that axis.
+The companion schema, binding-plan schema and both identity-domain separators
+are versioned as v0.6.1 so an earlier v0.6 object cannot be silently
+reinterpreted under the corrected semantics.
 
 ## Identities and one-to-four preservation
 

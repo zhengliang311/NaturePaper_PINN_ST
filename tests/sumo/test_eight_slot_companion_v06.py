@@ -40,11 +40,73 @@ def _factor_identity(components: dict[str, str]) -> str:
     return _sha(
         canonical_json_bytes(
             {
-                "domain": "T2-COMPUTE-FACTOR-AXIS-IDENTITY-v0.6",
+                "domain": module.FACTOR_IDENTITY_DOMAIN,
                 "factor_axis_component_sha256_by_axis": components,
             }
         )
     )
+
+
+def _runtime_identity(components: dict[str, str]) -> str:
+    return _sha(
+        canonical_json_bytes(
+            {
+                "domain": module.RUNTIME_EQUIVALENCE_DOMAIN,
+                "factor_axis_component_sha256_by_axis": components,
+            }
+        )
+    )
+
+
+def _set_factor_components(row: dict, components: dict[str, str]) -> None:
+    row["factor_axis_component_sha256_by_axis"] = components
+    row["factor_axis_identity_sha256"] = _factor_identity(components)
+    row["runtime_equivalence_identity_sha256"] = _runtime_identity(components)
+
+
+def _configure_environment_contrast(
+    plan: dict,
+    contrast_type: str,
+    *,
+    hardware_axes: tuple[str, ...] = ("physical_hardware",),
+) -> dict:
+    reference, target = plan["environment_bindings"]
+    plan["environment_contrast_type"] = contrast_type
+
+    if contrast_type == "SAME_HOST_REPEAT":
+        target["host_role_id"] = reference["host_role_id"]
+        target["physical_instance_identity_sha256"] = reference[
+            "physical_instance_identity_sha256"
+        ]
+    elif contrast_type == "SAME_HOST_SUMO_VERSION":
+        target["host_role_id"] = reference["host_role_id"]
+        target["physical_instance_identity_sha256"] = reference[
+            "physical_instance_identity_sha256"
+        ]
+        components = deepcopy(target["factor_axis_component_sha256_by_axis"])
+        components["sumo_traci_runtime"] = _sha("target-sumo-traci-runtime")
+        _set_factor_components(target, components)
+        target["canonical_sumo_command_raw_sha256"] = _sha("target-sumo-command")
+        target["sumo_binary_raw_sha256"] = _sha("target-sumo-binary")
+        target["sumo_semantic_version"] = "1.26.0"
+        plan["preregistered_changed_factor_axes"] = ["sumo_traci_runtime"]
+    elif contrast_type == "CROSS_HOST_HARDWARE_STACK_BUNDLE":
+        components = deepcopy(target["factor_axis_component_sha256_by_axis"])
+        for axis in hardware_axes:
+            components[axis] = _sha(f"target-{axis}")
+        _set_factor_components(target, components)
+        plan["preregistered_changed_factor_axes"] = [
+            axis for axis in module.FACTOR_AXES if axis in hardware_axes
+        ]
+    elif contrast_type == "MULTI_AXIS_ROBUSTNESS":
+        components = deepcopy(target["factor_axis_component_sha256_by_axis"])
+        for axis in ("physical_hardware", "os_kernel"):
+            components[axis] = _sha(f"target-{axis}")
+        _set_factor_components(target, components)
+        plan["preregistered_changed_factor_axes"] = ["physical_hardware", "os_kernel"]
+    elif contrast_type != "CROSS_HOST_COMMON_RUNTIME":
+        raise AssertionError(f"unhandled contrast fixture: {contrast_type}")
+    return plan
 
 
 @pytest.fixture(scope="module")
@@ -67,6 +129,8 @@ def _binding_plan(
 ) -> dict:
     baseline_report = _sha("baseline-selection-report") if ready else None
     environment_report = _sha("environment-admission-report") if ready else None
+    reference_components = _factor_components()
+    target_components = _factor_components()
     return {
         "authorizes_sumo_execution": False,
         "binding_readiness": {
@@ -87,12 +151,12 @@ def _binding_plan(
                 "environment_id": "reference-environment",
                 "environment_order": 0,
                 "environment_role": "REFERENCE",
-                "factor_axis_component_sha256_by_axis": _factor_components(),
-                "factor_axis_identity_sha256": _factor_identity(_factor_components()),
+                "factor_axis_component_sha256_by_axis": reference_components,
+                "factor_axis_identity_sha256": _factor_identity(reference_components),
                 "host_role_id": "reference-host-role",
                 "normalized_environment_raw_sha256": _sha("normalized-reference"),
                 "physical_instance_identity_sha256": _sha("reference-instance"),
-                "runtime_equivalence_identity_sha256": _sha("common-runtime"),
+                "runtime_equivalence_identity_sha256": _runtime_identity(reference_components),
                 "sumo_binary_raw_sha256": _sha("sumo-binary"),
                 "sumo_semantic_version": "1.25.0",
                 "v03_environment_contract_raw_sha256": _sha("v03-environment"),
@@ -102,12 +166,12 @@ def _binding_plan(
                 "environment_id": "target-environment",
                 "environment_order": 1,
                 "environment_role": "TARGET",
-                "factor_axis_component_sha256_by_axis": _factor_components(),
-                "factor_axis_identity_sha256": _factor_identity(_factor_components()),
+                "factor_axis_component_sha256_by_axis": target_components,
+                "factor_axis_identity_sha256": _factor_identity(target_components),
                 "host_role_id": "target-host-role",
                 "normalized_environment_raw_sha256": _sha("normalized-target"),
                 "physical_instance_identity_sha256": _sha("target-instance"),
-                "runtime_equivalence_identity_sha256": _sha("common-runtime"),
+                "runtime_equivalence_identity_sha256": _runtime_identity(target_components),
                 "sumo_binary_raw_sha256": _sha("sumo-binary"),
                 "sumo_semantic_version": "1.25.0",
                 "v03_environment_contract_raw_sha256": _sha("v03-environment"),
@@ -144,6 +208,19 @@ def _binding_plan(
         "schema_version": module.BINDING_PLAN_SCHEMA_VERSION,
         "t2_v05_manifest_raw_sha256": _sha(t2_manifest_raw),
     }
+
+
+def _verify_binding_plan(
+    plan: dict,
+    *,
+    contract_raw: bytes,
+    t2_manifest_raw: bytes,
+) -> dict:
+    return module._binding_plan(
+        canonical_json_bytes(plan),
+        t2_manifest_raw_sha256=_sha(t2_manifest_raw),
+        external_contract_raw_sha256=_sha(contract_raw),
+    )
 
 
 @pytest.fixture(scope="module")
@@ -306,14 +383,205 @@ def test_regeneration_rejects_slot_tampering_after_attacker_rehashes(
 
 
 @pytest.mark.parametrize(
+    ("contrast_type", "hardware_axes"),
+    [
+        ("SAME_HOST_REPEAT", ("physical_hardware",)),
+        ("SAME_HOST_SUMO_VERSION", ("physical_hardware",)),
+        ("CROSS_HOST_COMMON_RUNTIME", ("physical_hardware",)),
+        ("CROSS_HOST_HARDWARE_STACK_BUNDLE", ("physical_hardware",)),
+        (
+            "CROSS_HOST_HARDWARE_STACK_BUNDLE",
+            ("physical_hardware", "firmware_driver"),
+        ),
+        ("MULTI_AXIS_ROBUSTNESS", ("physical_hardware",)),
+    ],
+)
+def test_each_closed_environment_contrast_accepts_an_exact_valid_binding(
+    contrast_type: str,
+    hardware_axes: tuple[str, ...],
+    contract_raw: bytes,
+    t2_manifest_raw: bytes,
+) -> None:
+    plan = _configure_environment_contrast(
+        _binding_plan(contract_raw=contract_raw, t2_manifest_raw=t2_manifest_raw),
+        contrast_type,
+        hardware_axes=hardware_axes,
+    )
+    verified = _verify_binding_plan(
+        plan,
+        contract_raw=contract_raw,
+        t2_manifest_raw=t2_manifest_raw,
+    )
+    assert verified["environment_contrast_type"] == contrast_type
+    assert verified["preregistered_changed_factor_axes"] == plan[
+        "preregistered_changed_factor_axes"
+    ]
+    assert verified["authorizes_sumo_execution"] is False
+    if contrast_type == "SAME_HOST_REPEAT":
+        reference, target = verified["environment_bindings"]
+        assert (
+            reference["normalized_environment_raw_sha256"]
+            != target["normalized_environment_raw_sha256"]
+        )
+
+
+def test_multi_axis_robustness_allows_a_preregistered_same_host_relationship(
+    contract_raw: bytes,
+    t2_manifest_raw: bytes,
+) -> None:
+    plan = _configure_environment_contrast(
+        _binding_plan(contract_raw=contract_raw, t2_manifest_raw=t2_manifest_raw),
+        "MULTI_AXIS_ROBUSTNESS",
+    )
+    reference, target = plan["environment_bindings"]
+    target["host_role_id"] = reference["host_role_id"]
+    target["physical_instance_identity_sha256"] = reference[
+        "physical_instance_identity_sha256"
+    ]
+    verified = _verify_binding_plan(
+        plan,
+        contract_raw=contract_raw,
+        t2_manifest_raw=t2_manifest_raw,
+    )
+    assert verified["environment_contrast_type"] == "MULTI_AXIS_ROBUSTNESS"
+    assert verified["authorizes_sumo_execution"] is False
+
+
+@pytest.mark.parametrize(
+    ("contrast_type", "mutation", "message"),
+    [
+        (
+            "SAME_HOST_REPEAT",
+            "repeat_changes_axis",
+            "same-host repeat changes a frozen factor axis",
+        ),
+        (
+            "SAME_HOST_SUMO_VERSION",
+            "sumo_changes_an_extra_axis",
+            "SUMO-version contrast is not isolated",
+        ),
+        (
+            "CROSS_HOST_COMMON_RUNTIME",
+            "common_runtime_changes_axis",
+            "common-runtime cross-host contrast has inconsistent explicit runtime fields",
+        ),
+        (
+            "CROSS_HOST_HARDWARE_STACK_BUNDLE",
+            "hardware_omits_physical_axis",
+            "hardware-stack contrast lacks hardware change",
+        ),
+        (
+            "MULTI_AXIS_ROBUSTNESS",
+            "multi_axis_has_one_axis",
+            "multi-axis contrast freezes fewer than two axes",
+        ),
+    ],
+)
+def test_each_closed_environment_contrast_rejects_its_defining_violation(
+    contrast_type: str,
+    mutation: str,
+    message: str,
+    contract_raw: bytes,
+    t2_manifest_raw: bytes,
+) -> None:
+    plan = _configure_environment_contrast(
+        _binding_plan(contract_raw=contract_raw, t2_manifest_raw=t2_manifest_raw),
+        contrast_type,
+    )
+    reference, target = plan["environment_bindings"]
+    if mutation == "repeat_changes_axis":
+        components = deepcopy(target["factor_axis_component_sha256_by_axis"])
+        components["os_kernel"] = _sha("changed-repeat-os-kernel")
+        _set_factor_components(target, components)
+        plan["preregistered_changed_factor_axes"] = ["os_kernel"]
+    elif mutation == "sumo_changes_an_extra_axis":
+        components = deepcopy(target["factor_axis_component_sha256_by_axis"])
+        components["os_kernel"] = _sha("changed-sumo-version-os-kernel")
+        _set_factor_components(target, components)
+        plan["preregistered_changed_factor_axes"] = ["os_kernel", "sumo_traci_runtime"]
+    elif mutation == "common_runtime_changes_axis":
+        components = deepcopy(target["factor_axis_component_sha256_by_axis"])
+        components["os_kernel"] = _sha("changed-common-runtime-os-kernel")
+        _set_factor_components(target, components)
+        plan["preregistered_changed_factor_axes"] = ["os_kernel"]
+    elif mutation == "hardware_omits_physical_axis":
+        components = deepcopy(reference["factor_axis_component_sha256_by_axis"])
+        components["firmware_driver"] = _sha("target-firmware-driver-only")
+        _set_factor_components(target, components)
+        plan["preregistered_changed_factor_axes"] = ["firmware_driver"]
+    else:
+        components = deepcopy(reference["factor_axis_component_sha256_by_axis"])
+        components["physical_hardware"] = _sha("target-physical-hardware-only")
+        _set_factor_components(target, components)
+        plan["preregistered_changed_factor_axes"] = ["physical_hardware"]
+
+    with pytest.raises(EightSlotCompanionV06Error, match=message):
+        _verify_binding_plan(
+            plan,
+            contract_raw=contract_raw,
+            t2_manifest_raw=t2_manifest_raw,
+        )
+
+
+def test_sumo_version_contrast_requires_all_three_explicit_sumo_identities_to_change(
+    contract_raw: bytes,
+    t2_manifest_raw: bytes,
+) -> None:
+    plan = _configure_environment_contrast(
+        _binding_plan(contract_raw=contract_raw, t2_manifest_raw=t2_manifest_raw),
+        "SAME_HOST_SUMO_VERSION",
+    )
+    reference, target = plan["environment_bindings"]
+    target["canonical_sumo_command_raw_sha256"] = reference[
+        "canonical_sumo_command_raw_sha256"
+    ]
+    with pytest.raises(
+        EightSlotCompanionV06Error,
+        match="changed SUMO/TraCI axis lacks an explicit command, binary, or version change",
+    ):
+        _verify_binding_plan(
+            plan,
+            contract_raw=contract_raw,
+            t2_manifest_raw=t2_manifest_raw,
+        )
+
+
+def test_hardware_stack_contrast_rejects_a_non_hardware_stack_axis(
+    contract_raw: bytes,
+    t2_manifest_raw: bytes,
+) -> None:
+    plan = _configure_environment_contrast(
+        _binding_plan(contract_raw=contract_raw, t2_manifest_raw=t2_manifest_raw),
+        "CROSS_HOST_HARDWARE_STACK_BUNDLE",
+    )
+    target = plan["environment_bindings"][1]
+    components = deepcopy(target["factor_axis_component_sha256_by_axis"])
+    components["os_kernel"] = _sha("target-hardware-stack-os-kernel")
+    _set_factor_components(target, components)
+    plan["preregistered_changed_factor_axes"] = ["physical_hardware", "os_kernel"]
+    with pytest.raises(
+        EightSlotCompanionV06Error,
+        match="hardware-stack contrast lacks hardware change",
+    ):
+        _verify_binding_plan(
+            plan,
+            contract_raw=contract_raw,
+            t2_manifest_raw=t2_manifest_raw,
+        )
+
+
+@pytest.mark.parametrize(
     ("mutation", "message"),
     [
         ("budget", "fixed-work budgets differ"),
         ("clone_method", "method bindings collapse"),
         ("baseline_readiness", "baseline-selection readiness"),
         ("same_cross_host", "cross-host contrast maps to the same host"),
-        ("runtime", "inconsistent explicit runtime fields"),
-        ("explicit_runtime", "inconsistent explicit runtime fields"),
+        ("runtime", "runtime-equivalence identity does not match factor-axis components"),
+        (
+            "explicit_runtime",
+            "unchanged SUMO/TraCI axis has inconsistent explicit runtime fields",
+        ),
         ("component_axis", "changed factor axes differ"),
         ("axis_order", "frozen factor-axis order"),
     ],
@@ -348,6 +616,9 @@ def test_binding_plan_semantic_drift_fails_closed(
             "different-hardware-axis"
         )
         target["factor_axis_identity_sha256"] = _factor_identity(
+            target["factor_axis_component_sha256_by_axis"]
+        )
+        target["runtime_equivalence_identity_sha256"] = _runtime_identity(
             target["factor_axis_component_sha256_by_axis"]
         )
     else:
@@ -393,8 +664,9 @@ def test_strict_binding_plan_rejects_duplicate_keys_floats_and_wrong_t2_bytes(
 ) -> None:
     plan = _binding_plan(contract_raw=contract_raw, t2_manifest_raw=t2_manifest_raw)
     duplicate = (
-        b'{"schema_version":"T2-EIGHT-SLOT-BINDING-PLAN-v0.6.0","schema_version":"duplicate"}\n'
-    )
+        f'{{"schema_version":"{module.BINDING_PLAN_SCHEMA_VERSION}",'
+        '"schema_version":"duplicate"}\n'
+    ).encode()
     floating = canonical_json_bytes({**plan, "unexpected_float": 1.25})
     for raw, message in ((duplicate, "duplicate"), (floating, "JSON float")):
         with pytest.raises(EightSlotCompanionV06Error, match=message):

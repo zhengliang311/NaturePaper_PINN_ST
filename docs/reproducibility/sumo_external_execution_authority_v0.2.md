@@ -116,7 +116,7 @@ That new artifact must itself be externally pinned and independently reviewed.
 
 Authority v0.2 fixes the future companion location at
 `/var/lib/cascade-pinn/external-authority-v0.2/companion/t2_v05_eight_slot_companion.json`.
-The local pure v0.6 generator and isolated writer now deterministically preserve each T2
+The local pure v0.6.1 generator and isolated writer now deterministically preserve each T2
 planned-run id as the parent reference of exactly four method-by-environment descendants,
 produce 96 plus 960 structural slots, freeze a result-independent block permutation and
 recompute every declared machine-factor difference from closed per-axis component hashes.
@@ -795,6 +795,13 @@ rederive those values from the process it actually creates. A mismatch is a hard
 when every individual hash and signature verifies. The per-role map and its schema/hash are
 currently null, so this deployment remains fail-closed. Temporary home, scratch or caller-
 selected fallback binds are forbidden.
+
+The inline normalized environment contains `environment_role`, so its complete raw hash is
+a role-specific deployment binding and is not a REFERENCE-versus-TARGET equivalence
+identity. Cross-role scientific-environment equivalence is established from the retained
+`scientific_environment_identity_raw_sha256` projection and the independently replayed
+seven compute-factor axes. The complete normalized hash remains equal only within repeated
+records for the same frozen environment role.
 
 The launcher mTLS certificate and nonexportable hardware/key-agent handle have fixed paths.
 Their certificate, SPKI, handle and isolation hashes are frozen in the static host-role

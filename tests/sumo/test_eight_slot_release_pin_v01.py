@@ -40,7 +40,18 @@ def _factor_identity(components: dict[str, str]) -> str:
     return _sha(
         canonical_json_bytes(
             {
-                "domain": "T2-COMPUTE-FACTOR-AXIS-IDENTITY-v0.6",
+                "domain": companion_module.FACTOR_IDENTITY_DOMAIN,
+                "factor_axis_component_sha256_by_axis": components,
+            }
+        )
+    )
+
+
+def _runtime_identity(components: dict[str, str]) -> str:
+    return _sha(
+        canonical_json_bytes(
+            {
+                "domain": companion_module.RUNTIME_EQUIVALENCE_DOMAIN,
                 "factor_axis_component_sha256_by_axis": components,
             }
         )
@@ -74,6 +85,7 @@ def _plan(*, base_contract_raw: bytes, t2_manifest_raw: bytes, ready: bool = Tru
     environment_report = _sha("environment-admission") if ready else None
     components = _components()
     factor_identity = _factor_identity(components)
+    runtime_identity = _runtime_identity(components)
     methods = [
         {
             "budget_specification_raw_sha256": _sha("common-fixed-work-budget"),
@@ -109,7 +121,7 @@ def _plan(*, base_contract_raw: bytes, t2_manifest_raw: bytes, ready: bool = Tru
             "host_role_id": "reference-host-role",
             "normalized_environment_raw_sha256": _sha("normalized-reference"),
             "physical_instance_identity_sha256": _sha("reference-instance"),
-            "runtime_equivalence_identity_sha256": _sha("common-runtime"),
+            "runtime_equivalence_identity_sha256": runtime_identity,
             "sumo_binary_raw_sha256": _sha("sumo-binary"),
             "sumo_semantic_version": "1.25.0",
             "v03_environment_contract_raw_sha256": _sha("v03-environment"),
@@ -124,7 +136,7 @@ def _plan(*, base_contract_raw: bytes, t2_manifest_raw: bytes, ready: bool = Tru
             "host_role_id": "target-host-role",
             "normalized_environment_raw_sha256": _sha("normalized-target"),
             "physical_instance_identity_sha256": _sha("target-instance"),
-            "runtime_equivalence_identity_sha256": _sha("common-runtime"),
+            "runtime_equivalence_identity_sha256": runtime_identity,
             "sumo_binary_raw_sha256": _sha("sumo-binary"),
             "sumo_semantic_version": "1.25.0",
             "v03_environment_contract_raw_sha256": _sha("v03-environment"),

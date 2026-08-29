@@ -1,4 +1,4 @@
-"""Pure, non-authorizing T2 v0.6 eight-slot companion generator.
+"""Pure, non-authorizing T2 v0.6.1 eight-slot companion generator.
 
 The companion expands each exact T2 v0.5 EVENT or NO_EVENT planned run into
 two traffic-control method roles by two preregistered compute-environment
@@ -26,8 +26,8 @@ from .campaign_manifest_v05 import (
     verify_campaign_manifest_structure_v05,
 )
 
-SCHEMA_VERSION = "T2-EIGHT-SLOT-COMPANION-v0.6.0"
-BINDING_PLAN_SCHEMA_VERSION = "T2-EIGHT-SLOT-BINDING-PLAN-v0.6.0"
+SCHEMA_VERSION = "T2-EIGHT-SLOT-COMPANION-v0.6.1"
+BINDING_PLAN_SCHEMA_VERSION = "T2-EIGHT-SLOT-BINDING-PLAN-v0.6.1"
 SOFTWARE_STATUS = "IMPLEMENTED_LOCAL_PURE_GENERATOR_EXTERNAL_BINDINGS_REQUIRED"
 BLOCK_RANDOMIZATION_ALGORITHM = "SHA256_RANKED_CELL_BLOCKS_AND_SLOTS-v0.6"
 
@@ -43,6 +43,8 @@ FACTOR_AXES = (
     "scientific_libraries",
     "numerical_policy",
 )
+FACTOR_IDENTITY_DOMAIN = "T2-COMPUTE-FACTOR-AXIS-IDENTITY-v0.6.1"
+RUNTIME_EQUIVALENCE_DOMAIN = "T2-COMPUTE-RUNTIME-EQUIVALENCE-v0.6.1"
 ENVIRONMENT_CONTRAST_TYPES = (
     "CROSS_HOST_COMMON_RUNTIME",
     "CROSS_HOST_HARDWARE_STACK_BUNDLE",
@@ -397,11 +399,19 @@ def _environment_bindings(
                 name=f"environment_bindings[{index}].factor_axis_component.{axis}",
             )
         factor_preimage = {
-            "domain": "T2-COMPUTE-FACTOR-AXIS-IDENTITY-v0.6",
+            "domain": FACTOR_IDENTITY_DOMAIN,
             "factor_axis_component_sha256_by_axis": components,
         }
         if row["factor_axis_identity_sha256"] != _payload_sha256(factor_preimage):
             raise EightSlotCompanionV06Error("factor-axis identity does not match components")
+        runtime_preimage = {
+            "domain": RUNTIME_EQUIVALENCE_DOMAIN,
+            "factor_axis_component_sha256_by_axis": components,
+        }
+        if row["runtime_equivalence_identity_sha256"] != _payload_sha256(runtime_preimage):
+            raise EightSlotCompanionV06Error(
+                "runtime-equivalence identity does not match factor-axis components"
+            )
         if (
             type(row["sumo_semantic_version"]) is not str
             or _SUMO_VERSION.fullmatch(row["sumo_semantic_version"]) is None
@@ -435,6 +445,20 @@ def _environment_bindings(
         "sumo_semantic_version",
         "v03_environment_contract_raw_sha256",
     )
+    explicit_sumo_identity_fields = (
+        "canonical_sumo_command_raw_sha256",
+        "sumo_binary_raw_sha256",
+        "sumo_semantic_version",
+    )
+    if "sumo_traci_runtime" in changed_axes:
+        if any(reference[field] == target[field] for field in explicit_sumo_identity_fields):
+            raise EightSlotCompanionV06Error(
+                "changed SUMO/TraCI axis lacks an explicit command, binary, or version change"
+            )
+    elif any(reference[field] != target[field] for field in explicit_sumo_identity_fields):
+        raise EightSlotCompanionV06Error(
+            "unchanged SUMO/TraCI axis has inconsistent explicit runtime fields"
+        )
     if contrast_type in {"SAME_HOST_REPEAT", "SAME_HOST_SUMO_VERSION"} and not (
         same_host and same_physical_instance
     ):
@@ -450,13 +474,12 @@ def _environment_bindings(
         raise EightSlotCompanionV06Error("same-host repeat changes a frozen factor axis")
     if contrast_type == "SAME_HOST_SUMO_VERSION" and (
         changed_axes != ["sumo_traci_runtime"]
-        or not same_runtime
-        or reference["sumo_binary_raw_sha256"] == target["sumo_binary_raw_sha256"]
-        or reference["sumo_semantic_version"] == target["sumo_semantic_version"]
+        or same_runtime
     ):
         raise EightSlotCompanionV06Error("SUMO-version contrast is not isolated")
     if contrast_type == "CROSS_HOST_COMMON_RUNTIME" and (
-        not same_runtime
+        changed_axes
+        or not same_runtime
         or any(reference[field] != target[field] for field in explicit_common_runtime_fields)
     ):
         raise EightSlotCompanionV06Error(
@@ -464,6 +487,8 @@ def _environment_bindings(
         )
     if contrast_type == "CROSS_HOST_HARDWARE_STACK_BUNDLE" and (
         "physical_hardware" not in changed_axes
+        or any(axis not in {"physical_hardware", "firmware_driver"} for axis in changed_axes)
+        or same_runtime
         or reference["factor_axis_identity_sha256"] == target["factor_axis_identity_sha256"]
     ):
         raise EightSlotCompanionV06Error("hardware-stack contrast lacks hardware change")

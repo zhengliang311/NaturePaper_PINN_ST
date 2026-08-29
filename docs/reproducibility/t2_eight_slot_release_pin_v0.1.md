@@ -3,7 +3,7 @@
 ## Purpose and evidence boundary
 
 This internal reproducibility protocol removes a hash dependency cycle between
-the fail-closed external execution-authority contract and the T2 v0.6
+the fail-closed external execution-authority contract and the T2 v0.6.1
 eight-slot companion. It applies only to urban road-traffic signal-control
 simulation under extreme events. It does not start SUMO, import TraCI, advance
 simulation time, train a PINN, admit a compute environment, or authorize a
@@ -34,7 +34,7 @@ The frozen order is:
 1. base external authority contract and T2 v0.5 manifest;
 2. raw binding-evidence report;
 3. project binding plan;
-4. T2 v0.6 structural companion;
+4. T2 v0.6.1 structural companion;
 5. release-semantics overlay; and
 6. terminal release-pin envelope.
 
@@ -59,7 +59,7 @@ Before constructing a test-only candidate pin, the generator:
    bytes and changes only the artifact pin root;
 3. verifies that every release-contract edge follows the frozen topological
    order and that the release pin is a leaf;
-4. completely regenerates the 1,056-slot v0.6 companion from the exact T2
+4. completely regenerates the 1,056-slot v0.6.1 companion from the exact T2
    manifest, project binding plan, base contract, and expected generator source
    commit;
 5. requires the plan and companion to declare all binding prerequisites
@@ -104,3 +104,8 @@ is an immutable artifact-binding leaf, not a compute-environment admission,
 scientific inference result, pre-execution clearance, lease, or permission to
 launch SUMO/PINN. Synthetic PASS-shaped evidence used by unit tests proves only
 software behavior and can never substitute for retained project evidence.
+
+The release-pin contract schema is v0.1.1 and requires the v0.6.1 binding-
+evidence schema. This patch-level change prevents evidence produced under the
+uncorrected v0.6 compute-identity semantics from being reused as if it had
+replayed the v0.6.1 seven-axis runtime composite.

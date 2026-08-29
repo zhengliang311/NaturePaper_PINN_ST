@@ -19,7 +19,7 @@
       "environment_host_role_mapping_raw_replay_passed",
       "method_bindings_raw_replay_passed"
     ],
-    "schema_version": "T2-EIGHT-SLOT-BINDING-EVIDENCE-REPORT-v0.6.0",
+    "schema_version": "T2-EIGHT-SLOT-BINDING-EVIDENCE-REPORT-v0.6.1",
     "test_only_synthetic_evidence_can_become_production_release": false
   },
   "contract_id": "T2-EIGHT-SLOT-RELEASE-PIN-v0.1",
@@ -126,6 +126,6 @@
     "schema_version": "T2-EIGHT-SLOT-RELEASE-PIN-v0.1.0",
     "slot_union_hash_domain": "T2-EIGHT-SLOT-RELEASE-PIN-SLOT-UNION-v0.1"
   },
-  "schema_version": "T2-EIGHT-SLOT-RELEASE-PIN-CONTRACT-v0.1.0",
+  "schema_version": "T2-EIGHT-SLOT-RELEASE-PIN-CONTRACT-v0.1.1",
   "status": "SOFTWARE_CONTRACT_IMPLEMENTED_PROJECT_RELEASE_ABSENT_NON_AUTHORIZING"
 }
