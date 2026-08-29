@@ -1,4 +1,4 @@
-"""Pure validation for the draft CPython/PyTorch CUDA runtime design.
+"""Pure validation for a superseded CPython/PyTorch CUDA runtime design.
 
 This module performs no network access, subprocess launch, package installation,
 environment mutation, or GPU call.  It validates frozen bytes and can compare two
@@ -17,8 +17,33 @@ from pathlib import Path
 from typing import Any
 
 EXPECTED_LOCK_SHA256 = "b4ebbca055c2413d670b040010617dd5c4cc6853a8ade8ed49ff9955cd822ac2"
-EXPECTED_PYPROJECT_SHA256 = "9834bc63c8cb77c26791132baeead7efafd66341138dbe0adb43821d45f8a793"
+EXPECTED_HISTORICAL_PYPROJECT_SHA256 = (
+    "9834bc63c8cb77c26791132baeead7efafd66341138dbe0adb43821d45f8a793"
+)
+# Kept as a compatibility name for the immutable project binding inside the v0.1 lock.
+EXPECTED_PYPROJECT_SHA256 = EXPECTED_HISTORICAL_PYPROJECT_SHA256
+EXPECTED_CURRENT_PYPROJECT_SHA256 = (
+    "dda199ab5e5a6e9276b8543fe066fa87ddfb34eb04f0c3a12e12739034cd31ac"
+)
+EXPECTED_SUPERSESSION_SHA256 = "b2c952399d799357fb2a3b57ba4f1c30a190aa5844c8f0b2b280c58195a5ff97"
+EXPECTED_SUPERSESSION_BYTE_COUNT = 2285
 LOCK_RELATIVE_PATH = Path("configs/environments/pinn_gpu_runtime_lock_v0.1.json")
+HISTORICAL_PYPROJECT_RELATIVE_PATH = Path(
+    "configs/environments/history/pinn_gpu_runtime_v0.1/pyproject.bound.toml"
+)
+SUPERSESSION_RELATIVE_PATH = Path(
+    "configs/environments/pinn_gpu_runtime_lock_v0.1_supersession_v0.1.json"
+)
+CURRENT_PYPROJECT_RELATIVE_PATH = Path("pyproject.toml")
+SUCCESSOR_RELATIVE_PATH = Path("configs/environments/common_linux_portable_runtime_lock_v0.2.json")
+EXPECTED_SUCCESSOR_BYTE_COUNT = 43465
+EXPECTED_SUCCESSOR_SHA256 = "5c3b257ed1aa257b886d4f5f2504db67b863dacf336bd68f78f6b62e1b7fde25"
+
+SUPERSESSION_REASON_CODES = [
+    "CURRENT_BASE_DEPENDENCY_RUAMEL_YAML_ABSENT_FROM_HISTORICAL_CLOSURE",
+    "CPYTHON311_REQUIRED_RUAMEL_YAML_CLIB_ABSENT_FROM_HISTORICAL_CLOSURE",
+    "CURRENT_PYPROJECT_RAW_SHA_DIFFERS_FROM_HISTORICAL_BINDING",
+]
 
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 COMMIT_RE = re.compile(r"[0-9a-f]{40}\Z")
@@ -126,6 +151,14 @@ class PinnGpuLockError(ValueError):
     """The draft lock or a diagnostic observation is invalid."""
 
 
+class PinnGpuLockSupersededError(PinnGpuLockError):
+    """The historical lock is valid but is not applicable to the current project."""
+
+    def __init__(self) -> None:
+        super().__init__("historical PINN GPU lock is superseded for the current project")
+        self.reason_codes = tuple(SUPERSESSION_REASON_CODES)
+
+
 def sha256_bytes(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
@@ -166,6 +199,189 @@ def _parse_strict_json(raw: bytes) -> Mapping[str, Any]:
 
 def _canonical_json_bytes(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+
+
+def validate_supersession_bytes(raw: bytes) -> Mapping[str, Any]:
+    """Validate the canonical record that removes v0.1 from current-project use."""
+
+    _require(len(raw) == EXPECTED_SUPERSESSION_BYTE_COUNT, "supersession byte count differs")
+    _require(
+        sha256_bytes(raw) == EXPECTED_SUPERSESSION_SHA256,
+        "supersession raw-byte SHA-256 differs",
+    )
+    record = _parse_strict_json(raw)
+    _require(raw == _canonical_json_bytes(record) + b"\n", "supersession JSON is not canonical")
+    record = _require_exact_keys(
+        record,
+        {
+            "current_project_transition",
+            "derived_historical_locks",
+            "historical_lock",
+            "historical_project_binding",
+            "reason_codes",
+            "record_id",
+            "schema_version",
+            "status",
+            "successor_candidate",
+            "supersession_effect",
+        },
+        "supersession record",
+    )
+    _require(
+        record["schema_version"] == "PINN_GPU_RUNTIME_LOCK_SUPERSESSION-v0.1",
+        "supersession schema differs",
+    )
+    _require(record["status"] == "ACTIVE_SUPERSESSION_RECORD", "supersession is inactive")
+    _require(record["reason_codes"] == SUPERSESSION_REASON_CODES, "reason codes differ")
+
+    historical = _require_exact_keys(
+        record["historical_lock"],
+        {
+            "byte_count",
+            "lock_id",
+            "raw_sha256",
+            "relative_path",
+            "schema_version",
+            "status",
+        },
+        "historical_lock",
+    )
+    _require(historical["byte_count"] == 18639, "historical lock byte count differs")
+    _require(historical["raw_sha256"] == EXPECTED_LOCK_SHA256, "historical lock hash differs")
+    _require(
+        historical["relative_path"] == LOCK_RELATIVE_PATH.as_posix(),
+        "historical lock path differs",
+    )
+    _require(historical["lock_id"] == "pinn-gpu-cp311-torch260-cu118-v0.1", "lock id differs")
+    _require(historical["schema_version"] == "PINN_GPU_RUNTIME_LOCK-v0.1", "schema differs")
+    _require(historical["status"] == "DRAFT_NOT_PROVISIONED", "lock status differs")
+
+    binding = _require_exact_keys(
+        record["historical_project_binding"],
+        {
+            "byte_count",
+            "raw_sha256",
+            "snapshot_relative_path",
+            "source_git_blob",
+            "source_git_commit",
+        },
+        "historical_project_binding",
+    )
+    _require(binding["byte_count"] == 903, "historical pyproject byte count differs")
+    _require(
+        binding["raw_sha256"] == EXPECTED_HISTORICAL_PYPROJECT_SHA256,
+        "historical pyproject hash differs",
+    )
+    _require(
+        binding["snapshot_relative_path"] == HISTORICAL_PYPROJECT_RELATIVE_PATH.as_posix(),
+        "historical pyproject path differs",
+    )
+    _require(
+        binding["source_git_commit"] == "904ef92ed5a6f5d8f669bbc1c3a1fbc8c13cdc85",
+        "historical source commit differs",
+    )
+    _require(
+        binding["source_git_blob"] == "59033c0c9762aec3bcc3f2e62e11a8043a4378da",
+        "historical source blob differs",
+    )
+
+    transition = _require_exact_keys(
+        record["current_project_transition"],
+        {
+            "change_type",
+            "changed_dependency",
+            "current_pyproject_raw_sha256",
+            "current_pyproject_relative_path",
+            "current_pyproject_size_bytes",
+        },
+        "current_project_transition",
+    )
+    _require(
+        transition["current_pyproject_raw_sha256"] == EXPECTED_CURRENT_PYPROJECT_SHA256,
+        "current pyproject transition hash differs",
+    )
+    _require(transition["current_pyproject_size_bytes"] == 903, "current pyproject size differs")
+    _require(
+        transition["current_pyproject_relative_path"] == CURRENT_PYPROJECT_RELATIVE_PATH.as_posix(),
+        "current pyproject path differs",
+    )
+    _require(
+        transition["changed_dependency"] == "ruamel.yaml>=0.18.16,<0.19",
+        "changed dependency differs",
+    )
+
+    derived = record["derived_historical_locks"]
+    _require(isinstance(derived, list) and len(derived) == 1, "derived lock list differs")
+    _require(
+        derived[0]
+        == {
+            "byte_count": 16473,
+            "raw_sha256": "1a408d476438e447f71ee37e1ad652152f339486ef22e1b60e174fa2a5202eb6",
+            "relative_path": (
+                "configs/environments/common_linux_scientific_runtime_lock_v0.1.json"
+            ),
+        },
+        "derived historical lock differs",
+    )
+
+    successor = _require_exact_keys(
+        record["successor_candidate"],
+        {
+            "artifact_count",
+            "byte_count",
+            "distribution_count",
+            "formal_eligible",
+            "lock_id",
+            "raw_sha256",
+            "relative_path",
+            "research_execution_authorized",
+            "schema_version",
+            "status",
+        },
+        "successor_candidate",
+    )
+    _require(
+        successor["raw_sha256"] == EXPECTED_SUCCESSOR_SHA256,
+        "successor candidate hash differs",
+    )
+    _require(
+        successor["byte_count"] == EXPECTED_SUCCESSOR_BYTE_COUNT,
+        "successor byte count differs",
+    )
+    _require(successor["distribution_count"] == 36, "successor distribution count differs")
+    _require(successor["artifact_count"] == 39, "successor artifact count differs")
+    _require(
+        successor["relative_path"] == SUCCESSOR_RELATIVE_PATH.as_posix(),
+        "successor path differs",
+    )
+    _require(
+        successor["status"] == "DRAFT_BYTES_FROZEN_NOT_STAGED",
+        "successor status differs",
+    )
+    _require(successor["formal_eligible"] is False, "successor cannot be formal")
+    _require(
+        successor["research_execution_authorized"] is False,
+        "successor cannot authorize research",
+    )
+
+    effect = _require_exact_keys(
+        record["supersession_effect"],
+        {
+            "current_project_applicable",
+            "historical_bytes_remain_verifiable",
+            "in_place_upgrade_allowed",
+            "successor_candidate_formally_admitted",
+        },
+        "supersession_effect",
+    )
+    _require(effect["current_project_applicable"] is False, "current use must be rejected")
+    _require(effect["historical_bytes_remain_verifiable"] is True, "history was disabled")
+    _require(effect["in_place_upgrade_allowed"] is False, "in-place upgrade was enabled")
+    _require(
+        effect["successor_candidate_formally_admitted"] is False,
+        "draft successor was admitted",
+    )
+    return record
 
 
 def _require_sha256(value: Any, label: str) -> str:
@@ -703,26 +919,71 @@ def validate_lock_object(lock: Mapping[str, Any]) -> None:
     _require(admission["blockers"] == EXPECTED_BLOCKERS, "draft blockers differ")
 
 
-def validate_lock_bytes(raw: bytes, *, pyproject_raw: bytes) -> Mapping[str, Any]:
-    """Validate the exact frozen draft and its current project-dependency source."""
-
+def _validate_exact_lock_bytes(raw: bytes) -> Mapping[str, Any]:
     _require(sha256_bytes(raw) == EXPECTED_LOCK_SHA256, "lock raw-byte SHA-256 differs")
-    _require(
-        sha256_bytes(pyproject_raw) == EXPECTED_PYPROJECT_SHA256,
-        "pyproject.toml raw-byte SHA-256 differs",
-    )
     lock = _parse_strict_json(raw)
     validate_lock_object(lock)
     return lock
 
 
-def validate_lock_file(lock_path: Path, *, repo: Path) -> Mapping[str, Any]:
-    """Read-only wrapper around :func:`validate_lock_bytes`."""
+def validate_historical_lock_bytes(
+    raw: bytes, *, historical_pyproject_raw: bytes
+) -> Mapping[str, Any]:
+    """Validate v0.1 only against the immutable project bytes it originally bound."""
 
+    lock = _validate_exact_lock_bytes(raw)
+    _require(
+        sha256_bytes(historical_pyproject_raw) == EXPECTED_HISTORICAL_PYPROJECT_SHA256,
+        "historical pyproject.toml raw-byte SHA-256 differs",
+    )
+    return lock
+
+
+def validate_lock_bytes(raw: bytes, *, pyproject_raw: bytes) -> Mapping[str, Any]:
+    """Reject v0.1 for current-project use; use the historical API for archaeology."""
+
+    _validate_exact_lock_bytes(raw)
+    project_digest = sha256_bytes(pyproject_raw)
+    if project_digest == EXPECTED_CURRENT_PYPROJECT_SHA256:
+        raise PinnGpuLockSupersededError
+    if project_digest == EXPECTED_HISTORICAL_PYPROJECT_SHA256:
+        raise PinnGpuLockError(
+            "historical project bytes require validate_historical_lock_bytes explicitly"
+        )
+    raise PinnGpuLockError("current pyproject.toml is not covered by the supersession record")
+
+
+def validate_historical_lock_file(lock_path: Path, *, repo: Path) -> Mapping[str, Any]:
+    """Read-only historical-bytes wrapper with no current-applicability claim."""
+
+    return validate_historical_lock_bytes(
+        lock_path.read_bytes(),
+        historical_pyproject_raw=(repo / HISTORICAL_PYPROJECT_RELATIVE_PATH).read_bytes(),
+    )
+
+
+def validate_current_applicability(lock_path: Path, *, repo: Path) -> Mapping[str, Any]:
+    """Validate all transition evidence, then reject the superseded lock."""
+
+    repo = repo.resolve(strict=True)
+    validate_supersession_bytes((repo / SUPERSESSION_RELATIVE_PATH).read_bytes())
+    successor_raw = (repo / SUCCESSOR_RELATIVE_PATH).read_bytes()
+    _require(len(successor_raw) == EXPECTED_SUCCESSOR_BYTE_COUNT, "successor byte count differs")
+    _require(
+        sha256_bytes(successor_raw) == EXPECTED_SUCCESSOR_SHA256,
+        "successor candidate raw-byte SHA-256 differs",
+    )
+    validate_historical_lock_file(lock_path, repo=repo)
     return validate_lock_bytes(
         lock_path.read_bytes(),
-        pyproject_raw=(repo / "pyproject.toml").read_bytes(),
+        pyproject_raw=(repo / CURRENT_PYPROJECT_RELATIVE_PATH).read_bytes(),
     )
+
+
+def validate_lock_file(lock_path: Path, *, repo: Path) -> Mapping[str, Any]:
+    """Compatibility wrapper whose default meaning is current-project applicability."""
+
+    return validate_current_applicability(lock_path, repo=repo)
 
 
 def _version_tuple(value: str) -> tuple[int, ...]:
@@ -1212,6 +1473,9 @@ def evaluate_observation_pair(
     return {
         "schema_version": "PINN_GPU_PAIR_DIAGNOSTIC-v0.1",
         "lock_status": lock["status"],
+        "current_project_applicable": False,
+        "historical_bytes_only": True,
+        "superseded_reason_codes": list(SUPERSESSION_REASON_CODES),
         "receipt_structurally_equivalent": structurally_equivalent,
         "diagnostic_equivalent": False,
         "classification": (
@@ -1227,15 +1491,21 @@ def evaluate_observation_pair(
         "formal_eligible": False,
         "formal_blockers": [
             *lock["admission"]["blockers"],
+            "HISTORICAL_LOCK_SUPERSEDED_FOR_CURRENT_PROJECT",
             "DRAFT_LOCK_CANNOT_BE_PROMOTED_BY_DIAGNOSTIC_EVIDENCE",
         ],
     }
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Validate the draft PINN GPU runtime lock")
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--lock", type=Path)
+    parser.add_argument(
+        "--historical-bytes-only",
+        action="store_true",
+        help="verify immutable v0.1 bytes without claiming current-project applicability",
+    )
     return parser
 
 
@@ -1244,13 +1514,38 @@ def main(argv: Sequence[str] | None = None) -> int:
     repo = args.repo.resolve()
     lock_path = args.lock.resolve() if args.lock else repo / LOCK_RELATIVE_PATH
     try:
-        lock = validate_lock_file(lock_path, repo=repo)
+        if args.historical_bytes_only:
+            validate_supersession_bytes((repo / SUPERSESSION_RELATIVE_PATH).read_bytes())
+            lock = validate_historical_lock_file(lock_path, repo=repo)
+        else:
+            lock = validate_current_applicability(lock_path, repo=repo)
+    except PinnGpuLockSupersededError as error:
+        print(
+            json.dumps(
+                {
+                    "current_project_applicable": False,
+                    "formal_eligible": False,
+                    "historical_bytes_remain_verifiable": True,
+                    "lock_sha256": EXPECTED_LOCK_SHA256,
+                    "reason_codes": list(error.reason_codes),
+                    "research_execution_authorized": False,
+                    "status": "SUPERSEDED_HISTORICAL_LOCK",
+                    "successor_candidate_formally_admitted": False,
+                    "supersession_sha256": EXPECTED_SUPERSESSION_SHA256,
+                    "validation": "REJECT_CURRENT_SUPERSEDED",
+                },
+                sort_keys=True,
+                separators=(",", ":"),
+            )
+        )
+        return 3
     except (OSError, PinnGpuLockError) as error:
         print(
             json.dumps(
                 {
+                    "current_project_applicable": False,
                     "formal_eligible": False,
-                    "status": "INVALID_DRAFT_LOCK",
+                    "status": "INVALID_OR_UNRECORDED_HISTORICAL_LOCK",
                     "validation": "FAIL",
                     "error_type": type(error).__name__,
                 },
@@ -1263,11 +1558,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(
         json.dumps(
             {
+                "current_project_applicable": False,
                 "formal_eligible": False,
+                "historical_project_sha256": EXPECTED_HISTORICAL_PYPROJECT_SHA256,
                 "lock_sha256": EXPECTED_LOCK_SHA256,
                 "record_count": lock["wheel_closure"]["record_count"],
-                "status": lock["status"],
-                "validation": "PASS_DRAFT_ONLY",
+                "research_execution_authorized": False,
+                "status": "HISTORICAL_BYTES_VERIFIED_SUPERSEDED",
+                "supersession_sha256": EXPECTED_SUPERSESSION_SHA256,
+                "validation": "PASS_HISTORICAL_BYTES_ONLY",
             },
             sort_keys=True,
             separators=(",", ":"),

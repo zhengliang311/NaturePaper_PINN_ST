@@ -1,0 +1,117 @@
+{
+  "analysis_id": "DRAFT_METHOD_PAIR_EXAMPLE_DO_NOT_EXECUTE",
+  "baseline_selection": {
+    "comparator_registry_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "selected_before_any_locked_result": true,
+    "selection_protocol_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "selection_report_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "FROZEN_STRONGEST_BASELINE"
+  },
+  "budget_comparison_mode": "BEST_PRACTICE_METHOD_SPECIFIC_FIXED_WORK",
+  "candidate_v03": {
+    "analysis_plan_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "environment_contract_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "evidence_set_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "execution_order_receipt_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sensitivity_contract_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "cross_method_randomization": {
+    "actual_pre_post_chronology_must_match": true,
+    "algorithm_id": "SHA256_ASCII_METHOD_ORDER-v1",
+    "method_order_randomized_within_environment_cell": true,
+    "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "execution_roster_commitment": {
+    "declared_execution_roster_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "external_immutable_roster_receipt_present": false,
+    "trusted_external_chronology_established": false,
+    "trusted_launcher_execution_issuance_established": false
+  },
+  "failure_policy": {
+    "complete_case_deletion_allowed": false,
+    "failed_execution_policy": "RETAIN_AND_FAIL_CLOSED"
+  },
+  "family_mappings": [
+    {
+      "candidate_v03_family_id": "family_same_host_repeat",
+      "family_id": "method_pair_family_same_host_repeat",
+      "reference_member_index": 0,
+      "strongest_baseline_v03_family_id": "family_same_host_repeat",
+      "target_member_index": 1
+    }
+  ],
+  "method_pair": {
+    "candidate_budget_specification_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "candidate_method_configuration_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "candidate_method_id": "candidate_method",
+    "strongest_baseline_budget_specification_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "strongest_baseline_method_configuration_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "strongest_baseline_method_id": "strongest_baseline_method"
+  },
+  "method_pair_contract_raw_sha256": "6dc3db90a993b7fff16477d8d6f94783259dd4736f75f5a430f78dff181024c3",
+  "metrics": [
+    {
+      "candidate_metric_id": "total_time_loss_s",
+      "direction": "LOWER_IS_BETTER",
+      "environment_equivalence_margin_hex": "0x1.0000000000000p+0",
+      "equivalence_claim_rule": "PREDECLARED_INTERVAL_WITHIN_MARGIN_REQUIRED",
+      "estimand": "network_total_time_loss",
+      "metric_id": "total_time_loss_s",
+      "p_value_nonsignificance_is_equivalence": false,
+      "primary_status": "PRIMARY",
+      "strongest_baseline_metric_id": "total_time_loss_s"
+    }
+  ],
+  "native_adapter_bindings": [
+    {
+      "adapter_contract_sha256": "87db60540f50330646c9edbf4b23dedfcf4a9cc75c4986b8da31f484e99dae6c",
+      "adapter_id": "PINN-OPTIMIZER-CHECKPOINT-PREDICTION-v0.1",
+      "implementation_status": "REQUIRED_NOT_IMPLEMENTED",
+      "workload_kind": "PINN_TRAINING"
+    },
+    {
+      "adapter_id": "SUMO-SIMULATION-STEP-TRAJECTORY-v0.1",
+      "implementation_status": "IMPLEMENTED_DIAGNOSTIC_NOT_INTEGRATED",
+      "standalone_contract_raw_sha256": "a5a6f231122d616507d92169f22ec3453270894d3c2de73ee8a595a10c9dbb49",
+      "standalone_contract_relative_path": "configs/physics/sumo_native_result_adapter_contract_v0.1.json",
+      "workload_kind": "SUMO_TRAFFIC_SIMULATION"
+    }
+  ],
+  "sampling_hierarchy": {
+    "domain_semantic_unit_fingerprint_implemented": false,
+    "parent_clusters": [
+      {
+        "parent_cluster_id": "cluster_1",
+        "sampling_independence_status": "DECLARED_NOT_PROVEN_INDEPENDENT"
+      }
+    ],
+    "raw_byte_identity_establishes_domain_semantic_independence": false,
+    "scientific_independence_established": false,
+    "scientific_units": [
+      {
+        "parent_cluster_id": "cluster_1",
+        "scientific_unit_id": "unit_1",
+        "unit_raw_payload_identity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "seeds": [
+      "seed_1",
+      "seed_2"
+    ],
+    "seeds_counted_as_scientific_replicates": false
+  },
+  "schema_version": "RESULT_SENSITIVITY_METHOD_PAIR_PLAN-v0.4",
+  "scientific_inference_policy": {
+    "formal_result_sensitivity_admission": false,
+    "scientific_inference_supported": false
+  },
+  "source_commit": "0000000000000000000000000000000000000000",
+  "status": "DRAFT_EXAMPLE_DO_NOT_EXECUTE",
+  "strongest_baseline_v03": {
+    "analysis_plan_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "environment_contract_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "evidence_set_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "execution_order_receipt_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sensitivity_contract_raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

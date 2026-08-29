@@ -15,6 +15,8 @@ from scripts.remote import verify_pinn_gpu_runtime_lock_v01 as verifier
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK_PATH = ROOT / "configs/environments/pinn_gpu_runtime_lock_v0.1.json"
+HISTORICAL_PYPROJECT_PATH = ROOT / verifier.HISTORICAL_PYPROJECT_RELATIVE_PATH
+SUPERSESSION_PATH = ROOT / verifier.SUPERSESSION_RELATIVE_PATH
 SCRIPT_PATH = ROOT / "scripts/remote/verify_pinn_gpu_runtime_lock_v01.py"
 
 
@@ -24,7 +26,10 @@ def _sha(label: str) -> str:
 
 def _lock() -> tuple[dict[str, Any], bytes]:
     raw = LOCK_PATH.read_bytes()
-    value = verifier.validate_lock_bytes(raw, pyproject_raw=(ROOT / "pyproject.toml").read_bytes())
+    value = verifier.validate_historical_lock_bytes(
+        raw,
+        historical_pyproject_raw=HISTORICAL_PYPROJECT_PATH.read_bytes(),
+    )
     return dict(value), raw
 
 
@@ -155,9 +160,13 @@ def _observation(role: str, lock: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def test_exact_draft_lock_passes_but_cannot_authorize_formal_execution() -> None:
+def test_exact_historical_draft_passes_only_against_immutable_bound_project_bytes() -> None:
     lock, raw = _lock()
     assert verifier.sha256_bytes(raw) == verifier.EXPECTED_LOCK_SHA256
+    assert (
+        verifier.sha256_bytes(HISTORICAL_PYPROJECT_PATH.read_bytes())
+        == verifier.EXPECTED_HISTORICAL_PYPROJECT_SHA256
+    )
     assert lock["status"] == "DRAFT_NOT_PROVISIONED"
     assert lock["formal_eligible"] is False
     assert lock["research_execution_authorized"] is False
@@ -175,6 +184,7 @@ def test_candidate_wheel_closure_is_complete_unique_and_hash_pinned() -> None:
     assert len({record["filename"] for record in records}) == 34
     assert all(record["filename"].endswith(".whl") for record in records)
     assert all(verifier.SHA256_RE.fullmatch(record["sha256"]) for record in records)
+    assert {"ruamel-yaml", "ruamel-yaml-clib"}.isdisjoint(record["name"] for record in records)
     torch = next(record for record in records if record["name"] == "torch")
     assert torch == {
         "name": "torch",
@@ -209,16 +219,34 @@ def test_draft_semantics_cannot_be_promoted_or_backfilled_in_place(
         verifier.validate_lock_object(candidate)
 
 
-def test_raw_byte_tampering_and_project_dependency_drift_fail_closed() -> None:
+def test_raw_byte_tampering_and_current_project_use_fail_closed() -> None:
     _, raw = _lock()
     changed = raw.replace(b'"HOLD"', b'"PASS"', 1)
     with pytest.raises(verifier.PinnGpuLockError, match="raw-byte SHA-256"):
-        verifier.validate_lock_bytes(
+        verifier.validate_historical_lock_bytes(
             changed,
-            pyproject_raw=(ROOT / "pyproject.toml").read_bytes(),
+            historical_pyproject_raw=HISTORICAL_PYPROJECT_PATH.read_bytes(),
         )
-    with pytest.raises(verifier.PinnGpuLockError, match="pyproject.toml"):
+    with pytest.raises(verifier.PinnGpuLockSupersededError) as captured:
+        verifier.validate_lock_bytes(raw, pyproject_raw=(ROOT / "pyproject.toml").read_bytes())
+    assert list(captured.value.reason_codes) == verifier.SUPERSESSION_REASON_CODES
+    with pytest.raises(verifier.PinnGpuLockError, match="not covered"):
         verifier.validate_lock_bytes(raw, pyproject_raw=b"different project dependencies\n")
+
+
+def test_supersession_record_is_canonical_and_fails_closed_on_tampering() -> None:
+    raw = SUPERSESSION_PATH.read_bytes()
+    record = verifier.validate_supersession_bytes(raw)
+    assert verifier.sha256_bytes(raw) == verifier.EXPECTED_SUPERSESSION_SHA256
+    assert record["supersession_effect"] == {
+        "current_project_applicable": False,
+        "historical_bytes_remain_verifiable": True,
+        "in_place_upgrade_allowed": False,
+        "successor_candidate_formally_admitted": False,
+    }
+    assert record["reason_codes"] == verifier.SUPERSESSION_REASON_CODES
+    with pytest.raises(verifier.PinnGpuLockError, match="supersession raw-byte SHA-256"):
+        verifier.validate_supersession_bytes(raw.replace(b"ACTIVE", b"INACTV", 1))
 
 
 def test_lock_contains_no_private_endpoint_or_concrete_machine_identifier() -> None:
@@ -253,7 +281,7 @@ def test_validator_is_standard_library_read_only_and_has_no_runtime_probe_import
     assert "write_text(" not in source
 
 
-def test_cli_reports_pass_draft_only_without_claiming_formal_eligibility() -> None:
+def test_cli_rejects_superseded_lock_for_current_project_by_default() -> None:
     completed = subprocess.run(
         [sys.executable, str(SCRIPT_PATH), "--repo", str(ROOT)],
         cwd=ROOT,
@@ -263,16 +291,52 @@ def test_cli_reports_pass_draft_only_without_claiming_formal_eligibility() -> No
         timeout=20,
         check=False,
     )
-    assert completed.returncode == 0
+    assert completed.returncode == 3
     result = json.loads(completed.stdout)
     assert result == {
+        "current_project_applicable": False,
         "formal_eligible": False,
+        "historical_bytes_remain_verifiable": True,
         "lock_sha256": verifier.EXPECTED_LOCK_SHA256,
-        "record_count": 34,
-        "status": "DRAFT_NOT_PROVISIONED",
-        "validation": "PASS_DRAFT_ONLY",
+        "reason_codes": verifier.SUPERSESSION_REASON_CODES,
+        "research_execution_authorized": False,
+        "status": "SUPERSEDED_HISTORICAL_LOCK",
+        "successor_candidate_formally_admitted": False,
+        "supersession_sha256": verifier.EXPECTED_SUPERSESSION_SHA256,
+        "validation": "REJECT_CURRENT_SUPERSEDED",
     }
     assert completed.stderr == ""
+
+
+def test_cli_explicit_historical_bytes_only_mode_passes_without_current_claim() -> None:
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT_PATH),
+            "--repo",
+            str(ROOT),
+            "--historical-bytes-only",
+        ],
+        cwd=ROOT,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert completed.stderr == ""
+    assert json.loads(completed.stdout) == {
+        "current_project_applicable": False,
+        "formal_eligible": False,
+        "historical_project_sha256": verifier.EXPECTED_HISTORICAL_PYPROJECT_SHA256,
+        "lock_sha256": verifier.EXPECTED_LOCK_SHA256,
+        "record_count": 34,
+        "research_execution_authorized": False,
+        "status": "HISTORICAL_BYTES_VERIFIED_SUPERSEDED",
+        "supersession_sha256": verifier.EXPECTED_SUPERSESSION_SHA256,
+        "validation": "PASS_HISTORICAL_BYTES_ONLY",
+    }
 
 
 def test_matching_mock_observations_are_only_diagnostic_candidates() -> None:
@@ -288,7 +352,11 @@ def test_matching_mock_observations_are_only_diagnostic_candidates() -> None:
     assert result["diagnostic_reason_codes"] == [
         "TRUSTED_COLLECTOR_RAW_MANIFEST_REPLAY_NOT_IMPLEMENTED"
     ]
+    assert result["current_project_applicable"] is False
+    assert result["historical_bytes_only"] is True
+    assert result["superseded_reason_codes"] == verifier.SUPERSESSION_REASON_CODES
     assert result["formal_eligible"] is False
+    assert "HISTORICAL_LOCK_SUPERSEDED_FOR_CURRENT_PROJECT" in result["formal_blockers"]
     assert "DRAFT_LOCK_CANNOT_BE_PROMOTED_BY_DIAGNOSTIC_EVIDENCE" in result["formal_blockers"]
 
 

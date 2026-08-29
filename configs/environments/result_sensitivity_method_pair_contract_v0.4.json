@@ -1,0 +1,194 @@
+{
+  "admission_policy": {
+    "diagnostic_method_pair_replay_can_pass": true,
+    "formal_engineering_qc_can_pass": false,
+    "formal_result_sensitivity_admission_can_pass": false,
+    "scientific_inference_can_pass": false
+  },
+  "baseline_selection_policy": {
+    "calibration_case_role_crossing_required": true,
+    "calibration_score_records_required": true,
+    "complete_frozen_comparator_registry_required": true,
+    "comparator_registry_binds_configuration_source_dependency_and_artifact_identities": true,
+    "comparator_registry_raw_artifact_replay_required": true,
+    "comparator_reproducible_build_proven": false,
+    "deterministic_metric_direction_and_tie_break_replay_required": true,
+    "equal_calibration_case_weighting_required": true,
+    "locked_result_access_during_selection_allowed": false,
+    "metric_derivation_report_raw_binding_required": true,
+    "native_calibration_metric_derivation_replay_implemented": false,
+    "raw_calibration_output_binding_required": true,
+    "raw_registry_protocol_and_report_required": true,
+    "selected_method_must_equal_strongest_baseline_method": true,
+    "trusted_selection_chronology_implemented": false
+  },
+  "contract_id": "urban-traffic-result-sensitivity-method-pair-v0.4",
+  "environment_effect_policy": {
+    "causal_difference_in_differences_claim_allowed": false,
+    "estimand_name": "PAIRED_METHOD_BY_COMPUTE_ENVIRONMENT_INTERACTION",
+    "higher_is_better_effect": "candidate_minus_baseline",
+    "lower_is_better_effect": "baseline_minus_candidate",
+    "method_by_environment_interaction": "target_environment_effect_minus_reference_environment_effect",
+    "p_value_nonsignificance_is_equivalence": false
+  },
+  "execution_roster_policy": {
+    "declared_execution_roster_byte_commitment_replay_required": true,
+    "external_immutable_execution_roster_implemented": false,
+    "failed_run_omission_prevention_established": false,
+    "trusted_launcher_execution_issuance_implemented": false
+  },
+  "formal_blockers": [
+    "BASELINE_CALIBRATION_NATIVE_METRIC_DERIVATION_UNIMPLEMENTED",
+    "BASELINE_SELECTION_TRUSTED_CHRONOLOGY_UNIMPLEMENTED",
+    "DOMAIN_SEMANTIC_UNIT_FINGERPRINT_UNIMPLEMENTED",
+    "EXTERNAL_IMMUTABLE_EXECUTION_ROSTER_UNIMPLEMENTED",
+    "FAILED_RUN_SCIENTIFIC_ESTIMAND_UNIMPLEMENTED",
+    "FORMAL_METHOD_PAIR_ADMISSION_NOT_IMPLEMENTED",
+    "NATIVE_PINN_RESULT_DERIVATION_ADAPTER_UNIMPLEMENTED",
+    "NATIVE_PINN_WORK_COUNT_ADAPTER_UNIMPLEMENTED",
+    "NATIVE_SUMO_METHOD_PAIR_INTEGRATION_UNIMPLEMENTED",
+    "PARENT_CLUSTER_SAMPLING_INDEPENDENCE_UNPROVEN",
+    "SCIENTIFIC_EFFECT_EQUIVALENCE_INFERENCE_UNIMPLEMENTED",
+    "SCIENTIFIC_INFERENCE_NOT_IMPLEMENTED",
+    "TRUSTED_LAUNCHER_EXECUTION_ISSUANCE_UNIMPLEMENTED"
+  ],
+  "four_run_block_policy": {
+    "environment_members": [
+      "REFERENCE",
+      "TARGET"
+    ],
+    "exact_executions_per_family_cell": 4,
+    "method_roles": [
+      "CANDIDATE",
+      "STRONGEST_BASELINE"
+    ],
+    "one_execution_per_method_by_environment_cell": true
+  },
+  "method_pair_payload_policy": {
+    "all_non_budget_non_method_configuration_payload_bytes_equal": true,
+    "allowed_cross_method_changed_semantic_roles_by_budget_comparison_mode": {
+      "BEST_PRACTICE_METHOD_SPECIFIC_FIXED_WORK": [
+        "BUDGET_SPECIFICATION",
+        "METHOD_CONFIGURATION"
+      ],
+      "EQUALIZED_WORK": [
+        "METHOD_CONFIGURATION"
+      ]
+    },
+    "budget_specification_canonical_schema_required": true,
+    "budget_specification_complete_bytes_constant_across_all_cells_within_role": true,
+    "budget_specification_bytes_may_differ_only_in_best_practice_mode": true,
+    "candidate_and_baseline_method_configuration_must_differ": true,
+    "method_configuration_constant_across_all_cells_within_role": true,
+    "payload_ids_and_roles_must_match": true
+  },
+  "native_adapter_contracts": {
+    "PINN_TRAINING": {
+      "adapter_id": "PINN-OPTIMIZER-CHECKPOINT-PREDICTION-v0.1",
+      "implementation_status": "REQUIRED_NOT_IMPLEMENTED",
+      "required_input_fields": [
+        "checkpoint_selection_protocol_raw_sha256",
+        "evaluation_input_manifest_raw_sha256",
+        "evaluation_target_manifest_raw_sha256",
+        "loss_trace_raw_sha256",
+        "optimizer_step_trace_raw_sha256",
+        "prediction_raw_sha256",
+        "raw_checkpoint_sha256",
+        "semantic_checkpoint_manifest_raw_sha256",
+        "source_output_manifest_raw_sha256"
+      ],
+      "required_output_fields": [
+        "applied_optimizer_update_count",
+        "backward_call_count",
+        "checkpoint_chain_replay_passed",
+        "closure_evaluation_count",
+        "derived_metric_records",
+        "evaluation_prediction_coverage_passed",
+        "loss_component_replay_passed",
+        "metric_derivation_report_raw_sha256",
+        "native_work_count_replay_passed",
+        "prediction_derivation_replay_passed"
+      ]
+    },
+    "SUMO_TRAFFIC_SIMULATION": {
+      "adapter_id": "SUMO-SIMULATION-STEP-TRAJECTORY-v0.1",
+      "implementation_status": "IMPLEMENTED_DIAGNOSTIC_NOT_INTEGRATED",
+      "required_input_fields": [
+        "fcd_trajectory_raw_sha256",
+        "simulation_step_trace_raw_sha256",
+        "source_output_manifest_raw_sha256",
+        "summary_raw_sha256",
+        "tripinfo_raw_sha256",
+        "vehicle_ledger_raw_sha256"
+      ],
+      "required_output_fields": [
+        "derived_metric_records",
+        "expected_simulation_step_count",
+        "fcd_time_grid_replay_passed",
+        "metric_derivation_report_raw_sha256",
+        "native_work_count_replay_passed",
+        "no_argument_simulation_step_count",
+        "summary_trajectory_ledger_crosscheck_passed",
+        "tripinfo_vehicle_universe_replay_passed"
+      ],
+      "standalone_contract_raw_sha256": "a5a6f231122d616507d92169f22ec3453270894d3c2de73ee8a595a10c9dbb49",
+      "standalone_contract_relative_path": "configs/physics/sumo_native_result_adapter_contract_v0.1.json"
+    }
+  },
+  "sampling_hierarchy_policy": {
+    "domain_semantic_unit_fingerprint_implemented": false,
+    "duplicate_raw_unit_payload_identity_across_unit_ids_allowed": false,
+    "parent_cluster_declaration_required": true,
+    "parent_cluster_independence_established": false,
+    "raw_byte_identity_establishes_domain_semantic_independence": false,
+    "raw_unit_payload_identity_excluded_roles": [
+      "BUDGET_SPECIFICATION",
+      "METHOD_CONFIGURATION",
+      "SEED_ASSIGNMENT"
+    ],
+    "seed_counted_as_scientific_replicate": false,
+    "unit_raw_payload_identity_constant_across_seeds": true
+  },
+  "schema_version": "RESULT_SENSITIVITY_METHOD_PAIR_CONTRACT-v0.4",
+  "upstream_v03_policy": {
+    "caller_supplied_v03_report_allowed": false,
+    "environment_verifier_injection_allowed": false,
+    "production_v03_verifier_replay_required_for_each_method": true,
+    "required_upstream_diagnostic_fields": [
+      "diagnostic_design_and_environment_replay_pass",
+      "diagnostic_result_byte_sensitivity_replay_pass",
+      "diagnostic_scientific_input_raw_binding_replay_pass"
+    ],
+    "upstream_formal_admission_required": false
+  },
+  "work_budget_policy": {
+    "allowed_budget_comparison_modes": [
+      "BEST_PRACTICE_METHOD_SPECIFIC_FIXED_WORK",
+      "EQUALIZED_WORK"
+    ],
+    "budget_comparison_mode_declaration_required": true,
+    "best_practice_method_specific_fixed_work": {
+      "candidate_and_baseline_budget_count_or_unit_may_differ": true,
+      "each_method_complete_budget_specification_bytes_constant_across_environments_units_and_seeds": true
+    },
+    "budget_specification_schema": {
+      "exact_keys": [
+        "fixed_work_count",
+        "schema_version",
+        "work_budget_kind",
+        "work_count_unit"
+      ],
+      "schema_version": "METHOD-FIXED-WORK-BUDGET-SPECIFICATION-v0.4",
+      "work_budget_kind": "FIXED_WORK"
+    },
+    "complete_case_deletion_allowed": false,
+    "equalized_work": {
+      "candidate_and_baseline_complete_budget_specification_bytes_equal": true,
+      "interpretation": "INDEPENDENT_RESOURCE_SENSITIVITY_ANALYSIS_NOT_PRIMARY_METHOD_COMPARISON"
+    },
+    "failed_execution_policy": "RETAIN_AND_FAIL_CLOSED",
+    "recommended_primary_mode": "BEST_PRACTICE_METHOD_SPECIFIC_FIXED_WORK",
+    "scientific_work_budget_kind": "FIXED_WORK",
+    "wall_clock_is_optional_telemetry_not_work_budget": true
+  }
+}

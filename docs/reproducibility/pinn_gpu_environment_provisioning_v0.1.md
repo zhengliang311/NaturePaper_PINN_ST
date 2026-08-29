@@ -4,22 +4,35 @@ This document is an internal, non-submission reproducibility record for
 physics-informed learning of urban road traffic dynamics. It is not manuscript
 narrative and does not authorize an experiment.
 
-## Present decision
+## Supersession and current decision
 
-The candidate runtime is technically coherent, but it has not been provisioned
-or observed on either GPU role. Its authority file is
-`configs/environments/pinn_gpu_runtime_lock_v0.1.json`, whose frozen state is:
+This v0.1 runtime is a historical draft, not a current-project candidate. The
+current base dependencies include `ruamel.yaml>=0.18.16,<0.19`; on CPython 3.11
+that closure also requires `ruamel-yaml-clib`. Neither distribution exists in
+the immutable 34-wheel v0.1 closure. The original lock bytes are therefore
+preserved, but current-project applicability is rejected rather than inferred
+from the old `dependency_resolution_complete_for_target=true` field.
+
+The historical authority file is
+`configs/environments/pinn_gpu_runtime_lock_v0.1.json`; its exact original
+project binding is preserved at
+`configs/environments/history/pinn_gpu_runtime_v0.1/pyproject.bound.toml`.
+The canonical transition record is
+`configs/environments/pinn_gpu_runtime_lock_v0.1_supersession_v0.1.json`.
+The frozen historical state remains:
 
 - `status=DRAFT_NOT_PROVISIONED`;
 - `formal_eligible=false`;
 - `research_execution_authorized=false`;
 - `admission.decision=HOLD`.
 
-No remote connection, remote write, package installation, CUDA call, or PINN
-training run was performed to create this draft. A locally resolved Linux wheel
-set is not evidence that either server can load or execute it. The draft must
-remain ineligible even if a later diagnostic observation happens to match it;
-promotion requires a separate, versioned final lock with real receipts.
+The integrated portable v0.2 lock is the current successor candidate, but its
+`DRAFT_BYTES_FROZEN_NOT_STAGED` state is not formal admission and does not
+authorize research. No remote connection, remote write, package installation,
+CUDA call, or PINN training run was performed to create v0.1. A locally
+resolved Linux wheel set is not evidence that either server can load or execute
+it. Historical v0.1 must remain ineligible even if a later diagnostic
+observation happens to match it.
 
 The lock contains no account, credential, private remote address, or concrete
 machine identifier. `GPU1` and `GPU2` are abstract execution roles only.
@@ -36,11 +49,12 @@ SHA-256
 See the [PyTorch 2.6.0 installation record](https://docs.pytorch.org/get-started/previous-versions/)
 and [official CUDA 11.8 wheel index](https://download.pytorch.org/whl/cu118/torch/).
 
-The project does not currently require torchvision or torchaudio, so they are
-not added merely because the official release example shows the three packages
-together. The lock instead closes the project's `pinn` extra and the exact
-transitive dependencies of the selected torch wheel: 34 wheels, no source
-distributions, with filename and SHA-256 for every artifact. The 34-record
+The historical project binding did not require torchvision or torchaudio, so
+they were not added merely because the official release example showed the
+three packages together. The lock closed that historical project's `pinn`
+extra and the exact transitive dependencies of the selected torch wheel: 34
+wheels, no source distributions, with filename and SHA-256 for every artifact.
+It does not close the current base dependency on `ruamel.yaml`. The 34-record
 name/version projection and full wheel-identity projection each have an
 independent digest. This is a candidate resolver closure for the declared
 target, not a host installation receipt. Project source is not installed in
@@ -247,21 +261,33 @@ after looking at the result. It triggers the preregistered cross-machine
 sensitivity analysis and prohibits pooling the two executions as identical
 replicates.
 
-### 8. Promote only through a new final lock
+### 8. Keep history separate from current admission
 
-The current v0.1 bytes are pinned by
-`scripts/remote/verify_pinn_gpu_runtime_lock_v01.py`. That validator is pure and
-read-only. Its pair function consumes already-collected redacted observations;
+The immutable v0.1 bytes are pinned by
+`scripts/remote/verify_pinn_gpu_runtime_lock_v01.py`. Its default mode evaluates
+current-project applicability and deliberately exits non-zero with
+`REJECT_CURRENT_SUPERSEDED`. Historical archaeology must be requested
+explicitly:
+
+```text
+python scripts/remote/verify_pinn_gpu_runtime_lock_v01.py --repo .
+python scripts/remote/verify_pinn_gpu_runtime_lock_v01.py --repo . --historical-bytes-only
+python -m pytest -q tests/workflows/test_pinn_gpu_runtime_lock_v01.py
+```
+
+Only the second command can return `PASS_HISTORICAL_BYTES_ONLY`; that result
+still carries `current_project_applicable=false`, `formal_eligible=false`, and
+`research_execution_authorized=false`. The validator is pure and read-only.
+Its pair function consumes already-collected redacted observations;
 it does not collect, sign or independently attest them. It requires positive
 CUDA Driver API, selected-device binding, pre-launch environment, BLAS,
 thread-pool, same-process PID and compiled-architecture evidence, but always
 reports `diagnostic_equivalent=false` and `formal_eligible=false`. Matching
 untrusted objects establish structural agreement only. A future trusted
 collector and replay of the raw manifests are prerequisites for any diagnostic
-equivalence label. After all receipts exist and are
-independently replayable, create a new versioned final lock that binds their
-hashes, the source commit, interpreter artifact, exact driver and hardware
-class, and canary authority. Do not rewrite this draft from `HOLD` to `PASS`.
+equivalence label. The portable v0.2 successor must independently satisfy its
+staging and admission evidence; it is not promoted by the existence of this
+record. Do not rewrite this historical draft from `HOLD` to `PASS`.
 
 ## How machine differences affect scientific results
 
@@ -289,13 +315,16 @@ produced the preferred result.
 
 ## Current hard blockers
 
-The interpreter artifact, both installed wheel closures, driver and GPU
+The v0.1 closure omits the current `ruamel.yaml` and CPython-specific
+`ruamel-yaml-clib` requirements and is superseded for current-project use. In
+addition, the interpreter artifact, both installed wheel closures, driver and GPU
 records, thread-pool/native-library readbacks, source commit, canary authority,
 provisioning-tool binary, same-host repeats and cross-host canary are all unobserved. In addition, the
 existing strict GPU compute-admission contract has no accepted complete GPU
 lock and does not yet implement full lock-to-runtime semantic binding. This
-v0.1 draft deliberately does not modify or bypass that contract.
+historical v0.1 draft deliberately does not modify or bypass that contract.
 
-Consequently, this work closes the *design* of a reproducible candidate
-environment and its fail-closed checks. It does not claim that either GPU role
-is provisioned, compatible, equivalent, or ready for formal PINN evidence.
+Consequently, v0.1 documents a historically reproducible design and its
+fail-closed checks. It is not the current environment design and does not claim
+that either GPU role is provisioned, compatible, equivalent, or ready for
+formal PINN evidence.

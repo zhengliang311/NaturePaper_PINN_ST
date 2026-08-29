@@ -1,0 +1,363 @@
+{
+  "schema_version": "COMMON_LINUX_SCIENTIFIC_RUNTIME_LOCK-v0.1",
+  "lock_id": "urban-road-traffic-common-linux-cp311-torch260-cu118-sumo125-v0.1",
+  "status": "DRAFT_NOT_PROVISIONED",
+  "formal_eligible": false,
+  "research_execution_authorized": false,
+  "scope": {
+    "domain": "urban_road_traffic_network_simulation_and_pinn",
+    "host_roles": ["GPU2", "GPU1"],
+    "purpose": "integrated_common_userspace_candidate_and_future_receipt_contract_only",
+    "submission_material": false,
+    "remote_connection_or_provisioning_performed": false,
+    "contains_endpoint_account_credential_or_raw_device_identifier": false,
+    "supersedes_or_rewrites_source_locks": false
+  },
+  "source_lock_bindings": {
+    "cpython": {
+      "relative_path": "configs/environments/cpython_31115_linux_artifact_lock_v0.1.json",
+      "byte_count": 17240,
+      "raw_sha256": "edc57dfee16fc2ecc63a7ae66ac789b54484cd73c244d9dd0351006841e1dac7",
+      "schema_version": "CPYTHON_LINUX_ARTIFACT_LOCK-v0.1",
+      "lock_id": "cpython-3.11.15-linux-x86_64-gnu-astral-20260807-v0.1",
+      "required_status": "DRAFT_NOT_PROVISIONED",
+      "selected_archive_sha256": "69dfac9d0f15a0b9281a38486f212cbf76421609228c184dc0d34a0533d57ba6"
+    },
+    "pinn": {
+      "relative_path": "configs/environments/pinn_gpu_runtime_lock_v0.1.json",
+      "byte_count": 18639,
+      "raw_sha256": "b4ebbca055c2413d670b040010617dd5c4cc6853a8ade8ed49ff9955cd822ac2",
+      "schema_version": "PINN_GPU_RUNTIME_LOCK-v0.1",
+      "lock_id": "pinn-gpu-cp311-torch260-cu118-v0.1",
+      "required_status": "DRAFT_NOT_PROVISIONED",
+      "inherited_wheel_record_count": 34,
+      "inherited_wheel_identity_set_sha256": "b45605c83ad97d41c1277b7f7c8e9465977be0252ea403e1f55919c3c4917737",
+      "inherited_distribution_name_version_set_sha256": "9bbaef1087d2ac54dd530af23ff36b93aeed0b42a7f46d96357b5d3c382c88ab"
+    },
+    "sumo": {
+      "relative_path": "configs/environments/t2_sumo_server_runtime_lock_v0.1.yaml",
+      "byte_count": 15089,
+      "raw_sha256": "ec191cc22a50e6af7f28f92406479a908ead0934d7100abd454c4dbcf08a41eb",
+      "schema_version": "T2-SUMO-SERVER-RUNTIME-LOCK-v0.1.1",
+      "document_id": "T2-SUMO-SERVER-RUNTIME-LOCK-2026-08-28",
+      "required_status": "DRAFT_NOT_RUN",
+      "payload_sha256": "dfb09040cfc78642faf34c23e17f232ee773ad7f15b5a6ae9691902f665845b4",
+      "selected_sumo_sha256": "19a464e239897f301436ede0a8a26ce5b84b6445d1fefb416625cf2f7d3adb85",
+      "selected_netconvert_sha256": "a2a34bf584871b2128424130f14aa466b251cd6bd6e7efaeed44cd75e5358fa9",
+      "selected_duarouter_sha256": "6159b1b9cc5333e362ea01b9b3d79c4d6f32a88ac9d4b720f55adffcdaafa7ec"
+    }
+  },
+  "target_platform": {
+    "operating_system": "Linux",
+    "machine_architecture": "x86_64",
+    "minimum_glibc": "2.28",
+    "python_implementation": "CPython",
+    "python_semver_exact": "3.11.15",
+    "python_abi": "cp311",
+    "torch_version_exact": "2.6.0+cu118",
+    "torch_cuda_runtime": "11.8",
+    "sumo_version_exact": "1.25.0",
+    "pandas_major_version_max_exclusive": 3
+  },
+  "host_compatibility_diagnostic": {
+    "evidence_class": "READ_ONLY_NO_TRAFFIC_NO_TRAINING_DIAGNOSTIC_NOT_HOST_ATTESTATION",
+    "gpu2": {
+      "kernel_release": "6.17",
+      "glibc_version": "2.39",
+      "system_python_version": "3.12",
+      "nvidia_driver_version": "535.309.01",
+      "gpu_model": "NVIDIA GeForce RTX 3080 Ti",
+      "meets_selected_lock_glibc_floor": true,
+      "current_disposition": "ONLY_ROLE_PERMITTED_FOR_INITIAL_ISOLATED_DIAGNOSTIC_PROVISIONING"
+    },
+    "gpu1": {
+      "kernel_release": "5.4",
+      "glibc_version": "2.25",
+      "system_python_version": "3.6",
+      "nvidia_driver_version": "525.116.04",
+      "gpu_model": "NVIDIA GeForce RTX 3080 Ti",
+      "meets_selected_lock_glibc_floor": false,
+      "current_disposition": "HOLD_GLIBC_BELOW_PROJECT_REQUIRED_2_28"
+    },
+    "same_gpu_model_does_not_override_platform_or_driver_incompatibility": true,
+    "selected_artifact_two_role_deployment_claim_allowed": false,
+    "gpu1_future_versioned_options": [
+      "NEW_VERSIONED_CPYTHON_3_11_15_LOCK_WITH_OBSERVED_GLIBC_2_25_COMPATIBILITY_AND_PORTABLE_WHEEL_CLOSURE",
+      "SEPARATELY_ATTESTED_CONTAINER_WITH_DRIVER_AND_NAMESPACE_BOUNDARY_REVIEW",
+      "EXCLUDE_GPU1_FROM_THIS_RUNTIME_AND_RETAIN_GPU2_ONLY_DIAGNOSTIC_SCOPE"
+    ]
+  },
+  "future_portable_successor_diagnostic": {
+    "status": "DISCOVERED_NOT_ARTIFACT_LOCKED_NOT_SELECTED_BY_V0_1",
+    "target_platform": "x86_64-manylinux_2_17",
+    "intended_host_scope": ["GPU2", "GPU1"],
+    "resolver_result_distribution_count": 34,
+    "project_constraint_compatible": true,
+    "candidate_projection": {
+      "numpy": "2.0.2",
+      "scipy": "1.13.1",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0",
+      "pydantic": "2.10.6",
+      "pydantic-core": "2.27.2",
+      "PyYAML": "6.0.2",
+      "torch": "2.6.0+cu118",
+      "threadpoolctl": "3.6.0",
+      "filelock": "3.32.4",
+      "typing-inspection": null
+    },
+    "all_exact_wheel_filenames_sizes_and_sha256_frozen": false,
+    "cpython_host_elf_compatibility_receipts_complete": false,
+    "selected_cross_host_runtime_claim_allowed": false,
+    "promotion_inside_v0_1_allowed": false,
+    "required_next_artifact": "SEPARATE_VERSIONED_PORTABLE_COMMON_RUNTIME_LOCK"
+  },
+  "wheel_artifact_additions": {
+    "threadpoolctl": {
+      "role": "runtime_audit_dependency_included_in_installed_closure",
+      "project": "threadpoolctl",
+      "version": "3.6.0",
+      "filename": "threadpoolctl-3.6.0-py3-none-any.whl",
+      "size_bytes": 18638,
+      "sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb",
+      "core_metadata_sha256": "a45df8d07ea1883d772183a501d7d526076aa70dfcfddb276a2cbdc04def5341",
+      "packagetype": "bdist_wheel",
+      "requires_python": ">=3.9",
+      "yanked": false,
+      "license": "BSD-3-Clause",
+      "official_metadata_url": "https://pypi.org/pypi/threadpoolctl/3.6.0/json",
+      "metadata_verified_date": "2026-08-29"
+    },
+    "eclipse_sumo": {
+      "role": "isolated_sumo_target_artifact_not_a_venv_distribution",
+      "project": "eclipse-sumo",
+      "version": "1.25.0",
+      "filename": "eclipse_sumo-1.25.0-py2.py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 105816894,
+      "sha256": "57bee7cd36f9859e20e2143ca67163f7aa4e8fd36f73b078af8a3b443d4845b3",
+      "core_metadata_sha256": "3f40f104b61cf6fadb7361728cad5a294c0e56716aa15a22867524d25248f051",
+      "packagetype": "bdist_wheel",
+      "platform_tag": "manylinux_2_17_x86_64.manylinux2014_x86_64",
+      "yanked": false,
+      "license": "EPL-2.0",
+      "official_metadata_url": "https://pypi.org/pypi/eclipse-sumo/1.25.0/json",
+      "metadata_verified_date": "2026-08-29"
+    }
+  },
+  "scientific_environment_policy": {
+    "base_pip_setuptools_or_wheel_may_satisfy_lock": false,
+    "formal_environment_is_separate_virtual_environment": true,
+    "include_system_site_packages": false,
+    "python_user_site_disabled": true,
+    "project_editable_install_allowed": false,
+    "project_source_mode": "CLEAN_EXACT_COMMIT_SOURCE_TREE_IMPORT",
+    "offline_install_required": true,
+    "dependency_resolution_during_install_allowed": false,
+    "sdists_allowed": false,
+    "bytecode_compilation_allowed": false,
+    "inherited_pinn_wheel_count": 34,
+    "added_runtime_audit_wheel_count": 1,
+    "exact_venv_distribution_count": 35,
+    "sumo_installed_in_separate_target": true,
+    "sumo_counted_in_venv_distribution_count": false,
+    "same_archive_and_wheel_bytes_required_across_roles": true,
+    "same_canonical_absolute_runtime_root_required_across_roles": true
+  },
+  "path_environment_policy": {
+    "pythonpath_separator": ":",
+    "pythonpath_exact_logical_components": [
+      "SUMO_TOOLS_ROOT",
+      "DEPLOYED_REPOSITORY_SRC_ROOT"
+    ],
+    "pythonpath_exact_logical_rendering": "SUMO_TOOLS_ROOT:DEPLOYED_REPOSITORY_SRC_ROOT",
+    "sumo_tools_must_be_first": true,
+    "empty_duplicate_relative_cwd_or_user_site_component_forbidden": true,
+    "canonical_absolute_realpath_and_ordered_digest_required": true,
+    "exact_static_environment": {
+      "PATH": "/usr/bin:/bin",
+      "LD_LIBRARY_PATH": "",
+      "LD_PRELOAD": "",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONSAFEPATH": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_bound_environment": {
+      "CUDA_VISIBLE_DEVICES": "EXACTLY_ONE_PRIVATE_CANONICAL_GPU_UUID_TOKEN",
+      "PYTHONHASHSEED": "REGISTERED_UINT32_DECIMAL_SEED",
+      "SUMO_HOME": "CANONICAL_FROZEN_SUMO_ROOT"
+    },
+    "raw_private_paths_or_device_identifiers_in_repository": false
+  },
+  "installed_closure_contract": {
+    "wheelhouse": {
+      "all_35_venv_wheels_and_sumo_wheel_filename_size_sha256_required": true,
+      "extra_missing_renamed_or_hash_mismatched_artifact_action": "HARD_FAILURE",
+      "wheelhouse_manifest_gpu2_sha256": null,
+      "wheelhouse_manifest_gpu1_sha256": null
+    },
+    "wheel_record_replay": {
+      "all_dist_info_record_entries_replayed": true,
+      "record_path_hash_size_and_installed_bytes_required": true,
+      "unrecorded_installed_file_action": "HARD_FAILURE",
+      "record_replay_gpu2_sha256": null,
+      "record_replay_gpu1_sha256": null
+    },
+    "complete_installed_trees": {
+      "cpython_full_tree_required": true,
+      "venv_full_tree_required": true,
+      "sumo_full_tree_required": true,
+      "sumo_tree_scope": "ALL_REGULAR_FILES_SYMLINK_TARGETS_AND_EXECUTABLE_MODES_INCLUDING_PY_SO_DATA_CONFIG_LICENSE_AND_DIST_INFO",
+      "canonical_record": "TYPE_NUL_RELATIVE_UTF8_PATH_NUL_SIZE_NUL_FILE_SHA256_OR_SYMLINK_TARGET_LF",
+      "python_cache_files_forbidden": true,
+      "tree_receipt_gpu2_sha256": null,
+      "tree_receipt_gpu1_sha256": null
+    },
+    "static_elf_closure": {
+      "all_executables_and_native_extension_or_shared_object_files_required": true,
+      "pt_interp_dt_needed_resolved_realpath_size_and_file_sha256_required": true,
+      "recursive_resolution_required": true,
+      "missing_unparsed_unhashable_or_path_drift_action": "HARD_FAILURE",
+      "elf_receipt_gpu2_sha256": null,
+      "elf_receipt_gpu1_sha256": null
+    },
+    "dynamic_loaded_mapping_closure": {
+      "same_process_proc_self_maps_required": true,
+      "pre_and_post_mapping_sets_required": true,
+      "path_size_and_file_sha256_required": true,
+      "required_categories": [
+        "blas",
+        "cublas",
+        "cuda_driver",
+        "cuda_runtime",
+        "elf_loader",
+        "glibc",
+        "libstdcxx",
+        "openmp",
+        "python",
+        "torch"
+      ],
+      "unknown_added_or_unhashable_mapping_action": "HARD_FAILURE",
+      "loaded_mapping_receipt_gpu2_sha256": null,
+      "loaded_mapping_receipt_gpu1_sha256": null
+    },
+    "import_and_version_readback": {
+      "required_imports": [
+        "cascade_pinn",
+        "numpy",
+        "pandas",
+        "scipy",
+        "sumolib",
+        "threadpoolctl",
+        "torch",
+        "traci"
+      ],
+      "import_origins_inside_expected_frozen_tree_required": true,
+      "sumo_sumo_netconvert_duarouter_exact_version_and_binary_hash_required": true,
+      "torch_cuda_and_pandas_exact_policy_required": true,
+      "readback_receipt_gpu2_sha256": null,
+      "readback_receipt_gpu1_sha256": null
+    }
+  },
+  "gpu_launch_and_numeric_policy": {
+    "visible_device_count": 1,
+    "cuda_visible_devices_token_format": "CANONICAL_UPPERCASE_NVIDIA_GPU_UUID",
+    "ordinal_visibility_token_allowed": false,
+    "scheduler_assignment_visibility_runtime_inventory_joint_binding_required": true,
+    "raw_uuid_or_pci_retained_in_repository": false,
+    "raw_uuid_or_pci_private_receipt_required": true,
+    "selected_device_model_compute_capability_memory_and_vbios_readback_required": true,
+    "cuda_driver_api_allocation_and_synchronization_probe_required": true,
+    "compiled_sm86_support_required": true,
+    "default_dtype": "torch.float64",
+    "automatic_mixed_precision_allowed": false,
+    "tf32_allowed": false,
+    "torch_compile_allowed": false,
+    "deterministic_algorithms_required": true,
+    "deterministic_debug_mode": "error",
+    "cudnn_benchmark": false,
+    "torch_intra_op_threads": 1,
+    "torch_inter_op_threads": 1,
+    "cublas_workspace_config": ":4096:8",
+    "threadpool_reported_threads": 1,
+    "fixed_work_not_wall_clock_stopping_required": true
+  },
+  "zero_traffic_zero_training_probe": {
+    "role_evaluation_order": ["GPU2", "GPU1"],
+    "initial_provisioning_roles_under_this_lock": ["GPU2"],
+    "gpu1_provisioning_under_this_lock_allowed": false,
+    "gpu1_hold_reason": "HOST_GLIBC_2_25_BELOW_PROJECT_REQUIRED_2_28",
+    "same_offline_bundle_reused_byte_for_byte": true,
+    "fresh_versioned_roots_required": true,
+    "reuse_existing_diagnostic_environment_or_sumo_target_allowed": false,
+    "allowed_operations": [
+      "READ_ONLY_PLATFORM_AND_RESOURCE_INVENTORY",
+      "OFFLINE_ISOLATED_PROVISIONING_AFTER_ARTIFACT_HASH_VERIFICATION",
+      "PYTHON_PACKAGE_IMPORT_AND_VERSION_READBACK",
+      "THREADPOOL_AND_LOADED_LIBRARY_READBACK",
+      "CUDA_DRIVER_INITIALIZATION_ALLOCATION_SYNCHRONIZATION",
+      "TORCH_NO_GRAD_FIXED_SMALL_GEMM",
+      "SUMO_NETCONVERT_DUAROUTER_VERSION_READBACK",
+      "TRACI_AND_SUMOLIB_IMPORT_WITHOUT_CONNECTION",
+      "NETCONVERT_FROZEN_TOY_XML_LOCAL_SCHEMA_COMPILE"
+    ],
+    "forbidden_operations": [
+      "SUMO_TRAFFIC_PROCESS_START",
+      "TRACI_CONNECTION_OPEN",
+      "SIMULATION_STEP",
+      "AUTOGRAD_OR_BACKWARD",
+      "OPTIMIZER_STEP",
+      "PINN_TRAINING",
+      "SCIENTIFIC_CHECKPOINT_CREATION",
+      "SCIENTIFIC_RESULT_CLAIM"
+    ],
+    "gpu2_probe_receipt_sha256": null,
+    "gpu1_probe_receipt_sha256": null,
+    "cross_role_userspace_comparison_sha256": null,
+    "status": "NOT_RUN"
+  },
+  "equivalence_and_claim_boundary": {
+    "common_userspace_definition": "EQUAL_LOCKED_CPYTHON_WHEELHOUSE_INSTALLED_TREES_SUMO_PROJECT_SOURCE_PATH_ORDER_NUMERIC_POLICY_AND_USERSPACE_NATIVE_LIBRARY_BYTES",
+    "common_userspace_implies_seven_axis_runtime_equivalence": false,
+    "seven_axis_runtime_equivalence_requires_separate_observed_equality": true,
+    "historically_observed_driver_versions_differ": true,
+    "historically_observed_cpu_microcode_versions_differ": true,
+    "gpu1_gpu2_current_seven_axis_equivalence_status": "NOT_ESTABLISHED_AND_HISTORICALLY_FALSIFIED_FOR_DRIVER_AND_MICROCODE",
+    "pool_as_interchangeable_replicates_allowed": false,
+    "cross_host_use_before_seven_axis_equality": "PREDECLARED_MULTI_AXIS_ROBUSTNESS_ONLY",
+    "same_host_repeatability_required_before_cross_host_scientific_comparison": true,
+    "wall_clock_claim_requires_separate_exclusive_resource_clock_power_thermal_and_load_evidence": true
+  },
+  "future_canary_boundary": {
+    "canary_execution_authorized_by_this_lock": false,
+    "separate_canary_only_authority_required": true,
+    "source_commit_input_seed_optimizer_step_count_and_checkpoint_format_hashes_required": true,
+    "same_host_fresh_process_repeats_per_role": 2,
+    "same_host_prediction_and_checkpoint_bitwise_equality_required": true,
+    "first_role_after_probe_admission": "GPU2",
+    "second_role_after_gpu2_repeatability": "GPU1_ONLY_AFTER_NEW_VERSIONED_COMPATIBLE_RUNTIME_ADMISSION",
+    "cross_host_nonbitwise_action": "NO_POOLING_AND_PREDECLARED_SENSITIVITY_ANALYSIS"
+  },
+  "admission": {
+    "decision": "HOLD",
+    "formal_eligible": false,
+    "research_execution_authorized": false,
+    "fail_closed": true,
+    "future_promotion_requires_new_versioned_lock": true,
+    "in_place_receipt_backfill_or_status_promotion_allowed": false,
+    "blockers": [
+      "THREADPOOLCTL_ADDITION_NOT_IN_SOURCE_PINN_LOCK_REQUIRES_NEW_INTEGRATED_PROVISIONING_RECEIPT",
+      "PORTABLE_CROSS_HOST_SUCCESSOR_EXACT_WHEEL_ARTIFACT_SET_NOT_FROZEN",
+      "OFFLINE_ARTIFACT_BUNDLE_NOT_MATERIALIZED",
+      "GPU2_FULL_INSTALL_RECORD_ELF_AND_LOADED_MAPPING_RECEIPTS_UNOBSERVED",
+      "GPU1_GLIBC_2_25_BELOW_PROJECT_REQUIRED_2_28",
+      "GPU1_FULL_INSTALL_RECORD_ELF_AND_LOADED_MAPPING_RECEIPTS_UNOBSERVED",
+      "GPU2_ZERO_TRAFFIC_ZERO_TRAINING_PROBE_NOT_RUN",
+      "GPU1_PROBE_FORBIDDEN_UNDER_SELECTED_GLIBC_2_28_LOCK",
+      "CROSS_ROLE_COMMON_USERSPACE_COMPARISON_FORBIDDEN_UNTIL_GPU1_NEW_VERSIONED_ADMISSION",
+      "SOURCE_COMMIT_TREE_AND_SEED_BINDING_UNOBSERVED",
+      "TRUSTED_LAUNCHER_AND_SCHEDULER_ALLOCATION_ATTESTATION_UNAVAILABLE",
+      "SEVEN_AXIS_RUNTIME_EQUIVALENCE_NOT_ESTABLISHED",
+      "REMOTE_PROVISIONING_NOT_PERFORMED"
+    ]
+  }
+}

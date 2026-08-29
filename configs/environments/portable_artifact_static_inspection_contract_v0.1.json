@@ -1,0 +1,115 @@
+{
+  "admission": {
+    "formal_eligible": false,
+    "research_execution_authorized": false,
+    "status": "DRAFT_SYNTHETIC_TESTS_ONLY"
+  },
+  "archive_limits": {
+    "maximum_artifact_count": 39,
+    "maximum_artifact_size_bytes": 2147483648,
+    "maximum_archive_member_count": 200000,
+    "maximum_archive_payload_bytes": 12884901888,
+    "maximum_member_size_bytes": 2147483648,
+    "maximum_metadata_member_bytes": 8388608,
+    "maximum_path_utf8_bytes": 4096,
+    "maximum_tar_payload_expansion_ratio": 500,
+    "maximum_zip_central_directory_bytes": 67108864,
+    "maximum_zip_member_expansion_ratio": 1000,
+    "maximum_zip_payload_expansion_ratio": 500
+  },
+  "blockers": [
+    "ARCHIVE_EXTRACTION_NOT_IMPLEMENTED_OR_ALLOWED",
+    "ELF_DYNAMIC_LOADING_AND_DEPENDENCY_RESOLUTION_NOT_PERFORMED",
+    "FORMAL_RUNTIME_ADMISSION_NOT_IMPLEMENTED",
+    "PUBLISHER_AUTHENTICATION_AND_REPRODUCIBLE_BUILD_PROOF_UNAVAILABLE",
+    "REAL_39_ARTIFACT_BUNDLE_NOT_INSPECTED",
+    "TRUSTED_PROCESS_EXECUTION_ATTESTATION_UNAVAILABLE"
+  ],
+  "filesystem_input_policy": {
+    "nofollow_open_required": true,
+    "nonblocking_open_before_fstat_required": true,
+    "parent_directory_descriptor_relative_open_required": true,
+    "stable_fstat_before_after_required": true,
+    "unique_regular_file_required": true
+  },
+  "input_authority": {
+    "artifact_count": 39,
+    "bundle_receipt_external_sha256_required": true,
+    "bundle_verification_report_external_sha256_required": true,
+    "expected_portable_contract_raw_sha256": "5c3b257ed1aa257b886d4f5f2504db67b863dacf336bd68f78f6b62e1b7fde25",
+    "expected_stage_manifest_raw_sha256": "e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462",
+    "portable_contract_relative_path": "configs/environments/common_linux_portable_runtime_lock_v0.2.json",
+    "stage_manifest_schema_version": "LOCKED_ARTIFACT_BUNDLE-v0.1"
+  },
+  "operation_boundary": {
+    "archive_or_wheel_extraction_allowed": false,
+    "artifact_execution_allowed": false,
+    "dynamic_loader_or_ldd_allowed": false,
+    "network_access_allowed": false,
+    "payload_file_materialization_allowed": false,
+    "scientific_package_import_allowed": false,
+    "subprocess_allowed": false,
+    "sumo_traffic_or_traci_allowed": false,
+    "training_or_scientific_inference_allowed": false
+  },
+  "output_policy": {
+    "deterministic_inspection_receipt_schema": "PORTABLE-ARTIFACT-STATIC-INSPECTION-RECEIPT-v0.1",
+    "formal_and_research_flags_must_remain_false": true,
+    "private_operation_receipt_schema": "PORTABLE-ARTIFACT-STATIC-INSPECTION-OPERATION-v0.1",
+    "receipt_files_are_the_only_allowed_writes": true,
+    "receipt_origin_or_execution_absence_attested": false
+  },
+  "schema_version": "PORTABLE-ARTIFACT-STATIC-INSPECTION-CONTRACT-v0.1",
+  "tar_policy": {
+    "allowed_member_types": [
+      "DIRECTORY",
+      "HARDLINK",
+      "REGULAR",
+      "SYMLINK"
+    ],
+    "dangerous_pax_prefixes": [
+      "GNU.sparse",
+      "LIBARCHIVE.xattr",
+      "SCHILY.acl",
+      "SCHILY.dev",
+      "SCHILY.fflags",
+      "SCHILY.filetype",
+      "SCHILY.ino",
+      "SCHILY.nlink",
+      "SCHILY.realsize",
+      "SCHILY.xattr"
+    ],
+    "device_fifo_socket_or_sparse_allowed": false,
+    "duplicate_normalized_paths_allowed": false,
+    "hardlink_target_must_be_in_archive_regular_member": true,
+    "payloads_streamed_without_extractfile": true,
+    "setuid_or_setgid_allowed": false,
+    "symlink_or_hardlink_escape_allowed": false,
+    "trailing_decompressed_nonzero_bytes_allowed": false
+  },
+  "wheel_policy": {
+    "archive_record_self_hash_and_size_may_be_blank": true,
+    "elf_candidates_identified_by_magic_without_loading": true,
+    "metadata_name_and_version_must_match_filename_and_dist_info": true,
+    "record_hash_algorithm": "sha256",
+    "record_must_cover_every_non_directory_member_exactly": true,
+    "unique_dist_info_directory_required": true,
+    "wheel_tags_must_equal_expanded_filename_tags": true
+  },
+  "verification_replay_policy": {
+    "expected_inspector_source_sha256_must_be_pinned_before_exec": true,
+    "independent_parser_implementation_claimed": false,
+    "replay_kind": "SAME_PINNED_INSPECTOR_IMPLEMENTATION"
+  },
+  "zip_policy": {
+    "absolute_parent_backslash_nul_or_duplicate_normalized_path_allowed": false,
+    "central_local_header_name_size_or_method_drift_allowed": false,
+    "device_fifo_socket_allowed": false,
+    "encrypted_members_allowed": false,
+    "payload_crc32_and_sha256_stream_replay_required": true,
+    "raw_deflate_stream_must_end_exactly_at_declared_compressed_size": true,
+    "setuid_or_setgid_allowed": false,
+    "symlink_target_escape_allowed": false,
+    "zip_extract_or_extractall_allowed": false
+  }
+}

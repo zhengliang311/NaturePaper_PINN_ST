@@ -55,6 +55,51 @@ Git object before it can support a current formal run.
 | NumPy / SciPy / Pandas | 2.4.4 / 1.17.1 / 3.0.3 | 2.4.4 / 1.17.1 / 3.0.2 |
 | Observed numerical libraries | SciPy OpenBLAS | cuBLAS, cuBLASLt, and SciPy OpenBLAS |
 
+### Common-runtime preflight addendum
+
+A later public-key-authenticated, read-only preflight inspected only platform
+compatibility and available storage before any common-runtime provisioning. It
+did not open a TraCI connection, call `simulationStep`, initialize a training
+loop, or modify either host. The system-Python rows below are not substitutes
+for the task-specific diagnostic interpreters in the preceding table.
+
+| Field | GPU1 | GPU2 |
+|---|---|---|
+| Kernel | Linux 5.4.0-150, x86_64 | Linux 6.17.0-40, x86_64 |
+| glibc | 2.25 | 2.39 |
+| System Python | CPython 3.6.9, 64 bit | CPython 3.12.3, 64 bit |
+| Free storage under the research account | 398,820,335,616 bytes | 495,619,731,456 bytes |
+| Existing project-isolated SUMO entries | `sumo-1.25-pytarget` | `sumo-1.25`, `sumo-1.25-pytarget` |
+
+This observation changes the deployment decision. The selected standalone
+CPython artifact advertises a glibc 2.17 baseline and is therefore not itself
+the limiting component, but the current PINN wheel closure deliberately sets
+a project minimum of glibc 2.28 and contains scientific wheels tagged for
+manylinux 2.27/2.28. GPU2 can proceed to a new, isolated diagnostic
+provisioning attempt. GPU1 cannot consume that wheel closure and remains
+`HOLD`; it requires a separately versioned manylinux2014/glibc-2.17-compatible
+scientific-wheel closure or a separately attested container boundary. This is
+an exact compatibility failure, not evidence that either host is unsuitable
+for the scientific problem.
+
+A subsequent portable-runtime v0.2 contract now freezes a distinct
+manylinux2014/manylinux-2.17 candidate closure rather than weakening or editing
+the v0.1 closure in place. It contains 36 exact Python distributions, including
+the runtime-required `ruamel.yaml` and `ruamel.yaml.clib` closure, plus the
+locked CPython, uv and Eclipse SUMO artifacts: 39 files and 3,209,354,100 bytes
+in total. Its canonical staging projection has SHA-256
+`e8e5ae119a049d0b6e8112ba278da5472b07cc3efc76c246c3960193cb610462`.
+The contract also binds the current `pyproject.toml`, the `pinn` extra, the
+runtime source that imports `ruamel.yaml`, nine exact root requirements, and a
+full 36-distribution uv 0.12.7 target-resolution projection. That resolution
+was metadata-only: its local resolver executable was version-bound but not
+byte-attested, and no wheel payload or installed dependency edge was observed.
+Both hosts meet only the publisher-level glibc version floor for that new
+candidate. No artifact had yet been staged, unpacked, imported or executed at
+the time of this addendum; installed-tree, ELF, dynamic-library, CUDA and
+cross-host evidence therefore remained `NOT_RUN`, and the hosts still could
+not be pooled as interchangeable replicates.
+
 GPU1 also exposed other Python environments, but they were not admissible: one
 used Python 3.8, below the project's Python requirement, and another Python
 3.11 environment failed during the actual PyTorch import because its CUDA

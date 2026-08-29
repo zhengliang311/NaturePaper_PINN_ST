@@ -1,5 +1,51 @@
 # Changelog
 
+## Portable runtime and native-result evidence hardening - 2026-08-29
+
+- Added a 39-artifact, manylinux-2.17-compatible common Linux candidate for
+  GPU1/GPU2. The exact CPython, uv, PyTorch CUDA 11.8, scientific-wheel and
+  Eclipse SUMO bytes are frozen, while staging, installation, runtime
+  admission and research execution remain explicitly false.
+- Superseded the earlier GPU runtime candidates for current-project use after
+  `ruamel.yaml` moved into the base runtime dependency set. Their original
+  bytes remain verifiable as historical evidence but cannot authorize a
+  current result.
+- Added a no-execution bundle stager and separate tree verifier with exact
+  manifest, network-host, size, timeout, free-space, no-follow, publication
+  and immutable-mode checks. Downloading never implies unpacking or runtime
+  eligibility.
+- Added a Linux-only static archive inspection phase for tar and wheel bytes.
+  It rejects path/link escapes, special and sparse members, unsafe PAX data,
+  ZIP structural drift, hidden raw-DEFLATE suffixes, expansion abuse and
+  incomplete wheel metadata/RECORD coverage without extracting or loading a
+  payload. Real bundle inspection remains not run.
+- Added a diagnostic SUMO native-result adapter that binds a pre-execution run
+  authority, planned traffic demand, extreme-event specification and native
+  outputs; replays exact simulation steps and vehicle lifecycles; derives the
+  all-planned-demand finite-horizon system-time measure; and retains unsafe
+  outcomes while excluding them from primary comparison and method selection.
+- Added paired candidate-versus-strongest-baseline result-sensitivity replay
+  with fully crossed calibration cases, raw selection evidence, source and
+  implementation byte binding, fixed-work budgets and explicit
+  method-by-compute-environment interaction reporting. Native calibration
+  metric derivation, trusted chronology and scientific inference remain
+  blocked.
+- Kept machine identity, numerical-runtime equivalence and resource placement
+  separate. Cross-machine results are robustness evidence rather than pooled
+  scientific replicates, and wall-clock performance remains separate from
+  fixed-work scientific outcomes.
+- Kept structurally valid compute-evidence replay distinct from scientific
+  admission at the process boundary: the v0.4 CLI emits the structural report
+  but exits with status 3 while formal admission remains false; malformed or
+  incomplete evidence exits with status 2.
+- Replayed all 93 local test files in disjoint groups after the final hardening:
+  3,246 tests passed, 15 platform-specific tests were skipped and none failed.
+  The split execution avoided masking results behind the duration of the
+  longest evidence-replay tests; it did not weaken or omit a test file.
+- No SUMO traffic step, TraCI traffic connection, PINN training, remote
+  scientific workload, archive extraction or artifact execution was performed
+  for this milestone.
+
 ## Compute-resource attribution and result-sensitivity closure - 2026-08-29
 
 - Added a seven-axis compute-environment identity model that separates the

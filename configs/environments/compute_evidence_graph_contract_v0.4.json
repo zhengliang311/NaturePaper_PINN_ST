@@ -1,0 +1,124 @@
+{
+  "binding_policy": {
+    "analysis_identity_fields": [
+      "analysis_id",
+      "entry_id",
+      "preregistration_commit",
+      "execution_commit",
+      "canonical_plan_commitment_sha256"
+    ],
+    "caller_status_fields_forbidden": [
+      "blocker_statuses",
+      "formal_admission",
+      "formal_complete"
+    ],
+    "environment_v03_raw_triplet_required": true,
+    "exact_raw_hash_and_byte_length_required": true,
+    "git_preregistration_report_binding_required": true,
+    "immutable_git_object_execution_root_required": true,
+    "process_tree_and_supervisor_binding_required": true,
+    "result_entries_require_raw_bytes": true,
+    "scientific_input_entries_require_raw_bytes": true
+  },
+  "contract_id": "urban-traffic-compute-evidence-graph-v0.4",
+  "factor_axes": [
+    "physical_hardware",
+    "firmware_driver",
+    "os_kernel",
+    "interpreter_runtime",
+    "sumo_traci_runtime",
+    "scientific_libraries",
+    "numerical_policy"
+  ],
+  "formal_policy": {
+    "formal_admission": false,
+    "implementation_status": "STRUCTURAL_BINDING_ONLY_FAIL_CLOSED",
+    "no_blocker_pass_can_be_emitted": true,
+    "reason": "Raw structural replay connects the evidence graph but does not attest execution, consumption, descendants, scheduling, compilation, RNG application, checkpoints, namespaces, dynamic loading, or GPU identifier preimages."
+  },
+  "graph_schema_version": "COMPUTE_EVIDENCE_GRAPH-v0.4",
+  "hard_blockers": [
+    "CHECKPOINT_ARTIFACT_REPLAY_UNIMPLEMENTED",
+    "CONTAINER_NAMESPACE_BOUNDARY_ATTESTATION_UNIMPLEMENTED",
+    "DESCENDANT_PROCESS_OS_CLOSURE_UNIMPLEMENTED",
+    "DYNAMIC_LOADER_WORKLOAD_BOUNDARY_ATTESTATION_UNIMPLEMENTED",
+    "GPU_IDENTIFIER_PREIMAGE_FORMAT_ATTESTATION_UNIMPLEMENTED",
+    "PYTORCH_COMPILE_EXECUTION_BINDING_UNIMPLEMENTED",
+    "RNG_SEED_APPLICATION_ATTESTATION_UNIMPLEMENTED",
+    "SCIENTIFIC_INPUT_CONSUMPTION_BINDING_UNIMPLEMENTED",
+    "TRUSTED_SCHEDULER_ALLOCATION_ATTESTATION_UNIMPLEMENTED",
+    "WORKLOAD_EXECUTION_BINDING_UNIMPLEMENTED"
+  ],
+  "raw_evidence_roles": [
+    "COMPUTE_ENV_POST_V03",
+    "COMPUTE_ENV_PRE_V03",
+    "COMPUTE_WORKLOAD_V03",
+    "EXECUTION_BLOB",
+    "EXECUTION_GIT_TREE",
+    "EXECUTION_ROOT_MANIFEST",
+    "INPUT_ARTIFACT",
+    "PREREGISTRATION_REPORT",
+    "PROCESS_CMDLINE",
+    "PROCESS_ENVIRON",
+    "PROCESS_EXECUTABLE",
+    "PROCESS_TREE_MANIFEST",
+    "RESULT_ARTIFACT",
+    "RESULT_MANIFEST",
+    "SCIENTIFIC_INPUT_MANIFEST",
+    "TRUSTED_SUPERVISOR_RECEIPT",
+    "WORKLOAD_COMMAND_MANIFEST",
+    "WORKLOAD_SPEC"
+  ],
+  "report_schema_version": "COMPUTE_EVIDENCE_GRAPH_REPORT-v0.4",
+  "schema_version": "COMPUTE_EVIDENCE_GRAPH_CONTRACT-v0.4",
+  "status_vocabulary": [
+    "BLOCK",
+    "N_A",
+    "PASS"
+  ],
+  "workload_profiles": {
+    "PINN_SINGLE_GPU_EAGER": {
+      "accelerator_mode": "SINGLE_GPU",
+      "checkpoint_mode": "REQUIRED",
+      "compile_mode": "EAGER_ONLY",
+      "compute_profile": "STRICT_GPU_REF",
+      "not_applicable_blockers": [],
+      "required_input_roles": [
+        "CHECKPOINT_INPUT",
+        "METHOD_CONFIGURATION",
+        "PHYSICS_CONFIGURATION",
+        "ROAD_NETWORK",
+        "SEED_REGISTRY",
+        "TRAINING_DATA"
+      ],
+      "required_result_roles": [
+        "CHECKPOINT_OUTPUT",
+        "METRICS",
+        "MODEL_PREDICTIONS"
+      ]
+    },
+    "SUMO_TRAFFIC_CPU": {
+      "accelerator_mode": "CPU_ONLY",
+      "checkpoint_mode": "NONE",
+      "compile_mode": "NOT_APPLICABLE_NO_TORCH",
+      "compute_profile": "STRICT_CPU_REF",
+      "not_applicable_blockers": [
+        "CHECKPOINT_ARTIFACT_REPLAY_UNIMPLEMENTED",
+        "GPU_IDENTIFIER_PREIMAGE_FORMAT_ATTESTATION_UNIMPLEMENTED",
+        "PYTORCH_COMPILE_EXECUTION_BINDING_UNIMPLEMENTED"
+      ],
+      "required_input_roles": [
+        "EXTREME_EVENT_CONFIGURATION",
+        "METHOD_CONFIGURATION",
+        "ROAD_NETWORK",
+        "SEED_REGISTRY",
+        "SUMO_CONFIGURATION",
+        "TRAFFIC_DEMAND"
+      ],
+      "required_result_roles": [
+        "METRICS",
+        "TRAFFIC_TRAJECTORY"
+      ]
+    }
+  }
+}
