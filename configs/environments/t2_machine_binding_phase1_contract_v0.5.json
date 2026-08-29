@@ -1,0 +1,153 @@
+{
+  "admission_policy": {
+    "alias_preflight_is_machine_identity": false,
+    "authorizes_pinn_training": false,
+    "authorizes_remote_dispatch": false,
+    "authorizes_scientific_inference": false,
+    "authorizes_sumo_execution": false,
+    "authorizes_traci_connection": false,
+    "caller_boolean_or_digest_is_authority": false,
+    "external_trust_established": false,
+    "formal_machine_binding_admission": false,
+    "formal_scientific_run_admission": false,
+    "physical_instance_binding_established": false,
+    "runtime_variant_binding_established": false
+  },
+  "alias_preflight_policy": {
+    "alias_is_a_non_authoritative_deployment_label": true,
+    "arbitrary_callback_or_dispatch_api_allowed": false,
+    "connection_attempt_allowed": false,
+    "credential_or_endpoint_material_allowed_in_deployment_map": false,
+    "duplicate_alias_or_duplicate_physical_record_binding_action": "FAIL_CLOSED_NOT_RUN",
+    "effective_ssh_configuration_is_physical_identity": false,
+    "host_key_hostname_account_port_or_hardware_model_establishes_identity": false,
+    "local_command_or_process_execution_allowed_by_library_api": false,
+    "node_pool_wildcard_login_or_jump_role_allowed": false,
+    "one_alias_maps_to_exactly_one_physical_instance_record_id": true,
+    "one_alias_maps_to_exactly_one_runtime_variant_id": true,
+    "preflight_failure_action": "NOT_RUN_FAIL_CLOSED_NON_AUTHORIZING",
+    "preflight_success_action": "LOCAL_STATIC_PREFLIGHT_ONLY_NON_AUTHORIZING",
+    "remote_command_or_workload_execution_allowed": false
+  },
+  "canonicalization_policy": {
+    "accepted_public_parser_input_exact_type": "bytes",
+    "bom": "FORBIDDEN",
+    "caller_expected_digest_key_status_or_preparsed_mapping_accepted": false,
+    "canonical_reencode_must_equal_input_bytes": true,
+    "carriage_return": "FORBIDDEN",
+    "digest_algorithm": "SHA-256",
+    "duplicate_json_keys": "FORBIDDEN_AT_ANY_DEPTH",
+    "file_or_path_ingestion_by_public_parser": false,
+    "hash_must_complete_before_utf8_decode_or_json_parse": true,
+    "json_floats_exponents_and_non_finite_numbers": "FORBIDDEN",
+    "json_key_order": "LEXICOGRAPHIC_CODE_POINT_ORDER",
+    "json_separators": [
+      ",",
+      ":"
+    ],
+    "json_terminal_lf_count": 1,
+    "non_nfc_text": "FORBIDDEN",
+    "unknown_fields": "REJECTED_BY_SCHEMA_SPECIFIC_CALLER_LAYER",
+    "utf8_decoding": "STRICT",
+    "wire_parser_establishes_authentication_or_authority": false
+  },
+  "contract_id": "t2-urban-road-traffic-machine-binding-phase1-v0.5.0",
+  "current_evidence_state": {
+    "alias_preflight_execution_state": "NOT_RUN",
+    "external_trust_root_state": "UNAVAILABLE_NOT_IMPLEMENTED",
+    "formal_machine_binding_admission": false,
+    "formal_scientific_run_admission": false,
+    "implementation_status": "LOCAL_STATIC_WIRE_AND_ALIAS_PREFLIGHT_IMPLEMENTED_NON_AUTHORIZING",
+    "physical_instance_registry_state": "UNAVAILABLE_NOT_FROZEN",
+    "production_machine_evidence_state": "NOT_COLLECTED",
+    "production_wire_schema_registry_state": "UNAVAILABLE_NOT_FROZEN",
+    "synthetic_validation_state": "PASSED_LOCAL_SYNTHETIC_NONAUTHORIZING"
+  },
+  "domain_scope": {
+    "included": [
+      "URBAN_ROAD_TRAFFIC_COMPUTE_ENVIRONMENT_REPRODUCIBILITY",
+      "URBAN_TRAFFIC_SIGNAL_CONTROL_SIMULATION_REPRODUCIBILITY",
+      "PHYSICS_INFORMED_NEURAL_NETWORK_COMPUTE_REPRODUCIBILITY"
+    ],
+    "network_meaning": "ROAD_TRANSPORTATION_NETWORK_ONLY",
+    "non_submission_reproducibility_archive_only": true,
+    "out_of_scope": [
+      "COMPUTER_NETWORK_SECURITY",
+      "VULNERABILITY_DISCOVERY",
+      "EXPLOITATION",
+      "PENETRATION_TESTING"
+    ]
+  },
+  "phase_1_scope": {
+    "claims_complete_wire_schema_registry": false,
+    "excluded_capabilities": [
+      "EXTERNAL_TRUST_ROOT_LOADING",
+      "ISSUER_OR_SIGNATURE_VERIFICATION",
+      "PHYSICAL_INSTANCE_AUTHENTICATION",
+      "V03_PRE_WORKLOAD_POST_REPLAY",
+      "SCHEDULER_ALLOCATION_VERIFICATION",
+      "LAUNCHER_OR_PROCESS_LIFECYCLE_VERIFICATION",
+      "CORE_REPLAY_REPORT_DERIVATION",
+      "EXTERNAL_RELEASE_PIN_VERIFICATION",
+      "FINAL_MACHINE_BINDING_ENVELOPE_DERIVATION",
+      "SERVER_CONNECTION",
+      "REMOTE_COMMAND_EXECUTION",
+      "SUMO_OR_TRACI_EXECUTION",
+      "PINN_TRAINING",
+      "SCIENTIFIC_RESULT_INFERENCE"
+    ],
+    "implemented_local_capabilities": [
+      "BOUNDED_EXACT_RAW_BYTE_CANONICAL_JSON_PRIMITIVE",
+      "PARSER_BOOTSTRAP_CLOSED_RECORD_STATIC_VALIDATION",
+      "LOCAL_NONCONNECTING_ALIAS_MAP_STATIC_PREFLIGHT",
+      "FIXED_NON_AUTHORIZING_DIAGNOSTIC_REPORT"
+    ],
+    "production_artifact_kind_schema_coverage_count": 0,
+    "specified_local_capabilities": [
+      "BOUNDED_EXACT_RAW_BYTE_CANONICAL_JSON_PRIMITIVE",
+      "PARSER_BOOTSTRAP_CLOSED_RECORD_STATIC_VALIDATION",
+      "LOCAL_NONCONNECTING_ALIAS_MAP_STATIC_PREFLIGHT",
+      "FIXED_NON_AUTHORIZING_DIAGNOSTIC_REPORT"
+    ],
+    "v0_4_required_graph_instance_count": 36,
+    "v0_4_required_production_artifact_kind_count": 25
+  },
+  "report_policy": {
+    "declared_opaque_physical_and_runtime_record_ids_may_be_returned_as_non_authoritative_labels": true,
+    "diagnostic_schema_version": "T2-MACHINE-BINDING-PHASE1-DIAGNOSTIC-v0.5.0",
+    "formal_authority_fields_are_fixed_false": true,
+    "invalid_input_or_missing_map_status": "NOT_RUN_FAIL_CLOSED_NON_AUTHORIZING",
+    "reason_codes_are_unique_and_lexicographically_sorted": true,
+    "required_persistent_reason_codes": [
+      "EXTERNAL_TRUST_ROOT_UNAVAILABLE",
+      "FINAL_MACHINE_BINDING_ENVELOPE_UNAVAILABLE",
+      "FORMAL_SCIENTIFIC_EXECUTION_NOT_AUTHORIZED",
+      "PHYSICAL_INSTANCE_BINDING_UNESTABLISHED",
+      "PRODUCTION_WIRE_SCHEMA_REGISTRY_UNAVAILABLE",
+      "SIGNED_ALLOCATION_LAUNCHER_LIFECYCLE_EVIDENCE_UNAVAILABLE",
+      "V03_TRIPLET_REPLAY_NOT_PERFORMED"
+    ],
+    "structurally_valid_alias_status": "LOCAL_STATIC_PREFLIGHT_STRUCTURALLY_VALID_NON_AUTHORIZING",
+    "structurally_valid_wire_status": "LOCAL_WIRE_PRIMITIVE_STRUCTURALLY_VALID_NON_AUTHORIZING",
+    "queried_alias_or_raw_input_bytes_may_be_echoed": false
+  },
+  "resource_limits": {
+    "maximum_artifact_bytes": 1048576,
+    "maximum_canonical_json_aggregate_nodes_including_object_keys": 100000,
+    "maximum_canonical_json_array_items_per_array": 4096,
+    "maximum_canonical_json_depth": 32,
+    "maximum_canonical_json_integer_absolute_value": 9223372036854775807,
+    "maximum_canonical_json_object_members_per_object": 1024,
+    "maximum_canonical_json_string_or_key_utf8_bytes": 65536,
+    "oversize_action": "FAIL_BEFORE_DECODE_OR_PARSE"
+  },
+  "schema_version": "T2-MACHINE-BINDING-PHASE1-CONTRACT-v0.5.0",
+  "status": "LOCAL_STATIC_WIRE_AND_ALIAS_PREFLIGHT_IMPLEMENTED_NON_AUTHORIZING",
+  "upstream_compatibility": {
+    "compute_environment_v0_3_contract_is_modified_or_promoted": false,
+    "machine_binding_v0_4_contract_is_modified_or_promoted": false,
+    "production_reuse_requires_v0_5_exact_raw_wrapper_and_external_expected_hashes": true,
+    "test_only_signed_journal_may_be_imported_by_production_code": false,
+    "v0_3_pair_self_hash_or_caller_report_is_authentication": false
+  }
+}
