@@ -1,5 +1,51 @@
 # Changelog
 
+## Paired inference and deterministic T2 roster preparation - 2026-08-29
+
+- Added paired, cluster-aware traffic-study inference primitives that assign
+  every registered failure a pre-specified finite score, collapse algorithmic
+  repeats before inference, retain exact failure denominators, and prevent
+  random seeds from inflating the scientific sample size.
+- Retained the post-assignment candidate and comparator score for every
+  execution cell, rederived all method and compute-environment effects from
+  those scores, and stored NumPy evidence in immutable byte-backed arrays so a
+  caller cannot reopen write access after validation. Collapse, interaction
+  and inference boundaries also rebuild fully validated defensive snapshots,
+  closing ordinary Python slot and generated serialization-state mutation
+  paths.
+- Bound every ordered scientific unit, parent traffic-event cluster, city and
+  algorithmic-repeat roster to canonical scientific-design record bytes, so
+  relabelling clusters cannot manufacture independent samples or degrees of
+  freedom.
+- Added explicit candidate-versus-comparator superiority, CR1 diagnostic
+  intervals, Holm adjustment, and compute-environment TOST with unit-level and
+  repeat-level interaction guards. Different machines remain separate
+  environments unless environment-specific reliability, average equivalence,
+  heterogeneity and repeat-stability rules all pass.
+- Bound statistical comparisons to exact scientific-design, method-pair,
+  metric-definition and compute-environment record bytes. Public analysis
+  objects no longer accept caller-supplied identity digests, require exact
+  provenance value-object types, and compare machine records byte-for-byte.
+- Linked the draft statistical contract to the statistical analysis plan and
+  estimand/endpoint registry. Every current `TBD` or `TBD_*` value across that
+  direct authority closure is explicitly enumerated and keeps confirmatory use
+  false.
+- Added a deterministic, non-authorizing T2 v0.5 roster generator covering the
+  12-pair/24-run smoke and 120-pair/240-run frozen campaign. It preserves
+  authority order, EVENT/NO_EVENT pairing, globally unique planned run IDs,
+  exact demand/route inputs, method-source bytes and complete run-ID retention.
+- Added source-provenance preflight around CLI generation: exact clean `HEAD`,
+  bound Git blob bytes, replacement-object suppression, sanitized Git
+  redirection variables, isolated Python imports from the repository, a second
+  pre-write preflight, structural regeneration and exclusive output creation.
+  The pure generator and structural verifier remain non-authorizing and cannot
+  by themselves prove Git history or scientific evidence.
+- Final associated local verification passed 388/388 T2 authority, demand,
+  route, behaviour, event and paired-run tests plus 91/91 evaluation and
+  governance tests. Ruff checks, format checks and `git diff --check` passed.
+- No SUMO traffic step, TraCI connection, PINN training, remote scientific
+  workload or locked-result access was performed for this software milestone.
+
 ## Portable runtime and native-result evidence hardening - 2026-08-29
 
 - Added a 39-artifact, manylinux-2.17-compatible common Linux candidate for

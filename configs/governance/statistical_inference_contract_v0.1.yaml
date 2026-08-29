@@ -1,0 +1,215 @@
+schema_version: "0.1.0"
+document_id: "TRAFFIC-PAIRED-INFERENCE-CONTRACT-v0.1"
+status: "DRAFT_METHOD_IMPLEMENTED_THRESHOLDS_PENDING"
+submission_use: "INTERNAL_REPRODUCIBILITY_RECORD_NOT_MANUSCRIPT_TEXT"
+
+scope:
+  domain: "urban road traffic networks, traffic-signal control, extreme-event resilience, and physics-informed measurement"
+  implementation: "src/cascade_pinn/evaluation/paired_inference.py"
+  documentation: "docs/reproducibility/paired_cluster_inference_v0.1.md"
+  permitted_use: "synthetic dry runs until all claim-specific units, margins, sample sizes, and missingness rules are frozen"
+  establishes_scientific_evidence_by_itself: false
+
+effect_orientation:
+  positive_always_favours_candidate: true
+  lower_is_better_effect: "comparator_score_minus_candidate_score"
+  higher_is_better_effect: "candidate_score_minus_comparator_score"
+  method_by_compute_environment_interaction: "target_environment_effect_minus_reference_environment_effect"
+  compute_environment_interaction_is_real_world_causal_effect: false
+
+pairing:
+  exact_shared_fields:
+    - "scientific unit"
+    - "traffic network and topology"
+    - "demand and extreme-event realization"
+    - "traffic-signal-control information set and decision clock"
+    - "metric definition and derivation"
+    - "algorithmic repeat identifier"
+  candidate_and_comparator_are_paired_within_environment: true
+  reference_and_target_environments_use_identical_scientific_units: true
+  incomplete_registered_pair_deletion_allowed: false
+  primitive_scope:
+    FH1: "paired event-cluster score comparison"
+    FH2: "paired event-interval-cluster score comparison"
+    FH3: "NOT_IMPLEMENTED_UNLESS_PROSPECTIVE_MATCHED_PAIR_RANDOMIZATION_MAKES_PAIR_THE_ANALYSIS_UNIT"
+  exact_identity_bindings:
+    - "exact validated scientific-design record bytes, SHA-256 recomputed by the inference integration"
+    - "exact validated candidate-versus-comparator method-pair record bytes, SHA-256 recomputed by the inference integration"
+    - "exact validated metric-definition record bytes plus direction and failed score, SHA-256 recomputed by the inference integration"
+    - "exact validated compute-environment configuration-record bytes, SHA-256 recomputed by the inference integration"
+  scientific_design_roster_binding:
+    schema_version: "PAIRED-CLUSTER-SCIENTIFIC-DESIGN-v0.1"
+    canonical_utf8_json_required: true
+    exact_fields: ["scientific_unit_ids", "parent_cluster_ids", "city_ids", "repeat_roster"]
+    hierarchy_or_roster_relabelling_after_validation_allowed: false
+    cluster_count_or_degrees_of_freedom_from_unbound_labels_allowed: false
+  caller_supplied_unverified_digest_is_sufficient: false
+  upstream_schema_and_semantic_validation_required_before_identity_binding: true
+
+failed_runs:
+  retain_all_registered_failures: true
+  primary_rule: "replace each failed method score by the same pre-specified worst allowable score on that metric scale"
+  candidate_only_failure_cannot_favour_candidate: true
+  candidate_only_failure_may_tie_at_failed_score_boundary: true
+  comparator_only_failure_cannot_disfavour_candidate: true
+  comparator_only_failure_may_tie_at_failed_score_boundary: true
+  both_failed_contrast_is_zero_and_both_failure_indicators_are_reported: true
+  failed_score_must_be_frozen_before_locked_results: true
+  claim_specific_failed_scores: "TBD_FROM_DEVELOPMENT_RANGE_AND_OPERATIONAL_HARM_CONTRACT"
+  candidate_failure_rate_limit: "TBD_BEFORE_LOCKED_ACCESS"
+  comparator_failure_rate_limit_for_machine_equivalence: "TBD_BEFORE_LOCKED_ACCESS"
+  effect_or_equivalence_test_can_rescue_failure_rate_violation: false
+  failure_rate_limit_role: "FINITE_REGISTERED_ROSTER_HARM_RULE_NOT_POPULATION_RATE_INFERENCE"
+  population_reliability_claim: "REQUIRES_SEPARATE_UNIT_LEVEL_CLUSTER_AWARE_UPPER_BOUND"
+  complete_case_analysis_role: "PROHIBITED_AS_PRIMARY; OPTIONAL_BIASED_SENSITIVITY_ONLY"
+
+sampling_hierarchy:
+  algorithmic_repeat_role: "within-unit stability measurement"
+  random_seed_is_scientific_replication: false
+  repeat_collapse: "arithmetic mean within scientific unit after failure-score assignment"
+  complete_common_repeat_roster_required: true
+  inference_input: "one collapsed effect per scientific unit"
+  scientific_units:
+    FH1: "independently adjudicated extreme-event cluster"
+    FH2: "pre-specified event-interval cluster"
+    FH3: "randomized corridor or area cluster"
+  dependence_levels:
+    within_parent_cluster: "handled by parent-cluster inference when this is the outer independent level"
+    across_city: "city is the outer inference level for population-level cross-city claims"
+  parent_cluster_must_be_nested_in_one_city: true
+  fewer_cities_than_pre_powered_minimum: "report city-specific results; do not infer a city-population effect"
+
+primary_inference:
+  estimator: "unit-weighted mean paired effect"
+  implemented_reference_variance: "CR1 cluster-robust sandwich variance for an intercept-only paired-effect model"
+  implemented_reference_distribution: "Student t with number_of_inference_clusters_minus_one degrees of freedom"
+  confirmatory_finite_cluster_method: "TBD_FROM_CR2_SATTERTHWAITE_RESTRICTED_WILD_CLUSTER_BOOTSTRAP_OR_DESIGN_BASED_RANDOMIZATION"
+  cr1_alone_authorizes_few_cluster_confirmatory_inference: false
+  interval: "two-sided 95 percent"
+  minimum_independent_clusters: "TBD_BY_CLAIM_SPECIFIC_POWER_ANALYSIS"
+  minimum_not_met: "no confirmatory inference; report descriptive unit and cluster summaries"
+  unequal_cluster_sizes: "retain unit-weighted estimand and report cluster-size distribution"
+  sensitivity_methods:
+    - "cluster wild bootstrap or randomization inference when design assumptions permit"
+    - "leave-one-city-out"
+    - "equal-parent-cluster weighting"
+    - "worst-case failed-run scoring"
+  p_value_alone_can_establish_claim: false
+  superiority_rule: "at explicitly registered one-sided alpha 0.025, the lower confidence bound must exceed a non-negative frozen minimum important effect and candidate failure-rate limit must pass"
+
+compute_environment_sensitivity:
+  same_host_repeats_required: true
+  cross_environment_method_pairing_required: true
+  report_candidate_and_comparator_separately_by_environment: true
+  primary_robustness_estimand: "average paired method-by-compute-environment interaction"
+  equivalence_method: "two one-sided tests with a 100*(1-2*alpha) percent cluster-robust interval"
+  equivalence_one_sided_alpha: 0.05
+  equivalence_margin: "TBD_METRIC_SPECIFIC_SMALLEST_SCIENTIFICALLY_RELEVANT_MACHINE_INTERACTION"
+  margin_must_be_frozen_before_results: true
+  candidate_and_comparator_failure_rate_limits_must_pass_in_each_environment: true
+  average_equivalence_alone_establishes_configuration_independence: false
+  heterogeneity_guard:
+    method: "pre-specified upper bound on a pre-specified quantile of absolute unit interactions"
+    quantile: "TBD_BEFORE_LOCKED_ACCESS"
+    maximum_allowed_value: "TBD_BEFORE_LOCKED_ACCESS"
+    report_maximum_absolute_unit_interaction: true
+    report_by_city_and_event_stratum: true
+    decision_invariance_diagnostics_required_where_applicable: true
+  within_unit_repeat_stability_guard:
+    seeds_increase_scientific_sample_size: false
+    retain_repeat_level_environment_interactions: true
+    method: "finite-roster pre-specified upper bound on a pre-specified quantile of absolute repeat-level interactions"
+    quantile: "TBD_BEFORE_LOCKED_ACCESS"
+    maximum_allowed_value: "TBD_BEFORE_LOCKED_ACCESS"
+    report_maximum_absolute_repeat_interaction: true
+    required_for_machine_robustness: true
+  nonsignificant_difference_means_equivalence: false
+  naive_pooling_across_environments_allowed: false
+  secondary_pooled_model_condition: "pre-specified environment indicator and method-by-environment interaction, after environment-specific reporting"
+  required_environment_covariates:
+    - "physical host identity token"
+    - "CPU model, microcode, allocated CPU set, and thread controls"
+    - "GPU model and UUID when used"
+    - "operating system, kernel, and glibc"
+    - "SUMO, Python, compiler, numerical-library, driver, CUDA, and framework versions"
+    - "floating-point precision and deterministic-algorithm settings"
+    - "resource limits and fixed scientific-work budget"
+
+multiplicity:
+  global_conjunctive_thesis: "intersection-union; every required flagship component must pass"
+  separately_interpretable_flagship_claims: "Holm step-down control across the frozen family"
+  within_claim_secondary_metrics: "supportive unless a separate family and adjustment are frozen"
+  supportive_metric_can_rescue_failed_primary_test: false
+
+unresolved_before_confirmatory_use:
+  - "claim-specific minimum important effects and equivalence/non-inferiority margins"
+  - "claim-specific failed-score values"
+  - "candidate failure-rate limit and comparator failure-rate limit for compute-environment equivalence"
+  - "independent-cluster counts and power or precision assumptions"
+  - "unit-level absolute compute-environment interaction quantile and maximum allowable value"
+  - "repeat-level absolute compute-environment interaction quantile and maximum allowable value"
+  - "FH3 assignment design, interference mapping, and randomization estimator"
+  - "truth-missingness, censoring, and MNAR sensitivity parameters"
+  - "city-population target and minimum heterogeneous city count"
+  - "claim-specific finite-cluster method selected after inspecting design structure but before locked outcomes"
+
+confirmatory_readiness:
+  authorized: false
+  any_tbd_value_blocks_authorization: true
+  linked_authority_files:
+    - "configs/governance/statistical_inference_contract_v0.1.yaml"
+    - "configs/governance/statistical_analysis_plan.yaml"
+    - "configs/governance/estimand_registry.yaml"
+  unresolved_tbd_paths:
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::failed_runs.claim_specific_failed_scores"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::failed_runs.candidate_failure_rate_limit"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::failed_runs.comparator_failure_rate_limit_for_machine_equivalence"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::primary_inference.confirmatory_finite_cluster_method"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::primary_inference.minimum_independent_clusters"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::compute_environment_sensitivity.equivalence_margin"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::compute_environment_sensitivity.heterogeneity_guard.quantile"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::compute_environment_sensitivity.heterogeneity_guard.maximum_allowed_value"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::compute_environment_sensitivity.within_unit_repeat_stability_guard.quantile"
+    - "configs/governance/statistical_inference_contract_v0.1.yaml::compute_environment_sensitivity.within_unit_repeat_stability_guard.maximum_allowed_value"
+    - "configs/governance/statistical_analysis_plan.yaml::preregistration_uri"
+    - "configs/governance/statistical_analysis_plan.yaml::frozen_at_utc"
+    - "configs/governance/statistical_analysis_plan.yaml::sap_hash_sha256"
+    - "configs/governance/statistical_analysis_plan.yaml::models.claim_specific_models.FH3"
+    - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.state_event_recovery_component_weights.0"
+    - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.component_scales.0"
+    - "configs/governance/statistical_analysis_plan.yaml::joint_inverse_primary_score.active_truth_mask_rule"
+    - "configs/governance/statistical_analysis_plan.yaml::compute_environment_sensitivity.candidate_and_comparator_failure_rate_limits"
+    - "configs/governance/statistical_analysis_plan.yaml::sample_size.assumptions_file"
+    - "configs/governance/statistical_analysis_plan.yaml::sample_size.target_power"
+    - "configs/governance/statistical_analysis_plan.yaml::sample_size.target_precision"
+    - "configs/governance/statistical_analysis_plan.yaml::sample_size.design_effect"
+    - "configs/governance/statistical_analysis_plan.yaml::sample_size.attrition_or_unusable_event_rate"
+    - "configs/governance/statistical_analysis_plan.yaml::sample_size.minimum_events_per_city"
+    - "configs/governance/statistical_analysis_plan.yaml::sample_size.minimum_cities"
+    - "configs/governance/estimand_registry.yaml::registry_hash_sha256"
+    - "configs/governance/estimand_registry.yaml::frozen_at_utc"
+    - "configs/governance/estimand_registry.yaml::estimands.0.horizon"
+    - "configs/governance/estimand_registry.yaml::estimands.0.minimum_important_effect"
+    - "configs/governance/estimand_registry.yaml::estimands.0.intercurrent_event_strategy"
+    - "configs/governance/estimand_registry.yaml::estimands.1.primary_task_selection"
+    - "configs/governance/estimand_registry.yaml::estimands.1.task_definitions.incident_aware_prognosis.event_report_fields_allowed.0"
+    - "configs/governance/estimand_registry.yaml::estimands.2.assignment_unit"
+    - "configs/governance/estimand_registry.yaml::estimands.2.assignment_probability"
+    - "configs/governance/estimand_registry.yaml::estimands.2.treatment_policy"
+    - "configs/governance/estimand_registry.yaml::estimands.2.control_policy"
+    - "configs/governance/estimand_registry.yaml::estimands.2.exposure_mapping_for_network_interference"
+    - "configs/governance/estimand_registry.yaml::estimands.2.minimum_important_effect"
+    - "configs/governance/estimand_registry.yaml::estimands.2.harm_noninferiority_margins"
+    - "configs/governance/estimand_registry.yaml::estimands.2.design"
+    - "configs/governance/estimand_registry.yaml::endpoints.0.definition"
+    - "configs/governance/estimand_registry.yaml::endpoints.0.horizon"
+    - "configs/governance/estimand_registry.yaml::endpoints.1.component_weights"
+    - "configs/governance/estimand_registry.yaml::endpoints.1.reference_truth_protocol"
+    - "configs/governance/estimand_registry.yaml::endpoints.1.unavailable_truth_handling"
+    - "configs/governance/estimand_registry.yaml::endpoints.2.definition"
+    - "configs/governance/estimand_registry.yaml::endpoints.2.measurement_window"
+    - "configs/governance/estimand_registry.yaml::endpoints.2.independent_source"
+    - "configs/governance/estimand_registry.yaml::primary_tests.0.test_or_model"
+    - "configs/governance/estimand_registry.yaml::primary_tests.1.test_or_model"
+    - "configs/governance/estimand_registry.yaml::primary_tests.2.test_or_model"
+    - "configs/governance/estimand_registry.yaml::multiplicity.individual_claim_method"
