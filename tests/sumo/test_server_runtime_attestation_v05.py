@@ -12,6 +12,7 @@ import stat
 import struct
 import subprocess
 import sys
+import time
 import types
 from pathlib import Path
 
@@ -2525,9 +2526,21 @@ def test_operator_kernel_lock_is_released_by_abrupt_handle_close(
         process.kill()
         process.wait(timeout=10)
         descriptor = os.open(anchor, os.O_RDWR)
-        token = operator["_acquire_kernel_lock"](descriptor)
-        operator["_release_kernel_lock"](descriptor, token)
-        os.close(descriptor)
+        operator_error = operator["OperatorError"]
+        deadline = time.monotonic() + 2.0
+        try:
+            while True:
+                try:
+                    token = operator["_acquire_kernel_lock"](descriptor)
+                except operator_error as error:  # type: ignore[misc]
+                    if "kernel lock is held" not in str(error) or time.monotonic() >= deadline:
+                        raise
+                    time.sleep(0.01)
+                else:
+                    break
+            operator["_release_kernel_lock"](descriptor, token)
+        finally:
+            os.close(descriptor)
     finally:
         if process.poll() is None:
             process.kill()

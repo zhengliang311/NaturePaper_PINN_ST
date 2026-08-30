@@ -1,0 +1,77 @@
+{
+  "admission_policy": {
+    "allocation_identity_external_attestation_can_pass": false,
+    "diagnostic_aggregation_fence_replay_can_pass": true,
+    "formal_engineering_qc_can_pass": false,
+    "formal_result_sensitivity_admission_can_pass": false,
+    "scientific_effect_equivalence_can_pass": false,
+    "runtime_import_source_closure_external_attestation_can_pass": false,
+    "scientific_inference_can_pass": false
+  },
+  "aggregation_policy": {
+    "aggregation_disposition": "STRATIFIED_DIAGNOSTIC_ONLY",
+    "allocation_identity_binding_source": "FRESH_PRODUCTION_V03_SUBMITTED_SELF_RECORDED_RAW_REPLAY",
+    "allocation_identity_external_attestation_required_for_formal_use": true,
+    "common_environment_fields": [
+      "environment_id",
+      "factor_axis_identity_sha256",
+      "gpu_visible_set_identity_sha256",
+      "physical_instance_identity_sha256",
+      "runtime_equivalence_identity_sha256",
+      "workload_exposed_firmware_class_identity_sha256",
+      "workload_exposed_resource_class_identity_sha256",
+      "allocation_identity_sha256"
+    ],
+    "cross_environment_effect_rows_emitted": false,
+    "naive_pooling_allowed": false,
+    "paired_method_rows_must_embed_allocation_identity": true,
+    "selector_requires_fresh_raw_evidence_replay": true,
+    "standalone_caller_allocation_projection_allowed": false,
+    "submitted_self_recorded_receipts_establish_external_attestation": false
+  },
+  "contract_id": "urban-traffic-result-sensitivity-method-pair-aggregation-fence-v0.4.1",
+  "formal_blockers": [
+    "AGGREGATION_RESTRICTED_TO_STRATIFIED_DIAGNOSTICS",
+    "ALLOCATION_IDENTITY_EXTERNAL_ATTESTATION_NOT_ESTABLISHED",
+    "FORMAL_METHOD_PAIR_ADMISSION_NOT_IMPLEMENTED",
+    "LEGACY_V04_REPORT_NOT_ACCEPTED_FOR_AGGREGATION",
+    "RUNTIME_IMPORT_SOURCE_CLOSURE_EXTERNAL_ATTESTATION_NOT_ESTABLISHED",
+    "SCIENTIFIC_EFFECT_EQUIVALENCE_INFERENCE_UNIMPLEMENTED",
+    "SCIENTIFIC_INFERENCE_NOT_IMPLEMENTED"
+  ],
+  "schema_version": "RESULT_SENSITIVITY_METHOD_PAIR_AGGREGATION_FENCE_CONTRACT-v0.4.1",
+  "status": "LOCAL_SYNTHETIC_TESTED_NONAUTHORIZING",
+  "upstream_v04": {
+    "contract_raw_sha256": "6dc3db90a993b7fff16477d8d6f94783259dd4736f75f5a430f78dff181024c3",
+    "contract_relative_path": "configs/environments/result_sensitivity_method_pair_contract_v0.4.json",
+    "report_schema_version": "RESULT_SENSITIVITY_METHOD_PAIR_REPORT-v0.4",
+    "replay_source_closure": [
+      {
+        "relative_path": "scripts/remote/collect_compute_environment_v01.py",
+        "sha256": "f4966090a8a7511323f807a7ba8e204655afc72eef43853f9602e18c946bfd84"
+      },
+      {
+        "relative_path": "scripts/remote/collect_compute_environment_v03.py",
+        "sha256": "38f2b1794734bf41524a9b55e49b1beb36e4d754e2f9cef773e3ba1eda001eae"
+      },
+      {
+        "relative_path": "scripts/remote/compute_audit_common.py",
+        "sha256": "7a46317ee1c8a17ee774d4610c936449c20fca3506282c37e76cc20ba1ec47c1"
+      },
+      {
+        "relative_path": "scripts/remote/verify_compute_environment_v03.py",
+        "sha256": "0dbcbbd397d6bf8ce5f972e8d358a3efe04400d34b029020f90bde829b4931dd"
+      },
+      {
+        "relative_path": "scripts/remote/verify_result_sensitivity_method_pair_v04.py",
+        "sha256": "915d3f12271ab1fdb9dfb25ec2998a60858805a57ecfff2368f6900476dd53b5"
+      },
+      {
+        "relative_path": "scripts/remote/verify_result_sensitivity_v03.py",
+        "sha256": "68f95a73f6e69acf088225dcb9a36087daeeda393e8364c783b6d4a6f81dd210"
+      }
+    ],
+    "verifier_relative_path": "scripts/remote/verify_result_sensitivity_method_pair_v04.py",
+    "verifier_source_sha256": "915d3f12271ab1fdb9dfb25ec2998a60858805a57ecfff2368f6900476dd53b5"
+  }
+}

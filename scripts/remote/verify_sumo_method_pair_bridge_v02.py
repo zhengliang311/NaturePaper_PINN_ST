@@ -32,7 +32,7 @@ from cascade_pinn.sumo.native_result_adapter import (
     derive_native_result_receipt,
 )
 from scripts.remote import verify_compute_environment_v03 as compute_v03
-from scripts.remote import verify_result_sensitivity_method_pair_v04 as method_pair_v04
+from scripts.remote import verify_result_sensitivity_method_pair_v041 as method_pair_v041
 from scripts.remote import verify_result_sensitivity_v03 as v03
 from scripts.remote.compute_audit_common import (
     ComputeAuditError,
@@ -86,7 +86,7 @@ _MAPPING_PROXY_TYPE = type(MappingProxyType({}))
 
 # Reuse the already-public strict bundle type.  No report or callback is part of
 # this type, and v0.2 reconstructs every ExecutionEvidence instance below.
-V03RawBundle = method_pair_v04.V03RawBundle
+V03RawBundle = method_pair_v041.V03RawBundle
 
 
 @dataclass(frozen=True, slots=True)
@@ -1451,7 +1451,7 @@ def verify_sumo_method_pair_bridge(
                     "environment_contract_raw_sha256": sha256_bytes(
                         bundles[role].environment_contract_raw
                     ),
-                    "evidence_set_sha256": method_pair_v04.evidence_set_sha256(
+                    "evidence_set_sha256": method_pair_v041.evidence_set_sha256(
                         bundles[role].evidence_by_execution
                     ),
                     "execution_order_receipt_raw_sha256": sha256_bytes(
