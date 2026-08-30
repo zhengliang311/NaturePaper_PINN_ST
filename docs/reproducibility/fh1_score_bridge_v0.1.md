@@ -103,14 +103,18 @@ Endpoint-state and method-status counts are recomputed from the rows and must cl
 their registered denominators. An empty admitted roster remains auditable in a manifest
 but cannot be scored.
 
-## `UNKNOWN` is retained and blocks scoring
+## `UNKNOWN` is retained and blocks primary point scoring
 
 Every admitted endpoint remains in the endpoint denominator. `UNKNOWN` is not missing
 data, is not converted to `NO`, and cannot be removed by a complete-case filter. If even
 one admitted endpoint is `UNKNOWN`, the manifest records that condition and
 `materialize_cluster_brier_diagnostic` rejects the entire score materialization. The
-current bridge does not implement partial identification or bounds for an `UNKNOWN`
-roster.
+score bridge itself does not implement partial identification or bounds for an
+`UNKNOWN` roster. A separate non-authorizing artifact implemented in
+`fh1_unknown_bounds.py` can retain that same complete roster and report sharp
+finite-roster binary-outcome bounds without creating a point estimate or bypassing this
+primary-materializer block; see
+`docs/reproducibility/fh1_unknown_endpoint_bounds_v0.1.md`.
 
 The strict global block is the implemented v0.1 software rule. Its relationship to the
 final analysis plan and project governance rule is not yet externally harmonized and is
@@ -196,8 +200,8 @@ The persistent reason-code roster additionally keeps the following limitations v
   and city mapping;
 - confirmatory freeze of the method pair, failed-score rule, repeat estimand and repeat
   roster;
-- harmonization of the project-wide `UNKNOWN` rule and implementation of partial
-  identification;
+- prospective freeze and harmonization of the project-wide `UNKNOWN` strategy (the
+  separate finite-roster bounds artifact remains non-authorizing);
 - freeze of the cross-city pooling rule; and
 - implementation and authorization of uncertainty inference, research use and
   confirmatory scientific claims.
