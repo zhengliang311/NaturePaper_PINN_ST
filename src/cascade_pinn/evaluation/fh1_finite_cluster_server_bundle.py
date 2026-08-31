@@ -38,6 +38,7 @@ from .fh1_finite_cluster_power_lab import (
     FH1FiniteClusterPowerResultV01,
     FH1FiniteClusterPowerScenarioV01,
     build_fh1_finite_cluster_power_scenario_v01,
+    validate_fh1_finite_cluster_power_result_factory_binding_v01,
     validate_fh1_finite_cluster_power_result_v01,
     validate_fh1_finite_cluster_power_scenario_v01,
 )
@@ -775,18 +776,47 @@ def _validated_projection_payload(
     return payload
 
 
-def build_fh1_finite_cluster_server_semantic_projection_v01(
+def build_fh1_finite_cluster_transport_projection_from_factory_result_v01(
     *,
     scenario: FH1FiniteClusterPowerScenarioV01,
     result: FH1FiniteClusterPowerResultV01,
 ) -> FH1FiniteClusterServerSemanticProjectionV01:
-    """Validate and project one exact scenario/result pair without machine identity."""
+    """Build transport-only bytes from a factory result without a redundant rerun."""
 
     if type(scenario) is not FH1FiniteClusterPowerScenarioV01:
         raise TypeError("scenario must have exact type FH1FiniteClusterPowerScenarioV01")
     if type(result) is not FH1FiniteClusterPowerResultV01:
         raise TypeError("result must have exact type FH1FiniteClusterPowerResultV01")
-    validate_fh1_finite_cluster_power_scenario_v01(scenario)
+    validate_fh1_finite_cluster_power_result_factory_binding_v01(
+        result,
+        scenario=scenario,
+    )
+    payload = _projection_payload_from_validated_inputs(scenario, result)
+    raw = _canonical_bytes(payload)
+    if len(raw) > _MAX_ARTIFACT_BYTES:
+        raise FH1FiniteClusterServerBundleError("semantic projection exceeds byte cap")
+    projection = object.__new__(FH1FiniteClusterServerSemanticProjectionV01)
+    object.__setattr__(projection, "_canonical_bytes", raw)
+    object.__setattr__(projection, "_digest", _sha256(raw))
+    object.__setattr__(projection, "_provenance", _PROJECTION_PROVENANCE)
+    object.__setattr__(projection, "_scenario", None)
+    object.__setattr__(projection, "_result", None)
+    object.__setattr__(projection, "_local_source_replay_verified", False)
+    _validated_projection_payload(projection)
+    return projection
+
+
+def build_fh1_finite_cluster_server_semantic_projection_v01(
+    *,
+    scenario: FH1FiniteClusterPowerScenarioV01,
+    result: FH1FiniteClusterPowerResultV01,
+) -> FH1FiniteClusterServerSemanticProjectionV01:
+    """Fully rerun, validate and project one exact scenario/result pair."""
+
+    if type(scenario) is not FH1FiniteClusterPowerScenarioV01:
+        raise TypeError("scenario must have exact type FH1FiniteClusterPowerScenarioV01")
+    if type(result) is not FH1FiniteClusterPowerResultV01:
+        raise TypeError("result must have exact type FH1FiniteClusterPowerResultV01")
     validate_fh1_finite_cluster_power_result_v01(result, scenario=scenario)
     payload = _projection_payload_from_validated_inputs(scenario, result)
     raw = _canonical_bytes(payload)
@@ -1635,6 +1665,7 @@ __all__ = [
     "SEMANTIC_COMPARISON_SCHEMA_VERSION",
     "SEMANTIC_PROJECTION_SCHEMA_VERSION",
     "binary64_ulp_distance_v01",
+    "build_fh1_finite_cluster_transport_projection_from_factory_result_v01",
     "build_fh1_finite_cluster_server_semantic_projection_v01",
     "compare_fh1_finite_cluster_server_semantic_projections_v01",
     "load_fh1_finite_cluster_server_semantic_projection_v01",

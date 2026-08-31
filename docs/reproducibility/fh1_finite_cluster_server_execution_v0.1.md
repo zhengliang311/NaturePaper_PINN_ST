@@ -57,11 +57,11 @@ make an otherwise inadequate cell pass.
 PCG64 bit-stream identity alone does not guarantee identical downstream beta, binomial or
 other distribution transforms across NumPy versions. NumPy, SciPy, BLAS, libm, CPU and
 operating-system differences therefore define separate environment-specific results.
-The current semantic comparison reports exact equality, paired-finite binary64/ULP and
-absolute differences, absolute-difference overflow, decision flips and failure
-categories. A future verified run-bundle layer will additionally report process timing.
-Neither layer averages p-values, type-I-error diagnostics, power diagnostics or coverage
-across machines.
+The semantic comparison reports exact equality, paired-finite binary64/ULP and absolute
+differences, absolute-difference overflow, decision flips and failure categories. The
+fixed runner and independent replay verifier now bind this projection to machine-specific
+environment and raw-artifact evidence. Neither layer averages p-values, type-I-error
+diagnostics, power diagnostics or coverage across machines.
 
 ## Environment-neutral semantic comparison
 
@@ -100,10 +100,10 @@ Boolean-decision changes are recorded separately.
 A different identity or scenario configuration is hard-incomparable. With identical
 comparability identities, `COMPARABLE_LOCAL_SOURCE_REPLAY_DIAGNOSTIC_ONLY` establishes
 only deterministic consistency of caller-supplied local artifacts. Independent-manifest,
-machine-bound-replay-receipt and scientific-repeatability flags remain permanently false
-in this module. Cross-environment repeatability assessment is unavailable until the
-separate receipt verifier is implemented. No status permits cross-machine Monte Carlo
-pooling, p-value averaging or an increase in scientific sample size.
+machine-bound-replay-receipt and scientific-repeatability flags remain false until the
+fixed independent replay verifier validates the complete source and evidence bundle. No
+status permits cross-machine Monte Carlo pooling, p-value averaging or an increase in
+scientific sample size.
 
 ## Thread, affinity and process boundary
 
@@ -115,6 +115,30 @@ argv, source commit, scenario identity, result identity, stdout, stderr and exit
 Every benchmark or scientific diagnostic starts in a clean process. Failed attempts,
 retries and duplicate-seed copies remain in the audit record and are never silently
 relabelled as new Monte Carlo replicates.
+
+## Fixed runner, exact replay count and completion semantics
+
+The fixed server runner accepts no arbitrary command. For one canonical scenario it
+performs exactly two complete numerical executions: the primary execution and one raw
+scientific-artifact replay. The independent verifier likewise performs exactly two
+complete executions: one replay while validating the transported runner receipt and one
+fresh machine-local execution. In both programs, both executions occur between live PRE
+and POST compute-environment observations. Factory-binding and transport-projection
+validation are deliberately non-numerical and cannot add hidden executions.
+
+The raw replay produces an immutable in-memory evidence object bound to the complete
+seven-file scientific-artifact inventory and the replay-plan digest. Receipt assembly
+reuses only this bound evidence; it cannot replay a different artifact set or silently
+perform another numerical run. A transport projection never claims local source replay.
+
+Runner and verifier publication is two-stage. Payloads are created without a completion
+marker, flushed, closed, read again as exact bytes, replayed against their manifests and
+validated as complete receipts. Live source, input and bytecode-cache conditions are then
+rechecked. Only afterward is the completion marker created exclusively and the bundle
+directory synchronized. Consequently, the marker means that a closed payload was
+verified; it does not mean that a parent process subsequently observed worker exit. A
+parent timeout may therefore leave a valid recoverable evidence bundle and must not
+delete or invalidate its marker.
 
 ## Required clean-process benchmarks
 
@@ -154,6 +178,13 @@ used only for capacity planning, not cross-machine performance-superiority claim
 - scripts/remote/verify_result_sensitivity_v03.py
 - src/cascade_pinn/evaluation/fh1_finite_cluster_server_bundle.py
 - tests/evaluation/test_fh1_finite_cluster_server_bundle.py
+- scripts/remote/fh1_finite_cluster_replay_common_v01.py
+- scripts/remote/run_fh1_finite_cluster_power_v01.py
+- scripts/remote/verify_fh1_finite_cluster_replay_receipt_v01.py
+- tests/workflows/test_fh1_finite_cluster_replay_common_v01.py
+- tests/workflows/test_fh1_finite_cluster_replay_common_security_v01.py
+- tests/workflows/test_run_fh1_finite_cluster_power_v01.py
+- tests/workflows/test_verify_fh1_finite_cluster_replay_receipt_v01.py
 
 The current trusted launcher still uses an earlier environment collector and must not be
 treated as a complete v0.3 chain. SUMO-specific remote operators encode SUMO roles and
@@ -161,18 +192,15 @@ slot semantics and are not generic F-H1 launchers.
 
 ## Tools still required before deployment
 
-1. a canonical-scenario F-H1 power-lab runner that requires manifest scenario/result
-   digests, rejects duplicate-key JSON, uses exclusive result creation and performs
-   immediate clean-process deterministic replay;
-2. a clean-process benchmark wrapper retaining process, cgroup and scheduler memory;
-3. a joint run-bundle verifier for scenario, source, environment PRE/workload/POST,
-   benchmark, logs and result;
-4. a machine-bound replay-receipt verifier that can promote transport-only projections
-   before the implemented no-pooling semantic comparator is used for scientific
-   repeatability assessment;
-5. a fixed-policy double-hop HPC operator with host-key checking and no free-form remote
+1. a clean-process benchmark wrapper retaining process, cgroup and scheduler memory;
+2. a fixed-policy double-hop HPC operator with host-key checking and no free-form remote
    command surface; and
-6. a manifest-bound, no-overwrite, hash-verifying staged result puller.
+3. a manifest-bound, no-overwrite, hash-verifying staged result puller.
+
+The canonical-scenario runner, complete run-bundle validator and machine-bound replay
+receipt verifier are implemented and locally regression-tested. They remain ineligible
+for scientific deployment until their exact source revision is committed, the minimal
+runtime closure is fixed and a Linux clean-process end-to-end canary is retained.
 
 A minimal CPU-only CPython/NumPy/SciPy/BLAS runtime closure should be prepared instead of
 deploying the much larger CUDA/PINN runtime for this statistical workload.

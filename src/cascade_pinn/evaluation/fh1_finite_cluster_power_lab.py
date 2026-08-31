@@ -2856,6 +2856,28 @@ def validate_fh1_finite_cluster_power_scenario_v01(
     return True
 
 
+def validate_fh1_finite_cluster_power_result_factory_binding_v01(
+    result: FH1FiniteClusterPowerResultV01,
+    *,
+    scenario: FH1FiniteClusterPowerScenarioV01,
+) -> bool:
+    """Validate immutable factory provenance and bindings without a numerical rerun."""
+
+    payload = _validated_result_payload(result)
+    if type(scenario) is not FH1FiniteClusterPowerScenarioV01:
+        raise TypeError("scenario must have exact type FH1FiniteClusterPowerScenarioV01")
+    if result._scenario is not scenario:
+        raise FH1FiniteClusterPowerLabError(
+            "F-H1 power result is not bound to the supplied scenario object"
+        )
+    validate_fh1_finite_cluster_power_scenario_v01(scenario)
+    if payload["scenario_sha256"] != scenario.scenario_sha256:
+        raise FH1FiniteClusterPowerLabError(
+            "F-H1 power result differs from the supplied scenario identity"
+        )
+    return True
+
+
 def validate_fh1_finite_cluster_power_result_v01(
     result: FH1FiniteClusterPowerResultV01,
     *,
@@ -2863,13 +2885,10 @@ def validate_fh1_finite_cluster_power_result_v01(
 ) -> bool:
     """Rerun all deterministic streams and compare canonical result bytes."""
 
-    _validated_result_payload(result)
-    if type(scenario) is not FH1FiniteClusterPowerScenarioV01:
-        raise TypeError("scenario must have exact type FH1FiniteClusterPowerScenarioV01")
-    if result._scenario is not scenario:
-        raise FH1FiniteClusterPowerLabError(
-            "F-H1 power result is not bound to the supplied scenario object"
-        )
+    validate_fh1_finite_cluster_power_result_factory_binding_v01(
+        result,
+        scenario=scenario,
+    )
     regenerated = run_fh1_finite_cluster_power_lab_v01(scenario)
     if result._canonical_bytes != regenerated._canonical_bytes:
         raise FH1FiniteClusterPowerLabError("F-H1 power result differs from deterministic replay")
@@ -2894,6 +2913,7 @@ __all__ = [
     "load_fh1_finite_cluster_power_result_v01",
     "load_fh1_finite_cluster_power_scenario_v01",
     "run_fh1_finite_cluster_power_lab_v01",
+    "validate_fh1_finite_cluster_power_result_factory_binding_v01",
     "validate_fh1_finite_cluster_power_result_v01",
     "validate_fh1_finite_cluster_power_scenario_v01",
 ]

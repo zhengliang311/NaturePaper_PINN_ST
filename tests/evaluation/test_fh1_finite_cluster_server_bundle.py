@@ -6,16 +6,19 @@ import math
 
 import pytest
 
+import cascade_pinn.evaluation.fh1_finite_cluster_power_lab as power_lab_module
 from cascade_pinn.evaluation.fh1_finite_cluster_power_lab import (
     FH1FiniteClusterPowerScenarioV01,
     build_fh1_finite_cluster_power_scenario_v01,
     run_fh1_finite_cluster_power_lab_v01,
+    validate_fh1_finite_cluster_power_result_factory_binding_v01,
 )
 from cascade_pinn.evaluation.fh1_finite_cluster_server_bundle import (
     FH1FiniteClusterServerBundleError,
     FH1FiniteClusterServerSemanticProjectionV01,
     binary64_ulp_distance_v01,
     build_fh1_finite_cluster_server_semantic_projection_v01,
+    build_fh1_finite_cluster_transport_projection_from_factory_result_v01,
     compare_fh1_finite_cluster_server_semantic_projections_v01,
     load_fh1_finite_cluster_server_semantic_projection_v01,
     materialize_fh1_finite_cluster_power_scenario_from_server_projection_v01,
@@ -194,6 +197,43 @@ def test_manifest_load_materialize_run_and_reproject_closes_cross_environment_re
     assert transport_comparison.comparison["status"] == "UNVERIFIED_TRANSPORT_ONLY"
     assert transport_comparison.comparison["exact_semantic_equality"] is None
     assert transport_comparison.comparison["exact_transport_byte_equality"] is True
+
+
+def test_factory_binding_and_transport_projection_do_not_rerun_power_lab(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    scenario = _scenario(monte_carlo_replicates=1)
+    result = run_fh1_finite_cluster_power_lab_v01(scenario)
+    broad = build_fh1_finite_cluster_server_semantic_projection_v01(
+        scenario=scenario,
+        result=result,
+    )
+    calls: list[FH1FiniteClusterPowerScenarioV01] = []
+
+    def forbidden_rerun(
+        replay_scenario: FH1FiniteClusterPowerScenarioV01,
+    ) -> object:
+        calls.append(replay_scenario)
+        raise AssertionError("factory binding and transport projection must not rerun")
+
+    monkeypatch.setattr(
+        power_lab_module,
+        "run_fh1_finite_cluster_power_lab_v01",
+        forbidden_rerun,
+    )
+
+    assert validate_fh1_finite_cluster_power_result_factory_binding_v01(
+        result,
+        scenario=scenario,
+    )
+    transport = build_fh1_finite_cluster_transport_projection_from_factory_result_v01(
+        scenario=scenario,
+        result=result,
+    )
+
+    assert calls == []
+    assert transport.local_source_replay_verified is False
+    assert transport.canonical_json_bytes() == broad.canonical_json_bytes()
 
 
 def test_manifest_loader_rejects_wrong_digest_duplicate_keys_and_noncanonical_json() -> None:
