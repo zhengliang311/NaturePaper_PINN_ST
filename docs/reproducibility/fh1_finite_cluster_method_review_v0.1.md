@@ -122,7 +122,7 @@ when outer clusters are independent, fixed effects or prospectively selected cov
 create unequal leverage, and the resulting effective degrees of freedom are not
 degenerate. It is a model-assisted bias correction, not a distribution-free exact test.
 
-#### Why CR2 is approximately CR1 in the current pure-intercept parent-cluster case
+#### Why CR2 is exactly CR1 in the current pure-intercept parent-cluster case
 
 Suppose the analysis has `G` equally weighted rows, exactly one per parent event cluster,
 and the only regressor is an intercept. Under a working-independence CR2 calculation,
@@ -140,7 +140,8 @@ Var_CR2(mean)
   = [G / (G - 1)] * sum_g residual_g^2 / G^2,
 ```
 
-which is the current CR1 variance. Under this balanced working model, the Satterthwaite
+which is exactly the current CR1 variance under the stated special case. Under this
+balanced working model, the Satterthwaite
 degrees of freedom also reduce to `G - 1`. Thus changing the label from CR1 to CR2 does
 not solve small-`G`, skewness, ties, or influential-observation problems for the existing
 one-row-per-parent-cluster pure-intercept analysis.
@@ -177,6 +178,16 @@ The candidate roster for design-blind simulation should include at least:
 The latter has favourable simulation evidence in difficult unbalanced designs, but this
 evidence does not establish that it must be the F-H1 primary method. The choice must be
 validated against the actual F-H1 hierarchy and plausible influence distributions.
+
+For the current F-H1 special case, however, the sole intercept is fixed at the tested
+boundary under the restricted null, leaving no nuisance parameter. In the notation of
+MacKinnon, Nielsen and Webb, the restricted design matrix is empty and its residual-maker
+is the identity. The WCR-S transformed restricted score is therefore exactly the WCR-C
+restricted score for every parent cluster. WCR-C and WCR-S consequently have the same
+bootstrap data-generating process, studentized statistic and p-value here; they are not
+two independent robustness results. They can separate only after a prospectively fixed
+model introduces nuisance covariates, strata, fixed effects or another non-degenerate
+restricted design.
 
 With one collapsed scalar per parent event cluster, a restricted wild-cluster bootstrap
 is effectively applying cluster-level wild weights to restricted residuals. It therefore
@@ -411,38 +422,83 @@ increase genuinely independent cities or parent event clusters, redesign the ana
 or narrow the scientific claim. Selecting the least distorted invalid method is not an
 acceptable alternative.
 
-## Non-authorizing implementation candidate
+## Implemented non-authorizing candidate interface
 
-A future software addition may expose a common finite-cluster candidate interface with:
+`src/cascade_pinn/evaluation/fh1_finite_cluster_inference.py` now provides a typed v0.1
+candidate interface that accepts only the factory-issued v0.2 parent-cluster Brier
+evidence. It does not construct a synthetic repeat dimension and does not use events,
+algorithmic repeats or paired prediction attempts as independent observations.
 
-- exactly one F-H1 score row per parent event cluster;
-- city identifier and explicit inference scope;
-- exact scientific-design and score-record identities;
-- pre-specified alpha, MIE, weights, cluster level, and outcome-blind covariates;
-- CR1/t, CR2/Satterthwaite, WCR-C and WCR-S candidate calculations;
-- exact Rademacher enumeration when feasible and corrected Monte Carlo p-values
-  otherwise;
-- test-inverted confidence sets;
-- cluster leverage, influence, effective-df and bootstrap-resolution diagnostics; and
-- persistent `confirmatory_authorized: false` while any scientific choice is unresolved.
+The implementation records:
 
-CR2 calculations should be cross-validated against the original-method implementation in
-`clubSandwich`. Restricted wild-cluster calculations should be independently checked
-against `boottest` or an official equivalent. Closed-form tests must verify that the pure-
-intercept, one-row-per-parent-cluster CR2 result reduces to the CR1/one-sample calculation
-under working independence.
+- exactly one equal-weight score row per parent event cluster;
+- both the internal positive improvement (`comparator - candidate`) and manuscript
+  difference (`candidate - comparator`) with an explicit arithmetic identity check;
+- CR1/t and its exactly identical pure-intercept working-independence CR2 result;
+- null-imposed, studentized Rademacher WCR-C and the exactly identical WCR-S result;
+- all `2^G` sign patterns when the pre-specified enumeration cap permits, otherwise a
+  PCG64 raw-uint64 least-significant-bit stream and
+  `(1 + exceedances) / (B + 1)` correction;
+- a row-major raw-bit mapping that is invariant to the deterministic, memory-capped
+  bootstrap chunk schedule, plus a hard transformed-element workload cap;
+- inclusive tail counting with a common observed/bootstrap numerical kernel, zero-score
+  multiplicities, degenerate statistics, theoretical support-grid floors that explicitly
+  ignore ties, positive boundary Monte Carlo standard errors, and exact-binomial
+  exceedance-probability intervals;
+- a frozen whole-vector scale-aware 64-machine-epsilon rule that marks an entirely
+  boundary-ambiguous vector non-informative while forbidding row-wise snapping that could
+  alter the weak-mean null, CR1 variance or WCR reference distribution;
+- an observed equal-parent-cluster estimator separated from the unresolved inferential
+  target population, plus a separately labelled sign-test sensitivity result for a
+  different sign-probability estimand;
+- the real aggregate failure counts and candidate reliability threshold without
+  converting a partially failed parent cluster into a fabricated binary failure mask;
+- exact source-evidence, analysis-plan, inference-source and inference-environment
+  digests; and
+- persistent false authority flags, including refusal to use observed outcomes to select
+  the method.
 
-This review does not request or implement that software. It changes no code or
-machine-readable statistical contract.
+The current WCR output intentionally has no confidence bound: test inversion has not yet
+been implemented. Therefore this interface cannot yet satisfy a confirmatory analysis
+that requires a test-inverted one-sided interval. Its exact enumeration computes the
+chosen bootstrap reference distribution exactly; it is not a Fisher randomization test
+and supplies no finite-sample validity guarantee without the required sampling
+assumptions.
+
+The executable gold-standard tests cover hand-computed CR1/CR2 and WCR values, all sign
+patterns, tied zero scores, infinite bootstrap statistics, the `G=5` versus `G=6`
+theoretical support-grid boundary, a tie-heavy data-conditional counterexample, decimal
+and dyadic score-reconstruction boundaries, corrected Monte Carlo p-values and boundary
+standard errors, a one-ULP exact-support regression, chunk-schedule invariance, workload
+refusal, exact evidence replay and explicit-replay rejection of rehashed-result
+tampering.
+
+The accompanying zero-outcome laboratory now separates unconditional pre-UNKNOWN DGP
+calibration from complete-case selection, downgrades outcome-dependent UNKNOWN cells to
+selection stress, detects zero complete-case support separately in each arm, binds PARENT
+versus CITY weighting in calibration and reliability, keeps method-specific conditional
+denominators non-comparable, and marks an empty common-evaluable intersection as not
+applicable. Its numerical confidence is prospectively fixed at 99%; sampled-WCR
+stability uses a Bonferroni family over all requested decisions in both arms, and any
+undefined required Monte Carlo interval or unstable final decision fails numerical
+adequacy. Ungated p-value instability is a hard failure even when the reliability
+criterion already fixes the final workflow decision to no pass. Canonical loaders
+additionally require independently retained manifest digests
+and complete clean-process replay. These controls make the laboratory suitable for a
+prospectively enumerated diagnostic grid; they do not select or validate a confirmatory
+method. Independent comparison with an official WCR implementation, clean-process server
+benchmarks, verified server bundles and prospective independent review remain required.
 
 ## Current disposition
 
 - **CR1/t:** retained as a diagnostic reference; not a few-cluster confirmation method.
-- **CR2/Satterthwaite:** retained as a candidate, especially for prespecified leverage or
-  outer-city clustering; offers no material correction in the current equal-weight,
+- **CR2/Satterthwaite:** retained as a candidate for a future prospectively specified
+  model with non-uniform leverage; it is exactly CR1/t in the current equal-weight,
   pure-intercept, one-row-per-parent-cluster special case.
 - **Restricted wild-cluster bootstrap:** retained as a principal candidate; WCR-C and
-  WCR-S require design-specific null-boundary, coverage, and power simulation.
+  WCR-S are exactly the same procedure in the current fully restricted pure-intercept
+  model, not independent robustness checks. The common result still requires
+  design-specific null-boundary, coverage, and power simulation.
 - **Sign test:** optional sensitivity for a separately stated median/sign estimand.
 - **Wilcoxon/sign-flip:** unavailable without a justified symmetry target.
 - **Permutation or Fisher randomization inference:** unavailable for the observational

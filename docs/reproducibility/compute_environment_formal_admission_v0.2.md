@@ -84,8 +84,10 @@ The existing SUMO server runtime lock has the pinned bytes but its recorded
 status is `DRAFT_NOT_RUN`; it is therefore rejected. Presence at an accepted
 path alone is insufficient. More importantly, accepting the lock document is
 not the same as proving that the loaded Python executable, actual TraCI and
-sumolib import trees, and dynamic dependency closure match its records. That
-semantic projection is not yet implemented, so every receipt records
+sumolib import trees, and dynamic dependency closure match its records. The
+software-runtime semantic binding required by this v0.2 admission mechanism is
+not yet implemented; this is distinct from environment-neutral scientific-
+artifact projection modules. Every receipt therefore records
 `SOFTWARE_RUNTIME_SEMANTIC_BINDING_UNIMPLEMENTED` and remains formally
 ineligible. Likewise, v0.2 has no caller-supplied container digest. A trusted
 runtime container readback is not yet implemented, so it cannot rescue an
