@@ -27,13 +27,13 @@ plan_anchor_validation_report_file_sha256
 corpus_cut_anchor_validation_report_file_sha256
 ```
 
-The implementation has no argument for a caller-supplied reconciliation ID or any
-of the six binding digests. The plan digest is computed from the complete original
-v0.2 plan-manifest file, the cut digest from the complete original corpus-cut
-manifest file, and the index digest from the complete validated canonical JSONL.
-The policy digest is read from the validated original plan bytes. Body digests,
-individual artifact digests, the private v0.1 surrogate plan, and the private shadow
-cut occupy different domains and cannot substitute for these bindings.
+The derivation API has no argument for a caller-supplied reconciliation ID or any of
+the six binding digests. The plan digest is computed from the complete original v0.2
+plan-manifest file, the cut digest from the complete original corpus-cut manifest
+file, and the index digest from the complete validated canonical JSONL. The policy
+digest is read from the validated original plan bytes. Body digests, individual
+artifact digests, the private v0.1 surrogate plan, and the private shadow cut occupy
+different domains and cannot substitute for these mechanically derived bindings.
 
 Both anchor-report fields are present and null in the currently derivable preimage.
 Any non-null report argument fails closed because no policy-specific external-anchor
@@ -118,6 +118,18 @@ read-only view and cannot mutate sealed storage.
   under `tracked_policy=head`.
 - Independent review after the evidence-snapshot correction reported **P0 = 0** and
   **P1 = 0**.
+
+The directed result was reproduced with Python 3.13.12, pytest 9.1.1, and:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m pytest tests/evaluation/test_fh1_cadence_reconciliation_identity_v02.py --basetemp 'C:\tmp\fh1_identity_v02_root_20260902_c' -p no:cacheprovider
+```
+
+The exact cross-layer selection was:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m pytest tests/evaluation/test_fh1_cadence_reconciliation_identity_v02.py tests/evaluation/test_fh1_discovery_poll_corpus_cut_v01.py tests/evaluation/test_fh1_cadence_artifact_index_v02_bridge.py tests/repro/test_fh1_cadence_artifact_index_streaming_v02_bridge.py tests/evaluation/test_fh1_cadence_plan_v02.py tests/evaluation/test_fh1_cadence_plan_v01.py tests/evaluation/test_fh1_cadence_artifact_index_v01.py tests/evaluation/test_fh1_cadence_temporal_relation_v02.py tests/repro/test_fh1_cadence_artifact_index_streaming_v01.py --basetemp 'C:\tmp\fh1_identity_v02_root_20260902_d' -p no:cacheprovider
+```
 
 Directed coverage includes non-empty and empty cuts; exact preimage and ID hashing;
 all six binding-field mutations; canonical framing and schema attacks; absent and
