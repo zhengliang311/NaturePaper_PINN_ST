@@ -102,6 +102,12 @@ codec for `FH1-CADENCE-ARTIFACT-INDEX-v0.1`. It maps every planned slot to its e
 expected-window file and every receipt in the supplied cut-reproducing segment corpus
 to its actual-window and transport-manifest files. It is an artifact-index codec, not
 a complete plan/slot/receipt reconciliation.
+Commit `be03792` adds a path-based streaming resource mode for the same frozen index
+wire format. It replays the exact plan, cut, segment chain, actual-window files, and
+transport manifests; externally sorts the mechanically derived records; and uses
+create-once local publication with streaming readback. The bounded and streaming
+modes are required to emit byte-identical JSONL for the same complete evidence.
+This addition changes neither the artifact-index schema nor its scientific authority.
 These codecs still do not complete the cadence-reconciliation tuple. Unsupported or
 incomplete tuples are rejected without emitting a reconciliation manifest, and
 implementation readiness remains blocked. Receipt and segment versions are never
@@ -130,9 +136,11 @@ That plan-to-cut bridge does not itself replay actual requested-window or transp
 artifacts. The later bounded artifact-index codec composes the public requested-
 window loader and receipt/transport metadata bridge with the complete plan, cut, and
 supplied segment corpus. It now maps the complete supplied metadata-artifact corpus
-to every planned slot and receipt within its explicit in-memory budget. External-
-anchor validation, raw-response and parser-input replay, source-specific semantics,
-the production streaming writer, and slot reconciliation remain unimplemented.
+to every planned slot and receipt within its explicit in-memory budget. The separate
+streaming resource mode now provides the same mapping without retaining the complete
+artifact-index or complete artifact collection in memory. External-anchor validation,
+raw-response and parser-input replay, source-specific semantics, and slot
+reconciliation remain unimplemented.
 Until every remaining layer of the tuple is implemented and audited, reconciliation
 construction fails closed.
 
@@ -141,11 +149,12 @@ cannot encode a history with an earlier HTTP 2xx exchange followed by a terminal
 failed exchange. It is retained only as historical compatibility infrastructure and
 cannot qualify the proposed 511NY prospective pilot. That pilot remains blocked on
 external-anchor validation, complete slot reconciliation, safe collection,
-registered semantic-schema validation, source-specific replay, and a production
-streaming publication path. Its homogeneous v0.2 segment chain, bounded local
+registered semantic-schema validation, source-specific replay, and source-facing
+collector integration. Its homogeneous v0.2 segment chain, bounded local
 corpus-cut/index codec, cadence-plan codec, local plan-to-cut bridge, strict
 requested-window loader, metadata-only receipt/transport bridge, and bounded
-metadata-only in-memory cadence artifact index are now implemented.
+metadata-only in-memory and streaming cadence artifact-index modes are now
+implemented.
 
 The cadence contract additionally requires a canonical receipt-corpus-cut manifest
 that can bind either an exact ordered segment corpus or a genuinely empty corpus at a
@@ -520,17 +529,34 @@ the observed lower bound exceeds the selected budget, the codec raises
 unknown: a streaming replay may still reject the evidence. It must not be reported as
 either structural validity or structural invalidity.
 
-The production streaming writer is **planned and unimplemented**. Its required design
-uses bounded-memory external sorting under the fixed canonical key, bounded sorted
-runs, and a merge that simultaneously enforces uniqueness, completeness, exact
-counts, digest/byte-count replay, and the per-transport plan retry-policy equality.
-Publication must use a uniquely named temporary file in the destination directory,
-flush and synchronize file contents, read back and validate the complete candidate,
-atomically publish without overwriting an existing generation, synchronize the
-directory where supported, and leave no authoritative partial index after failure.
-An in-memory result and a streaming result for the same supplied corpus must be byte-
-identical. No present implementation claim is made for this writer, for external
-sorting, or for production filesystem durability.
+The path-based streaming writer is implemented at commit `be03792`. It validates one
+bounded evidence file at a time, enforces the complete segment-chain and receipt-
+artifact bridges, and externally sorts canonical records under a fixed record-byte
+budget and bounded merge fan-in. Its aggregate receipt and segment-byte limits,
+canonical key order, uniqueness, completeness, exact counts, artifact digests, and
+per-transport plan retry-policy equality reproduce the bounded codec. Empty and
+non-empty corpora are supported, and the same supplied corpus must produce byte-
+identical JSONL in both resource modes.
+
+Publication uses an exclusively created temporary file in the destination directory,
+binary file descriptors, file synchronization, streaming structural readback,
+non-overwriting same-filesystem hard-link publication, directory synchronization
+where supported, removal of the exact temporary identity, and a final link-count-one
+streaming readback. Existing same and different targets both remain publication
+conflicts and are never replaced. Scratch cleanup is restricted to identities
+registered by the invocation and stops if the pinned directory or membership changes.
+
+These controls have a cooperative local-filesystem namespace boundary. Portable
+path-based removal, especially on Windows, cannot guarantee against a separate
+same-account process replacing a checked path immediately before removal. POSIX
+directory-descriptor-relative cleanup and a frozen restart policy for an interrupted
+two-link generation remain future hardening. Windows directory synchronization is
+best effort. The sort budget covers retained canonical index-record bytes, not
+platform-independent process RSS; exact lower-layer replay still retains one complete
+bounded segment JSONL at a time. A resource or durability failure leaves validity
+unknown and is not evidence invalidity. The writer still supplies no external anchor,
+raw-response or parser-input preimage, source-specific semantic validation, slot
+outcome, reconciliation manifest, or scientific qualification.
 
 ## 5. Slot-outcome record
 
