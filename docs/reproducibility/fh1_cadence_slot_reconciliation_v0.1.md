@@ -81,17 +81,20 @@ suspension intervals. Canonical files have explicit byte limits.
 
 The plan pins every evidence schema before collection. A completed cross-segment
 reconciliation accepts only one explicitly registered homogeneous compatibility
-pair. The repository now implements both the historical
+pair. The repository now implements the historical
 `FH1-DISCOVERY-POLL-RECEIPT-v0.1` with
 `FH1-DISCOVERY-POLL-SEGMENT-MANIFEST-v0.2` pair and a pure, non-empty
 `FH1-DISCOVERY-POLL-RECEIPT-v0.2` with
-`FH1-DISCOVERY-POLL-SEGMENT-MANIFEST-v0.3` structural chain. The latter pair alone
-does not complete the cadence-reconciliation tuple. Unsupported or incomplete tuples
-are rejected without emitting a reconciliation manifest, and implementation
-readiness remains blocked. Receipt and segment versions are never inferred from file
-names, and no mixed-version corpus is accepted. The original contract audit remains
-bound to the `79f8ac0` snapshot; this later implementation-status update changes no
-schema, compatibility, reconciliation, or evidence rule audited there.
+`FH1-DISCOVERY-POLL-SEGMENT-MANIFEST-v0.3` structural chain. It also implements a
+bounded local codec for `FH1-DISCOVERY-POLL-CORPUS-CUT-MANIFEST-v0.1` and
+`FH1-CORPUS-CUT-SEGMENT-INDEX-v0.1`, including both non-empty and exact empty-corpus
+forms. These codecs alone do not complete the cadence-reconciliation tuple.
+Unsupported or incomplete tuples are rejected without emitting a reconciliation
+manifest, and implementation readiness remains blocked. Receipt and segment versions
+are never inferred from file names, and no mixed-version corpus is accepted. The
+original contract audit remains bound to the exact `79f8ac0` snapshot; this later
+implementation-status update changes no schema, compatibility, reconciliation, or
+evidence rule audited there.
 
 Compatibility is registered as a complete tuple, not only a receipt/segment pair.
 The historical tuple is `FH1-DISCOVERY-POLL-RECEIPT-v0.1`,
@@ -102,23 +105,34 @@ artifacts required here. The prospective 511NY tuple is
 `FH1-DISCOVERY-POLL-SEGMENT-MANIFEST-v0.3`,
 `FH1-TRANSPORT-PAGE-MANIFEST-v0.1`,
 `FH1-DISCOVERY-POLL-CORPUS-CUT-MANIFEST-v0.1`, and
-`FH1-CORPUS-CUT-SEGMENT-INDEX-v0.1`. Until every member and bridge of that tuple is
-implemented and audited, reconciliation construction fails closed.
+`FH1-CORPUS-CUT-SEGMENT-INDEX-v0.1`. Local structural codecs now exist for those five
+schema members and for the segment-corpus-to-cut/index mapping. The corpus-cut codec,
+however, accepts `plan_id` and the plan-manifest digest as declarations; it does not
+validate exact canonical plan bytes, the plan schema or self-hash, or the plan-to-cut
+identity and compatibility bridge. It also does not replay requested-window or
+transport artifacts. External-anchor validation and slot reconciliation remain
+unimplemented. Until every bridge of the tuple is implemented and audited,
+reconciliation construction fails closed.
 
 The implemented v0.1 receipt/segment pair has a known representational limit: it
 cannot encode a history with an earlier HTTP 2xx exchange followed by a terminal
 failed exchange. It is retained only as historical compatibility infrastructure and
 cannot qualify the proposed 511NY prospective pilot. That pilot remains blocked on a
-corpus-cut and anchor artifacts in this contract, the remaining tuple bridges, and
-source-specific replay; its homogeneous v0.2 segment chain is now implemented.
+canonical plan-bytes/identity/schema bridge, requested-window and transport replay,
+external-anchor validation, complete slot reconciliation, safe collection, and
+source-specific replay; its homogeneous v0.2 segment chain and bounded local
+corpus-cut/index codec are now implemented.
 
 The cadence contract additionally requires a canonical receipt-corpus-cut manifest
 that can bind either an exact ordered segment corpus or a genuinely empty corpus at a
-declared cut time. That artifact and its external-anchor validator are prospective
-at this revision; the implemented v0.3 non-empty segment chain is therefore not yet
-part of a complete qualifying cadence-reconciliation tuple. A segment tail alone
-cannot represent the all-zero-receipt case or prove how long the collector remained
-under observation.
+declared cut time. The implemented v0.1 codec now provides that local representation:
+its empty form has exact empty index bytes, zero counts, and null endpoints, and its
+non-empty form mechanically reproduces the complete supplied v0.3 segment corpus.
+Its plan identity remains declarative, and its external-anchor validator is still
+prospective. The local cut therefore cannot prove how long the collector remained
+under observation, exclude a coherently hidden suffix, establish that a request was
+sent, or establish source-response integrity. It is not yet part of a complete
+qualifying cadence-reconciliation tuple.
 
 `expected_max_recorded_attempts_per_slot` is the exact integer `1` in this v0.1
 contract. A later schema may generalize the threshold, but it must also replace the

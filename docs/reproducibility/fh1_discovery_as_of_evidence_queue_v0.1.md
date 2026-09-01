@@ -209,14 +209,46 @@ rollback relative to that tail. An unanchored coherent prefix remains valid, and
 rollback of both the corpus and its only anchor is not detectable.
 
 This implementation supersedes only the earlier status that a homogeneous v0.2
-cross-segment chain did not exist. It does not append or rotate segments, publish or
-recover files, represent an empty receipt corpus, build a corpus cut or external
-anchor, reconcile planned cadence slots, replay source-specific semantics, capture
-real traffic-event data, or establish polling or event-enumeration completeness.
+cross-segment chain did not exist. The chain module itself does not append or rotate
+segments, publish or recover files, represent an empty receipt corpus, build a corpus
+cut or external anchor, reconcile planned cadence slots, replay source-specific
+semantics, capture real traffic-event data, or establish polling or event-enumeration
+completeness. Section 2.7 records the separate later corpus-cut codec.
 Global receipt positions count retained attempts, not cadence slots, road incidents,
 eligible supply losses, traffic cascades, endpoints, or scientific samples. The
 corresponding internal audit is
 `docs/audits/fh1_discovery_poll_segment_chain_v03_structural_pilot_2026-09-01.md`.
+
+### 2.7 Bounded receipt-corpus cut v0.1 status (2026-09-01)
+
+The repository now contains
+`src/cascade_pinn/evaluation/fh1_discovery_poll_corpus_cut_v01.py`, a bounded
+offline codec that maps either an exact ordered v0.2-receipt/v0.3-segment corpus or
+a genuinely empty corpus to one canonical segment index and corpus-cut manifest.
+For a non-empty corpus it replays the complete segment chain, cross-checks fixed
+stream and source identity, derives contiguous index records and global receipt
+extent, binds complete segment-manifest file digests rather than internal body
+self-hashes, and requires the declared cut not to precede the tail receipt's
+ledger-observation time. The empty form has exact empty index bytes, zero counts, and
+null segment and global-position endpoints while retaining explicit identity and
+schema declarations.
+
+This closes only a local byte-level segment-corpus-to-cut mapping. The module does
+not validate canonical cadence-plan bytes: `plan_id` and the plan-manifest digest
+remain caller declarations, and empty-corpus stream/source identity is declarative.
+It pins the transport schema but does not replay requested-window, transport,
+exchange, raw-response, or parser-input artifacts. It implements neither an external
+anchor report nor planned-slot reconciliation. Consequently, the declared cut does
+not prove when it existed, that no later segment or hidden suffix was omitted, that
+a source request was sent, that retained bytes are an authentic and complete source
+response, or that traffic events were enumerated completely.
+
+Before prospective evidence can be considered complete, exact canonical plan bytes
+and their identity/schema bridge, requested-window and transport replay, independent
+external anchoring, deterministic slot reconciliation, crash-safe collection and
+durable retention, and source-specific integrity and completeness checks remain
+required. The corresponding internal audit is
+`docs/audits/fh1_discovery_poll_corpus_cut_v01_structural_pilot_2026-09-01.md`.
 
 ## 3. Event revisions and time semantics
 
