@@ -94,6 +94,7 @@ _UTC_TIMESTAMP = re.compile(
 )
 _MANIFEST_PROVENANCE = object()
 _BUNDLE_PROVENANCE = object()
+_REQUESTED_WINDOW_PROVENANCE = object()
 
 _IDENTITY_FIELDS: Final = (
     "ledger_id",
@@ -695,6 +696,85 @@ class FH1CadencePlanManifestV01(_FactoryArtifact):
         return int(_manifest_payload(self)["slot_count"])
 
 
+class FH1RequestedWindowV01(_FactoryArtifact):
+    """Factory-issued immutable view of one canonical requested-window file.
+
+    This is an encoding and integrity view only.  It does not establish that a
+    source accepted, understood, or executed the represented request, or that
+    the file belongs to any supplied cadence plan or planned slot.
+    """
+
+    __slots__ = ("_canonical_bytes", "_provenance")
+
+    def canonical_json_bytes(self) -> bytes:
+        _requested_window_payload(self)
+        return bytes(self._canonical_bytes)
+
+    @property
+    def canonical_file_sha256(self) -> str:
+        return _sha256(self.canonical_json_bytes())
+
+    @property
+    def schema_version(self) -> str:
+        return str(_requested_window_payload(self)["schema_version"])
+
+    @property
+    def plan_id(self) -> str:
+        return str(_requested_window_payload(self)["plan_id"])
+
+    @property
+    def slot_id(self) -> str:
+        return str(_requested_window_payload(self)["slot_id"])
+
+    @property
+    def slot_index(self) -> int:
+        return int(_requested_window_payload(self)["slot_index"])
+
+    @property
+    def source_id(self) -> str:
+        return str(_requested_window_payload(self)["source_id"])
+
+    @property
+    def city_id(self) -> str:
+        return str(_requested_window_payload(self)["city_id"])
+
+    @property
+    def query_sha256(self) -> str:
+        return str(_requested_window_payload(self)["query_sha256"])
+
+    @property
+    def interval_start_at(self) -> str:
+        return str(_requested_window_payload(self)["interval_start_at"])
+
+    @property
+    def interval_end_at(self) -> str:
+        return str(_requested_window_payload(self)["interval_end_at"])
+
+    @property
+    def boundary_semantics(self) -> str:
+        return str(_requested_window_payload(self)["boundary_semantics"])
+
+
+def _requested_window_payload(window: object) -> dict[str, Any]:
+    if type(window) is not FH1RequestedWindowV01:
+        raise TypeError("window must have exact type FH1RequestedWindowV01")
+    if getattr(window, "_provenance", None) is not _REQUESTED_WINDOW_PROVENANCE:
+        raise FH1CadencePlanV01Error("requested window was not factory-issued")
+    raw = getattr(window, "_canonical_bytes", None)
+    if type(raw) is not bytes:
+        raise FH1CadencePlanV01Error("requested-window sealed bytes are absent")
+    return _validated_requested_window_payload_bytes(raw)
+
+
+def _issue_requested_window(raw: bytes) -> FH1RequestedWindowV01:
+    _validated_requested_window_payload_bytes(raw)
+    window = object.__new__(FH1RequestedWindowV01)
+    object.__setattr__(window, "_canonical_bytes", bytes(raw))
+    object.__setattr__(window, "_provenance", _REQUESTED_WINDOW_PROVENANCE)
+    _requested_window_payload(window)
+    return window
+
+
 class FH1CadencePlanBundleV01(_FactoryArtifact):
     """Factory-issued immutable plan, planned slots, and derived windows."""
 
@@ -1164,6 +1244,19 @@ def load_fh1_cadence_plan_manifest_v01(raw: object) -> FH1CadencePlanManifestV01
     if type(raw) is not bytes:
         raise TypeError("cadence-plan manifest bytes must have exact type bytes")
     return _issue_manifest(raw)
+
+
+def load_fh1_requested_window_v01(raw: object) -> FH1RequestedWindowV01:
+    """Load one complete canonical requested-window v0.1 file.
+
+    The returned view preserves and revalidates the exact file bytes.  Loading
+    proves neither plan membership, source-specific request semantics, nor
+    request execution.
+    """
+
+    if type(raw) is not bytes:
+        raise TypeError("requested-window file bytes must have exact type bytes")
+    return _issue_requested_window(raw)
 
 
 def load_fh1_cadence_planned_slots_v01_jsonl(
@@ -1770,11 +1863,13 @@ __all__ = [
     "TRANSPORT_MANIFEST_SCHEMA_VERSION",
     "FH1CadencePlanBundleV01",
     "FH1CadencePlanManifestV01",
+    "FH1RequestedWindowV01",
     "FH1CadencePlanV01Error",
     "build_fh1_cadence_plan_v01",
     "fh1_cadence_corpus_cut_reaches_final_deadline_v01",
     "load_fh1_cadence_plan_manifest_v01",
     "load_fh1_cadence_planned_slots_v01_jsonl",
+    "load_fh1_requested_window_v01",
     "validate_fh1_cadence_plan_corpus_cut_bridge_v01",
     "validate_fh1_cadence_plan_v01",
 ]

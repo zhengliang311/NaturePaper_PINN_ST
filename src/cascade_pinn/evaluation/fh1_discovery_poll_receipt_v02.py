@@ -641,27 +641,20 @@ def load_discovery_poll_receipt_v02(raw: object) -> DiscoveryPollReceiptV02:
     return receipt
 
 
-def _transport_payload_and_terminal(
+def _transport_metadata_payload_and_terminal(
     manifest: transport.DiscoveryPollTransportManifest,
-    *,
-    raw_bundle_bytes: object,
-    parser_input_bytes: object,
-) -> tuple[dict[str, Any], dict[str, Any], bool]:
+) -> tuple[dict[str, Any], dict[str, Any], bool, str]:
     if type(manifest) is not transport.DiscoveryPollTransportManifest:
         raise TypeError(
             "transport manifest must have exact type DiscoveryPollTransportManifest"
         )
     try:
-        transport.validate_discovery_poll_transport_manifest_bundles(
-            manifest,
-            raw_bundle_bytes=raw_bundle_bytes,
-            parser_input_bytes=parser_input_bytes,
-        )
+        canonical_file_bytes = manifest.canonical_json_bytes()
     except (transport.TransportPageManifestError, TypeError) as exc:
         raise DiscoveryPollReceiptV02Error(
-            "transport manifest or byte bundles are invalid"
+            "transport manifest metadata are invalid"
         ) from exc
-    payload = json.loads(manifest.canonical_json_bytes())
+    payload = json.loads(canonical_file_bytes)
     terminal_id = payload["terminal_exchange_id"]
     terminal_exchange = next(
         exchange
@@ -676,6 +669,28 @@ def _transport_payload_and_terminal(
         and 200 <= exchange["http_status_code"] <= 299
         for exchange in payload["exchanges"]
     )
+    return payload, terminal_exchange, prior_2xx, _sha256(canonical_file_bytes)
+
+
+def _transport_payload_and_terminal(
+    manifest: transport.DiscoveryPollTransportManifest,
+    *,
+    raw_bundle_bytes: object,
+    parser_input_bytes: object,
+) -> tuple[dict[str, Any], dict[str, Any], bool]:
+    payload, terminal_exchange, prior_2xx, _full_file_sha256 = (
+        _transport_metadata_payload_and_terminal(manifest)
+    )
+    try:
+        transport.validate_discovery_poll_transport_manifest_bundles(
+            manifest,
+            raw_bundle_bytes=raw_bundle_bytes,
+            parser_input_bytes=parser_input_bytes,
+        )
+    except (transport.TransportPageManifestError, TypeError) as exc:
+        raise DiscoveryPollReceiptV02Error(
+            "transport manifest or byte bundles are invalid"
+        ) from exc
     return payload, terminal_exchange, prior_2xx
 
 
@@ -779,26 +794,25 @@ def validate_discovery_poll_receipt_v02_raw_response(
         )
 
 
-def validate_discovery_poll_receipt_v02_against_transport_manifest(
+def validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
     receipt: DiscoveryPollReceiptV02,
     *,
     transport_manifest: transport.DiscoveryPollTransportManifest,
-    raw_bundle_bytes: object,
-    parser_input_bytes: object,
 ) -> None:
-    """Replay exact shared fields without granting scientific authority."""
+    """Replay exact receipt/transport metadata without requiring byte witnesses.
+
+    This metadata-only bridge proves neither the preimage of the raw-response or
+    parser-input digest nor source authenticity, source-specific transformation
+    correctness, or schema truth.  Those claims require evidence beyond this
+    structural comparison; the full bridge below additionally requires both
+    exact byte bundles but still grants none of that scientific authority.
+    """
 
     receipt_payload = _receipt_payload(receipt)
-    manifest_payload, terminal, prior_2xx = _transport_payload_and_terminal(
-        transport_manifest,
-        raw_bundle_bytes=raw_bundle_bytes,
-        parser_input_bytes=parser_input_bytes,
+    manifest_payload, terminal, prior_2xx, full_manifest_sha256 = (
+        _transport_metadata_payload_and_terminal(transport_manifest)
     )
-    validate_discovery_poll_receipt_v02_raw_response(receipt, raw_bundle_bytes)
-    if (
-        receipt_payload["transport_manifest_sha256"]
-        != transport_manifest.canonical_file_sha256
-    ):
+    if receipt_payload["transport_manifest_sha256"] != full_manifest_sha256:
         raise DiscoveryPollReceiptV02Error(
             "receipt full-file transport manifest digest differs"
         )
@@ -831,6 +845,16 @@ def validate_discovery_poll_receipt_v02_against_transport_manifest(
             raise DiscoveryPollReceiptV02Error(
                 f"receipt field {receipt_field!r} differs from transport manifest"
             )
+    source_updated_at = _optional_timestamp(
+        manifest_payload["source_updated_at"], name="source_updated_at"
+    )
+    retrieved_at = _timestamp(manifest_payload["retrieved_at"], name="retrieved_at")
+    if receipt_payload["source_clock_relation"] != _source_clock_relation(
+        source_updated_at, retrieved_at
+    ).value:
+        raise DiscoveryPollReceiptV02Error(
+            "receipt source clock relation differs from transport manifest clocks"
+        )
     if receipt_payload["terminal_exchange_outcome"] != terminal["outcome"]:
         raise DiscoveryPollReceiptV02Error(
             "receipt terminal exchange outcome differs from transport manifest"
@@ -845,6 +869,31 @@ def validate_discovery_poll_receipt_v02_against_transport_manifest(
         )
 
 
+def validate_discovery_poll_receipt_v02_against_transport_manifest(
+    receipt: DiscoveryPollReceiptV02,
+    *,
+    transport_manifest: transport.DiscoveryPollTransportManifest,
+    raw_bundle_bytes: object,
+    parser_input_bytes: object,
+) -> None:
+    """Replay exact shared metadata and both byte bundles."""
+
+    validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
+        receipt, transport_manifest=transport_manifest
+    )
+    try:
+        transport.validate_discovery_poll_transport_manifest_bundles(
+            transport_manifest,
+            raw_bundle_bytes=raw_bundle_bytes,
+            parser_input_bytes=parser_input_bytes,
+        )
+    except (transport.TransportPageManifestError, TypeError) as exc:
+        raise DiscoveryPollReceiptV02Error(
+            "transport manifest or byte bundles are invalid"
+        ) from exc
+    validate_discovery_poll_receipt_v02_raw_response(receipt, raw_bundle_bytes)
+
+
 __all__ = [
     "DISCOVERY_POLL_RECEIPT_V02_SCHEMA_VERSION",
     "GENESIS_PREVIOUS_RECEIPT_SHA256",
@@ -855,5 +904,6 @@ __all__ = [
     "build_discovery_poll_receipt_v02",
     "load_discovery_poll_receipt_v02",
     "validate_discovery_poll_receipt_v02_against_transport_manifest",
+    "validate_discovery_poll_receipt_v02_metadata_against_transport_manifest",
     "validate_discovery_poll_receipt_v02_raw_response",
 ]

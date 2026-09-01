@@ -1453,3 +1453,81 @@ def test_bundle_detects_expected_window_storage_tamper() -> None:
     object.__setattr__(bundle, "_expected_window_bytes", tuple(windows))
     with pytest.raises(plan_v01.FH1CadencePlanV01Error, match="sealed expected-window"):
         _ = bundle.expected_requested_window_file_bytes
+
+
+def test_public_requested_window_loader_roundtrips_exact_complete_file() -> None:
+    raw = _build_plan().expected_requested_window_file_bytes[0]
+    payload = json.loads(raw)
+    window = plan_v01.load_fh1_requested_window_v01(raw)
+
+    assert type(window) is plan_v01.FH1RequestedWindowV01
+    assert window.canonical_json_bytes() == raw
+    assert window.canonical_file_sha256 == hashlib.sha256(raw).hexdigest()
+    assert window.schema_version == plan_v01.REQUESTED_WINDOW_V01_SCHEMA_VERSION
+    assert window.plan_id == payload["plan_id"]
+    assert window.slot_id == payload["slot_id"]
+    assert window.slot_index == payload["slot_index"]
+    assert window.source_id == payload["source_id"]
+    assert window.city_id == payload["city_id"]
+    assert window.query_sha256 == payload["query_sha256"]
+    assert window.interval_start_at == payload["interval_start_at"]
+    assert window.interval_end_at == payload["interval_end_at"]
+    assert window.boundary_semantics == "HALF_OPEN"
+
+
+def test_requested_window_constructor_is_closed_and_instance_is_immutable() -> None:
+    with pytest.raises(TypeError, match="factory-issued only"):
+        plan_v01.FH1RequestedWindowV01()
+    window = plan_v01.load_fh1_requested_window_v01(
+        _build_plan().expected_requested_window_file_bytes[0]
+    )
+    with pytest.raises(AttributeError, match="immutable"):
+        window.plan_id = "attack"  # type: ignore[misc]
+
+
+def test_requested_window_every_access_rejects_sealed_storage_tamper() -> None:
+    window = plan_v01.load_fh1_requested_window_v01(
+        _build_plan().expected_requested_window_file_bytes[0]
+    )
+    attacked = window.canonical_json_bytes().replace(b"HALF_OPEN", b"HALF_CLOSED")
+    object.__setattr__(window, "_canonical_bytes", attacked)
+    with pytest.raises(plan_v01.FH1CadencePlanV01Error):
+        _ = window.boundary_semantics
+    with pytest.raises(plan_v01.FH1CadencePlanV01Error):
+        _ = window.canonical_file_sha256
+
+
+def test_requested_window_every_access_rejects_provenance_tamper() -> None:
+    window = plan_v01.load_fh1_requested_window_v01(
+        _build_plan().expected_requested_window_file_bytes[0]
+    )
+    object.__setattr__(window, "_provenance", object())
+    with pytest.raises(plan_v01.FH1CadencePlanV01Error, match="factory-issued"):
+        _ = window.plan_id
+
+
+@pytest.mark.parametrize(
+    "attack",
+    [
+        lambda raw: raw[:-1],
+        lambda raw: raw.replace(b"\n", b"\r\n"),
+        lambda raw: b"\xef\xbb\xbf" + raw,
+        lambda raw: raw.replace(b'"boundary_semantics":', b'"boundary_semantics" :'),
+        lambda raw: raw.replace(
+            b'"boundary_semantics":"HALF_OPEN"',
+            b'"boundary_semantics":"HALF_OPEN","boundary_semantics":"HALF_OPEN"',
+        ),
+    ],
+)
+def test_requested_window_loader_rejects_noncanonical_complete_files(attack) -> None:
+    raw = _build_plan().expected_requested_window_file_bytes[0]
+    with pytest.raises(plan_v01.FH1CadencePlanV01Error):
+        plan_v01.load_fh1_requested_window_v01(attack(raw))
+
+
+def test_requested_window_digest_is_complete_file_domain_not_body_domain() -> None:
+    raw = _build_plan().expected_requested_window_file_bytes[0]
+    window = plan_v01.load_fh1_requested_window_v01(raw)
+    assert window.canonical_file_sha256 == hashlib.sha256(raw).hexdigest()
+    assert window.canonical_file_sha256 != hashlib.sha256(raw.removesuffix(b"\n")).hexdigest()
+    assert window.canonical_file_sha256 != window.query_sha256

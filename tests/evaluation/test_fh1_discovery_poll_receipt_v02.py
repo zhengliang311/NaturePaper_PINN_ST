@@ -386,6 +386,10 @@ def test_all_eight_transport_statuses_build_exact_v02_receipts(
     assert receipt_v02.load_discovery_poll_receipt_v02(
         receipt.canonical_json_bytes()
     ).canonical_json_bytes() == receipt.canonical_json_bytes()
+    receipt_v02.validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
+        receipt,
+        transport_manifest=manifest,
+    )
     receipt_v02.validate_discovery_poll_receipt_v02_against_transport_manifest(
         receipt,
         transport_manifest=manifest,
@@ -628,7 +632,7 @@ def test_every_v02_field_is_required_and_old_http_field_is_forbidden() -> None:
         receipt_v02.load_discovery_poll_receipt_v02(_canonical(payload))
 
 
-def test_raw_binding_and_both_transport_bundles_are_replayed() -> None:
+def test_metadata_bridge_needs_no_bytes_but_full_bridge_replays_both_bundles() -> None:
     receipt, manifest, raw, parser_input = _receipt(
         receipt_v01.DiscoveryPollStatus.SUCCESS_ROWS
     )
@@ -641,13 +645,23 @@ def test_raw_binding_and_both_transport_bundles_are_replayed() -> None:
         receipt_v02.validate_discovery_poll_receipt_v02_raw_response(
             receipt, raw[:-1] + b"x"
         )
-    with pytest.raises(receipt_v02.DiscoveryPollReceiptV02Error, match="byte bundles"):
-        receipt_v02.validate_discovery_poll_receipt_v02_against_transport_manifest(
-            receipt,
-            transport_manifest=manifest,
-            raw_bundle_bytes=raw,
-            parser_input_bytes=parser_input[:-1] + b"x",
-        )
+    receipt_v02.validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
+        receipt,
+        transport_manifest=manifest,
+    )
+    for different_raw, different_parser in (
+        (raw[:-1] + b"x", parser_input),
+        (raw, parser_input[:-1] + b"x"),
+    ):
+        with pytest.raises(
+            receipt_v02.DiscoveryPollReceiptV02Error, match="byte bundles"
+        ):
+            receipt_v02.validate_discovery_poll_receipt_v02_against_transport_manifest(
+                receipt,
+                transport_manifest=manifest,
+                raw_bundle_bytes=different_raw,
+                parser_input_bytes=different_parser,
+            )
 
 
 @pytest.mark.parametrize(
@@ -675,7 +689,7 @@ def test_raw_binding_and_both_transport_bundles_are_replayed() -> None:
         ("transport_manifest_sha256", "f" * 64),
     ],
 )
-def test_bridge_rejects_every_independently_mutable_shared_field(
+def test_metadata_bridge_rejects_every_independently_mutable_shared_field(
     field: str, different: object
 ) -> None:
     status = (
@@ -688,11 +702,9 @@ def test_bridge_rejects_every_independently_mutable_shared_field(
     payload[field] = different
     drifted = receipt_v02.load_discovery_poll_receipt_v02(_resign_receipt(payload))
     with pytest.raises(receipt_v02.DiscoveryPollReceiptV02Error):
-        receipt_v02.validate_discovery_poll_receipt_v02_against_transport_manifest(
+        receipt_v02.validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
             drifted,
             transport_manifest=manifest,
-            raw_bundle_bytes=raw,
-            parser_input_bytes=parser_input,
         )
 
 
@@ -719,11 +731,9 @@ def test_terminal_outcome_status_and_prior_history_are_each_bridged() -> None:
             _resign_receipt(payload)
         )
         with pytest.raises(receipt_v02.DiscoveryPollReceiptV02Error):
-            receipt_v02.validate_discovery_poll_receipt_v02_against_transport_manifest(
+            receipt_v02.validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
                 drifted,
                 transport_manifest=manifest,
-                raw_bundle_bytes=raw,
-                parser_input_bytes=parser_input,
             )
 
 
@@ -759,3 +769,107 @@ def test_builder_exposes_only_transport_evidence_and_three_chain_arguments() -> 
         "previous_receipt_sha256",
         "ledger_observed_at",
     }
+
+
+def test_metadata_bridge_rejects_body_hash_masquerading_as_full_file_hash() -> None:
+    receipt, manifest, _raw, _parser_input = _receipt(
+        receipt_v01.DiscoveryPollStatus.SUCCESS_ROWS
+    )
+    assert manifest.manifest_sha256 != manifest.canonical_file_sha256
+    payload = json.loads(receipt.canonical_json_bytes())
+    payload["transport_manifest_sha256"] = manifest.manifest_sha256
+    body_hash_bound = receipt_v02.load_discovery_poll_receipt_v02(
+        _resign_receipt(payload)
+    )
+    with pytest.raises(
+        receipt_v02.DiscoveryPollReceiptV02Error, match="full-file"
+    ):
+        receipt_v02.validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
+            body_hash_bound,
+            transport_manifest=manifest,
+        )
+
+
+def test_metadata_bridge_replays_factory_provenance_for_both_artifacts() -> None:
+    receipt, manifest, _raw, _parser_input = _receipt(
+        receipt_v01.DiscoveryPollStatus.SUCCESS_ROWS
+    )
+    forged_receipt = object.__new__(receipt_v02.DiscoveryPollReceiptV02)
+    object.__setattr__(
+        forged_receipt, "_canonical_bytes", receipt.canonical_json_bytes()
+    )
+    with pytest.raises(
+        receipt_v02.DiscoveryPollReceiptV02Error, match="factory-issued"
+    ):
+        receipt_v02.validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
+            forged_receipt,
+            transport_manifest=manifest,
+        )
+
+    forged_manifest = object.__new__(transport.DiscoveryPollTransportManifest)
+    object.__setattr__(
+        forged_manifest, "_canonical_bytes", manifest.canonical_json_bytes()
+    )
+    with pytest.raises(
+        receipt_v02.DiscoveryPollReceiptV02Error, match="metadata are invalid"
+    ):
+        receipt_v02.validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
+            receipt,
+            transport_manifest=forged_manifest,
+        )
+
+
+def test_metadata_bridge_rejects_sealed_artifact_byte_tampering() -> None:
+    receipt, manifest, _raw, _parser_input = _receipt(
+        receipt_v01.DiscoveryPollStatus.SUCCESS_ROWS
+    )
+    tampered_receipt = receipt_v02.load_discovery_poll_receipt_v02(
+        receipt.canonical_json_bytes()
+    )
+    receipt_payload = json.loads(tampered_receipt.canonical_json_bytes())
+    receipt_payload["receipt_sha256"] = "f" * 64
+    object.__setattr__(tampered_receipt, "_canonical_bytes", _canonical(receipt_payload))
+    with pytest.raises(receipt_v02.DiscoveryPollReceiptV02Error, match="self-hash"):
+        receipt_v02.validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
+            tampered_receipt,
+            transport_manifest=manifest,
+        )
+
+    tampered_manifest = transport.load_discovery_poll_transport_manifest(
+        manifest.canonical_json_bytes()
+    )
+    manifest_payload = json.loads(tampered_manifest.canonical_json_bytes())
+    manifest_payload["manifest_sha256"] = "f" * 64
+    object.__setattr__(
+        tampered_manifest, "_canonical_bytes", _canonical(manifest_payload)
+    )
+    with pytest.raises(
+        receipt_v02.DiscoveryPollReceiptV02Error, match="metadata are invalid"
+    ):
+        receipt_v02.validate_discovery_poll_receipt_v02_metadata_against_transport_manifest(
+            receipt,
+            transport_manifest=tampered_manifest,
+        )
+
+
+def test_metadata_bridge_is_public_byte_free_and_explicitly_bounded() -> None:
+    import inspect
+
+    name = (
+        "validate_discovery_poll_receipt_v02_metadata_against_transport_manifest"
+    )
+    assert name in receipt_v02.__all__
+    bridge = getattr(receipt_v02, name)
+    assert set(inspect.signature(bridge).parameters) == {
+        "receipt",
+        "transport_manifest",
+    }
+    doc = inspect.getdoc(bridge)
+    assert doc is not None
+    for limitation in (
+        "preimage",
+        "source authenticity",
+        "transformation",
+        "schema truth",
+    ):
+        assert limitation in doc
