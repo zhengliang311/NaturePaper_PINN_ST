@@ -708,6 +708,12 @@ plan/outcome/reconciliation tuple must add explicit temporal-regression relation
 assessment states before the slot-outcome layer is implemented. The current local
 plan codec does not elevate this incomplete downstream enumeration.
 
+Implementation-status update, 2026-09-02: commit `6d590e5` adds only the standalone
+v0.2 adjacent actual-window classifier specified by the versioned delta in
+`fh1_cadence_slot_reconciliation_v0.2.md`. It does not implement a v0.2 plan,
+slot-outcome corpus, reconciliation ID, reconciliation manifest, or anchor validator,
+and it does not amend or reinterpret this frozen v0.1 relation table.
+
 `window_relation_assessment` is one of:
 
 - `AS_PLANNED_GENESIS`;
