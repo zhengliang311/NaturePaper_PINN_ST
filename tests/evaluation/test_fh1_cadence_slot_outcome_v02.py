@@ -44,6 +44,10 @@ def _resign_outcome(payload: dict[str, object]) -> bytes:
     return _canonical(payload)
 
 
+def _codec_resident_bytes(raw: bytes) -> int:
+    return 2 * len(raw) + max(len(line) for line in raw.splitlines(keepends=True))
+
+
 def _parse_time(value: object) -> datetime:
     assert type(value) is str
     return datetime.fromisoformat(value[:-1] + "+00:00")
@@ -1397,6 +1401,127 @@ def test_outcome_deletion_reorder_and_cross_record_identity_drift_fail_closed() 
         outcome_v02.load_fh1_cadence_slot_outcomes_v02(lines[0])
 
 
+@pytest.mark.parametrize(
+    ("raw", "message"),
+    [(b"{}\r\n", "canonical LF"), (b"{}\n\n", "empty record")],
+)
+def test_parser_rejects_invalid_framing_before_resource_classification(
+    raw: bytes,
+    message: str,
+) -> None:
+    with pytest.raises(outcome_v02.FH1CadenceSlotOutcomeV02Error, match=message):
+        outcome_v02.load_fh1_cadence_slot_outcomes_v02(
+            raw,
+            in_memory_budget_bytes=1,
+        )
+
+
+def test_parser_rejects_record_cap_before_resource_classification(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(outcome_v02, "MAX_CADENCE_SLOT_OUTCOME_V02_BYTES", 3)
+    with pytest.raises(
+        outcome_v02.FH1CadenceSlotOutcomeV02Error,
+        match="record exceeds",
+    ):
+        outcome_v02.load_fh1_cadence_slot_outcomes_v02(
+            b"{ }\n",
+            in_memory_budget_bytes=1,
+        )
+
+
+def test_parser_rejects_record_count_cap_before_resource_classification(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(outcome_v02.plan_v01, "MAX_CADENCE_PLAN_SLOTS", 1)
+    with pytest.raises(
+        outcome_v02.FH1CadenceSlotOutcomeV02Error,
+        match="record cap",
+    ):
+        outcome_v02.load_fh1_cadence_slot_outcomes_v02(
+            b"{}\n{}\n",
+            in_memory_budget_bytes=1,
+        )
+
+
+def test_parser_accounts_for_near_cap_record_without_copying_during_scan(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    raw = b"{" + b" " * (outcome_v02.MAX_CADENCE_SLOT_OUTCOME_V02_BYTES - 3) + b"}\n"
+    assert len(raw) == outcome_v02.MAX_CADENCE_SLOT_OUTCOME_V02_BYTES
+    exact_resident_bytes = 3 * len(raw)
+    calls = 0
+
+    def reached_record_validator(_raw: object) -> object:
+        nonlocal calls
+        calls += 1
+        raise outcome_v02.FH1CadenceSlotOutcomeV02Error("reached record validator")
+
+    monkeypatch.setattr(
+        outcome_v02,
+        "_validated_outcome_payload_bytes",
+        reached_record_validator,
+    )
+    with pytest.raises(outcome_v02.FH1CadenceSlotOutcomeV02StreamingRequired) as boundary_exc:
+        outcome_v02.load_fh1_cadence_slot_outcomes_v02(
+            raw,
+            in_memory_budget_bytes=exact_resident_bytes - 1,
+        )
+    assert boundary_exc.value.required_bytes == exact_resident_bytes
+    assert calls == 0
+    with pytest.raises(
+        outcome_v02.FH1CadenceSlotOutcomeV02Error,
+        match="reached record validator",
+    ):
+        outcome_v02.load_fh1_cadence_slot_outcomes_v02(
+            raw,
+            in_memory_budget_bytes=exact_resident_bytes,
+        )
+    assert calls == 1
+
+
+def test_validate_accounts_for_unequal_supplied_and_regenerated_lengths() -> None:
+    plan, cut, segments, mappings = fixture_v02._fixture()
+    index_raw = index_bridge_v02.build_fh1_cadence_artifact_index_v02_bridge(
+        plan, cut, segments, mappings
+    ).canonical_jsonl_bytes()
+    expected = outcome_v02.build_fh1_cadence_slot_outcomes_v02(
+        plan, cut, index_raw, segments, mappings
+    ).canonical_jsonl_bytes()
+    lines = expected.splitlines(keepends=True)
+    payload = json.loads(lines[1])
+    payload["slot_id"] = "slot.one.with.a.different.serialized.length"
+    supplied = lines[0] + _resign_outcome(payload)
+    assert len(supplied) != len(expected)
+    outcome_v02.load_fh1_cadence_slot_outcomes_v02(supplied)
+
+    exact_resident_bytes = len(supplied) + _codec_resident_bytes(expected)
+    with pytest.raises(outcome_v02.FH1CadenceSlotOutcomeV02StreamingRequired) as boundary_exc:
+        outcome_v02.validate_fh1_cadence_slot_outcomes_v02(
+            supplied,
+            plan=plan,
+            corpus_cut=cut,
+            artifact_index_jsonl_bytes=index_raw,
+            segments=segments,
+            receipt_artifacts=mappings,
+            outcome_in_memory_budget_bytes=exact_resident_bytes - 1,
+        )
+    assert boundary_exc.value.required_bytes == exact_resident_bytes
+    with pytest.raises(
+        outcome_v02.FH1CadenceSlotOutcomeV02Error,
+        match="complete mechanical replay",
+    ):
+        outcome_v02.validate_fh1_cadence_slot_outcomes_v02(
+            supplied,
+            plan=plan,
+            corpus_cut=cut,
+            artifact_index_jsonl_bytes=index_raw,
+            segments=segments,
+            receipt_artifacts=mappings,
+            outcome_in_memory_budget_bytes=exact_resident_bytes,
+        )
+
+
 def test_resource_conditions_are_not_normalized_to_structural_invalidity(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -1428,16 +1553,18 @@ def test_resource_conditions_are_not_normalized_to_structural_invalidity(
     baseline = outcome_v02.build_fh1_cadence_slot_outcomes_v02(
         plan, cut, index_raw, segments, mappings
     )
-    exact_resident_bytes = 2 * len(baseline.canonical_jsonl_bytes())
-    with pytest.raises(outcome_v02.FH1CadenceSlotOutcomeV02StreamingRequired):
+    raw = baseline.canonical_jsonl_bytes()
+    exact_codec_resident_bytes = _codec_resident_bytes(raw)
+    with pytest.raises(outcome_v02.FH1CadenceSlotOutcomeV02StreamingRequired) as build_boundary_exc:
         outcome_v02.build_fh1_cadence_slot_outcomes_v02(
             plan,
             cut,
             index_raw,
             segments,
             mappings,
-            outcome_in_memory_budget_bytes=exact_resident_bytes - 1,
+            outcome_in_memory_budget_bytes=exact_codec_resident_bytes - 1,
         )
+    assert build_boundary_exc.value.required_bytes == exact_codec_resident_bytes
     assert (
         outcome_v02.build_fh1_cadence_slot_outcomes_v02(
             plan,
@@ -1445,9 +1572,81 @@ def test_resource_conditions_are_not_normalized_to_structural_invalidity(
             index_raw,
             segments,
             mappings,
-            outcome_in_memory_budget_bytes=exact_resident_bytes,
+            outcome_in_memory_budget_bytes=exact_codec_resident_bytes,
         ).canonical_jsonl_bytes()
-        == baseline.canonical_jsonl_bytes()
+        == raw
+    )
+
+    with pytest.raises(outcome_v02.FH1CadenceSlotOutcomeV02StreamingRequired) as load_boundary_exc:
+        outcome_v02.load_fh1_cadence_slot_outcomes_v02(
+            raw,
+            in_memory_budget_bytes=exact_codec_resident_bytes - 1,
+        )
+    assert load_boundary_exc.value.required_bytes == exact_codec_resident_bytes
+    assert (
+        outcome_v02.load_fh1_cadence_slot_outcomes_v02(
+            raw,
+            in_memory_budget_bytes=exact_codec_resident_bytes,
+        ).canonical_jsonl_bytes()
+        == raw
+    )
+
+    exact_validation_resident_bytes = len(raw) + exact_codec_resident_bytes
+    with pytest.raises(
+        outcome_v02.FH1CadenceSlotOutcomeV02StreamingRequired
+    ) as validation_boundary_exc:
+        outcome_v02.validate_fh1_cadence_slot_outcomes_v02(
+            raw,
+            plan=plan,
+            corpus_cut=cut,
+            artifact_index_jsonl_bytes=index_raw,
+            segments=segments,
+            receipt_artifacts=mappings,
+            outcome_in_memory_budget_bytes=exact_validation_resident_bytes - 1,
+        )
+    assert validation_boundary_exc.value.required_bytes == exact_validation_resident_bytes
+    assert (
+        outcome_v02.validate_fh1_cadence_slot_outcomes_v02(
+            raw,
+            plan=plan,
+            corpus_cut=cut,
+            artifact_index_jsonl_bytes=index_raw,
+            segments=segments,
+            receipt_artifacts=mappings,
+            outcome_in_memory_budget_bytes=exact_validation_resident_bytes,
+        ).canonical_jsonl_bytes()
+        == raw
+    )
+
+    with pytest.raises(index_v01.FH1CadenceArtifactIndexStreamingRequired) as validate_index_exc:
+        outcome_v02.validate_fh1_cadence_slot_outcomes_v02(
+            raw,
+            plan=plan,
+            corpus_cut=cut,
+            artifact_index_jsonl_bytes=index_raw,
+            segments=segments,
+            receipt_artifacts=mappings,
+            artifact_index_in_memory_budget_bytes=1,
+            outcome_in_memory_budget_bytes=exact_validation_resident_bytes,
+        )
+    assert type(validate_index_exc.value) is index_v01.FH1CadenceArtifactIndexStreamingRequired
+
+    original_validator = outcome_v02._validated_outcome_payload_bytes
+
+    def exhaust_parser(_raw: object) -> object:
+        raise MemoryError("synthetic outcome parser exhaustion")
+
+    monkeypatch.setattr(outcome_v02, "_validated_outcome_payload_bytes", exhaust_parser)
+    with pytest.raises(MemoryError, match="synthetic outcome parser exhaustion") as parser_exc:
+        outcome_v02.load_fh1_cadence_slot_outcomes_v02(
+            raw,
+            in_memory_budget_bytes=exact_codec_resident_bytes,
+        )
+    assert type(parser_exc.value) is MemoryError
+    monkeypatch.setattr(
+        outcome_v02,
+        "_validated_outcome_payload_bytes",
+        original_validator,
     )
 
     def exhaust(*_args: object, **_kwargs: object) -> object:

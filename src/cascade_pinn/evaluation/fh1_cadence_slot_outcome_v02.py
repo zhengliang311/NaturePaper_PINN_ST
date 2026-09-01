@@ -821,12 +821,6 @@ def _parse_outcomes_jsonl(
         raise FH1CadenceSlotOutcomeV02Error(
             "cadence-slot outcome JSONL is empty or exceeds its contract cap"
         )
-    parser_resident_bytes = 2 * len(raw)
-    if in_memory_budget_bytes is not None and parser_resident_bytes > in_memory_budget_bytes:
-        raise FH1CadenceSlotOutcomeV02StreamingRequired(
-            required_bytes=parser_resident_bytes,
-            budget_bytes=in_memory_budget_bytes,
-        )
     if b"\r" in raw or not raw.endswith(b"\n"):
         raise FH1CadenceSlotOutcomeV02Error(
             "cadence-slot outcome JSONL must contain canonical LF records"
@@ -834,7 +828,37 @@ def _parse_outcomes_jsonl(
     count = raw.count(b"\n")
     if count < 1 or count > plan_v01.MAX_CADENCE_PLAN_SLOTS:
         raise FH1CadenceSlotOutcomeV02Error("cadence-slot outcome JSONL exceeds its record cap")
-    lines = raw.splitlines(keepends=True)
+    maximum_record_bytes = 0
+    record_start = 0
+    for _ in range(count):
+        newline_position = raw.find(b"\n", record_start)
+        if newline_position < record_start:
+            raise FH1CadenceSlotOutcomeV02Error("cadence-slot outcome JSONL framing differs")
+        record_bytes = newline_position + 1 - record_start
+        if record_bytes == 1:
+            raise FH1CadenceSlotOutcomeV02Error(
+                "cadence-slot outcome JSONL contains an empty record"
+            )
+        if record_bytes > MAX_CADENCE_SLOT_OUTCOME_V02_BYTES:
+            raise FH1CadenceSlotOutcomeV02Error(
+                "cadence-slot outcome record exceeds its canonical byte cap"
+            )
+        maximum_record_bytes = max(maximum_record_bytes, record_bytes)
+        record_start = newline_position + 1
+    if record_start != len(raw):
+        raise FH1CadenceSlotOutcomeV02Error("cadence-slot outcome JSONL framing differs")
+    parser_resident_bytes = 2 * len(raw) + maximum_record_bytes
+    if in_memory_budget_bytes is not None and parser_resident_bytes > in_memory_budget_bytes:
+        raise FH1CadenceSlotOutcomeV02StreamingRequired(
+            required_bytes=parser_resident_bytes,
+            budget_bytes=in_memory_budget_bytes,
+        )
+    lines: list[bytes] = []
+    record_start = 0
+    for _ in range(count):
+        newline_position = raw.find(b"\n", record_start)
+        lines.append(raw[record_start : newline_position + 1])
+        record_start = newline_position + 1
     if len(lines) != count:
         raise FH1CadenceSlotOutcomeV02Error("cadence-slot outcome JSONL framing differs")
     records = tuple(_validated_outcome_payload_bytes(line) for line in lines)
@@ -1415,6 +1439,7 @@ def _derive_outcome_bytes(
     consumed_index_keys: set[tuple[object, ...]] = set()
     parts: list[bytes] = []
     byte_count = 0
+    maximum_outcome_record_bytes = 0
     plan_digest = _sha256(snapshot.plan_manifest_bytes)
     for slot_index, (slot, slot_raw, expected_window_raw, state) in enumerate(
         zip(slots, slot_lines, snapshot.expected_window_bytes, states, strict=True)
@@ -1548,11 +1573,15 @@ def _derive_outcome_bytes(
             name="cadence-slot outcome",
         )
         byte_count += len(outcome_raw)
+        maximum_outcome_record_bytes = max(
+            maximum_outcome_record_bytes,
+            len(outcome_raw),
+        )
         if byte_count > MAX_CADENCE_SLOT_OUTCOMES_V02_JSONL_BYTES:
             raise FH1CadenceSlotOutcomeV02Error(
                 "cadence-slot outcome JSONL exceeds its contract byte cap"
             )
-        generated_resident_bytes = 2 * byte_count
+        generated_resident_bytes = 2 * byte_count + maximum_outcome_record_bytes
         if generated_resident_bytes > outcome_in_memory_budget_bytes:
             raise FH1CadenceSlotOutcomeV02StreamingRequired(
                 required_bytes=generated_resident_bytes,
@@ -1657,7 +1686,7 @@ def validate_fh1_cadence_slot_outcomes_v02(
     """Regenerate all records and require byte-identical canonical outcome JSONL."""
 
     budget = _in_memory_budget(outcome_in_memory_budget_bytes)
-    supplied = load_fh1_cadence_slot_outcomes_v02(
+    load_fh1_cadence_slot_outcomes_v02(
         outcomes_jsonl_bytes,
         in_memory_budget_bytes=budget,
     )
@@ -1683,7 +1712,7 @@ def validate_fh1_cadence_slot_outcomes_v02(
             required_bytes=len(outcomes_jsonl_bytes) + exc.required_bytes,
             budget_bytes=budget,
         ) from exc
-    if supplied.canonical_jsonl_bytes() != regenerated.canonical_jsonl_bytes():
+    if outcomes_jsonl_bytes != regenerated.canonical_jsonl_bytes():
         raise FH1CadenceSlotOutcomeV02Error(
             "supplied slot outcomes differ from complete mechanical replay"
         )
