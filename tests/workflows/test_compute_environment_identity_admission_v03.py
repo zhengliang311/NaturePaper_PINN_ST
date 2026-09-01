@@ -2076,6 +2076,222 @@ def test_loaded_library_classifier_rejects_substring_masquerading(file_name: str
     assert collector._library_categories(file_name) == []
 
 
+@pytest.mark.parametrize(
+    "file_name",
+    [
+        "python",
+        "python3",
+        "python3.11",
+        "python3.11d",
+        "python3.13t",
+        "python.exe",
+        "python3.exe",
+        "python311.exe",
+        "python3.11.exe",
+        "pythonw.exe",
+        "pythonw3.exe",
+        "pythonw311.exe",
+        "pythonw3.11.exe",
+        "libpython3.11.so.1.0",
+        "python311.dll",
+    ],
+)
+def test_loaded_library_classifier_recognizes_python_runtime_basenames(file_name: str) -> None:
+    assert "python_runtime" in collector._library_categories(file_name)
+
+
+@pytest.mark.parametrize(
+    "file_name",
+    [
+        "python_helper.so",
+        "python3.11-helper",
+        "python.exe.bak",
+        "mypython",
+        "notpython",
+        "libtorch_python.so",
+        "/usr/bin/python3.11",
+        r"C:\Python311\python.exe",
+    ],
+)
+def test_loaded_library_classifier_does_not_promote_python_substrings(file_name: str) -> None:
+    assert "python_runtime" not in collector._library_categories(file_name)
+
+
+def test_loaded_library_category_counts_include_only_main_python_mapping(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    executable = tmp_path / "python3.11"
+    executable.write_bytes(b"synthetic-python-main")
+    monkeypatch.setattr(collector.inventory, "_loaded_library_paths", lambda: [executable])
+
+    loaded = collector._loaded_dynamic_libraries()
+
+    assert loaded["records"][0]["categories"] == ["python_runtime"]
+    assert loaded["category_counts"]["python_runtime"] == 1
+    assert sum(loaded["category_counts"].values()) == 1
+
+
+def test_factor_axis_probes_complete_before_path_snapshot(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[str] = []
+
+    def probe(name: str, result: Any) -> Any:
+        def invoke(*args: Any, **kwargs: Any) -> Any:
+            del args, kwargs
+            calls.append(name)
+            return copy.deepcopy(result)
+
+        return invoke
+
+    imports = {name: {} for name in (*collector.SCIENTIFIC_IMPORTS, *collector.SUMO_IMPORTS)}
+    monkeypatch.setattr(collector, "_collect_imports", probe("collect_imports", (imports, {})))
+    monkeypatch.setattr(collector, "_nvidia_inventory", probe("nvidia_inventory", {}))
+    monkeypatch.setattr(collector.inventory, "_numa_identity", probe("numa_identity", {}))
+    monkeypatch.setattr(collector, "_allocation_identity", probe("allocation_identity", {}))
+    monkeypatch.setattr(collector, "_sumo_runtime", probe("sumo_runtime", {}))
+    monkeypatch.setattr(collector, "_numerical_policy", probe("numerical_policy", {}))
+    monkeypatch.setattr(collector, "_rng_state", probe("rng_state", {}))
+    monkeypatch.setattr(
+        collector,
+        "_scientific_libraries",
+        probe("scientific_libraries", {}),
+    )
+    monkeypatch.setattr(collector, "_path_environment", probe("path_environment", {}))
+    monkeypatch.setattr(
+        collector,
+        "_interpreter_runtime",
+        probe("interpreter_runtime", {}),
+    )
+    monkeypatch.setattr(collector, "_physical_hardware", probe("physical_hardware", {}))
+    monkeypatch.setattr(collector, "_firmware_driver", probe("firmware_driver", {}))
+    monkeypatch.setattr(collector, "_os_kernel", probe("os_kernel", {}))
+
+    collector._collect_factor_axes(
+        repo=ROOT,
+        seed_registry_sha256=_sha("seed-registry"),
+        profile="STRICT_CPU_REF",
+        scheduler_job_id_sha256=None,
+        selected_device_ordinal=None,
+    )
+
+    assert calls.index("numerical_policy") < calls.index("rng_state")
+    assert calls.index("rng_state") < calls.index("scientific_libraries")
+    assert calls.index("scientific_libraries") < calls.index("path_environment")
+    assert calls.index("path_environment") < calls.index("interpreter_runtime")
+    assert calls.index("interpreter_runtime") < calls.index("physical_hardware")
+
+
+def test_probe_induced_lazy_path_change_is_stable_across_consecutive_collections(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    path_state = ["base-path"]
+    imports = {name: {} for name in (*collector.SCIENTIFIC_IMPORTS, *collector.SUMO_IMPORTS)}
+
+    def constant(result: Any) -> Any:
+        def invoke(*args: Any, **kwargs: Any) -> Any:
+            del args, kwargs
+            return copy.deepcopy(result)
+
+        return invoke
+
+    def load_scientific_libraries(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        del args, kwargs
+        if "lazy-probe-path" not in path_state:
+            path_state.append("lazy-probe-path")
+        return {}
+
+    def path_environment(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        del args, kwargs
+        return {"synthetic_sys_path": list(path_state)}
+
+    def interpreter_runtime(path: dict[str, Any]) -> dict[str, Any]:
+        return {"path_environment": copy.deepcopy(path)}
+
+    monkeypatch.setattr(collector, "_collect_imports", constant((imports, {})))
+    monkeypatch.setattr(collector, "_nvidia_inventory", constant({}))
+    monkeypatch.setattr(collector.inventory, "_numa_identity", constant({}))
+    monkeypatch.setattr(collector, "_allocation_identity", constant({}))
+    monkeypatch.setattr(collector, "_sumo_runtime", constant({}))
+    monkeypatch.setattr(collector, "_numerical_policy", constant({}))
+    monkeypatch.setattr(collector, "_rng_state", constant({}))
+    monkeypatch.setattr(collector, "_scientific_libraries", load_scientific_libraries)
+    monkeypatch.setattr(collector, "_path_environment", path_environment)
+    monkeypatch.setattr(collector, "_interpreter_runtime", interpreter_runtime)
+    monkeypatch.setattr(collector, "_physical_hardware", constant({}))
+    monkeypatch.setattr(collector, "_firmware_driver", constant({}))
+    monkeypatch.setattr(collector, "_os_kernel", constant({}))
+
+    def collect() -> dict[str, Any]:
+        axes, _, _, _, _ = collector._collect_factor_axes(
+            repo=ROOT,
+            seed_registry_sha256=_sha("seed-registry"),
+            profile="STRICT_CPU_REF",
+            scheduler_job_id_sha256=None,
+            selected_device_ordinal=None,
+        )
+        return axes
+
+    first = collect()
+    second = collect()
+
+    assert path_state == ["base-path", "lazy-probe-path"]
+    assert first["interpreter_runtime"] == second["interpreter_runtime"]
+
+
+def test_scientific_library_mapping_snapshot_runs_after_native_probes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[str] = []
+
+    def record(name: str) -> Any:
+        def invoke(*args: Any, **kwargs: Any) -> dict[str, Any]:
+            del args, kwargs
+            calls.append(name)
+            return {}
+
+        return invoke
+
+    monkeypatch.setattr(collector, "_blas_dispatch", record("blas_dispatch"))
+    monkeypatch.setattr(collector, "_threadpool_runtime", record("threadpool_runtime"))
+    monkeypatch.setattr(
+        collector,
+        "_loaded_dynamic_libraries",
+        record("loaded_dynamic_libraries"),
+    )
+
+    collector._scientific_libraries(
+        {name: {} for name in collector.SCIENTIFIC_IMPORTS},
+        {},
+    )
+
+    assert calls == ["blas_dispatch", "threadpool_runtime", "loaded_dynamic_libraries"]
+
+
+def test_pre_post_sys_path_drift_remains_fail_closed() -> None:
+    pre = _receipt(phase="ENV_PRE", monotonic_ns=100)
+    post = _receipt(phase="ENV_POST", monotonic_ns=400)
+    path_environment = post["factor_axes"]["interpreter_runtime"]["evidence"]["path_environment"]
+    path_environment["sys_path"].append(_path_record(1, "workload-injected-path"))
+    path_environment["sys_path_sha256"] = sha256_value(path_environment["sys_path"])
+    _refresh_receipt(post)
+    pre_raw = canonical_json_bytes(pre)
+    post_raw = canonical_json_bytes(post)
+
+    pair = verifier.verify_run(
+        pre_raw=pre_raw,
+        workload_raw=canonical_json_bytes(_workload(pre_raw, post_raw)),
+        post_raw=post_raw,
+        expected_workload_spec_raw_sha256=_sha("workload-spec"),
+        expected_scientific_input_manifest_sha256=_sha("scientific-inputs"),
+        contract_path=CONTRACT_PATH,
+    )
+
+    assert pair["internal_consistency"] is False
+    assert "FACTOR_AXIS_CHANGED_INTERPRETER_RUNTIME" in pair["internal_consistency_reason_codes"]
+
+
 def test_scientific_input_manifest_must_match_external_raw_payload_digest() -> None:
     pre = _receipt(phase="ENV_PRE", monotonic_ns=100)
     post = _receipt(phase="ENV_POST", monotonic_ns=400)

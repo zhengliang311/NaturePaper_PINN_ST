@@ -1302,6 +1302,8 @@ def _library_categories(file_name: str) -> list[str]:
         r"libpython[0-9]+\.[0-9]+\.so(?:\.[0-9]+)*",
         r"libpython[0-9]+\.[0-9]+\.dylib",
         r"python3[0-9]+\.dll",
+        r"python(?:[0-9]+(?:\.[0-9]+)?(?:[dmt]{1,3})?)?",
+        r"pythonw?(?:[0-9]+(?:\.[0-9]+)?(?:[dmt]{1,3})?)?\.exe",
     ):
         categories.add("python_runtime")
     if matches(
@@ -2274,8 +2276,6 @@ def _collect_factor_axes(
         raw_numa=raw_numa,
         torch=modules.get("torch"),
     )
-    path_environment = _path_environment(repo)
-    interpreter = _interpreter_runtime(path_environment)
     sumo_traci = {
         "sumo": _sumo_runtime(repo, imports),
         "sumolib": dict(imports["sumolib"]),
@@ -2284,6 +2284,10 @@ def _collect_factor_axes(
     numerical_policy = _numerical_policy(modules, seed_registry_sha256, nvidia)
     _rng_state(modules)
     scientific_libraries = _scientific_libraries(imports, modules)
+    # Freeze interpreter-path evidence only after probes that may lazily import
+    # modules or load native libraries have completed.
+    path_environment = _path_environment(repo)
+    interpreter = _interpreter_runtime(path_environment)
     axes = {
         "physical_hardware": _axis(
             _physical_hardware(repo, nvidia, raw_numa, allocation, profile=profile)
