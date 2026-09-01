@@ -1839,6 +1839,53 @@ def _linux_resource_topology(
     }
 
 
+def _read_inherited_cpuset_pair(
+    *,
+    target: Path,
+    base: Path,
+    cpu_name: str,
+    mem_name: str,
+    allow_missing_ancestor: bool,
+) -> tuple[str | None, str | None]:
+    """Read the nearest observed cpuset effective pair without escaping its mount."""
+
+    try:
+        resolved_base = base.resolve()
+        current = target.resolve()
+        current.relative_to(resolved_base)
+    except (OSError, RuntimeError, ValueError):
+        return None, None
+
+    while True:
+        values: list[str | None] = []
+        missing = 0
+        for file_name in (cpu_name, mem_name):
+            candidate = current / file_name
+            try:
+                resolved_candidate = candidate.resolve()
+                resolved_candidate.relative_to(resolved_base)
+                value = resolved_candidate.read_text(encoding="ascii").strip()
+            except FileNotFoundError:
+                missing += 1
+                value = None
+            except (OSError, RuntimeError, UnicodeError, ValueError):
+                value = None
+            values.append(value)
+
+        if missing != 2 or not allow_missing_ancestor:
+            return values[0], values[1]
+        if current == resolved_base:
+            return None, None
+        parent = current.parent
+        try:
+            parent.relative_to(resolved_base)
+        except ValueError:
+            return None, None
+        if parent == current:
+            return None, None
+        current = parent
+
+
 def _linux_allocation(raw_numa: Mapping[str, Any]) -> dict[str, Any]:
     affinity: list[int] | None = None
     if hasattr(os, "sched_getaffinity"):
@@ -1888,28 +1935,28 @@ def _linux_allocation(raw_numa: Mapping[str, Any]) -> dict[str, Any]:
     if cgroup_path is not None:
         relative = cgroup_path.lstrip("/")
         base = Path("/sys/fs/cgroup") if cgroup_version == 2 else Path("/sys/fs/cgroup/cpuset")
-        target = (base / relative).resolve()
         try:
+            target = (base / relative).resolve()
             target.relative_to(base.resolve())
-        except (OSError, ValueError):
-            target = base / "__INVALID__"
-        cpu_name = "cpuset.cpus.effective" if cgroup_version == 2 else "cpuset.cpus"
-        mem_name = "cpuset.mems.effective" if cgroup_version == 2 else "cpuset.mems"
-        try:
-            cpus_effective = (target / cpu_name).read_text(encoding="ascii").strip()
-        except OSError:
-            cpus_effective = None
-        try:
-            mems_effective = (target / mem_name).read_text(encoding="ascii").strip()
-        except OSError:
-            mems_effective = None
+        except (OSError, RuntimeError, ValueError):
+            target = None
+        if target is not None:
+            cpu_name = "cpuset.cpus.effective" if cgroup_version == 2 else "cpuset.effective_cpus"
+            mem_name = "cpuset.mems.effective" if cgroup_version == 2 else "cpuset.effective_mems"
+            cpus_effective, mems_effective = _read_inherited_cpuset_pair(
+                target=target,
+                base=base,
+                cpu_name=cpu_name,
+                mem_name=mem_name,
+                allow_missing_ancestor=cgroup_version == 2,
+            )
     return {
         "cgroup": {
             "controllers": controllers,
             "cpus_effective": cpus_effective,
             "mems_effective": mems_effective,
             "path_sha256": _optional_text_hash(cgroup_path),
-            "probe_ok": cgroup_path is not None and cpus_effective is not None,
+            "probe_ok": bool(cgroup_path and cpus_effective and mems_effective),
             "version": cgroup_version,
         },
         "process_affinity": {"logical_cpu_ids": affinity, "probe_ok": affinity is not None},

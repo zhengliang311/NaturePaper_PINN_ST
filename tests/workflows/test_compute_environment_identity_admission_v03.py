@@ -2135,3 +2135,136 @@ def test_contract_byte_change_is_rejected_even_if_json_semantics_remain_valid() 
     assert json.loads(changed) == contract
     with pytest.raises(ComputeAuditError, match="raw-byte hash"):
         collector._validate_contract(contract, changed)
+
+
+def _write_cpuset_pair(path: Path, *, cpus: str, mems: str) -> None:
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "cpuset.cpus.effective").write_text(cpus, encoding="ascii")
+    (path / "cpuset.mems.effective").write_text(mems, encoding="ascii")
+
+
+def test_cpuset_effective_pair_inherits_across_missing_leaf_and_parent(tmp_path: Path) -> None:
+    base = tmp_path / "cgroup"
+    ancestor = base / "enabled"
+    target = ancestor / "slice" / "task"
+    target.mkdir(parents=True)
+    _write_cpuset_pair(ancestor, cpus="0-7\n", mems="0-1\n")
+
+    assert collector._read_inherited_cpuset_pair(
+        target=target,
+        base=base,
+        cpu_name="cpuset.cpus.effective",
+        mem_name="cpuset.mems.effective",
+        allow_missing_ancestor=True,
+    ) == ("0-7", "0-1")
+
+
+def test_cpuset_present_empty_pair_blocks_ancestor_inheritance(tmp_path: Path) -> None:
+    base = tmp_path / "cgroup"
+    parent = base / "parent"
+    target = parent / "task"
+    _write_cpuset_pair(parent, cpus="0-7", mems="0-1")
+    _write_cpuset_pair(target, cpus="", mems="\n")
+
+    assert collector._read_inherited_cpuset_pair(
+        target=target,
+        base=base,
+        cpu_name="cpuset.cpus.effective",
+        mem_name="cpuset.mems.effective",
+        allow_missing_ancestor=True,
+    ) == ("", "")
+
+
+@pytest.mark.parametrize("present_file", ["cpuset.cpus.effective", "cpuset.mems.effective"])
+def test_cpuset_partial_pair_does_not_mix_ancestor_values(
+    tmp_path: Path, present_file: str
+) -> None:
+    base = tmp_path / "cgroup"
+    target = base / "parent" / "task"
+    _write_cpuset_pair(base / "parent", cpus="0-7", mems="0-1")
+    target.mkdir()
+    (target / present_file).write_text("3", encoding="ascii")
+
+    cpus, mems = collector._read_inherited_cpuset_pair(
+        target=target,
+        base=base,
+        cpu_name="cpuset.cpus.effective",
+        mem_name="cpuset.mems.effective",
+        allow_missing_ancestor=True,
+    )
+
+    expected = ("3", None) if present_file.endswith("cpus.effective") else (None, "3")
+    assert (cpus, mems) == expected
+
+
+def test_cpuset_full_missing_chain_returns_none_pair(tmp_path: Path) -> None:
+    base = tmp_path / "cgroup"
+    target = base / "parent" / "task"
+    target.mkdir(parents=True)
+
+    assert collector._read_inherited_cpuset_pair(
+        target=target,
+        base=base,
+        cpu_name="cpuset.cpus.effective",
+        mem_name="cpuset.mems.effective",
+        allow_missing_ancestor=True,
+    ) == (None, None)
+
+
+def test_cpuset_inheritance_never_reads_above_mount_base(tmp_path: Path) -> None:
+    base = tmp_path / "cgroup"
+    target = base / "task"
+    target.mkdir(parents=True)
+    _write_cpuset_pair(tmp_path, cpus="0-99", mems="0-9")
+
+    assert collector._read_inherited_cpuset_pair(
+        target=target,
+        base=base,
+        cpu_name="cpuset.cpus.effective",
+        mem_name="cpuset.mems.effective",
+        allow_missing_ancestor=True,
+    ) == (None, None)
+
+
+def test_cpuset_malformed_nonempty_pair_is_preserved_for_verifier(tmp_path: Path) -> None:
+    base = tmp_path / "cgroup"
+    target = base / "task"
+    _write_cpuset_pair(base, cpus="0-7", mems="0-1")
+    _write_cpuset_pair(target, cpus="0-3,evil", mems="not-a-node")
+
+    cpus, mems = collector._read_inherited_cpuset_pair(
+        target=target,
+        base=base,
+        cpu_name="cpuset.cpus.effective",
+        mem_name="cpuset.mems.effective",
+        allow_missing_ancestor=True,
+    )
+    assert (cpus, mems) == ("0-3,evil", "not-a-node")
+
+    receipt = _receipt(phase="ENV_PRE", monotonic_ns=100)
+    receipt["allocation_identity"]["linux"]["cgroup"]["cpus_effective"] = cpus
+    receipt["allocation_identity"]["linux"]["cgroup"]["mems_effective"] = mems
+    _refresh_receipt(receipt)
+    with pytest.raises(ComputeAuditError):
+        verifier.verify_receipt(
+            canonical_json_bytes(receipt),
+            expected_phase="ENV_PRE",
+            contract_path=CONTRACT_PATH,
+        )
+
+
+def test_cgroup_v1_missing_effective_pair_does_not_inherit(tmp_path: Path) -> None:
+    base = tmp_path / "cpuset"
+    parent = base / "parent"
+    target = parent / "task"
+    target.mkdir(parents=True)
+    (parent / "cpuset.effective_cpus").write_text("0-7", encoding="ascii")
+    (parent / "cpuset.effective_mems").write_text("0-1", encoding="ascii")
+
+    assert collector._read_inherited_cpuset_pair(
+        target=target,
+        base=base,
+        cpu_name="cpuset.effective_cpus",
+        mem_name="cpuset.effective_mems",
+        allow_missing_ancestor=False,
+    ) == (None, None)
