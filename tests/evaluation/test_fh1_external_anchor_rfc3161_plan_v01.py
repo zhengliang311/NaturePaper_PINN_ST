@@ -34,16 +34,120 @@ def _resign(payload: dict[str, object], body_field: str) -> bytes:
     return _canonical(result)
 
 
-def _validator_digest(label: str = "registered-validator-profile") -> str:
+def _digest(label: str) -> str:
     return hashlib.sha256(label.encode("ascii")).hexdigest()
+
+
+def _validator_profile(
+    label: str = "registered-validator-profile",
+) -> anchor_v01.FH1RFC3161ValidatorProfileV01:
+    return anchor_v01.build_fh1_rfc3161_validator_profile_v01(
+        validator_source_file_sha256=_digest(f"{label}:source"),
+        validator_release_manifest_file_sha256=_digest(f"{label}:release-manifest"),
+        portable_runtime_lock_file_sha256=_digest(f"{label}:runtime-lock"),
+        openssl_runtime_manifest_file_sha256=_digest(f"{label}:openssl-runtime-manifest"),
+        openssl_executable_file_sha256=_digest(f"{label}:openssl"),
+        openssl_config_file_sha256=_digest(f"{label}:openssl-config"),
+        openssl_version="OpenSSL 3.5.5 test fixture",
+        cryptography_version="46.0.7",
+        python_version="3.13.12",
+    )
 
 
 def _policy(
     label: str = "registered-validator-profile",
 ) -> anchor_v01.FH1RFC3161AnchorValidationPolicyV01:
     return anchor_v01.build_fh1_rfc3161_anchor_validation_policy_v01(
-        validator_profile_sha256=_validator_digest(label)
+        validator_profile=_validator_profile(label)
     )
+
+
+def test_validator_profile_is_canonical_factory_only_and_self_hashed() -> None:
+    first = _validator_profile()
+    second = _validator_profile()
+    raw = first.canonical_json_bytes()
+    payload = json.loads(raw)
+
+    assert raw == second.canonical_json_bytes()
+    assert first.canonical_file_sha256 == hashlib.sha256(raw).hexdigest()
+    assert set(payload) == anchor_v01._VALIDATOR_PROFILE_KEYS
+    assert payload["validator_implementation_id"] == (
+        anchor_v01.RFC3161_VALIDATOR_IMPLEMENTATION_ID
+    )
+    assert payload["cms_verification_backend"] == (anchor_v01.RFC3161_CMS_VERIFICATION_BACKEND)
+    assert payload["x509_crl_verification_backend"] == (
+        anchor_v01.RFC3161_X509_CRL_VERIFICATION_BACKEND
+    )
+    assert payload["network_retrieval_during_validation"] is False
+    assert payload["machine_result_policy"] == anchor_v01.RFC3161_MACHINE_RESULT_POLICY
+    assert payload["profile_assertion_scope"] == anchor_v01.RFC3161_PROFILE_ASSERTION_SCOPE
+    assert payload["semantic_parser_id"] == anchor_v01.RFC3161_SEMANTIC_PARSER_ID
+    assert payload["accepted_pki_statuses"] == list(anchor_v01.ACCEPTED_PKI_STATUSES)
+    assert payload["require_tst_info_accuracy"] is True
+    assert payload["maximum_gen_time_fractional_digits"] == (
+        anchor_v01.MAXIMUM_GEN_TIME_FRACTIONAL_DIGITS
+    )
+    assert payload["response_encoding_profile"] == (anchor_v01.RFC3161_RESPONSE_ENCODING_PROFILE)
+    body = dict(payload)
+    observed = body.pop("validator_profile_body_sha256")
+    assert observed == hashlib.sha256(_canonical(body)).hexdigest()
+    assert len(raw) <= anchor_v01.MAX_RFC3161_VALIDATOR_PROFILE_BYTES
+    with pytest.raises(TypeError, match="factory-issued only"):
+        anchor_v01.FH1RFC3161ValidatorProfileV01()
+    with pytest.raises(AttributeError, match="immutable"):
+        first.extra = "x"  # type: ignore[attr-defined]
+    with pytest.raises(TypeError):
+        first.bindings["accepted_pki_statuses"] = (1,)  # type: ignore[index]
+
+
+@pytest.mark.parametrize(
+    ("field", "replacement"),
+    [
+        ("validator_implementation_id", "CALLER-SELECTED-VALIDATOR"),
+        ("cms_verification_backend", "CALLER-SELECTED-CMS"),
+        ("x509_crl_verification_backend", "CALLER-SELECTED-X509"),
+        ("trust_material_profile", "SYSTEM-TRUST-STORE"),
+        ("network_retrieval_during_validation", True),
+        ("machine_result_policy", "POOL-ACROSS-MACHINES"),
+        ("profile_assertion_scope", "SELF-ATTESTED-AS-VALID"),
+        ("semantic_parser_id", "CALLER-SELECTED-PARSER"),
+        ("request_algorithm_parameters_profile", "ABSENT-PARAMETERS"),
+        ("accepted_pki_statuses", [0, 1]),
+        ("require_tst_info_accuracy", False),
+        ("maximum_gen_time_fractional_digits", 9),
+        ("cms_verification_profile", "OPENSSL-EXIT-ONLY"),
+        ("response_encoding_profile", "REENCODE-WHOLE-CMS"),
+        ("certificate_path_profile", "SYSTEM-ALTERNATE-PATH"),
+        ("embedded_certificate_profile", "ALLOW-EXTRAS"),
+        ("revocation_profile", "ONLINE-BEST-EFFORT"),
+        ("backend_execution_profile", "SHELL-STRING"),
+        ("validator_source_file_sha256", "A" * 64),
+        ("openssl_version", "OpenSSL\n3.5.5"),
+    ],
+)
+def test_resigned_validator_profile_cannot_change_fixed_semantics_or_identity_shape(
+    field: str, replacement: object
+) -> None:
+    payload = json.loads(_validator_profile().canonical_json_bytes())
+    payload[field] = replacement
+    with pytest.raises((TypeError, anchor_v01.FH1ExternalAnchorRFC3161PlanV01Error)):
+        anchor_v01.load_fh1_rfc3161_validator_profile_v01(
+            _resign(payload, "validator_profile_body_sha256")
+        )
+
+
+def test_policy_binds_exact_complete_validator_profile_file() -> None:
+    profile = _validator_profile()
+    policy = anchor_v01.build_fh1_rfc3161_anchor_validation_policy_v01(validator_profile=profile)
+    payload = json.loads(policy.canonical_json_bytes())
+    assert payload["validator_profile_sha256"] == profile.canonical_file_sha256
+    assert payload["validator_profile_schema_version"] == (
+        anchor_v01.RFC3161_VALIDATOR_PROFILE_V01_SCHEMA_VERSION
+    )
+    with pytest.raises(TypeError, match="exact type FH1RFC3161ValidatorProfileV01"):
+        anchor_v01.build_fh1_rfc3161_anchor_validation_policy_v01(
+            validator_profile=object()  # type: ignore[arg-type]
+        )
 
 
 def _plan(
@@ -84,6 +188,7 @@ def test_registered_policy_is_deterministic_exact_and_self_hashed() -> None:
     assert tuple(payload["crl_distribution_uris"]) == (anchor_v01.GLOBALSIGN_CRL_DISTRIBUTION_URIS)
     assert payload["nonce_generation_profile"] == anchor_v01.RFC3161_NONCE_GENERATION_PROFILE
     assert payload["minimum_nonce_octets"] == anchor_v01.MINIMUM_NONCE_OCTETS
+    assert payload["maximum_nonce_octets"] == anchor_v01.MAXIMUM_NONCE_OCTETS
     assert payload["validator_profile_schema_version"] == (
         anchor_v01.RFC3161_VALIDATOR_PROFILE_V01_SCHEMA_VERSION
     )
@@ -92,8 +197,8 @@ def test_registered_policy_is_deterministic_exact_and_self_hashed() -> None:
     assert payload["maximum_timestamp_request_der_bytes"] == (
         anchor_v01.MAX_RFC3161_TIMESTAMP_REQUEST_DER_BYTES
     )
-    assert payload["maximum_timestamp_response_der_bytes"] == (
-        anchor_v01.MAX_RFC3161_TIMESTAMP_RESPONSE_DER_BYTES
+    assert payload["maximum_timestamp_response_bytes"] == (
+        anchor_v01.MAX_RFC3161_TIMESTAMP_RESPONSE_BYTES
     )
     assert payload["maximum_certificate_count"] == anchor_v01.MAX_RFC3161_CERTIFICATE_COUNT
     assert payload["maximum_certificate_der_bytes"] == (
@@ -143,13 +248,14 @@ def test_policy_is_factory_only_immutable_and_revalidates_its_seal() -> None:
         ("require_nonce", False),
         ("nonce_generation_profile", "CALLER-SELECTED-NONCE"),
         ("minimum_nonce_octets", 15),
+        ("maximum_nonce_octets", 17),
         ("cert_req", False),
         ("require_ess_cert_id_v2", False),
         ("require_exclusive_timestamping_eku", False),
         ("maximum_accuracy_microseconds", 1_000_001),
         ("minimum_plan_anchor_lead_microseconds", 59_999_999),
         ("maximum_timestamp_request_der_bytes", 16_383),
-        ("maximum_timestamp_response_der_bytes", 262_143),
+        ("maximum_timestamp_response_bytes", 262_143),
         ("maximum_certificate_count", 5),
         ("maximum_certificate_der_bytes", 65_535),
         ("maximum_certificate_chain_der_bytes", 262_143),
@@ -223,15 +329,20 @@ def test_policy_loader_rejects_noncanonical_duplicate_unknown_and_bad_self_hash(
         )
 
 
-def test_policy_builder_rejects_non_digest_and_boolean_validator_identity() -> None:
+def test_validator_profile_loader_rejects_noncanonical_and_tampered_seal() -> None:
+    profile = _validator_profile()
+    raw = profile.canonical_json_bytes()
+    with pytest.raises(TypeError, match="exact type bytes"):
+        anchor_v01.load_fh1_rfc3161_validator_profile_v01(bytearray(raw))
+    with pytest.raises(anchor_v01.FH1ExternalAnchorRFC3161PlanV01Error, match="canonical"):
+        anchor_v01.load_fh1_rfc3161_validator_profile_v01(b" " + raw)
+    payload = json.loads(raw)
+    payload["validator_profile_body_sha256"] = "0" * 64
+    with pytest.raises(anchor_v01.FH1ExternalAnchorRFC3161PlanV01Error, match="self-hash"):
+        anchor_v01.load_fh1_rfc3161_validator_profile_v01(_canonical(payload))
+    object.__setattr__(profile, "_canonical_bytes", b"{}\n")
     with pytest.raises(anchor_v01.FH1ExternalAnchorRFC3161PlanV01Error):
-        anchor_v01.build_fh1_rfc3161_anchor_validation_policy_v01(
-            validator_profile_sha256="not-a-digest"
-        )
-    with pytest.raises(TypeError, match="exact type str"):
-        anchor_v01.build_fh1_rfc3161_anchor_validation_policy_v01(
-            validator_profile_sha256=True  # type: ignore[arg-type]
-        )
+        profile.canonical_json_bytes()
 
 
 def test_plan_request_binds_exact_original_v02_file_policy_and_null_cut() -> None:

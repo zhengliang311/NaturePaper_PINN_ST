@@ -40,7 +40,23 @@ RFC3161_ANCHOR_EVIDENCE_BUNDLE_V01_SCHEMA_VERSION: Final = "FH1-RFC3161-ANCHOR-E
 RFC3161_VALIDATOR_PROFILE_V01_SCHEMA_VERSION: Final = "FH1-RFC3161-VALIDATOR-PROFILE-v0.1"
 RFC3161_PROTOCOL_PROFILE: Final = "RFC3161-RFC5816"
 RFC3161_PLAN_REQUEST_DOMAIN_SEPARATOR: Final = "FH1-RFC3161-PLAN-ANCHOR-v0.1"
-RFC3161_NONCE_GENERATION_PROFILE: Final = "CSPRNG-128-BIT-POSITIVE-INTEGER"
+RFC3161_NONCE_GENERATION_PROFILE: Final = "CSPRNG-16-OCTET-NONZERO-LEADING-MAGNITUDE"
+
+RFC3161_VALIDATOR_IMPLEMENTATION_ID: Final = "CASCADE-PINN-FH1-RFC3161-VALIDATOR-v0.1"
+RFC3161_CMS_VERIFICATION_BACKEND: Final = "OPENSSL-TS-VERIFY"
+RFC3161_X509_CRL_VERIFICATION_BACKEND: Final = "CRYPTOGRAPHY-X509-CRL-STRICT-OFFLINE"
+RFC3161_TRUST_MATERIAL_PROFILE: Final = "EVIDENCE-BUNDLE-PINNED-DER-ONLY"
+RFC3161_MACHINE_RESULT_POLICY: Final = "PROFILE-BOUND-NO-CROSS-PROFILE-POOLING"
+RFC3161_PROFILE_ASSERTION_SCOPE: Final = "DECLARED-IDENTITY-REQUIRES-RUNTIME-RECOMPUTATION"
+RFC3161_SEMANTIC_PARSER_ID: Final = "CASCADE-PINN-STRICT-RFC3161-PARSER-v0.1"
+RFC3161_REQUEST_ALGORITHM_PARAMETERS_PROFILE: Final = "SHA256-OID-WITH-EXPLICIT-NULL"
+RFC3161_CMS_VERIFICATION_PROFILE: Final = "SIGNATURE-AND-CONTENT-STRICT-CROSSCHECK-v0.1"
+RFC3161_RESPONSE_ENCODING_PROFILE: Final = "EXACT-CMS-BYTES-TSTINFO-STRICT-DER"
+RFC3161_CERTIFICATE_PATH_PROFILE: Final = "FIXED-FOUR-CERTIFICATE-PATH-AT-GENTIME"
+RFC3161_EMBEDDED_CERTIFICATE_PROFILE: Final = "PINNED-NONEMPTY-SUBSET-NO-EXTRAS"
+RFC3161_BACKEND_EXECUTION_PROFILE: Final = "NO-SHELL-FIXED-ARGV-TIMEOUT-BOUNDED-OUTPUT"
+ACCEPTED_PKI_STATUSES: Final = (0,)
+MAXIMUM_GEN_TIME_FRACTIONAL_DIGITS: Final = 6
 
 GLOBALSIGN_PROVIDER_PROFILE_ID: Final = "GLOBALSIGN-PUBLIC-RFC3161-R45-CODESIGN-2025"
 GLOBALSIGN_ANCHOR_PROVIDER_ID: Final = "GLOBALSIGN_PUBLIC_RFC3161_R45_CODESIGN"
@@ -75,13 +91,15 @@ GLOBALSIGN_CRL_DISTRIBUTION_URIS: Final = (
 OFFLINE_FULL_CHAIN_CRL_AT_GENERATION_TIME: Final = "OFFLINE_FULL_CHAIN_CRL_AT_GENERATION_TIME"
 PLAN_MANIFEST: Final = "PLAN_MANIFEST"
 MINIMUM_NONCE_OCTETS: Final = 16
+MAXIMUM_NONCE_OCTETS: Final = 16
 MAXIMUM_ACCURACY_MICROSECONDS: Final = 1_000_000
 MINIMUM_PLAN_ANCHOR_LEAD_MICROSECONDS: Final = 60_000_000
 
 MAX_RFC3161_ANCHOR_POLICY_BYTES: Final = 16 * 1024
+MAX_RFC3161_VALIDATOR_PROFILE_BYTES: Final = 16 * 1024
 MAX_RFC3161_REQUEST_ENVELOPE_BYTES: Final = 4 * 1024
 MAX_RFC3161_TIMESTAMP_REQUEST_DER_BYTES: Final = 16 * 1024
-MAX_RFC3161_TIMESTAMP_RESPONSE_DER_BYTES: Final = 256 * 1024
+MAX_RFC3161_TIMESTAMP_RESPONSE_BYTES: Final = 256 * 1024
 MAX_RFC3161_CERTIFICATE_COUNT: Final = 4
 MAX_RFC3161_CERTIFICATE_DER_BYTES: Final = 64 * 1024
 MAX_RFC3161_CERTIFICATE_CHAIN_DER_BYTES: Final = 256 * 1024
@@ -93,7 +111,40 @@ MAX_RFC3161_ANCHOR_EVIDENCE_BUNDLE_BYTES: Final = 4 * 1024 * 1024
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z", re.ASCII)
 _UTC_TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z\Z", re.ASCII)
 _POLICY_PROVENANCE = object()
+_VALIDATOR_PROFILE_PROVENANCE = object()
 _ENVELOPE_PROVENANCE = object()
+
+_VALIDATOR_PROFILE_KEYS: Final = {
+    "schema_version",
+    "validator_implementation_id",
+    "cms_verification_backend",
+    "x509_crl_verification_backend",
+    "trust_material_profile",
+    "network_retrieval_during_validation",
+    "machine_result_policy",
+    "profile_assertion_scope",
+    "semantic_parser_id",
+    "request_algorithm_parameters_profile",
+    "accepted_pki_statuses",
+    "require_tst_info_accuracy",
+    "maximum_gen_time_fractional_digits",
+    "cms_verification_profile",
+    "response_encoding_profile",
+    "certificate_path_profile",
+    "embedded_certificate_profile",
+    "revocation_profile",
+    "backend_execution_profile",
+    "validator_source_file_sha256",
+    "validator_release_manifest_file_sha256",
+    "portable_runtime_lock_file_sha256",
+    "openssl_runtime_manifest_file_sha256",
+    "openssl_executable_file_sha256",
+    "openssl_config_file_sha256",
+    "openssl_version",
+    "cryptography_version",
+    "python_version",
+    "validator_profile_body_sha256",
+}
 
 _POLICY_KEYS: Final = {
     "schema_version",
@@ -114,13 +165,14 @@ _POLICY_KEYS: Final = {
     "require_nonce",
     "nonce_generation_profile",
     "minimum_nonce_octets",
+    "maximum_nonce_octets",
     "cert_req",
     "require_ess_cert_id_v2",
     "require_exclusive_timestamping_eku",
     "maximum_accuracy_microseconds",
     "minimum_plan_anchor_lead_microseconds",
     "maximum_timestamp_request_der_bytes",
-    "maximum_timestamp_response_der_bytes",
+    "maximum_timestamp_response_bytes",
     "maximum_certificate_count",
     "maximum_certificate_der_bytes",
     "maximum_certificate_chain_der_bytes",
@@ -263,6 +315,18 @@ def _timestamp(value: object, *, name: str) -> datetime:
     return parsed
 
 
+def _bounded_ascii_text(value: object, *, name: str, maximum_bytes: int = 256) -> str:
+    if type(value) is not str:
+        raise TypeError(f"{name} must have exact type str")
+    try:
+        raw = value.encode("ascii", errors="strict")
+    except UnicodeEncodeError as exc:
+        raise FH1ExternalAnchorRFC3161PlanV01Error(f"{name} must be ASCII") from exc
+    if not raw or len(raw) > maximum_bytes or any(byte < 0x20 or byte > 0x7E for byte in raw):
+        raise FH1ExternalAnchorRFC3161PlanV01Error(f"{name} must be bounded printable ASCII")
+    return value
+
+
 def _resign(payload: dict[str, Any], *, body_field: str, maximum: int, name: str) -> bytes:
     body = dict(payload)
     body.pop(body_field, None)
@@ -358,6 +422,11 @@ def _validated_policy_payload(raw: object) -> dict[str, Any]:
         name="minimum_nonce_octets",
     )
     _exact_int(
+        payload["maximum_nonce_octets"],
+        expected=MAXIMUM_NONCE_OCTETS,
+        name="maximum_nonce_octets",
+    )
+    _exact_int(
         payload["maximum_accuracy_microseconds"],
         expected=MAXIMUM_ACCURACY_MICROSECONDS,
         name="maximum_accuracy_microseconds",
@@ -369,7 +438,7 @@ def _validated_policy_payload(raw: object) -> dict[str, Any]:
     )
     resource_bounds = {
         "maximum_timestamp_request_der_bytes": MAX_RFC3161_TIMESTAMP_REQUEST_DER_BYTES,
-        "maximum_timestamp_response_der_bytes": MAX_RFC3161_TIMESTAMP_RESPONSE_DER_BYTES,
+        "maximum_timestamp_response_bytes": MAX_RFC3161_TIMESTAMP_RESPONSE_BYTES,
         "maximum_certificate_count": MAX_RFC3161_CERTIFICATE_COUNT,
         "maximum_certificate_der_bytes": MAX_RFC3161_CERTIFICATE_DER_BYTES,
         "maximum_certificate_chain_der_bytes": MAX_RFC3161_CERTIFICATE_CHAIN_DER_BYTES,
@@ -386,6 +455,77 @@ def _validated_policy_payload(raw: object) -> dict[str, Any]:
         body_field="anchor_policy_body_sha256",
         maximum=MAX_RFC3161_ANCHOR_POLICY_BYTES,
         name="RFC 3161 anchor-validation policy",
+    )
+    return payload
+
+
+def _validated_validator_profile_payload(raw: object) -> dict[str, Any]:
+    payload = _strict_json_object(
+        raw,
+        maximum=MAX_RFC3161_VALIDATOR_PROFILE_BYTES,
+        name="RFC 3161 validator profile",
+    )
+    if set(payload) != _VALIDATOR_PROFILE_KEYS:
+        raise FH1ExternalAnchorRFC3161PlanV01Error(
+            "RFC 3161 validator profile has an unexpected key set"
+        )
+    fixed_text = {
+        "schema_version": RFC3161_VALIDATOR_PROFILE_V01_SCHEMA_VERSION,
+        "validator_implementation_id": RFC3161_VALIDATOR_IMPLEMENTATION_ID,
+        "cms_verification_backend": RFC3161_CMS_VERIFICATION_BACKEND,
+        "x509_crl_verification_backend": RFC3161_X509_CRL_VERIFICATION_BACKEND,
+        "trust_material_profile": RFC3161_TRUST_MATERIAL_PROFILE,
+        "machine_result_policy": RFC3161_MACHINE_RESULT_POLICY,
+        "profile_assertion_scope": RFC3161_PROFILE_ASSERTION_SCOPE,
+        "semantic_parser_id": RFC3161_SEMANTIC_PARSER_ID,
+        "request_algorithm_parameters_profile": (RFC3161_REQUEST_ALGORITHM_PARAMETERS_PROFILE),
+        "cms_verification_profile": RFC3161_CMS_VERIFICATION_PROFILE,
+        "response_encoding_profile": RFC3161_RESPONSE_ENCODING_PROFILE,
+        "certificate_path_profile": RFC3161_CERTIFICATE_PATH_PROFILE,
+        "embedded_certificate_profile": RFC3161_EMBEDDED_CERTIFICATE_PROFILE,
+        "revocation_profile": OFFLINE_FULL_CHAIN_CRL_AT_GENERATION_TIME,
+        "backend_execution_profile": RFC3161_BACKEND_EXECUTION_PROFILE,
+    }
+    for field, expected in fixed_text.items():
+        _exact_text(payload[field], expected=expected, name=field)
+    _exact_bool(
+        payload["network_retrieval_during_validation"],
+        expected=False,
+        name="network_retrieval_during_validation",
+    )
+    accepted_statuses = payload["accepted_pki_statuses"]
+    if type(accepted_statuses) is not list or tuple(accepted_statuses) != ACCEPTED_PKI_STATUSES:
+        raise FH1ExternalAnchorRFC3161PlanV01Error(
+            "accepted_pki_statuses differ from the registered profile"
+        )
+    for position, status in enumerate(accepted_statuses):
+        _exact_int(status, expected=ACCEPTED_PKI_STATUSES[position], name=f"PKI status {position}")
+    _exact_bool(
+        payload["require_tst_info_accuracy"],
+        expected=True,
+        name="require_tst_info_accuracy",
+    )
+    _exact_int(
+        payload["maximum_gen_time_fractional_digits"],
+        expected=MAXIMUM_GEN_TIME_FRACTIONAL_DIGITS,
+        name="maximum_gen_time_fractional_digits",
+    )
+    for field in (
+        "validator_source_file_sha256",
+        "validator_release_manifest_file_sha256",
+        "portable_runtime_lock_file_sha256",
+        "openssl_runtime_manifest_file_sha256",
+        "openssl_executable_file_sha256",
+        "openssl_config_file_sha256",
+    ):
+        _digest(payload[field], name=field)
+    for field in ("openssl_version", "cryptography_version", "python_version"):
+        _bounded_ascii_text(payload[field], name=field)
+    _validate_body_hash(
+        payload,
+        body_field="validator_profile_body_sha256",
+        maximum=MAX_RFC3161_VALIDATOR_PROFILE_BYTES,
+        name="RFC 3161 validator profile",
     )
     return payload
 
@@ -464,6 +604,29 @@ class FH1RFC3161AnchorValidationPolicyV01(_FactoryArtifact):
         )
 
 
+class FH1RFC3161ValidatorProfileV01(_FactoryArtifact):
+    """Factory-issued declared identity requiring later runtime recomputation."""
+
+    __slots__ = ("_canonical_bytes", "_provenance")
+
+    def canonical_json_bytes(self) -> bytes:
+        _validator_profile_payload(self)
+        return bytes(self._canonical_bytes)
+
+    @property
+    def canonical_file_sha256(self) -> str:
+        return _sha256(self.canonical_json_bytes())
+
+    @property
+    def bindings(self) -> MappingProxyType[str, object]:
+        return MappingProxyType(
+            {
+                key: tuple(value) if type(value) is list else value
+                for key, value in _validator_profile_payload(self).items()
+            }
+        )
+
+
 class FH1RFC3161PlanAnchorRequestEnvelopeV01(_FactoryArtifact):
     """Factory-issued canonical message-imprint preimage for one exact plan."""
 
@@ -512,6 +675,21 @@ def _envelope_payload(envelope: object) -> dict[str, Any]:
     return _validated_envelope_payload(raw)
 
 
+def _validator_profile_payload(profile: object) -> dict[str, Any]:
+    if type(profile) is not FH1RFC3161ValidatorProfileV01:
+        raise TypeError("profile must have exact type FH1RFC3161ValidatorProfileV01")
+    if getattr(profile, "_provenance", None) is not _VALIDATOR_PROFILE_PROVENANCE:
+        raise FH1ExternalAnchorRFC3161PlanV01Error(
+            "RFC 3161 validator profile was not factory-issued"
+        )
+    raw = getattr(profile, "_canonical_bytes", None)
+    if type(raw) is not bytes:
+        raise FH1ExternalAnchorRFC3161PlanV01Error(
+            "RFC 3161 validator profile sealed bytes are absent"
+        )
+    return _validated_validator_profile_payload(raw)
+
+
 def _issue_policy(raw: bytes) -> FH1RFC3161AnchorValidationPolicyV01:
     _validated_policy_payload(raw)
     policy = object.__new__(FH1RFC3161AnchorValidationPolicyV01)
@@ -530,12 +708,101 @@ def _issue_envelope(raw: bytes) -> FH1RFC3161PlanAnchorRequestEnvelopeV01:
     return envelope
 
 
-def build_fh1_rfc3161_anchor_validation_policy_v01(
-    *, validator_profile_sha256: str
-) -> FH1RFC3161AnchorValidationPolicyV01:
-    """Build the sole registered v0.1 GlobalSign policy; only validator identity varies."""
+def _issue_validator_profile(raw: bytes) -> FH1RFC3161ValidatorProfileV01:
+    _validated_validator_profile_payload(raw)
+    profile = object.__new__(FH1RFC3161ValidatorProfileV01)
+    object.__setattr__(profile, "_canonical_bytes", bytes(raw))
+    object.__setattr__(profile, "_provenance", _VALIDATOR_PROFILE_PROVENANCE)
+    _validator_profile_payload(profile)
+    return profile
 
-    checked_validator = _digest(validator_profile_sha256, name="validator profile digest")
+
+def build_fh1_rfc3161_validator_profile_v01(
+    *,
+    validator_source_file_sha256: str,
+    validator_release_manifest_file_sha256: str,
+    portable_runtime_lock_file_sha256: str,
+    openssl_runtime_manifest_file_sha256: str,
+    openssl_executable_file_sha256: str,
+    openssl_config_file_sha256: str,
+    openssl_version: str,
+    cryptography_version: str,
+    python_version: str,
+) -> FH1RFC3161ValidatorProfileV01:
+    """Build a canonical identity for one exact offline validation runtime."""
+
+    payload: dict[str, Any] = {
+        "schema_version": RFC3161_VALIDATOR_PROFILE_V01_SCHEMA_VERSION,
+        "validator_implementation_id": RFC3161_VALIDATOR_IMPLEMENTATION_ID,
+        "cms_verification_backend": RFC3161_CMS_VERIFICATION_BACKEND,
+        "x509_crl_verification_backend": RFC3161_X509_CRL_VERIFICATION_BACKEND,
+        "trust_material_profile": RFC3161_TRUST_MATERIAL_PROFILE,
+        "network_retrieval_during_validation": False,
+        "machine_result_policy": RFC3161_MACHINE_RESULT_POLICY,
+        "profile_assertion_scope": RFC3161_PROFILE_ASSERTION_SCOPE,
+        "semantic_parser_id": RFC3161_SEMANTIC_PARSER_ID,
+        "request_algorithm_parameters_profile": (RFC3161_REQUEST_ALGORITHM_PARAMETERS_PROFILE),
+        "accepted_pki_statuses": list(ACCEPTED_PKI_STATUSES),
+        "require_tst_info_accuracy": True,
+        "maximum_gen_time_fractional_digits": MAXIMUM_GEN_TIME_FRACTIONAL_DIGITS,
+        "cms_verification_profile": RFC3161_CMS_VERIFICATION_PROFILE,
+        "response_encoding_profile": RFC3161_RESPONSE_ENCODING_PROFILE,
+        "certificate_path_profile": RFC3161_CERTIFICATE_PATH_PROFILE,
+        "embedded_certificate_profile": RFC3161_EMBEDDED_CERTIFICATE_PROFILE,
+        "revocation_profile": OFFLINE_FULL_CHAIN_CRL_AT_GENERATION_TIME,
+        "backend_execution_profile": RFC3161_BACKEND_EXECUTION_PROFILE,
+        "validator_source_file_sha256": _digest(
+            validator_source_file_sha256, name="validator_source_file_sha256"
+        ),
+        "validator_release_manifest_file_sha256": _digest(
+            validator_release_manifest_file_sha256,
+            name="validator_release_manifest_file_sha256",
+        ),
+        "portable_runtime_lock_file_sha256": _digest(
+            portable_runtime_lock_file_sha256,
+            name="portable_runtime_lock_file_sha256",
+        ),
+        "openssl_runtime_manifest_file_sha256": _digest(
+            openssl_runtime_manifest_file_sha256,
+            name="openssl_runtime_manifest_file_sha256",
+        ),
+        "openssl_executable_file_sha256": _digest(
+            openssl_executable_file_sha256,
+            name="openssl_executable_file_sha256",
+        ),
+        "openssl_config_file_sha256": _digest(
+            openssl_config_file_sha256, name="openssl_config_file_sha256"
+        ),
+        "openssl_version": _bounded_ascii_text(openssl_version, name="openssl_version"),
+        "cryptography_version": _bounded_ascii_text(
+            cryptography_version, name="cryptography_version"
+        ),
+        "python_version": _bounded_ascii_text(python_version, name="python_version"),
+    }
+    raw = _resign(
+        payload,
+        body_field="validator_profile_body_sha256",
+        maximum=MAX_RFC3161_VALIDATOR_PROFILE_BYTES,
+        name="RFC 3161 validator profile",
+    )
+    return _issue_validator_profile(raw)
+
+
+def load_fh1_rfc3161_validator_profile_v01(raw: object) -> FH1RFC3161ValidatorProfileV01:
+    """Load an exact canonical validator profile without asserting runtime presence."""
+
+    if type(raw) is not bytes:
+        raise TypeError("RFC 3161 validator profile bytes must have exact type bytes")
+    return _issue_validator_profile(raw)
+
+
+def build_fh1_rfc3161_anchor_validation_policy_v01(
+    *, validator_profile: FH1RFC3161ValidatorProfileV01
+) -> FH1RFC3161AnchorValidationPolicyV01:
+    """Build the registered policy around one exact canonical validator profile."""
+
+    checked_validator = _validator_profile_payload(validator_profile)
+    validator_raw = validator_profile.canonical_json_bytes()
     payload: dict[str, Any] = {
         "schema_version": RFC3161_ANCHOR_POLICY_V01_SCHEMA_VERSION,
         "provider_profile_id": GLOBALSIGN_PROVIDER_PROFILE_ID,
@@ -555,13 +822,14 @@ def build_fh1_rfc3161_anchor_validation_policy_v01(
         "require_nonce": True,
         "nonce_generation_profile": RFC3161_NONCE_GENERATION_PROFILE,
         "minimum_nonce_octets": MINIMUM_NONCE_OCTETS,
+        "maximum_nonce_octets": MAXIMUM_NONCE_OCTETS,
         "cert_req": True,
         "require_ess_cert_id_v2": True,
         "require_exclusive_timestamping_eku": True,
         "maximum_accuracy_microseconds": MAXIMUM_ACCURACY_MICROSECONDS,
         "minimum_plan_anchor_lead_microseconds": (MINIMUM_PLAN_ANCHOR_LEAD_MICROSECONDS),
         "maximum_timestamp_request_der_bytes": MAX_RFC3161_TIMESTAMP_REQUEST_DER_BYTES,
-        "maximum_timestamp_response_der_bytes": MAX_RFC3161_TIMESTAMP_RESPONSE_DER_BYTES,
+        "maximum_timestamp_response_bytes": MAX_RFC3161_TIMESTAMP_RESPONSE_BYTES,
         "maximum_certificate_count": MAX_RFC3161_CERTIFICATE_COUNT,
         "maximum_certificate_der_bytes": MAX_RFC3161_CERTIFICATE_DER_BYTES,
         "maximum_certificate_chain_der_bytes": MAX_RFC3161_CERTIFICATE_CHAIN_DER_BYTES,
@@ -574,8 +842,8 @@ def build_fh1_rfc3161_anchor_validation_policy_v01(
         "validation_report_schema_version": (
             plan_v02.EXTERNAL_ANCHOR_VALIDATION_REPORT_V01_SCHEMA_VERSION
         ),
-        "validator_profile_schema_version": RFC3161_VALIDATOR_PROFILE_V01_SCHEMA_VERSION,
-        "validator_profile_sha256": checked_validator,
+        "validator_profile_schema_version": checked_validator["schema_version"],
+        "validator_profile_sha256": _sha256(validator_raw),
     }
     raw = _resign(
         payload,
@@ -714,9 +982,11 @@ def validate_fh1_rfc3161_plan_anchor_request_envelope_v01(
 
 
 __all__ = [
+    "ACCEPTED_PKI_STATUSES",
     "FH1ExternalAnchorRFC3161PlanV01Error",
     "FH1RFC3161AnchorValidationPolicyV01",
     "FH1RFC3161PlanAnchorRequestEnvelopeV01",
+    "FH1RFC3161ValidatorProfileV01",
     "GLOBALSIGN_ANCHOR_PROVIDER_ID",
     "GLOBALSIGN_CRL_DISTRIBUTION_URIS",
     "GLOBALSIGN_INTERMEDIATE_CERTIFICATE_SHA256",
@@ -726,6 +996,8 @@ __all__ = [
     "GLOBALSIGN_TRUST_ANCHOR_CERTIFICATE_SHA256",
     "GLOBALSIGN_TSA_POLICY_OID",
     "MAXIMUM_ACCURACY_MICROSECONDS",
+    "MAXIMUM_GEN_TIME_FRACTIONAL_DIGITS",
+    "MAXIMUM_NONCE_OCTETS",
     "MAX_RFC3161_ANCHOR_EVIDENCE_BUNDLE_BYTES",
     "MAX_RFC3161_ANCHOR_POLICY_BYTES",
     "MAX_RFC3161_CERTIFICATE_CHAIN_DER_BYTES",
@@ -736,7 +1008,8 @@ __all__ = [
     "MAX_RFC3161_CRL_DER_BYTES",
     "MAX_RFC3161_REQUEST_ENVELOPE_BYTES",
     "MAX_RFC3161_TIMESTAMP_REQUEST_DER_BYTES",
-    "MAX_RFC3161_TIMESTAMP_RESPONSE_DER_BYTES",
+    "MAX_RFC3161_TIMESTAMP_RESPONSE_BYTES",
+    "MAX_RFC3161_VALIDATOR_PROFILE_BYTES",
     "MINIMUM_NONCE_OCTETS",
     "MINIMUM_PLAN_ANCHOR_LEAD_MICROSECONDS",
     "OFFLINE_FULL_CHAIN_CRL_AT_GENERATION_TIME",
@@ -744,17 +1017,32 @@ __all__ = [
     "RFC3161_ANCHOR_EVIDENCE_BUNDLE_V01_SCHEMA_VERSION",
     "RFC3161_ANCHOR_POLICY_V01_SCHEMA_VERSION",
     "RFC3161_ANCHOR_REQUEST_ENVELOPE_V01_SCHEMA_VERSION",
+    "RFC3161_BACKEND_EXECUTION_PROFILE",
+    "RFC3161_CERTIFICATE_PATH_PROFILE",
+    "RFC3161_CMS_VERIFICATION_BACKEND",
+    "RFC3161_CMS_VERIFICATION_PROFILE",
+    "RFC3161_EMBEDDED_CERTIFICATE_PROFILE",
+    "RFC3161_MACHINE_RESULT_POLICY",
     "RFC3161_NONCE_GENERATION_PROFILE",
     "RFC3161_PLAN_REQUEST_DOMAIN_SEPARATOR",
+    "RFC3161_PROFILE_ASSERTION_SCOPE",
     "RFC3161_PROTOCOL_PROFILE",
+    "RFC3161_REQUEST_ALGORITHM_PARAMETERS_PROFILE",
+    "RFC3161_RESPONSE_ENCODING_PROFILE",
+    "RFC3161_SEMANTIC_PARSER_ID",
+    "RFC3161_TRUST_MATERIAL_PROFILE",
+    "RFC3161_VALIDATOR_IMPLEMENTATION_ID",
     "RFC3161_VALIDATOR_PROFILE_V01_SCHEMA_VERSION",
+    "RFC3161_X509_CRL_VERIFICATION_BACKEND",
     "SHA256_NAME",
     "SHA256_OID",
     "SHA384_OID",
     "SHA384_WITH_RSA_OID",
     "build_fh1_rfc3161_anchor_validation_policy_v01",
+    "build_fh1_rfc3161_validator_profile_v01",
     "derive_fh1_rfc3161_plan_anchor_request_envelope_v01",
     "load_fh1_rfc3161_anchor_validation_policy_v01",
     "load_fh1_rfc3161_plan_anchor_request_envelope_v01",
+    "load_fh1_rfc3161_validator_profile_v01",
     "validate_fh1_rfc3161_plan_anchor_request_envelope_v01",
 ]
