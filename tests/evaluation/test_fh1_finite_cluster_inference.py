@@ -40,6 +40,33 @@ def _clone_brier_evidence(
     return cloned
 
 
+def _clone_inference_artifact(
+    artifact: FH1FiniteClusterInferenceCandidatesV01,
+) -> FH1FiniteClusterInferenceCandidatesV01:
+    cloned = object.__new__(FH1FiniteClusterInferenceCandidatesV01)
+    for slot in FH1FiniteClusterInferenceCandidatesV01.__slots__:
+        object.__setattr__(cloned, slot, getattr(artifact, slot))
+    return cloned
+
+
+def _install_evidence_replay_counter(
+    monkeypatch: pytest.MonkeyPatch,
+) -> dict[str, int]:
+    original = score_bridge_v02._validated_parent_cluster_brier_v02
+    counts = {"full": 0, "shallow": 0}
+
+    def counted(
+        artifact: FH1ParentClusterBrierEvidenceV02,
+        *,
+        replay_dependencies: bool = True,
+    ) -> dict[str, object]:
+        counts["full" if replay_dependencies else "shallow"] += 1
+        return original(artifact, replay_dependencies=replay_dependencies)
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_parent_cluster_brier_v02", counted)
+    return counts
+
+
 def _tampered_brier_identity(evidence: FH1ParentClusterBrierEvidenceV02) -> tuple[bytes, str]:
     payload = json.loads(evidence._canonical_bytes)
     row = payload["cluster_rows"][0]
@@ -568,6 +595,14 @@ def test_inference_uses_one_full_evidence_replay_per_public_call(
     assert counts["shallow"] == 1
 
     counts.update(full=0, shallow=0)
+    _ = artifact.artifact_sha256
+    _ = artifact.method_results
+    _ = artifact.authority_flags
+    _ = artifact.confirmatory_inference_authorized
+    artifact.canonical_json_bytes()
+    assert counts == {"full": 0, "shallow": 0}
+
+    counts.update(full=0, shallow=0)
     _evaluate_one_cluster(one_cluster_evidence)
     _evaluate_one_cluster(one_cluster_evidence)
     assert counts["full"] == 2
@@ -796,6 +831,128 @@ def test_explicit_validator_replays_all_inputs_and_rejects_wrong_plan(
             inference_source_record_raw=INFERENCE_SOURCE_RAW,
             inference_compute_environment_record_raw=INFERENCE_ENVIRONMENT_RAW,
         )
+
+
+@pytest.mark.parametrize(
+    "attachment_name",
+    (
+        "_evidence",
+        "_parameters",
+        "_analysis_plan_record_raw",
+        "_inference_source_record_raw",
+        "_inference_compute_environment_record_raw",
+    ),
+)
+def test_explicit_validator_rejects_equal_factory_attachment_replacement(
+    one_cluster_artifact: FH1FiniteClusterInferenceCandidatesV01,
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+    attachment_name: str,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    counts = _install_evidence_replay_counter(monkeypatch)
+    cloned = _clone_inference_artifact(one_cluster_artifact)
+    original_canonical_bytes = cloned._canonical_bytes
+    original = getattr(cloned, attachment_name)
+    if attachment_name == "_evidence":
+        replacement = _clone_brier_evidence(one_cluster_evidence)
+        assert replacement._canonical_bytes == original._canonical_bytes
+    elif attachment_name == "_parameters":
+        replacement = tuple(list(original))
+        assert replacement == original
+    else:
+        replacement = bytes(bytearray(original))
+        assert replacement == original
+    assert replacement is not original
+    object.__setattr__(cloned, attachment_name, replacement)
+    assert cloned._canonical_bytes == original_canonical_bytes
+
+    with pytest.raises(
+        FH1FiniteClusterInferenceError,
+        match="factory-bound attachment identity drifted",
+    ):
+        validate_fh1_parent_cluster_inference_candidates_v01(
+            cloned,
+            evidence=one_cluster_evidence,
+            minimum_brier_reduction=0.05,
+            alpha=0.025,
+            minimum_parent_clusters=2,
+            maximum_candidate_failure_rate=0.9,
+            exact_rademacher_max_clusters=12,
+            monte_carlo_draws=9999,
+            monte_carlo_seed=419,
+            analysis_plan_record_raw=ANALYSIS_PLAN_RAW,
+            inference_source_record_raw=INFERENCE_SOURCE_RAW,
+            inference_compute_environment_record_raw=INFERENCE_ENVIRONMENT_RAW,
+        )
+    assert counts == {"full": 0, "shallow": 0}
+
+
+def test_explicit_validator_requires_exact_factory_bound_evidence_identity(
+    one_cluster_artifact: FH1FiniteClusterInferenceCandidatesV01,
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    counts = _install_evidence_replay_counter(monkeypatch)
+    canonical_equal_evidence = _clone_brier_evidence(one_cluster_evidence)
+    assert canonical_equal_evidence._canonical_bytes == one_cluster_evidence._canonical_bytes
+    with pytest.raises(FH1FiniteClusterInferenceError, match="caller evidence differs"):
+        validate_fh1_parent_cluster_inference_candidates_v01(
+            one_cluster_artifact,
+            evidence=canonical_equal_evidence,
+            minimum_brier_reduction=0.05,
+            alpha=0.025,
+            minimum_parent_clusters=2,
+            maximum_candidate_failure_rate=0.9,
+            exact_rademacher_max_clusters=12,
+            monte_carlo_draws=9999,
+            monte_carlo_seed=419,
+            analysis_plan_record_raw=ANALYSIS_PLAN_RAW,
+            inference_source_record_raw=INFERENCE_SOURCE_RAW,
+            inference_compute_environment_record_raw=INFERENCE_ENVIRONMENT_RAW,
+        )
+    assert counts == {"full": 0, "shallow": 0}
+
+
+@pytest.mark.parametrize(
+    ("field", "wrong_value"),
+    (
+        ("minimum_parent_clusters", 3),
+        ("analysis_plan_record_raw", b'{"plan_id":"different-plan"}\n'),
+        ("inference_source_record_raw", b"different-inference-source\n"),
+        (
+            "inference_compute_environment_record_raw",
+            b'{"machine_id":"other-test-cpu","role":"software-test"}\n',
+        ),
+    ),
+)
+def test_wrong_caller_boundary_is_rejected_before_full_evidence_replay(
+    one_cluster_artifact: FH1FiniteClusterInferenceCandidatesV01,
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+    monkeypatch: pytest.MonkeyPatch,
+    field: str,
+    wrong_value: object,
+) -> None:
+    counts = _install_evidence_replay_counter(monkeypatch)
+    arguments: dict[str, object] = {
+        "evidence": one_cluster_evidence,
+        "minimum_brier_reduction": 0.05,
+        "alpha": 0.025,
+        "minimum_parent_clusters": 2,
+        "maximum_candidate_failure_rate": 0.9,
+        "exact_rademacher_max_clusters": 12,
+        "monte_carlo_draws": 9999,
+        "monte_carlo_seed": 419,
+        "analysis_plan_record_raw": ANALYSIS_PLAN_RAW,
+        "inference_source_record_raw": INFERENCE_SOURCE_RAW,
+        "inference_compute_environment_record_raw": INFERENCE_ENVIRONMENT_RAW,
+    }
+    arguments[field] = wrong_value
+    with pytest.raises(FH1FiniteClusterInferenceError, match="deterministic replay"):
+        validate_fh1_parent_cluster_inference_candidates_v01(
+            one_cluster_artifact,
+            **arguments,  # type: ignore[arg-type]
+        )
+    assert counts == {"full": 0, "shallow": 0}
 
 
 @pytest.mark.parametrize(

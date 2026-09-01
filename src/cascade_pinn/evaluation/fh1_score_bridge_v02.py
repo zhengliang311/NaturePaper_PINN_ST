@@ -602,7 +602,7 @@ def _validated_location_mapping_bundle(raw: bytes) -> tuple[dict[str, Any], str]
 @dataclass(frozen=True, slots=True)
 class _ValidatedLocationMappingContext:
     raw: bytes
-    payload: dict[str, Any]
+    payload: dict[str, Any] | None
     bundle_sha256: str
     receipts_by_event: dict[str, dict[str, Any]]
 
@@ -627,6 +627,7 @@ def _validated_location_mapping_record(
     origin: SealedEventOrigin,
     mapping_context: _ValidatedLocationMappingContext | None = None,
     payload_memo: _PublicPayloadMemo | None = None,
+    dependency_memo: _CallLocalDependencyMemo | None = None,
     binding_cache: dict[tuple[int, int, int], tuple[object, ...]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], str]:
     _raw_bytes(
@@ -661,16 +662,28 @@ def _validated_location_mapping_record(
     if receipt is None:
         raise FH1ScoreBridgeV02Error("mapping bundle lacks exactly one receipt for event")
     registry_row = receipt["registry_row"]
-    _, graph_raw = memo.get(
-        graph,
-        exact_type=MovementSpillbackGraph,
-        name="endpoint graph",
-    )
-    origin_payload, origin_raw = memo.get(
-        origin,
-        exact_type=SealedEventOrigin,
-        name="sealed event origin",
-    )
+    if dependency_memo is None:
+        _, graph_raw = memo.get(
+            graph,
+            exact_type=MovementSpillbackGraph,
+            name="endpoint graph",
+        )
+        origin_payload, origin_raw = memo.get(
+            origin,
+            exact_type=SealedEventOrigin,
+            name="sealed event origin",
+        )
+    else:
+        _, graph_raw = dependency_memo.get(
+            graph,
+            exact_type=MovementSpillbackGraph,
+            name="endpoint graph",
+        )
+        origin_payload, origin_raw = dependency_memo.get(
+            origin,
+            exact_type=SealedEventOrigin,
+            name="sealed event origin",
+        )
     expected_row = {
         "frozen_location_reference_id": eligibility["origin_frozen_location_reference_id"],
         "graph_sha256": _sha256(graph_raw),
@@ -956,6 +969,192 @@ class _PublicPayloadMemo:
             raise FH1ScoreBridgeV02Error("public-payload attachment drifted during validation")
         self._rows[id(artifact)] = (artifact, payload, raw, provenance_before)
         return payload, raw
+
+
+@dataclass(frozen=True, slots=True)
+class _CallLocalDependencySnapshot:
+    """One officially validated dependency state, reusable only in this call."""
+
+    artifact: object
+    exact_type: type
+    digest_slot: str
+    raw: bytes
+    digest: str
+    provenance: object
+    payload: dict[str, Any] | None
+    attachments: tuple[tuple[str, object], ...]
+    name: str
+
+
+class _CallLocalDependencyMemo:
+    """Reuse endpoint dependency bytes after one official validation.
+
+    This memo is constructed inside one public factory call and is never attached
+    to a returned artifact.  It therefore cannot suppress validation in a later
+    public call.
+    """
+
+    __slots__ = ("_rows",)
+
+    def __init__(self) -> None:
+        self._rows: dict[int, _CallLocalDependencySnapshot] = {}
+
+    @staticmethod
+    def capture_before_official_validation(
+        artifact: object,
+        *,
+        exact_type: type,
+        digest_slot: str,
+        attachment_slots: tuple[str, ...] = (),
+        name: str,
+    ) -> _CallLocalDependencySnapshot:
+        if type(artifact) is not exact_type:
+            raise TypeError(f"{name} must have exact type {exact_type.__name__}")
+        try:
+            raw = object.__getattribute__(artifact, "_canonical_bytes")
+            digest = object.__getattribute__(artifact, digest_slot)
+            provenance = object.__getattribute__(artifact, "_provenance")
+            attachments = tuple(
+                (slot, object.__getattribute__(artifact, slot)) for slot in attachment_slots
+            )
+        except AttributeError as exc:
+            raise FH1ScoreBridgeV02Error(
+                f"{name} state disappeared before official validation"
+            ) from exc
+        if type(raw) is not bytes or type(digest) is not str:
+            raise FH1ScoreBridgeV02Error(
+                f"{name} sealed bytes or digest has an invalid type before official validation"
+            )
+        return _CallLocalDependencySnapshot(
+            artifact=artifact,
+            exact_type=exact_type,
+            digest_slot=digest_slot,
+            raw=raw,
+            digest=digest,
+            provenance=provenance,
+            payload=None,
+            attachments=attachments,
+            name=name,
+        )
+
+    @staticmethod
+    def _sweep(snapshot: _CallLocalDependencySnapshot) -> None:
+        artifact = snapshot.artifact
+        if type(artifact) is not snapshot.exact_type:
+            raise FH1ScoreBridgeV02Error(f"{snapshot.name} type drifted after official validation")
+        try:
+            raw = object.__getattribute__(artifact, "_canonical_bytes")
+            digest = object.__getattribute__(artifact, snapshot.digest_slot)
+            provenance = object.__getattribute__(artifact, "_provenance")
+            attachments = tuple(
+                (slot, object.__getattribute__(artifact, slot)) for slot, _ in snapshot.attachments
+            )
+        except AttributeError as exc:
+            raise FH1ScoreBridgeV02Error(
+                f"{snapshot.name} state disappeared after official validation"
+            ) from exc
+        if (
+            type(raw) is not bytes
+            or type(digest) is not str
+            or raw != snapshot.raw
+            or digest != snapshot.digest
+            or digest != _sha256(raw)
+            or provenance is not snapshot.provenance
+            or any(
+                observed is not expected
+                for (_, observed), (_, expected) in zip(
+                    attachments, snapshot.attachments, strict=True
+                )
+            )
+        ):
+            raise FH1ScoreBridgeV02Error(f"{snapshot.name} drifted after official validation")
+
+    def remember_after_official_validation(
+        self,
+        snapshot: _CallLocalDependencySnapshot,
+    ) -> tuple[dict[str, Any], bytes]:
+        self._sweep(snapshot)
+        cached = self._rows.get(id(snapshot.artifact))
+        if cached is not None:
+            if cached.artifact is not snapshot.artifact:
+                raise FH1ScoreBridgeV02Error("dependency snapshot identity collision")
+            self._sweep(cached)
+            if cached.raw != snapshot.raw or cached.provenance is not snapshot.provenance:
+                raise FH1ScoreBridgeV02Error(
+                    f"{snapshot.name} differs from its earlier call-local snapshot"
+                )
+            if cached.payload is None:  # pragma: no cover - stored snapshots are validated
+                raise FH1ScoreBridgeV02Error("dependency snapshot lacks its validated payload")
+            return cached.payload, cached.raw
+        try:
+            payload = json.loads(snapshot.raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise FH1ScoreBridgeV02Error(
+                f"{snapshot.name} canonical bytes are invalid after official validation"
+            ) from exc
+        if type(payload) is not dict or _canonical_bytes(payload) != snapshot.raw:
+            raise FH1ScoreBridgeV02Error(
+                f"{snapshot.name} bytes are not canonical JSON after official validation"
+            )
+        validated = _CallLocalDependencySnapshot(
+            artifact=snapshot.artifact,
+            exact_type=snapshot.exact_type,
+            digest_slot=snapshot.digest_slot,
+            raw=snapshot.raw,
+            digest=snapshot.digest,
+            provenance=snapshot.provenance,
+            payload=payload,
+            attachments=snapshot.attachments,
+            name=snapshot.name,
+        )
+        self._rows[id(snapshot.artifact)] = validated
+        return payload, snapshot.raw
+
+    def get(
+        self,
+        artifact: object,
+        *,
+        exact_type: type,
+        name: str,
+    ) -> tuple[dict[str, Any], bytes]:
+        cached = self._rows.get(id(artifact))
+        if cached is None or cached.artifact is not artifact:
+            raise FH1ScoreBridgeV02Error(f"{name} lacks an official call-local validation snapshot")
+        if cached.exact_type is not exact_type:
+            raise TypeError(f"{name} must have exact type {exact_type.__name__}")
+        self._sweep(cached)
+        if cached.payload is None:  # pragma: no cover - stored snapshots are validated
+            raise FH1ScoreBridgeV02Error(f"{name} lacks its validated payload")
+        return cached.payload, cached.raw
+
+    def get_or_validate_public(
+        self,
+        artifact: object,
+        *,
+        exact_type: type,
+        digest_slot: str,
+        name: str,
+    ) -> tuple[dict[str, Any], bytes]:
+        cached = self._rows.get(id(artifact))
+        if cached is not None:
+            return self.get(artifact, exact_type=exact_type, name=name)
+        before = self.capture_before_official_validation(
+            artifact,
+            exact_type=exact_type,
+            digest_slot=digest_slot,
+            name=name,
+        )
+        payload, raw = _public_payload(artifact, exact_type=exact_type, name=name)
+        validated_payload, validated_raw = self.remember_after_official_validation(before)
+        if payload != validated_payload or raw != validated_raw:
+            raise FH1ScoreBridgeV02Error(
+                f"{name} changed during its first official public validation"
+            )
+        return validated_payload, validated_raw
+
+    def sweep_all(self) -> None:
+        for snapshot in self._rows.values():
+            self._sweep(snapshot)
 
 
 def _strict_payload(
@@ -1659,6 +1858,17 @@ _PREDICTION_VALIDATION_INPUT_FIELDS: Final = (
     "compute_environment_record_raw",
     "sealed_record",
 )
+_ENDPOINT_VALIDATION_INPUT_FIELDS: Final = (
+    "landmark_input",
+    "assessment",
+    "graph",
+    "origin",
+    "registry",
+    "parameters",
+    "evidence",
+    "location_to_graph_origin_mapping_record_raw",
+    "compute_environment_record_raw",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -2003,18 +2213,33 @@ def _validate_origin_binding(
     record: dict[str, Any],
     eligibility: dict[str, Any],
     payload_memo: _PublicPayloadMemo | None = None,
+    dependency_memo: _CallLocalDependencyMemo | None = None,
 ) -> tuple[dict[str, Any], str, dict[str, Any], str]:
-    memo = _PublicPayloadMemo() if payload_memo is None else payload_memo
-    graph_payload, graph_raw = memo.get(
-        graph,
-        exact_type=MovementSpillbackGraph,
-        name="endpoint graph",
-    )
-    origin_payload, origin_raw = memo.get(
-        origin,
-        exact_type=SealedEventOrigin,
-        name="sealed event origin",
-    )
+    if dependency_memo is None:
+        memo = _PublicPayloadMemo() if payload_memo is None else payload_memo
+        graph_payload, graph_raw = memo.get(
+            graph,
+            exact_type=MovementSpillbackGraph,
+            name="endpoint graph",
+        )
+        origin_payload, origin_raw = memo.get(
+            origin,
+            exact_type=SealedEventOrigin,
+            name="sealed event origin",
+        )
+    else:
+        graph_payload, graph_raw = dependency_memo.get_or_validate_public(
+            graph,
+            exact_type=MovementSpillbackGraph,
+            digest_slot="_graph_sha256",
+            name="endpoint graph",
+        )
+        origin_payload, origin_raw = dependency_memo.get_or_validate_public(
+            origin,
+            exact_type=SealedEventOrigin,
+            digest_slot="_origin_sha256",
+            name="sealed event origin",
+        )
     graph_sha256 = _sha256(graph_raw)
     origin_sha256 = _sha256(origin_raw)
     if origin_payload["graph_sha256"] != graph_sha256:
@@ -2034,12 +2259,14 @@ def _validate_origin_binding(
 def _endpoint_row(
     value: EndpointValidationInputV02,
     *,
+    input_fields: dict[str, object],
     master_item: _ValidatedLandmarkRecord,
     city_id: str,
     compute_environment_record_raw: bytes,
     compute_environment_context: _ValidatedComputeEnvironmentContext,
     mapping_context: _ValidatedLocationMappingContext,
     payload_memo: _PublicPayloadMemo,
+    dependency_memo: _CallLocalDependencyMemo,
     mapping_binding_cache: dict[tuple[int, int, int], tuple[object, ...]],
 ) -> dict[str, Any]:
     if type(value) is not EndpointValidationInputV02:
@@ -2048,48 +2275,103 @@ def _endpoint_row(
     record = master_item.record
     eligibility = master_item.eligibility
     selection = master_item.selection
-    if value.landmark_input is not landmark_input:
+    if input_fields["landmark_input"] is not landmark_input:
         raise FH1ScoreBridgeV02Error("endpoint uses a bespoke landmark input outside the master")
     if record["disposition"] != LandmarkDispositionV02.ADMITTED.value or not record["admitted"]:
         raise FH1ScoreBridgeV02Error("only ADMITTED v0.2 landmarks may receive endpoints")
     if selection is None or landmark_input.snapshot_selection_receipt is None:
         raise FH1ScoreBridgeV02Error("admitted endpoint lacks snapshot-selection lineage")
-    if value.compute_environment_record_raw != compute_environment_record_raw:
+    if input_fields["compute_environment_record_raw"] != compute_environment_record_raw:
         raise FH1ScoreBridgeV02Error(
             "all endpoints must bind the artifact's single compute environment"
         )
+    assessment = input_fields["assessment"]
+    graph = input_fields["graph"]
+    origin = input_fields["origin"]
+    registry = input_fields["registry"]
+    parameters = input_fields["parameters"]
+    evidence = input_fields["evidence"]
+    before = (
+        dependency_memo.capture_before_official_validation(
+            graph,
+            exact_type=MovementSpillbackGraph,
+            digest_slot="_graph_sha256",
+            name="endpoint graph",
+        ),
+        dependency_memo.capture_before_official_validation(
+            origin,
+            exact_type=SealedEventOrigin,
+            digest_slot="_origin_sha256",
+            name="sealed event origin",
+        ),
+        dependency_memo.capture_before_official_validation(
+            registry,
+            exact_type=EvidenceFamilyRegistry,
+            digest_slot="_registry_sha256",
+            name="evidence registry",
+        ),
+        dependency_memo.capture_before_official_validation(
+            parameters,
+            exact_type=SpillbackEndpointParameters,
+            digest_slot="_parameters_sha256",
+            name="endpoint parameters",
+        ),
+        dependency_memo.capture_before_official_validation(
+            evidence,
+            exact_type=SpillbackEvidence,
+            digest_slot="_evidence_sha256",
+            name="spillback evidence",
+        ),
+        dependency_memo.capture_before_official_validation(
+            assessment,
+            exact_type=SpillbackEndpointAssessment,
+            digest_slot="_assessment_sha256",
+            attachment_slots=("_path",),
+            name="spillback assessment",
+        ),
+    )
+    # This is the one official endpoint/dependency replay for these snapshots.
     compute_binding = _compute_environment_binding_from_context(
-        value.compute_environment_record_raw,
+        input_fields["compute_environment_record_raw"],
         compute_environment_context,
     )
     validate_spillback_assessment(
-        value.assessment,
-        graph=value.graph,
-        origin=value.origin,
-        registry=value.registry,
-        parameters=value.parameters,
-        evidence=value.evidence,
+        assessment,
+        graph=graph,
+        origin=origin,
+        registry=registry,
+        parameters=parameters,
+        evidence=evidence,
     )
-    _validate_origin_binding(
-        graph=value.graph,
-        origin=value.origin,
+    validated = tuple(
+        dependency_memo.remember_after_official_validation(snapshot) for snapshot in before
+    )
+    _, registry_raw = validated[2]
+    _, parameters_raw = validated[3]
+    _, evidence_raw = validated[4]
+    assessment_payload, assessment_raw = validated[5]
+    _, graph_sha256, _, origin_sha256 = _validate_origin_binding(
+        graph=graph,
+        origin=origin,
         record=record,
         eligibility=eligibility,
         payload_memo=payload_memo,
+        dependency_memo=dependency_memo,
     )
     registry_row, mapping_receipt, mapping_bundle_sha256 = _validated_location_mapping_record(
-        value.location_to_graph_origin_mapping_record_raw,
+        input_fields["location_to_graph_origin_mapping_record_raw"],
         validated_landmark=master_item,
-        graph=value.graph,
-        origin=value.origin,
+        graph=graph,
+        origin=origin,
         mapping_context=mapping_context,
         payload_memo=payload_memo,
+        dependency_memo=dependency_memo,
         binding_cache=mapping_binding_cache,
     )
     mapping_bundle = mapping_context.payload
     information_regime = {
         "compute_environment_record_sha256": compute_binding["record_sha256"],
-        "graph_sha256": value.graph.graph_sha256,
+        "graph_sha256": graph_sha256,
         "landmark_record_sha256": master_item.record_sha256,
         "location_mapping_bundle_sha256": mapping_bundle_sha256,
         "location_mapping_receipt_sha256": mapping_receipt["mapping_receipt_sha256"],
@@ -2097,20 +2379,20 @@ def _endpoint_row(
         "location_mapping_registry_sha256": mapping_bundle["registry_sha256"],
         "origin_bridge_sha256": record["origin_bridge_sha256"],
         "origin_row_sha256": record["origin_row_sha256"],
-        "origin_sha256": value.origin.origin_sha256,
-        "parameters_sha256": value.parameters.parameters_sha256,
+        "origin_sha256": origin_sha256,
+        "parameters_sha256": _sha256(parameters_raw),
         "policy_sha256": record["policy_sha256"],
-        "registry_sha256": value.registry.registry_sha256,
+        "registry_sha256": _sha256(registry_raw),
         "screening_eligibility_assessment_sha256": master_item.eligibility_sha256,
         "snapshot_selection_receipt_sha256": master_item.selection_receipt_sha256,
         "snapshot_sha256": selection["snapshot_sha256"],
     }
     base = {
-        "assessment_sha256": value.assessment.assessment_sha256,
+        "assessment_sha256": _sha256(assessment_raw),
         "city_id": city_id,
-        "endpoint_state": value.assessment.state.value,
+        "endpoint_state": assessment_payload["endpoint_state"],
         "event_id": record["event_id"],
-        "evidence_sha256": value.evidence.evidence_sha256,
+        "evidence_sha256": _sha256(evidence_raw),
         "frozen_location_reference_id": eligibility["origin_frozen_location_reference_id"],
         "information_regime_sha256": _sha256(_canonical_bytes(information_regime)),
         "issue_at": record["origin"]["issue_at"],
@@ -2177,6 +2459,7 @@ def _expected_sealed_prediction_payload(
     design_sha256: str,
     roster_sha256: str,
     repeat_ids: tuple[str, ...],
+    dependency_memo: _CallLocalDependencyMemo | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     record = master_item.record
     eligibility = master_item.eligibility
@@ -2191,17 +2474,32 @@ def _expected_sealed_prediction_payload(
         record=record,
         eligibility=eligibility,
         payload_memo=payload_memo,
+        dependency_memo=dependency_memo,
     )
-    _, registry_raw = payload_memo.get(
-        registry,
-        exact_type=EvidenceFamilyRegistry,
-        name="evidence registry",
-    )
-    _, parameters_raw = payload_memo.get(
-        parameters,
-        exact_type=SpillbackEndpointParameters,
-        name="endpoint parameters",
-    )
+    if dependency_memo is None:
+        _, registry_raw = payload_memo.get(
+            registry,
+            exact_type=EvidenceFamilyRegistry,
+            name="evidence registry",
+        )
+        _, parameters_raw = payload_memo.get(
+            parameters,
+            exact_type=SpillbackEndpointParameters,
+            name="endpoint parameters",
+        )
+    else:
+        _, registry_raw = dependency_memo.get_or_validate_public(
+            registry,
+            exact_type=EvidenceFamilyRegistry,
+            digest_slot="_registry_sha256",
+            name="evidence registry",
+        )
+        _, parameters_raw = dependency_memo.get_or_validate_public(
+            parameters,
+            exact_type=SpillbackEndpointParameters,
+            digest_slot="_parameters_sha256",
+            name="endpoint parameters",
+        )
     compute_binding = _compute_environment_binding_from_context(
         compute_environment_record_raw,
         compute_environment_context,
@@ -2213,6 +2511,7 @@ def _expected_sealed_prediction_payload(
         origin=origin,
         mapping_context=mapping_context,
         payload_memo=payload_memo,
+        dependency_memo=dependency_memo,
         binding_cache=mapping_binding_cache,
     )
     mapping_bundle = mapping_context.payload
@@ -2333,6 +2632,7 @@ def _prediction_row(
     roster_sha256: str,
     mapping_context: _ValidatedLocationMappingContext,
     payload_memo: _PublicPayloadMemo,
+    dependency_memo: _CallLocalDependencyMemo,
     mapping_binding_cache: dict[tuple[int, int, int], tuple[object, ...]],
 ) -> tuple[
     dict[str, Any],
@@ -2395,6 +2695,7 @@ def _prediction_row(
         design_sha256=design_sha256,
         roster_sha256=roster_sha256,
         repeat_ids=repeat_ids,
+        dependency_memo=dependency_memo,
     )
     if observed != expected:
         raise FH1ScoreBridgeV02Error(
@@ -3112,6 +3413,14 @@ def build_score_bridge_manifest_v02(
         )
         for value in prediction_inputs
     )
+    endpoint_input_snapshots = tuple(
+        _capture_exact_input_identity(
+            value,
+            exact_type=EndpointValidationInputV02,
+            field_names=_ENDPOINT_VALIDATION_INPUT_FIELDS,
+        )
+        for value in endpoint_inputs
+    )
     execution_policy_binding, execution_policy_payload, execution_policy_sha256 = (
         _prediction_execution_policy_binding(prediction_execution_policy)
     )
@@ -3128,6 +3437,7 @@ def build_score_bridge_manifest_v02(
         mapping_context=mapping_context,
     )
     payload_memo = _PublicPayloadMemo()
+    dependency_memo = _CallLocalDependencyMemo()
     mapping_binding_cache: dict[tuple[int, int, int], tuple[object, ...]] = {}
     design, roster, city_by_cluster, design_sha256, roster_sha256 = _validate_reused_design(
         landmark_validation=landmark_validation,
@@ -3141,16 +3451,21 @@ def build_score_bridge_manifest_v02(
     )
     master_by_input_identity = {id(item.validation_input): item for item in master.records.values()}
     endpoint_rows: list[dict[str, Any]] = []
-    for value in endpoint_inputs:
+    for value, input_snapshot in zip(endpoint_inputs, endpoint_input_snapshots, strict=True):
+        _sweep_exact_input_identity(input_snapshot)
+        input_fields = dict(input_snapshot.fields)
         if (
-            value.location_to_graph_origin_mapping_record_raw
+            input_fields["location_to_graph_origin_mapping_record_raw"]
             != location_to_graph_origin_mapping_record_raw
         ):
             raise FH1ScoreBridgeV02Error(
                 "all endpoints must bind the artifact's single location-mapping bundle"
             )
-        master_item = master_by_input_identity.get(id(value.landmark_input))
-        if master_item is None or master_item.validation_input is not value.landmark_input:
+        master_item = master_by_input_identity.get(id(input_fields["landmark_input"]))
+        if (
+            master_item is None
+            or master_item.validation_input is not input_fields["landmark_input"]
+        ):
             raise FH1ScoreBridgeV02Error("endpoint event is outside the landmark master")
         cluster_id = master_item.record["parent_event_cluster_id"]
         city_id = city_by_cluster.get(cluster_id)
@@ -3159,12 +3474,14 @@ def build_score_bridge_manifest_v02(
         endpoint_rows.append(
             _endpoint_row(
                 value,
+                input_fields=input_fields,
                 master_item=master_item,
                 city_id=city_id,
                 compute_environment_record_raw=compute_environment_record_raw,
                 compute_environment_context=compute_environment_context,
                 mapping_context=mapping_context,
                 payload_memo=payload_memo,
+                dependency_memo=dependency_memo,
                 mapping_binding_cache=mapping_binding_cache,
             )
         )
@@ -3215,6 +3532,7 @@ def build_score_bridge_manifest_v02(
             roster_sha256=roster_sha256,
             mapping_context=mapping_context,
             payload_memo=payload_memo,
+            dependency_memo=dependency_memo,
             mapping_binding_cache=mapping_binding_cache,
         )
         prediction_rows.append(prediction_row)
@@ -3344,6 +3662,9 @@ def build_score_bridge_manifest_v02(
         replay_dependencies=False,
         mapping_context=mapping_context,
     )
+    for input_snapshot in endpoint_input_snapshots:
+        _sweep_exact_input_identity(input_snapshot)
+    dependency_memo.sweep_all()
     for expected_payload, attachments, input_snapshot in zip(
         prediction_sealed_payloads,
         prediction_sealed_attachments,
@@ -3384,6 +3705,7 @@ def build_score_bridge_manifest_v02(
         raise FH1ScoreBridgeV02Error(
             "manifest prediction-execution policy drifted within factory call"
         )
+    dependency_memo.sweep_all()
     return manifest
 
 

@@ -797,6 +797,176 @@ def test_manifest_build_reuses_only_call_local_validated_payloads(
     )
 
 
+def test_manifest_endpoint_dependencies_use_one_official_replay_per_public_call(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    endpoint = fixture.endpoint
+    targets = {
+        endpoint.graph,
+        endpoint.origin,
+        endpoint.registry,
+        endpoint.parameters,
+        endpoint.evidence,
+        endpoint.assessment,
+    }
+    original_validate = score_bridge_v02.validate_spillback_assessment
+    official_calls = 0
+    canonical_calls = {id(target): 0 for target in targets}
+
+    def counted_validate(*args, **kwargs):
+        nonlocal official_calls
+        official_calls += 1
+        return original_validate(*args, **kwargs)
+
+    monkeypatch.setattr(score_bridge_v02, "validate_spillback_assessment", counted_validate)
+    for target_type in {type(target) for target in targets}:
+        original = target_type.canonical_json_bytes
+
+        def counted_canonical(self, _original=original):
+            if self in targets:
+                canonical_calls[id(self)] += 1
+            return _original(self)
+
+        monkeypatch.setattr(target_type, "canonical_json_bytes", counted_canonical)
+
+    first = build_score_bridge_manifest_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        (endpoint,),
+        fixture.predictions,
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert official_calls == 1
+    assert set(canonical_calls.values()) == {0}
+
+    second = build_score_bridge_manifest_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        (endpoint,),
+        fixture.predictions,
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert official_calls == 2
+    assert set(canonical_calls.values()) == {0}
+    assert first._canonical_bytes == second._canonical_bytes
+
+
+def test_manifest_rejects_dependency_mutation_after_official_endpoint_replay(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    graph = fixture.endpoint.graph
+    original_digest = graph._graph_sha256
+    original_validate = score_bridge_v02.validate_spillback_assessment
+
+    def mutate_after_validation(*args, **kwargs):
+        result = original_validate(*args, **kwargs)
+        object.__setattr__(graph, "_graph_sha256", "0" * 64)
+        return result
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "validate_spillback_assessment",
+        mutate_after_validation,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="drifted after official validation"):
+            build_score_bridge_manifest_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (fixture.endpoint,),
+                fixture.predictions,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(graph, "_graph_sha256", original_digest)
+
+
+def test_manifest_defers_invalid_large_dependency_bytes_to_official_validator(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    graph = fixture.endpoint.graph
+    original_raw = graph._canonical_bytes
+    original_digest = graph._graph_sha256
+    invalid_raw = b"{" + (b" " * (1024 * 1024))
+    official_calls = 0
+    original_validate = score_bridge_v02.validate_spillback_assessment
+
+    def counted_validate(*args, **kwargs):
+        nonlocal official_calls
+        official_calls += 1
+        return original_validate(*args, **kwargs)
+
+    object.__setattr__(graph, "_canonical_bytes", invalid_raw)
+    object.__setattr__(graph, "_graph_sha256", hashlib.sha256(invalid_raw).hexdigest())
+    monkeypatch.setattr(score_bridge_v02, "validate_spillback_assessment", counted_validate)
+    try:
+        with pytest.raises(ValueError, match="canonical bytes are invalid"):
+            build_score_bridge_manifest_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (fixture.endpoint,),
+                fixture.predictions,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+        assert official_calls == 1
+    finally:
+        object.__setattr__(graph, "_canonical_bytes", original_raw)
+        object.__setattr__(graph, "_graph_sha256", original_digest)
+
+
+def test_manifest_final_dependency_sweep_rejects_late_registry_mutation(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    registry = fixture.endpoint.registry
+    original_digest = registry._registry_sha256
+    original_validator = score_bridge_v02._validated_score_bridge_manifest_v02
+
+    def mutate_after_local_manifest_validation(*args, **kwargs):
+        payload = original_validator(*args, **kwargs)
+        object.__setattr__(registry, "_registry_sha256", "0" * 64)
+        return payload
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_validated_score_bridge_manifest_v02",
+        mutate_after_local_manifest_validation,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="drifted after official validation"):
+            build_score_bridge_manifest_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (fixture.endpoint,),
+                fixture.predictions,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(registry, "_registry_sha256", original_digest)
+
+
 def _replace_probability_result_state(target: ProbabilityResult, source: ProbabilityResult) -> None:
     object.__setattr__(target, "_canonical_bytes", source._canonical_bytes)
     object.__setattr__(target, "_result_sha256", source._result_sha256)
@@ -945,6 +1115,35 @@ def _clone_graph(source):
     for slot in ("_canonical_bytes", "_graph_sha256", "_provenance"):
         object.__setattr__(clone, slot, object.__getattribute__(source, slot))
     return clone
+
+
+def _clone_slotted_factory_artifact(source):
+    clone = object.__new__(type(source))
+    for slot in type(source).__slots__:
+        object.__setattr__(clone, slot, object.__getattribute__(source, slot))
+    return clone
+
+
+@pytest.mark.parametrize("field", ("graph", "origin", "registry", "parameters"))
+def test_manifest_accepts_canonical_equal_prediction_dependency_clone(
+    one_event_fixture: _OneEventFixture,
+    field: str,
+) -> None:
+    fixture = one_event_fixture
+    first = fixture.predictions[0]
+    clone = _clone_slotted_factory_artifact(getattr(first, field))
+    predictions = (replace(first, **{field: clone}), *fixture.predictions[1:])
+    manifest = build_score_bridge_manifest_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        (fixture.endpoint,),
+        predictions,
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert manifest._canonical_bytes == fixture.manifest._canonical_bytes
 
 
 def test_manifest_accepts_distinct_factory_results_with_equal_canonical_bytes(

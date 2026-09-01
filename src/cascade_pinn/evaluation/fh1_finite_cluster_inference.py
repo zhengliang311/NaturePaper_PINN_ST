@@ -17,6 +17,7 @@ import hashlib
 import json
 import math
 import platform
+from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any, Final, Literal
 
@@ -707,6 +708,7 @@ class FH1FiniteClusterInferenceCandidatesV01(_FactoryArtifact):
 
     __slots__ = (
         "_analysis_plan_record_raw",
+        "_attachment_snapshot",
         "_canonical_bytes",
         "_digest",
         "_evidence",
@@ -742,6 +744,43 @@ class FH1FiniteClusterInferenceCandidatesV01(_FactoryArtifact):
 
 
 _PROVENANCE = object()
+_ATTACHMENT_SNAPSHOT_PROVENANCE = object()
+
+
+@dataclass(frozen=True, slots=True)
+class _FactoryAttachmentSnapshot:
+    evidence: FH1ParentClusterBrierEvidenceV02
+    parameters: tuple[float | int, ...]
+    analysis_plan_record_raw: bytes
+    inference_source_record_raw: bytes
+    inference_compute_environment_record_raw: bytes
+    provenance: object
+
+
+@dataclass(frozen=True, slots=True)
+class _NormalizedInferenceRequest:
+    minimum_brier_reduction: float
+    alpha: float
+    minimum_parent_clusters: int
+    maximum_candidate_failure_rate: float
+    exact_rademacher_max_clusters: int
+    monte_carlo_draws: int
+    monte_carlo_seed: int
+    analysis_plan_record_raw: bytes
+    inference_source_record_raw: bytes
+    inference_compute_environment_record_raw: bytes
+
+    @property
+    def parameters(self) -> tuple[float | int, ...]:
+        return (
+            self.minimum_brier_reduction,
+            self.alpha,
+            self.minimum_parent_clusters,
+            self.maximum_candidate_failure_rate,
+            self.exact_rademacher_max_clusters,
+            self.monte_carlo_draws,
+            self.monte_carlo_seed,
+        )
 
 
 def _artifact_payload(artifact: object) -> dict[str, Any]:
@@ -1115,17 +1154,16 @@ def _validated_artifact_payload(
         )
         if artifact._canonical_bytes != regenerated._canonical_bytes:
             raise FH1FiniteClusterInferenceError(
-                "finite-cluster artifact differs from factory-bound dependency replay"
+                "finite-cluster artifact differs from factory-bound deterministic replay"
             )
         if artifact._digest != regenerated._digest:
             raise FH1FiniteClusterInferenceError(
-                "finite-cluster artifact digest differs from factory-bound dependency replay"
+                "finite-cluster artifact digest differs from factory-bound deterministic replay"
             )
     return payload
 
 
-def _build_artifact(
-    evidence: FH1ParentClusterBrierEvidenceV02,
+def _normalize_inference_request(
     *,
     minimum_brier_reduction: float,
     alpha: float,
@@ -1137,7 +1175,7 @@ def _build_artifact(
     analysis_plan_record_raw: bytes,
     inference_source_record_raw: bytes,
     inference_compute_environment_record_raw: bytes,
-) -> FH1FiniteClusterInferenceCandidatesV01:
+) -> _NormalizedInferenceRequest:
     minimum_brier_reduction = _exact_float(
         minimum_brier_reduction,
         name="minimum_brier_reduction",
@@ -1199,6 +1237,58 @@ def _build_artifact(
         inference_compute_environment_record_raw,
         name="inference_compute_environment_record_raw",
     )
+    return _NormalizedInferenceRequest(
+        minimum_brier_reduction=minimum_brier_reduction,
+        alpha=alpha,
+        minimum_parent_clusters=minimum_parent_clusters,
+        maximum_candidate_failure_rate=maximum_candidate_failure_rate,
+        exact_rademacher_max_clusters=exact_rademacher_max_clusters,
+        monte_carlo_draws=monte_carlo_draws,
+        monte_carlo_seed=monte_carlo_seed,
+        analysis_plan_record_raw=analysis_raw,
+        inference_source_record_raw=source_raw,
+        inference_compute_environment_record_raw=inference_environment_raw,
+    )
+
+
+def _build_artifact(
+    evidence: FH1ParentClusterBrierEvidenceV02,
+    *,
+    minimum_brier_reduction: float,
+    alpha: float,
+    minimum_parent_clusters: int,
+    maximum_candidate_failure_rate: float,
+    exact_rademacher_max_clusters: int,
+    monte_carlo_draws: int,
+    monte_carlo_seed: int,
+    analysis_plan_record_raw: bytes,
+    inference_source_record_raw: bytes,
+    inference_compute_environment_record_raw: bytes,
+) -> FH1FiniteClusterInferenceCandidatesV01:
+    request = _normalize_inference_request(
+        minimum_brier_reduction=minimum_brier_reduction,
+        alpha=alpha,
+        minimum_parent_clusters=minimum_parent_clusters,
+        maximum_candidate_failure_rate=maximum_candidate_failure_rate,
+        exact_rademacher_max_clusters=exact_rademacher_max_clusters,
+        monte_carlo_draws=monte_carlo_draws,
+        monte_carlo_seed=monte_carlo_seed,
+        analysis_plan_record_raw=analysis_plan_record_raw,
+        inference_source_record_raw=inference_source_record_raw,
+        inference_compute_environment_record_raw=inference_compute_environment_record_raw,
+    )
+    (
+        minimum_brier_reduction,
+        alpha,
+        minimum_parent_clusters,
+        maximum_candidate_failure_rate,
+        exact_rademacher_max_clusters,
+        monte_carlo_draws,
+        monte_carlo_seed,
+    ) = request.parameters
+    analysis_raw = request.analysis_plan_record_raw
+    source_raw = request.inference_source_record_raw
+    inference_environment_raw = request.inference_compute_environment_record_raw
     evidence_payload, evidence_raw = _decoded_evidence(evidence)
     source_rows = evidence_payload.get("cluster_rows")
     if type(source_rows) is not list or not source_rows:
@@ -1345,17 +1435,18 @@ def _build_artifact(
         inference_environment_raw,
     )
     object.__setattr__(artifact, "_inference_source_record_raw", source_raw)
+    parameters = request.parameters
+    object.__setattr__(artifact, "_parameters", parameters)
     object.__setattr__(
         artifact,
-        "_parameters",
-        (
-            minimum_brier_reduction,
-            alpha,
-            minimum_parent_clusters,
-            maximum_candidate_failure_rate,
-            exact_rademacher_max_clusters,
-            monte_carlo_draws,
-            monte_carlo_seed,
+        "_attachment_snapshot",
+        _FactoryAttachmentSnapshot(
+            evidence=evidence,
+            parameters=parameters,
+            analysis_plan_record_raw=analysis_raw,
+            inference_source_record_raw=source_raw,
+            inference_compute_environment_record_raw=inference_environment_raw,
+            provenance=_ATTACHMENT_SNAPSHOT_PROVENANCE,
         ),
     )
     object.__setattr__(artifact, "_provenance", _PROVENANCE)
@@ -1409,11 +1500,39 @@ def validate_fh1_parent_cluster_inference_candidates_v01(
     inference_source_record_raw: bytes,
     inference_compute_environment_record_raw: bytes,
 ) -> bool:
-    """Replay the complete input boundary and compare exact canonical bytes."""
+    """Validate the caller boundary and the exact factory-bound replay attachments."""
 
     _validated_artifact_payload(artifact, replay_dependencies=False)
-    regenerated = _build_artifact(
-        evidence,
+    try:
+        attached_evidence = artifact._evidence
+        attached_parameters = artifact._parameters
+        attached_analysis_raw = artifact._analysis_plan_record_raw
+        attached_source_raw = artifact._inference_source_record_raw
+        attached_environment_raw = artifact._inference_compute_environment_record_raw
+        snapshot = artifact._attachment_snapshot
+    except AttributeError as exc:
+        raise FH1FiniteClusterInferenceError(
+            "finite-cluster artifact lacks factory-bound validation attachments"
+        ) from exc
+    if (
+        type(snapshot) is not _FactoryAttachmentSnapshot
+        or snapshot.provenance is not _ATTACHMENT_SNAPSHOT_PROVENANCE
+        or attached_evidence is not snapshot.evidence
+        or attached_parameters is not snapshot.parameters
+        or attached_analysis_raw is not snapshot.analysis_plan_record_raw
+        or attached_source_raw is not snapshot.inference_source_record_raw
+        or attached_environment_raw is not snapshot.inference_compute_environment_record_raw
+    ):
+        raise FH1FiniteClusterInferenceError(
+            "finite-cluster factory-bound attachment identity drifted"
+        )
+    if type(evidence) is not FH1ParentClusterBrierEvidenceV02:
+        raise TypeError("evidence must have exact type FH1ParentClusterBrierEvidenceV02")
+    if attached_evidence is not evidence:
+        raise FH1FiniteClusterInferenceError(
+            "caller evidence differs from the factory-bound deterministic replay input"
+        )
+    request = _normalize_inference_request(
         minimum_brier_reduction=minimum_brier_reduction,
         alpha=alpha,
         minimum_parent_clusters=minimum_parent_clusters,
@@ -1425,14 +1544,32 @@ def validate_fh1_parent_cluster_inference_candidates_v01(
         inference_source_record_raw=inference_source_record_raw,
         inference_compute_environment_record_raw=inference_compute_environment_record_raw,
     )
-    if artifact._canonical_bytes != regenerated._canonical_bytes:
+    if type(attached_parameters) is not tuple or attached_parameters != request.parameters:
         raise FH1FiniteClusterInferenceError(
-            "finite-cluster artifact differs from deterministic replay"
+            "caller parameters differ from the factory-bound deterministic replay input"
         )
-    if artifact._digest != regenerated._digest:
-        raise FH1FiniteClusterInferenceError(
-            "finite-cluster artifact digest differs from deterministic replay"
-        )
+    for name, attached, supplied in (
+        (
+            "analysis plan record",
+            attached_analysis_raw,
+            request.analysis_plan_record_raw,
+        ),
+        (
+            "inference source record",
+            attached_source_raw,
+            request.inference_source_record_raw,
+        ),
+        (
+            "inference compute-environment record",
+            attached_environment_raw,
+            request.inference_compute_environment_record_raw,
+        ),
+    ):
+        if type(attached) is not bytes or attached != supplied:
+            raise FH1FiniteClusterInferenceError(
+                f"caller {name} differs from the factory-bound deterministic replay input"
+            )
+    _validated_artifact_payload(artifact, replay_dependencies=True)
     return True
 
 
