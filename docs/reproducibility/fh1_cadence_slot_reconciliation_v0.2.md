@@ -5,7 +5,8 @@
 > frozen v0.1 artifact index are implemented. A path-based v0.2 streaming bridge to
 > the frozen v0.1 atomic writer and the bounded v0.2 reconciliation-identity
 > derivation are also implemented, together with bounded mechanical v0.2 slot
-> outcomes. The reconciliation manifest and anchor validation are not implemented.
+> outcomes and the no-anchor v0.2 reconciliation manifest. Policy-specific external-
+> anchor validation is not implemented.
 > **Document class:** internal reproducibility record; not submission material.
 > **Scientific authority:** none. No qualifying urban road-traffic collection,
 > traffic-signal-control experiment, traffic-system-resilience result, simulation,
@@ -20,6 +21,12 @@ definitions for canonical JSON-plus-LF encoding, exact types, canonical UTC cloc
 half-open intervals, count and byte bounds, digest domains, plan/slot assignment,
 receipt ordering, artifact-index ordering, timing classes, suspension semantics,
 anchor-status precedence, evidence incompleteness, and scientific-claim limits.
+
+For v0.2, the final v0.1 phrase “fails closed on incomplete evidence” retains the
+normative Section 8 distinction: structurally valid evidence with either anchor not
+validated may emit a manifest only as `INCOMPLETE_EVIDENCE`; it cannot be promoted
+to `CONFORMING`, `NONCONFORMING`, or a scientific conclusion. Malformed, missing,
+incompatible, or inconsistently mapped mandatory local evidence emits no manifest.
 
 The sole semantic change is an exhaustive successor vocabulary for a valid observed
 actual requested window whose start, end, or both endpoints regress relative to the
@@ -206,7 +213,7 @@ caller-supplied regression classification or aggregate count is authoritative.
 
 ## 7. Present implementation boundary
 
-Six structural implementation increments are present:
+Seven structural implementation increments are present:
 
 1. Commit `6d590e5` implements the pure
    `classify_fh1_cadence_temporal_relation_v02` primitive and its immutable
@@ -285,6 +292,28 @@ Six structural implementation increments are present:
    copies, and final comparison uses the already validated original supplied bytes
    rather than reparsing a supplied factory artifact. Streaming-required and
    `MemoryError` conditions retain their resource meaning.
+7. Commit `15c9022` implements factory-issued construction, structural loading, and
+   complete evidence validation of canonical
+   `FH1-CADENCE-RECONCILIATION-MANIFEST-v0.2`. The current builder accepts only absent
+   anchor reports, derives one manifest from the exact original v0.2 plan, corpus
+   cut, frozen v0.1 artifact index, and mechanically generated v0.2 outcomes, and
+   therefore emits `INCOMPLETE_EVIDENCE` while retaining every local cadence
+   deviation in the outcomes and aggregate fields. It binds all 42 frozen manifest
+   fields, the exact seven-key v0.2 reconciliation identity, complete-file and JSONL
+   digests, endpoint and extent summaries, all five slot outcomes, all eight receipt
+   statuses, both timing partitions, all sixteen window-relation assessments, retry
+   edges, and `evidence_ready_at = corpus_cut_at` when no reports exist. Structural
+   loading verifies canonical encoding, self-hash, identity, status/report
+   precedence, count and byte feasibility, segment capacity, and the exact linear
+   realizability of the joint slot/window aggregates. Loading future non-null anchor
+   syntax does not validate a report or referenced evidence. Complete validation
+   rebuilds the supplied outcomes and manifest and requires both exact byte strings.
+   The returned bundle seals the issued manifest and outcome bytes separately, and
+   all public properties recheck both seals and their aggregate binding. Evidence is
+   snapshotted before outcome replay, after outcome replay, and after manifest
+   derivation; any valid replacement during either interval is rejected. Lower-
+   layer streaming-required and `MemoryError` conditions retain their resource
+   meaning.
 
 After the original and private bindings are revalidated, the streaming adapter
 passes the supplied segment-evidence paths, receipt-artifact paths, output path,
@@ -310,30 +339,32 @@ negate evidence validity beyond their declared local structural meaning. The v0.
 writer's cooperative local-namespace boundary and best-effort Windows directory
 synchronization boundary remain unchanged.
 
-The five relevant structural-pilot records are
-`docs/audits/fh1_cadence_plan_v02_structural_pilot_2026-09-02.md` and
+The six relevant structural-pilot records are
+`docs/audits/fh1_cadence_plan_v02_structural_pilot_2026-09-02.md`,
 `docs/audits/fh1_cadence_artifact_index_v02_bridge_structural_pilot_2026-09-02.md`,
 `docs/audits/fh1_cadence_artifact_index_streaming_v02_bridge_structural_pilot_2026-09-02.md`,
 `docs/audits/fh1_cadence_reconciliation_identity_v02_structural_pilot_2026-09-02.md`,
-and `docs/audits/fh1_cadence_slot_outcome_v02_structural_pilot_2026-09-02.md`.
+`docs/audits/fh1_cadence_slot_outcome_v02_structural_pilot_2026-09-02.md`, and
+`docs/audits/fh1_cadence_reconciliation_manifest_v02_structural_pilot_2026-09-02.md`.
 They record implementation and verification details, not scientific findings.
 
 The repository does **not** yet implement:
 
-1. `FH1-CADENCE-RECONCILIATION-MANIFEST-v0.2`;
-2. the policy-specific external-anchor validator required by either version;
-3. any cross-version plan-lineage or migration validator.
+1. the policy-specific external-anchor validator required by either version; or
+2. any cross-version plan-lineage or migration validator.
 
 The existing v0.1 planned-slot, requested-window, corpus-cut, receipt, segment,
 transport, artifact-index, and streaming-writer codecs retain their declared scopes.
-The explicit v0.2 wrapper, classifier, adapters, identity, and slot-outcome
-implementation do not reinterpret those frozen bytes or modify the v0.1 writer.
-These implemented increments do not complete the v0.2 reconciliation tuple,
-validate an external anchor, or establish source-specific traffic semantics. The
-implemented identity and outcomes may bind and describe structurally replayed local
-evidence with both anchor reports absent, but they are not a cadence-conformance
-result. Unsupported combinations must fail closed without emitting a slot-outcome
-corpus or reconciliation manifest.
+The explicit v0.2 wrapper, classifier, adapters, identity, slot-outcome, and
+reconciliation-manifest implementation do not reinterpret those frozen bytes or
+modify the v0.1 writer.
+These implemented increments complete only the locally replayable, no-anchor
+structural portion of the v0.2 tuple. They do not validate an external anchor or
+establish source-specific traffic semantics. With both anchor reports absent, the
+manifest is necessarily `INCOMPLETE_EVIDENCE`; it is not an anchored cadence-
+conformance result. A non-null report input remains unsupported and fails before
+manifest issuance. Structurally invalid mandatory evidence likewise emits neither
+an outcome corpus nor a reconciliation manifest.
 
 ## 8. Scientific and submission boundary
 
