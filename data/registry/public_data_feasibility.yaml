@@ -13,6 +13,28 @@ metadata_recheck:
   city_role_assigned: false
   confirmatory_eligibility_established: false
 
+supplemental_metadata_rechecks:
+  - rechecked_on: "2026-09-01"
+    mode: "OFFICIAL_METADATA_AND_DOCUMENTATION_ONLY_NO_DATA_DOWNLOAD"
+    scope:
+      - "511NY Events REST API"
+      - "NYC DOT traffic cameras and live advanced traffic information system"
+      - "NYC DOT Traffic Speeds availability semantics clarification"
+    official_pages_checked:
+      - "https://511ny.org/developers/doc"
+      - "https://511ny.org/help/endpoint/event"
+      - "https://511ny.org/developers/resources"
+      - "https://511ny.org/developers/daa"
+      - "https://www.nyc.gov/html/dot/html/motorist/atis.shtml"
+      - "https://www.nyc.gov/html/dot/html/about/datafeeds.shtml"
+    observation_boundary: >-
+      This supplemental check records documentation visible on 2026-09-01 and does
+      not alter or backdate the original 2026-08-29 observations. No API key was
+      requested, no feed or image was downloaded, and no license or access right is
+      inferred beyond the official text.
+    city_role_assigned: false
+    confirmatory_eligibility_established: false
+
 decision_rules:
   required_for_flagship_event_chain:
     - "network-resolved traffic state before, during, and after a local supply-loss event"
@@ -94,9 +116,98 @@ sources:
       - "sensor receipt/available-at time distinct from event/data time"
       - "coverage bias, outage semantics, and archive continuity"
       - "official metadata defines DataAsOf as the last time data was received from the link, but no separate public issue-time, publication-time, or revision-history field was identified"
+      - "a leakage-safe use would require the study to prospectively poll the feed and retain its own immutable receipt ledger with query time, raw response hash, schema, pagination/completeness, and outage state; this ledger does not reconstruct availability before capture begins"
     provisional_role: "DISCOVERY_FEASIBILITY_CANDIDATE"
     flagship_chain_sufficient_alone: false
     import_decision: "BLOCKED_PENDING_SMALL_SCHEMA_PROBE"
+
+  - source_id: "511NY-EVENTS-API"
+    official_title: "511NY Events REST API"
+    official_url: "https://511ny.org/help/endpoint/event"
+    provider: "New York State Department of Transportation and 511NY partner agencies"
+    metadata_rechecked_on: "2026-09-01"
+    advertised_scope:
+      temporal_scope: "current active traffic events; events are updated while active and removed as they expire"
+      event_types: ["roadwork", "closures", "accidentsAndIncidents"]
+      documented_fields:
+        - "ID and SourceId"
+        - "Organization"
+        - "RoadwayName and DirectionOfTravel"
+        - "Description and Comment"
+        - "Reported, LastUpdated, StartDate, and PlannedEndDate"
+        - "LanesAffected and IsFullClosure"
+        - "primary and secondary coordinates and encoded polyline"
+        - "EventType, EventSubType, Severity, Restrictions, and Recurrence"
+    stated_license: >-
+      Not treated as an open-data license. Access is governed by the 511NY Developer's
+      Access Agreement, which must be snapshotted and reviewed before any capture,
+      retention, redistribution, or reviewer-access decision.
+    access: >-
+      REST endpoint with JSON or XML output; a registered account, approved developer
+      access, and developer key are required. Official documentation states throttling
+      of ten calls per 60 seconds. No key was requested during this metadata recheck.
+    strengths:
+      - "prospective active-event candidate stream with source, location, direction, event type, lane-impact, reported, and update fields"
+      - "repeated prospective polling could preserve source revisions and observed receipt times from the date capture begins"
+      - "may provide incident-aware prognosis inputs and event-eligibility evidence after field-level validation"
+    critical_missing_or_unverified:
+      - "the public endpoint is active-only rather than a documented complete historical event and revision archive"
+      - "no public immutable history of every revision, deletion, or expired event was identified"
+      - "Reported and LastUpdated semantics require empirical validation against study receipt time before either can represent available_at"
+      - "PlannedEndDate is an expected end and is not evidence of actual lane reopening, clearance, or recovery"
+      - "free-text lane impact, geocoding precision, duplicate reports, silent corrections, source-specific latency, and coverage completeness"
+      - "independent spillback endpoint, SPaT/controller state, traffic-state coverage, and reviewer-access rights"
+    prospective_capture_requirement: >-
+      Poll continuously from a declared start time and retain every raw response,
+      receipt timestamp, response hash, event appearance/update/disappearance, schema,
+      query, completeness, and outage state. This can establish study-observed
+      availability prospectively but cannot recreate revisions missed before polling.
+    provisional_role: "PROSPECTIVE_EVENT_ENUMERATION_AND_INCIDENT_INPUT_CANDIDATE"
+    prohibited_role: >-
+      Not standalone event truth, actual-clearance truth, endpoint truth, retrospective
+      available-at history, or multi-city confirmation evidence.
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_DEVELOPER_AGREEMENT_API_KEY_AND_PROSPECTIVE_CAPTURE_PROTOCOL"
+
+  - source_id: "NYC-DOT-LIVE-ATIS-CAMERAS"
+    official_title: "NYC DOT Real-Time Traffic Conditions and Cameras"
+    official_url: "https://www.nyc.gov/html/dot/html/motorist/atis.shtml"
+    provider: "New York City Department of Transportation with 511NY and partner-agency feeds"
+    metadata_rechecked_on: "2026-09-01"
+    advertised_scope:
+      temporal_scope: "live-only operational views and frequently updated still images"
+      coverage: "camera locations in the five boroughs, with multiple city and state agency owners"
+      camera_metadata: ["location", "roadway", "direction/view", "status or availability", "image or live-video URL where exposed"]
+      operational_context: "live traffic and transit events, closures, and cameras through NYC DOT/511NY ATIS pages"
+    stated_license: >-
+      No permission to record, retain, redistribute, publish, or provide reviewer access
+      is inferred. NYC DOT states that developers seeking the camera feed must contact
+      tmcdot@dot.nyc.gov and sign a data-sharing agreement; 511NY access is separately
+      governed by its Developer's Access Agreement.
+    access: >-
+      Public web viewing is live. Programmatic camera-feed access requires contact with
+      NYC DOT and a data-sharing agreement; the 511NY Cameras API separately requires
+      registered developer access and an API key.
+    strengths:
+      - "potential independent visual evidence for incident lane blockage, queue propagation, and reopening when a camera view covers the relevant movement"
+      - "prospective, blinded adjudication candidate if lawful capture, synchronized timestamps, coverage, and a reproducible coding protocol are established before events"
+    critical_missing_or_unverified:
+      - "NYC DOT explicitly states that its traffic cameras provide live feeds and do not record footage"
+      - "no public complete historical image/video archive or revision history was identified"
+      - "camera availability, orientation, repositioning, occlusion, outage, frame cadence, retention rights, and incident-specific coverage"
+      - "public viewing time is not by itself a preserved available_at or admissible scientific record"
+      - "camera imagery alone does not supply a complete traffic state, lane-to-lane graph, SPaT/controller trajectory, or objective mother-event enumeration"
+    prospective_capture_requirement: >-
+      Before any use, obtain the required agreement and explicit retention/research/
+      reviewer-access terms, then define lawful timestamped capture, camera pose/status,
+      missingness, hashing, access logs, blinded coding, and inter-rater adjudication.
+      Without that prospective archive, later endpoint reconstruction is impossible.
+    provisional_role: "INDEPENDENT_ENDPOINT_ADJUDICATION_CANDIDATE"
+    prohibited_role: >-
+      Not a currently available historical endpoint archive, event-enumeration frame,
+      automatic cascade label, SPaT source, or standalone flagship evidence chain.
+    flagship_chain_sufficient_alone: false
+    import_decision: "BLOCKED_PENDING_DATA_SHARING_TERMS_AND_PROSPECTIVE_CAPTURE_DESIGN"
 
   - source_id: "NYC-MOTOR-VEHICLE-COLLISIONS"
     official_title: "Motor Vehicle Collisions - Crashes"

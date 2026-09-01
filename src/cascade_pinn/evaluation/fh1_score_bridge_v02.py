@@ -26,15 +26,26 @@ from enum import StrEnum
 from types import MappingProxyType
 from typing import Any, Final
 
-from .fh1_event_ascertainment import EventSourceIndex
+from .fh1_event_ascertainment import (
+    EventCensusSpec,
+    EventClassificationReceipt,
+    EventClassifierPolicy,
+    EventSourceIndex,
+    EventSourceRegistration,
+    FH1SourceScreenedRosterBridge,
+)
 from .fh1_landmark_risk_set import (
     ImmutableIssueTimeRecord,
     IssueTimeCascadeAssessment,
+    IssueTimeSnapshot,
     LandmarkCandidatePolicy,
     ProspectiveRulesAssessment,
     ScreenedEvent,
     ScreenedEventManifest,
     TechnicalAssessmentFailure,
+)
+from .fh1_landmark_risk_set_v02 import (
+    MAX_UNIVERSE_RECORDS as MAX_ISSUE_TIME_UNIVERSE_RECORDS,
 )
 from .fh1_landmark_risk_set_v02 import (
     FH1LandmarkManifestV02,
@@ -46,7 +57,17 @@ from .fh1_landmark_risk_set_v02 import (
     validate_landmark_manifest_v02,
     validate_landmark_record_v02,
 )
-from .fh1_origin_landmark_bridge import FH1OriginEligibilityBridge
+from .fh1_origin_landmark_bridge import (
+    MAX_LOGICAL_EVENTS as MAX_ORIGIN_LOGICAL_EVENTS,
+)
+from .fh1_origin_landmark_bridge import (
+    MAX_SOURCE_VERSIONS as MAX_ORIGIN_SOURCE_VERSIONS,
+)
+from .fh1_origin_landmark_bridge import (
+    CandidateTau0Spec,
+    FH1OriginEligibilityBridge,
+    PerVersionQualificationReceipt,
+)
 from .fh1_score_bridge import (
     FH1ScoreDesign,
     FrozenAlgorithmicRepeatRoster,
@@ -80,6 +101,19 @@ MAX_PREDICTION_CELLS: Final = 250_000
 MAX_CANONICAL_BYTES: Final = 128 * 1024 * 1024
 MAX_COMPUTE_ENVIRONMENT_RECORD_BYTES: Final = 4 * 1024 * 1024
 MAX_LOCATION_MAPPING_RECORD_BYTES: Final = 1024 * 1024
+MAX_BATCH_ENTRANCE_LEDGER_NODES: Final = 2_000_000
+MAX_BATCH_ENTRANCE_LEDGER_EDGES: Final = 4_000_000
+# The visit budget covers the explicit four-million-edge software ceiling, ten
+# per-landmark descriptor visits, seven per issuance cell, and fixed roots.
+# Shapes above the edge ceiling fail closed even if their individual rosters are
+# otherwise valid.  Neither budget represents or increases a scientific sample
+# size, and neither authorizes sharding.
+MAX_BATCH_ENTRANCE_LEDGER_VISITS: Final = (
+    MAX_BATCH_ENTRANCE_LEDGER_EDGES
+    + 10 * MAX_LANDMARK_EVENTS
+    + 7 * MAX_PREDICTION_CELLS
+    + 1024
+)
 
 _SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}\Z")
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -970,6 +1004,41 @@ class _PublicPayloadMemo:
         self._rows[id(artifact)] = (artifact, payload, raw, provenance_before)
         return payload, raw
 
+    def get_or_reuse_validated_probability(
+        self,
+        artifact: object,
+        *,
+        name: str,
+    ) -> tuple[dict[str, Any], bytes]:
+        """Officially validate one result once, then reuse it only in this call."""
+
+        cached = self._rows.get(id(artifact))
+        if cached is None:
+            return self.get(
+                artifact,
+                exact_type=ProbabilityResult,
+                name=name,
+            )
+        return self._unchanged_without_callback(
+            artifact,
+            exact_type=ProbabilityResult,
+            digest_slot="_result_sha256",
+            name=name,
+        )
+
+    def validated_probability_without_callback(
+        self,
+        artifact: object,
+        *,
+        name: str,
+    ) -> tuple[dict[str, Any], bytes]:
+        return self._unchanged_without_callback(
+            artifact,
+            exact_type=ProbabilityResult,
+            digest_slot="_result_sha256",
+            name=name,
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class _CallLocalDependencySnapshot:
@@ -1149,6 +1218,30 @@ class _CallLocalDependencyMemo:
         if payload != validated_payload or raw != validated_raw:
             raise FH1ScoreBridgeV02Error(
                 f"{name} changed during its first official public validation"
+            )
+        return validated_payload, validated_raw
+
+    def validate_public_and_remember(
+        self,
+        snapshot: _CallLocalDependencySnapshot,
+    ) -> tuple[dict[str, Any], bytes]:
+        """Run the first official canonical callback against an entrance snapshot."""
+
+        if self._rows.get(id(snapshot.artifact)) is not None:
+            return self.get(
+                snapshot.artifact,
+                exact_type=snapshot.exact_type,
+                name=snapshot.name,
+            )
+        payload, raw = _public_payload(
+            snapshot.artifact,
+            exact_type=snapshot.exact_type,
+            name=snapshot.name,
+        )
+        validated_payload, validated_raw = self.remember_after_official_validation(snapshot)
+        if payload != validated_payload or raw != validated_raw:
+            raise FH1ScoreBridgeV02Error(
+                f"{snapshot.name} changed during its first official public validation"
             )
         return validated_payload, validated_raw
 
@@ -1626,6 +1719,9 @@ def _validated_sealed_paired_prediction_record_v02(
     record: SealedPairedPredictionRecordV02,
     *,
     payload_memo: _PublicPayloadMemo | None = None,
+    validated_probability_memo: _PublicPayloadMemo | None = None,
+    validated_prediction_execution_policy: PredictionExecutionPolicyV02 | None = None,
+    validated_prediction_execution_policy_binding: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     payload = _strict_payload(
         record,
@@ -1691,7 +1787,17 @@ def _validated_sealed_paired_prediction_record_v02(
         execution_policy_payload=policy_payload,
     )
     attached_policy = getattr(record, "_prediction_execution_policy", None)
-    attached_binding, _, _ = _prediction_execution_policy_binding(attached_policy)
+    if validated_prediction_execution_policy is None:
+        attached_binding, _, _ = _prediction_execution_policy_binding(attached_policy)
+    else:
+        if (
+            attached_policy is not validated_prediction_execution_policy
+            or validated_prediction_execution_policy_binding is None
+        ):
+            raise FH1ScoreBridgeV02Error(
+                "sealed prediction policy differs from its call-local validated attachment"
+            )
+        attached_binding = validated_prediction_execution_policy_binding
     if policy_binding != attached_binding:
         raise FH1ScoreBridgeV02Error(
             "sealed prediction-execution policy differs from its factory attachment"
@@ -1736,12 +1842,20 @@ def _validated_sealed_paired_prediction_record_v02(
         ("comparator", "_comparator_result"),
     ):
         attached = getattr(record, attachment_name, None)
-        memo = _PublicPayloadMemo() if payload_memo is None else payload_memo
-        attached_payload, attached_raw = memo.get(
-            attached,
-            exact_type=ProbabilityResult,
-            name=f"sealed {arm_name} probability attachment",
-        )
+        if validated_probability_memo is None:
+            memo = _PublicPayloadMemo() if payload_memo is None else payload_memo
+            attached_payload, attached_raw = memo.get(
+                attached,
+                exact_type=ProbabilityResult,
+                name=f"sealed {arm_name} probability attachment",
+            )
+        else:
+            attached_payload, attached_raw = (
+                validated_probability_memo.validated_probability_without_callback(
+                    attached,
+                    name=f"sealed {arm_name} probability attachment",
+                )
+            )
         arm = payload[arm_name]
         if arm["probability_result"] != attached_payload or arm[
             "probability_result_sha256"
@@ -1869,6 +1983,355 @@ _ENDPOINT_VALIDATION_INPUT_FIELDS: Final = (
     "location_to_graph_origin_mapping_record_raw",
     "compute_environment_record_raw",
 )
+
+
+@dataclass(frozen=True, slots=True)
+class _BatchEntranceNode:
+    value: object
+    exact_type: type
+    fields: tuple[tuple[str, object], ...]
+    name: str
+
+
+class _BatchEntranceLedger:
+    """Bounded explicit caller-state ledger; never traverses arbitrary payload data."""
+
+    __slots__ = ("_containers", "_edges", "_nodes", "_visits")
+
+    def __init__(self) -> None:
+        self._nodes: dict[int, _BatchEntranceNode] = {}
+        self._containers: dict[int, tuple[object, int]] = {}
+        self._edges = 0
+        self._visits = 0
+
+    def _consume_visit(self) -> None:
+        if self._visits >= MAX_BATCH_ENTRANCE_LEDGER_VISITS:
+            raise FH1ScoreBridgeV02Error(
+                "batch entrance software visit budget exceeded; this does not authorize sharding"
+            )
+        self._visits += 1
+
+    def claim_tuple(self, value: object, *, maximum: int, name: str) -> bool:
+        """Budget one explicit tuple traversal; repeated containers are not rescanned."""
+
+        self._consume_visit()
+        if type(value) is not tuple:
+            raise TypeError(f"{name} must be an immutable tuple")
+        if len(value) > maximum:
+            raise FH1ScoreBridgeV02Error(f"{name} exceeds its software roster cap")
+        existing = self._containers.get(id(value))
+        if existing is not None:
+            if existing[0] is not value or existing[1] != len(value):
+                raise FH1ScoreBridgeV02Error("batch entrance container identity collision")
+            return False
+        if len(value) > MAX_BATCH_ENTRANCE_LEDGER_EDGES - self._edges:
+            raise FH1ScoreBridgeV02Error(
+                "batch entrance software edge budget exceeded; this does not authorize sharding"
+            )
+        self._edges += len(value)
+        self._containers[id(value)] = (value, len(value))
+        return True
+
+    def capture(
+        self,
+        value: object,
+        *,
+        exact_type: type,
+        field_names: tuple[str, ...],
+        name: str,
+    ) -> bool:
+        self._consume_visit()
+        if type(value) is not exact_type:
+            raise TypeError(f"{name} must have exact type {exact_type.__name__}")
+        existing = self._nodes.get(id(value))
+        if existing is not None:
+            if existing.value is not value or existing.exact_type is not exact_type:
+                raise FH1ScoreBridgeV02Error("batch entrance ledger identity collision")
+            return False
+        if len(self._nodes) >= MAX_BATCH_ENTRANCE_LEDGER_NODES:
+            raise FH1ScoreBridgeV02Error(
+                "batch entrance stateful-node cap exceeded; this does not authorize sharding"
+            )
+        try:
+            fields = tuple((field, object.__getattribute__(value, field)) for field in field_names)
+        except AttributeError as exc:
+            raise FH1ScoreBridgeV02Error(f"{name} lacks an entrance-ledger field") from exc
+        self._nodes[id(value)] = _BatchEntranceNode(value, exact_type, fields, name)
+        return True
+
+    def capture_artifact(
+        self,
+        value: object,
+        *,
+        exact_type: type,
+        digest_slot: str,
+        attachment_slots: tuple[str, ...] = (),
+        name: str,
+    ) -> bool:
+        return self.capture(
+            value,
+            exact_type=exact_type,
+            field_names=("_canonical_bytes", digest_slot, "_provenance", *attachment_slots),
+            name=name,
+        )
+
+    def sweep(self, value: object) -> None:
+        node = self._nodes.get(id(value))
+        if node is None or node.value is not value:
+            raise FH1ScoreBridgeV02Error("caller object lacks its batch entrance snapshot")
+        if type(value) is not node.exact_type:
+            raise FH1ScoreBridgeV02Error(f"{node.name} type drifted after batch entrance")
+        for field, expected in node.fields:
+            try:
+                observed = object.__getattribute__(value, field)
+            except AttributeError as exc:
+                raise FH1ScoreBridgeV02Error(
+                    f"{node.name} field disappeared after batch entrance"
+                ) from exc
+            if observed is not expected:
+                raise FH1ScoreBridgeV02Error(
+                    f"{node.name} field identity drifted after batch entrance: {field}"
+                )
+
+    def sweep_all(self) -> None:
+        for node in self._nodes.values():
+            self.sweep(node.value)
+
+
+def _capture_batch_master_entrance(
+    ledger: _BatchEntranceLedger,
+    landmark_validation: LandmarkValidationInputV02,
+) -> None:
+    ledger.capture(
+        landmark_validation,
+        exact_type=LandmarkValidationInputV02,
+        field_names=(
+            "manifest",
+            "screened_event_manifest",
+            "origin_bridge",
+            "policy",
+            "record_inputs",
+        ),
+        name="landmark validation",
+    )
+    claimed_record_inputs = ledger.claim_tuple(
+        landmark_validation.record_inputs,
+        maximum=MAX_LANDMARK_EVENTS,
+        name="landmark record_inputs",
+    )
+    if not claimed_record_inputs:
+        raise FH1ScoreBridgeV02Error("landmark record_inputs were already traversed")
+    if not landmark_validation.record_inputs:
+        raise FH1ScoreBridgeV02Error("v0.2 landmark master roster is empty")
+    ledger.capture_artifact(
+        landmark_validation.manifest,
+        exact_type=FH1LandmarkManifestV02,
+        digest_slot="_manifest_sha256",
+        attachment_slots=("_origin_bridge", "_policy", "_records", "_screened_event_manifest"),
+        name="v0.2 landmark manifest",
+    )
+    manifest_records = landmark_validation.manifest._records
+    if ledger.claim_tuple(
+        manifest_records,
+        maximum=MAX_LANDMARK_EVENTS,
+        name="v0.2 landmark manifest records",
+    ):
+        for record in manifest_records:
+            ledger.capture_artifact(
+                record,
+                exact_type=FH1LandmarkRecordV02,
+                digest_slot="_record_sha256",
+                attachment_slots=(
+                    "_issue_time_cascade_assessment",
+                    "_origin_bridge",
+                    "_policy",
+                    "_prospective_rules_assessment",
+                    "_screened_event",
+                    "_screening_eligibility_assessment",
+                    "_snapshot_selection_receipt",
+                ),
+                name="v0.2 landmark manifest record",
+            )
+    ledger.capture_artifact(
+        landmark_validation.screened_event_manifest,
+        exact_type=ScreenedEventManifest,
+        digest_slot="_manifest_sha256",
+        name="screened event manifest",
+    )
+    ledger.capture_artifact(
+        landmark_validation.policy,
+        exact_type=LandmarkCandidatePolicy,
+        digest_slot="_policy_sha256",
+        name="landmark candidate policy",
+    )
+    bridge = landmark_validation.origin_bridge
+    ledger.capture_artifact(
+        bridge,
+        exact_type=FH1OriginEligibilityBridge,
+        digest_slot="_bridge_sha256",
+        attachment_slots=(
+            "_census",
+            "_classifier_policy",
+            "_index",
+            "_latest_classification_receipts",
+            "_per_version_receipts",
+            "_source",
+            "_source_screened_roster_bridge",
+            "_tau0_spec",
+        ),
+        name="origin eligibility bridge",
+    )
+    for value, exact_type, digest_slot, name in (
+        (bridge._source, EventSourceRegistration, "_registration_sha256", "event source"),
+        (bridge._census, EventCensusSpec, "_census_sha256", "event census"),
+        (bridge._index, EventSourceIndex, "_index_sha256", "event source index"),
+        (bridge._classifier_policy, EventClassifierPolicy, "_policy_sha256", "classifier policy"),
+        (bridge._tau0_spec, CandidateTau0Spec, "_tau0_sha256", "tau0 specification"),
+        (
+            bridge._source_screened_roster_bridge,
+            FH1SourceScreenedRosterBridge,
+            "_bridge_sha256",
+            "source screened roster bridge",
+        ),
+    ):
+        ledger.capture_artifact(value, exact_type=exact_type, digest_slot=digest_slot, name=name)
+    for roster, exact_type, name in (
+        (
+            bridge._latest_classification_receipts,
+            EventClassificationReceipt,
+            "classification receipt",
+        ),
+        (bridge._per_version_receipts, PerVersionQualificationReceipt, "qualification receipt"),
+    ):
+        roster_maximum = (
+            MAX_ORIGIN_LOGICAL_EVENTS
+            if exact_type is EventClassificationReceipt
+            else MAX_ORIGIN_SOURCE_VERSIONS
+        )
+        if ledger.claim_tuple(roster, maximum=roster_maximum, name=f"{name} roster"):
+            for value in roster:
+                ledger.capture_artifact(
+                    value,
+                    exact_type=exact_type,
+                    digest_slot="_receipt_sha256",
+                    name=name,
+                )
+    for record_input in landmark_validation.record_inputs:
+        new_record_input = ledger.capture(
+            record_input,
+            exact_type=LandmarkRecordValidationInputV02,
+            field_names=(
+                "record",
+                "screened_event",
+                "screening_eligibility_assessment",
+                "snapshot_selection_receipt",
+                "event_source_index",
+                "record_universe",
+                "issue_time_cascade_assessment",
+                "prospective_rules_assessment",
+            ),
+            name="landmark record validation input",
+        )
+        if not new_record_input:
+            continue
+        ledger.capture(
+            record_input.screened_event,
+            exact_type=ScreenedEvent,
+            field_names=("event_id", "parent_event_cluster_id", "screening_record_sha256"),
+            name="screened event",
+        )
+        ledger.capture_artifact(
+            record_input.record,
+            exact_type=FH1LandmarkRecordV02,
+            digest_slot="_record_sha256",
+            attachment_slots=(
+                "_issue_time_cascade_assessment",
+                "_origin_bridge",
+                "_policy",
+                "_prospective_rules_assessment",
+                "_screened_event",
+                "_screening_eligibility_assessment",
+                "_snapshot_selection_receipt",
+            ),
+            name="v0.2 landmark record",
+        )
+        ledger.capture_artifact(
+            record_input.screening_eligibility_assessment,
+            exact_type=ScreeningEligibilityAssessmentV02,
+            digest_slot="_assessment_sha256",
+            attachment_slots=("_origin_bridge",),
+            name="screening eligibility assessment",
+        )
+        receipt = record_input.snapshot_selection_receipt
+        if receipt is not None:
+            ledger.capture_artifact(
+                receipt,
+                exact_type=IssueTimeSnapshotSelectionReceiptV02,
+                digest_slot="_receipt_sha256",
+                attachment_slots=("_eligibility_assessment", "_event_source_index", "_snapshot"),
+                name="snapshot selection receipt",
+            )
+            ledger.capture_artifact(
+                receipt._snapshot,
+                exact_type=IssueTimeSnapshot,
+                digest_slot="_snapshot_sha256",
+                name="issue-time snapshot",
+            )
+        if record_input.event_source_index is not None:
+            ledger.capture_artifact(
+                record_input.event_source_index,
+                exact_type=EventSourceIndex,
+                digest_slot="_index_sha256",
+                name="record event-source index",
+            )
+        if ledger.claim_tuple(
+            record_input.record_universe,
+            maximum=MAX_ISSUE_TIME_UNIVERSE_RECORDS,
+            name="record_universe",
+        ):
+            for record in record_input.record_universe:
+                ledger.capture(
+                    record,
+                    exact_type=ImmutableIssueTimeRecord,
+                    field_names=(
+                        "record_id",
+                        "logical_observation_id",
+                        "revision_sequence",
+                        "record_sha256",
+                        "measurement_at",
+                        "received_at",
+                        "available_at",
+                        "event_at",
+                    ),
+                    name="immutable issue-time record",
+                )
+        for assessment, expected_type, name in (
+            (
+                record_input.issue_time_cascade_assessment,
+                IssueTimeCascadeAssessment,
+                "issue-time cascade assessment",
+            ),
+            (
+                record_input.prospective_rules_assessment,
+                ProspectiveRulesAssessment,
+                "prospective rules assessment",
+            ),
+        ):
+            if assessment is None:
+                continue
+            exact_type = (
+                TechnicalAssessmentFailure
+                if type(assessment) is TechnicalAssessmentFailure
+                else expected_type
+            )
+            digest_slot = (
+                "_failure_sha256"
+                if exact_type is TechnicalAssessmentFailure
+                else "_assessment_sha256"
+            )
+            ledger.capture_artifact(
+                assessment, exact_type=exact_type, digest_slot=digest_slot, name=name
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -2121,7 +2584,8 @@ def _validated_master(value: LandmarkValidationInputV02) -> _ValidatedMaster:
         digest_slot="_manifest_sha256",
         name="v0.2 landmark manifest",
     )
-    if set(checked) != set(value.manifest.event_ids):
+    manifest_event_ids = {row["event_id"] for row in manifest_payload["rows"]}
+    if set(checked) != manifest_event_ids:
         raise FH1ScoreBridgeV02Error("landmark validation inputs do not exactly cover manifest")
     return _ValidatedMaster(
         manifest_payload=manifest_payload,
@@ -2150,11 +2614,11 @@ def _validate_reused_design(
     design_sha256 = _sha256(design_raw)
     roster_sha256 = _sha256(roster_raw)
     expected = {
-        "landmark_policy_sha256": landmark_validation.policy.policy_sha256,
+        "landmark_policy_sha256": master.manifest_payload["policy_sha256"],
         "repeat_roster_sha256": roster_sha256,
-        "screened_event_manifest_sha256": (
-            landmark_validation.screened_event_manifest.manifest_sha256
-        ),
+        "screened_event_manifest_sha256": master.manifest_payload[
+            "screened_event_manifest_sha256"
+        ],
     }
     if any(design[field] != digest for field, digest in expected.items()):
         raise FH1ScoreBridgeV02Error("score design is bound to a different v0.2 master input")
@@ -2173,7 +2637,10 @@ def _validate_reused_design(
         previous = city_by_cluster.setdefault(cluster_id, city_id)
         if previous != city_id:
             raise FH1ScoreBridgeV02Error("one parent event cluster cannot span cities")
-    observed_mapping = dict(score_design.parent_cluster_city_mapping)
+    observed_mapping = {
+        row["parent_event_cluster_id"]: row["city_id"]
+        for row in design["parent_cluster_city_mapping"]
+    }
     if observed_mapping != city_by_cluster:
         raise FH1ScoreBridgeV02Error(
             "score-design parent-cluster city mapping must exactly cover admitted v0.2 clusters"
@@ -2408,11 +2875,18 @@ def _probability_parts(
     *,
     name: str,
     payload_memo: _PublicPayloadMemo | None = None,
+    validated_probability_memo: _PublicPayloadMemo | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     if type(result) is not ProbabilityResult:
         raise TypeError(f"{name} must have exact ProbabilityResult type")
-    memo = _PublicPayloadMemo() if payload_memo is None else payload_memo
-    payload, raw = memo.get(result, exact_type=ProbabilityResult, name=name)
+    if validated_probability_memo is None:
+        memo = _PublicPayloadMemo() if payload_memo is None else payload_memo
+        payload, raw = memo.get(result, exact_type=ProbabilityResult, name=name)
+    else:
+        payload, raw = validated_probability_memo.validated_probability_without_callback(
+            result,
+            name=name,
+        )
     probability_hex = payload["probability_binary64_hex"]
     if probability_hex is not None:
         _checked_hex(probability_hex, name=name)
@@ -2460,6 +2934,7 @@ def _expected_sealed_prediction_payload(
     roster_sha256: str,
     repeat_ids: tuple[str, ...],
     dependency_memo: _CallLocalDependencyMemo | None = None,
+    validated_probability_memo: _PublicPayloadMemo | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     record = master_item.record
     eligibility = master_item.eligibility
@@ -2535,11 +3010,13 @@ def _expected_sealed_prediction_payload(
         candidate_result,
         name="candidate probability result",
         payload_memo=payload_memo,
+        validated_probability_memo=validated_probability_memo,
     )
     comparator, comparator_payload = _probability_parts(
         comparator_result,
         name="comparator probability result",
         payload_memo=payload_memo,
+        validated_probability_memo=validated_probability_memo,
     )
     if candidate["receipt_sha256"] == comparator["receipt_sha256"]:
         raise FH1ScoreBridgeV02Error("candidate and comparator cannot share a result receipt")
@@ -2722,7 +3199,9 @@ def _seal_paired_prediction_payload(
     candidate_result: ProbabilityResult,
     comparator_result: ProbabilityResult,
     prediction_execution_policy: PredictionExecutionPolicyV02,
+    prediction_execution_policy_binding: dict[str, Any] | None = None,
     payload_memo: _PublicPayloadMemo | None = None,
+    validated_probability_memo: _PublicPayloadMemo | None = None,
 ) -> SealedPairedPredictionRecordV02:
     raw = _canonical_bytes(payload)
     record = object.__new__(SealedPairedPredictionRecordV02)
@@ -2735,6 +3214,13 @@ def _seal_paired_prediction_payload(
     _validated_sealed_paired_prediction_record_v02(
         record,
         payload_memo=payload_memo,
+        validated_probability_memo=validated_probability_memo,
+        validated_prediction_execution_policy=(
+            prediction_execution_policy
+            if prediction_execution_policy_binding is not None
+            else None
+        ),
+        validated_prediction_execution_policy_binding=prediction_execution_policy_binding,
     )
     return record
 
@@ -2746,6 +3232,7 @@ def _sealed_prediction_state_sweep_without_callbacks(
     candidate_result: ProbabilityResult,
     comparator_result: ProbabilityResult,
     prediction_execution_policy: PredictionExecutionPolicyV02,
+    prediction_execution_policy_binding: dict[str, Any],
     payload_memo: _PublicPayloadMemo,
 ) -> dict[str, Any]:
     """Close prediction attachments without callbacks after their public validation.
@@ -2791,16 +3278,13 @@ def _sealed_prediction_state_sweep_without_callbacks(
         digest_slot="_result_sha256",
         name="comparator probability result",
     )
-    attached_policy_binding, _, _ = _prediction_execution_policy_binding(
-        prediction_execution_policy
-    )
     try:
         payload = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise FH1ScoreBridgeV02Error("sealed prediction bytes drifted after validation") from exc
     if type(payload) is not dict or _canonical_bytes(payload) != raw or payload != expected_payload:
         raise FH1ScoreBridgeV02Error("sealed prediction payload drifted after validation")
-    if payload["prediction_execution_policy"] != attached_policy_binding:
+    if payload["prediction_execution_policy"] != prediction_execution_policy_binding:
         raise FH1ScoreBridgeV02Error("sealed prediction policy drifted after validation")
     for arm, attached_payload, attached_raw in (
         ("candidate", candidate_payload, candidate_raw),
@@ -2896,6 +3380,7 @@ def issue_sealed_paired_prediction_record_v02(
         candidate_result=candidate_result,
         comparator_result=comparator_result,
         prediction_execution_policy=prediction_execution_policy,
+        prediction_execution_policy_binding=policy_binding,
         payload_memo=payload_memo,
     )
     _sealed_prediction_state_sweep_without_callbacks(
@@ -2904,6 +3389,7 @@ def issue_sealed_paired_prediction_record_v02(
         candidate_result=candidate_result,
         comparator_result=comparator_result,
         prediction_execution_policy=prediction_execution_policy,
+        prediction_execution_policy_binding=policy_binding,
         payload_memo=payload_memo,
     )
     return record
@@ -2925,6 +3411,12 @@ def issue_sealed_paired_prediction_records_v02(
         raise TypeError("issuance_inputs must be an immutable tuple")
     if not issuance_inputs or len(issuance_inputs) > MAX_PREDICTION_CELLS:
         raise FH1ScoreBridgeV02Error("sealed-prediction issuance roster is empty or oversized")
+    entrance_ledger = _BatchEntranceLedger()
+    entrance_ledger.claim_tuple(
+        issuance_inputs,
+        maximum=MAX_PREDICTION_CELLS,
+        name="sealed-prediction issuance roster",
+    )
     input_snapshots = tuple(
         _capture_exact_input_identity(
             item,
@@ -2933,14 +3425,119 @@ def issue_sealed_paired_prediction_records_v02(
         )
         for item in issuance_inputs
     )
-    policy_binding, policy_payload, policy_sha256 = _prediction_execution_policy_binding(
-        prediction_execution_policy
+    _capture_batch_master_entrance(entrance_ledger, landmark_validation)
+    entrance_ledger.capture_artifact(
+        score_design,
+        exact_type=FH1ScoreDesign,
+        digest_slot="_design_sha256",
+        name="score design",
     )
+    entrance_ledger.capture_artifact(
+        repeat_roster,
+        exact_type=FrozenAlgorithmicRepeatRoster,
+        digest_slot="_roster_sha256",
+        name="algorithmic repeat roster",
+    )
+    entrance_ledger.capture_artifact(
+        prediction_execution_policy,
+        exact_type=PredictionExecutionPolicyV02,
+        digest_slot="_policy_sha256",
+        name="prediction execution policy",
+    )
+    dependency_memo = _CallLocalDependencyMemo()
+    dependency_snapshots_by_identity: dict[int, _CallLocalDependencySnapshot] = {}
+    dependency_specs = (
+        ("graph", MovementSpillbackGraph, "_graph_sha256", "issuance graph"),
+        ("origin", SealedEventOrigin, "_origin_sha256", "issuance origin"),
+        ("registry", EvidenceFamilyRegistry, "_registry_sha256", "issuance registry"),
+        (
+            "parameters",
+            SpillbackEndpointParameters,
+            "_parameters_sha256",
+            "issuance parameters",
+        ),
+    )
+    for input_snapshot in input_snapshots:
+        fields = dict(input_snapshot.fields)
+        entrance_ledger.capture(
+            input_snapshot.value,
+            exact_type=PairedPredictionIssuanceInputV02,
+            field_names=_ISSUANCE_INPUT_FIELDS,
+            name="paired prediction issuance input",
+        )
+        for field_name, exact_type, digest_slot, name in dependency_specs:
+            artifact = fields[field_name]
+            entrance_ledger.capture_artifact(
+                artifact,
+                exact_type=exact_type,
+                digest_slot=digest_slot,
+                name=name,
+            )
+            existing = dependency_snapshots_by_identity.get(id(artifact))
+            if existing is not None:
+                if existing.artifact is not artifact:
+                    raise FH1ScoreBridgeV02Error("dependency snapshot identity collision")
+                continue
+            dependency_snapshots_by_identity[id(artifact)] = (
+                dependency_memo.capture_before_official_validation(
+                    artifact,
+                    exact_type=exact_type,
+                    digest_slot=digest_slot,
+                    name=name,
+                )
+            )
+        for arm_name in ("candidate_result", "comparator_result"):
+            entrance_ledger.capture_artifact(
+                fields[arm_name],
+                exact_type=ProbabilityResult,
+                digest_slot="_result_sha256",
+                name=f"batch {arm_name} probability result",
+            )
+    entrance_ledger.sweep_all()
     compute_environment_context = _validated_compute_environment_context(
         compute_environment_record_raw
     )
+    mapping_context = _validated_location_mapping_context(
+        location_to_graph_origin_mapping_record_raw
+    )
+    entrance_ledger.sweep_all()
+    master = _validated_master(landmark_validation)
+    entrance_ledger.sweep_all()
+    master_by_identity = {id(item.validation_input): item for item in master.records.values()}
+    preflight_keys: list[tuple[str, str]] = []
+    for input_snapshot in input_snapshots:
+        _sweep_exact_input_identity(input_snapshot)
+        fields = dict(input_snapshot.fields)
+        validated = master_by_identity.get(id(fields["landmark_input"]))
+        if validated is None or validated.validation_input is not fields["landmark_input"]:
+            raise FH1ScoreBridgeV02Error("issuance landmark is outside the exact master")
+        preflight_keys.append(
+            (
+                _identifier(validated.record["event_id"], name="master event id"),
+                _identifier(fields["repeat_id"], name="repeat id"),
+            )
+        )
+    if len(preflight_keys) != len(set(preflight_keys)):
+        raise FH1ScoreBridgeV02Error("duplicate event-repeat key in sealed batch")
+    entrance_ledger.sweep(score_design)
+    entrance_ledger.sweep(repeat_roster)
+    design, roster, _, design_sha256, roster_sha256 = _validate_reused_design(
+        landmark_validation=landmark_validation,
+        master=master,
+        score_design=score_design,
+        repeat_roster=repeat_roster,
+    )
+    entrance_ledger.sweep_all()
+    repeat_ids = tuple(roster["repeat_ids"])
+    entrance_ledger.sweep(prediction_execution_policy)
+    policy_binding, policy_payload, policy_sha256 = _prediction_execution_policy_binding(
+        prediction_execution_policy
+    )
+    entrance_ledger.sweep_all()
     payload_memo = _PublicPayloadMemo()
-    preflight_keys: list[tuple[int, str]] = []
+    for snapshot in dependency_snapshots_by_identity.values():
+        dependency_memo.validate_public_and_remember(snapshot)
+    entrance_ledger.sweep_all()
     preflight_receipts: list[str] = []
     for input_snapshot in input_snapshots:
         _sweep_exact_input_identity(input_snapshot)
@@ -2952,39 +3549,21 @@ def issue_sealed_paired_prediction_records_v02(
             execution_mode=fields["execution_mode"],
             execution_policy_payload=policy_payload,
         )
-        preflight_keys.append(
-            (
-                id(fields["landmark_input"]),
-                _identifier(fields["repeat_id"], name="repeat id"),
-            )
-        )
         for arm_name, result in (
             ("candidate", fields["candidate_result"]),
             ("comparator", fields["comparator_result"]),
         ):
-            result_payload, _ = payload_memo.get(
+            entrance_ledger.sweep(result)
+            result_payload, _ = payload_memo.get_or_reuse_validated_probability(
                 result,
-                exact_type=ProbabilityResult,
                 name=f"batch {arm_name} probability result",
             )
+            entrance_ledger.sweep(result)
             preflight_receipts.append(result_payload["receipt_sha256"])
-    if len(preflight_keys) != len(set(preflight_keys)):
-        raise FH1ScoreBridgeV02Error("duplicate event-repeat key in sealed batch")
+    entrance_ledger.sweep_all()
     if len(preflight_receipts) != len(set(preflight_receipts)):
         raise FH1ScoreBridgeV02Error("result receipt is reused within sealed batch")
-    mapping_context = _validated_location_mapping_context(
-        location_to_graph_origin_mapping_record_raw
-    )
     mapping_binding_cache: dict[tuple[int, int, int], tuple[object, ...]] = {}
-    master = _validated_master(landmark_validation)
-    design, roster, _, design_sha256, roster_sha256 = _validate_reused_design(
-        landmark_validation=landmark_validation,
-        master=master,
-        score_design=score_design,
-        repeat_roster=repeat_roster,
-    )
-    master_by_identity = {id(item.validation_input): item for item in master.records.values()}
-    repeat_ids = tuple(roster["repeat_ids"])
     sealed: list[SealedPairedPredictionRecordV02] = []
     sealed_payloads: list[dict[str, Any]] = []
     keys: list[tuple[str, str]] = []
@@ -3015,6 +3594,8 @@ def issue_sealed_paired_prediction_records_v02(
             location_mapping_record_raw=(location_to_graph_origin_mapping_record_raw),
             mapping_context=mapping_context,
             payload_memo=payload_memo,
+            dependency_memo=dependency_memo,
+            validated_probability_memo=payload_memo,
             mapping_binding_cache=mapping_binding_cache,
             design=design,
             design_sha256=design_sha256,
@@ -3029,7 +3610,9 @@ def issue_sealed_paired_prediction_records_v02(
                 candidate_result=fields["candidate_result"],
                 comparator_result=fields["comparator_result"],
                 prediction_execution_policy=prediction_execution_policy,
+                prediction_execution_policy_binding=policy_binding,
                 payload_memo=payload_memo,
+                validated_probability_memo=payload_memo,
             )
         )
     if len(keys) != len(set(keys)):
@@ -3050,6 +3633,7 @@ def issue_sealed_paired_prediction_records_v02(
                 candidate_result=fields["candidate_result"],
                 comparator_result=fields["comparator_result"],
                 prediction_execution_policy=prediction_execution_policy,
+                prediction_execution_policy_binding=policy_binding,
                 payload_memo=payload_memo,
             )
         )
@@ -3063,6 +3647,8 @@ def issue_sealed_paired_prediction_records_v02(
         raise FH1ScoreBridgeV02Error("final sealed event-repeat roster drifted")
     if len(final_receipts) != len(set(final_receipts)):
         raise FH1ScoreBridgeV02Error("final sealed result receipt is reused")
+    dependency_memo.sweep_all()
+    entrance_ledger.sweep_all()
     return tuple(sealed)
 
 
@@ -3691,9 +4277,10 @@ def build_score_bridge_manifest_v02(
             input_fields["sealed_record"],
             expected_payload=expected_payload,
             candidate_result=attachments[0],
-            comparator_result=attachments[1],
-            prediction_execution_policy=attachments[2],
-            payload_memo=payload_memo,
+                comparator_result=attachments[1],
+                prediction_execution_policy=attachments[2],
+                prediction_execution_policy_binding=execution_policy_binding,
+                payload_memo=payload_memo,
         )
     final_policy_binding, _, final_policy_sha256 = _prediction_execution_policy_binding(
         prediction_execution_policy

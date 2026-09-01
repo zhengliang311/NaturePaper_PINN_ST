@@ -1,0 +1,449 @@
+# F-H1 discovery-as-of evidence queue v0.1
+
+> **Document class:** internal reproducibility and scientific protocol.
+> **Status:** prospective protocol draft; no qualifying production cohort has been
+> assembled and no scientific result is asserted here.
+> **Not submission material:** terminology concerning software checks, internal
+> records, or project administration belongs only in the reproducibility archive.
+> Any eventual manuscript must use ordinary urban traffic-network, traffic-signal,
+> incident-prognosis, endpoint-adjudication, and statistical language.
+
+## 1. Scientific purpose and present boundary
+
+This protocol operationalizes the next empirical milestone in research plan v2.2:
+construct a continuously enumerated, discovery-as-of cohort of real, unplanned,
+abrupt, localized road-supply losses in multiple cities, issue paired prospective
+predictions from information genuinely available at the incident-aware issue time,
+and adjudicate a model-independent junction-blocking spillback endpoint only after
+the predictions have been sealed.
+
+The target is evidence about real urban road traffic networks. Simulation, synthetic
+incidents, software fixtures, and retrospective case selection cannot satisfy this
+milestone. The current project and the authorized reference project do not yet contain
+a qualifying cohort. This document therefore specifies acquisition and analysis; it
+does not imply an unrecorded agency feed, partnership, licence, or event sample.
+
+The primary F-H1 event population is limited to independently eligible unplanned
+localized supply loss, such as a collision that blocks one or more movements, an
+unplanned lane closure, or a localized complete road closure. Planned works, demand
+surges, signal faults, severe weather, disasters, multi-site disturbances, and
+navigation-induced rerouting remain separate controls, stress tests, or later
+extensions. They do not enter the primary effect merely because congestion followed.
+
+The v2.2 pilot values `K = 2` distinct physical intersection boundaries,
+`D = 5 min` continuous qualifying blockage, and `H = 20 min` after issue time remain
+endpoint-development candidates, not frozen scientific constants. They may be changed
+only using the endpoint-development sample described below, before any discovery
+event prediction or outcome is inspected.
+
+## 2. Prospective source registry and continuous enumeration
+
+Before the first eligible incident is observed, create a city-specific source registry
+containing every source polled, its geographic and temporal coverage, query/API
+version, authentication class, licence, update cadence, expected latency, known
+backfills, and retention policy. A source is usable only if legally accessible and if
+its time-of-availability semantics can be tested.
+
+For each registered source, run a fixed query on a fixed cadence, including intervals
+with zero returned incidents. Every poll must retain:
+
+- `source_id`, city, query parameters, requested interval, and poll start/end time;
+- HTTP/API status, pagination completion, row count, raw response bytes or a lawful
+  immutable representation, content hash, schema identifier, and parser version;
+- the source-reported update timestamp when present and the locally observed receipt
+  timestamp from a synchronized clock;
+- explicit zero-result, outage, truncation, schema-change, and access-denied states.
+
+Continuous enumeration starts at the declared city start time and cannot be repaired
+by retrospectively downloading only incidents that later became prominent. Downtime
+is a coverage gap, not evidence of no incidents. A city-period enters the primary
+sampling frame only if the prespecified source coverage and latency completeness
+criteria can be evaluated. All discovered records, including ineligible, duplicate,
+retracted, and scientifically unresolved records, remain in the enumeration ledger.
+
+## 3. Event revisions and time semantics
+
+A logical source report can have multiple immutable revisions. Each revision records:
+
+- `event_at`: source-reported occurrence/onset time, with precision and time zone;
+- `received_at`: time received by the source or operations system, if explicitly
+  available;
+- `available_at`: earliest independently evidenced time at which this exact revision
+  could lawfully have been retrieved by the forecasting process;
+- `revised_at`: source-reported revision time, if distinct and documented;
+- local `retrieved_at`, source record identifier, immutable raw hash, previous-revision
+  link, field-level changes, and retraction state.
+
+The ordering required when all fields exist is
+`event_at <= received_at <= available_at <= evidence_cutoff_at`. `available_at` is not
+the file modification time, the study download time, the current portal's “last
+updated” value, or a police-notification time unless the source documentation proves
+that it is the first retrievable timestamp for that exact revision. If first
+availability cannot be reconstructed without assumptions, it is `UNKNOWN`.
+
+Revisions are never overwritten. A corrected occurrence time or finer geocode keeps
+its own `available_at` and cannot be backdated into an earlier prediction snapshot.
+Within a logical report, availability times must increase strictly. Conflicting
+source clocks, silent backfills, or missing historical versions are recorded and
+handled by the prespecified unknown/coverage analysis.
+
+## 4. Eligibility and three-valued evidence
+
+Eligibility must be established from event-intrinsic operational evidence, without
+using downstream congestion, the candidate model, the comparator, or the eventual
+endpoint. Each criterion has exactly one state:
+
+- `PRESENT`: affirmative, source-traceable evidence meets the definition;
+- `ABSENT`: affirmative evidence establishes that the definition is not met;
+- `UNKNOWN`: evidence is missing, contradictory, too imprecise, or not available by
+  the relevant as-of time.
+
+Required primary-population criteria are: unplanned occurrence; abrupt localized
+road-supply loss; unique city and frozen directed link, movement, or prespecified
+contiguous corridor; affected direction; credible loss of lane/movement capacity;
+and a report/recognition/response/clearance/recovery process that can be represented
+without using the traffic outcome. Exact capacity loss may remain uncertain, but the
+fact of localized supply loss cannot be inferred solely from low speed or high queue.
+
+All criteria `PRESENT` implies eligible; any criterion `ABSENT` implies ineligible;
+otherwise eligibility is `UNKNOWN`. Eligibility-unknown records remain in screening
+counts but do not enter the primary risk set until resolved by information admissible
+under the frozen rule. They are never silently treated as non-events.
+
+## 5. Mother-event clusters and dependence
+
+Repeated calls, amended incident reports, responder updates, linked collisions, and
+clearance notices from one continuing supply-loss process form one **mother-event
+cluster**. Reports are folded before modeling using only event-intrinsic fields:
+source identifiers and explicit links, overlapping affected intervals, frozen
+directed corridor/movement, affected direction, and a prespecified maximum temporal
+gap. The rule and its ambiguous-case treatment must be fixed on development data.
+
+Two reports that overlap in time and influence area and share a directed corridor are
+not independent merely because they have different IDs. Conversely, distinct events
+must not be merged because their downstream congestion patterns look similar.
+Ambiguous linkage is `UNKNOWN` and is retained for sensitivity analysis.
+
+The scientific unit is the mother-event cluster. Multiple records, intervals,
+algorithm seeds, sensor resolutions, or machine runs do not increase scientific
+sample size. A cluster crossing city boundaries is assigned according to a
+prespecified operational origin and retained as cross-boundary dependence; it is not
+duplicated.
+
+Cities are not assumed independent. The analysis registry must record shared traffic
+management authority, sensing platform, incident feed, vendor, regional weather,
+commuter system, and cross-city event exposure. Melbourne, Geelong, and Bendigo, for
+example, share the Victoria SCATS archive and cannot be presented as independent
+technology platforms. The design must include multiple mother-event clusters within
+at least one city so city and cluster effects are identifiable. Two cities support
+only two-site transportability; broad claims require heterogeneous-city evidence or
+an independently justified theory.
+
+## 6. Incident-aware origin and issue-time snapshot
+
+For each logical event, `t0` is the `available_at` of the first immutable revision for
+which all issue-origin criteria are `PRESENT`, provided no earlier revision creates an
+unresolved scientific origin. The issue time is `issue_at = t0 + tau0`, with `tau0`
+fixed before discovery evaluation from realistic reporting and computation latency.
+If an earlier revision could itself have defined the event origin but its location,
+direction, or supply-loss status is `UNKNOWN`, the primary analysis marks the event
+`ORIGIN_UNKNOWN`; it cannot wait for a cleaner later revision and then backdate or
+silently restart the risk clock. A separately specified sensitivity analysis may use
+the later revision at its true `available_at`.
+
+The first qualifying revision's location resolution—directed link, movement, or
+corridor—is frozen for that prediction. The issue-time state uses only the latest
+revision whose `available_at <= issue_at`; later geocoding, confirmed lane count,
+clearance, recovery, future SPaT, full trajectory, and complete event record are
+excluded. Every traffic feature must carry `observed_at`, `available_at`, and, where
+applicable, `revised_at`. A feature observed before issue time but delivered after it
+is future information for that prediction.
+
+At issue time, the target cascade state is assessed independently as:
+
+- `PRESENT`: the endpoint definition is already met; exclude as prevalent cascade;
+- `ABSENT`: adequate evidence establishes it is not yet met; only these records may
+  enter the prospective risk set when all other criteria are satisfied;
+- `UNKNOWN`: evidence cannot establish either state; retain in the screening
+  denominator and uncertainty accounting, but do not fabricate an issue time or
+  encode as absent.
+
+The issue-time three-state assessment is immutable for the primary analysis. Future
+evidence cannot retrospectively turn `UNKNOWN` into `ABSENT` or redefine the risk set.
+
+## 7. Endpoint development, discovery isolation, and prediction sealing
+
+Endpoint development uses events permanently excluded from subsequent discovery,
+calibration, locked replication, and confirmation sets. Endpoint developers receive
+traffic observations and operational evidence but no candidate/comparator model
+outputs, scores, feature attribution, or method identity. They develop:
+
+- a directed upstream spillback influence graph whose arcs run from a blocked
+  downstream movement to the immediately upstream movement whose discharge it can
+  obstruct, based on lane-to-lane turning connectivity fixed before follow-up;
+- qualifying junction blockage, boundary-crossing, persistence, conflict, sensor
+  sufficiency, and `UNKNOWN` rules;
+- a source hierarchy and adjudication form; and
+- inter-rater reliability and measurement-error studies on held-out development
+  cases, including demand-surge and wrong-topology negative controls.
+
+Discovery events begin only after endpoint definitions, `K/D/H`, source hierarchy,
+models, baselines, and statistical outputs are fixed. Event identities and all
+follow-up observations for the discovery set must remain inaccessible to model and
+feature developers until paired prediction records have been sealed. Any event used
+to alter endpoint definitions, graph construction, model features, hyperparameters,
+probability mapping, missing-data handling, or thresholds is development data and
+cannot later be relabeled as discovery or confirmation evidence.
+
+At `issue_at`, the candidate and every comparator independently output a probability
+or an explicit numerical/technical failure for every prespecified repeat. The sealed
+record binds event/cluster/city identity, issue-time source and traffic snapshot,
+model identity, software/environment, probability binary representation, failure
+class, and timestamp. The forecasting interface must not accept endpoint state,
+follow-up evidence, adjudication, or any proxy derived from them.
+
+## 8. Follow-up and independent endpoint adjudication
+
+Only after paired predictions are sealed may the endpoint evidence window be opened.
+The candidate endpoint is junction-blocking spillback that, during `(issue_at,
+issue_at + H]`, follows a simple path in the frozen directed influence graph across at
+least `K` distinct physical intersection boundaries, with strictly increasing first
+crossing times and at least `D` continuous qualifying blockage per boundary. Cycles
+may exist in the network, but revisiting a physical boundary cannot increase the
+count. Merge/diverge behavior follows the frozen lane-to-lane graph.
+
+Endpoint adjudicators remain blind to method identity, probabilities, failures, and
+aggregate scores. Independent evidence should combine, where lawfully available:
+
+1. signal-controller/ATSPM or SPaT phase and detector event logs;
+2. movement- or lane-mapped detector occupancy/flow and queue evidence;
+3. independent probe/floating-vehicle speed or travel-time observations;
+4. CCTV or operations logs assessed under a documented coding protocol; and
+5. incident clearance and lane-reopening evidence used for event timing, not as a
+   substitute for downstream cascade evidence.
+
+A SCATS volume change, crash record, low probe speed, or model-reconstructed queue
+alone is insufficient to prove the endpoint. Conflicting, incomplete, coarsely timed,
+or topologically unmapped evidence yields endpoint `UNKNOWN`, not 0. The same event
+endpoint is reused across all algorithmic repeats. A second blinded adjudicator and a
+prespecified reconciliation process are required; agreement and the full pattern of
+disagreement must be reported.
+
+## 9. Candidate method, PINN role, and strong comparators
+
+F-H1 is a prognosis comparison, not a contest against a weak baseline. All methods
+receive the same issue-time information regime and computational deadline. Required
+comparators include, subject to data support:
+
+- city- and corridor-aware historical event-rate prediction with calibration;
+- penalized logistic/generalized additive survival or landmark models using event
+  report, upstream detector, storage, topology, time-of-day, and weather covariates;
+- gradient-boosted trees or another strong tabular learner with nested event/cluster
+  tuning and calibrated probabilities;
+- a conservation-based CTM/LTM or queueing state estimator with Kalman/particle/data
+  assimilation and incident-severity uncertainty; and
+- ablations without incident information, topology, physics, or adaptive routing.
+
+The PINN is a physics-informed measurement and inverse-inference candidate: estimate
+issue-time traffic state, residual storage, local supply-loss severity, and recovery
+uncertainty under conservation and admissibility constraints, then map the resulting
+state to the frozen F-H1 probability. It is not the endpoint generator and cannot
+define event eligibility. Superior forward simulation alone is irrelevant; a PINN
+claim requires incremental prospective skill over the strongest hybrid,
+conservation-plus-assimilation, and pure-data comparators under identical information.
+If a simpler method wins, the scientific result is retained and PINN necessity is not
+claimed.
+
+## 10. Statistical estimand and required output
+
+The primary paired score is candidate-minus-strongest-comparator Brier loss, negative
+values favoring the candidate. The primary design assigns exactly one prespecified
+incident-aware landmark to each mother-event cluster: the earliest admissible origin
+under Section 6. First average algorithmic repeats at that landmark, then give each
+mother-event cluster equal scientific weight. Later reports and revisions update the
+same event record and do not create additional scored landmarks. If a scientific
+extension permits multiple distinct landmarked events inside one mother cluster, its
+selection rule and equal-within-cluster weights must be fixed before discovery follow-up
+is opened; no cluster gains weight merely through more reports, revisions, intervals,
+or model runs. Inference must preserve city membership and within-city dependence.
+
+Before discovery outcomes are opened, specify the minimum important effect, one- or
+two-sided decision rule, confidence level, multiplicity, cluster and city weighting,
+small-cluster inference, and the maximum admissible endpoint-`UNKNOWN` fraction.
+Required outputs are:
+
+- complete enumeration flow by city/source and eligibility/landmark/endpoint state;
+- paired cluster-level and city-specific Brier differences with 95% confidence sets;
+- calibration-in-the-large, calibration slope/curve, reliability-resolution, and
+  prespecified calibration constraints;
+- discrimination as secondary evidence, prospective warning lead time, decision-curve
+  net benefit at operationally specified thresholds, and abstention/failure rates;
+- endpoint-`UNKNOWN` partial-identification bounds and prespecified MNAR/selection,
+  reporting-delay, source-outage, cluster-linkage, and geocode-resolution sensitivity;
+- heterogeneity by city, event type, severity, location resolution, sensor coverage,
+  and model-by-city interaction, without hiding a city-specific reversal in a pooled
+  mean; and
+- computational latency and environment sensitivity, recognizing that machines and
+  random seeds are not scientific replicates.
+
+If the number of mother-event clusters is too small for the prespecified finite-cluster
+procedure, report descriptive cluster-level results and uncertainty bounds; do not
+manufacture precision through repeated runs. Locked confirmation cities/events must
+remain separate from discovery analysis and are evaluated once under the frozen
+model and analysis specification.
+
+## 11. Current asset roles
+
+### 11.1 SUMO networks and synthetic extremes
+
+The LuST, BeST, InTAS, TuST, ETH-city, MoST, Nagoya, Ingolstadt, Cologne, Toronto, and
+other SUMO assets may be used for mechanism exploration, code verification, topology
+stress tests, negative controls, sensor-placement studies, and endpoint-adjudicator
+training on explicitly simulated examples. Their `.net.xml` lane connections are
+simulation topology. Synthetic holiday, lockdown, sports, weather, capacity-drop, and
+major-incident scenarios remain simulated exposure.
+
+They may not supply real events, real mother-event clusters, real endpoint labels,
+real city replication, `available_at` history, or evidence for real-world predictive
+performance. A scenario derived from a real city map is still simulation.
+
+### 11.2 Victoria SCATS
+
+The authorized reference archive contains 2020/2023 SCATS history, site metadata, and
+schema samples. Official Transport Victoria documentation confirms 15-minute counts
+for each traffic-signal site and detector loop, a daily update cadence, and a
+CC BY 4.0 licence. It also documents a maximum of 24 volume detectors per site and
+provides site-specific signal configuration sheets separately. These data may support
+issue-time traffic features, detector quality studies, and blinded endpoint evidence
+only after lawful versioned acquisition, detector-to-lane/movement mapping, latency
+verification, and event-specific coverage are established.
+
+SCATS volume is not SPaT, an incident feed, a lane-closure record, or proof of
+junction-blocking spillback. Melbourne, Geelong, and Bendigo share this source system;
+existing lockdown, holiday, sports, and storm analyses do not form the primary
+unplanned supply-loss cohort.
+
+Official references:
+
+- [Transport Victoria Traffic Signal Volume Data](https://opendata.transport.vic.gov.au/dataset/traffic-signal-volume-data)
+- [Transport Victoria Traffic Signal Configuration Data Sheets](https://opendata.transport.vic.gov.au/dataset/traffic-signal-configuration-data-sheets)
+
+### 11.3 NYC and Chicago
+
+NYC DOT Traffic Speeds supplies frequently updated link speed, travel time, geometry,
+and `DATA_AS_OF`. It is the most direct current candidate for prospective issue-time
+traffic covariates, but `DATA_AS_OF` identifies the latest link observation received by
+the feed, not the first public availability of an immutable portal revision. A lawful
+collector must therefore retain its own synchronized retrieval time, exact response
+bytes, pagination/query identity, and explicit outage intervals from the start of the
+prospective cohort.
+
+The 511NY Events API documents incident fields including `Reported`, `LastUpdated`,
+`LanesAffected`, `IsFullClosure`, location, and planned end time. Subject to obtaining
+and freezing lawful API access, fixed-cadence snapshots could prospectively enumerate
+reported lane-blockage candidates and preserve each observed revision. The current
+active-event interface is not a historical revision ledger, however, and a planned end
+time is not observed lane clearance. A record disappearing from the active feed cannot
+be relabeled as physical reopening without independent operational evidence. Historical
+event tables cannot retrospectively recreate revisions that were never captured.
+
+NYC DOT traffic cameras provide live images rather than a public historical recording
+archive, and feed access may require a traffic-management data-sharing agreement. They
+could support a newly established prospective blinded-adjudication stream, but they do
+not supply historical endpoint or clearance truth by themselves.
+
+NYC crash records and Automated Traffic Volume Counts may otherwise be used for
+source-schema testing, event-candidate discovery studies, sparse traffic context,
+negative controls, or explicitly labeled field-proxy analyses. NYC DOT states that ATR
+counts are samples that do not cover the full year and that counted days vary by
+location. Chicago crash records include crash and police-notification fields, but these
+do not establish a portal revision's first `available_at`; the official portal has also
+documented schema/identifier changes and retrospective population of fields.
+
+Neither city's current local package contains SPaT/controller logs, a verified
+lane-blockage and reopening history, a real lane-to-lane movement graph, or sufficient
+independent endpoint evidence. Crash occurrence must not be treated automatically as
+exogenous supply loss or as the spillback endpoint. These files cannot support F-H1
+confirmation without additional qualified sources and as-of capture.
+
+Official references:
+
+- [NYC DOT Traffic Speeds](https://data.cityofnewyork.us/Transportation/DOT-Traffic-Speeds/i4gi-tjb9)
+- [511NY Events API](https://511ny.org/help/endpoint/event)
+- [NYC DOT real-time traffic information and cameras](https://www.nyc.gov/html/dot/html/motorist/atis.shtml)
+- [NYC Automated Traffic Volume Counts](https://data.cityofnewyork.us/Transportation/Automated-Traffic-Volume-Counts/7ym2-wayt)
+- [NYC Motor Vehicle Collisions—Crashes](https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95)
+- [Chicago Traffic Crashes—Crashes](https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if)
+- [Chicago notice of the 2026 crash-dataset column change](https://data.cityofchicago.org/stories/s/2yfw-kkzr)
+
+### 11.4 Other current materials
+
+Austin detector extracts may support volume, speed, and seconds-in-zone measurement
+development after raw-source, licence, hash, availability, and detector-location
+provenance are rebuilt. Existing weather, holiday, and sports windows are not primary
+supply-loss events. NOAA storm records are exposure covariates or negative/stress
+controls. The public Salt Lake City ATSPM aggregate probe is currently unusable for
+the endpoint because tested detector/PCD series were empty or zero and other outputs
+were daily or sparse. Empty THEA, UTD19, Memphis, and Utah source directories provide
+no evidence.
+
+## 12. Licence, provenance, and reviewer access
+
+For every retained source, archive the dataset landing page, data dictionary, licence
+text and version/date, attribution requirement, redistribution restrictions, API
+terms, privacy limitations, and a contact route. Record raw hashes and lawful access
+instructions. Public visibility does not by itself establish permission to redistribute
+raw data or give reviewers access.
+
+Before scientific analysis, demonstrate one of the following for every necessary raw
+source: redistributable source data with attribution; a stable public query plus exact
+version/as-of reconstruction instructions; or controlled reviewer access that the
+data owner permits. Derived aggregates must not be presented as sufficient for review
+when the event eligibility, issue-time snapshot, or endpoint cannot be audited from
+them. Any licence or access condition that prevents independent verification is a
+declared limitation and may block the corresponding claim.
+
+## 13. Present blockers and milestone completion criterion
+
+The following are currently absent or unverified:
+
+1. a continuously polled, exhaustive, real unplanned supply-loss feed with immutable
+   per-revision `available_at` evidence;
+2. enough independently eligible mother-event clusters in multiple cities, including
+   multiple clusters within a city and documented cross-city dependence;
+3. event-time lane/movement blockage, clearance, and capacity-loss evidence;
+4. real lane-to-lane turning connectivity and detector/movement mapping;
+5. issue-time SPaT/controller or equivalent high-resolution state, plus independent
+   probe/CCTV/operations evidence adequate for endpoint adjudication;
+6. blinded endpoint-development reliability results and a permanently isolated
+   discovery event set;
+7. fixed strong comparators, realistic latency, probability calibration, and a
+   cluster/city-aware prospective statistical specification; and
+8. frozen licence, provenance, redistribution, and reviewer-access packages.
+
+This milestone is complete only when a prospective discovery cohort has been
+continuously enumerated under this protocol, every included prediction has a defensible
+incident-aware as-of snapshot, all paired predictions precede follow-up access, and
+independent blinded adjudication yields auditable `PRESENT`, `ABSENT`, or `UNKNOWN`
+endpoints. Code passing, a completed SUMO experiment, retrospective SCATS patterns,
+or a populated smoke fixture cannot substitute for those scientific conditions.
+
+## 14. Pre-analysis deliverables
+
+Before the first discovery endpoint is viewed, the reproducibility archive must contain:
+
+- city/source registry and continuous-enumeration coverage report;
+- immutable event-revision schema and time-semantics validation results;
+- eligibility, mother-cluster, landmark, and endpoint adjudication manuals;
+- lane/movement graph provenance and sensor-to-movement mapping audit;
+- endpoint-development isolation list and blinded reliability report;
+- frozen candidate/comparator inputs, model identities, latency budget, and prediction
+  record schema;
+- statistical analysis specification, power/precision assessment based on genuine
+  mother-event clusters, and missing/unknown sensitivity plan; and
+- source licences, attribution, raw hashes, lawful retrieval scripts/instructions,
+  and reviewer-access plan.
+
+Until these exist, all F-H1 numerical exercises remain method-development or software
+reproducibility work and must not be narrated as evidence about real urban traffic
+network cascade prognosis.

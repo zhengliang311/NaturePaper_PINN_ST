@@ -10,6 +10,7 @@ import pytest
 import cascade_pinn.evaluation.fh1_score_bridge_v02 as score_bridge_v02
 from cascade_pinn.evaluation.fh1_event_ascertainment import EventScreeningDecision
 from cascade_pinn.evaluation.fh1_landmark_risk_set import (
+    ImmutableIssueTimeRecord,
     IssueTimeCascadeState,
     ProspectiveRulesState,
 )
@@ -51,6 +52,7 @@ from cascade_pinn.evaluation.spillback_endpoint import (
     CandidateEndpointPolicy,
     EndpointState,
     EvidenceFamily,
+    MovementSpillbackGraph,
     MovementVertex,
     TimeInterval,
     UpstreamInfluenceArc,
@@ -678,6 +680,614 @@ def test_batch_preflight_rejects_duplicate_cell_and_reused_receipt(
         )
 
 
+def test_batch_duplicate_key_rejects_before_any_dependency_or_probability_callback(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    first = _issuance_input(fixture.predictions[0])
+    clones = {
+        field: _clone_slotted_factory_artifact(getattr(first, field))
+        for field in ("graph", "origin", "registry", "parameters")
+    }
+    object.__setattr__(clones["graph"], "_canonical_bytes", b"x" * (2 * 1024 * 1024))
+    second = replace(first, **clones)
+    watched = {
+        id(getattr(value, field))
+        for value in (first, second)
+        for field in ("graph", "origin", "registry", "parameters")
+    }
+    dependency_calls = 0
+    probability_calls = 0
+
+    for artifact_type in {
+        type(first.graph),
+        type(first.origin),
+        type(first.registry),
+        type(first.parameters),
+    }:
+        original_getter = artifact_type.canonical_json_bytes
+
+        def counted_dependency_getter(artifact, _original=original_getter):
+            nonlocal dependency_calls
+            if id(artifact) in watched:
+                dependency_calls += 1
+            return _original(artifact)
+
+        monkeypatch.setattr(
+            artifact_type,
+            "canonical_json_bytes",
+            counted_dependency_getter,
+        )
+    original_probability_getter = ProbabilityResult.canonical_json_bytes
+
+    def counted_probability_getter(result):
+        nonlocal probability_calls
+        probability_calls += 1
+        return original_probability_getter(result)
+
+    monkeypatch.setattr(
+        ProbabilityResult,
+        "canonical_json_bytes",
+        counted_probability_getter,
+    )
+    with pytest.raises(FH1ScoreBridgeV02Error, match="duplicate event-repeat"):
+        issue_sealed_paired_prediction_records_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            (first, second),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+    assert dependency_calls == 0
+    assert probability_calls == 0
+
+
+def test_batch_outside_master_rejects_before_dependency_or_probability_callbacks(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    source = _issuance_input(fixture.predictions[0])
+    inputs = []
+    watched: set[int] = set()
+    for _ in range(2):
+        landmark_clone = replace(source.landmark_input)
+        clones = {
+            field: _clone_slotted_factory_artifact(getattr(source, field))
+            for field in ("graph", "origin", "registry", "parameters")
+        }
+        object.__setattr__(clones["graph"], "_canonical_bytes", b"x" * (2 * 1024 * 1024))
+        watched.update(id(value) for value in clones.values())
+        inputs.append(replace(source, landmark_input=landmark_clone, **clones))
+    dependency_calls = 0
+    probability_calls = 0
+    master_calls = 0
+    original_master = score_bridge_v02._validated_master
+    original_public_payload = score_bridge_v02._public_payload
+    original_probability_getter = ProbabilityResult.canonical_json_bytes
+
+    def counted_master(value):
+        nonlocal master_calls
+        master_calls += 1
+        return original_master(value)
+
+    def counted_public_payload(artifact, *, exact_type, name):
+        nonlocal dependency_calls
+        if id(artifact) in watched:
+            dependency_calls += 1
+        return original_public_payload(artifact, exact_type=exact_type, name=name)
+
+    def counted_probability_getter(result):
+        nonlocal probability_calls
+        probability_calls += 1
+        return original_probability_getter(result)
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_master", counted_master)
+    monkeypatch.setattr(score_bridge_v02, "_public_payload", counted_public_payload)
+    monkeypatch.setattr(
+        ProbabilityResult,
+        "canonical_json_bytes",
+        counted_probability_getter,
+    )
+    with pytest.raises(FH1ScoreBridgeV02Error, match="outside the exact master"):
+        issue_sealed_paired_prediction_records_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            tuple(inputs),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+    assert master_calls == 1
+    assert dependency_calls == 0
+    assert probability_calls == 0
+
+
+def test_batch_master_replay_input_mutation_is_rejected_by_entrance_snapshot(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    issuance_input = _issuance_input(fixture.predictions[0])
+    original_landmark = issuance_input.landmark_input
+    landmark_clone = replace(original_landmark)
+    original_master = score_bridge_v02._validated_master
+
+    def mutate_input(value):
+        master = original_master(value)
+        object.__setattr__(issuance_input, "landmark_input", landmark_clone)
+        return master
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_master", mutate_input)
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="input field identity drifted"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (issuance_input,),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(issuance_input, "landmark_input", original_landmark)
+
+
+def test_batch_master_replay_dependency_mutation_is_rejected_by_entrance_snapshot(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    issuance_input = _issuance_input(fixture.predictions[0])
+    graph = issuance_input.graph
+    original_raw = graph._canonical_bytes
+    original_digest = graph._graph_sha256
+    original_master = score_bridge_v02._validated_master
+
+    def mutate_dependency(value):
+        master = original_master(value)
+        object.__setattr__(graph, "_canonical_bytes", b"{}\n")
+        object.__setattr__(graph, "_graph_sha256", _sha("master-mutated-graph"))
+        return master
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_master", mutate_dependency)
+    try:
+        with pytest.raises(
+            ValueError,
+            match="digest|drifted after official validation|batch entrance",
+        ):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (issuance_input,),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(graph, "_canonical_bytes", original_raw)
+        object.__setattr__(graph, "_graph_sha256", original_digest)
+
+
+@pytest.mark.parametrize(
+    ("target_name", "digest_slot"),
+    (
+        ("candidate", "_result_sha256"),
+        ("score_design", "_design_sha256"),
+        ("repeat_roster", "_roster_sha256"),
+        ("prediction_execution_policy", "_policy_sha256"),
+    ),
+)
+def test_batch_master_callback_cannot_rebase_later_caller_artifacts(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+    target_name: str,
+    digest_slot: str,
+) -> None:
+    fixture = one_event_fixture
+    issuance_inputs = tuple(_issuance_input(value) for value in fixture.predictions)
+    targets = {
+        "candidate": issuance_inputs[0].candidate_result,
+        "score_design": fixture.score_design,
+        "repeat_roster": fixture.repeat_roster,
+        "prediction_execution_policy": fixture.prediction_execution_policy,
+    }
+    target = targets[target_name]
+    original_raw = target._canonical_bytes
+    original_digest = object.__getattribute__(target, digest_slot)
+    original_master = score_bridge_v02._validated_master
+    drifted_raw = b"{}\n"
+
+    def mutate_after_master(value):
+        master = original_master(value)
+        object.__setattr__(target, "_canonical_bytes", drifted_raw)
+        object.__setattr__(target, digest_slot, _sha256_bytes(drifted_raw))
+        return master
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_master", mutate_after_master)
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="batch entrance"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                issuance_inputs,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(target, "_canonical_bytes", original_raw)
+        object.__setattr__(target, digest_slot, original_digest)
+
+
+def test_batch_policy_callback_cannot_mutate_validated_master(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    record = fixture.landmark_validation.record_inputs[0].record
+    original_raw = record._canonical_bytes
+    original_digest = record._record_sha256
+    original_policy_validator = score_bridge_v02._validated_prediction_execution_policy_v02
+    drifted_raw = b"{}\n"
+
+    def mutate_master_from_policy(policy):
+        payload = original_policy_validator(policy)
+        object.__setattr__(record, "_canonical_bytes", drifted_raw)
+        object.__setattr__(record, "_record_sha256", _sha256_bytes(drifted_raw))
+        return payload
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_validated_prediction_execution_policy_v02",
+        mutate_master_from_policy,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="batch entrance"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                tuple(_issuance_input(value) for value in fixture.predictions),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(record, "_canonical_bytes", original_raw)
+        object.__setattr__(record, "_record_sha256", original_digest)
+
+
+def test_batch_policy_official_validator_runs_once_and_node_cap_precedes_callbacks(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    original_policy_validator = score_bridge_v02._validated_prediction_execution_policy_v02
+    policy_calls = 0
+
+    def counted_policy(policy):
+        nonlocal policy_calls
+        policy_calls += 1
+        return original_policy_validator(policy)
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_validated_prediction_execution_policy_v02",
+        counted_policy,
+    )
+    issue_sealed_paired_prediction_records_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        tuple(_issuance_input(value) for value in fixture.predictions),
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert policy_calls == 1
+
+    monkeypatch.setattr(score_bridge_v02, "MAX_BATCH_ENTRANCE_LEDGER_NODES", 1)
+    master_called = False
+
+    def forbidden_master(_value):
+        nonlocal master_called
+        master_called = True
+        raise AssertionError("node-cap rejection must precede master callbacks")
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_master", forbidden_master)
+    with pytest.raises(FH1ScoreBridgeV02Error, match="node cap"):
+        issue_sealed_paired_prediction_records_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            tuple(_issuance_input(value) for value in fixture.predictions),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+    assert master_called is False
+
+
+def test_batch_visit_budget_counts_repeated_identity_before_official_callbacks(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    repeated = _issuance_input(fixture.predictions[0])
+    issuance_inputs = (repeated,) * 100
+    monkeypatch.setattr(score_bridge_v02, "MAX_BATCH_ENTRANCE_LEDGER_VISITS", 80)
+    master_called = False
+
+    def forbidden_master(_value):
+        nonlocal master_called
+        master_called = True
+        raise AssertionError("visit-budget rejection must precede master callbacks")
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_master", forbidden_master)
+    with pytest.raises(FH1ScoreBridgeV02Error, match="software visit budget"):
+        issue_sealed_paired_prediction_records_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            issuance_inputs,
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+    assert master_called is False
+
+
+def test_batch_ledger_declared_visit_budget_dominates_legal_structural_caps() -> None:
+    required = (
+        score_bridge_v02.MAX_BATCH_ENTRANCE_LEDGER_EDGES
+        + 10 * score_bridge_v02.MAX_LANDMARK_EVENTS
+        + 7 * score_bridge_v02.MAX_PREDICTION_CELLS
+        + 1024
+    )
+    assert score_bridge_v02.MAX_BATCH_ENTRANCE_LEDGER_VISITS >= required
+    assert score_bridge_v02.MAX_BATCH_ENTRANCE_LEDGER_EDGES >= (
+        score_bridge_v02.MAX_BATCH_ENTRANCE_LEDGER_NODES
+        + score_bridge_v02.MAX_LANDMARK_EVENTS
+        + score_bridge_v02.MAX_PREDICTION_CELLS
+    )
+    assert score_bridge_v02.MAX_ORIGIN_SOURCE_VERSIONS == 100_000
+    assert score_bridge_v02.MAX_ORIGIN_SOURCE_VERSIONS > score_bridge_v02.MAX_LANDMARK_EVENTS
+    assert score_bridge_v02.MAX_ORIGIN_LOGICAL_EVENTS == score_bridge_v02.MAX_LANDMARK_EVENTS
+    assert score_bridge_v02.MAX_ISSUE_TIME_UNIVERSE_RECORDS == 100_000
+
+
+def test_batch_ledger_edge_budget_counts_repeated_references_and_caches_tuple(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    repeated = (object(),) * 5
+    monkeypatch.setattr(score_bridge_v02, "MAX_BATCH_ENTRANCE_LEDGER_EDGES", 4)
+    with pytest.raises(FH1ScoreBridgeV02Error, match="software edge budget"):
+        score_bridge_v02._BatchEntranceLedger().claim_tuple(
+            repeated,
+            maximum=5,
+            name="repeated-reference roster",
+        )
+
+    monkeypatch.setattr(score_bridge_v02, "MAX_BATCH_ENTRANCE_LEDGER_EDGES", 5)
+    ledger = score_bridge_v02._BatchEntranceLedger()
+    assert ledger.claim_tuple(repeated, maximum=5, name="repeated-reference roster") is True
+    observed_edges = ledger._edges
+    assert ledger.claim_tuple(repeated, maximum=5, name="repeated-reference roster") is False
+    assert ledger._edges == observed_edges == 5
+
+
+def test_batch_manifest_record_tuple_edge_budget_rejects_before_master_callback(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    manifest = fixture.landmark_validation.manifest
+    original_records = manifest._records
+    object.__setattr__(manifest, "_records", original_records * 100)
+    monkeypatch.setattr(score_bridge_v02, "MAX_BATCH_ENTRANCE_LEDGER_EDGES", 10)
+    master_called = False
+
+    def forbidden_master(_value):
+        nonlocal master_called
+        master_called = True
+        raise AssertionError("manifest-record edge rejection must precede master callbacks")
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_master", forbidden_master)
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="software edge budget"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                tuple(_issuance_input(value) for value in fixture.predictions),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+        assert master_called is False
+    finally:
+        object.__setattr__(manifest, "_records", original_records)
+
+
+def test_batch_shared_record_universe_is_not_rescanned_and_budget_rejects_pre_callback(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    source_input = fixture.landmark_validation.record_inputs[0]
+    shared_universe = source_input.record_universe
+    cloned_inputs = tuple(replace(source_input) for _ in range(100))
+    drifted_master = replace(fixture.landmark_validation, record_inputs=cloned_inputs)
+    original_capture = score_bridge_v02._BatchEntranceLedger.capture
+    universe_record_visits = 0
+
+    def counted_capture(self, value, **kwargs):
+        nonlocal universe_record_visits
+        if type(value) is ImmutableIssueTimeRecord:
+            universe_record_visits += 1
+        return original_capture(self, value, **kwargs)
+
+    monkeypatch.setattr(score_bridge_v02._BatchEntranceLedger, "capture", counted_capture)
+    monkeypatch.setattr(score_bridge_v02, "MAX_BATCH_ENTRANCE_LEDGER_VISITS", 160)
+    master_called = False
+
+    def forbidden_master(_value):
+        nonlocal master_called
+        master_called = True
+        raise AssertionError("shared-universe budget rejection must precede callbacks")
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_master", forbidden_master)
+    with pytest.raises(FH1ScoreBridgeV02Error, match="software visit budget"):
+        issue_sealed_paired_prediction_records_v02(
+            drifted_master,
+            fixture.score_design,
+            fixture.repeat_roster,
+            (_issuance_input(fixture.predictions[0]),),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+    assert universe_record_visits == len(shared_universe)
+    assert master_called is False
+
+
+@pytest.mark.parametrize("invalid_target", ("score_design", "repeat_roster"))
+def test_batch_invalid_design_or_roster_rejects_before_dependency_and_probability_callbacks(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+    invalid_target: str,
+) -> None:
+    fixture = one_event_fixture
+    design = _clone_slotted_factory_artifact(fixture.score_design)
+    roster = _clone_slotted_factory_artifact(fixture.repeat_roster)
+    target = design if invalid_target == "score_design" else roster
+    digest_slot = "_design_sha256" if invalid_target == "score_design" else "_roster_sha256"
+    invalid_payload = json.loads(target._canonical_bytes)
+    if invalid_target == "score_design":
+        invalid_payload["landmark_policy_sha256"] = "0" * 64
+    else:
+        invalid_payload["roster_id"] = "mismatched-roster"
+    invalid_raw = _canonical(invalid_payload)
+    object.__setattr__(target, "_canonical_bytes", invalid_raw)
+    object.__setattr__(target, digest_slot, _sha256_bytes(invalid_raw))
+    dependency_calls = 0
+    probability_calls = 0
+    design_calls = 0
+    roster_calls = 0
+    original_dependency_getter = MovementSpillbackGraph.canonical_json_bytes
+    original_probability_getter = ProbabilityResult.canonical_json_bytes
+    design_type = type(design)
+    roster_type = type(roster)
+    original_design_getter = design_type.canonical_json_bytes
+    original_roster_getter = roster_type.canonical_json_bytes
+
+    def counted_dependency(value):
+        nonlocal dependency_calls
+        dependency_calls += 1
+        return original_dependency_getter(value)
+
+    def counted_probability(value):
+        nonlocal probability_calls
+        probability_calls += 1
+        return original_probability_getter(value)
+
+    def counted_design(value):
+        nonlocal design_calls
+        design_calls += 1
+        return original_design_getter(value)
+
+    def counted_roster(value):
+        nonlocal roster_calls
+        roster_calls += 1
+        return original_roster_getter(value)
+
+    monkeypatch.setattr(MovementSpillbackGraph, "canonical_json_bytes", counted_dependency)
+    monkeypatch.setattr(ProbabilityResult, "canonical_json_bytes", counted_probability)
+    monkeypatch.setattr(design_type, "canonical_json_bytes", counted_design)
+    monkeypatch.setattr(roster_type, "canonical_json_bytes", counted_roster)
+    with pytest.raises((ValueError, KeyError, TypeError), match="different|bound"):
+        issue_sealed_paired_prediction_records_v02(
+            fixture.landmark_validation,
+            design,
+            roster,
+            tuple(_issuance_input(value) for value in fixture.predictions),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+    assert dependency_calls == 0
+    assert probability_calls == 0
+    assert design_calls == 1
+    assert roster_calls == 1
+
+
+def test_batch_reused_design_consumes_validated_payload_not_property_callback(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    original_master = score_bridge_v02._validated_master
+    policy_type = type(fixture.landmark_validation.policy)
+    screened_manifest_type = type(fixture.landmark_validation.screened_event_manifest)
+
+    def forbidden_property(_self):
+        raise AssertionError("validated payload must replace the property callback")
+
+    def install_forbidden_properties(value):
+        master = original_master(value)
+        monkeypatch.setattr(
+            FH1ScoreDesign,
+            "parent_cluster_city_mapping",
+            property(forbidden_property),
+        )
+        monkeypatch.setattr(
+            policy_type,
+            "policy_sha256",
+            property(forbidden_property),
+        )
+        monkeypatch.setattr(
+            screened_manifest_type,
+            "manifest_sha256",
+            property(forbidden_property),
+        )
+        return master
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_master", install_forbidden_properties)
+    issued = issue_sealed_paired_prediction_records_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        tuple(_issuance_input(value) for value in fixture.predictions),
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert len(issued) == len(fixture.predictions)
+
+
+def test_validated_master_consumes_manifest_payload_not_event_ids_property(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    manifest_type = type(fixture.landmark_validation.manifest)
+
+    def forbidden_event_ids(_self):
+        raise AssertionError("validated manifest payload must replace event_ids property callback")
+
+    monkeypatch.setattr(manifest_type, "event_ids", property(forbidden_event_ids))
+    master = score_bridge_v02._validated_master(fixture.landmark_validation)
+    assert len(master.records) == 1
+
+
 def test_batch_seal_reuses_only_call_local_validated_payloads(
     one_event_fixture: _OneEventFixture,
     monkeypatch: pytest.MonkeyPatch,
@@ -686,14 +1296,37 @@ def test_batch_seal_reuses_only_call_local_validated_payloads(
     expected_bytes = tuple(
         prediction.sealed_record.canonical_json_bytes() for prediction in fixture.predictions
     )
+    issuance_inputs = tuple(_issuance_input(prediction) for prediction in fixture.predictions)
     original_public_payload = score_bridge_v02._public_payload
     original_compute_binding = score_bridge_v02._compute_environment_binding
     original_mapping_validation = score_bridge_v02._validated_location_mapping_bundle
-    counts = {"probability": 0, "compute": 0, "mapping": 0}
+    counts = {
+        "probability": 0,
+        "graph": 0,
+        "origin": 0,
+        "registry": 0,
+        "parameters": 0,
+        "compute": 0,
+        "mapping": 0,
+    }
+    dependency_types = {
+        score_bridge_v02.MovementSpillbackGraph: "graph",
+        score_bridge_v02.SealedEventOrigin: "origin",
+        score_bridge_v02.EvidenceFamilyRegistry: "registry",
+        score_bridge_v02.SpillbackEndpointParameters: "parameters",
+    }
+    dependency_identities = {
+        name: {id(getattr(value, name)) for value in issuance_inputs}
+        for name in ("graph", "origin", "registry", "parameters")
+    }
 
     def counted_public_payload(artifact, *, exact_type, name):
         if type(artifact) is ProbabilityResult:
             counts["probability"] += 1
+        elif type(artifact) in dependency_types:
+            dependency_name = dependency_types[type(artifact)]
+            if id(artifact) in dependency_identities[dependency_name]:
+                counts[dependency_name] += 1
         return original_public_payload(artifact, exact_type=exact_type, name=name)
 
     def counted_compute_binding(raw):
@@ -719,13 +1352,22 @@ def test_batch_seal_reuses_only_call_local_validated_payloads(
         fixture.landmark_validation,
         fixture.score_design,
         fixture.repeat_roster,
-        tuple(_issuance_input(prediction) for prediction in fixture.predictions),
+        issuance_inputs,
         prediction_execution_policy=fixture.prediction_execution_policy,
         compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
         location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
     )
 
-    assert counts == {"probability": 18, "compute": 1, "mapping": 1}
+    expected_once = {
+        "probability": 6,
+        "graph": len({id(value.graph) for value in issuance_inputs}),
+        "origin": len({id(value.origin) for value in issuance_inputs}),
+        "registry": len({id(value.registry) for value in issuance_inputs}),
+        "parameters": len({id(value.parameters) for value in issuance_inputs}),
+        "compute": 1,
+        "mapping": 1,
+    }
+    assert counts == expected_once
     issued_again = issue_sealed_paired_prediction_records_v02(
         fixture.landmark_validation,
         fixture.score_design,
@@ -735,7 +1377,7 @@ def test_batch_seal_reuses_only_call_local_validated_payloads(
         compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
         location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
     )
-    assert counts == {"probability": 36, "compute": 2, "mapping": 2}
+    assert counts == {name: count * 2 for name, count in expected_once.items()}
     assert tuple(record.canonical_json_bytes() for record in issued) == expected_bytes
     assert tuple(record.canonical_json_bytes() for record in issued_again) == expected_bytes
     assert tuple(record.record_sha256 for record in issued) == (
@@ -879,7 +1521,10 @@ def test_manifest_rejects_dependency_mutation_after_official_endpoint_replay(
         mutate_after_validation,
     )
     try:
-        with pytest.raises(FH1ScoreBridgeV02Error, match="drifted after official validation"):
+        with pytest.raises(
+            FH1ScoreBridgeV02Error,
+            match="drifted after official validation|batch entrance",
+        ):
             build_score_bridge_manifest_v02(
                 fixture.landmark_validation,
                 fixture.score_design,
@@ -1122,6 +1767,193 @@ def _clone_slotted_factory_artifact(source):
     for slot in type(source).__slots__:
         object.__setattr__(clone, slot, object.__getattribute__(source, slot))
     return clone
+
+
+@pytest.mark.parametrize("field", ("graph", "origin", "registry", "parameters"))
+def test_batch_accepts_canonical_equal_dependency_clone(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+    field: str,
+) -> None:
+    fixture = one_event_fixture
+    inputs = list(_issuance_input(value) for value in fixture.predictions)
+    original = getattr(inputs[0], field)
+    clone = _clone_slotted_factory_artifact(original)
+    inputs[0] = replace(inputs[0], **{field: clone})
+    artifact_type = type(original)
+    original_getter = artifact_type.canonical_json_bytes
+    clone_calls = 0
+
+    def counted_getter(artifact):
+        nonlocal clone_calls
+        if artifact is clone:
+            clone_calls += 1
+        return original_getter(artifact)
+
+    monkeypatch.setattr(artifact_type, "canonical_json_bytes", counted_getter)
+    issued = issue_sealed_paired_prediction_records_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        tuple(inputs),
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert clone_calls == 1
+    assert tuple(record.canonical_json_bytes() for record in issued) == tuple(
+        prediction.sealed_record.canonical_json_bytes() for prediction in fixture.predictions
+    )
+
+
+def test_batch_dependency_capture_defers_invalid_json_to_official_validator(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    graph = fixture.predictions[0].graph
+    original_raw = graph._canonical_bytes
+    original_digest = graph._graph_sha256
+    original_getter = type(graph).canonical_json_bytes
+    calls = 0
+
+    def counted_getter(artifact):
+        nonlocal calls
+        if artifact is graph:
+            calls += 1
+        return original_getter(artifact)
+
+    monkeypatch.setattr(type(graph), "canonical_json_bytes", counted_getter)
+    object.__setattr__(graph, "_canonical_bytes", b"{")
+    object.__setattr__(graph, "_graph_sha256", _sha("intentionally-invalid-graph"))
+    try:
+        with pytest.raises(ValueError, match="digest|drifted|invalid"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                tuple(_issuance_input(value) for value in fixture.predictions),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+        assert calls == 1
+    finally:
+        object.__setattr__(graph, "_canonical_bytes", original_raw)
+        object.__setattr__(graph, "_graph_sha256", original_digest)
+
+
+def test_batch_rejects_dependency_mutation_during_first_official_validation(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    graph = fixture.predictions[0].graph
+    original_raw = graph._canonical_bytes
+    original_digest = graph._graph_sha256
+    original_getter = type(graph).canonical_json_bytes
+
+    def mutate_after_getter(artifact):
+        raw = original_getter(artifact)
+        if artifact is graph:
+            object.__setattr__(graph, "_canonical_bytes", b"{}\n")
+            object.__setattr__(graph, "_graph_sha256", _sha("mutated-graph"))
+        return raw
+
+    monkeypatch.setattr(type(graph), "canonical_json_bytes", mutate_after_getter)
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="drifted after official validation"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                tuple(_issuance_input(value) for value in fixture.predictions),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(graph, "_canonical_bytes", original_raw)
+        object.__setattr__(graph, "_graph_sha256", original_digest)
+
+
+def test_batch_rejects_dependency_mutated_by_early_probability_callback(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    registry = fixture.predictions[0].registry
+    trigger = fixture.predictions[0].candidate_result
+    original_raw = registry._canonical_bytes
+    original_digest = registry._registry_sha256
+    original_getter = ProbabilityResult.canonical_json_bytes
+
+    def mutate_registry(result):
+        raw = original_getter(result)
+        if result is trigger:
+            object.__setattr__(registry, "_canonical_bytes", b"{}\n")
+            object.__setattr__(registry, "_registry_sha256", _sha("mutated-registry"))
+        return raw
+
+    monkeypatch.setattr(ProbabilityResult, "canonical_json_bytes", mutate_registry)
+    try:
+        with pytest.raises(
+            FH1ScoreBridgeV02Error,
+            match="drifted after official validation|batch entrance",
+        ):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                tuple(_issuance_input(value) for value in fixture.predictions),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(registry, "_canonical_bytes", original_raw)
+        object.__setattr__(registry, "_registry_sha256", original_digest)
+
+
+def test_batch_final_dependency_sweep_rejects_late_mutation(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    graph = fixture.predictions[0].graph
+    original_raw = graph._canonical_bytes
+    original_digest = graph._graph_sha256
+    original_sweep = score_bridge_v02._sealed_prediction_state_sweep_without_callbacks
+    sweep_calls = 0
+
+    def mutate_after_last_record(*args, **kwargs):
+        nonlocal sweep_calls
+        payload = original_sweep(*args, **kwargs)
+        sweep_calls += 1
+        if sweep_calls == len(fixture.predictions):
+            object.__setattr__(graph, "_canonical_bytes", b"{}\n")
+            object.__setattr__(graph, "_graph_sha256", _sha("late-mutated-graph"))
+        return payload
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_sealed_prediction_state_sweep_without_callbacks",
+        mutate_after_last_record,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="drifted after official validation"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                tuple(_issuance_input(value) for value in fixture.predictions),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(graph, "_canonical_bytes", original_raw)
+        object.__setattr__(graph, "_graph_sha256", original_digest)
 
 
 @pytest.mark.parametrize("field", ("graph", "origin", "registry", "parameters"))
@@ -1441,44 +2273,38 @@ def test_batch_snapshots_all_inputs_before_first_probability_callback(
         object.__setattr__(later, "candidate_result", original_candidate)
 
 
-def test_batch_does_not_reread_input_after_probability_callback(
+def test_batch_probability_is_officially_validated_once_per_object(
     one_event_fixture: _OneEventFixture,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     fixture = one_event_fixture
     issuance_inputs = tuple(_issuance_input(value) for value in fixture.predictions)
-    first = issuance_inputs[0]
-    candidate = first.candidate_result
+    candidate = issuance_inputs[0].candidate_result
     original_getter = ProbabilityResult.canonical_json_bytes
     candidate_calls = 0
 
-    def delete_input_after_expected_validation(result):
+    def counted_getter(result):
         nonlocal candidate_calls
         raw = original_getter(result)
         if result is candidate:
             candidate_calls += 1
-            if candidate_calls == 2:
-                object.__delattr__(first, "candidate_result")
         return raw
 
     monkeypatch.setattr(
         ProbabilityResult,
         "canonical_json_bytes",
-        delete_input_after_expected_validation,
+        counted_getter,
     )
-    try:
-        with pytest.raises(FH1ScoreBridgeV02Error, match="input field disappeared"):
-            issue_sealed_paired_prediction_records_v02(
-                fixture.landmark_validation,
-                fixture.score_design,
-                fixture.repeat_roster,
-                issuance_inputs,
-                prediction_execution_policy=fixture.prediction_execution_policy,
-                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
-                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
-            )
-    finally:
-        object.__setattr__(first, "candidate_result", candidate)
+    issue_sealed_paired_prediction_records_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        issuance_inputs,
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert candidate_calls == 1
 
 
 def test_manifest_does_not_adopt_input_replacement_from_sealed_getter(
