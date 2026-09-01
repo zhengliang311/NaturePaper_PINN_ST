@@ -7,6 +7,8 @@ import numpy as np
 import pytest
 from scipy import stats
 
+import cascade_pinn.evaluation.fh1_finite_cluster_inference as inference_module
+import cascade_pinn.evaluation.fh1_score_bridge_v02 as score_bridge_v02
 from cascade_pinn.evaluation.fh1_finite_cluster_inference import (
     FH1FiniteClusterInferenceCandidatesV01,
     FH1FiniteClusterInferenceError,
@@ -15,6 +17,8 @@ from cascade_pinn.evaluation.fh1_finite_cluster_inference import (
     validate_fh1_parent_cluster_inference_candidates_v01,
 )
 from cascade_pinn.evaluation.fh1_score_bridge_v02 import (
+    FH1ParentClusterBrierEvidenceV02,
+    FH1ScoreBridgeV02Error,
     materialize_parent_cluster_brier_v02,
 )
 from tests.evaluation.test_fh1_score_bridge_v02 import (
@@ -25,6 +29,35 @@ from tests.evaluation.test_fh1_score_bridge_v02 import (
 ANALYSIS_PLAN_RAW = b'{"plan_id":"fh1-finite-cluster-candidate-plan-v0.1"}\n'
 INFERENCE_SOURCE_RAW = b"test-pinned-inference-source\n"
 INFERENCE_ENVIRONMENT_RAW = b'{"machine_id":"local-test-cpu","role":"software-test"}\n'
+
+
+def _clone_brier_evidence(
+    evidence: FH1ParentClusterBrierEvidenceV02,
+) -> FH1ParentClusterBrierEvidenceV02:
+    cloned = object.__new__(FH1ParentClusterBrierEvidenceV02)
+    for slot in FH1ParentClusterBrierEvidenceV02.__slots__:
+        object.__setattr__(cloned, slot, getattr(evidence, slot))
+    return cloned
+
+
+def _tampered_brier_identity(evidence: FH1ParentClusterBrierEvidenceV02) -> tuple[bytes, str]:
+    payload = json.loads(evidence._canonical_bytes)
+    row = payload["cluster_rows"][0]
+    comparator = float.fromhex(row["comparator_brier_binary64_hex"])
+    candidate = 0.5 if row["candidate_brier_binary64_hex"] != (0.5).hex() else 0.25
+    row["candidate_brier_binary64_hex"] = candidate.hex()
+    row["candidate_minus_comparator_brier_binary64_hex"] = (candidate - comparator).hex()
+    raw = (
+        json.dumps(
+            payload,
+            allow_nan=False,
+            ensure_ascii=True,
+            separators=(",", ":"),
+            sort_keys=True,
+        ).encode("utf-8")
+        + b"\n"
+    )
+    return raw, hashlib.sha256(raw).hexdigest()
 
 
 def _methods(
@@ -464,10 +497,11 @@ def one_cluster_evidence():
     return evidence
 
 
-@pytest.fixture(scope="module")
-def one_cluster_artifact(one_cluster_evidence):
+def _evaluate_one_cluster(
+    evidence: FH1ParentClusterBrierEvidenceV02,
+) -> FH1FiniteClusterInferenceCandidatesV01:
     return evaluate_fh1_parent_cluster_inference_candidates_v01(
-        one_cluster_evidence,
+        evidence,
         minimum_brier_reduction=0.05,
         alpha=0.025,
         minimum_parent_clusters=2,
@@ -479,6 +513,189 @@ def one_cluster_artifact(one_cluster_evidence):
         inference_source_record_raw=INFERENCE_SOURCE_RAW,
         inference_compute_environment_record_raw=INFERENCE_ENVIRONMENT_RAW,
     )
+
+
+@pytest.fixture(scope="module")
+def one_cluster_artifact(one_cluster_evidence):
+    return _evaluate_one_cluster(one_cluster_evidence)
+
+
+def test_evidence_snapshot_preserves_frozen_identity_and_inference_product(
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    frozen_runtime = {
+        "architecture": {"bits": "64bit", "linkage": "TEST"},
+        "machine": "test-machine",
+        "numpy_version": "test-numpy",
+        "platform": "test-platform",
+        "python_version": "test-python",
+        "runtime_environment_semantics_externally_verified": False,
+        "scipy_version": "test-scipy",
+    }
+    monkeypatch.setattr(inference_module, "_runtime_environment", lambda: frozen_runtime)
+
+    raw, digest = one_cluster_evidence.validated_canonical_snapshot()
+    assert type(raw) is bytes
+    assert type(digest) is str
+    assert hashlib.sha256(raw).hexdigest() == digest
+    assert digest == "d2973613370d746c320f3f5740be4506341d899ab4b634f9d4c0372bf61795ae"
+
+    artifact = _evaluate_one_cluster(one_cluster_evidence)
+    assert artifact.artifact_sha256 == (
+        "3285a4ca456f60238180b6a284bd1f260dd53278cc1d18414252cb8669392f33"
+    )
+
+
+def test_inference_uses_one_full_evidence_replay_per_public_call(
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    original = score_bridge_v02._validated_parent_cluster_brier_v02
+    counts = {"full": 0, "shallow": 0}
+
+    def counted(
+        artifact: FH1ParentClusterBrierEvidenceV02,
+        *,
+        replay_dependencies: bool = True,
+    ) -> dict[str, object]:
+        counts["full" if replay_dependencies else "shallow"] += 1
+        return original(artifact, replay_dependencies=replay_dependencies)
+
+    monkeypatch.setattr(score_bridge_v02, "_validated_parent_cluster_brier_v02", counted)
+    artifact = _evaluate_one_cluster(one_cluster_evidence)
+    assert counts["full"] == 1
+    assert counts["shallow"] == 1
+
+    counts.update(full=0, shallow=0)
+    _evaluate_one_cluster(one_cluster_evidence)
+    _evaluate_one_cluster(one_cluster_evidence)
+    assert counts["full"] == 2
+    assert counts["shallow"] == 2
+
+    counts.update(full=0, shallow=0)
+    one_cluster_evidence.canonical_json_bytes()
+    _ = one_cluster_evidence.evidence_sha256
+    assert counts["full"] == 2
+    assert counts["shallow"] == 2
+
+    counts.update(full=0, shallow=0)
+    assert validate_fh1_parent_cluster_inference_candidates_v01(
+        artifact,
+        evidence=one_cluster_evidence,
+        minimum_brier_reduction=0.05,
+        alpha=0.025,
+        minimum_parent_clusters=2,
+        maximum_candidate_failure_rate=0.9,
+        exact_rademacher_max_clusters=12,
+        monte_carlo_draws=9999,
+        monte_carlo_seed=419,
+        analysis_plan_record_raw=ANALYSIS_PLAN_RAW,
+        inference_source_record_raw=INFERENCE_SOURCE_RAW,
+        inference_compute_environment_record_raw=INFERENCE_ENVIRONMENT_RAW,
+    )
+    assert counts["full"] == 1
+    assert counts["shallow"] == 1
+
+
+def test_snapshot_rejects_rehashed_dependency_inconsistent_brier_payload(
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+) -> None:
+    cloned = _clone_brier_evidence(one_cluster_evidence)
+    raw, digest = _tampered_brier_identity(cloned)
+    object.__setattr__(cloned, "_canonical_bytes", raw)
+    object.__setattr__(cloned, "_brier_sha256", digest)
+
+    with pytest.raises(FH1ScoreBridgeV02Error, match="dependency replay"):
+        cloned.validated_canonical_snapshot()
+
+
+def test_snapshot_rejects_post_validation_self_consistent_slot_swap(
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    cloned = _clone_brier_evidence(one_cluster_evidence)
+    swapped_raw, swapped_digest = _tampered_brier_identity(cloned)
+    original = score_bridge_v02._validated_parent_cluster_brier_v02
+
+    def swap_after_validation(
+        artifact: FH1ParentClusterBrierEvidenceV02,
+        *,
+        replay_dependencies: bool = True,
+    ) -> dict[str, object]:
+        payload = original(artifact, replay_dependencies=replay_dependencies)
+        if artifact is cloned and replay_dependencies:
+            object.__setattr__(artifact, "_canonical_bytes", swapped_raw)
+            object.__setattr__(artifact, "_brier_sha256", swapped_digest)
+        return payload
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_validated_parent_cluster_brier_v02",
+        swap_after_validation,
+    )
+    with pytest.raises(FH1ScoreBridgeV02Error, match="drifted after dependency replay"):
+        cloned.validated_canonical_snapshot()
+
+
+def test_snapshot_rejects_post_validation_direct_attachment_replacement(
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    cloned = _clone_brier_evidence(one_cluster_evidence)
+    original = score_bridge_v02._validated_parent_cluster_brier_v02
+    replacement_endpoint_inputs = tuple(list(cloned._endpoint_inputs))
+    assert replacement_endpoint_inputs == cloned._endpoint_inputs
+    assert replacement_endpoint_inputs is not cloned._endpoint_inputs
+
+    def replace_attachment_after_validation(
+        artifact: FH1ParentClusterBrierEvidenceV02,
+        *,
+        replay_dependencies: bool = True,
+    ) -> dict[str, object]:
+        payload = original(artifact, replay_dependencies=replay_dependencies)
+        if artifact is cloned and replay_dependencies:
+            object.__setattr__(artifact, "_endpoint_inputs", replacement_endpoint_inputs)
+        return payload
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_validated_parent_cluster_brier_v02",
+        replace_attachment_after_validation,
+    )
+    with pytest.raises(FH1ScoreBridgeV02Error, match="direct attachment drifted"):
+        cloned.validated_canonical_snapshot()
+
+
+def test_snapshot_has_no_cross_call_cache_and_recovers_after_attachment_restore(
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+) -> None:
+    cloned = _clone_brier_evidence(one_cluster_evidence)
+    expected = cloned.validated_canonical_snapshot()
+    original_compute_raw = cloned._compute_environment_record_raw
+    object.__setattr__(cloned, "_compute_environment_record_raw", b"tampered-environment\n")
+    with pytest.raises(FH1ScoreBridgeV02Error, match="attachment drifted"):
+        cloned.validated_canonical_snapshot()
+    object.__setattr__(cloned, "_compute_environment_record_raw", original_compute_raw)
+    assert cloned.validated_canonical_snapshot() == expected
+
+
+def test_snapshot_rejects_counterfeit_and_exact_type_subclass(
+    one_cluster_evidence: FH1ParentClusterBrierEvidenceV02,
+) -> None:
+    counterfeit = _clone_brier_evidence(one_cluster_evidence)
+    object.__setattr__(counterfeit, "_provenance", object())
+    with pytest.raises(FH1ScoreBridgeV02Error, match="factory-issued"):
+        counterfeit.validated_canonical_snapshot()
+
+    class EvidenceSubclass(FH1ParentClusterBrierEvidenceV02):
+        __slots__ = ()
+
+    subclass = object.__new__(EvidenceSubclass)
+    for slot in FH1ParentClusterBrierEvidenceV02.__slots__:
+        object.__setattr__(subclass, slot, getattr(one_cluster_evidence, slot))
+    with pytest.raises(TypeError, match="exact type"):
+        subclass.validated_canonical_snapshot()
 
 
 def test_typed_evidence_adapter_keeps_parent_cluster_as_the_only_sample_size(

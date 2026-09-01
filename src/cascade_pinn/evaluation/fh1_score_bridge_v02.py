@@ -3447,8 +3447,8 @@ class FH1ParentClusterBrierEvidenceV02(_FactoryArtifact):
 
     @property
     def evidence_sha256(self) -> str:
-        _validated_parent_cluster_brier_v02(self)
-        return self._brier_sha256
+        _, digest = _validated_parent_cluster_brier_snapshot_v02(self)
+        return digest
 
     @property
     def cluster_rows(self) -> tuple[dict[str, Any], ...]:
@@ -3460,9 +3460,14 @@ class FH1ParentClusterBrierEvidenceV02(_FactoryArtifact):
         _validated_parent_cluster_brier_v02(self)
         return MappingProxyType(dict(_AUTHORITY))
 
+    def validated_canonical_snapshot(self) -> tuple[bytes, str]:
+        """Return canonical bytes and digest after one complete dependency replay."""
+
+        return _validated_parent_cluster_brier_snapshot_v02(self)
+
     def canonical_json_bytes(self) -> bytes:
-        _validated_parent_cluster_brier_v02(self)
-        return bytes(self._canonical_bytes)
+        raw, _ = _validated_parent_cluster_brier_snapshot_v02(self)
+        return raw
 
 
 _BRIER_KEYS: Final = {
@@ -3672,6 +3677,68 @@ def _validated_parent_cluster_brier_v02(
         if artifact._brier_sha256 != regenerated._brier_sha256:
             raise FH1ScoreBridgeV02Error("parent-cluster Brier digest differs from replay")
     return payload
+
+
+def _validated_parent_cluster_brier_snapshot_v02(
+    artifact: FH1ParentClusterBrierEvidenceV02,
+) -> tuple[bytes, str]:
+    """Bind one full dependency replay to one immutable canonical identity snapshot."""
+
+    if type(artifact) is not FH1ParentClusterBrierEvidenceV02:
+        raise TypeError(
+            "parent-cluster Brier snapshot requires exact type FH1ParentClusterBrierEvidenceV02"
+        )
+    attachment_slots = (
+        "_compute_environment_record_raw",
+        "_endpoint_inputs",
+        "_landmark_validation",
+        "_location_mapping_record_raw",
+        "_manifest",
+        "_prediction_execution_policy",
+        "_prediction_inputs",
+        "_repeat_roster",
+        "_score_design",
+    )
+    try:
+        attached_before = tuple(
+            object.__getattribute__(artifact, slot) for slot in attachment_slots
+        )
+    except AttributeError as exc:
+        raise FH1ScoreBridgeV02Error(
+            "parent-cluster Brier snapshot lacks a direct factory-bound attachment"
+        ) from exc
+    payload = _validated_parent_cluster_brier_v02(artifact)
+    validated_raw = _canonical_bytes(payload)
+    validated_digest = _sha256(validated_raw)
+    try:
+        observed_provenance = object.__getattribute__(artifact, "_provenance")
+        observed_raw = object.__getattribute__(artifact, "_canonical_bytes")
+        observed_digest = object.__getattribute__(artifact, "_brier_sha256")
+        attached_after = tuple(object.__getattribute__(artifact, slot) for slot in attachment_slots)
+    except AttributeError as exc:
+        raise FH1ScoreBridgeV02Error(
+            "parent-cluster Brier snapshot lost its factory-bound identity"
+        ) from exc
+    if observed_provenance is not _BRIER_PROVENANCE:
+        raise FH1ScoreBridgeV02Error(
+            "parent-cluster Brier snapshot factory provenance drifted after dependency replay"
+        )
+    if type(observed_raw) is not bytes or observed_raw != validated_raw:
+        raise FH1ScoreBridgeV02Error(
+            "parent-cluster Brier canonical bytes drifted after dependency replay"
+        )
+    if type(observed_digest) is not str or observed_digest != validated_digest:
+        raise FH1ScoreBridgeV02Error("parent-cluster Brier digest drifted after dependency replay")
+    # This closes replacement of the artifact's direct replay roots during the
+    # call. Transitive object-graph mutation remains the responsibility of the
+    # official validator; this helper does not claim whole-DAG atomicity.
+    if any(
+        after is not before for before, after in zip(attached_before, attached_after, strict=True)
+    ):
+        raise FH1ScoreBridgeV02Error(
+            "parent-cluster Brier direct attachment drifted after dependency replay"
+        )
+    return validated_raw, validated_digest
 
 
 def materialize_parent_cluster_brier_v02(

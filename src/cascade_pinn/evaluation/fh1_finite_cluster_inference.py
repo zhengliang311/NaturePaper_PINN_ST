@@ -213,14 +213,14 @@ def _decoded_evidence(
 ) -> tuple[dict[str, Any], bytes]:
     if type(evidence) is not FH1ParentClusterBrierEvidenceV02:
         raise TypeError("evidence must have exact type FH1ParentClusterBrierEvidenceV02")
-    raw = evidence.canonical_json_bytes()
+    raw, declared_digest = evidence.validated_canonical_snapshot()
     try:
         payload = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise FH1FiniteClusterInferenceError("source evidence is not valid UTF-8 JSON") from exc
     if type(payload) is not dict or _canonical_bytes(payload) != raw:
         raise FH1FiniteClusterInferenceError("source evidence is not canonical JSON")
-    if evidence.evidence_sha256 != _sha256(raw):
+    if declared_digest != _sha256(raw):
         raise FH1FiniteClusterInferenceError("source evidence digest differs from its bytes")
     return payload, raw
 
