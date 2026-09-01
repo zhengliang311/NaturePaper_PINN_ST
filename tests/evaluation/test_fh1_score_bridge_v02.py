@@ -7,6 +7,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
+import cascade_pinn.evaluation.fh1_score_bridge_v02 as score_bridge_v02
 from cascade_pinn.evaluation.fh1_event_ascertainment import EventScreeningDecision
 from cascade_pinn.evaluation.fh1_landmark_risk_set import (
     IssueTimeCascadeState,
@@ -19,6 +20,8 @@ from cascade_pinn.evaluation.fh1_landmark_risk_set_v02 import (
     issue_screening_eligibility_assessment_v02,
 )
 from cascade_pinn.evaluation.fh1_score_bridge import (
+    FH1ScoreDesign,
+    ProbabilityResult,
     build_fh1_score_design,
     build_frozen_algorithmic_repeat_roster,
     canonical_probability_binary64_hex,
@@ -669,6 +672,858 @@ def test_batch_preflight_rejects_duplicate_cell_and_reused_receipt(
             fixture.score_design,
             fixture.repeat_roster,
             (first, reused),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+
+
+def test_batch_seal_reuses_only_call_local_validated_payloads(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    expected_bytes = tuple(
+        prediction.sealed_record.canonical_json_bytes() for prediction in fixture.predictions
+    )
+    original_public_payload = score_bridge_v02._public_payload
+    original_compute_binding = score_bridge_v02._compute_environment_binding
+    original_mapping_validation = score_bridge_v02._validated_location_mapping_bundle
+    counts = {"probability": 0, "compute": 0, "mapping": 0}
+
+    def counted_public_payload(artifact, *, exact_type, name):
+        if type(artifact) is ProbabilityResult:
+            counts["probability"] += 1
+        return original_public_payload(artifact, exact_type=exact_type, name=name)
+
+    def counted_compute_binding(raw):
+        counts["compute"] += 1
+        return original_compute_binding(raw)
+
+    def counted_mapping_validation(raw):
+        counts["mapping"] += 1
+        return original_mapping_validation(raw)
+
+    monkeypatch.setattr(score_bridge_v02, "_public_payload", counted_public_payload)
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_compute_environment_binding",
+        counted_compute_binding,
+    )
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_validated_location_mapping_bundle",
+        counted_mapping_validation,
+    )
+    issued = issue_sealed_paired_prediction_records_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        tuple(_issuance_input(prediction) for prediction in fixture.predictions),
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+
+    assert counts == {"probability": 18, "compute": 1, "mapping": 1}
+    issued_again = issue_sealed_paired_prediction_records_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        tuple(_issuance_input(prediction) for prediction in fixture.predictions),
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert counts == {"probability": 36, "compute": 2, "mapping": 2}
+    assert tuple(record.canonical_json_bytes() for record in issued) == expected_bytes
+    assert tuple(record.canonical_json_bytes() for record in issued_again) == expected_bytes
+    assert tuple(record.record_sha256 for record in issued) == (
+        "feb6341bd27766540a61aee2d50964bc7cdea2d5b071f0a3bd4181e609c6b44a",
+        "d53d8b7d91ab9916cd1ec5f2a371d3214d8a1dab4720c0440476b07ad190f13f",
+        "94c34dc9bcbdcc2e80258d8f67454f7e5909edbd1627c4f11353f5d2e201a855",
+    )
+
+
+def test_manifest_build_reuses_only_call_local_validated_payloads(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    original_public_payload = score_bridge_v02._public_payload
+    original_compute_binding = score_bridge_v02._compute_environment_binding
+    original_mapping_validation = score_bridge_v02._validated_location_mapping_bundle
+    counts = {"probability": 0, "compute": 0, "mapping": 0}
+
+    def counted_public_payload(artifact, *, exact_type, name):
+        if type(artifact) is ProbabilityResult:
+            counts["probability"] += 1
+        return original_public_payload(artifact, exact_type=exact_type, name=name)
+
+    def counted_compute_binding(raw):
+        counts["compute"] += 1
+        return original_compute_binding(raw)
+
+    def counted_mapping_validation(raw):
+        counts["mapping"] += 1
+        return original_mapping_validation(raw)
+
+    monkeypatch.setattr(score_bridge_v02, "_public_payload", counted_public_payload)
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_compute_environment_binding",
+        counted_compute_binding,
+    )
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_validated_location_mapping_bundle",
+        counted_mapping_validation,
+    )
+    manifest = build_score_bridge_manifest_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        (fixture.endpoint,),
+        fixture.predictions,
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+
+    assert counts == {"probability": 12, "compute": 1, "mapping": 1}
+    assert manifest.canonical_json_bytes() == fixture.manifest.canonical_json_bytes()
+    assert manifest.manifest_sha256 == (
+        "e362325c08ec800df13dded6d856c5289130f02d1951043af3802044d52c36fa"
+    )
+
+
+def _replace_probability_result_state(target: ProbabilityResult, source: ProbabilityResult) -> None:
+    object.__setattr__(target, "_canonical_bytes", source._canonical_bytes)
+    object.__setattr__(target, "_result_sha256", source._result_sha256)
+
+
+def test_batch_and_single_seal_reject_call_local_probability_toctou(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    target = fixture.predictions[0].candidate_result
+    replacement = fixture.predictions[1].candidate_result
+    original_raw = target._canonical_bytes
+    original_digest = target._result_sha256
+    original_public_payload = score_bridge_v02._public_payload
+    target_calls = 0
+
+    def mutate_after_first_validation(artifact, *, exact_type, name):
+        nonlocal target_calls
+        payload, raw = original_public_payload(artifact, exact_type=exact_type, name=name)
+        if artifact is target:
+            target_calls += 1
+            if target_calls == 1:
+                _replace_probability_result_state(target, replacement)
+        return payload, raw
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_public_payload",
+        mutate_after_first_validation,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="attachment drifted"):
+            issue_sealed_paired_prediction_record_v02(
+                fixture.landmark_validation,
+                fixture.predictions[0].landmark_input,
+                fixture.predictions[0].graph,
+                fixture.predictions[0].origin,
+                fixture.predictions[0].registry,
+                fixture.predictions[0].parameters,
+                fixture.score_design,
+                fixture.repeat_roster,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                repeat_id=fixture.predictions[0].repeat_id,
+                forecast_origin_at=fixture.predictions[0].forecast_origin_at,
+                prediction_executed_at=fixture.predictions[0].prediction_executed_at,
+                caller_declared_sealed_at=(fixture.predictions[0].caller_declared_sealed_at),
+                execution_mode=fixture.predictions[0].execution_mode,
+                candidate_result=target,
+                comparator_result=fixture.predictions[0].comparator_result,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(target, "_canonical_bytes", original_raw)
+        object.__setattr__(target, "_result_sha256", original_digest)
+
+    target_calls = 0
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="attachment drifted"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                tuple(_issuance_input(prediction) for prediction in fixture.predictions),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(target, "_canonical_bytes", original_raw)
+        object.__setattr__(target, "_result_sha256", original_digest)
+
+    monkeypatch.setattr(score_bridge_v02, "_public_payload", original_public_payload)
+    recovered = issue_sealed_paired_prediction_records_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        tuple(_issuance_input(prediction) for prediction in fixture.predictions),
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert len(recovered) == len(fixture.predictions)
+
+
+def test_batch_rechecks_final_sealed_receipt_attachments(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    target = fixture.predictions[0].candidate_result
+    replacement = fixture.predictions[1].candidate_result
+    original_raw = target._canonical_bytes
+    original_digest = target._result_sha256
+    original_seal = score_bridge_v02._seal_paired_prediction_payload
+    seal_calls = 0
+
+    def mutate_earlier_attachment_after_last_seal(*args, **kwargs):
+        nonlocal seal_calls
+        record = original_seal(*args, **kwargs)
+        seal_calls += 1
+        if seal_calls == len(fixture.predictions):
+            _replace_probability_result_state(target, replacement)
+        return record
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_seal_paired_prediction_payload",
+        mutate_earlier_attachment_after_last_seal,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="drifted after official validation"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                tuple(_issuance_input(prediction) for prediction in fixture.predictions),
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(target, "_canonical_bytes", original_raw)
+        object.__setattr__(target, "_result_sha256", original_digest)
+
+
+def _clone_probability_result(source: ProbabilityResult) -> ProbabilityResult:
+    clone = object.__new__(ProbabilityResult)
+    for slot in ("_canonical_bytes", "_provenance", "_result_sha256"):
+        object.__setattr__(clone, slot, object.__getattribute__(source, slot))
+    return clone
+
+
+def _clone_prediction_execution_policy(
+    source: PredictionExecutionPolicyV02,
+) -> PredictionExecutionPolicyV02:
+    clone = object.__new__(PredictionExecutionPolicyV02)
+    for slot in ("_canonical_bytes", "_policy_sha256", "_provenance"):
+        object.__setattr__(clone, slot, object.__getattribute__(source, slot))
+    return clone
+
+
+def _clone_graph(source):
+    clone = object.__new__(type(source))
+    for slot in ("_canonical_bytes", "_graph_sha256", "_provenance"):
+        object.__setattr__(clone, slot, object.__getattribute__(source, slot))
+    return clone
+
+
+def test_manifest_accepts_distinct_factory_results_with_equal_canonical_bytes(
+    one_event_fixture: _OneEventFixture,
+) -> None:
+    fixture = one_event_fixture
+    first = fixture.predictions[0]
+    candidate_clone = _clone_probability_result(first.candidate_result)
+    comparator_clone = _clone_probability_result(first.comparator_result)
+    manifest = build_score_bridge_manifest_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        (fixture.endpoint,),
+        (
+            replace(
+                first,
+                candidate_result=candidate_clone,
+                comparator_result=comparator_clone,
+            ),
+            *fixture.predictions[1:],
+        ),
+        prediction_execution_policy=fixture.prediction_execution_policy,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert manifest.canonical_json_bytes() == fixture.manifest.canonical_json_bytes()
+
+
+def test_manifest_accepts_distinct_equal_canonical_execution_policy(
+    one_event_fixture: _OneEventFixture,
+) -> None:
+    fixture = one_event_fixture
+    policy_clone = _clone_prediction_execution_policy(fixture.prediction_execution_policy)
+    manifest = build_score_bridge_manifest_v02(
+        fixture.landmark_validation,
+        fixture.score_design,
+        fixture.repeat_roster,
+        (fixture.endpoint,),
+        fixture.predictions,
+        prediction_execution_policy=policy_clone,
+        compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+        location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+    )
+    assert manifest.canonical_json_bytes() == fixture.manifest.canonical_json_bytes()
+
+
+def test_manifest_rechecks_top_level_policy_after_probability_callbacks(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    policy_clone = _clone_prediction_execution_policy(fixture.prediction_execution_policy)
+    original_digest = policy_clone._policy_sha256
+    original_getter = ProbabilityResult.canonical_json_bytes
+    mutated = False
+
+    def mutate_top_policy(result):
+        nonlocal mutated
+        raw = original_getter(result)
+        if not mutated:
+            mutated = True
+            object.__setattr__(policy_clone, "_policy_sha256", "0" * 64)
+        return raw
+
+    monkeypatch.setattr(ProbabilityResult, "canonical_json_bytes", mutate_top_policy)
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="sealed bytes or digest drifted"):
+            build_score_bridge_manifest_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (fixture.endpoint,),
+                fixture.predictions,
+                prediction_execution_policy=policy_clone,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(policy_clone, "_policy_sha256", original_digest)
+
+
+def test_manifest_snapshots_prediction_identity_before_artifact_callbacks(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    predictions = tuple(replace(value) for value in fixture.predictions)
+    first = predictions[0]
+    original_graph = first.graph
+    graph_clone = _clone_graph(original_graph)
+    original_getter = FH1ScoreDesign.canonical_json_bytes
+
+    def replace_graph_after_design_validation(design):
+        raw = original_getter(design)
+        object.__setattr__(first, "graph", graph_clone)
+        return raw
+
+    monkeypatch.setattr(
+        FH1ScoreDesign,
+        "canonical_json_bytes",
+        replace_graph_after_design_validation,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="input field identity drifted"):
+            build_score_bridge_manifest_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (fixture.endpoint,),
+                predictions,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(first, "graph", original_graph)
+
+
+def test_manifest_sealed_record_wrong_type_and_uninitialized_are_controlled(
+    one_event_fixture: _OneEventFixture,
+) -> None:
+    fixture = one_event_fixture
+    first = fixture.predictions[0]
+
+    class WrongRecord:
+        def __getattr__(self, _name: str) -> object:
+            raise AssertionError("wrong-type record attributes must not be inspected")
+
+    with pytest.raises(TypeError, match="sealed paired prediction v0.2 must have exact type"):
+        build_score_bridge_manifest_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            (fixture.endpoint,),
+            (
+                replace(first, sealed_record=WrongRecord()),  # type: ignore[arg-type]
+                *fixture.predictions[1:],
+            ),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+    uninitialized = object.__new__(type(first.sealed_record))
+    with pytest.raises(FH1ScoreBridgeV02Error, match="was not factory-issued"):
+        build_score_bridge_manifest_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            (fixture.endpoint,),
+            (
+                replace(first, sealed_record=uninitialized),
+                *fixture.predictions[1:],
+            ),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+
+
+def test_manifest_final_sweep_reports_deleted_record_slot_as_controlled_error(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    record = fixture.predictions[0].sealed_record
+    candidate = record._candidate_result
+    original_validator = score_bridge_v02._validated_score_bridge_manifest_v02
+
+    def delete_slot_after_manifest_validation(*args, **kwargs):
+        payload = original_validator(*args, **kwargs)
+        object.__delattr__(record, "_candidate_result")
+        return payload
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_validated_score_bridge_manifest_v02",
+        delete_slot_after_manifest_validation,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="state disappeared"):
+            build_score_bridge_manifest_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (fixture.endpoint,),
+                fixture.predictions,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(record, "_candidate_result", candidate)
+
+
+def test_prediction_input_snapshot_reports_deleted_slot_as_controlled_error(
+    one_event_fixture: _OneEventFixture,
+) -> None:
+    value = replace(one_event_fixture.predictions[0])
+    candidate = value.candidate_result
+    snapshot = score_bridge_v02._capture_exact_input_identity(
+        value,
+        exact_type=PairedPredictionValidationInputV02,
+        field_names=score_bridge_v02._PREDICTION_VALIDATION_INPUT_FIELDS,
+    )
+    object.__delattr__(value, "candidate_result")
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="input field disappeared"):
+            score_bridge_v02._sweep_exact_input_identity(snapshot)
+    finally:
+        object.__setattr__(value, "candidate_result", candidate)
+
+
+def test_probability_snapshot_slot_deletion_is_always_controlled(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    source = one_event_fixture.predictions[0].candidate_result
+    final_clone = _clone_probability_result(source)
+    final_memo = score_bridge_v02._PublicPayloadMemo()
+    final_memo.get(
+        final_clone,
+        exact_type=ProbabilityResult,
+        name="final probability result",
+    )
+    final_raw = final_clone._canonical_bytes
+    object.__delattr__(final_clone, "_canonical_bytes")
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="state disappeared"):
+            final_memo._unchanged_without_callback(
+                final_clone,
+                exact_type=ProbabilityResult,
+                digest_slot="_result_sha256",
+                name="final probability result",
+            )
+    finally:
+        object.__setattr__(final_clone, "_canonical_bytes", final_raw)
+
+    getter_clone = _clone_probability_result(source)
+    getter_digest = getter_clone._result_sha256
+    original_getter = ProbabilityResult.canonical_json_bytes
+
+    def delete_digest_after_getter(result):
+        raw = original_getter(result)
+        if result is getter_clone:
+            object.__delattr__(getter_clone, "_result_sha256")
+        return raw
+
+    monkeypatch.setattr(ProbabilityResult, "canonical_json_bytes", delete_digest_after_getter)
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="state disappeared"):
+            score_bridge_v02._PublicPayloadMemo().get(
+                getter_clone,
+                exact_type=ProbabilityResult,
+                name="getter probability result",
+            )
+    finally:
+        object.__setattr__(getter_clone, "_result_sha256", getter_digest)
+
+
+def test_batch_snapshots_all_inputs_before_first_probability_callback(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    issuance_inputs = tuple(_issuance_input(value) for value in fixture.predictions)
+    later = issuance_inputs[1]
+    original_candidate = later.candidate_result
+    candidate_clone = _clone_probability_result(original_candidate)
+    first_result = issuance_inputs[0].candidate_result
+    original_getter = ProbabilityResult.canonical_json_bytes
+    mutated = False
+
+    def mutate_later_input(result):
+        nonlocal mutated
+        raw = original_getter(result)
+        if result is first_result and not mutated:
+            mutated = True
+            object.__setattr__(later, "candidate_result", candidate_clone)
+        return raw
+
+    monkeypatch.setattr(ProbabilityResult, "canonical_json_bytes", mutate_later_input)
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="input field identity drifted"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                issuance_inputs,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(later, "candidate_result", original_candidate)
+
+
+def test_batch_does_not_reread_input_after_probability_callback(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    issuance_inputs = tuple(_issuance_input(value) for value in fixture.predictions)
+    first = issuance_inputs[0]
+    candidate = first.candidate_result
+    original_getter = ProbabilityResult.canonical_json_bytes
+    candidate_calls = 0
+
+    def delete_input_after_expected_validation(result):
+        nonlocal candidate_calls
+        raw = original_getter(result)
+        if result is candidate:
+            candidate_calls += 1
+            if candidate_calls == 2:
+                object.__delattr__(first, "candidate_result")
+        return raw
+
+    monkeypatch.setattr(
+        ProbabilityResult,
+        "canonical_json_bytes",
+        delete_input_after_expected_validation,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="input field disappeared"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                issuance_inputs,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(first, "candidate_result", candidate)
+
+
+def test_manifest_does_not_adopt_input_replacement_from_sealed_getter(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    predictions = tuple(replace(value) for value in fixture.predictions)
+    first = predictions[0]
+    original_candidate = first.candidate_result
+    candidate_clone = _clone_probability_result(original_candidate)
+    comparator = first.comparator_result
+    original_getter = ProbabilityResult.canonical_json_bytes
+    mutated = False
+
+    def replace_input_from_comparator_getter(result):
+        nonlocal mutated
+        raw = original_getter(result)
+        if result is comparator and not mutated:
+            mutated = True
+            object.__setattr__(first, "candidate_result", candidate_clone)
+        return raw
+
+    monkeypatch.setattr(
+        ProbabilityResult,
+        "canonical_json_bytes",
+        replace_input_from_comparator_getter,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="input field identity drifted"):
+            build_score_bridge_manifest_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (fixture.endpoint,),
+                predictions,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(first, "candidate_result", original_candidate)
+
+
+def test_call_local_payload_memo_preserves_wrong_type_contract() -> None:
+    memo = score_bridge_v02._PublicPayloadMemo()
+    with pytest.raises(TypeError, match="must have exact type ProbabilityResult"):
+        memo.get(
+            object(),
+            exact_type=ProbabilityResult,
+            name="wrong probability result",
+        )
+
+    uninitialized = object.__new__(ProbabilityResult)
+    with pytest.raises(ValueError, match="not factory-issued"):
+        memo.get(
+            uninitialized,
+            exact_type=ProbabilityResult,
+            name="uninitialized probability result",
+        )
+
+
+def test_single_seal_final_sweep_catches_late_comparator_getter_mutation(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    prediction = fixture.predictions[0]
+    target = prediction.candidate_result
+    replacement = fixture.predictions[1].candidate_result
+    original_raw = target._canonical_bytes
+    original_digest = target._result_sha256
+    original_getter = ProbabilityResult.canonical_json_bytes
+    comparator_calls = 0
+
+    def late_mutating_getter(result):
+        nonlocal comparator_calls
+        raw = original_getter(result)
+        if result is prediction.comparator_result:
+            comparator_calls += 1
+            if comparator_calls == 2:
+                _replace_probability_result_state(target, replacement)
+        return raw
+
+    monkeypatch.setattr(ProbabilityResult, "canonical_json_bytes", late_mutating_getter)
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="drifted after official validation"):
+            issue_sealed_paired_prediction_record_v02(
+                fixture.landmark_validation,
+                prediction.landmark_input,
+                prediction.graph,
+                prediction.origin,
+                prediction.registry,
+                prediction.parameters,
+                fixture.score_design,
+                fixture.repeat_roster,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                repeat_id=prediction.repeat_id,
+                forecast_origin_at=prediction.forecast_origin_at,
+                prediction_executed_at=prediction.prediction_executed_at,
+                caller_declared_sealed_at=prediction.caller_declared_sealed_at,
+                execution_mode=prediction.execution_mode,
+                candidate_result=target,
+                comparator_result=prediction.comparator_result,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(target, "_canonical_bytes", original_raw)
+        object.__setattr__(target, "_result_sha256", original_digest)
+
+
+def test_batch_rejects_equal_raw_distinct_identity_input_replacement(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    issuance_inputs = tuple(_issuance_input(prediction) for prediction in fixture.predictions)
+    first = issuance_inputs[0]
+    original_candidate = first.candidate_result
+    clone = _clone_probability_result(original_candidate)
+    original_mapping_context = score_bridge_v02._validated_location_mapping_context
+
+    def replace_after_preflight(raw):
+        context = original_mapping_context(raw)
+        object.__setattr__(first, "candidate_result", clone)
+        return context
+
+    monkeypatch.setattr(
+        score_bridge_v02,
+        "_validated_location_mapping_context",
+        replace_after_preflight,
+    )
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="input field identity drifted"):
+            issue_sealed_paired_prediction_records_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                issuance_inputs,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(first, "candidate_result", original_candidate)
+
+
+def test_manifest_final_sweep_catches_late_arm_mutation(
+    one_event_fixture: _OneEventFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fixture = one_event_fixture
+    prediction = fixture.predictions[0]
+    target = prediction.candidate_result
+    replacement = fixture.predictions[1].candidate_result
+    original_raw = target._canonical_bytes
+    original_digest = target._result_sha256
+    original_getter = ProbabilityResult.canonical_json_bytes
+    comparator_calls = 0
+
+    def late_mutating_getter(result):
+        nonlocal comparator_calls
+        raw = original_getter(result)
+        if result is prediction.comparator_result:
+            comparator_calls += 1
+            if comparator_calls == 2:
+                _replace_probability_result_state(target, replacement)
+        return raw
+
+    monkeypatch.setattr(ProbabilityResult, "canonical_json_bytes", late_mutating_getter)
+    try:
+        with pytest.raises(FH1ScoreBridgeV02Error, match="drifted after official validation"):
+            build_score_bridge_manifest_v02(
+                fixture.landmark_validation,
+                fixture.score_design,
+                fixture.repeat_roster,
+                (fixture.endpoint,),
+                fixture.predictions,
+                prediction_execution_policy=fixture.prediction_execution_policy,
+                compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+                location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+            )
+    finally:
+        object.__setattr__(target, "_canonical_bytes", original_raw)
+        object.__setattr__(target, "_result_sha256", original_digest)
+
+
+def test_compute_and_mapping_contexts_reject_bytes_subclasses(
+    one_event_fixture: _OneEventFixture,
+) -> None:
+    fixture = one_event_fixture
+
+    class BytesSubclass(bytes):
+        pass
+
+    with pytest.raises(TypeError, match="exact bytes"):
+        issue_sealed_paired_prediction_records_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            tuple(_issuance_input(prediction) for prediction in fixture.predictions),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=BytesSubclass(COMPUTE_ENVIRONMENT_RAW),
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+    with pytest.raises(TypeError, match="exact bytes"):
+        issue_sealed_paired_prediction_records_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            tuple(_issuance_input(prediction) for prediction in fixture.predictions),
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=BytesSubclass(fixture.mapping_raw),
+        )
+    with pytest.raises(TypeError, match="exact bytes"):
+        build_score_bridge_manifest_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            (
+                replace(
+                    fixture.endpoint,
+                    compute_environment_record_raw=BytesSubclass(COMPUTE_ENVIRONMENT_RAW),
+                ),
+            ),
+            fixture.predictions,
+            prediction_execution_policy=fixture.prediction_execution_policy,
+            compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
+            location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,
+        )
+    with pytest.raises(TypeError, match="exact bytes"):
+        build_score_bridge_manifest_v02(
+            fixture.landmark_validation,
+            fixture.score_design,
+            fixture.repeat_roster,
+            (
+                replace(
+                    fixture.endpoint,
+                    location_to_graph_origin_mapping_record_raw=BytesSubclass(fixture.mapping_raw),
+                ),
+            ),
+            fixture.predictions,
             prediction_execution_policy=fixture.prediction_execution_policy,
             compute_environment_record_raw=COMPUTE_ENVIRONMENT_RAW,
             location_to_graph_origin_mapping_record_raw=fixture.mapping_raw,

@@ -267,6 +267,41 @@ def _compute_environment_binding(raw: bytes) -> dict[str, Any]:
     }
 
 
+@dataclass(frozen=True, slots=True)
+class _ValidatedComputeEnvironmentContext:
+    """One-call-stack binding; never exposed or reused across public calls."""
+
+    raw: bytes
+    binding: dict[str, Any]
+
+
+def _validated_compute_environment_context(
+    raw: bytes,
+) -> _ValidatedComputeEnvironmentContext:
+    return _ValidatedComputeEnvironmentContext(
+        raw=raw,
+        binding=_compute_environment_binding(raw),
+    )
+
+
+def _compute_environment_binding_from_context(
+    raw: bytes,
+    context: _ValidatedComputeEnvironmentContext,
+) -> dict[str, Any]:
+    _raw_bytes(
+        raw,
+        name="compute-environment record",
+        maximum=MAX_COMPUTE_ENVIRONMENT_RECORD_BYTES,
+    )
+    if (
+        type(context) is not _ValidatedComputeEnvironmentContext
+        or type(context.raw) is not bytes
+        or context.raw != raw
+    ):
+        raise FH1ScoreBridgeV02Error("compute-environment validated context drifted")
+    return context.binding
+
+
 def _checked_compute_environment_binding(value: object) -> tuple[dict[str, Any], bytes]:
     payload = _exact_keys(
         value,
@@ -594,6 +629,11 @@ def _validated_location_mapping_record(
     payload_memo: _PublicPayloadMemo | None = None,
     binding_cache: dict[tuple[int, int, int], tuple[object, ...]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], str]:
+    _raw_bytes(
+        raw,
+        name="location-to-graph-origin mapping bundle",
+        maximum=MAX_LOCATION_MAPPING_RECORD_BYTES,
+    )
     cache_key = (id(validated_landmark), id(graph), id(origin))
     if binding_cache is not None:
         cached = binding_cache.get(cache_key)
@@ -611,7 +651,11 @@ def _validated_location_mapping_record(
     context = (
         _validated_location_mapping_context(raw) if mapping_context is None else mapping_context
     )
-    if type(context) is not _ValidatedLocationMappingContext or context.raw != raw:
+    if (
+        type(context) is not _ValidatedLocationMappingContext
+        or type(context.raw) is not bytes
+        or context.raw != raw
+    ):
         raise FH1ScoreBridgeV02Error("location-mapping validated context drifted")
     receipt = context.receipts_by_event.get(record["event_id"])
     if receipt is None:
@@ -714,10 +758,19 @@ def _location_mapping_binding(
     *,
     mapping_context: _ValidatedLocationMappingContext | None = None,
 ) -> dict[str, Any]:
+    _raw_bytes(
+        raw,
+        name="location-to-graph-origin mapping bundle",
+        maximum=MAX_LOCATION_MAPPING_RECORD_BYTES,
+    )
     context = (
         _validated_location_mapping_context(raw) if mapping_context is None else mapping_context
     )
-    if type(context) is not _ValidatedLocationMappingContext or context.raw != raw:
+    if (
+        type(context) is not _ValidatedLocationMappingContext
+        or type(context.raw) is not bytes
+        or context.raw != raw
+    ):
         raise FH1ScoreBridgeV02Error("location-mapping validated context drifted")
     return {
         "record": context.payload,
@@ -729,7 +782,11 @@ def _location_mapping_binding(
     }
 
 
-def _checked_location_mapping_binding(value: object) -> tuple[dict[str, Any], bytes]:
+def _checked_location_mapping_binding(
+    value: object,
+    *,
+    mapping_context: _ValidatedLocationMappingContext | None = None,
+) -> tuple[dict[str, Any], bytes]:
     binding = _exact_keys(
         value,
         set(_LOCATION_MAPPING_BINDING_KEYS),
@@ -743,7 +800,17 @@ def _checked_location_mapping_binding(value: object) -> tuple[dict[str, Any], by
     if type(binding["record"]) is not dict:
         raise TypeError("location-mapping record must be an object")
     raw = _canonical_bytes(binding["record"])
-    payload, digest = _validated_location_mapping_bundle(raw)
+    if mapping_context is None:
+        payload, digest = _validated_location_mapping_bundle(raw)
+    else:
+        if (
+            type(mapping_context) is not _ValidatedLocationMappingContext
+            or type(mapping_context.raw) is not bytes
+            or mapping_context.raw != raw
+        ):
+            raise FH1ScoreBridgeV02Error("location-mapping validated context drifted")
+        payload = mapping_context.payload
+        digest = mapping_context.bundle_sha256
     if binding["record_sha256"] != digest:
         raise FH1ScoreBridgeV02Error("location-mapping record digest drifted")
     if binding["registry_sha256"] != payload["registry_sha256"]:
@@ -783,7 +850,51 @@ class _PublicPayloadMemo:
     __slots__ = ("_rows",)
 
     def __init__(self) -> None:
-        self._rows: dict[int, tuple[object, dict[str, Any], bytes]] = {}
+        self._rows: dict[int, tuple[object, dict[str, Any], bytes, object]] = {}
+
+    @staticmethod
+    def _state_without_callback(
+        artifact: object,
+        *,
+        digest_slot: str | None,
+        name: str,
+    ) -> tuple[object, object, object | None]:
+        try:
+            raw = object.__getattribute__(artifact, "_canonical_bytes")
+            provenance = object.__getattribute__(artifact, "_provenance")
+            digest = None if digest_slot is None else object.__getattribute__(artifact, digest_slot)
+        except AttributeError as exc:
+            raise FH1ScoreBridgeV02Error(
+                f"{name} state disappeared after official validation"
+            ) from exc
+        return raw, provenance, digest
+
+    def _unchanged_without_callback(
+        self,
+        artifact: object,
+        *,
+        exact_type: type,
+        digest_slot: str,
+        name: str,
+    ) -> tuple[dict[str, Any], bytes]:
+        cached = self._rows.get(id(artifact))
+        if cached is None or cached[0] is not artifact:
+            raise FH1ScoreBridgeV02Error(f"{name} lacks its call-local validated snapshot")
+        raw, provenance, digest = self._state_without_callback(
+            artifact,
+            digest_slot=digest_slot,
+            name=name,
+        )
+        if (
+            type(artifact) is not exact_type
+            or type(raw) is not bytes
+            or type(digest) is not str
+            or raw != cached[2]
+            or provenance is not cached[3]
+            or digest != _sha256(raw)
+        ):
+            raise FH1ScoreBridgeV02Error(f"{name} drifted after official validation")
+        return cached[1], raw
 
     def get(
         self,
@@ -792,17 +903,58 @@ class _PublicPayloadMemo:
         exact_type: type,
         name: str,
     ) -> tuple[dict[str, Any], bytes]:
+        if type(artifact) is not exact_type:
+            raise TypeError(f"{name} must have exact type {exact_type.__name__}")
         cached = self._rows.get(id(artifact))
         if cached is not None:
             if cached[0] is not artifact:
                 raise FH1ScoreBridgeV02Error("public-payload identity memo collision")
-            return cached[1], cached[2]
+            payload, raw = _public_payload(
+                artifact,
+                exact_type=exact_type,
+                name=name,
+            )
+            current_raw, current_provenance, current_digest = self._state_without_callback(
+                artifact,
+                digest_slot=("_result_sha256" if exact_type is ProbabilityResult else None),
+                name=name,
+            )
+            if (
+                payload != cached[1]
+                or raw != cached[2]
+                or current_raw != cached[2]
+                or current_provenance is not cached[3]
+                or (
+                    exact_type is ProbabilityResult
+                    and (type(current_digest) is not str or current_digest != _sha256(cached[2]))
+                )
+            ):
+                raise FH1ScoreBridgeV02Error("public-payload attachment drifted within call")
+            return payload, raw
+        raw_before = getattr(artifact, "_canonical_bytes", None)
+        provenance_before = getattr(artifact, "_provenance", None)
         payload, raw = _public_payload(
             artifact,
             exact_type=exact_type,
             name=name,
         )
-        self._rows[id(artifact)] = (artifact, payload, raw)
+        current_raw, current_provenance, current_digest = self._state_without_callback(
+            artifact,
+            digest_slot=("_result_sha256" if exact_type is ProbabilityResult else None),
+            name=name,
+        )
+        if (
+            type(raw_before) is not bytes
+            or raw != raw_before
+            or current_raw != raw_before
+            or current_provenance is not provenance_before
+            or (
+                exact_type is ProbabilityResult
+                and (type(current_digest) is not str or current_digest != _sha256(raw_before))
+            )
+        ):
+            raise FH1ScoreBridgeV02Error("public-payload attachment drifted during validation")
+        self._rows[id(artifact)] = (artifact, payload, raw, provenance_before)
         return payload, raw
 
 
@@ -1273,6 +1425,8 @@ def _checked_embedded_probability_result(
 
 def _validated_sealed_paired_prediction_record_v02(
     record: SealedPairedPredictionRecordV02,
+    *,
+    payload_memo: _PublicPayloadMemo | None = None,
 ) -> dict[str, Any]:
     payload = _strict_payload(
         record,
@@ -1383,7 +1537,8 @@ def _validated_sealed_paired_prediction_record_v02(
         ("comparator", "_comparator_result"),
     ):
         attached = getattr(record, attachment_name, None)
-        attached_payload, attached_raw = _public_payload(
+        memo = _PublicPayloadMemo() if payload_memo is None else payload_memo
+        attached_payload, attached_raw = memo.get(
             attached,
             exact_type=ProbabilityResult,
             name=f"sealed {arm_name} probability attachment",
@@ -1449,6 +1604,61 @@ class PairedPredictionIssuanceInputV02:
     parameters: SpillbackEndpointParameters
     candidate_result: ProbabilityResult
     comparator_result: ProbabilityResult
+
+
+@dataclass(frozen=True, slots=True)
+class _ExactInputIdentitySnapshot:
+    value: object
+    exact_type: type
+    fields: tuple[tuple[str, object], ...]
+
+
+def _capture_exact_input_identity(
+    value: object,
+    *,
+    exact_type: type,
+    field_names: tuple[str, ...],
+) -> _ExactInputIdentitySnapshot:
+    if type(value) is not exact_type:
+        raise TypeError(f"input must have exact {exact_type.__name__} type")
+    return _ExactInputIdentitySnapshot(
+        value=value,
+        exact_type=exact_type,
+        fields=tuple((name, object.__getattribute__(value, name)) for name in field_names),
+    )
+
+
+def _sweep_exact_input_identity(snapshot: _ExactInputIdentitySnapshot) -> None:
+    if type(snapshot.value) is not snapshot.exact_type:
+        raise FH1ScoreBridgeV02Error("input type drifted within factory call")
+    for name, expected in snapshot.fields:
+        try:
+            observed = object.__getattribute__(snapshot.value, name)
+        except AttributeError as exc:
+            raise FH1ScoreBridgeV02Error(f"input field disappeared within call: {name}") from exc
+        if observed is not expected:
+            raise FH1ScoreBridgeV02Error(f"input field identity drifted within call: {name}")
+
+
+_ISSUANCE_INPUT_FIELDS: Final = (
+    "landmark_input",
+    "repeat_id",
+    "forecast_origin_at",
+    "prediction_executed_at",
+    "caller_declared_sealed_at",
+    "execution_mode",
+    "graph",
+    "origin",
+    "registry",
+    "parameters",
+    "candidate_result",
+    "comparator_result",
+)
+_PREDICTION_VALIDATION_INPUT_FIELDS: Final = (
+    *_ISSUANCE_INPUT_FIELDS,
+    "compute_environment_record_raw",
+    "sealed_record",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -1827,6 +2037,7 @@ def _endpoint_row(
     master_item: _ValidatedLandmarkRecord,
     city_id: str,
     compute_environment_record_raw: bytes,
+    compute_environment_context: _ValidatedComputeEnvironmentContext,
     mapping_context: _ValidatedLocationMappingContext,
     payload_memo: _PublicPayloadMemo,
     mapping_binding_cache: dict[tuple[int, int, int], tuple[object, ...]],
@@ -1847,7 +2058,10 @@ def _endpoint_row(
         raise FH1ScoreBridgeV02Error(
             "all endpoints must bind the artifact's single compute environment"
         )
-    compute_binding = _compute_environment_binding(value.compute_environment_record_raw)
+    compute_binding = _compute_environment_binding_from_context(
+        value.compute_environment_record_raw,
+        compute_environment_context,
+    )
     validate_spillback_assessment(
         value.assessment,
         graph=value.graph,
@@ -1911,10 +2125,12 @@ def _probability_parts(
     result: ProbabilityResult,
     *,
     name: str,
+    payload_memo: _PublicPayloadMemo | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     if type(result) is not ProbabilityResult:
         raise TypeError(f"{name} must have exact ProbabilityResult type")
-    payload, raw = _public_payload(result, exact_type=ProbabilityResult, name=name)
+    memo = _PublicPayloadMemo() if payload_memo is None else payload_memo
+    payload, raw = memo.get(result, exact_type=ProbabilityResult, name=name)
     probability_hex = payload["probability_binary64_hex"]
     if probability_hex is not None:
         _checked_hex(probability_hex, name=name)
@@ -1952,6 +2168,7 @@ def _expected_sealed_prediction_payload(
     candidate_result: ProbabilityResult,
     comparator_result: ProbabilityResult,
     compute_environment_record_raw: bytes,
+    compute_environment_context: _ValidatedComputeEnvironmentContext,
     location_mapping_record_raw: bytes,
     mapping_context: _ValidatedLocationMappingContext,
     payload_memo: _PublicPayloadMemo,
@@ -1985,7 +2202,10 @@ def _expected_sealed_prediction_payload(
         exact_type=SpillbackEndpointParameters,
         name="endpoint parameters",
     )
-    compute_binding = _compute_environment_binding(compute_environment_record_raw)
+    compute_binding = _compute_environment_binding_from_context(
+        compute_environment_record_raw,
+        compute_environment_context,
+    )
     registry_row, mapping_receipt, mapping_bundle_sha256 = _validated_location_mapping_record(
         location_mapping_record_raw,
         validated_landmark=master_item,
@@ -2015,10 +2235,12 @@ def _expected_sealed_prediction_payload(
     candidate, candidate_payload = _probability_parts(
         candidate_result,
         name="candidate probability result",
+        payload_memo=payload_memo,
     )
     comparator, comparator_payload = _probability_parts(
         comparator_result,
         name="comparator probability result",
+        payload_memo=payload_memo,
     )
     if candidate["receipt_sha256"] == comparator["receipt_sha256"]:
         raise FH1ScoreBridgeV02Error("candidate and comparator cannot share a result receipt")
@@ -2096,11 +2318,13 @@ def _expected_sealed_prediction_payload(
 def _prediction_row(
     value: PairedPredictionValidationInputV02,
     *,
+    input_fields: dict[str, object],
     master_item: _ValidatedLandmarkRecord,
     city_id: str,
     repeat_ids: tuple[str, ...],
     location_mapping_record_raw: bytes,
     compute_environment_record_raw: bytes,
+    compute_environment_context: _ValidatedComputeEnvironmentContext,
     execution_policy_binding: dict[str, Any],
     execution_policy_payload: dict[str, Any],
     execution_policy_sha256: str,
@@ -2110,35 +2334,59 @@ def _prediction_row(
     mapping_context: _ValidatedLocationMappingContext,
     payload_memo: _PublicPayloadMemo,
     mapping_binding_cache: dict[tuple[int, int, int], tuple[object, ...]],
-) -> dict[str, Any]:
+) -> tuple[
+    dict[str, Any],
+    dict[str, Any],
+    ProbabilityResult,
+    ProbabilityResult,
+    PredictionExecutionPolicyV02,
+]:
     if type(value) is not PairedPredictionValidationInputV02:
         raise TypeError("prediction input must have exact PairedPredictionValidationInputV02 type")
     landmark_input = master_item.validation_input
     eligibility = master_item.eligibility
-    if value.landmark_input is not landmark_input:
+    if input_fields["landmark_input"] is not landmark_input:
         raise FH1ScoreBridgeV02Error("prediction uses a bespoke landmark input outside the master")
-    if value.compute_environment_record_raw != compute_environment_record_raw:
+    if input_fields["compute_environment_record_raw"] != compute_environment_record_raw:
         raise FH1ScoreBridgeV02Error(
             "all prediction cells must bind the artifact's single compute environment"
         )
-    observed = _validated_sealed_paired_prediction_record_v02(value.sealed_record)
+    sealed_record = input_fields["sealed_record"]
+    if type(sealed_record) is not SealedPairedPredictionRecordV02:
+        raise TypeError(
+            "sealed paired prediction v0.2 must have exact type SealedPairedPredictionRecordV02"
+        )
+    attached_candidate = getattr(sealed_record, "_candidate_result", None)
+    attached_comparator = getattr(sealed_record, "_comparator_result", None)
+    attached_policy = getattr(sealed_record, "_prediction_execution_policy", None)
+    observed = _validated_sealed_paired_prediction_record_v02(
+        sealed_record,
+        payload_memo=payload_memo,
+    )
+    if (
+        getattr(sealed_record, "_candidate_result", None) is not attached_candidate
+        or getattr(sealed_record, "_comparator_result", None) is not attached_comparator
+        or getattr(sealed_record, "_prediction_execution_policy", None) is not attached_policy
+    ):
+        raise FH1ScoreBridgeV02Error("sealed prediction attachment changed during validation")
     expected, base = _expected_sealed_prediction_payload(
         master_item=master_item,
-        repeat_id=value.repeat_id,
-        forecast_origin_at=value.forecast_origin_at,
-        prediction_executed_at=value.prediction_executed_at,
-        caller_declared_sealed_at=value.caller_declared_sealed_at,
-        execution_mode=value.execution_mode,
+        repeat_id=input_fields["repeat_id"],
+        forecast_origin_at=input_fields["forecast_origin_at"],
+        prediction_executed_at=input_fields["prediction_executed_at"],
+        caller_declared_sealed_at=input_fields["caller_declared_sealed_at"],
+        execution_mode=input_fields["execution_mode"],
         execution_policy_binding=execution_policy_binding,
         execution_policy_payload=execution_policy_payload,
         execution_policy_sha256=execution_policy_sha256,
-        graph=value.graph,
-        origin=value.origin,
-        registry=value.registry,
-        parameters=value.parameters,
-        candidate_result=value.candidate_result,
-        comparator_result=value.comparator_result,
-        compute_environment_record_raw=value.compute_environment_record_raw,
+        graph=input_fields["graph"],
+        origin=input_fields["origin"],
+        registry=input_fields["registry"],
+        parameters=input_fields["parameters"],
+        candidate_result=input_fields["candidate_result"],
+        comparator_result=input_fields["comparator_result"],
+        compute_environment_record_raw=input_fields["compute_environment_record_raw"],
+        compute_environment_context=compute_environment_context,
         location_mapping_record_raw=location_mapping_record_raw,
         mapping_context=mapping_context,
         payload_memo=payload_memo,
@@ -2156,9 +2404,15 @@ def _prediction_row(
         **base,
         "city_id": city_id,
         "frozen_location_reference_id": eligibility["origin_frozen_location_reference_id"],
-        "sealed_prediction_record_sha256": value.sealed_record.record_sha256,
+        "sealed_prediction_record_sha256": _sha256(_canonical_bytes(observed)),
     }
-    return {**base, "prediction_cell_sha256": _sha256(_canonical_bytes(base))}
+    return (
+        {**base, "prediction_cell_sha256": _sha256(_canonical_bytes(base))},
+        expected,
+        attached_candidate,
+        attached_comparator,
+        attached_policy,
+    )
 
 
 def _seal_paired_prediction_payload(
@@ -2167,6 +2421,7 @@ def _seal_paired_prediction_payload(
     candidate_result: ProbabilityResult,
     comparator_result: ProbabilityResult,
     prediction_execution_policy: PredictionExecutionPolicyV02,
+    payload_memo: _PublicPayloadMemo | None = None,
 ) -> SealedPairedPredictionRecordV02:
     raw = _canonical_bytes(payload)
     record = object.__new__(SealedPairedPredictionRecordV02)
@@ -2176,8 +2431,85 @@ def _seal_paired_prediction_payload(
     object.__setattr__(record, "_prediction_execution_policy", prediction_execution_policy)
     object.__setattr__(record, "_provenance", _SEALED_PREDICTION_PROVENANCE)
     object.__setattr__(record, "_record_sha256", _sha256(raw))
-    _validated_sealed_paired_prediction_record_v02(record)
+    _validated_sealed_paired_prediction_record_v02(
+        record,
+        payload_memo=payload_memo,
+    )
     return record
+
+
+def _sealed_prediction_state_sweep_without_callbacks(
+    record: SealedPairedPredictionRecordV02,
+    *,
+    expected_payload: dict[str, Any],
+    candidate_result: ProbabilityResult,
+    comparator_result: ProbabilityResult,
+    prediction_execution_policy: PredictionExecutionPolicyV02,
+    payload_memo: _PublicPayloadMemo,
+) -> dict[str, Any]:
+    """Close prediction attachments without callbacks after their public validation.
+
+    This is deliberately not an atomic snapshot of the landmark/endpoint dependency DAG.
+    """
+
+    if type(record) is not SealedPairedPredictionRecordV02:
+        raise TypeError("sealed prediction sweep requires the exact record type")
+    try:
+        raw = object.__getattribute__(record, "_canonical_bytes")
+        digest = object.__getattribute__(record, "_record_sha256")
+        provenance = object.__getattribute__(record, "_provenance")
+        attached_candidate = object.__getattribute__(record, "_candidate_result")
+        attached_comparator = object.__getattribute__(record, "_comparator_result")
+        attached_policy = object.__getattribute__(record, "_prediction_execution_policy")
+    except AttributeError as exc:
+        raise FH1ScoreBridgeV02Error(
+            "sealed prediction state disappeared after official validation"
+        ) from exc
+    if (
+        type(raw) is not bytes
+        or type(digest) is not str
+        or provenance is not _SEALED_PREDICTION_PROVENANCE
+        or digest != _sha256(raw)
+    ):
+        raise FH1ScoreBridgeV02Error("sealed prediction drifted after official validation")
+    if (
+        attached_candidate is not candidate_result
+        or attached_comparator is not comparator_result
+        or attached_policy is not prediction_execution_policy
+    ):
+        raise FH1ScoreBridgeV02Error("sealed prediction attachment identity drifted")
+    candidate_payload, candidate_raw = payload_memo._unchanged_without_callback(
+        candidate_result,
+        exact_type=ProbabilityResult,
+        digest_slot="_result_sha256",
+        name="candidate probability result",
+    )
+    comparator_payload, comparator_raw = payload_memo._unchanged_without_callback(
+        comparator_result,
+        exact_type=ProbabilityResult,
+        digest_slot="_result_sha256",
+        name="comparator probability result",
+    )
+    attached_policy_binding, _, _ = _prediction_execution_policy_binding(
+        prediction_execution_policy
+    )
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise FH1ScoreBridgeV02Error("sealed prediction bytes drifted after validation") from exc
+    if type(payload) is not dict or _canonical_bytes(payload) != raw or payload != expected_payload:
+        raise FH1ScoreBridgeV02Error("sealed prediction payload drifted after validation")
+    if payload["prediction_execution_policy"] != attached_policy_binding:
+        raise FH1ScoreBridgeV02Error("sealed prediction policy drifted after validation")
+    for arm, attached_payload, attached_raw in (
+        ("candidate", candidate_payload, candidate_raw),
+        ("comparator", comparator_payload, comparator_raw),
+    ):
+        if payload[arm]["probability_result"] != attached_payload or payload[arm][
+            "probability_result_sha256"
+        ] != _sha256(attached_raw):
+            raise FH1ScoreBridgeV02Error("sealed prediction arm drifted after validation")
+    return payload
 
 
 def issue_sealed_paired_prediction_record_v02(
@@ -2216,6 +2548,9 @@ def issue_sealed_paired_prediction_record_v02(
     mapping_context = _validated_location_mapping_context(
         location_to_graph_origin_mapping_record_raw
     )
+    compute_environment_context = _validated_compute_environment_context(
+        compute_environment_record_raw
+    )
     payload_memo = _PublicPayloadMemo()
     mapping_binding_cache: dict[tuple[int, int, int], tuple[object, ...]] = {}
     master = _validated_master(landmark_validation)
@@ -2245,6 +2580,7 @@ def issue_sealed_paired_prediction_record_v02(
         candidate_result=candidate_result,
         comparator_result=comparator_result,
         compute_environment_record_raw=compute_environment_record_raw,
+        compute_environment_context=compute_environment_context,
         location_mapping_record_raw=location_to_graph_origin_mapping_record_raw,
         mapping_context=mapping_context,
         payload_memo=payload_memo,
@@ -2254,12 +2590,22 @@ def issue_sealed_paired_prediction_record_v02(
         roster_sha256=roster_sha256,
         repeat_ids=tuple(roster["repeat_ids"]),
     )
-    return _seal_paired_prediction_payload(
+    record = _seal_paired_prediction_payload(
         payload,
         candidate_result=candidate_result,
         comparator_result=comparator_result,
         prediction_execution_policy=prediction_execution_policy,
+        payload_memo=payload_memo,
     )
+    _sealed_prediction_state_sweep_without_callbacks(
+        record,
+        expected_payload=payload,
+        candidate_result=candidate_result,
+        comparator_result=comparator_result,
+        prediction_execution_policy=prediction_execution_policy,
+        payload_memo=payload_memo,
+    )
+    return record
 
 
 def issue_sealed_paired_prediction_records_v02(
@@ -2278,29 +2624,44 @@ def issue_sealed_paired_prediction_records_v02(
         raise TypeError("issuance_inputs must be an immutable tuple")
     if not issuance_inputs or len(issuance_inputs) > MAX_PREDICTION_CELLS:
         raise FH1ScoreBridgeV02Error("sealed-prediction issuance roster is empty or oversized")
+    input_snapshots = tuple(
+        _capture_exact_input_identity(
+            item,
+            exact_type=PairedPredictionIssuanceInputV02,
+            field_names=_ISSUANCE_INPUT_FIELDS,
+        )
+        for item in issuance_inputs
+    )
     policy_binding, policy_payload, policy_sha256 = _prediction_execution_policy_binding(
         prediction_execution_policy
     )
+    compute_environment_context = _validated_compute_environment_context(
+        compute_environment_record_raw
+    )
+    payload_memo = _PublicPayloadMemo()
     preflight_keys: list[tuple[int, str]] = []
     preflight_receipts: list[str] = []
-    for item in issuance_inputs:
-        if type(item) is not PairedPredictionIssuanceInputV02:
-            raise TypeError("issuance_inputs must contain exact issuance inputs")
+    for input_snapshot in input_snapshots:
+        _sweep_exact_input_identity(input_snapshot)
+        fields = dict(input_snapshot.fields)
         _validated_prediction_clocks(
-            information_cutoff_at=item.forecast_origin_at,
-            prediction_executed_at=item.prediction_executed_at,
-            caller_declared_sealed_at=item.caller_declared_sealed_at,
-            execution_mode=item.execution_mode,
+            information_cutoff_at=fields["forecast_origin_at"],
+            prediction_executed_at=fields["prediction_executed_at"],
+            caller_declared_sealed_at=fields["caller_declared_sealed_at"],
+            execution_mode=fields["execution_mode"],
             execution_policy_payload=policy_payload,
         )
         preflight_keys.append(
-            (id(item.landmark_input), _identifier(item.repeat_id, name="repeat id"))
+            (
+                id(fields["landmark_input"]),
+                _identifier(fields["repeat_id"], name="repeat id"),
+            )
         )
         for arm_name, result in (
-            ("candidate", item.candidate_result),
-            ("comparator", item.comparator_result),
+            ("candidate", fields["candidate_result"]),
+            ("comparator", fields["comparator_result"]),
         ):
-            result_payload, _ = _public_payload(
+            result_payload, _ = payload_memo.get(
                 result,
                 exact_type=ProbabilityResult,
                 name=f"batch {arm_name} probability result",
@@ -2310,11 +2671,9 @@ def issue_sealed_paired_prediction_records_v02(
         raise FH1ScoreBridgeV02Error("duplicate event-repeat key in sealed batch")
     if len(preflight_receipts) != len(set(preflight_receipts)):
         raise FH1ScoreBridgeV02Error("result receipt is reused within sealed batch")
-    _compute_environment_binding(compute_environment_record_raw)
     mapping_context = _validated_location_mapping_context(
         location_to_graph_origin_mapping_record_raw
     )
-    payload_memo = _PublicPayloadMemo()
     mapping_binding_cache: dict[tuple[int, int, int], tuple[object, ...]] = {}
     master = _validated_master(landmark_validation)
     design, roster, _, design_sha256, roster_sha256 = _validate_reused_design(
@@ -2326,28 +2685,32 @@ def issue_sealed_paired_prediction_records_v02(
     master_by_identity = {id(item.validation_input): item for item in master.records.values()}
     repeat_ids = tuple(roster["repeat_ids"])
     sealed: list[SealedPairedPredictionRecordV02] = []
+    sealed_payloads: list[dict[str, Any]] = []
     keys: list[tuple[str, str]] = []
-    for item in issuance_inputs:
-        validated = master_by_identity.get(id(item.landmark_input))
-        if validated is None or validated.validation_input is not item.landmark_input:
+    for input_snapshot in input_snapshots:
+        _sweep_exact_input_identity(input_snapshot)
+        fields = dict(input_snapshot.fields)
+        validated = master_by_identity.get(id(fields["landmark_input"]))
+        if validated is None or validated.validation_input is not fields["landmark_input"]:
             raise FH1ScoreBridgeV02Error("issuance landmark is outside the exact master")
         payload, _ = _expected_sealed_prediction_payload(
             master_item=validated,
-            repeat_id=item.repeat_id,
-            forecast_origin_at=item.forecast_origin_at,
-            prediction_executed_at=item.prediction_executed_at,
-            caller_declared_sealed_at=item.caller_declared_sealed_at,
-            execution_mode=item.execution_mode,
+            repeat_id=fields["repeat_id"],
+            forecast_origin_at=fields["forecast_origin_at"],
+            prediction_executed_at=fields["prediction_executed_at"],
+            caller_declared_sealed_at=fields["caller_declared_sealed_at"],
+            execution_mode=fields["execution_mode"],
             execution_policy_binding=policy_binding,
             execution_policy_payload=policy_payload,
             execution_policy_sha256=policy_sha256,
-            graph=item.graph,
-            origin=item.origin,
-            registry=item.registry,
-            parameters=item.parameters,
-            candidate_result=item.candidate_result,
-            comparator_result=item.comparator_result,
+            graph=fields["graph"],
+            origin=fields["origin"],
+            registry=fields["registry"],
+            parameters=fields["parameters"],
+            candidate_result=fields["candidate_result"],
+            comparator_result=fields["comparator_result"],
             compute_environment_record_raw=compute_environment_record_raw,
+            compute_environment_context=compute_environment_context,
             location_mapping_record_raw=(location_to_graph_origin_mapping_record_raw),
             mapping_context=mapping_context,
             payload_memo=payload_memo,
@@ -2358,16 +2721,47 @@ def issue_sealed_paired_prediction_records_v02(
             repeat_ids=repeat_ids,
         )
         keys.append((payload["event_id"], payload["repeat_id"]))
+        sealed_payloads.append(payload)
         sealed.append(
             _seal_paired_prediction_payload(
                 payload,
-                candidate_result=item.candidate_result,
-                comparator_result=item.comparator_result,
+                candidate_result=fields["candidate_result"],
+                comparator_result=fields["comparator_result"],
                 prediction_execution_policy=prediction_execution_policy,
+                payload_memo=payload_memo,
             )
         )
     if len(keys) != len(set(keys)):
         raise FH1ScoreBridgeV02Error("duplicate event-repeat key after sealed replay")
+    final_payloads: list[dict[str, Any]] = []
+    for record, payload, input_snapshot in zip(
+        sealed,
+        sealed_payloads,
+        input_snapshots,
+        strict=True,
+    ):
+        _sweep_exact_input_identity(input_snapshot)
+        fields = dict(input_snapshot.fields)
+        final_payloads.append(
+            _sealed_prediction_state_sweep_without_callbacks(
+                record,
+                expected_payload=payload,
+                candidate_result=fields["candidate_result"],
+                comparator_result=fields["comparator_result"],
+                prediction_execution_policy=prediction_execution_policy,
+                payload_memo=payload_memo,
+            )
+        )
+    final_keys = [(payload["event_id"], payload["repeat_id"]) for payload in final_payloads]
+    final_receipts = [
+        payload[arm]["probability_result"]["receipt_sha256"]
+        for payload in final_payloads
+        for arm in ("candidate", "comparator")
+    ]
+    if final_keys != keys or len(final_keys) != len(set(final_keys)):
+        raise FH1ScoreBridgeV02Error("final sealed event-repeat roster drifted")
+    if len(final_receipts) != len(set(final_receipts)):
+        raise FH1ScoreBridgeV02Error("final sealed result receipt is reused")
     return tuple(sealed)
 
 
@@ -2515,7 +2909,10 @@ _MANIFEST_KEYS: Final = {
 
 
 def _validated_score_bridge_manifest_v02(
-    manifest: FH1ScoreBridgeManifestV02, *, replay_dependencies: bool = True
+    manifest: FH1ScoreBridgeManifestV02,
+    *,
+    replay_dependencies: bool = True,
+    mapping_context: _ValidatedLocationMappingContext | None = None,
 ) -> dict[str, Any]:
     payload = _strict_payload(
         manifest,
@@ -2534,7 +2931,10 @@ def _validated_score_bridge_manifest_v02(
     compute_binding, compute_raw = _checked_compute_environment_binding(
         payload["compute_environment"]
     )
-    mapping_binding, mapping_raw = _checked_location_mapping_binding(payload["location_mapping"])
+    mapping_binding, mapping_raw = _checked_location_mapping_binding(
+        payload["location_mapping"],
+        mapping_context=mapping_context,
+    )
     execution_policy_binding, execution_policy_payload, execution_policy_sha256 = (
         _checked_prediction_execution_policy_binding(payload["prediction_execution_policy"])
     )
@@ -2696,11 +3096,30 @@ def build_score_bridge_manifest_v02(
 ) -> FH1ScoreBridgeManifestV02:
     """Build complete v0.2 accounting without coercing or deleting ``UNKNOWN``."""
 
+    if type(endpoint_inputs) is not tuple or type(prediction_inputs) is not tuple:
+        raise TypeError("endpoint and prediction inputs must be immutable tuples")
+    if len(endpoint_inputs) > MAX_LANDMARK_EVENTS or len(prediction_inputs) > MAX_PREDICTION_CELLS:
+        raise FH1ScoreBridgeV02Error("endpoint or prediction roster exceeds the cap")
+    if any(type(value) is not EndpointValidationInputV02 for value in endpoint_inputs):
+        raise TypeError("endpoint inputs must contain exact v0.2 endpoint inputs")
+    if any(type(value) is not PairedPredictionValidationInputV02 for value in prediction_inputs):
+        raise TypeError("prediction inputs must contain exact paired prediction inputs")
+    prediction_input_snapshots = tuple(
+        _capture_exact_input_identity(
+            value,
+            exact_type=PairedPredictionValidationInputV02,
+            field_names=_PREDICTION_VALIDATION_INPUT_FIELDS,
+        )
+        for value in prediction_inputs
+    )
     execution_policy_binding, execution_policy_payload, execution_policy_sha256 = (
         _prediction_execution_policy_binding(prediction_execution_policy)
     )
     master = _validated_master(landmark_validation)
-    compute_binding = _compute_environment_binding(compute_environment_record_raw)
+    compute_environment_context = _validated_compute_environment_context(
+        compute_environment_record_raw
+    )
+    compute_binding = compute_environment_context.binding
     mapping_context = _validated_location_mapping_context(
         location_to_graph_origin_mapping_record_raw
     )
@@ -2716,10 +3135,6 @@ def build_score_bridge_manifest_v02(
         score_design=score_design,
         repeat_roster=repeat_roster,
     )
-    if type(endpoint_inputs) is not tuple or type(prediction_inputs) is not tuple:
-        raise TypeError("endpoint and prediction inputs must be immutable tuples")
-    if len(endpoint_inputs) > MAX_LANDMARK_EVENTS or len(prediction_inputs) > MAX_PREDICTION_CELLS:
-        raise FH1ScoreBridgeV02Error("endpoint or prediction roster exceeds the cap")
     landmark_rows = sorted(
         (_landmark_row(validated) for validated in master.records.values()),
         key=lambda row: row["event_id"],
@@ -2727,8 +3142,6 @@ def build_score_bridge_manifest_v02(
     master_by_input_identity = {id(item.validation_input): item for item in master.records.values()}
     endpoint_rows: list[dict[str, Any]] = []
     for value in endpoint_inputs:
-        if type(value) is not EndpointValidationInputV02:
-            raise TypeError("endpoint inputs must contain exact v0.2 endpoint inputs")
         if (
             value.location_to_graph_origin_mapping_record_raw
             != location_to_graph_origin_mapping_record_raw
@@ -2749,6 +3162,7 @@ def build_score_bridge_manifest_v02(
                 master_item=master_item,
                 city_id=city_id,
                 compute_environment_record_raw=compute_environment_record_raw,
+                compute_environment_context=compute_environment_context,
                 mapping_context=mapping_context,
                 payload_memo=payload_memo,
                 mapping_binding_cache=mapping_binding_cache,
@@ -2756,35 +3170,57 @@ def build_score_bridge_manifest_v02(
         )
     endpoint_rows.sort(key=lambda row: row["event_id"])
     prediction_rows: list[dict[str, Any]] = []
+    prediction_sealed_payloads: list[dict[str, Any]] = []
+    prediction_sealed_attachments: list[
+        tuple[ProbabilityResult, ProbabilityResult, PredictionExecutionPolicyV02]
+    ] = []
     repeat_ids = tuple(roster["repeat_ids"])
-    for value in prediction_inputs:
-        if type(value) is not PairedPredictionValidationInputV02:
-            raise TypeError("prediction inputs must contain exact paired prediction inputs")
-        master_item = master_by_input_identity.get(id(value.landmark_input))
-        if master_item is None or master_item.validation_input is not value.landmark_input:
+    for value, input_snapshot in zip(
+        prediction_inputs,
+        prediction_input_snapshots,
+        strict=True,
+    ):
+        _sweep_exact_input_identity(input_snapshot)
+        input_fields = dict(input_snapshot.fields)
+        master_item = master_by_input_identity.get(id(input_fields["landmark_input"]))
+        if (
+            master_item is None
+            or master_item.validation_input is not input_fields["landmark_input"]
+        ):
             raise FH1ScoreBridgeV02Error("prediction event is outside the landmark master")
         cluster_id = master_item.record["parent_event_cluster_id"]
         city_id = city_by_cluster.get(cluster_id)
         if city_id is None:
             raise FH1ScoreBridgeV02Error("prediction parent cluster has no exact city mapping")
-        prediction_rows.append(
-            _prediction_row(
-                value,
-                master_item=master_item,
-                city_id=city_id,
-                repeat_ids=repeat_ids,
-                location_mapping_record_raw=(location_to_graph_origin_mapping_record_raw),
-                compute_environment_record_raw=compute_environment_record_raw,
-                execution_policy_binding=execution_policy_binding,
-                execution_policy_payload=execution_policy_payload,
-                execution_policy_sha256=execution_policy_sha256,
-                design=design,
-                design_sha256=design_sha256,
-                roster_sha256=roster_sha256,
-                mapping_context=mapping_context,
-                payload_memo=payload_memo,
-                mapping_binding_cache=mapping_binding_cache,
-            )
+        (
+            prediction_row,
+            sealed_payload,
+            attached_candidate,
+            attached_comparator,
+            attached_policy,
+        ) = _prediction_row(
+            value,
+            input_fields=input_fields,
+            master_item=master_item,
+            city_id=city_id,
+            repeat_ids=repeat_ids,
+            location_mapping_record_raw=(location_to_graph_origin_mapping_record_raw),
+            compute_environment_record_raw=compute_environment_record_raw,
+            compute_environment_context=compute_environment_context,
+            execution_policy_binding=execution_policy_binding,
+            execution_policy_payload=execution_policy_payload,
+            execution_policy_sha256=execution_policy_sha256,
+            design=design,
+            design_sha256=design_sha256,
+            roster_sha256=roster_sha256,
+            mapping_context=mapping_context,
+            payload_memo=payload_memo,
+            mapping_binding_cache=mapping_binding_cache,
+        )
+        prediction_rows.append(prediction_row)
+        prediction_sealed_payloads.append(sealed_payload)
+        prediction_sealed_attachments.append(
+            (attached_candidate, attached_comparator, attached_policy)
         )
     prediction_rows.sort(key=lambda row: (row["event_id"], row["repeat_id"]))
 
@@ -2903,7 +3339,51 @@ def build_score_bridge_manifest_v02(
     object.__setattr__(manifest, "_provenance", _MANIFEST_PROVENANCE)
     object.__setattr__(manifest, "_repeat_roster", repeat_roster)
     object.__setattr__(manifest, "_score_design", score_design)
-    _validated_score_bridge_manifest_v02(manifest, replay_dependencies=False)
+    _validated_score_bridge_manifest_v02(
+        manifest,
+        replay_dependencies=False,
+        mapping_context=mapping_context,
+    )
+    for expected_payload, attachments, input_snapshot in zip(
+        prediction_sealed_payloads,
+        prediction_sealed_attachments,
+        prediction_input_snapshots,
+        strict=True,
+    ):
+        _sweep_exact_input_identity(input_snapshot)
+        input_fields = dict(input_snapshot.fields)
+        input_candidate = input_fields["candidate_result"]
+        input_comparator = input_fields["comparator_result"]
+        payload_memo._unchanged_without_callback(
+            input_candidate,
+            exact_type=ProbabilityResult,
+            digest_slot="_result_sha256",
+            name="prediction-input candidate probability result",
+        )
+        payload_memo._unchanged_without_callback(
+            input_comparator,
+            exact_type=ProbabilityResult,
+            digest_slot="_result_sha256",
+            name="prediction-input comparator probability result",
+        )
+        _sealed_prediction_state_sweep_without_callbacks(
+            input_fields["sealed_record"],
+            expected_payload=expected_payload,
+            candidate_result=attachments[0],
+            comparator_result=attachments[1],
+            prediction_execution_policy=attachments[2],
+            payload_memo=payload_memo,
+        )
+    final_policy_binding, _, final_policy_sha256 = _prediction_execution_policy_binding(
+        prediction_execution_policy
+    )
+    if (
+        final_policy_binding != execution_policy_binding
+        or final_policy_sha256 != execution_policy_sha256
+    ):
+        raise FH1ScoreBridgeV02Error(
+            "manifest prediction-execution policy drifted within factory call"
+        )
     return manifest
 
 
