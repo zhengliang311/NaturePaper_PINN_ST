@@ -128,9 +128,10 @@ scientific sample admission.
 
 Frozen receipt v0.1 cannot represent a retained successful response followed by a
 non-success terminal exchange when no complete page or parsed row yet exists. The
-detailed manifest preserves that history, but bridge validation fails explicitly;
-page or row counts are never fabricated. A reviewed receipt successor is required
-before such a history can be appended to a valid ledger.
+detailed manifest preserves that history, but its v0.1 bridge validation fails
+explicitly; page or row counts are never fabricated. A standalone manifest-derived
+receipt v0.2 now represents that history, but no v0.2 JSONL ledger, append path, or
+versioned segment migration yet exists.
 
 This generic structure does not prove raw-to-parser transformation, actual source
 provenance, source-specific cursor or Link semantics, pagination exhaustion, schema
@@ -138,6 +139,29 @@ truth, row identity, duplicate handling, cadence coverage, or complete event
 enumeration. It is not wired into the append collector and has captured no real
 traffic-event data. The corresponding internal audit is
 `docs/audits/fh1_transport_page_manifest_structural_pilot_2026-09-01.md`.
+
+### 2.4 Manifest-derived receipt v0.2 status (2026-09-01)
+
+The repository now contains
+`src/cascade_pinn/evaluation/fh1_discovery_poll_receipt_v02.py`, a standalone
+canonical receipt derived from the generic transport/page manifest and both retained
+byte bundles. It leaves the eight acquisition states unchanged but separates the
+terminal exchange outcome, terminal HTTP status, and whether a prior HTTP 2xx exchange
+was observed. The prior-history flag excludes the terminal exchange.
+
+This separation permits an earlier partial 2xx response followed by an HTTP error,
+timeout, cancellation, or transport failure to remain a zero-complete-page,
+zero-schema-parsed-row `TRUNCATED` attempt. It cannot be relabelled as a zero-progress
+outage, denial, or rejection, and the builder cannot accept caller-supplied page, row,
+history, terminal, or status summaries. Frozen v0.1 receipts and their validator remain
+unchanged and still reject this unrepresentable history.
+
+The v0.2 implementation currently provides only a canonical receipt, loader,
+raw-response binding, and transport bridge. It does not provide a JSONL ledger, ledger
+manifest, append publication, segment migration, cadence reconciliation, or source-
+specific replay. No v0.2 receipt has been produced from a real traffic-data response.
+The corresponding internal audit is
+`docs/audits/fh1_discovery_poll_receipt_v02_structural_pilot_2026-09-01.md`.
 
 ## 3. Event revisions and time semantics
 

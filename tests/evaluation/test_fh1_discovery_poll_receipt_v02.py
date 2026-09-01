@@ -399,6 +399,11 @@ def test_all_eight_transport_statuses_build_exact_v02_receipts(
     [
         (receipt_v02.TerminalExchangeOutcome.HTTP_RESPONSE, 500),
         (receipt_v02.TerminalExchangeOutcome.HTTP_RESPONSE, 401),
+        (receipt_v02.TerminalExchangeOutcome.HTTP_RESPONSE, 403),
+        (receipt_v02.TerminalExchangeOutcome.HTTP_RESPONSE, 400),
+        (receipt_v02.TerminalExchangeOutcome.HTTP_RESPONSE, 404),
+        (receipt_v02.TerminalExchangeOutcome.HTTP_RESPONSE, 422),
+        (receipt_v02.TerminalExchangeOutcome.HTTP_RESPONSE, 429),
         (receipt_v02.TerminalExchangeOutcome.TIMEOUT, None),
         (receipt_v02.TerminalExchangeOutcome.CANCELLED, None),
         (receipt_v02.TerminalExchangeOutcome.TRANSPORT_FAILURE, None),
