@@ -92,6 +92,13 @@ forms. A later bounded implementation at commit `73d53ef` now also constructs an
 replays `FH1-CADENCE-PLAN-MANIFEST-v0.1`,
 `FH1-CADENCE-PLANNED-SLOT-v0.1`, and `FH1-REQUESTED-WINDOW-v0.1`, and validates the
 local structural bridge between a factory-issued plan and either corpus-cut form.
+Commit `530b581` additionally exposes a strict public loader for one complete
+canonical `FH1-REQUESTED-WINDOW-v0.1` file and a metadata-only bridge from a
+factory-issued v0.2 receipt to a factory-issued transport manifest. The latter
+replays the complete transport-manifest-file digest and every shared receipt/
+transport metadata field without accepting raw-response or parser-input bytes.
+These are prerequisites for artifact indexing, not an artifact-index codec or a
+complete plan/slot/receipt reconciliation.
 These codecs still do not complete the cadence-reconciliation tuple. Unsupported or
 incomplete tuples are rejected without emitting a reconciliation manifest, and
 implementation readiness remains blocked. Receipt and segment versions are never
@@ -116,18 +123,22 @@ by itself still accepts `plan_id` and the plan-manifest digest as declarations. 
 separate cadence-plan module now receives exact canonical plan bytes and requires the
 complete plan-manifest file digest, plan ID, all six plan/corpus identity fields, and
 the exact receipt, segment, cut, segment-index, and transport schema tuple to agree.
-It does not replay actual requested-window or transport artifacts. External-anchor
-validation and slot reconciliation remain unimplemented. Until every bridge of the
-tuple is implemented and audited, reconciliation construction fails closed.
+That plan-to-cut bridge does not replay actual requested-window or transport
+artifacts. The later public requested-window loader and receipt/transport metadata
+bridge remain standalone: neither yet maps the complete supplied artifact corpus to
+every planned slot and receipt. External-anchor validation and slot reconciliation
+remain unimplemented. Until every bridge of the tuple is implemented and audited,
+reconciliation construction fails closed.
 
 The implemented v0.1 receipt/segment pair has a known representational limit: it
 cannot encode a history with an earlier HTTP 2xx exchange followed by a terminal
 failed exchange. It is retained only as historical compatibility infrastructure and
 cannot qualify the proposed 511NY prospective pilot. That pilot remains blocked on a
-requested-window and transport replay, external-anchor validation, complete slot
-reconciliation, safe collection, registered semantic-schema validation, and
-source-specific replay; its homogeneous v0.2 segment chain, bounded local
-corpus-cut/index codec, cadence-plan codec, and local plan-to-cut bridge are now
+complete plan/slot/receipt-to-window and transport-byte mapping, external-anchor
+validation, complete slot reconciliation, safe collection, registered semantic-
+schema validation, and source-specific replay; its homogeneous v0.2 segment chain,
+bounded local corpus-cut/index codec, cadence-plan codec, local plan-to-cut bridge,
+strict requested-window loader, and metadata-only receipt/transport bridge are now
 implemented.
 
 The cadence contract additionally requires a canonical receipt-corpus-cut manifest
@@ -415,6 +426,32 @@ upstream source obeyed the window. For an active-snapshot source such as the pro
 511NY event feed, the locally associated observation interval must not be described as
 a historical filter executed by the source.
 
+The repository now has two bounded prerequisites for implementing this mapping. The
+public requested-window v0.1 loader preserves and revalidates one exact canonical
+complete file and exposes its complete-file SHA-256; it does not establish plan or
+slot membership, source-specific request semantics, transmission, or execution. The
+v0.2 metadata-only receipt/transport bridge replays factory provenance, canonical
+bytes, the receipt's complete transport-manifest-file digest, and every shared
+receipt/transport metadata field. It intentionally accepts no raw-response or
+parser-input bundle. Equality of the declared raw-response digest and byte count
+does not supply its preimage, and the canonical parser-input declaration inside the
+transport manifest does not supply that preimage. The bridge therefore does not
+prove source authenticity, source-specific transformation correctness, or schema
+truth. The existing full bridge additionally requires both exact byte bundles, but
+still does not establish source authenticity or semantic truth.
+
+For every indexed transport manifest, the future artifact-index validator must also
+require its `retry_policy_sha256` to equal the cadence plan's
+`retry_policy_sha256`. Equality is checked for each transport, not inferred from one
+representative receipt, one segment, or the common schema version. The exact
+plan-bound retry-policy preimage remains a separate required semantic artifact.
+
+An actual requested window whose start or end regresses relative to the preceding
+actual window remains retained evidence. The artifact index records its exact bytes
+and receipt association without rejecting or relabelling that temporal deviation.
+The later outcome layer remains blocked until the versioned temporal-regression
+states described below exist.
+
 ### 4.1 Canonical artifact index
 
 Set digests are not constructed from an unordered in-memory set. One exact canonical
@@ -451,6 +488,29 @@ the wrong plan or slot are invalid. Identical artifact bytes may be referenced b
 different legitimate mapping keys and are not silently deduplicated. The
 reconciliation manifest binds the exact LF-terminated index bytes, byte count,
 record count, and SHA-256 digest.
+
+The structural maxima are not a promise that every conforming input can be held in
+memory by the planned small local codec. In particular, the transport-manifest cap
+permits as many as 200,000 manifests of 16 MiB each
+(`200,000 * 16 MiB ~= 3.05 TiB`) in aggregate,
+before counting requested-window files, receipts, segments, indexes, and validation
+state. A runtime memory, temporary-storage, or process budget is operational resource
+state, not a structural property of otherwise valid evidence. When a structurally
+admissible corpus exceeds the explicitly documented small-codec budget, that codec
+must return a distinct streaming-required resource condition; it must not label the
+corpus structurally invalid.
+
+The production streaming writer is **planned and unimplemented**. Its required design
+uses bounded-memory external sorting under the fixed canonical key, bounded sorted
+runs, and a merge that simultaneously enforces uniqueness, completeness, exact
+counts, digest/byte-count replay, and the per-transport plan retry-policy equality.
+Publication must use a uniquely named temporary file in the destination directory,
+flush and synchronize file contents, read back and validate the complete candidate,
+atomically publish without overwriting an existing generation, synchronize the
+directory where supported, and leave no authoritative partial index after failure.
+An in-memory result and a streaming result for the same supplied corpus must be byte-
+identical. No present implementation claim is made for this writer, for external
+sorting, or for production filesystem durability.
 
 ## 5. Slot-outcome record
 
