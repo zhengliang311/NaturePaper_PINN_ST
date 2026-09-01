@@ -88,13 +88,18 @@ pair. The repository now implements the historical
 `FH1-DISCOVERY-POLL-SEGMENT-MANIFEST-v0.3` structural chain. It also implements a
 bounded local codec for `FH1-DISCOVERY-POLL-CORPUS-CUT-MANIFEST-v0.1` and
 `FH1-CORPUS-CUT-SEGMENT-INDEX-v0.1`, including both non-empty and exact empty-corpus
-forms. These codecs alone do not complete the cadence-reconciliation tuple.
-Unsupported or incomplete tuples are rejected without emitting a reconciliation
-manifest, and implementation readiness remains blocked. Receipt and segment versions
-are never inferred from file names, and no mixed-version corpus is accepted. The
-original contract audit remains bound to the exact `79f8ac0` snapshot; this later
-implementation-status update changes no schema, compatibility, reconciliation, or
-evidence rule audited there.
+forms. A later bounded implementation at commit `73d53ef` now also constructs and
+replays `FH1-CADENCE-PLAN-MANIFEST-v0.1`,
+`FH1-CADENCE-PLANNED-SLOT-v0.1`, and `FH1-REQUESTED-WINDOW-v0.1`, and validates the
+local structural bridge between a factory-issued plan and either corpus-cut form.
+These codecs still do not complete the cadence-reconciliation tuple. Unsupported or
+incomplete tuples are rejected without emitting a reconciliation manifest, and
+implementation readiness remains blocked. Receipt and segment versions are never
+inferred from file names, and no mixed-version corpus is accepted. The original
+contract audit remains bound to the exact `79f8ac0` snapshot; this later
+implementation-status update does not rebind that audit. It leaves the field sets and
+compatibility tuple unchanged while recording a conservative directed-window
+constraint and an unresolved downstream temporal-regression state.
 
 Compatibility is registered as a complete tuple, not only a receipt/segment pair.
 The historical tuple is `FH1-DISCOVERY-POLL-RECEIPT-v0.1`,
@@ -106,33 +111,60 @@ artifacts required here. The prospective 511NY tuple is
 `FH1-TRANSPORT-PAGE-MANIFEST-v0.1`,
 `FH1-DISCOVERY-POLL-CORPUS-CUT-MANIFEST-v0.1`, and
 `FH1-CORPUS-CUT-SEGMENT-INDEX-v0.1`. Local structural codecs now exist for those five
-schema members and for the segment-corpus-to-cut/index mapping. The corpus-cut codec,
-however, accepts `plan_id` and the plan-manifest digest as declarations; it does not
-validate exact canonical plan bytes, the plan schema or self-hash, or the plan-to-cut
-identity and compatibility bridge. It also does not replay requested-window or
-transport artifacts. External-anchor validation and slot reconciliation remain
-unimplemented. Until every bridge of the tuple is implemented and audited,
-reconciliation construction fails closed.
+schema members and for the segment-corpus-to-cut/index mapping. The corpus-cut codec
+by itself still accepts `plan_id` and the plan-manifest digest as declarations. The
+separate cadence-plan module now receives exact canonical plan bytes and requires the
+complete plan-manifest file digest, plan ID, all six plan/corpus identity fields, and
+the exact receipt, segment, cut, segment-index, and transport schema tuple to agree.
+It does not replay actual requested-window or transport artifacts. External-anchor
+validation and slot reconciliation remain unimplemented. Until every bridge of the
+tuple is implemented and audited, reconciliation construction fails closed.
 
 The implemented v0.1 receipt/segment pair has a known representational limit: it
 cannot encode a history with an earlier HTTP 2xx exchange followed by a terminal
 failed exchange. It is retained only as historical compatibility infrastructure and
 cannot qualify the proposed 511NY prospective pilot. That pilot remains blocked on a
-canonical plan-bytes/identity/schema bridge, requested-window and transport replay,
-external-anchor validation, complete slot reconciliation, safe collection, and
-source-specific replay; its homogeneous v0.2 segment chain and bounded local
-corpus-cut/index codec are now implemented.
+requested-window and transport replay, external-anchor validation, complete slot
+reconciliation, safe collection, registered semantic-schema validation, and
+source-specific replay; its homogeneous v0.2 segment chain, bounded local
+corpus-cut/index codec, cadence-plan codec, and local plan-to-cut bridge are now
+implemented.
 
 The cadence contract additionally requires a canonical receipt-corpus-cut manifest
 that can bind either an exact ordered segment corpus or a genuinely empty corpus at a
 declared cut time. The implemented v0.1 codec now provides that local representation:
 its empty form has exact empty index bytes, zero counts, and null endpoints, and its
 non-empty form mechanically reproduces the complete supplied v0.3 segment corpus.
-Its plan identity remains declarative, and its external-anchor validator is still
-prospective. The local cut therefore cannot prove how long the collector remained
-under observation, exclude a coherently hidden suffix, establish that a request was
-sent, or establish source-response integrity. It is not yet part of a complete
-qualifying cadence-reconciliation tuple.
+Its plan identity remains declarative inside that standalone codec, but the separate
+cadence-plan module now verifies the exact plan-to-cut identity and schema bridge.
+Its external-anchor validator is still prospective. The local cut therefore cannot
+prove how long the collector remained under observation, exclude a coherently hidden
+suffix, establish that a request was sent, or establish source-response integrity.
+It is not yet part of a complete qualifying cadence-reconciliation tuple.
+
+The current cadence-plan implementation conservatively refines successor replay.
+Across a retained successor lineage it freezes `source_id`, `city_id`,
+`source_registration_sha256`, `query_sha256`, and `poll_interval_sha256`; a change to
+any of those five non-ledger discovery-stream identities requires a new genesis.
+Every successor binds the complete preceding plan-manifest file, starts at the
+preceding plan end, and uses a new `ledger_id` that is unique across the complete
+lineage. The first expected window of the successor may be contiguous with or overlap
+the preceding tail window, but it cannot create a cross-epoch gap or regress either
+window endpoint. The retained lineage is bounded at 1,000 epochs and 64 MiB of
+aggregate manifest bytes. These are local replay bounds, not evidence that the
+lineage was independently retained or prospectively frozen.
+
+The plan implementation also receives the exact source-registration, query,
+polling-interval, retry-policy, requested-window-policy, and anchor-validation-policy
+artifact bytes. It requires each to be the bounded canonical JSON-plus-LF encoding
+of one finite JSON value and derives or replays the six corresponding digests. This
+generic byte-level check does not validate any separately registered semantic schema,
+so schema-specific and source-specific validators remain prerequisites. The
+plan-to-cut bridge applies to both empty and non-empty cuts and compares the complete
+plan file digest, plan ID, all six identity fields, and the five-member compatibility
+tuple. A structurally valid cut before the final slot deadline is retained, while the
+separate deadline predicate returns false; such a cut cannot support a completed
+evidence assessment.
 
 `expected_max_recorded_attempts_per_slot` is the exact integer `1` in this v0.1
 contract. A later schema may generalize the threshold, but it must also replace the
@@ -245,12 +277,14 @@ silently copied into that field.
 
 The bounded implementation caps are exact: 100,000 slots, 1,000 suspension
 intervals, 200,000 receipts per plan corpus, 1,000 retained receipts per slot, and
-10,000 segments. Canonical byte caps are 64 KiB for a plan manifest, 16 KiB for a
-slot or requested-window file, 1 GiB for planned-slot JSONL, 2 KiB per artifact-index
-record and 2 GiB for its JSONL, 32 MiB per outcome and 4 GiB for outcome JSONL, 4 KiB
-per segment-index record and 64 MiB for its JSONL, and 256 KiB each for corpus-cut,
-anchor-report, and reconciliation manifests. Inputs are rejected before unbounded
-allocation whenever their outer byte or record cap can be checked first.
+10,000 segments. The implemented plan lineage has separate outer caps of 1,000
+epochs and 64 MiB of aggregate plan-manifest bytes. Canonical byte caps are 64 KiB
+for a plan manifest, 16 KiB for a slot or requested-window file, 1 GiB for planned-
+slot JSONL, 2 KiB per artifact-index record and 2 GiB for its JSONL, 32 MiB per
+outcome and 4 GiB for outcome JSONL, 4 KiB per segment-index record and 64 MiB for
+its JSONL, and 256 KiB each for corpus-cut, anchor-report, and reconciliation
+manifests. Inputs are rejected before unbounded allocation whenever their outer byte
+or record cap can be checked first.
 
 ## 3. Planned-slot record
 
@@ -316,6 +350,17 @@ expected window satisfies `expected_window_start_at < expected_window_end_at`. T
 expected relation is derived from the exact adjacent expected-window boundaries, not
 caller supplied; a planned gap is invalid even across a suspension. A different
 actual overlap or any actual gap remains a deviation.
+
+The implemented plan codec conservatively disambiguates the directed adjacency rule
+by requiring, within and across plan epochs,
+`previous_start <= current_start`, `previous_end <= current_end`, and
+`current_start <= previous_end`. Thus an expected overlap satisfies
+`previous_start <= current_start < previous_end <= current_end`, and its declared
+duration `previous_end - current_start` equals the true half-open intersection.
+Exact repeats, same-start expansions, same-end strict suffixes, normal sliding
+overlaps, and exact contiguity remain representable; either endpoint regressing is
+structural plan invalidity. This is a conservative implementation refinement after
+the original contract audit bound to `79f8ac0`.
 
 A suspension interval is one maximal contiguous run of
 `PREDECLARED_SUSPENSION` slots carrying one unique `suspension_id` and one identical
@@ -547,6 +592,15 @@ previous end is a gap, and a larger previous end is an overlap. Current-slot
 cardinality is evaluated before previous-slot cardinality, so combined missing and
 multiple cases cannot match two classes. A predeclared suspension never turns a
 missing actual window into an observed gap.
+
+This frozen v0.1 table does not distinguish an observed actual window whose start or
+end regresses from the preceding actual window. Such supplied evidence must not be
+structurally rejected, because it is an observed deviation rather than an invalid
+plan. It also must not be silently described as an ordinary overlap when the windows
+do not overlap in the forward direction. A versioned successor
+plan/outcome/reconciliation tuple must add explicit temporal-regression relation and
+assessment states before the slot-outcome layer is implemented. The current local
+plan codec does not elevate this incomplete downstream enumeration.
 
 `window_relation_assessment` is one of:
 
@@ -853,6 +907,13 @@ They include an all-zero-receipt plan with null corpus endpoints and complete ze
 count objects, plus a corpus cut before the final completion deadline followed by a
 later reconciliation; the latter remains `INCOMPLETE_EVIDENCE` and cannot use the
 late computation time as a substitute for observation coverage.
+
+Expected-window tests additionally include start regression, end regression, a
+wholly reversed non-overlap, same-start expansion, same-end strict suffix, exact
+repeat, one-microsecond true overlap, and coherently re-signed false-overlap records.
+Actual-window temporal regression remains retained input and blocks implementation
+of the frozen v0.1 outcome layer until the versioned states described in Section 7
+are defined.
 
 The implementation must preserve a valid nonconforming record. It fails closed on
 incomplete evidence and never converts cadence success, `SUCCESS_ZERO`, or continuous

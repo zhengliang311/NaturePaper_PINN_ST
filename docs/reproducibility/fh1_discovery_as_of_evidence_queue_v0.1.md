@@ -243,12 +243,67 @@ not prove when it existed, that no later segment or hidden suffix was omitted, t
 a source request was sent, that retained bytes are an authentic and complete source
 response, or that traffic events were enumerated completely.
 
-Before prospective evidence can be considered complete, exact canonical plan bytes
-and their identity/schema bridge, requested-window and transport replay, independent
-external anchoring, deterministic slot reconciliation, crash-safe collection and
-durable retention, and source-specific integrity and completeness checks remain
-required. The corresponding internal audit is
+At this standalone corpus-cut boundary, exact canonical plan bytes and their
+identity/schema bridge remain outside the module; Section 2.8 records the separate
+later local implementation. Before prospective evidence can be considered complete,
+requested-window and transport replay, registered semantic-schema validation,
+independent external anchoring, deterministic slot reconciliation, crash-safe
+collection and durable retention, and source-specific integrity and completeness
+checks remain required. The corresponding internal audit is
 `docs/audits/fh1_discovery_poll_corpus_cut_v01_structural_pilot_2026-09-01.md`.
+
+### 2.8 Bounded cadence-plan v0.1 status (2026-09-01)
+
+The repository now contains
+`src/cascade_pinn/evaluation/fh1_cadence_plan_v01.py`, a bounded offline codec for
+one canonical cadence-plan manifest, its complete planned-slot JSONL, and the
+mechanically derived expected requested-window file for every slot. It derives the
+slot count over the half-open plan interval; due, earliest-start, latest-on-time, and
+completion-deadline clocks; complete-file predecessor and endpoint links; window
+relations and overlap durations; suspension-reason digests; semantic digests; and
+the plan manifest self-hash. Planned expected windows must be non-empty and either
+contiguous or overlapping; within- or cross-epoch expected gaps are rejected. Both
+window endpoints must be non-regressing, so the recorded overlap duration is the
+true half-open intersection rather than a false overlap caused by a reversed window.
+Exact repeats, same-start expansions, same-end strict suffixes, and normal sliding
+overlaps remain valid.
+
+Successor replay binds the complete preceding plan-manifest file and freezes five
+non-ledger discovery-stream identities: source, city, source-registration, query,
+and polling-interval identity. Each successor must use a new ledger identifier that
+is unique across the complete retained lineage. The first successor window may be
+contiguous with or overlap the preceding tail, but it cannot create a gap or regress
+either boundary. An identity change begins a new genesis rather than a successor.
+The local lineage is bounded at 1,000 epochs and 64 MiB of aggregate plan-manifest
+bytes; those local bounds do not constitute an external chronology or anchor.
+
+The plan receives and retains the bounded canonical JSON-plus-LF encoding of one
+finite JSON value for each source registration, query, polling interval, retry policy,
+requested-window policy, and anchor-validation policy artifact, and derives all six
+digests mechanically. This verifies only their generic encoding, 1 MiB per-artifact
+bound, and exact-byte digest replay. The separately registered schemas and
+source-specific semantics for all six artifacts remain unvalidated prerequisites.
+
+The same module closes the local structural plan-to-corpus-cut bridge for both empty
+and non-empty cuts. It requires the complete plan-manifest file digest, plan ID, all
+six plan/corpus identity fields, and the frozen five-member receipt, segment, cut,
+segment-index, and transport schema tuple. A cut before the final planned completion
+deadline remains structurally valid but the deadline predicate is `False`; it cannot
+qualify as complete observation evidence in a later reconciliation.
+
+This implementation does not validate an external anchor, send a source request,
+replay actual requested-window or transport artifacts, authenticate source bytes,
+construct the artifact index or slot outcomes, or emit a reconciliation manifest.
+It therefore proves neither prospective timing, source-response completeness,
+traffic-event ascertainment, cadence qualification, nor any scientific endpoint.
+Observed actual-window regression must remain retained deviation evidence rather
+than be structurally rejected. Because the frozen v0.1 outcome enumeration does not
+name that direction explicitly, a versioned plan, slot-outcome, and reconciliation
+refinement is required before those downstream codecs are implemented. The
+corresponding internal audit is
+`docs/audits/fh1_cadence_plan_v01_structural_pilot_2026-09-01.md`; it is bound to
+implementation commit `73d53ef`. The original cadence-slot contract audit remains
+bound to the exact `79f8ac0` snapshot.
 
 ## 3. Event revisions and time semantics
 
