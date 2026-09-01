@@ -608,3 +608,100 @@ def test_bundle_sealing_cross_checks_index_aggregate_counts_and_endpoints() -> N
             inconsistent_manifest,
             bundle.segment_manifest_index_jsonl_bytes,
         )
+
+
+@pytest.mark.parametrize("corpus", [(), _corpus((1, 2))])
+def test_plan_binding_projection_changes_only_its_three_digest_domains(
+    corpus: tuple[tuple[bytes, segment_v03.DiscoveryPollSegmentManifestV03], ...],
+) -> None:
+    original = _build(corpus)
+    original_payload = json.loads(original.manifest.canonical_json_bytes())
+    replacement = _digest("replacement-plan-manifest-file")
+    projected = cut_v01.project_discovery_poll_corpus_cut_plan_binding_v01(
+        original,
+        expected_current_plan_manifest_file_sha256=original_payload[
+            "plan_manifest_file_sha256"
+        ],
+        replacement_plan_manifest_file_sha256=replacement,
+    )
+    projected_payload = json.loads(projected.manifest.canonical_json_bytes())
+
+    assert type(projected) is cut_v01.DiscoveryPollCorpusCutBundleV01
+    assert projected.segment_manifest_index_jsonl_bytes == (
+        original.segment_manifest_index_jsonl_bytes
+    )
+    assert projected_payload["plan_manifest_file_sha256"] == replacement
+    assert projected_payload["corpus_cut_manifest_body_sha256"] != original_payload[
+        "corpus_cut_manifest_body_sha256"
+    ]
+    assert projected.manifest.canonical_file_sha256 != (
+        original.manifest.canonical_file_sha256
+    )
+    assert {
+        field
+        for field in original_payload
+        if projected_payload[field] != original_payload[field]
+    } == {
+        "plan_manifest_file_sha256",
+        "corpus_cut_manifest_body_sha256",
+    }
+
+
+def test_plan_binding_projection_requires_exact_current_and_distinct_replacement() -> None:
+    original = _build(())
+    current = json.loads(original.manifest.canonical_json_bytes())[
+        "plan_manifest_file_sha256"
+    ]
+    with pytest.raises(
+        cut_v01.DiscoveryPollCorpusCutV01Error,
+        match="expected current",
+    ):
+        cut_v01.project_discovery_poll_corpus_cut_plan_binding_v01(
+            original,
+            expected_current_plan_manifest_file_sha256=_digest("wrong-current"),
+            replacement_plan_manifest_file_sha256=_digest("replacement"),
+        )
+    with pytest.raises(
+        cut_v01.DiscoveryPollCorpusCutV01Error,
+        match="must differ",
+    ):
+        cut_v01.project_discovery_poll_corpus_cut_plan_binding_v01(
+            original,
+            expected_current_plan_manifest_file_sha256=current,
+            replacement_plan_manifest_file_sha256=current,
+        )
+    with pytest.raises(TypeError):
+        cut_v01.project_discovery_poll_corpus_cut_plan_binding_v01(
+            object(),  # type: ignore[arg-type]
+            expected_current_plan_manifest_file_sha256=current,
+            replacement_plan_manifest_file_sha256=_digest("replacement"),
+        )
+
+
+def test_plan_binding_projection_revalidates_sealed_bundle_storage() -> None:
+    original = _build(_corpus((1,)))
+    current = json.loads(original.manifest.canonical_json_bytes())[
+        "plan_manifest_file_sha256"
+    ]
+    object.__setattr__(original, "_segment_index_bytes", b"")
+    with pytest.raises(
+        cut_v01.DiscoveryPollCorpusCutV01Error,
+        match="segment index differs",
+    ):
+        cut_v01.project_discovery_poll_corpus_cut_plan_binding_v01(
+            original,
+            expected_current_plan_manifest_file_sha256=current,
+            replacement_plan_manifest_file_sha256=_digest("replacement"),
+        )
+
+    manifest_tampered = _build(())
+    manifest_current = json.loads(manifest_tampered.manifest.canonical_json_bytes())[
+        "plan_manifest_file_sha256"
+    ]
+    object.__setattr__(manifest_tampered.manifest, "_canonical_bytes", b"{}\n")
+    with pytest.raises(cut_v01.DiscoveryPollCorpusCutV01Error):
+        cut_v01.project_discovery_poll_corpus_cut_plan_binding_v01(
+            manifest_tampered,
+            expected_current_plan_manifest_file_sha256=manifest_current,
+            replacement_plan_manifest_file_sha256=_digest("replacement"),
+        )

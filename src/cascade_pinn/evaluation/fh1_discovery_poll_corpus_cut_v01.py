@@ -820,6 +820,100 @@ def validate_discovery_poll_corpus_cut_v01(
     return regenerated
 
 
+def project_discovery_poll_corpus_cut_plan_binding_v01(
+    corpus_cut: DiscoveryPollCorpusCutBundleV01,
+    *,
+    expected_current_plan_manifest_file_sha256: str,
+    replacement_plan_manifest_file_sha256: str,
+) -> DiscoveryPollCorpusCutBundleV01:
+    """Project only the complete plan-file binding of one intact corpus cut.
+
+    This helper exists for a version bridge whose original and projected plans
+    share the frozen receipt/segment/cut wire formats.  It fully revalidates the
+    factory-issued bundle, requires the caller to name its exact current plan-file
+    digest, replaces only that field, and recomputes the cut body and complete-file
+    digests.  The exact segment-index bytes and every other manifest field remain
+    unchanged.
+
+    The returned bundle is a local structural projection.  It does not supersede
+    the original evidence binding, validate an external anchor, establish when
+    either plan existed, or confer source, traffic-event, or scientific authority.
+    """
+
+    if type(corpus_cut) is not DiscoveryPollCorpusCutBundleV01:
+        raise TypeError("corpus_cut must have exact type DiscoveryPollCorpusCutBundleV01")
+    # Replay the complete sealed bundle before considering either requested digest
+    # projection, so every invocation checks canonical manifest bytes, the complete
+    # segment index, aggregate counts, endpoints, and factory provenance.
+    manifest, index_raw = _bundle_parts(corpus_cut)
+    original_raw = manifest.canonical_json_bytes()
+    original_payload = _manifest_payload(manifest)
+    expected_digest = _digest(
+        expected_current_plan_manifest_file_sha256,
+        name="expected current plan manifest file digest",
+    )
+    replacement_digest = _digest(
+        replacement_plan_manifest_file_sha256,
+        name="replacement plan manifest file digest",
+    )
+    if replacement_digest == expected_digest:
+        raise DiscoveryPollCorpusCutV01Error(
+            "replacement plan manifest file digest must differ from the current binding"
+        )
+    if original_payload["plan_manifest_file_sha256"] != expected_digest:
+        raise DiscoveryPollCorpusCutV01Error(
+            "corpus cut does not bind the expected current plan manifest file"
+        )
+
+    projected_body = dict(original_payload)
+    del projected_body["corpus_cut_manifest_body_sha256"]
+    projected_body["plan_manifest_file_sha256"] = replacement_digest
+    projected_body["corpus_cut_manifest_body_sha256"] = _sha256(
+        _canonical_json_bytes(
+            projected_body,
+            maximum=MAX_CORPUS_CUT_MANIFEST_BYTES,
+            name="projected corpus-cut body",
+        )
+    )
+    projected_manifest = load_discovery_poll_corpus_cut_manifest_v01(
+        _canonical_json_bytes(
+            projected_body,
+            maximum=MAX_CORPUS_CUT_MANIFEST_BYTES,
+            name="projected corpus-cut manifest",
+        )
+    )
+    projected = _issue_bundle(projected_manifest, index_raw)
+
+    projected_payload = _manifest_payload(projected.manifest)
+    if projected.segment_manifest_index_jsonl_bytes != index_raw:
+        raise DiscoveryPollCorpusCutV01Error(
+            "projected corpus cut changed the exact segment-index bytes"
+        )
+    for field, original_value in original_payload.items():
+        if field not in {
+            "plan_manifest_file_sha256",
+            "corpus_cut_manifest_body_sha256",
+        } and projected_payload[field] != original_value:
+            raise DiscoveryPollCorpusCutV01Error(
+                f"projected corpus-cut field {field!r} drifted"
+            )
+    if projected_payload["plan_manifest_file_sha256"] != replacement_digest:
+        raise DiscoveryPollCorpusCutV01Error(
+            "projected corpus cut does not bind the replacement plan file"
+        )
+    if projected_payload["corpus_cut_manifest_body_sha256"] == original_payload[
+        "corpus_cut_manifest_body_sha256"
+    ]:
+        raise DiscoveryPollCorpusCutV01Error(
+            "original and projected corpus-cut body-hash domains collapsed"
+        )
+    if projected.manifest.canonical_file_sha256 == _sha256(original_raw):
+        raise DiscoveryPollCorpusCutV01Error(
+            "original and projected corpus-cut complete-file digest domains collapsed"
+        )
+    return projected
+
+
 __all__ = [
     "CORPUS_CUT_SEGMENT_INDEX_V01_SCHEMA_VERSION",
     "DISCOVERY_POLL_CORPUS_CUT_MANIFEST_V01_SCHEMA_VERSION",
@@ -837,5 +931,6 @@ __all__ = [
     "build_discovery_poll_corpus_cut_v01",
     "load_discovery_poll_corpus_cut_manifest_v01",
     "load_discovery_poll_corpus_cut_segment_index_v01",
+    "project_discovery_poll_corpus_cut_plan_binding_v01",
     "validate_discovery_poll_corpus_cut_v01",
 ]

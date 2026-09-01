@@ -1,7 +1,10 @@
 # F-H1 bounded cadence-slot reconciliation v0.2 — temporal-relation delta
 
-> **Status:** prospective versioned delta; only the pure temporal-relation
-> classifier is implemented.
+> **Status:** prospective versioned delta; the pure temporal-relation classifier,
+> homogeneous v0.2 cadence-plan wrapper, and bounded bridge from a v0.2 plan to the
+> frozen v0.1 artifact index are implemented. A path-based v0.2 streaming bridge to
+> the frozen v0.1 atomic writer is also implemented. Slot outcomes, reconciliation,
+> and anchor validation are not implemented.
 > **Document class:** internal reproducibility record; not submission material.
 > **Scientific authority:** none. No qualifying urban road-traffic collection,
 > traffic-signal-control experiment, traffic-system-resilience result, simulation,
@@ -202,28 +205,87 @@ caller-supplied regression classification or aggregate count is authoritative.
 
 ## 7. Present implementation boundary
 
-Commit `6d590e5` implements only the pure
-`classify_fh1_cadence_temporal_relation_v02` primitive and its immutable
-digest-distinct state input. It runs with `O(1)` additional storage, performs no I/O,
-and revalidates the supplied state shape and exact canonical timestamps. It does not
-derive cardinalities or prove slot adjacency.
+Four structural implementation increments are present:
+
+1. Commit `6d590e5` implements the pure
+   `classify_fh1_cadence_temporal_relation_v02` primitive and its immutable
+   digest-distinct state input. It runs with `O(1)` additional storage, performs no
+   I/O, and revalidates supplied state shape and canonical timestamps. It does not
+   derive cardinalities or prove slot adjacency.
+2. Commit `1d1a2c8` implements factory-issued construction, loading, and replay of
+   `FH1-CADENCE-PLAN-MANIFEST-v0.2`. Each bundle retains the original v0.2 manifest
+   lineage and a separately hashed, factory-issued v0.1 surrogate lineage used only
+   to replay the unchanged plan semantics. At every lineage position, the original
+   successor binds the preceding original v0.2 complete-file digest, while the
+   surrogate successor binds the preceding surrogate v0.1 complete-file digest.
+   Projection and reverse projection must be byte-exact. Genesis-to-v0.2 and
+   v0.2-to-v0.2 are supported; v0.1/v0.2 predecessor mixing is not.
+3. Commit `cff764f` implements a bounded bridge from an original v0.2 plan and its
+   original cut-bound segment corpus to the unchanged
+   `FH1-CADENCE-ARTIFACT-INDEX-v0.1` wire. The supplied cut must bind the complete
+   original v0.2 plan file, never its body digest or the surrogate plan digest. A
+   private v0.1 shadow cut is constructed solely for calling the public bounded
+   v0.1 index codec; neither that shadow nor the surrogate is returned or promoted
+   to external evidence.
+4. The current
+   `src/cascade_pinn/repro/fh1_cadence_artifact_index_streaming_v02_bridge.py`
+   implementation provides the path-based
+   `write_fh1_cadence_artifact_index_v02_bridge_atomic` adapter. It first validates
+   the original v0.2 plan-to-cut binding, obtains the already replayed private v0.1
+   plan surrogate, and uses the public corpus-cut plan-binding projection to
+   construct a private shadow cut. The projection
+   requires the cut's current binding to equal the complete original v0.2 plan-file
+   digest, replaces it with the complete surrogate v0.1 plan-file digest, recomputes
+   the cut body and complete-file digests, and preserves the exact segment-index
+   bytes and every other manifest field. Body, surrogate, or caller-projected
+   digests cannot replace the original binding.
+
+After the original and private bindings are revalidated, the streaming adapter
+passes the supplied segment-evidence paths, receipt-artifact paths, output path,
+scratch directory, sort budget, merge fan-in, and I/O chunk bound unchanged to the
+frozen v0.1 atomic writer. That writer retains authority for regular-file and
+symbolic-link checks, path aliases, complete segment and receipt-artifact replay,
+external sorting, strict streaming readback, temporary-file cleanup, durability,
+and create-once non-overwriting publication. The adapter returns only the v0.1
+content summary of record count, JSONL byte count, and JSONL SHA-256. It exposes
+neither the surrogate nor the shadow cut and introduces no v0.2 artifact-index wire.
+
+Exact-type violations remain type errors. Structural failures in the original-v0.2
+to private-v0.1 projection use
+`FH1CadenceArtifactIndexStreamingV02BridgeError`. Once delegation begins,
+`FH1CadenceArtifactIndexStreamingV01Error`,
+`FH1CadenceArtifactIndexStreamingResourceError`, and
+`FH1CadenceArtifactIndexPublicationConflict` pass through without normalization. In
+particular, local I/O, bounded-resource, durability, cleanup, or ambiguous post-
+publication state remains a streaming resource error; an existing create-once
+target remains a publication conflict, including its
+same/different/unclassifiable target state. These categories do not establish or
+negate evidence validity beyond their declared local structural meaning. The v0.1
+writer's cooperative local-namespace boundary and best-effort Windows directory
+synchronization boundary remain unchanged.
+
+The two structural-pilot records are
+`docs/audits/fh1_cadence_plan_v02_structural_pilot_2026-09-02.md` and
+`docs/audits/fh1_cadence_artifact_index_v02_bridge_structural_pilot_2026-09-02.md`.
+They record implementation and verification details, not scientific findings.
 
 The repository does **not** yet implement:
 
-1. construction, loading, or validation of
-   `FH1-CADENCE-PLAN-MANIFEST-v0.2`;
-2. v0.2 slot outcomes or derivation of classifier inputs from a complete artifact
-   corpus;
-3. `FH1-CADENCE-RECONCILIATION-ID-v0.2` or
+1. v0.2 slot outcomes or mechanical derivation of classifier inputs from the
+   complete cut-bound artifact corpus;
+2. `FH1-CADENCE-RECONCILIATION-ID-v0.2` or
    `FH1-CADENCE-RECONCILIATION-MANIFEST-v0.2`;
-4. the policy-specific external-anchor validator required by either version; or
-5. any cross-version plan-lineage or migration validator.
+3. the policy-specific external-anchor validator required by either version;
+4. any cross-version plan-lineage or migration validator.
 
-The existing v0.1 plan, planned-slot, requested-window, corpus-cut, bounded and
-streaming artifact-index, receipt, segment, and transport codecs retain their own
-declared scopes. Their existence does not complete the v0.2 tuple. Unsupported or
-mixed tuples must fail closed without emitting an outcome corpus, reconciliation ID,
-or reconciliation manifest.
+The existing v0.1 planned-slot, requested-window, corpus-cut, receipt, segment,
+transport, artifact-index, and streaming-writer codecs retain their declared scopes.
+Neither v0.2 adapter reinterprets their bytes; v0.2 awareness remains isolated in
+the two adapters and does not modify the frozen v0.1 writer. These implemented
+increments do not complete the v0.2 outcome and reconciliation tuple, validate an
+external anchor, or establish source-specific traffic semantics. Unsupported
+combinations must fail closed without emitting a slot-outcome corpus,
+reconciliation ID, or reconciliation manifest.
 
 ## 8. Scientific and submission boundary
 
@@ -233,6 +295,13 @@ authenticity, request transmission, source-side interval execution, source schem
 pagination truth, independent retention, complete traffic-event ascertainment,
 eligibility of an urban road disruption, traffic-signal-control-system resilience,
 PINN skill, generalization across city road networks, or a causal effect.
+
+Likewise, successful bounded replay or path-based atomic publication proves only
+that supplied local plan, cut, path evidence, and frozen index bytes satisfied their
+declared structural contracts at that invocation. Local create-once publication is
+not an independent timestamp or external anchor and does not establish source
+authenticity, requested-interval execution, event completeness, or scientific
+qualification.
 
 All version identifiers, compatibility checks, implementation-stage labels,
 execution records, verification counts, checksum references, and internal approval
