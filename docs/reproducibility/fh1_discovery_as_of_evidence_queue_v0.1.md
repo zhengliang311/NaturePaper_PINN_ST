@@ -76,18 +76,19 @@ city, query, requested-window, cadence specification, clock, and chain identity.
 This implementation has no source adapter and has not captured real traffic-event
 data. It does not prove first public availability, complete enumeration, gap-free
 requested windows, realized polling cadence, lawful long-term retention, or source
-coverage. Its transport/page manifest is digest-bound but is not yet interpreted by
-a canonical source-aware validator. The current append path replays and replaces the
-whole bounded segment; it is not a production collector or a power-loss-safe
+coverage. Its transport/page manifest is digest-bound and now has a canonical generic
+structural validator, but the current append path does not yet invoke that validator
+and no source-aware semantic validator exists. The append path replays and replaces
+the whole bounded segment; it is not a production collector or a power-loss-safe
 two-artifact transaction.
 
 Before any real prospective acquisition begins, the project must additionally freeze
-the transport/page-manifest schema and source-specific replay rules; implement
-content-addressed raw-artifact retention; report window continuity, missed polls,
-outages, latency, and city/source coverage; and validate bounded segment rotation with
-immutable cross-segment sequence, predecessor, and time anchors. The corresponding
-internal audit is `docs/audits/fh1_discovery_poll_pilot_2026-09-01.md`. Neither the
-pilot nor its software tests satisfy any scientific milestone in Section 13.
+source-specific transport replay rules; integrate the generic validator with the
+collector; implement content-addressed raw-artifact retention; report window
+continuity, missed polls, outages, latency, and city/source coverage; and validate
+safe segment publication and recovery. The corresponding internal audit is
+`docs/audits/fh1_discovery_poll_pilot_2026-09-01.md`. Neither the pilot nor its
+software tests satisfy any scientific milestone in Section 13.
 
 ### 2.2 Cross-segment integrity status (2026-09-01)
 
@@ -106,6 +107,37 @@ slot or scientific sample count. A separately frozen cadence-slot plan, source-a
 transport/page-manifest replay, safe segment publication, and long-duration target-
 filesystem testing remain mandatory before production collection. The corresponding
 internal audit is `docs/audits/fh1_discovery_segment_chain_2026-09-01.md`.
+
+### 2.3 Canonical transport/page structure status (2026-09-01)
+
+The repository now contains
+`src/cascade_pinn/evaluation/fh1_transport_page_manifest.py`, a bounded offline
+validator for one polling attempt. It separately represents physical exchanges,
+logical pages, retry decisions, completed pages, and parser-accepted pages. Every
+failed, retried, redirected, partial, empty, and successful exchange contributes its
+entity-body bytes to an exchange-ordered raw bundle. A separate parser-input bundle
+contains bytes for completed logical pages. Both bundles require exact, contiguous
+offset coverage and per-slice and total digest agreement.
+
+The validator also enforces canonical exact-schema JSON, page and acceptance prefixes,
+within-page retry/redirect causality, terminal-page consistency, the eight acquisition
+states, and a state-independent single-page/zero-artifact rule for terminal HTTP 204.
+Its receipt bridge binds the digest of the complete canonical manifest and maps receipt
+row count to schema-parsed rows. It does not treat diagnostic parser acceptance as
+scientific sample admission.
+
+Frozen receipt v0.1 cannot represent a retained successful response followed by a
+non-success terminal exchange when no complete page or parsed row yet exists. The
+detailed manifest preserves that history, but bridge validation fails explicitly;
+page or row counts are never fabricated. A reviewed receipt successor is required
+before such a history can be appended to a valid ledger.
+
+This generic structure does not prove raw-to-parser transformation, actual source
+provenance, source-specific cursor or Link semantics, pagination exhaustion, schema
+truth, row identity, duplicate handling, cadence coverage, or complete event
+enumeration. It is not wired into the append collector and has captured no real
+traffic-event data. The corresponding internal audit is
+`docs/audits/fh1_transport_page_manifest_structural_pilot_2026-09-01.md`.
 
 ## 3. Event revisions and time semantics
 
