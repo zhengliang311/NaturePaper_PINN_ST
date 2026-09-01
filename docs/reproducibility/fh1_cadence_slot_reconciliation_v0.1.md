@@ -97,8 +97,11 @@ canonical `FH1-REQUESTED-WINDOW-v0.1` file and a metadata-only bridge from a
 factory-issued v0.2 receipt to a factory-issued transport manifest. The latter
 replays the complete transport-manifest-file digest and every shared receipt/
 transport metadata field without accepting raw-response or parser-input bytes.
-These are prerequisites for artifact indexing, not an artifact-index codec or a
-complete plan/slot/receipt reconciliation.
+Commit `d31b505` composes those prerequisites in a bounded metadata-only in-memory
+codec for `FH1-CADENCE-ARTIFACT-INDEX-v0.1`. It maps every planned slot to its exact
+expected-window file and every receipt in the supplied cut-reproducing segment corpus
+to its actual-window and transport-manifest files. It is an artifact-index codec, not
+a complete plan/slot/receipt reconciliation.
 These codecs still do not complete the cadence-reconciliation tuple. Unsupported or
 incomplete tuples are rejected without emitting a reconciliation manifest, and
 implementation readiness remains blocked. Receipt and segment versions are never
@@ -123,23 +126,26 @@ by itself still accepts `plan_id` and the plan-manifest digest as declarations. 
 separate cadence-plan module now receives exact canonical plan bytes and requires the
 complete plan-manifest file digest, plan ID, all six plan/corpus identity fields, and
 the exact receipt, segment, cut, segment-index, and transport schema tuple to agree.
-That plan-to-cut bridge does not replay actual requested-window or transport
-artifacts. The later public requested-window loader and receipt/transport metadata
-bridge remain standalone: neither yet maps the complete supplied artifact corpus to
-every planned slot and receipt. External-anchor validation and slot reconciliation
-remain unimplemented. Until every bridge of the tuple is implemented and audited,
-reconciliation construction fails closed.
+That plan-to-cut bridge does not itself replay actual requested-window or transport
+artifacts. The later bounded artifact-index codec composes the public requested-
+window loader and receipt/transport metadata bridge with the complete plan, cut, and
+supplied segment corpus. It now maps the complete supplied metadata-artifact corpus
+to every planned slot and receipt within its explicit in-memory budget. External-
+anchor validation, raw-response and parser-input replay, source-specific semantics,
+the production streaming writer, and slot reconciliation remain unimplemented.
+Until every remaining layer of the tuple is implemented and audited, reconciliation
+construction fails closed.
 
 The implemented v0.1 receipt/segment pair has a known representational limit: it
 cannot encode a history with an earlier HTTP 2xx exchange followed by a terminal
 failed exchange. It is retained only as historical compatibility infrastructure and
-cannot qualify the proposed 511NY prospective pilot. That pilot remains blocked on a
-complete plan/slot/receipt-to-window and transport-byte mapping, external-anchor
-validation, complete slot reconciliation, safe collection, registered semantic-
-schema validation, and source-specific replay; its homogeneous v0.2 segment chain,
-bounded local corpus-cut/index codec, cadence-plan codec, local plan-to-cut bridge,
-strict requested-window loader, and metadata-only receipt/transport bridge are now
-implemented.
+cannot qualify the proposed 511NY prospective pilot. That pilot remains blocked on
+external-anchor validation, complete slot reconciliation, safe collection,
+registered semantic-schema validation, source-specific replay, and a production
+streaming publication path. Its homogeneous v0.2 segment chain, bounded local
+corpus-cut/index codec, cadence-plan codec, local plan-to-cut bridge, strict
+requested-window loader, metadata-only receipt/transport bridge, and bounded
+metadata-only in-memory cadence artifact index are now implemented.
 
 The cadence contract additionally requires a canonical receipt-corpus-cut manifest
 that can bind either an exact ordered segment corpus or a genuinely empty corpus at a
@@ -426,10 +432,11 @@ upstream source obeyed the window. For an active-snapshot source such as the pro
 511NY event feed, the locally associated observation interval must not be described as
 a historical filter executed by the source.
 
-The repository now has two bounded prerequisites for implementing this mapping. The
-public requested-window v0.1 loader preserves and revalidates one exact canonical
-complete file and exposes its complete-file SHA-256; it does not establish plan or
-slot membership, source-specific request semantics, transmission, or execution. The
+The repository implements this mapping in the bounded metadata-only in-memory
+artifact-index codec at `d31b505`. Its public requested-window v0.1 loader preserves
+and revalidates one exact canonical complete file and exposes its complete-file
+SHA-256; it does not by itself establish plan or slot membership, source-specific
+request semantics, transmission, or execution. The
 v0.2 metadata-only receipt/transport bridge replays factory provenance, canonical
 bytes, the receipt's complete transport-manifest-file digest, and every shared
 receipt/transport metadata field. It intentionally accepts no raw-response or
@@ -440,8 +447,16 @@ prove source authenticity, source-specific transformation correctness, or schema
 truth. The existing full bridge additionally requires both exact byte bundles, but
 still does not establish source authenticity or semantic truth.
 
-For every indexed transport manifest, the future artifact-index validator must also
-require its `retry_policy_sha256` to equal the cadence plan's
+The artifact-index builder composes those lower-layer checks with complete plan-to-
+cut replay and the exact supplied segment corpus. It derives receipt order from the
+replayed global receipt positions rather than caller map enumeration, enforces exact
+plan/slot/source identity, and emits the canonical nine-field record set described
+below. Its standalone loader additionally requires slot identities to be unique in
+both directions: one slot index cannot carry multiple slot IDs, and one slot ID
+cannot map to multiple slot indexes.
+
+For every indexed transport manifest, the implemented bounded artifact-index builder
+and validator require its `retry_policy_sha256` to equal the cadence plan's
 `retry_policy_sha256`. Equality is checked for each transport, not inferred from one
 representative receipt, one segment, or the common schema version. The exact
 plan-bound retry-policy preimage remains a separate required semantic artifact.
@@ -490,15 +505,20 @@ reconciliation manifest binds the exact LF-terminated index bytes, byte count,
 record count, and SHA-256 digest.
 
 The structural maxima are not a promise that every conforming input can be held in
-memory by the planned small local codec. In particular, the transport-manifest cap
-permits as many as 200,000 manifests of 16 MiB each
+memory by the implemented bounded local codec. In particular, the transport-
+manifest cap permits as many as 200,000 manifests of 16 MiB each
 (`200,000 * 16 MiB ~= 3.05 TiB`) in aggregate,
 before counting requested-window files, receipts, segments, indexes, and validation
 state. A runtime memory, temporary-storage, or process budget is operational resource
-state, not a structural property of otherwise valid evidence. When a structurally
-admissible corpus exceeds the explicitly documented small-codec budget, that codec
-must return a distinct streaming-required resource condition; it must not label the
-corpus structurally invalid.
+state, not a structural property of otherwise valid evidence. The implemented budget
+is a deterministic serialized-residency measure over canonical expected-window,
+actual-window, transport-manifest, and index bytes held by this codec; it is not a
+platform-independent process-RSS bound and excludes Python object overhead, the
+already caller-resident plan/cut/segment corpus, and lower-layer replay objects. When
+the observed lower bound exceeds the selected budget, the codec raises
+`FH1CadenceArtifactIndexStreamingRequired`. That condition leaves structural validity
+unknown: a streaming replay may still reject the evidence. It must not be reported as
+either structural validity or structural invalidity.
 
 The production streaming writer is **planned and unimplemented**. Its required design
 uses bounded-memory external sorting under the fixed canonical key, bounded sorted
