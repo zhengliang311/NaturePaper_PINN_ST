@@ -26,6 +26,7 @@ def test_child_environment_is_fixed_and_drops_path_bearing_injection(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setenv("PYTHONPATH", "SECRET_PYTHON_PATH")
+    monkeypatch.setenv("PYTHONINTMAXSTRDIGITS", "0")
     monkeypatch.setenv("LD_LIBRARY_PATH", "SECRET_LOADER_PATH")
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "7")
     monkeypatch.setenv("LANG", "SECRET_LOCALE")
@@ -37,6 +38,7 @@ def test_child_environment_is_fixed_and_drops_path_bearing_injection(
     assert child["LD_LIBRARY_PATH"] == "SECRET_LOADER_PATH"
     assert child["SLURM_JOB_ID"] == "12345"
     assert child["PYTHONDONTWRITEBYTECODE"] == "1"
+    assert child["PYTHONINTMAXSTRDIGITS"] == "4300"
     assert child["PYTHONNOUSERSITE"] == "1"
     for name, value in replay_common.FIXED_CPU_ENVIRONMENT.items():
         assert child[name] == value
@@ -242,6 +244,32 @@ def test_worker_rejects_post_start_hash_seed_environment_spoof(
     fake_system = SimpleNamespace(
         dont_write_bytecode=True,
         flags=SimpleNamespace(**flags),
+        get_int_max_str_digits=lambda: 4300,
+        platform="linux",
+    )
+    monkeypatch.setattr(verifier, "sys", fake_system)
+
+    with pytest.raises(verifier.FH1MachineReplayError, match="startup flags"):
+        verifier._verify_worker(
+            repo=tmp_path / "repo-does-not-need-to-exist",
+            bundle_dir=tmp_path / "bundle-does-not-need-to-exist",
+            expected_bundle_manifest_sha256="0" * 64,
+            replay_plan_raw=b"not-read-before-runtime-admission",
+            expected_replay_plan_sha256="1" * 64,
+            receipt_output_dir=tmp_path / "output-does-not-need-to-exist",
+        )
+
+
+def test_worker_rejects_effective_integer_digit_limit_drift(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    for name, value in replay_common.FIXED_CPU_ENVIRONMENT.items():
+        monkeypatch.setenv(name, value)
+    fake_system = SimpleNamespace(
+        dont_write_bytecode=True,
+        flags=SimpleNamespace(**verifier._FIXED_PYTHON_FLAGS),
+        get_int_max_str_digits=lambda: 0,
         platform="linux",
     )
     monkeypatch.setattr(verifier, "sys", fake_system)

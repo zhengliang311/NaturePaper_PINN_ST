@@ -145,7 +145,17 @@ def _require_worker_runtime(system: Any | None = None) -> None:
         )
         for name, value in _OPTIONAL_FIXED_PYTHON_FLAGS.items()
     )
-    if runtime.dont_write_bytecode is not True or required_differ or optional_differ:
+    try:
+        effective_int_limit = runtime.get_int_max_str_digits()
+    except (AttributeError, TypeError, ValueError):
+        effective_int_limit = None
+    effective_int_limit_differ = type(effective_int_limit) is not int or effective_int_limit != 4300
+    if (
+        runtime.dont_write_bytecode is not True
+        or required_differ
+        or optional_differ
+        or effective_int_limit_differ
+    ):
         raise FH1FixedRunnerError("fixed Python startup flags differ")
 
 

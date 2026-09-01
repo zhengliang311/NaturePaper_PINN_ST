@@ -68,6 +68,7 @@ def test_child_environment_and_worker_runtime_flags_are_fixed(
 ) -> None:
     monkeypatch.setenv("PYTHONPATH", "injected-python-path")
     monkeypatch.setenv("PYTHONHOME", "injected-python-home")
+    monkeypatch.setenv("PYTHONINTMAXSTRDIGITS", "0")
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "7")
     monkeypatch.setenv("UNRELATED_SECRET", "must-not-propagate")
     monkeypatch.setenv("SLURM_JOB_ID", "12345")
@@ -76,6 +77,7 @@ def test_child_environment_and_worker_runtime_flags_are_fixed(
 
     assert child[runner._INTERNAL_WORKER_ENVIRONMENT] == "1"
     assert child["SLURM_JOB_ID"] == "12345"
+    assert child["PYTHONINTMAXSTRDIGITS"] == "4300"
     assert "PYTHONHOME" not in child
     assert "UNRELATED_SECRET" not in child
     for name, value in replay_common.FIXED_CPU_ENVIRONMENT.items():
@@ -86,6 +88,7 @@ def test_child_environment_and_worker_runtime_flags_are_fixed(
     admitted = SimpleNamespace(
         dont_write_bytecode=True,
         flags=SimpleNamespace(**runner._FIXED_PYTHON_FLAGS),
+        get_int_max_str_digits=lambda: 4300,
         platform="linux",
     )
     runner._require_worker_runtime(admitted)
@@ -95,10 +98,20 @@ def test_child_environment_and_worker_runtime_flags_are_fixed(
     drifted = SimpleNamespace(
         dont_write_bytecode=True,
         flags=SimpleNamespace(**drifted_flags),
+        get_int_max_str_digits=lambda: 4300,
         platform="linux",
     )
     with pytest.raises(runner.FH1FixedRunnerError, match="startup flags"):
         runner._require_worker_runtime(drifted)
+
+    effective_drifted = SimpleNamespace(
+        dont_write_bytecode=True,
+        flags=SimpleNamespace(**runner._FIXED_PYTHON_FLAGS),
+        get_int_max_str_digits=lambda: 0,
+        platform="linux",
+    )
+    with pytest.raises(runner.FH1FixedRunnerError, match="startup flags"):
+        runner._require_worker_runtime(effective_drifted)
 
 
 def test_parent_uses_fixed_shell_free_child_and_rereads_inputs(

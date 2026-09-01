@@ -156,6 +156,7 @@ FIXED_CPU_ENVIRONMENT: Final = MappingProxyType(
         "OPENBLAS_NUM_THREADS": "1",
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONHASHSEED": "0",
+        "PYTHONINTMAXSTRDIGITS": "4300",
         "PYTHONNOUSERSITE": "1",
         "PYTHONPATH": "",
         "TZ": "UTC",
