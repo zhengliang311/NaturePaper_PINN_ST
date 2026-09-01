@@ -34,6 +34,37 @@ supplemental_metadata_rechecks:
       inferred beyond the official text.
     city_role_assigned: false
     confirmatory_eligibility_established: false
+  - rechecked_on: "2026-09-01"
+    mode: "OFFICIAL_511NY_ADAPTER_DOCUMENTATION_ONLY_NO_ENDPOINT_RESPONSE"
+    scope:
+      - "511NY Events v2 request and response documentation"
+      - "511NY developer access, throttle, active-feed, and agreement terms"
+    official_pages_checked:
+      - "https://511ny.org/help/endpoint/event"
+      - "https://511ny.org/developers/doc"
+      - "https://511ny.org/developers/resources"
+      - "https://511ny.org/developers/daa"
+    observations:
+      - >-
+        The v2 Events page documents only a required developer key and optional
+        JSON/XML format parameter; it does not document cursor, offset, page-number,
+        total-count, or Link pagination semantics.
+      - >-
+        The v2 resource table describes ID as an integer while the JSON example uses
+        a string-like identifier, so exact field types cannot be frozen from the
+        documentation alone.
+      - >-
+        The developer page states a maximum of ten calls per 60 seconds, while the
+        resources page describes a current-event feed whose records are updated while
+        active and removed when they expire.
+      - >-
+        No endpoint response, API key, event record, error envelope, or content header
+        was acquired; single-response completeness, schema, clock semantics, retention,
+        redistribution, and reviewer access remain unverified.
+    adapter_target_priority: "FIRST_SCIENTIFIC_SOURCE_ADAPTER_TARGET"
+    adapter_status: "BLOCKED_PENDING_ACCESS_TERMS_AND_CONTENT_BLIND_FIXTURE_MATRIX"
+    city_role_assigned: false
+    confirmatory_eligibility_established: false
 
 decision_rules:
   required_for_flagship_event_chain:
