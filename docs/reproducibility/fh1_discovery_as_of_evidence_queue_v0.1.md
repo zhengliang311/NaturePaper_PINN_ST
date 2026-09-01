@@ -156,12 +156,39 @@ outage, denial, or rejection, and the builder cannot accept caller-supplied page
 history, terminal, or status summaries. Frozen v0.1 receipts and their validator remain
 unchanged and still reject this unrepresentable history.
 
-The v0.2 implementation currently provides only a canonical receipt, loader,
-raw-response binding, and transport bridge. It does not provide a JSONL ledger, ledger
-manifest, append publication, segment migration, cadence reconciliation, or source-
+The receipt module itself provides a canonical receipt, loader, raw-response binding,
+and transport bridge. The separate single-segment ledger described in Section 2.5
+does not add append publication, segment migration, cadence reconciliation, or source-
 specific replay. No v0.2 receipt has been produced from a real traffic-data response.
 The corresponding internal audit is
 `docs/audits/fh1_discovery_poll_receipt_v02_structural_pilot_2026-09-01.md`.
+
+### 2.5 Homogeneous single-segment ledger v0.2 status (2026-09-01)
+
+The repository now contains
+`src/cascade_pinn/evaluation/fh1_discovery_poll_ledger_v02.py`, a bounded offline
+ledger for one homogeneous v0.2 receipt segment. It requires local sequence
+`0..n-1`, the v0.2 genesis marker, exact predecessor links, fixed source and query
+identity, and non-regressing attempt-start and ledger-observation clocks. Attempts may
+overlap, so completion and retrieval clocks are not required to be monotone between
+records. Frozen v0.1 receipts and mixed v0.1/v0.2 segments are rejected rather than
+reinterpreted.
+
+Its canonical manifest explicitly binds the v0.2 receipt schema even for an empty
+ledger, along with exact JSONL bytes, receipt count, local extent, endpoints, tail,
+fixed identity, and the eight declarative status counts. When the exact manifest is
+retained independently, anchored replay detects deletion, replacement, reordering,
+or an alternative branch relative to that anchor. Unanchored replay cannot reveal a
+coherently removed suffix, and rollback of both the ledger and its only anchor remains
+undetectable.
+
+This module provides neither incremental append nor release publication. It does not
+rotate or connect segments, migrate the existing v0.1 chain, assign global positions,
+reconcile planned polling slots, replay source-specific semantics, retain real raw
+artifacts, or prove polling or event-enumeration completeness. No real traffic-data
+response has been captured by this implementation, and its status counts are not
+traffic-event or scientific-sample counts. The corresponding internal audit is
+`docs/audits/fh1_discovery_poll_ledger_v02_structural_pilot_2026-09-01.md`.
 
 ## 3. Event revisions and time semantics
 
