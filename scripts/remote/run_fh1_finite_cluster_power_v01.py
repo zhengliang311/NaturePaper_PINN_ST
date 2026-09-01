@@ -43,6 +43,7 @@ _INTERNAL_WORKER_ENVIRONMENT = "FH1_FIXED_RUNNER_INTERNAL_WORKER_V01"
 _CHILD_TIMEOUT_SECONDS = 7 * 24 * 60 * 60
 _MAX_INPUT_BYTES = 16_000_000
 _MAX_BUNDLE_BYTES = 256 * 1024 * 1024
+_EMPTY_BUNDLE_MEMBERS = frozenset({"source_pre/status.raw", "source_post/status.raw"})
 _SCHEDULER_ENVIRONMENT = (
     "LSB_JOBID",
     "PBS_JOBID",
@@ -406,6 +407,31 @@ def _closed_bundle_bytes(
         for count in range(1, len(components)):
             expected_directories.add("/".join(components[:count]))
 
+    def file_identity(metadata: os.stat_result) -> tuple[int, ...]:
+        return (
+            metadata.st_dev,
+            metadata.st_ino,
+            metadata.st_mode,
+            metadata.st_nlink,
+            metadata.st_size,
+            metadata.st_mtime_ns,
+            metadata.st_ctime_ns,
+        )
+
+    def empty_member_identity(path: Path, *, name: str) -> tuple[int, ...]:
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+        try:
+            descriptor = os.open(path, flags)
+        except OSError as exc:
+            raise FH1FixedRunnerError(f"cannot open {name} as a no-follow regular file") from exc
+        try:
+            metadata = os.fstat(descriptor)
+        finally:
+            os.close(descriptor)
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1 or metadata.st_size != 0:
+            raise FH1FixedRunnerError(f"{name} is not a single-link empty regular file")
+        return file_identity(metadata)
+
     def enumerate_tree() -> tuple[dict[str, Path], dict[str, tuple[int, ...]]]:
         files: dict[str, Path] = {}
         identities: dict[str, tuple[int, ...]] = {}
@@ -446,13 +472,20 @@ def _closed_bundle_bytes(
                         raise FH1FixedRunnerError("published bundle contains a hard-linked file")
                     if relative not in expected_files:
                         raise FH1FixedRunnerError("published bundle contains an extra file")
-                    identities[relative] = (
-                        *base,
-                        metadata.st_size,
-                        metadata.st_mtime_ns,
-                        metadata.st_ctime_ns,
-                    )
-                    files[relative] = Path(entry.path)
+                    entry_path = Path(entry.path)
+                    if relative in _EMPTY_BUNDLE_MEMBERS and metadata.st_size == 0:
+                        identities[relative] = empty_member_identity(
+                            entry_path,
+                            name=f"published bundle member {relative}",
+                        )
+                    else:
+                        identities[relative] = (
+                            *base,
+                            metadata.st_size,
+                            metadata.st_mtime_ns,
+                            metadata.st_ctime_ns,
+                        )
+                    files[relative] = entry_path
                 else:
                     raise FH1FixedRunnerError("published bundle contains a special entry")
         if set(files) != expected_files or directories != expected_directories:
@@ -460,14 +493,43 @@ def _closed_bundle_bytes(
         return files, identities
 
     files, before = enumerate_tree()
-    raws = {
-        relative: replay_common.read_stable_regular_file_v01(
-            files[relative],
-            name=f"published bundle member {relative}",
-            maximum_bytes=_MAX_BUNDLE_BYTES,
-        )[0]
-        for relative in required_relative_paths
-    }
+    raws: dict[str, bytes] = {}
+    for relative in required_relative_paths:
+        name = f"published bundle member {relative}"
+        identity = before[relative]
+        if relative in _EMPTY_BUNDLE_MEMBERS and identity[4] == 0:
+            flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+            try:
+                descriptor = os.open(files[relative], flags)
+            except OSError as exc:
+                raise FH1FixedRunnerError(
+                    f"cannot open {name} as a no-follow regular file"
+                ) from exc
+            try:
+                opened = os.fstat(descriptor)
+                opened_identity = file_identity(opened)
+                if (
+                    not stat.S_ISREG(opened.st_mode)
+                    or opened.st_nlink != 1
+                    or opened.st_size != 0
+                    or opened_identity != identity
+                ):
+                    raise FH1FixedRunnerError(f"{name} changed before its empty-file read")
+                if os.read(descriptor, 1) != b"":
+                    raise FH1FixedRunnerError(f"{name} changed while its empty bytes were read")
+                closed = os.fstat(descriptor)
+                closed_identity = file_identity(closed)
+            finally:
+                os.close(descriptor)
+            if closed_identity != opened_identity:
+                raise FH1FixedRunnerError(f"{name} changed during its empty-file read")
+            raws[relative] = b""
+        else:
+            raws[relative] = replay_common.read_stable_regular_file_v01(
+                files[relative],
+                name=name,
+                maximum_bytes=_MAX_BUNDLE_BYTES,
+            )[0]
     _, after = enumerate_tree()
     if after != before:
         raise FH1FixedRunnerError("published bundle changed during closed read")

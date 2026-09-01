@@ -234,6 +234,75 @@ def test_preexisting_output_is_rejected_without_mutation(
     assert {path.name: path.read_bytes() for path in output.iterdir()} == before
 
 
+def test_closed_bundle_accepts_only_the_two_empty_clean_status_members(
+    tmp_path: Path,
+) -> None:
+    bundle = tmp_path / "bundle"
+    (bundle / "source_pre").mkdir(parents=True)
+    (bundle / "source_post").mkdir()
+    (bundle / "source_pre" / "status.raw").write_bytes(b"")
+    (bundle / "source_post" / "status.raw").write_bytes(b"")
+    (bundle / "result.json").write_bytes(b"{}\n")
+    relative_paths = (
+        "source_pre/status.raw",
+        "source_post/status.raw",
+        "result.json",
+    )
+
+    with pytest.raises(replay_common.ComputeAuditError, match="is empty"):
+        replay_common.read_stable_regular_file_v01(
+            bundle / "source_pre" / "status.raw",
+            name="direct common read",
+        )
+
+    assert runner._closed_bundle_bytes(bundle, required_relative_paths=relative_paths) == {
+        "source_pre/status.raw": b"",
+        "source_post/status.raw": b"",
+        "result.json": b"{}\n",
+    }
+
+
+@pytest.mark.parametrize(
+    "relative_path",
+    ("source_pre/commit.raw", "other/status.raw"),
+)
+def test_closed_bundle_rejects_other_empty_members(tmp_path: Path, relative_path: str) -> None:
+    bundle = tmp_path / "bundle"
+    member = bundle.joinpath(*relative_path.split("/"))
+    member.parent.mkdir(parents=True)
+    member.write_bytes(b"")
+
+    with pytest.raises(replay_common.ComputeAuditError, match="is empty"):
+        runner._closed_bundle_bytes(bundle, required_relative_paths=(relative_path,))
+
+
+def test_closed_bundle_rejects_empty_status_inode_swap(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    bundle = tmp_path / "bundle"
+    member = bundle / "source_pre" / "status.raw"
+    member.parent.mkdir(parents=True)
+    member.write_bytes(b"")
+    replacement = tmp_path / "replacement-status.raw"
+    replacement.write_bytes(b"")
+    real_open = runner.os.open
+    member_open_count = 0
+
+    def swap_on_closed_read(path: object, flags: int) -> int:
+        nonlocal member_open_count
+        if Path(path) == member:
+            member_open_count += 1
+            if member_open_count == 2:
+                return real_open(replacement, flags)
+        return real_open(path, flags)
+
+    monkeypatch.setattr(runner.os, "open", swap_on_closed_read)
+
+    with pytest.raises(runner.FH1FixedRunnerError, match="changed before"):
+        runner._closed_bundle_bytes(bundle, required_relative_paths=("source_pre/status.raw",))
+    assert member_open_count == 2
+
+
 def test_main_writes_only_the_canonical_success_anchor(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
