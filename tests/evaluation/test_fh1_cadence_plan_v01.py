@@ -76,6 +76,22 @@ def _slot_specs(
     )
 
 
+def _two_window_specs(
+    previous_start: datetime,
+    previous_end: datetime,
+    current_start: datetime,
+    current_end: datetime,
+) -> tuple[dict[str, object], ...]:
+    specs = list(_slot_specs(2))
+    specs[0] = dict(specs[0])
+    specs[1] = dict(specs[1])
+    specs[0]["expected_window_start_at"] = _text(previous_start)
+    specs[0]["expected_window_end_at"] = _text(previous_end)
+    specs[1]["expected_window_start_at"] = _text(current_start)
+    specs[1]["expected_window_end_at"] = _text(current_end)
+    return tuple(specs)
+
+
 def _build_plan(
     *,
     slot_specs: object | None = None,
@@ -373,6 +389,140 @@ def test_expected_gap_is_rejected_but_exact_overlap_is_retained() -> None:
         _build_plan(slot_specs=tuple(specs))
 
 
+@pytest.mark.parametrize(
+    ("current_start", "current_end"),
+    [
+        (BASE, BASE + timedelta(minutes=5)),
+        (BASE + timedelta(minutes=9), BASE + timedelta(minutes=25)),
+        (BASE + timedelta(minutes=15), BASE + timedelta(minutes=19)),
+    ],
+    ids=("whole-window-rollback", "start-rollback", "end-rollback"),
+)
+def test_adjacent_expected_windows_reject_any_endpoint_regression(
+    current_start: datetime, current_end: datetime
+) -> None:
+    specs = _two_window_specs(
+        BASE + timedelta(minutes=10),
+        BASE + timedelta(minutes=20),
+        current_start,
+        current_end,
+    )
+    with pytest.raises(plan_v01.FH1CadencePlanV01Error, match="regresses"):
+        _build_plan(
+            slot_specs=specs,
+            end=BASE + timedelta(minutes=2),
+        )
+
+
+def test_validator_rejects_regression_after_all_local_digests_are_rebound() -> None:
+    bundle = _build_plan(
+        slot_specs=_two_window_specs(
+            BASE + timedelta(minutes=10),
+            BASE + timedelta(minutes=20),
+            BASE + timedelta(minutes=15),
+            BASE + timedelta(minutes=25),
+        ),
+        end=BASE + timedelta(minutes=2),
+    )
+    plan_payload = json.loads(bundle.manifest.canonical_json_bytes())
+    lines = bundle.planned_slots_jsonl_bytes.splitlines(keepends=True)
+    attacked_slot = json.loads(lines[1])
+    attacked_slot["expected_window_start_at"] = _text(BASE)
+    attacked_slot["expected_window_end_at"] = _text(BASE + timedelta(minutes=5))
+    attacked_window = plan_v01._requested_window_bytes(
+        plan_payload, attacked_slot
+    )
+    attacked_slot["expected_requested_window_file_sha256"] = hashlib.sha256(
+        attacked_window
+    ).hexdigest()
+    lines[1] = _resign(attacked_slot, "slot_body_sha256")
+    attacked_slots_raw = b"".join(lines)
+    attacked_manifest = _manifest_for_slots(bundle, attacked_slots_raw)
+
+    with pytest.raises(plan_v01.FH1CadencePlanV01Error, match="regresses"):
+        _validate_plan(
+            bundle,
+            planned_slots_jsonl_bytes=attacked_slots_raw,
+            expected_manifest=attacked_manifest,
+        )
+
+
+@pytest.mark.parametrize(
+    ("current_start", "current_end", "relation", "overlap"),
+    [
+        (
+            BASE + timedelta(minutes=10),
+            BASE + timedelta(minutes=20),
+            "EXPECTED_OVERLAP",
+            10 * 60_000_000,
+        ),
+        (
+            BASE + timedelta(minutes=15),
+            BASE + timedelta(minutes=20),
+            "EXPECTED_OVERLAP",
+            5 * 60_000_000,
+        ),
+        (
+            BASE + timedelta(minutes=10),
+            BASE + timedelta(minutes=25),
+            "EXPECTED_OVERLAP",
+            10 * 60_000_000,
+        ),
+        (
+            BASE + timedelta(minutes=15),
+            BASE + timedelta(minutes=25),
+            "EXPECTED_OVERLAP",
+            5 * 60_000_000,
+        ),
+        (
+            BASE + timedelta(minutes=20) - timedelta(microseconds=1),
+            BASE + timedelta(minutes=25),
+            "EXPECTED_OVERLAP",
+            1,
+        ),
+        (
+            BASE + timedelta(minutes=20),
+            BASE + timedelta(minutes=25),
+            "CONTIGUOUS",
+            0,
+        ),
+    ],
+    ids=(
+        "exact-repeat",
+        "strict-suffix",
+        "same-start-expansion",
+        "normal-sliding-overlap",
+        "one-microsecond-overlap",
+        "exact-contiguity",
+    ),
+)
+def test_adjacent_expected_relation_is_true_half_open_intersection(
+    current_start: datetime,
+    current_end: datetime,
+    relation: str,
+    overlap: int,
+) -> None:
+    previous_start = BASE + timedelta(minutes=10)
+    previous_end = BASE + timedelta(minutes=20)
+    bundle = _build_plan(
+        slot_specs=_two_window_specs(
+            previous_start,
+            previous_end,
+            current_start,
+            current_end,
+        ),
+        end=BASE + timedelta(minutes=2),
+    )
+    slot = bundle.planned_slots[1]
+    assert slot["expected_previous_window_relation"] == relation
+    assert slot["expected_overlap_microseconds"] == overlap
+    if relation == "EXPECTED_OVERLAP":
+        actual_intersection = min(previous_end, current_end) - max(
+            previous_start, current_start
+        )
+        assert overlap == int(actual_intersection.total_seconds() * 1_000_000)
+
+
 def test_suspension_run_is_maximal_unique_and_reason_homogeneous() -> None:
     specs = list(_slot_specs())
     for index in (0, 1):
@@ -625,7 +775,9 @@ def test_successor_accepts_contiguous_and_overlap_but_rejects_one_microsecond_ga
         previous_plan=first,
     )
     assert overlap.manifest.plan_index == 1
-    with pytest.raises(plan_v01.FH1CadencePlanV01Error, match="cross-epoch gap"):
+    with pytest.raises(
+        plan_v01.FH1CadencePlanV01Error, match="cross-epoch.*gap"
+    ):
         _build_plan(
             start=successor_start,
             end=successor_start + timedelta(minutes=2),
@@ -638,6 +790,78 @@ def test_successor_accepts_contiguous_and_overlap_but_rejects_one_microsecond_ga
             ledger_id="example.discovery.gap",
             previous_plan=first,
         )
+
+
+@pytest.mark.parametrize(
+    "successor_specs",
+    [
+        _two_window_specs(
+            BASE,
+            BASE + timedelta(minutes=1),
+            BASE + timedelta(minutes=1),
+            BASE + timedelta(minutes=2),
+        ),
+        _two_window_specs(
+            BASE,
+            BASE + timedelta(minutes=3),
+            BASE + timedelta(minutes=3),
+            BASE + timedelta(minutes=4),
+        ),
+        _two_window_specs(
+            BASE + timedelta(minutes=1, seconds=30),
+            BASE + timedelta(minutes=1, seconds=59),
+            BASE + timedelta(minutes=1, seconds=59),
+            BASE + timedelta(minutes=3),
+        ),
+    ],
+    ids=("whole-window-rollback", "start-rollback", "end-rollback"),
+)
+def test_successor_rejects_cross_epoch_false_overlap_or_endpoint_rollback(
+    successor_specs: tuple[dict[str, object], ...],
+) -> None:
+    first = _build_plan()
+    successor_start = BASE + timedelta(minutes=3)
+    with pytest.raises(plan_v01.FH1CadencePlanV01Error, match="regresses"):
+        _build_plan(
+            start=successor_start,
+            end=successor_start + timedelta(minutes=2),
+            slot_specs=successor_specs,
+            ledger_id="example.discovery.rollback",
+            previous_plan=first,
+        )
+
+
+@pytest.mark.parametrize(
+    "successor_specs",
+    [
+        _two_window_specs(
+            BASE + timedelta(minutes=1),
+            BASE + timedelta(minutes=2),
+            BASE + timedelta(minutes=2),
+            BASE + timedelta(minutes=3),
+        ),
+        _two_window_specs(
+            BASE + timedelta(minutes=1, seconds=30),
+            BASE + timedelta(minutes=2),
+            BASE + timedelta(minutes=2),
+            BASE + timedelta(minutes=3),
+        ),
+    ],
+    ids=("exact-repeat", "strict-suffix"),
+)
+def test_successor_allows_cross_epoch_repeat_and_true_suffix_overlap(
+    successor_specs: tuple[dict[str, object], ...],
+) -> None:
+    first = _build_plan()
+    successor_start = BASE + timedelta(minutes=3)
+    successor = _build_plan(
+        start=successor_start,
+        end=successor_start + timedelta(minutes=2),
+        slot_specs=successor_specs,
+        ledger_id="example.discovery.allowed",
+        previous_plan=first,
+    )
+    assert successor.manifest.plan_index == 1
 
 
 @pytest.mark.parametrize(

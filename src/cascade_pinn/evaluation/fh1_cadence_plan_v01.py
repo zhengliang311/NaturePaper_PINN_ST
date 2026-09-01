@@ -395,6 +395,38 @@ def _delta_microseconds(later: datetime, earlier: datetime, *, name: str) -> int
     return value
 
 
+def _derived_expected_window_relation(
+    previous_start: datetime,
+    previous_end: datetime,
+    current_start: datetime,
+    current_end: datetime,
+    *,
+    name: str,
+) -> tuple[str, int]:
+    """Derive one directed adjacent half-open-window relation.
+
+    For an overlap, ``previous_end - current_start`` is the true intersection
+    length only when neither endpoint regresses.  Equality, exact repeated
+    windows, and strict suffixes remain representable because the frozen
+    contract does not require strict coverage growth.
+    """
+
+    if current_start < previous_start or current_end < previous_end:
+        raise FH1CadencePlanV01Error(f"{name} expected window regresses")
+    if current_start == previous_end:
+        return "CONTIGUOUS", 0
+    if current_start > previous_end:
+        raise FH1CadencePlanV01Error(f"{name} expected windows contain a gap")
+    # Here previous_start <= current_start < previous_end <= current_end, so
+    # this exact difference equals the half-open intersection duration.
+    return (
+        "EXPECTED_OVERLAP",
+        _delta_microseconds(
+            previous_end, current_start, name=f"{name} expected overlap"
+        ),
+    )
+
+
 def _required_slot_count(
     plan_start: datetime, plan_end: datetime, cadence_microseconds: int
 ) -> int:
@@ -838,6 +870,7 @@ def _validate_slots_against_manifest(
     late = int(manifest_payload["late_start_tolerance_microseconds"])
     deadline = int(manifest_payload["completion_deadline_microseconds"])
     previous_file_digest = GENESIS_PREVIOUS_SLOT_FILE_SHA256
+    previous_window_start: datetime | None = None
     previous_window_end: datetime | None = None
     slot_ids: set[str] = set()
     seen_suspension_ids: set[str] = set()
@@ -884,17 +917,15 @@ def _validate_slots_against_manifest(
             relation = "GENESIS"
             overlap = 0
         else:
+            assert previous_window_start is not None
             assert previous_window_end is not None
-            if previous_window_end == window_start:
-                relation = "CONTIGUOUS"
-                overlap = 0
-            elif previous_window_end > window_start:
-                relation = "EXPECTED_OVERLAP"
-                overlap = _delta_microseconds(
-                    previous_window_end, window_start, name="expected overlap"
-                )
-            else:
-                raise FH1CadencePlanV01Error("frozen expected windows contain a gap")
+            relation, overlap = _derived_expected_window_relation(
+                previous_window_start,
+                previous_window_end,
+                window_start,
+                window_end,
+                name="frozen adjacent",
+            )
         if (
             payload["expected_previous_window_relation"] != relation
             or payload["expected_overlap_microseconds"] != overlap
@@ -938,6 +969,7 @@ def _validate_slots_against_manifest(
 
         records.append(MappingProxyType(dict(payload)))
         previous_file_digest = _sha256(line)
+        previous_window_start = window_start
         previous_window_end = window_end
     if set(suspension_artifact_by_id) != seen_suspension_ids:
         raise FH1CadencePlanV01Error(
@@ -1264,6 +1296,10 @@ def _validate_epoch_predecessor(
         )
     previous_slots = _parse_slots_jsonl(previous_slots_raw)
     current_slots = _parse_slots_jsonl(current_slots_jsonl_bytes)
+    previous_window_start = _timestamp(
+        previous_slots[-1][1]["expected_window_start_at"],
+        name="previous epoch tail expected-window start",
+    )
     previous_window_end = _timestamp(
         previous_slots[-1][1]["expected_window_end_at"],
         name="previous epoch tail expected-window end",
@@ -1272,10 +1308,17 @@ def _validate_epoch_predecessor(
         current_slots[0][1]["expected_window_start_at"],
         name="successor genesis expected-window start",
     )
-    if current_window_start > previous_window_end:
-        raise FH1CadencePlanV01Error(
-            "successor expected windows contain a cross-epoch gap"
-        )
+    current_window_end = _timestamp(
+        current_slots[0][1]["expected_window_end_at"],
+        name="successor genesis expected-window end",
+    )
+    _derived_expected_window_relation(
+        previous_window_start,
+        previous_window_end,
+        current_window_start,
+        current_window_end,
+        name="successor cross-epoch",
+    )
     return (*previous_lineage_manifests, current_manifest_raw)
 
 
@@ -1435,6 +1478,7 @@ def build_fh1_cadence_plan_v01(
     slot_lines: list[bytes] = []
     expected_windows: list[bytes] = []
     previous_slot_digest = GENESIS_PREVIOUS_SLOT_FILE_SHA256
+    previous_window_start: datetime | None = None
     previous_window_end: datetime | None = None
     for position, spec in enumerate(specs):
         due = _add_microseconds(start, position * cadence, name="slot due time")
@@ -1444,17 +1488,15 @@ def build_fh1_cadence_plan_v01(
             relation = "GENESIS"
             overlap = 0
         else:
+            assert previous_window_start is not None
             assert previous_window_end is not None
-            if previous_window_end == window_start:
-                relation = "CONTIGUOUS"
-                overlap = 0
-            elif previous_window_end > window_start:
-                relation = "EXPECTED_OVERLAP"
-                overlap = _delta_microseconds(
-                    previous_window_end, window_start, name="expected overlap"
-                )
-            else:
-                raise FH1CadencePlanV01Error("frozen expected windows contain a gap")
+            relation, overlap = _derived_expected_window_relation(
+                previous_window_start,
+                previous_window_end,
+                window_start,
+                window_end,
+                name="frozen adjacent",
+            )
         slot_body: dict[str, object] = {
             "schema_version": CADENCE_PLANNED_SLOT_V01_SCHEMA_VERSION,
             "plan_id": checked_plan_id,
@@ -1504,6 +1546,7 @@ def build_fh1_cadence_plan_v01(
         slot_lines.append(slot_raw)
         expected_windows.append(window_raw)
         previous_slot_digest = _sha256(slot_raw)
+        previous_window_start = window_start
         previous_window_end = window_end
 
     slots_raw = b"".join(slot_lines)
