@@ -3,8 +3,9 @@
 > **Status:** prospective versioned delta; the pure temporal-relation classifier,
 > homogeneous v0.2 cadence-plan wrapper, and bounded bridge from a v0.2 plan to the
 > frozen v0.1 artifact index are implemented. A path-based v0.2 streaming bridge to
-> the frozen v0.1 atomic writer is also implemented. Slot outcomes, reconciliation,
-> and anchor validation are not implemented.
+> the frozen v0.1 atomic writer and the bounded v0.2 reconciliation-identity
+> derivation are also implemented. Slot outcomes, the reconciliation manifest, and
+> anchor validation are not implemented.
 > **Document class:** internal reproducibility record; not submission material.
 > **Scientific authority:** none. No qualifying urban road-traffic collection,
 > traffic-signal-control experiment, traffic-system-resilience result, simulation,
@@ -205,7 +206,7 @@ caller-supplied regression classification or aggregate count is authoritative.
 
 ## 7. Present implementation boundary
 
-Four structural implementation increments are present:
+Five structural implementation increments are present:
 
 1. Commit `6d590e5` implements the pure
    `classify_fh1_cadence_temporal_relation_v02` primitive and its immutable
@@ -239,6 +240,22 @@ Four structural implementation increments are present:
    the cut body and complete-file digests, and preserves the exact segment-index
    bytes and every other manifest field. Body, surrogate, or caller-projected
    digests cannot replace the original binding.
+5. Commit `c27626c` implements factory-issued construction, structural loading,
+   mechanical derivation, and evidence validation of the exact seven-key
+   `FH1-CADENCE-RECONCILIATION-ID-v0.2` preimage. Derivation first replays the
+   complete bounded v0.2 artifact-index bridge, then binds the complete original
+   v0.2 plan file, complete original corpus-cut manifest file, complete canonical
+   artifact-index JSONL, and the plan's anchor-validation-policy digest. The two
+   anchor-report fields are present and null. Non-null report inputs fail closed
+   until a registered policy-specific validator exists. The loader validates only
+   exact canonical encoding and digest syntax; it does not validate referenced
+   evidence. To prevent a mixed evidence snapshot, original plan and cut canonical
+   bytes are fully revalidated and compared before and after the bridge replay;
+   identity bytes are constructed only from the immutable pre-replay snapshots and
+   the validated index bytes. A v0.1 plan, surrogate plan digest, plan or cut body
+   digest, private shadow cut, caller-supplied ID, or caller-supplied binding digest
+   cannot enter derivation. Bounded replay exhaustion retains the exact streaming-
+   required condition, and `MemoryError` is not normalized as structural invalidity.
 
 After the original and private bindings are revalidated, the streaming adapter
 passes the supplied segment-evidence paths, receipt-artifact paths, output path,
@@ -264,28 +281,31 @@ negate evidence validity beyond their declared local structural meaning. The v0.
 writer's cooperative local-namespace boundary and best-effort Windows directory
 synchronization boundary remain unchanged.
 
-The two structural-pilot records are
+The four relevant structural-pilot records are
 `docs/audits/fh1_cadence_plan_v02_structural_pilot_2026-09-02.md` and
-`docs/audits/fh1_cadence_artifact_index_v02_bridge_structural_pilot_2026-09-02.md`.
+`docs/audits/fh1_cadence_artifact_index_v02_bridge_structural_pilot_2026-09-02.md`,
+`docs/audits/fh1_cadence_artifact_index_streaming_v02_bridge_structural_pilot_2026-09-02.md`,
+and
+`docs/audits/fh1_cadence_reconciliation_identity_v02_structural_pilot_2026-09-02.md`.
 They record implementation and verification details, not scientific findings.
 
 The repository does **not** yet implement:
 
 1. v0.2 slot outcomes or mechanical derivation of classifier inputs from the
    complete cut-bound artifact corpus;
-2. `FH1-CADENCE-RECONCILIATION-ID-v0.2` or
-   `FH1-CADENCE-RECONCILIATION-MANIFEST-v0.2`;
+2. `FH1-CADENCE-RECONCILIATION-MANIFEST-v0.2`;
 3. the policy-specific external-anchor validator required by either version;
 4. any cross-version plan-lineage or migration validator.
 
 The existing v0.1 planned-slot, requested-window, corpus-cut, receipt, segment,
 transport, artifact-index, and streaming-writer codecs retain their declared scopes.
-Neither v0.2 adapter reinterprets their bytes; v0.2 awareness remains isolated in
-the two adapters and does not modify the frozen v0.1 writer. These implemented
+The explicit v0.2 wrapper, classifier, adapters, and identity implementation do not
+reinterpret those frozen bytes or modify the v0.1 writer. These implemented
 increments do not complete the v0.2 outcome and reconciliation tuple, validate an
-external anchor, or establish source-specific traffic semantics. Unsupported
-combinations must fail closed without emitting a slot-outcome corpus,
-reconciliation ID, or reconciliation manifest.
+external anchor, or establish source-specific traffic semantics. The implemented
+identity may bind structurally replayed local evidence with both anchor reports
+absent, but it is not a cadence-conformance result. Unsupported combinations must
+fail closed without emitting a slot-outcome corpus or reconciliation manifest.
 
 ## 8. Scientific and submission boundary
 
