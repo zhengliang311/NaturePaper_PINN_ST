@@ -81,16 +81,17 @@ suspension intervals. Canonical files have explicit byte limits.
 
 The plan pins every evidence schema before collection. A completed cross-segment
 reconciliation accepts only one explicitly registered homogeneous compatibility
-pair. At this contract revision, the only implemented cross-segment pair is
+pair. The repository now implements both the historical
 `FH1-DISCOVERY-POLL-RECEIPT-v0.1` with
-`FH1-DISCOVERY-POLL-SEGMENT-MANIFEST-v0.2`. The newer
-`FH1-DISCOVERY-POLL-RECEIPT-v0.2` currently has an anchored homogeneous
-single-segment ledger but no compatible global-position segment chain. A plan may
-declare the v0.2 receipt schema prospectively, but it cannot produce a complete
-cross-segment reconciliation until that chain exists. The unsupported pair is
-rejected without emitting a reconciliation manifest, and implementation readiness
-remains blocked. Receipt and segment versions are never inferred from file names,
-and no mixed-version corpus is accepted.
+`FH1-DISCOVERY-POLL-SEGMENT-MANIFEST-v0.2` pair and a pure, non-empty
+`FH1-DISCOVERY-POLL-RECEIPT-v0.2` with
+`FH1-DISCOVERY-POLL-SEGMENT-MANIFEST-v0.3` structural chain. The latter pair alone
+does not complete the cadence-reconciliation tuple. Unsupported or incomplete tuples
+are rejected without emitting a reconciliation manifest, and implementation
+readiness remains blocked. Receipt and segment versions are never inferred from file
+names, and no mixed-version corpus is accepted. The original contract audit remains
+bound to the `79f8ac0` snapshot; this later implementation-status update changes no
+schema, compatibility, reconciliation, or evidence rule audited there.
 
 Compatibility is registered as a complete tuple, not only a receipt/segment pair.
 The historical tuple is `FH1-DISCOVERY-POLL-RECEIPT-v0.1`,
@@ -108,15 +109,16 @@ The implemented v0.1 receipt/segment pair has a known representational limit: it
 cannot encode a history with an earlier HTTP 2xx exchange followed by a terminal
 failed exchange. It is retained only as historical compatibility infrastructure and
 cannot qualify the proposed 511NY prospective pilot. That pilot remains blocked on a
-homogeneous v0.2 segment chain, the corpus-cut and anchor artifacts in this contract,
-and source-specific replay.
+corpus-cut and anchor artifacts in this contract, the remaining tuple bridges, and
+source-specific replay; its homogeneous v0.2 segment chain is now implemented.
 
 The cadence contract additionally requires a canonical receipt-corpus-cut manifest
 that can bind either an exact ordered segment corpus or a genuinely empty corpus at a
 declared cut time. That artifact and its external-anchor validator are prospective
-at this revision; neither underlying receipt/segment pair is therefore yet ready for
-a qualifying cadence reconciliation. A segment tail alone cannot represent the
-all-zero-receipt case or prove how long the collector remained under observation.
+at this revision; the implemented v0.3 non-empty segment chain is therefore not yet
+part of a complete qualifying cadence-reconciliation tuple. A segment tail alone
+cannot represent the all-zero-receipt case or prove how long the collector remained
+under observation.
 
 `expected_max_recorded_attempts_per_slot` is the exact integer `1` in this v0.1
 contract. A later schema may generalize the threshold, but it must also replace the
@@ -216,7 +218,8 @@ canonical file bytes. Internal body self-hashes and full-file digests are never
 interchangeable.
 
 This suffix rule applies to the new cadence schemas in this contract and to the
-future segment-manifest v0.3; it does not retroactively reinterpret frozen artifacts.
+now-implemented segment-manifest v0.3; it does not retroactively reinterpret frozen
+artifacts.
 Both frozen receipt versions use `receipt_sha256` and predecessor receipt fields for
 receipt body self-hashes. Frozen segment-manifest v0.2 uses `manifest_sha256` for its
 own body self-hash, `previous_segment_manifest_sha256` for the preceding manifest's

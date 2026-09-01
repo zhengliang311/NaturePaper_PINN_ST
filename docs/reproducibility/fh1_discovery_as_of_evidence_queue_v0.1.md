@@ -190,6 +190,34 @@ response has been captured by this implementation, and its status counts are not
 traffic-event or scientific-sample counts. The corresponding internal audit is
 `docs/audits/fh1_discovery_poll_ledger_v02_structural_pilot_2026-09-01.md`.
 
+### 2.6 Pure-v0.2 cross-segment chain v0.3 status (2026-09-01)
+
+The repository now contains
+`src/cascade_pinn/evaluation/fh1_discovery_poll_segment_chain_v03.py`, a bounded
+offline chain for non-empty segments containing only homogeneous v0.2 receipts. Each
+segment remains an exact v0.2 JSONL ledger with local sequence and receipt links
+restarting at genesis. Canonical v0.3 manifests bind those segment bytes and assign
+separate contiguous global receipt positions, fixed stream and source identity,
+predecessor manifest and receipt-tail links, terminal clocks, requested-window and
+transport-manifest endpoints, and all eight receipt-status counts.
+
+Only attempt-start and ledger-observation clocks must not regress across segments;
+completion and retrieval clocks may regress when attempts overlap. Given the
+complete ordered corpus and an independently retained exact expected tail, anchored
+replay detects deletion, replacement, reordering, an alternative branch, or suffix
+rollback relative to that tail. An unanchored coherent prefix remains valid, and
+rollback of both the corpus and its only anchor is not detectable.
+
+This implementation supersedes only the earlier status that a homogeneous v0.2
+cross-segment chain did not exist. It does not append or rotate segments, publish or
+recover files, represent an empty receipt corpus, build a corpus cut or external
+anchor, reconcile planned cadence slots, replay source-specific semantics, capture
+real traffic-event data, or establish polling or event-enumeration completeness.
+Global receipt positions count retained attempts, not cadence slots, road incidents,
+eligible supply losses, traffic cascades, endpoints, or scientific samples. The
+corresponding internal audit is
+`docs/audits/fh1_discovery_poll_segment_chain_v03_structural_pilot_2026-09-01.md`.
+
 ## 3. Event revisions and time semantics
 
 A logical source report can have multiple immutable revisions. Each revision records:
