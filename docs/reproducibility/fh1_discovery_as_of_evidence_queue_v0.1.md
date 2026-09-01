@@ -61,6 +61,34 @@ sampling frame only if the prespecified source coverage and latency completeness
 criteria can be evaluated. All discovered records, including ineligible, duplicate,
 retracted, and scientifically unresolved records, remain in the enumeration ledger.
 
+### 2.1 Current offline implementation status (2026-09-01)
+
+The repository now contains an offline, bounded, single-segment polling-ledger pilot
+in `src/cascade_pinn/evaluation/fh1_discovery_poll_ledger.py`, with a local append
+utility in `scripts/append_fh1_discovery_poll_receipt.py`. It records eight mutually
+exclusive outcomes: successful rows, successful zero rows, source outage, truncated
+retrieval, schema change, parse failure, access denial, and request rejection. All
+non-success outcomes are non-sample records and cannot support either an event or a
+zero-event inference. The pilot binds the exact local raw-response bytes and an exact
+transport/page-manifest artifact to each polling attempt, together with source,
+city, query, requested-window, cadence specification, clock, and chain identity.
+
+This implementation has no source adapter and has not captured real traffic-event
+data. It does not prove first public availability, complete enumeration, gap-free
+requested windows, realized polling cadence, lawful long-term retention, or source
+coverage. Its transport/page manifest is digest-bound but is not yet interpreted by
+a canonical source-aware validator. The current append path replays and replaces the
+whole bounded segment; it is not a production collector or a power-loss-safe
+two-artifact transaction.
+
+Before any real prospective acquisition begins, the project must additionally freeze
+the transport/page-manifest schema and source-specific replay rules; implement
+content-addressed raw-artifact retention; report window continuity, missed polls,
+outages, latency, and city/source coverage; and validate bounded segment rotation with
+immutable cross-segment sequence, predecessor, and time anchors. The corresponding
+internal audit is `docs/audits/fh1_discovery_poll_pilot_2026-09-01.md`. Neither the
+pilot nor its software tests satisfy any scientific milestone in Section 13.
+
 ## 3. Event revisions and time semantics
 
 A logical source report can have multiple immutable revisions. Each revision records:
