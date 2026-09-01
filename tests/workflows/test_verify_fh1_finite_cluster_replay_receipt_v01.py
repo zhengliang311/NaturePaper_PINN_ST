@@ -22,6 +22,71 @@ def _payloads() -> dict[str, bytes]:
     }
 
 
+def _environment_pair_with_physical_anchors(
+    *, physical_host_verifiable: bool
+) -> tuple[dict[str, object], bytes]:
+    anchor_groups = ["OS_INSTALLATION"]
+    anchors = [
+        {
+            "anchor_group": "OS_INSTALLATION",
+            "kind": "LINUX_MACHINE_ID",
+            "probe_ok": True,
+            "value_sha256": "a" * 64,
+        }
+    ]
+    evidence_codes = ["PHYSICAL_INSTANCE_ANCHOR_EVIDENCE_INCOMPLETE"]
+    if physical_host_verifiable:
+        anchor_groups.append("SMBIOS")
+        anchors.append(
+            {
+                "anchor_group": "SMBIOS",
+                "kind": "DMI_PRODUCT_UUID",
+                "probe_ok": True,
+                "value_sha256": "b" * 64,
+            }
+        )
+        evidence_codes = []
+    pair: dict[str, object] = {
+        "allocation_identity_sha256": "1" * 64,
+        "comparison_values": {
+            "physical_instance_identity": {
+                "anchors": anchors,
+                "independent_anchor_group_count": len(anchor_groups),
+                "independent_anchor_groups": anchor_groups,
+                "physical_host_verifiable": physical_host_verifiable,
+            }
+        },
+        "evidence_completeness_reason_codes": evidence_codes,
+        "formal_admission": False,
+        "internal_consistency": True,
+        "pair_sha256": "2" * 64,
+        "physical_instance_identity_sha256": "3" * 64,
+        "process_identity_sha256": "4" * 64,
+        "process_nonce": "5" * 64,
+        "raw_replay_complete": True,
+        "reason_codes": [],
+        "runtime_equivalence_identity_sha256": "6" * 64,
+    }
+    raw = (json.dumps(pair, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
+    return pair, raw
+
+
+def test_environment_pair_summary_rejects_single_physical_anchor_group() -> None:
+    pair, raw = _environment_pair_with_physical_anchors(physical_host_verifiable=False)
+
+    with pytest.raises(verifier.FH1MachineReplayError, match="independently verifiable"):
+        verifier._environment_pair_summary(pair, raw)
+
+
+def test_environment_pair_summary_preserves_verified_two_anchor_groups() -> None:
+    pair, raw = _environment_pair_with_physical_anchors(physical_host_verifiable=True)
+
+    summary = verifier._environment_pair_summary(pair, raw)
+
+    assert summary["physical_host_verifiable"] is True
+    assert summary["pair_raw_sha256"] == verifier.sha256_bytes(raw)
+
+
 def test_child_environment_is_fixed_and_drops_path_bearing_injection(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
