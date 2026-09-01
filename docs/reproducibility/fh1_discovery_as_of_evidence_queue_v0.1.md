@@ -89,6 +89,24 @@ immutable cross-segment sequence, predecessor, and time anchors. The correspondi
 internal audit is `docs/audits/fh1_discovery_poll_pilot_2026-09-01.md`. Neither the
 pilot nor its software tests satisfy any scientific milestone in Section 13.
 
+### 2.2 Cross-segment integrity status (2026-09-01)
+
+The repository also contains an offline segment validator in
+`src/cascade_pinn/evaluation/fh1_discovery_poll_segment_chain.py`. It preserves every
+v0.1 receipt-ledger segment unchanged and connects those segments through self-hashing
+manifests that bind exact bytes, fixed source identity, contiguous global positions,
+predecessor manifests and receipt tails, and endpoint clocks. With an independently
+retained expected tail, it can detect missing, reordered, duplicated, replaced, or
+branched segments relative to that anchor.
+
+This validator does not itself rotate or publish files, recover interrupted writes,
+provide an independent off-host checkpoint, or prove that every planned polling slot
+was attempted. Its global position counts only recorded attempts and is not a cadence
+slot or scientific sample count. A separately frozen cadence-slot plan, source-aware
+transport/page-manifest replay, safe segment publication, and long-duration target-
+filesystem testing remain mandatory before production collection. The corresponding
+internal audit is `docs/audits/fh1_discovery_segment_chain_2026-09-01.md`.
+
 ## 3. Event revisions and time semantics
 
 A logical source report can have multiple immutable revisions. Each revision records:
