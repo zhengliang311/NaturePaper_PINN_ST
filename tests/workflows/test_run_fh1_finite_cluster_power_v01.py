@@ -49,7 +49,7 @@ def test_public_cli_has_only_the_fixed_replay_surface(tmp_path: Path) -> None:
 
 
 def test_sanitized_error_retains_no_message_or_path() -> None:
-    secret = "credential C:/private/research/path must not escape"
+    secret = "dummy_sensitive_error_message_with_private_path"
     payload = runner._sanitized_error(RuntimeError(secret))
     encoded = json.dumps(payload, sort_keys=True)
 
@@ -326,7 +326,7 @@ def test_main_failure_writes_only_a_sanitized_error(
     monkeypatch: pytest.MonkeyPatch,
     capsysbinary: pytest.CaptureFixture[bytes],
 ) -> None:
-    secret = "credential-and-private-path-must-not-escape"
+    secret = "dummy_sensitive_error_message_must_not_escape"
 
     def fail(**_: object) -> dict[str, str]:
         raise RuntimeError(secret)

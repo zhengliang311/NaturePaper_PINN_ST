@@ -198,7 +198,7 @@ def test_closed_directory_accepts_exact_nested_inventory_and_rejects_nested_extr
 
 
 def test_sanitized_error_contains_no_original_message() -> None:
-    secret = "credential-and-private-path-DO-NOT-RETAIN"
+    secret = "dummy_sensitive_error_message_do_not_retain"
     payload = verifier._sanitized_error(RuntimeError(secret))
     encoded = json.dumps(payload, sort_keys=True)
     assert secret not in encoded
