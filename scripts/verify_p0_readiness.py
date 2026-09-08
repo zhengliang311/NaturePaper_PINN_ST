@@ -4,7 +4,8 @@
 decision. This checker combines file/credential hygiene with the pipeline and
 cross-file validators, then independently verifies the frozen P0 contract and
 the signed G0/GP0 decisions. Placeholder values in an explicitly marked
-template are ignored; exact ``TBD`` values in live records remain blocking.
+template are ignored; live scalar values containing an underscore-delimited
+``TBD`` marker remain blocking.
 """
 
 from __future__ import annotations
@@ -352,7 +353,11 @@ def _is_unresolved_placeholder(value: Any) -> bool:
     if not isinstance(value, str):
         return False
     token = value.strip().casefold()
-    return token == "tbd" or token.startswith("tbd_")
+    # Machine-readable identifiers use underscores as semantic separators.
+    # ``TBD`` may occur at the beginning, middle, or end.  Natural-language
+    # prose such as ``TBD after evidence`` intentionally remains outside this
+    # generic check; field-specific validators own prose semantics.
+    return re.search(r"(?:^|_)tbd(?:_|$)", token, flags=re.ASCII) is not None
 
 
 def _is_template_mapping(value: Mapping[Any, Any]) -> bool:

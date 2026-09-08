@@ -290,6 +290,30 @@ def test_exact_live_tbd_blocks_but_result_dependent_prose_does_not(
     }
 
 
+def test_underscore_delimited_tbd_blocks_in_any_identifier_position(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    build_ready_bundle(tmp_path)
+    contract = tmp_path / "configs" / "governance" / "baseline_fairness_contract.yaml"
+    write_json(
+        contract,
+        {
+            "status": "FROZEN",
+            "prefix": "TBD_PER_RESOURCE",
+            "infix": "PATH_BOUND_TBD_UNTIL_FREEZE",
+            "suffix": "harm_margin_TBD",
+            "prose": "TBD after evidence",
+            "ordinary": "NOT_TBDETERMINED",
+        },
+    )
+
+    result = audit_as_clean_repo(tmp_path, monkeypatch)
+    assert result.ready is False
+    assert result.unresolved_placeholders == {
+        "configs/governance/baseline_fairness_contract.yaml": 3
+    }
+
+
 def test_screened_not_imported_registry_is_honest_structure_not_g0_evidence(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
