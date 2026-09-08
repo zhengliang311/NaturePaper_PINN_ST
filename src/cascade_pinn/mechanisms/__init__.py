@@ -14,6 +14,15 @@ from .amplification import (
     finite_amplitude_amplification,
     summarize_sensitivity,
 )
+from .m_core_finite_amplitude_v01 import (
+    MCoreConfigurationError,
+    MCoreReportError,
+    MCoreV01Configuration,
+    classify_topology_signed_boundary_pattern,
+    load_m_core_v01_configuration,
+    run_m_core_finite_amplitude_development_v01,
+    validate_m_core_finite_amplitude_v01_report,
+)
 from .viability import (
     ViabilityDecision,
     ViabilityResult,
@@ -27,11 +36,18 @@ __all__ = [
     "FactorLevelSummary",
     "SensitivityObservation",
     "SensitivitySummary",
+    "MCoreConfigurationError",
+    "MCoreReportError",
+    "MCoreV01Configuration",
     "ViabilityDecision",
     "ViabilityResult",
     "differential_amplification",
+    "classify_topology_signed_boundary_pattern",
     "finite_amplitude_amplification",
+    "load_m_core_v01_configuration",
+    "run_m_core_finite_amplitude_development_v01",
     "assess_feedback_viability",
     "signed_distance_membership",
     "summarize_sensitivity",
+    "validate_m_core_finite_amplitude_v01_report",
 ]

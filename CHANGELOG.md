@@ -1,5 +1,50 @@
 # Changelog
 
+## 2026-09-08 — finite-amplitude road-traffic model falsification scaffold
+
+- Added a reconstructible event-to-signal-plan bridge for localized road-link
+  supply loss. Its audit record binds the event design, road-network topology,
+  traffic-flow parameters, signal configuration and request stream, and the
+  validator rebuilds those inputs before recomputing every derived schedule and
+  topology diagnostic. Embedded hashes detect accidental corruption only;
+  external fixed digests and execution receipts remain necessary for
+  authenticity.
+- Added the M-Core v0.1 finite-amplitude development campaign around the frozen
+  T1 integrated road-traffic example. The campaign retains all two topology
+  contexts by five perturbation magnitudes, including the zero-perturbation
+  degeneracy, and all 720 predeclared measurement projections. Successful rows
+  retain the full traffic-density trajectories, boundary flows, signal and
+  incident schedules, and mass-conservation evidence for deterministic replay.
+- Added a host-independent canonical report runner, a strict receipt validator,
+  and separate host-specific receipt. A clean-HEAD source-archive creator binds
+  the checksum-verified Git tree to every ZIP member, while a failure-aware CPU
+  host wrapper compares the received archive to the extracted tree, captures
+  checksum verification and its exact input bytes before and after both fixed
+  repeats, retains raw process evidence and refuses output reuse. A strict
+  receiver rehashes the returned inventories, binds every available report to
+  its receipt and source snapshot, and requires its locally imported project
+  validation sources to match that snapshot. Cross-runtime comparison retains
+  strict structural and byte binding, including tolerance-bound recomputation
+  of diagnostic projections from retained road-density trajectories, without
+  imposing receiver-stack CTM traffic-solver replay that would make finite
+  numerical sensitivity unobservable.
+  It distinguishes complete numerical sensitivity from incomplete or
+  categorical divergence and records CPU2 as compatibility evidence rather
+  than a pooled repeat. Archive inspection now
+  uses one immutable byte observation, and report/receipt publication is
+  all-or-neither. Neither the number of projections nor machine repeats is
+  treated as a scientific sample count, and the current DAG/CYCLE contexts are
+  explicitly structurally confounded rather than interpreted as an identified
+  cycle effect.
+- Recorded a result-informed M-Core v0.2 development design and a dual-CPU
+  execution protocol. The next design uses a matched return-movement
+  super-network, explicit external-source queues, solver-grid convergence,
+  independent traffic-flow implementation and feedback-viability checks. These
+  are internal development and reproducibility records, not submission text.
+- No physical time mapping, city calibration, empirical or causal claim,
+  independent-solver confirmation, feedback-viability result, remote campaign
+  result or publication-readiness claim is established by this milestone.
+
 ## 2026-08-29 — prospective endpoint semantics and calibration chronology
 
 - Added typed, canonical-record evidence adapters for the F-H2 and F-H3

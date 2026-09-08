@@ -1,0 +1,200 @@
+{
+  "schema_version": "0.1.0",
+  "document_id": "M-CORE-FINITE-AMPLITUDE-DEVELOPMENT-v0.1",
+  "status": "DEVELOPMENT_NOT_FROZEN_UNCALIBRATED",
+  "scientific_scope": {
+    "domain": "urban_road_traffic_network_signal_control",
+    "purpose": "uncalibrated_software_model_falsification_only",
+    "physical_time_mapping_available": false,
+    "empirical_evidence_claimed": false,
+    "causal_effect_claimed": false,
+    "field_control_effectiveness_claimed": false,
+    "publication_readiness_claimed": false
+  },
+  "source_binding": {
+    "t1_integrated_specification": "configs/physics/t1_integrated_falsification_v8.yaml",
+    "t1_integrated_specification_sha256": "499de9e682fc337f7a4baa0a9677d3627605e460ba214e1c2b185f809513f126",
+    "t1_integrated_analysis_contract_sha256": "8a886752d8373579d6bb0f8a0b1311ba40983cb4504e7ab3dd253781f06d5269",
+    "source_case_id": "CF3_CYCLE_FEEDBACK_REVERSES_DAG_POLICY_CONCLUSION",
+    "source_scenario_id": "primary_beta_080_h40",
+    "reference_policy_id": "candidate_branch_open"
+  },
+  "road_traffic_network_design": {
+    "topology_order": [
+      "DAG",
+      "CYCLE"
+    ],
+    "DAG": "The branch road link leaves junction b and terminates at an external sink; the road-junction graph is acyclic.",
+    "CYCLE": "The branch road link returns from junction b to junction a; the road-junction graph contains directed traffic feedback.",
+    "topology_is_a_fixed_between_pair_context": true,
+    "topology_contrast_identifies_cycle_effect": false,
+    "topology_contrast_limit": "DAG and CYCLE source arms also differ in junction and external-boundary structure; topology-stratified results cannot isolate a causal feedback-cycle effect.",
+    "computer_network_interpretation_allowed": false
+  },
+  "input_perturbation": {
+    "quantity": "localized_incident_capacity_loss_for_trunk_to_primary_sink_road_movement",
+    "target_incoming_link_id": "trunk",
+    "target_outgoing_link_id": "primary_sink",
+    "reference_capacity_factor": 1.0,
+    "event_capacity_factor_formula": "one_minus_epsilon_during_impairment",
+    "input_scale": 1.0,
+    "epsilon_ladder": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "ladder_order": "ascending_including_zero_degeneracy_control",
+    "model_step_segments": {
+      "warm_up": [
+        0,
+        10
+      ],
+      "impairment": [
+        10,
+        30
+      ],
+      "recovery": [
+        30,
+        40
+      ],
+      "post_recovery": [
+        40,
+        50
+      ],
+      "interval_convention": "zero_based_half_open_signal_steps"
+    },
+    "denominator_definition": "maximum_absolute_reference_minus_event_target_movement_factor_over_all_model_steps_divided_by_input_scale",
+    "denominator_is_mechanically_computed_from_paired_schedules": true,
+    "recovery_profile": "left_endpoint_linear_half_open_step_30_one_minus_epsilon_step_39_one_minus_epsilon_over_10_step_40_one",
+    "source_plan_extension": "repeat_frozen_step_39_request_and_reference_incident_row_for_steps_40_through_49",
+    "branch_movement_factor_remains_one": true,
+    "positive_feedback_cycle_preserved_during_primary_loss": true,
+    "branch_cycle_breaking_control_status": "NOT_INCLUDED_NOT_EVALUATED_IN_V0.1"
+  },
+  "paired_invariants": [
+    "road_link_and_junction_topology_within_topology_level",
+    "fundamental_diagram_and_cell_geometry",
+    "initial_link_cell_density",
+    "external_source_demand_and_sink_supply",
+    "turning_ratios_and_partial_fifo_parameters",
+    "signal_phase_conflicts_timing_and_request_stream",
+    "all_non_target_incident_capacity_factors_including_branch_movement",
+    "model_step_count_and_model_step_size",
+    "deterministic_solver_and_absence_of_random_draws"
+  ],
+  "trajectory_measurement": {
+    "state": "link_cell_density_divided_by_link_jam_density",
+    "link_order": [
+      "source",
+      "trunk",
+      "branch",
+      "primary_sink"
+    ],
+    "primary_norm_order": 2.0,
+    "norm_orders": [
+      1.0,
+      2.0,
+      "positive_infinity"
+    ],
+    "spatial_weighting": "uniform_over_selected_road_cells",
+    "time_weighting": "trapezoidal_over_selected_model_time_coordinates",
+    "time_basis": "model_time_units",
+    "seconds_per_model_time_unit": null
+  },
+  "active_sets": [
+    {
+      "active_set_id": "upstream_source_trunk_cells",
+      "link_ids": [
+        "source",
+        "trunk"
+      ],
+      "analysis_role": "PRIMARY_EXCLUDES_DIRECTLY_PERTURBED_OUTGOING_LINK"
+    },
+    {
+      "active_set_id": "m_core_trunk_branch_cells",
+      "link_ids": [
+        "trunk",
+        "branch"
+      ],
+      "analysis_role": "SUPPORTING_INCLUDES_FEEDBACK_PATH_IN_CYCLE_CONTEXT"
+    },
+    {
+      "active_set_id": "all_road_cells",
+      "link_ids": [
+        "source",
+        "trunk",
+        "branch",
+        "primary_sink"
+      ],
+      "analysis_role": "SUPPORTING_INCLUDES_DIRECTLY_PERTURBED_OUTGOING_LINK"
+    }
+  ],
+  "sensitivity_design": {
+    "observation_grid_strides": [
+      1,
+      2
+    ],
+    "observation_grid_endpoint_rule": "always_retain_final_model_time_sample",
+    "observation_grid_is_solver_grid": false,
+    "solver_grid_convergence_evaluated": false,
+    "time_windows": [
+      {
+        "time_window_id": "post_onset_to_horizon",
+        "analysis_role": "PRIMARY",
+        "start_model_step": 10,
+        "end_model_step": 50
+      },
+      {
+        "time_window_id": "full_horizon",
+        "analysis_role": "SUPPORTING",
+        "start_fraction": 0.0,
+        "end_fraction": 1.0
+      },
+      {
+        "time_window_id": "impairment",
+        "analysis_role": "SUPPORTING",
+        "start_model_step": 10,
+        "end_model_step": 30
+      },
+      {
+        "time_window_id": "recovery",
+        "analysis_role": "SUPPORTING",
+        "start_model_step": 30,
+        "end_model_step": 40
+      }
+    ]
+  },
+  "degeneracy_rule": {
+    "denominator_floor": 1e-12,
+    "zero_or_floored_denominator": "RETAIN_AS_DEGENERATE_EXCLUDE_FROM_NUMERICAL_SUMMARIES",
+    "finite_amplitude_value_is_not_an_estimated_gain_when_degenerate": true
+  },
+  "signed_boundary_measurement": {
+    "configured_source_demand_cumulative_formula": "sum_over_signal_steps(model_step_size_times_configured_source_demand_rate)",
+    "admitted_source_flow_cumulative_formula": "sum_over_signal_steps(model_step_size_times_realized_source_admitted_rate)",
+    "configured_vs_admitted_shortfall_formula": "configured_source_demand_cumulative_minus_admitted_source_flow_cumulative",
+    "boundary_admission_burden_proxy_formula": "reference_admitted_source_flow_cumulative_minus_event_admitted_source_flow_cumulative",
+    "zero_tolerance_model_mass_units": 1e-12,
+    "external_source_queue_is_explicitly_accumulated": false,
+    "total_delay_or_unserved_demand_interpretation_allowed": false,
+    "metric_role": "signed_boundary_admission_burden_proxy_only"
+  },
+  "retention": {
+    "retain_every_scheduled_simulation": true,
+    "retain_every_scheduled_measurement": true,
+    "retain_zero_epsilon_degeneracy": true,
+    "retain_null_signed_endpoint_response": true,
+    "retain_positive_and_negative_signed_harm": true,
+    "retain_expected_topology_reversal": true,
+    "retain_nonreversal": true,
+    "retain_opposite_reversal": true,
+    "retain_execution_and_measurement_failures": true,
+    "selective_reporting_allowed": false
+  },
+  "feedback_viability": {
+    "status": "NOT_IMPLEMENTED_NOT_EVALUATED",
+    "feedback_viability_claimed": false
+  }
+}

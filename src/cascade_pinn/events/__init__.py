@@ -8,6 +8,11 @@ from .generator import (
     sha256_json,
     verify_manifest_hash,
 )
+from .integrated_signal_bridge import (
+    LocalSupplyLossSignalPlanBinding,
+    bind_local_supply_loss_to_signal_plan,
+    verify_binding_record,
+)
 from .model import (
     AssignmentRole,
     PairingContext,
@@ -20,10 +25,13 @@ __all__ = [
     "GeneratedEventBundle",
     "LocalSupplyLossDesign",
     "LocalSupplyLossGenerator",
+    "LocalSupplyLossSignalPlanBinding",
     "PairingContext",
     "SegmentTopology",
     "SupplyLossAssignment",
+    "bind_local_supply_loss_to_signal_plan",
     "canonical_json",
     "sha256_json",
     "verify_manifest_hash",
+    "verify_binding_record",
 ]
