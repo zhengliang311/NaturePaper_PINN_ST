@@ -201,11 +201,53 @@ different machines would remain separate diagnostic observations and would not
 establish machine equivalence or permit pooling of urban road-traffic signal-
 control simulation or PINN results.
 
-## Pending evidence
+## Exact cross-machine compatibility replay
 
-Exact checksum-bound cross-machine replay of runtime v0.2 was not part of this
-pilot and remains pending. It must be recorded separately before any
-cross-machine compatibility statement. Even if it later passes, it cannot
-convert this bounded observation into complete execution identity, validation,
-machine equivalence, permission to pool scientific results or submission
-readiness.
+Commit `56aa4ebb9994ab06b8fc54a19aa9ffdb5160b571` was exported as a
+5,719,417-byte Git archive with SHA-256
+`859924b06f4de29d54521c2d697d4ad512ae4e13e92198fa3cb2740d0e730e7c`.
+CPU1 and CPU2 independently reproduced that archive identity, verified all 649
+listed checksum entries, executed a fresh bracket observation, and ran the same
+16 focused tests.
+
+| Host | Software environment | Processor identity | Result |
+| --- | --- | --- | --- |
+| local `TrafficS` | Windows 11; Python 3.13.12; pytest 9.1.1 | Intel64 Family 6 Model 189 Stepping 1 | 16 passed |
+| CPU1 `DESKTOP-Q963DSF` | Windows 10; Python 3.13.13; pytest 9.1.1 | AMD64 Family 25 Model 1 Stepping 1 | 16 passed |
+| CPU2 `DESKTOP-HVSQKOI` | Windows 10; Python 3.12.7; pytest 7.4.4 | AMD64 Family 25 Model 1 Stepping 1 | 16 passed |
+
+Every host produced the same seven-member source-list digest:
+
+```text
+bd1cbdf4ca4ca22063119b71ba306fb848805c8bfb1b4272d183ffd040301d02
+```
+
+The runtime observations were deliberately machine-specific:
+
+| Host | Artifact octets | Artifact SHA-256 | Reported-Python file SHA-256 | PRE=POST observation SHA-256 |
+| --- | ---: | --- | --- | --- |
+| local `TrafficS` | 9,711 | `85e6985ffe223f0f296fd4bf155137d0b2d484b023f7b0938442a505177ae2cf` | `debc57af9cb2524048f63e9fea5ec66570153cfe2a407b80801955f73b07c3e3` | `4f01829ac546d09cf13b51d62d61a53996af38ad9e1578a7da0b3d078884ea1f` |
+| CPU1 `DESKTOP-Q963DSF` | 9,705 | `d0bc99c23c78e8a9fb06df280ed721b9ec02e86f2e95fb3ab10d4b11d69e0c08` | `f41eab92fc06cb8c57e0a4563f747daeacf10f2393e53c2a8da1fb4552a7eb05` | `bfdd6a5fc667024b57fe007df86f640bfce6472606607e1d1ce0dd344655dd85` |
+| CPU2 `DESKTOP-HVSQKOI` | 9,703 | `03c0ea4b55cd935df7aef58a29e3d15016baf59246922661bddf58ddca3fafa6` | `6965927a96b81d1717c1d2186de7feb9b29ebf8775464020ebc2f25de6ef8ee0` | `841a064f462b71a4b556d930b58b6d70b3786ddad9f5ce179cc35b0e7aba2fa2` |
+
+Within each host, PRE and POST observation hashes were equal, the operation
+completed, the failure list was empty and all 46 denial states remained false.
+Across hosts, the reported-Python file and complete observation hashes differed,
+as expected from the different interpreter and platform profiles. Artifact
+sizes and hashes also include volatile local clock strings and identify only
+these individual in-memory observations.
+
+The harness emitted these diagnostic fields to its captured standard output but
+did not durably retain the three raw runtime-artifact byte strings. Their hashes
+therefore document this bounded run but are not independently replayable
+artifact evidence. This is consistent with the module's permanent
+`IN_MEMORY_RETURN_ONLY_NO_DURABLE_WRITE` scope, but it leaves the cross-machine
+artifact-identity evidence weaker than a retained raw-byte archive. A future
+persistence contract must be separately designed.
+
+CPU2's pytest release is below the declared development-test range. Its passing
+result is an adverse compatibility observation rather than qualification of
+that environment. Agreement on the fixed source list and bounded tests does not
+establish complete dependency or process-image identity, machine equivalence,
+permission to pool road-traffic simulation results, scientific evidence, or
+submission readiness.
