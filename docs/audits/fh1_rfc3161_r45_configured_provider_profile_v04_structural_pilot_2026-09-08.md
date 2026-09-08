@@ -98,6 +98,32 @@ skipped, with no failure. A first sandboxed evaluation run was discarded because
 pytest could not access its temporary directory; the exact unrestricted rerun
 produced the counts above.
 
+## Exact cross-machine compatibility replay
+
+Commit `279acefea041e28fec0af2d63488653e938d3c1b` was exported as a
+5,651,228-byte Git archive with SHA-256
+`70242fcb848239069eecfa61dab996fb34799160423d34dd447cb3828e66cf69`.
+Each remote host independently reproduced that archive hash and verified all 640
+tracked manifest entries before collecting tests. The identical four-file
+v0.3/v0.4 selection then produced:
+
+| Host | Software environment | Processor identity | Result |
+| --- | --- | --- | --- |
+| local `TrafficS` | Windows 11; Python 3.13.12; `cryptography` 46.0.7; pytest 9.1.1 | Intel64 Family 6 Model 189 Stepping 1 | 78 passed |
+| CPU1 `DESKTOP-Q963DSF` | Windows 10; Python 3.13.13; `cryptography` 45.0.7; pytest 9.1.1 | AMD64 Family 25 Model 1 Stepping 1 | 78 passed |
+| CPU2 `DESKTOP-HVSQKOI` | Windows 10; Python 3.12.7; `cryptography` 43.0.0; pytest 7.4.4 | AMD64 Family 25 Model 1 Stepping 1 | 78 passed |
+
+CPU1's first harness invocation used an incorrect existing virtual-environment
+directory name and stopped before checksum verification or test collection. The
+corrected invocation used the previously isolated environment and completed the
+full sequence above. This was a harness-path diagnostic, not a test failure.
+
+The two remote `cryptography` releases are below the declared project range
+`>=46.0,<47`. Their results are adverse compatibility observations only. Exact
+agreement on this bounded static-profile suite neither proves dependency or
+machine equivalence nor authorizes pooling of road-traffic simulation or
+scientific results.
+
 ## Residual blockers
 
 This profile is policy, not an evaluator. Its clock source, source/runtime
