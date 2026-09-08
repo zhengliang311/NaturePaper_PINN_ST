@@ -84,6 +84,35 @@ modules accounted for 69 passed and 21 skipped tests. An earlier sandboxed run
 was discarded because pytest could not create its temporary directories; the
 reported counts are from the exact rerun without that filesystem restriction.
 
+## Exact cross-machine replay
+
+Commit `05832add4be86a973838b598efdf0dd38640ba4a` was exported as one Git
+archive with SHA-256
+`503e42e0adcb5cc80dc3532c70578ff5e2674cb31dec8a102219b2cd733482f7`.
+Both remote copies reproduced that archive hash and verified all 635 manifest
+entries before test collection. The same 30 focused tests then produced:
+
+| Host | Software environment | Processor identity | Result |
+| --- | --- | --- | --- |
+| local `TrafficS` | Windows 11; Python 3.13.12; `cryptography` 46.0.7; pytest 9.1.1 | Intel64 Family 6 Model 189 Stepping 1 | 30 passed |
+| CPU1 `DESKTOP-Q963DSF` | Windows 10; Python 3.13.13; `cryptography` 45.0.7; pytest 9.1.1 | AMD64 Family 25 Model 1 Stepping 1 | 30 passed |
+| CPU2 `DESKTOP-HVSQKOI` | Windows 10; Python 3.12.7; `cryptography` 43.0.0; pytest 7.4.4 | AMD64 Family 25 Model 1 Stepping 1 | 30 passed |
+
+CPU1's first collection attempt stopped before executing a test because its
+base environment lacked SciPy, which is imported by the evaluation package.
+An isolated virtual environment was therefore given pytest 9.1.1, NumPy 2.3.3,
+and SciPy 1.16.2; the exact archive was not changed, and the rerun then passed.
+This first attempt is an environment-readiness diagnostic, not a semantic-test
+failure and not part of the passed count.
+
+The remote `cryptography` versions are below the project's declared
+`>=46.0,<47` production range. Their results are retained only as adverse
+compatibility observations. Agreement across these three environments supports
+the absence of an observed parser/backend-version dependency for this focused
+sample; it does not prove general machine equivalence and does not authorize
+pooling of numerical or scientific results. All machine-equivalence and
+cross-machine-pooling fields therefore remain false.
+
 ## Separate signature-only diagnostic
 
 Outside the semantic factory, a local diagnostic independently applied
