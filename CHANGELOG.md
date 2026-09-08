@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-09-09 — M-Core v0.2 Phase 1 design correction
+
+- Corrected the result-informed M-Core design before v0.2 execution: nominal
+  alpha-conditioned topology is now separated from the time-varying effective
+  movement graph, so a full return-movement closure is retained rather than
+  misclassified as a topology failure.
+- Moved the explicit external-source queue and independently reconstructed
+  augmented conservation ledger into Phase 1, froze unit effective lane counts
+  for the uncalibrated synthetic network, and held execution until the fixed
+  union signal graph can be projected safely onto active movements.
+- Resolved the normalized Phase 1 roster counts, zero-dose alias precedence,
+  result-blind 95-case G3 selection and 192-definition sensitivity cube. The
+  corrected independent-replay denominator gives 295 hash-selected matched
+  scenario-grid units plus 48 non-overlapping edge cases, rather than the
+  earlier inconsistent approximation. Supporting coordinate layouts, initial
+  density directions and dispatch bindings remain explicit execution holds.
+
 ## 2026-09-09 — M-Core v0.1 dual-CPU execution evidence
 
 - Executed the committed M-Core v0.1 archive twice on each of two CPU hosts.

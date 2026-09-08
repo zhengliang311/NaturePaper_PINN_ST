@@ -9,6 +9,15 @@ communications network.
 
 Status: `RESULT_INFORMED_DEVELOPMENT`.
 
+Implementation note (2026-09-09): the preimplementation resolution in
+`m_core_v02_phase1_preimplementation_resolution_2026-09-09.md` is controlling
+where it narrows or corrects this design. In particular, it distinguishes the
+nominal alpha-conditioned movement graph from the time-varying effective graph,
+moves the explicit external-source queue into Phase 1, freezes unit effective
+lane counts for the synthetic development network, and corrects the later
+independent-replay denominator. Execution remains held until the union-to-active
+signal projection and the remaining machine definitions pass validation.
+
 This design was written after inspection and execution of the M-Core v0.1
 development implementation. It is therefore not preregistered and must never
 be described retrospectively as preregistered, prospective, externally
@@ -213,9 +222,13 @@ dormant movement's factor to another movement.
 At the start of every matched simulation, return and bypass links contain zero
 mass in both arms. All other link-cell densities are identical, and initial-
 state perturbation directions have zero support on return and bypass. An audit
-must reconstruct the positive-capacity movement graph at every step and verify
-that OFF is acyclic and ON contains the declared directed cycle. Thus no paired
-branch service capacity is created or removed after results are seen:
+must reconstruct both the nominal alpha-conditioned positive-capacity movement
+graph and the time-varying effective movement graph at every step. The nominal
+graph must verify that OFF is acyclic and ON contains the declared directed
+cycle. A full-capacity-loss event on the return movement may remove the
+effective cycle temporarily; that state must be retained and must not be
+misreported as a violation of nominal topology identity. Thus no paired branch
+service capacity is created or removed after results are seen:
 
 - `MATCHED_RETURN_ON`: `alpha=1`, so positive return capacity produces a
   directed feedback cycle and bypass capacity is zero;
@@ -356,6 +369,11 @@ alone is not conservation evidence; any disagreement is a hard stop.
 
 ### 1.5 Output sensitivity cube
 
+The explicit external-source queue and augmented conservation ledger defined
+in section 3.1 are prerequisites of Phase 1, not deferred additions. Phase 1
+cannot execute until they are implemented and independently recomputable from
+retained arrivals, admissions, sink discharges and cell-density histories.
+
 For every successful simulation, derive the full cross-product:
 
 - state coordinates: normalized density, remaining storage, movement
@@ -420,9 +438,9 @@ If only B0 supports the pattern, the scope is fixed-route behaviour only.
 
 ## Phase 3: external queue, feedback viability and independent replication
 
-### 3.1 Boundary state and delay accounting
+### 3.1 Boundary state and delay accounting used from Phase 1 onward
 
-Add an explicit nonnegative external queue for every source and, when route or
+Use an explicit nonnegative external queue for every source and, when route or
 destination choice is modeled, every conserved vehicle/OD class. With arrivals
 `a[s,k,t]` during interval `t`, the frozen step-start availability and update
 are
@@ -550,11 +568,16 @@ independently authored package is preferred.
 
 Before principal outcomes are inspected, choose by a documented hash rule:
 
-- 10% of Phase 1 scenario-grid pairs, approximately 382; and
+- 10% of the actually scheduled matched-network Phase 1 scenario-grid pairs
+  (excluding the 26 descriptive legacy-context runs); and
 - 48 fixed edge cases covering zero dose, full closure, activity-set switches,
   near-jam states, and time/location negative controls.
 
-The independent replay set is therefore approximately 430 units. Acceptance
+With the Phase 1 roster resolved on 2026-09-09, there are 2,957 scheduled
+matched-network scenario-grid pairs (`2,862` G0--G2 units plus `95` G3
+sentinels). The frozen floor rule therefore selects 295 hash-ranked units, and
+the 48 edge cases must be additional, non-overlapping units, for exactly 343
+independent replays. Acceptance
 requires matching mass/constraint audits, trajectory differences no larger
 than the principal solver's discretization-error envelope, and agreement in
 primary gain/frontier quadrant, queue-burden sign and viability classification.
@@ -643,7 +666,7 @@ evidence retention. Apply the same matched-block allocation and cross-runtime
 sentinel rules; do not confound algorithm, incident, city, demand or behaviour
 levels with a server identity.
 
-Phase 3 contains 432 certificate problems plus approximately 430 independent
+Phase 3 contains 432 certificate problems plus exactly 343 independent
 replays. Use CPU dynamic programming/MIP/branch-and-bound workers with explicit
 per-problem limits. GPU acceleration may support an exploratory surrogate or
 policy proposal, but a surrogate cannot replace independent forward
