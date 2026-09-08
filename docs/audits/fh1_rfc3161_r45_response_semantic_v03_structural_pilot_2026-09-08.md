@@ -95,6 +95,37 @@ access its temporary directory and failed during fixture setup and session
 cleanup. The exact controlled non-sandbox rerun above is the recorded result;
 the discarded infrastructure run is not counted as a code failure.
 
+## Exact cross-machine compatibility replay
+
+Commit `3058707b0f2bc7b1eb3066cc70a51ce92224d206` was exported as a
+5,694,051-byte Git archive with SHA-256
+`43e0bb650c44f42621333737df3d6055ac833e30cdc4fb946ddd1f28010968dc`.
+CPU1 and CPU2 independently reproduced that archive identity, verified all 645
+listed checksum entries, reconstructed the 8,206-byte semantic snapshot with
+SHA-256
+`d6af5464431b7668bd149dcdfdfe305683aad92cd1123943869fa3149e777d88`,
+and ran the same two focused test modules.
+
+| Host | Software environment | Processor identity | Result |
+| --- | --- | --- | --- |
+| local `TrafficS` | Windows 11; Python 3.13.12; `cryptography` 46.0.7; pytest 9.1.1 | Intel64 Family 6 Model 189 Stepping 1 | 53 passed |
+| CPU1 `DESKTOP-Q963DSF` | Windows 10; Python 3.13.13; `cryptography` 45.0.7; pytest 9.1.1 | AMD64 Family 25 Model 1 Stepping 1 | 53 passed |
+| CPU2 `DESKTOP-HVSQKOI` | Windows 10; Python 3.12.7; `cryptography` 43.0.0; pytest 7.4.4 | AMD64 Family 25 Model 1 Stepping 1 | 53 passed |
+
+The first remote harness attempt on each CPU verified all 645 files, then
+stopped before snapshot construction or test collection because Windows
+PowerShell 5.1 stripped quotes from an auxiliary Python `-c` environment-print
+command. The corrected harness passed Python source through standard input and
+used a fresh extraction directory. This was a harness argument-encoding
+failure, not a semantic test failure.
+
+Both remote `cryptography` releases are below the declared project range
+`>=46.0,<47`, and CPU2's pytest release is below the declared development-test
+range. Their agreement is therefore an adverse compatibility observation, not
+qualification of those environments. It does not prove end-to-end dependency
+independence, executing-code identity, machine equivalence, or permission to
+pool road-traffic simulation or scientific results.
+
 ## Decoder and dependency boundary
 
 The v0.3 implementation directly parses the response-controlled dynamic leaf,
@@ -121,18 +152,18 @@ different machines are equivalent.
 - The artifact body digest and in-memory seal detect accidental or same-process
   drift; they are not signatures and do not exclude a same-privilege actor that
   can modify and restore all inputs and code.
-- Cross-machine replay and a differential malformed-input corpus have not yet
-  been attached to this v0.3 audit. Their environments, exact archives,
-  manifests, counts, and outcomes are pending audit supplementation. No
-  machine-equivalence or pooling statement is permitted in the meantime.
+- The cross-machine replay covers the same finite ordinary/adversarial corpus;
+  it is not yet a generated differential malformed-input corpus spanning all
+  strict-DER parser branches.
 
 These P2 items do not change the fail-closed, non-authorizing status, but they
 prevent any broader parser-completeness or portability claim.
 
 ## Required next order
 
-1. Attach an exact checksum-bound cross-machine differential replay to this
-   audit; record actual results only after it completes.
+1. Extend the exact checksum-bound cross-machine replay with a generated,
+   bounded differential malformed-input corpus; keep every machine result
+   separate.
 2. Complete and adversarially test a module-owned, non-injectable PRE/POST
    runtime-identity bracket. The present snapshot cannot establish executing
    source or runtime identity.
