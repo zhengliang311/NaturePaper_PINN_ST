@@ -113,6 +113,26 @@ sample; it does not prove general machine equivalence and does not authorize
 pooling of numerical or scientific results. All machine-equivalence and
 cross-machine-pooling fields therefore remain false.
 
+## Post-replay diagnostic correction
+
+A subsequent cross-version code review found one diagnostic-boundary defect.
+The module error type is a `ValueError`, while the Name-decoder exception tuple
+also includes `ValueError`. Issuer or subject byte disagreement raised inside
+that decoder `try` block was therefore rejected safely but remapped to the
+generic `DYNAMIC_SIGNER_NAME` code. Decoder calls are now isolated from the
+component comparisons, so a decoder failure remains `DYNAMIC_SIGNER_NAME` and
+a successfully decoded but unequal issuer or subject retains its precise
+component code. An injected decoder-disagreement regression test demonstrates
+the distinction. The focused semantic suite now comprises 31 passed tests, and
+Ruff passes. This correction changes no accepted input, no retained bytes, and
+no validation or authorization state.
+
+The remaining typed X.509 extension interpretation still intentionally depends
+on the declared `cryptography` runtime after module-owned strict-DER framing and
+duplicate checks. The three-host observation does not establish identical
+failure-code behavior for every malformed certificate; a differential malformed
+corpus remains required before making such a claim.
+
 ## Separate signature-only diagnostic
 
 Outside the semantic factory, a local diagnostic independently applied

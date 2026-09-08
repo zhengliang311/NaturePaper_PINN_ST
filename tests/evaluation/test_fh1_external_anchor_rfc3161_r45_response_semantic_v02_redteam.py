@@ -717,6 +717,17 @@ def test_duplicate_basic_constraints_is_normalized_to_the_module_error(
     assert captured.value.code == "DYNAMIC_SIGNER_EXTENSION"
 
 
+def test_name_decoder_disagreement_retains_the_specific_component_code(
+    response: bytes,
+    configured_profile,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(semantic_v02, "_decoded_name_der", lambda _name: b"\x30\x00")
+    with pytest.raises(Error) as captured:
+        _parse(response, configured_profile)
+    assert captured.value.code == "DYNAMIC_SIGNER_ISSUER"
+
+
 def test_one_octet_positive_nonce_is_rejected_by_the_configured_profile(
     response: bytes,
     configured_profile,

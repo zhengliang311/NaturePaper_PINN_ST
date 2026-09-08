@@ -673,6 +673,17 @@ def _load_certificate(raw: bytes, *, role: str) -> x509.Certificate:
         ) from exc
 
 
+def _decoded_name_der(name: x509.Name) -> bytes:
+    """Return decoder-produced Name DER without swallowing caller checks."""
+
+    try:
+        return name.public_bytes()
+    except _CRYPTOGRAPHY_DECODE_ERRORS as exc:
+        raise FH1ExternalAnchorRFC3161R45ResponseSemanticV02Error(
+            "DYNAMIC_SIGNER_NAME", "certificate Name DER cannot be reproduced"
+        ) from exc
+
+
 def _raw_extension_values(
     certificate_der: bytes,
     extensions_node: legacy_v01._Node,
@@ -806,17 +817,15 @@ def _validate_dynamic_signer(
             "DYNAMIC_SIGNER_ISSUER",
             "dynamic signer issuer Name differs from the exact Offline R45 CA subject",
         )
-    try:
-        if certificate.issuer.public_bytes() != issuer_der:
-            _fail("DYNAMIC_SIGNER_ISSUER", "dynamic signer issuer decoder disagreement")
-        if certificate.subject.public_bytes() != subject_der:
-            _fail("DYNAMIC_SIGNER_SUBJECT", "dynamic signer subject decoder disagreement")
-        if offline_ca.subject.public_bytes() != offline_subject_der:
-            _fail("DYNAMIC_SIGNER_ISSUER", "Offline R45 CA subject decoder disagreement")
-    except _CRYPTOGRAPHY_DECODE_ERRORS as exc:
-        raise FH1ExternalAnchorRFC3161R45ResponseSemanticV02Error(
-            "DYNAMIC_SIGNER_NAME", "certificate Name DER cannot be reproduced"
-        ) from exc
+    decoded_issuer_der = _decoded_name_der(certificate.issuer)
+    decoded_subject_der = _decoded_name_der(certificate.subject)
+    decoded_offline_subject_der = _decoded_name_der(offline_ca.subject)
+    if decoded_issuer_der != issuer_der:
+        _fail("DYNAMIC_SIGNER_ISSUER", "dynamic signer issuer decoder disagreement")
+    if decoded_subject_der != subject_der:
+        _fail("DYNAMIC_SIGNER_SUBJECT", "dynamic signer subject decoder disagreement")
+    if decoded_offline_subject_der != offline_subject_der:
+        _fail("DYNAMIC_SIGNER_ISSUER", "Offline R45 CA subject decoder disagreement")
     subject_attributes = _require_dynamic_subject(
         certificate_der,
         nodes.subject,
