@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-09-09 — M-Core v0.1 dual-CPU execution evidence
+
+- Executed the committed M-Core v0.1 archive twice on each of two CPU hosts.
+  All four processes completed without simulation or projection errors; the
+  four 980,861-byte reports were byte-identical despite distinct
+  Python/NumPy/linear-algebra stacks. The project-bounds CPU1 executions and
+  below-bound CPU2 compatibility diagnostics remain separate machine
+  observations and are not pooled as scientific replicates.
+- Added the complete returned host evidence and a strict receiver comparison.
+  Archive/source identities, preflight and postflight checksums, inventories,
+  process states, receipts, report schemas and all 2,880 retained trajectory
+  projections passed receiver validation. The comparison classification is
+  `CROSS_HOST_REPORT_BYTES_EQUAL_COMPATIBILITY_OBSERVATION`.
+- Recorded the result interpretation in a non-submission audit. No scheduled
+  finite directional gain reached one (overall maximum approximately 0.1259),
+  while the boundary-admission burden proxy increased in both legacy contexts.
+  Because the model is uncalibrated, the search is incomplete, the topology
+  contrast is confounded, the external queue is absent and no grid convergence,
+  independent replay or viability certificate exists, this is software-model
+  falsification evidence only and does not support empirical, causal or
+  publication-readiness claims.
+
 ## 2026-09-08 — finite-amplitude road-traffic model falsification scaffold
 
 - Added a reconstructible event-to-signal-plan bridge for localized road-link
