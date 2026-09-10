@@ -59,6 +59,7 @@ from .partial_fifo import (
     PartialFIFOFlowResult,
     mutual_restriction_partial_fifo_junction,
 )
+from .queued_network import QueuedNetworkSimulationResult, run_queued_synchronous_network
 from .scenarios import (
     ConstantCapacityProfile,
     IncidentCapacityProfile,
@@ -106,6 +107,7 @@ __all__ = [
     "NetworkStepResult",
     "OpenBoundary",
     "PartialFIFOFlowResult",
+    "QueuedNetworkSimulationResult",
     "SignalConfiguration",
     "SignalControllerState",
     "SignalMovement",
@@ -131,5 +133,6 @@ __all__ = [
     "project_union_signal_grants",
     "reconstruct_augmented_mass_ledger",
     "run_integrated_signal_network",
+    "run_queued_synchronous_network",
     "validate_cfl",
 ]

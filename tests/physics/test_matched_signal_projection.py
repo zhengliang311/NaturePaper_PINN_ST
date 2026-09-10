@@ -260,6 +260,19 @@ def test_python_and_numpy_real_scalar_types_remain_accepted() -> None:
     np.testing.assert_allclose(projection.union_factors, [0.8, 0.35, 0.0, 0.0])
 
 
+def test_signal_grants_reject_negative_zero() -> None:
+    grants = _grants()
+    grants["branch_green"] = -0.0
+
+    with pytest.raises(ValueError, match="canonical positive zero"):
+        project_union_signal_grants(
+            _identity(),
+            turning_ratios=(1.0, 0.4, 0.0, 0.5),
+            nominal_capacities=(100.0, 40.0, 0.0, 50.0),
+            signal_grant_by_action=grants,
+        )
+
+
 def test_positive_turning_to_zero_nominal_capacity_fails_closed() -> None:
     with pytest.raises(ValueError, match="positive turning ratio to zero nominal"):
         project_union_signal_grants(

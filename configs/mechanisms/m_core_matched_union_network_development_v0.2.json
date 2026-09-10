@@ -1,0 +1,390 @@
+{
+  "schema_version": "0.2.0",
+  "document_id": "M-CORE-MATCHED-UNION-ROAD-NETWORK-DEVELOPMENT-v0.2",
+  "status": "RESULT_INFORMED_UNCALIBRATED_DEVELOPMENT_EXECUTION_HELD",
+  "execution_authorized": false,
+  "scientific_scope": {
+    "domain": "urban_road_traffic_network_signal_control",
+    "network_meaning": "road_transportation_network_only",
+    "purpose": "result_neutral_machine_construction_and_software_validation_only",
+    "result_informed_development": true,
+    "physical_calibration_available": false,
+    "empirical_evidence_claimed": false,
+    "causal_effect_claimed": false,
+    "field_control_effectiveness_claimed": false,
+    "publication_readiness_claimed": false,
+    "computer_network_interpretation_allowed": false
+  },
+  "numeric_convention": {
+    "model_time_unit": "one_normalized_free_flow_link_travel_time",
+    "model_distance_unit": "one_normalized_road_link_length",
+    "density_unit": "fraction_of_single_lane_jam_density",
+    "flow_unit": "normalized_vehicle_mass_per_model_time_unit",
+    "normalization_rationale": "Unit road length, unit characteristic speeds and unit jam density remove an unsupported physical calibration while preserving the dimensionless CTM and CFL identities.",
+    "parameter_selection_used_observed_v0_2_outcomes": false,
+    "parameter_selection_guarantees_amplification_or_cycle_effect": false
+  },
+  "road_network_identity": {
+    "link_order": [
+      "SOURCE",
+      "TRUNK",
+      "FEEDBACK_RETURN",
+      "MATCHED_BYPASS",
+      "PRIMARY_EXIT"
+    ],
+    "node_order": [
+      "A",
+      "B"
+    ],
+    "source_link_order": [
+      "SOURCE"
+    ],
+    "sink_link_order": [
+      "MATCHED_BYPASS",
+      "PRIMARY_EXIT"
+    ],
+    "links": [
+      {
+        "link_id": "SOURCE",
+        "upstream_node_id": null,
+        "downstream_node_id": "A",
+        "length": 1.0,
+        "lane_count": 1
+      },
+      {
+        "link_id": "TRUNK",
+        "upstream_node_id": "A",
+        "downstream_node_id": "B",
+        "length": 1.0,
+        "lane_count": 1
+      },
+      {
+        "link_id": "FEEDBACK_RETURN",
+        "upstream_node_id": "B",
+        "downstream_node_id": "A",
+        "length": 1.0,
+        "lane_count": 1
+      },
+      {
+        "link_id": "MATCHED_BYPASS",
+        "upstream_node_id": "B",
+        "downstream_node_id": null,
+        "length": 1.0,
+        "lane_count": 1
+      },
+      {
+        "link_id": "PRIMARY_EXIT",
+        "upstream_node_id": "B",
+        "downstream_node_id": null,
+        "length": 1.0,
+        "lane_count": 1
+      }
+    ],
+    "fundamental_diagram": {
+      "type": "triangular",
+      "free_flow_speed": 1.0,
+      "congestion_wave_speed": 1.0,
+      "jam_density": 1.0,
+      "derived_critical_density": 0.5,
+      "derived_capacity": 0.5
+    },
+    "junction_A": {
+      "node_id": "A",
+      "node_type": "priority_merge",
+      "incoming_link_order": [
+        "SOURCE",
+        "FEEDBACK_RETURN"
+      ],
+      "outgoing_link_order": [
+        "TRUNK"
+      ],
+      "input_priorities": [
+        1.0,
+        1.0
+      ],
+      "priority_rationale": "Equal unit priorities are the permutation-symmetric normalized development choice; they are not calibrated merge priorities."
+    },
+    "junction_B": {
+      "node_id": "B",
+      "node_type": "mutual_restriction_partial_fifo",
+      "incoming_link_order": [
+        "TRUNK"
+      ],
+      "outgoing_link_order": [
+        "FEEDBACK_RETURN",
+        "MATCHED_BYPASS",
+        "PRIMARY_EXIT"
+      ],
+      "input_priorities": [
+        1.0
+      ],
+      "mutual_restriction_intervals": [
+        [
+          [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        ]
+      ],
+      "restriction_rationale": "Identity-only intervals encode three separated effective movement channels without assuming unmeasured cross-channel blocking; this is an uncalibrated development abstraction and not a claim about a physical one-lane approach.",
+      "lane_count_interpretation": "effective_jam_storage_multiplier_not_observed_physical_lane_count",
+      "partial_fifo_sensitivity_companion_status": "NOT_YET_FROZEN_EXECUTION_HELD"
+    }
+  },
+  "solver_grids": [
+    {
+      "solver_grid_id": "G0",
+      "cells_per_link": 4,
+      "dt": 0.1,
+      "derived_dx": 0.25,
+      "derived_cfl": 0.4
+    },
+    {
+      "solver_grid_id": "G1",
+      "cells_per_link": 8,
+      "dt": 0.05,
+      "derived_dx": 0.125,
+      "derived_cfl": 0.4
+    },
+    {
+      "solver_grid_id": "G2",
+      "cells_per_link": 16,
+      "dt": 0.025,
+      "derived_dx": 0.0625,
+      "derived_cfl": 0.4
+    },
+    {
+      "solver_grid_id": "G3",
+      "cells_per_link": 32,
+      "dt": 0.0125,
+      "derived_dx": 0.03125,
+      "derived_cfl": 0.4
+    }
+  ],
+  "solver_contract": {
+    "model": "SynchronousNetworkCTM",
+    "require_acyclic": false,
+    "mass_balance_tolerance": 1e-12,
+    "execution_interface": "construction_only_with_fail_closed_signal_factors_until_all_declared_holds_are_closed"
+  },
+  "external_boundaries": {
+    "source_arrival_rate_by_link": {
+      "SOURCE": 0.25
+    },
+    "initial_external_queue_by_source_and_class": {
+      "SOURCE": {
+        "AGGREGATE_VEHICLE_CLASS": 0.0
+      }
+    },
+    "sink_supply_rate_by_link": {
+      "MATCHED_BYPASS": 0.5,
+      "PRIMARY_EXIT": 0.5
+    },
+    "source_arrival_rationale": "The external arrival is one half of source-link capacity, but the ON arm nominal recirculating identity places trunk load exactly at capacity; it is not a strictly subcritical ON operating point and cannot stand alone as mechanism evidence.",
+    "sink_supply_rationale": "Each external sink exposes the full normalized single-link capacity so the paired branch change does not alter a downstream boundary parameter."
+  },
+  "matched_parameterization": {
+    "topology_order": [
+      "MATCHED_RETURN_OFF",
+      "MATCHED_RETURN_ON"
+    ],
+    "beta_branch": 0.5,
+    "beta_primary_exit": 0.5,
+    "branch_nominal_capacity_C": 0.25,
+    "primary_nominal_capacity_Cp": 0.25,
+    "capacity_definition": "beta_times_common_trunk_fd_capacity",
+    "off_nominal_trunk_load_fraction_of_capacity": 0.5,
+    "on_nominal_trunk_load_fraction_of_capacity": 1.0,
+    "on_nominal_load_identity": "q_trunk=q_source/(1-beta_branch)=0.5",
+    "operating_point_sensitivity_companion_status": "NOT_YET_FROZEN_EXECUTION_HELD",
+    "single_operating_point_supports_mechanism_claim": false,
+    "endpoint_rows": [
+      {
+        "topology_id": "MATCHED_RETURN_OFF",
+        "alpha": 0.0,
+        "turning_ratios_in_B_outgoing_order": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "nominal_movement_capacities_in_B_outgoing_order": [
+          0.0,
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "topology_id": "MATCHED_RETURN_ON",
+        "alpha": 1.0,
+        "turning_ratios_in_B_outgoing_order": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "nominal_movement_capacities_in_B_outgoing_order": [
+          0.25,
+          0.0,
+          0.25
+        ]
+      }
+    ],
+    "interpretation": "alpha redirects one fixed branch fraction and its paired service capacity between a feedback return and a geometrically matched external bypass; it is not a pure topology intervention independent of routing."
+  },
+  "signal_identity": {
+    "identity_scope": "static_union_to_active_projection_identity_only_not_an_executable_signal_plan",
+    "movement_order": [
+      [
+        "TRUNK",
+        "FEEDBACK_RETURN"
+      ],
+      [
+        "TRUNK",
+        "MATCHED_BYPASS"
+      ],
+      [
+        "TRUNK",
+        "PRIMARY_EXIT"
+      ]
+    ],
+    "projection_phase_membership_order": [
+      {
+        "phase_id": "STATIC_BRANCH_MEMBERSHIP",
+        "movement_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "phase_id": "STATIC_PRIMARY_MEMBERSHIP",
+        "movement_indices": [
+          2
+        ]
+      }
+    ],
+    "canonical_conflict_edges": null,
+    "minimum_green": null,
+    "yellow": null,
+    "all_red": null,
+    "request_stream": null,
+    "per_step_action_grants": null,
+    "action_coordinate_order": [
+      "SHARED_BRANCH_SERVICE",
+      "PRIMARY_EXIT_SERVICE"
+    ],
+    "action_coordinate_by_movement_index": [
+      "SHARED_BRANCH_SERVICE",
+      "SHARED_BRANCH_SERVICE",
+      "PRIMARY_EXIT_SERVICE"
+    ],
+    "branch_action_coordinate": "SHARED_BRANCH_SERVICE",
+    "construction_probe_signal_grant_by_action": {
+      "SHARED_BRANCH_SERVICE": 1.0,
+      "PRIMARY_EXIT_SERVICE": 1.0
+    },
+    "return_movement_index": 0,
+    "bypass_movement_index": 1
+  },
+  "topology_audit": {
+    "nominal_positive_capacity_definition": "positive_turning_ratio_and_positive_alpha_conditioned_nominal_capacity",
+    "effective_event_graph_definition": "nominal_positive_capacity_movement_and_positive_time_varying_signal_factor_and_positive_time_varying_event_factor",
+    "nominal_off_expected_edge_order": [
+      [
+        "SOURCE",
+        "TRUNK"
+      ],
+      [
+        "FEEDBACK_RETURN",
+        "TRUNK"
+      ],
+      [
+        "TRUNK",
+        "MATCHED_BYPASS"
+      ],
+      [
+        "TRUNK",
+        "PRIMARY_EXIT"
+      ]
+    ],
+    "nominal_on_expected_edge_order": [
+      [
+        "SOURCE",
+        "TRUNK"
+      ],
+      [
+        "FEEDBACK_RETURN",
+        "TRUNK"
+      ],
+      [
+        "TRUNK",
+        "FEEDBACK_RETURN"
+      ],
+      [
+        "TRUNK",
+        "PRIMARY_EXIT"
+      ]
+    ],
+    "on_exact_cycle_witness": [
+      "TRUNK",
+      "FEEDBACK_RETURN",
+      "TRUNK"
+    ],
+    "full_return_loss_may_remove_effective_cycle_without_changing_nominal_identity": true
+  },
+  "matched_initial_state_constraints": {
+    "return_and_bypass_density_must_be_exact_zero_at_start": true,
+    "other_link_cell_densities_identical_between_arms": true,
+    "initial_state_direction_support_on_return_or_bypass_forbidden": true,
+    "base_state_density_vectors": null,
+    "initial_state_direction_vectors": null
+  },
+  "unresolved_execution_holds": [
+    "BASE_STATE_DENSITY_VECTORS",
+    "INITIAL_STATE_DIRECTION_VECTORS",
+    "COMPOSITE_OUTPUT_COORDINATE_LAYOUTS",
+    "SIGNAL_CONFLICT_PHASE_TIMING_REQUEST_STREAM_AND_PER_STEP_GRANTS",
+    "QUEUED_NETWORK_RUNNER_BINDING",
+    "PARTIAL_FIFO_RESTRICTION_SENSITIVITY_COMPANION",
+    "SUBCRITICAL_ON_OPERATING_POINT_SENSITIVITY_COMPANION",
+    "BALANCED_SHARDS_AND_CROSS_RUNTIME_SENTINELS",
+    "SOURCE_ARCHIVE_RUNTIME_HOST_AND_ATTEMPT_BINDING"
+  ],
+  "claim_boundary": "This byte-bound contract is result-informed, uncalibrated software development. It runs no research experiment and supports no empirical, causal, operational-safety, field-control or publication-readiness claim."
+}

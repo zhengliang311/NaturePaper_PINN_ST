@@ -5,6 +5,10 @@ __pycache__/
 /test-tmp-*/
 /.test-tmp-*/
 /checksum-temp-*/
+/.tmp_base_state_*/
+/.tmp_output_coord*/
+/.tmp_pycache_*/
+/.tmp_pytest_*/
 .mypy_cache/
 .ruff_cache/
 .coverage

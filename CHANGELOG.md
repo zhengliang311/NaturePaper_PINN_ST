@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-09-11 — M-Core v0.2 matched execution-coordinate contracts
+
+- Implemented the byte-bound five-link matched fixed-union urban road network,
+  its identity-safe return/bypass signal projection and G0--G3 normalized
+  construction, while retaining explicit holds on an executable conflict,
+  phase-timing, request and per-step grant plan.
+- Added a single-source, aggregate-class queued road-network runner that couples
+  `Q/dt + arrival` to source demand, binds realized source inflow back to queue
+  admission and retains independent augmented mass and immutable network-flow
+  evidence.
+- Added result-neutral `FREE`, `NEAR_CRITICAL` and `QUEUED_BUT_FEASIBLE` base
+  states, four initial-direction templates and exact dormant-road feasibility
+  checks across the frozen solver-grid identities.
+- Added four homogeneous output-coordinate families, active-road and movement
+  support projections, N+1 boundary-layout requirements, paired
+  perturbed-minus-reference responses and contract-derived directional-ratio
+  classification; adversarial counterexamples involving raw norms, forged
+  layouts, dormant coordinates, impossible storage totals, subnormal zero-dose
+  aliases, horizon identity, physical flow bounds and hostile types now fail
+  closed; physical-invariant comparison tolerance and scope are byte-bound.
+- Recorded the remaining signal/runner, N+1 diagnostic, effective-capacity,
+  pairing/authenticity, partial-FIFO, subcritical-ON, shard and cross-machine
+  holds. No v0.2 road-traffic research experiment was run and this internal
+  milestone establishes no scientific result or Nature-family submission
+  readiness.
+
 ## 2026-09-09 — M-Core v0.2 result-neutral roster and physics primitives
 
 - Materialized and strictly validated the held Phase 1 design roster: 1,272

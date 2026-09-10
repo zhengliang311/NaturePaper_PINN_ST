@@ -138,6 +138,10 @@ def _grant_snapshot(
             snapshot[coordinate],
             name=f"signal_grant_by_action[{coordinate!r}]",
         )
+        if grant == 0.0 and np.signbit(grant):
+            raise ValueError(
+                f"signal_grant_by_action[{coordinate!r}] must use canonical positive zero"
+            )
         if grant < 0.0 or grant > 1.0:
             raise ValueError(f"signal_grant_by_action[{coordinate!r}] must be finite and in [0, 1]")
         canonical[coordinate] = grant
