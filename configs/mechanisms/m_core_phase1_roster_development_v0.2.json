@@ -197,7 +197,18 @@
     "selection_count_formula": "floor(954*0.10)",
     "selection_count": 95,
     "selected_ranks_one_based": [1, 95],
-    "candidate_selected_field_semantics": "canonical_scenario_is_selected_for_a_G3_execution_not_current_row_uses_G3"
+    "candidate_selected_field_semantics": "canonical_scenario_is_selected_for_a_G3_execution_not_current_row_uses_G3",
+    "hash_selected_planned_grid_role": "G3_HASH_SELECTED_SENTINEL",
+    "reference_closure_rule": "EVERY_G3_HASH_SELECTED_CANONICAL_SCENARIO_BINDS_A_SAME_GRID_CANONICAL_ZERO_REFERENCE",
+    "capacity_reference_identity": "CANONICAL::EVENT::ZERO::{topology_id}::{base_state_id}",
+    "initial_state_reference_identity": "CANONICAL::INITIAL::ZERO::{topology_id}::{base_state_id}::{event_context_id}",
+    "required_reference_count": 17,
+    "hash_selected_reference_count": 1,
+    "reference_support_count": 16,
+    "reference_support_order": "FULL_SHA256_RANK_THEN_CANONICAL_SCENARIO_ID_ASCII",
+    "reference_support_planned_grid_role": "G3_REFERENCE_SUPPORT",
+    "reference_support_candidate_selected": false,
+    "reference_support_rows_are_scientific_samples": false
   },
   "cross_runtime_sentinel_selection": {
     "status": "NOT_SCHEDULED_EXECUTION_HELD",
@@ -279,21 +290,22 @@
     "logical_unresolved_rows": 936,
     "canonical_scenarios": 954,
     "standard_grid_execution_rows": 2862,
-    "g3_execution_rows": 95,
+    "g3_hash_selected_execution_rows": 95,
+    "g3_required_reference_scenarios": 17,
+    "g3_reference_support_execution_rows": 16,
+    "g3_execution_rows": 111,
     "legacy_execution_rows": 26,
-    "execution_rows": 2983,
+    "execution_rows": 2999,
     "measurement_definitions": 192,
-    "primary_template_rows": 2983,
-    "maximum_full_sensitivity_keys": 572736
+    "primary_template_rows": 2999,
+    "maximum_full_sensitivity_keys": 575808
   },
   "execution_hold_reasons": [
-    "matched_union_road_network_contract_not_yet_implemented_and_validated",
-    "union_to_active_signal_projection_not_yet_implemented_and_validated",
-    "explicit_external_queue_coordinate_not_yet_implemented_and_validated",
-    "initial_state_direction_vectors_and_feasibility_not_yet_implemented_and_validated",
-    "supporting_compound_measurement_coordinate_layouts_not_yet_frozen",
+    "bound_queued_matched_execution_runner_and_terminal_diagnostic_not_yet_implemented_and_validated",
+    "raw_reference_perturbation_pairing_not_yet_implemented_and_validated",
     "cross_runtime_sentinel_and_balanced_shard_rule_not_yet_frozen",
-    "source_archive_runtime_host_shard_repeat_and_attempt_bindings_are_null"
+    "source_archive_runtime_host_shard_repeat_and_attempt_bindings_are_null",
+    "failure_preserving_no_overwrite_execution_receiver_not_yet_implemented_and_validated"
   ],
   "retention_and_inference_boundaries": {
     "all_logical_rows_retained": true,

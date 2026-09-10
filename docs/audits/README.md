@@ -16,6 +16,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `nature_signalcontrol_asset_audit_v1.md`：已完成的外部项目资产、许可、污染和受控导入审计；当前结论为全部阻断导入。
 - `real_data_feasibility_v1.md`：公开现实数据的证据链适配、缺口和零结果导向可行性筛查。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
+- `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `t2_sumo_asset_role_freeze_2026-08-27.md`：原创双走廊 SUMO 结构活动的外部资产隔离、内部开发冻结、硬门与停止规则；当前活动未运行。
 - `t2_adapter_contract_redteam_2026-08-27.md`：T2 schema 0.3.0 的执行前反证、拒绝依据与 0.4.0 修正规则。
 - `t2_demand_behaviour_freeze_gap_2026-08-27.md`：T2 v0.4 需求生成、OD 路线与 B1/B2 行为语义的执行前缺口和 v0.5 必需冻结项。

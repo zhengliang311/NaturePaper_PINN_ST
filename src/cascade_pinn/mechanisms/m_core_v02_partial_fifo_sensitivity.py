@@ -36,7 +36,7 @@ M_CORE_V02_PARTIAL_FIFO_SENSITIVITY_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_v02_partial_fifo_sensitivity.json"
 )
 M_CORE_V02_PARTIAL_FIFO_SENSITIVITY_CONFIG_SHA256 = (
-    "a68759de417ab0acb220fcb82c508057117292f2e980f9a2f29d693df9a08b50"
+    "37abb293b30d46403c24ea1bd36ae9ed36d63747f52253ec9669ff6ff5891c17"
 )
 M_CORE_V02_PARTIAL_FIFO_SENSITIVITY_STATUS = (
     "RESULT_BLIND_PARTIAL_FIFO_SENSITIVITY_CONTRACT_EXECUTION_HELD"
@@ -102,7 +102,7 @@ _BOUND_CONFIGURATION_IDENTITIES = (
         "base_state_config_path",
         "configs/mechanisms/m_core_v02_base_states.json",
         "base_state_config_sha256",
-        "83483d552ea0cfdd44d9ac0542e820e77ffe9541bc6bae1b18a2c6725ec5db02",
+        "02bc819a57bb177493c1460df8302ba07f19c3522f6d0781534b05e3832d2f78",
     ),
     (
         "matched_union_config_path",
@@ -114,13 +114,13 @@ _BOUND_CONFIGURATION_IDENTITIES = (
         "output_coordinate_config_path",
         "configs/mechanisms/m_core_v02_output_coordinates.json",
         "output_coordinate_config_sha256",
-        "95c7497c8e9e6098be2c0382437d9f7521f74c6aa29f1a57b91c846062f5f76b",
+        "eedfd8bedef97b04e366291faaec6de6b68a3c039f16490017e5561ca8799cce",
     ),
     (
         "phase1_roster_config_path",
         "configs/mechanisms/m_core_phase1_roster_development_v0.2.json",
         "phase1_roster_config_sha256",
-        "b3a43a0ef778c9d7c90d738a5e2df5808097b850e8b04817f9ec64b8aaa25d23",
+        "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220",
     ),
 )
 
@@ -218,7 +218,7 @@ def _validate_runtime_identity() -> None:
         type(M_CORE_V02_PARTIAL_FIFO_SENSITIVITY_CONFIG_SHA256) is not str
         or not _HEX64.fullmatch(M_CORE_V02_PARTIAL_FIFO_SENSITIVITY_CONFIG_SHA256)
         or M_CORE_V02_PARTIAL_FIFO_SENSITIVITY_CONFIG_SHA256
-        != "a68759de417ab0acb220fcb82c508057117292f2e980f9a2f29d693df9a08b50"
+        != "37abb293b30d46403c24ea1bd36ae9ed36d63747f52253ec9669ff6ff5891c17"
     ):
         raise MCoreV02PartialFIFOSensitivityConfigurationError(
             "runtime configuration digest drifted"
@@ -715,6 +715,11 @@ def _validate_document(document: object) -> dict[str, Any]:
             "expected_logical_rows",
             "expected_maximum_full_sensitivity_keys",
             "g3_group_selection_rule",
+            "g3_hash_selected_base_scenario_groups",
+            "g3_reference_support_base_scenario_groups",
+            "g3_reference_support_expanded_rows",
+            "g3_reference_support_groups_are_hash_selected",
+            "g3_reference_support_rows_are_scientific_samples",
             "legacy_execution_rows_are_not_expanded",
             "phase1_base_canonical_scenarios",
             "phase1_base_logical_rows",
@@ -725,16 +730,22 @@ def _validate_document(document: object) -> dict[str, Any]:
     )
     expected_roster = {
         "expected_canonical_scenarios": 2862,
-        "expected_execution_rows_including_26_unexpanded_legacy_rows": 8897,
+        "expected_execution_rows_including_26_unexpanded_legacy_rows": 8945,
         "expected_g0_rows_including_26_unexpanded_legacy_rows": 2888,
         "expected_g1_rows": 2862,
         "expected_g2_rows": 2862,
-        "expected_g3_rows": 285,
+        "expected_g3_rows": 333,
         "expected_logical_rows": 3816,
-        "expected_maximum_full_sensitivity_keys": 1708224,
+        "expected_maximum_full_sensitivity_keys": 1717440,
         "g3_group_selection_rule": (
-            "SELECT_EXISTING_95_BASE_CANONICAL_SCENARIO_GROUPS_THEN_EXPAND_ALL_THREE_STRUCTURES"
+            "EXPAND_95_HASH_SELECTED_AND_16_REFERENCE_SUPPORT_BASE_G3_GROUPS_"
+            "ACROSS_ALL_THREE_STRUCTURES"
         ),
+        "g3_hash_selected_base_scenario_groups": 95,
+        "g3_reference_support_base_scenario_groups": 16,
+        "g3_reference_support_expanded_rows": 48,
+        "g3_reference_support_groups_are_hash_selected": False,
+        "g3_reference_support_rows_are_scientific_samples": False,
         "legacy_execution_rows_are_not_expanded": 26,
         "phase1_base_canonical_scenarios": 954,
         "phase1_base_logical_rows": 1272,

@@ -27,7 +27,7 @@ M_CORE_V02_OUTPUT_COORDINATES_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_v02_output_coordinates.json"
 )
 M_CORE_V02_OUTPUT_COORDINATES_CONFIG_SHA256 = (
-    "95c7497c8e9e6098be2c0382437d9f7521f74c6aa29f1a57b91c846062f5f76b"
+    "eedfd8bedef97b04e366291faaec6de6b68a3c039f16490017e5561ca8799cce"
 )
 M_CORE_MATCHED_UNION_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_matched_union_network_development_v0.2.json"
@@ -39,7 +39,7 @@ M_CORE_PHASE1_ROSTER_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_phase1_roster_development_v0.2.json"
 )
 M_CORE_PHASE1_ROSTER_CONFIG_SHA256 = (
-    "b3a43a0ef778c9d7c90d738a5e2df5808097b850e8b04817f9ec64b8aaa25d23"
+    "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220"
 )
 
 CONTRACT_STATUS = "RESULT_NEUTRAL_OUTPUT_COORDINATE_CONTRACT_EXECUTION_HELD"

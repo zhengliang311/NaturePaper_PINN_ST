@@ -21,7 +21,7 @@ M_CORE_PHASE1_ROSTER_V02_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_phase1_roster_development_v0.2.json"
 )
 M_CORE_PHASE1_ROSTER_V02_CONFIG_SHA256 = (
-    "b3a43a0ef778c9d7c90d738a5e2df5808097b850e8b04817f9ec64b8aaa25d23"
+    "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220"
 )
 ROSTER_STATUS = "DESIGN_ROSTER_COMPLETE_EXECUTION_HELD"
 
@@ -71,6 +71,16 @@ _UNBOUND_EXECUTION_FIELDS = (
     "shard_id",
     "scheduled_repeat_id",
     "attempt_id",
+)
+_G3_HASH_SELECTED_ROLE = "G3_HASH_SELECTED_SENTINEL"
+_G3_REFERENCE_SUPPORT_ROLE = "G3_REFERENCE_SUPPORT"
+_STANDARD_GRID_ROLE = "STANDARD_GRID"
+_EXECUTION_HOLD_REASONS = (
+    "bound_queued_matched_execution_runner_and_terminal_diagnostic_not_yet_implemented_and_validated",
+    "raw_reference_perturbation_pairing_not_yet_implemented_and_validated",
+    "cross_runtime_sentinel_and_balanced_shard_rule_not_yet_frozen",
+    "source_archive_runtime_host_shard_repeat_and_attempt_bindings_are_null",
+    "failure_preserving_no_overwrite_execution_receiver_not_yet_implemented_and_validated",
 )
 
 
@@ -276,12 +286,15 @@ def _validate_configuration(document: Mapping[str, Any]) -> None:
         "logical_unresolved_rows": 936,
         "canonical_scenarios": 954,
         "standard_grid_execution_rows": 2862,
-        "g3_execution_rows": 95,
+        "g3_hash_selected_execution_rows": 95,
+        "g3_required_reference_scenarios": 17,
+        "g3_reference_support_execution_rows": 16,
+        "g3_execution_rows": 111,
         "legacy_execution_rows": 26,
-        "execution_rows": 2983,
+        "execution_rows": 2999,
         "measurement_definitions": 192,
-        "primary_template_rows": 2983,
-        "maximum_full_sensitivity_keys": 572736,
+        "primary_template_rows": 2999,
+        "maximum_full_sensitivity_keys": 575808,
     }
     for key, expected in expected_counts.items():
         if type(counts.get(key)) is not int or counts[key] != expected:
@@ -289,13 +302,42 @@ def _validate_configuration(document: Mapping[str, Any]) -> None:
     g3 = _exact_dict(document.get("g3_selection"), name="g3_selection")
     selection_count = _exact_integer(g3.get("selection_count"), name="G3 selection count")
     domain_separator = _exact_string(g3.get("domain_separator"), name="G3 domain separator")
+    selected_ranks = _exact_list(g3.get("selected_ranks_one_based"), name="G3 selected rank bounds")
     if (
         selection_count != 95
         or domain_separator != "MCORE02|PHASE1|G3|"
+        or len(selected_ranks) != 2
+        or any(type(value) is not int for value in selected_ranks)
+        or selected_ranks != [1, 95]
         or g3.get("candidate_selected_field_semantics")
         != "canonical_scenario_is_selected_for_a_G3_execution_not_current_row_uses_G3"
+        or g3.get("hash_selected_planned_grid_role") != _G3_HASH_SELECTED_ROLE
+        or g3.get("reference_closure_rule")
+        != "EVERY_G3_HASH_SELECTED_CANONICAL_SCENARIO_BINDS_A_SAME_GRID_CANONICAL_ZERO_REFERENCE"
+        or g3.get("capacity_reference_identity")
+        != "CANONICAL::EVENT::ZERO::{topology_id}::{base_state_id}"
+        or g3.get("initial_state_reference_identity")
+        != ("CANONICAL::INITIAL::ZERO::{topology_id}::{base_state_id}::{event_context_id}")
+        or type(g3.get("required_reference_count")) is not int
+        or g3["required_reference_count"] != 17
+        or type(g3.get("hash_selected_reference_count")) is not int
+        or g3["hash_selected_reference_count"] != 1
+        or type(g3.get("reference_support_count")) is not int
+        or g3["reference_support_count"] != 16
+        or g3.get("reference_support_order") != "FULL_SHA256_RANK_THEN_CANONICAL_SCENARIO_ID_ASCII"
+        or g3.get("reference_support_planned_grid_role") != _G3_REFERENCE_SUPPORT_ROLE
+        or g3.get("reference_support_candidate_selected") is not False
+        or g3.get("reference_support_rows_are_scientific_samples") is not False
     ):
         raise MCorePhase1RosterConfigurationError("G3 selection rule drifted")
+    hold_reasons = _exact_list(
+        document.get("execution_hold_reasons"), name="execution hold reasons"
+    )
+    if (
+        any(type(reason) is not str for reason in hold_reasons)
+        or tuple(hold_reasons) != _EXECUTION_HOLD_REASONS
+    ):
+        raise MCorePhase1RosterConfigurationError("execution hold reasons drifted")
     legacy = _exact_dict(document.get("legacy_context"), name="legacy context")
     _exact_unique_string_list(legacy.get("topology_ids"), name="legacy topologies", length=2)
     for field in (
@@ -774,6 +816,116 @@ def _rank_g3_scenario_ids(
     ]
 
 
+def _g3_reference_scenario_id(canonical: Mapping[str, Any]) -> str:
+    """Derive one canonical zero-reference identity without trusting pair labels."""
+
+    if type(canonical) is not dict:
+        raise MCorePhase1RosterConfigurationError(
+            "G3 reference derivation requires an exact canonical-row object"
+        )
+    scenario_id = _exact_string(canonical.get("scenario_id"), name="canonical scenario id")
+    family = _exact_string(
+        canonical.get("perturbation_family"), name="canonical perturbation family"
+    )
+    topology = _exact_string(canonical.get("topology_id"), name="canonical topology")
+    base_state = _exact_string(canonical.get("base_state_id"), name="canonical base state")
+    role = _exact_string(canonical.get("canonical_role"), name="canonical role")
+    epsilon = _exact_string(canonical.get("epsilon"), name="canonical epsilon")
+    epsilon_milli = _epsilon_milli(epsilon)
+    if family == "MOVEMENT_CAPACITY_LOSS":
+        reference_id = f"CANONICAL::EVENT::ZERO::{topology}::{base_state}"
+        zero_role = "ZERO_CAPACITY_EVENT_PARENT"
+        positive_role = "POSITIVE_CAPACITY_EVENT"
+    elif family == "INITIAL_STATE_PERTURBATION":
+        event_context = _exact_string(
+            canonical.get("event_context_id"), name="canonical event context"
+        )
+        reference_id = f"CANONICAL::INITIAL::ZERO::{topology}::{base_state}::{event_context}"
+        zero_role = "ZERO_INITIAL_STATE_PARENT"
+        positive_role = "POSITIVE_INITIAL_STATE_PERTURBATION"
+    else:
+        raise MCorePhase1RosterConfigurationError(
+            "G3 reference derivation encountered an unknown perturbation family"
+        )
+    if role == zero_role:
+        if epsilon_milli != 0 or scenario_id != reference_id:
+            raise MCorePhase1RosterConfigurationError(
+                "canonical zero-reference identity or dose drifted"
+            )
+    elif role == positive_role:
+        if epsilon_milli <= 0:
+            raise MCorePhase1RosterConfigurationError(
+                "positive canonical scenario acquired a zero dose"
+            )
+    else:
+        raise MCorePhase1RosterConfigurationError(
+            "canonical role is incompatible with its perturbation family"
+        )
+    return reference_id
+
+
+def _g3_execution_plan(
+    document: Mapping[str, Any], canonical_rows: Sequence[Mapping[str, Any]]
+) -> tuple[
+    dict[str, tuple[str, int]],
+    tuple[str, ...],
+    tuple[str, ...],
+    tuple[str, ...],
+]:
+    """Rebuild hash selection and its same-grid zero-reference closure."""
+
+    canonical_by_id: dict[str, dict[str, Any]] = {}
+    scenario_ids: list[str] = []
+    for index, row in enumerate(canonical_rows):
+        if type(row) is not dict:
+            raise MCorePhase1RosterConfigurationError(
+                f"canonical scenario[{index}] must be an exact object"
+            )
+        scenario_id = _exact_string(row.get("scenario_id"), name="canonical scenario id")
+        if scenario_id in canonical_by_id:
+            raise MCorePhase1RosterConfigurationError("canonical scenario IDs are not unique")
+        canonical_by_id[scenario_id] = row
+        scenario_ids.append(scenario_id)
+    g3_config = _exact_dict(document["g3_selection"], name="g3 selection")
+    ranking = _rank_g3_scenario_ids(
+        scenario_ids,
+        domain_separator=_exact_string(g3_config["domain_separator"], name="G3 domain separator"),
+    )
+    rank_by_id = {scenario_id: (digest, rank) for scenario_id, digest, rank in ranking}
+    selected_count = _exact_integer(g3_config["selection_count"], name="G3 selection count")
+    selected_ids = tuple(scenario_id for scenario_id, _digest, _rank in ranking[:selected_count])
+    selected_set = set(selected_ids)
+    required_reference_set = {
+        _g3_reference_scenario_id(canonical_by_id[scenario_id]) for scenario_id in selected_ids
+    }
+    if not required_reference_set <= set(canonical_by_id):
+        raise MCorePhase1RosterConfigurationError(
+            "G3 reference closure points outside the canonical scenario roster"
+        )
+    for reference_id in required_reference_set:
+        reference = canonical_by_id[reference_id]
+        if _g3_reference_scenario_id(reference) != reference_id:
+            raise MCorePhase1RosterConfigurationError(
+                "G3 closure target is not its own canonical zero reference"
+            )
+    required_reference_ids = tuple(
+        scenario_id
+        for scenario_id, _digest, _rank in ranking
+        if scenario_id in required_reference_set
+    )
+    support_ids = tuple(
+        scenario_id for scenario_id in required_reference_ids if scenario_id not in selected_set
+    )
+    selected_reference_count = len(required_reference_set & selected_set)
+    if (
+        len(required_reference_ids) != g3_config["required_reference_count"]
+        or selected_reference_count != g3_config["hash_selected_reference_count"]
+        or len(support_ids) != g3_config["reference_support_count"]
+    ):
+        raise MCorePhase1RosterConfigurationError("G3 reference-closure counts drifted")
+    return rank_by_id, selected_ids, required_reference_ids, support_ids
+
+
 def _execution_row_from_canonical(
     canonical: Mapping[str, Any],
     *,
@@ -781,6 +933,7 @@ def _execution_row_from_canonical(
     g3_digest: str,
     g3_rank: int,
     g3_candidate_selected: bool,
+    planned_grid_role: str,
 ) -> dict[str, Any]:
     common = {key: canonical[key] for key in _COMMON_REQUIRED_FIELDS}
     common["solver_grid_id"] = solver_grid_id
@@ -799,9 +952,7 @@ def _execution_row_from_canonical(
             "context_capacity_epsilon_milli": canonical["context_capacity_epsilon_milli"],
             "retained_state": "UNRESOLVED",
             "execution_state": "HELD_NOT_ATTEMPTED",
-            "planned_grid_role": (
-                "G3_HASH_SELECTED_SENTINEL" if solver_grid_id == "G3" else "STANDARD_GRID"
-            ),
+            "planned_grid_role": planned_grid_role,
             "g3_candidate_sha256": g3_digest,
             "g3_candidate_rank": g3_rank,
             "g3_candidate_selected": g3_candidate_selected,
@@ -874,16 +1025,11 @@ def _legacy_execution_rows(document: Mapping[str, Any]) -> list[dict[str, Any]]:
 def _execution_rows(
     document: Mapping[str, Any], canonical_rows: Sequence[Mapping[str, Any]]
 ) -> list[dict[str, Any]]:
-    scenario_ids = [
-        _exact_string(row["scenario_id"], name="canonical scenario id") for row in canonical_rows
-    ]
-    g3_config = _exact_dict(document["g3_selection"], name="g3 selection")
-    ranking = _rank_g3_scenario_ids(
-        scenario_ids,
-        domain_separator=_exact_string(g3_config["domain_separator"], name="G3 domain separator"),
+    rank_by_id, selected_ids, _required_reference_ids, support_ids = _g3_execution_plan(
+        document, canonical_rows
     )
-    rank_by_id = {scenario_id: (digest, rank) for scenario_id, digest, rank in ranking}
-    selected_count = _exact_integer(g3_config["selection_count"], name="G3 selection count")
+    selected_set = set(selected_ids)
+    canonical_by_id = {row["scenario_id"]: row for row in canonical_rows}
     rows: list[dict[str, Any]] = []
     for grid in ("G0", "G1", "G2"):
         for canonical in canonical_rows:
@@ -895,13 +1041,14 @@ def _execution_rows(
                     solver_grid_id=grid,
                     g3_digest=digest,
                     g3_rank=rank,
-                    g3_candidate_selected=rank <= selected_count,
+                    g3_candidate_selected=canonical_id in selected_set,
+                    planned_grid_role=_STANDARD_GRID_ROLE,
                 )
             )
     for canonical in canonical_rows:
         canonical_id = _exact_string(canonical["scenario_id"], name="canonical scenario id")
         digest, rank = rank_by_id[canonical_id]
-        if rank <= selected_count:
+        if canonical_id in selected_set:
             rows.append(
                 _execution_row_from_canonical(
                     canonical,
@@ -909,8 +1056,21 @@ def _execution_rows(
                     g3_digest=digest,
                     g3_rank=rank,
                     g3_candidate_selected=True,
+                    planned_grid_role=_G3_HASH_SELECTED_ROLE,
                 )
             )
+    for canonical_id in support_ids:
+        digest, rank = rank_by_id[canonical_id]
+        rows.append(
+            _execution_row_from_canonical(
+                canonical_by_id[canonical_id],
+                solver_grid_id="G3",
+                g3_digest=digest,
+                g3_rank=rank,
+                g3_candidate_selected=False,
+                planned_grid_role=_G3_REFERENCE_SUPPORT_ROLE,
+            )
+        )
     rows.extend(_legacy_execution_rows(document))
     return rows
 
@@ -1015,6 +1175,13 @@ def _assert_generated_semantics(
     canonical_ids = [row["scenario_id"] for row in canonical]
     if len(set(canonical_ids)) != len(canonical_ids):
         raise MCorePhase1RosterConfigurationError("canonical scenario IDs are not unique")
+    rank_by_id, selected_ids, required_reference_ids, support_ids = _g3_execution_plan(
+        document, canonical
+    )
+    selected_set = set(selected_ids)
+    support_set = set(support_ids)
+    if len(required_reference_ids) != counts["g3_required_reference_scenarios"]:
+        raise MCorePhase1RosterConfigurationError("G3 required-reference count drifted")
     logical_ids = [row["scenario_id"] for row in logical]
     if len(set(logical_ids)) != len(logical_ids):
         raise MCorePhase1RosterConfigurationError("logical scenario IDs are not unique")
@@ -1032,34 +1199,119 @@ def _assert_generated_semantics(
         elif parent is not None or canonical_id not in canonical_set:
             raise MCorePhase1RosterConfigurationError("positive row canonical binding drifted")
     execution_ids = [row["execution_unit_id"] for row in executions]
+    if any(type(execution_id) is not str or not execution_id for execution_id in execution_ids):
+        raise MCorePhase1RosterConfigurationError("execution unit ID type drifted")
     if len(set(execution_ids)) != len(execution_ids):
         raise MCorePhase1RosterConfigurationError("execution unit IDs are not unique")
+    if any(
+        type(row["solver_grid_id"]) is not str
+        or row["solver_grid_id"] not in {"G0", "G1", "G2", "G3"}
+        for row in executions
+    ):
+        raise MCorePhase1RosterConfigurationError("execution solver-grid domain drifted")
     grid_counts = {
         grid: sum(row["solver_grid_id"] == grid for row in executions)
         for grid in ("G0", "G1", "G2", "G3")
     }
-    if grid_counts != {"G0": 980, "G1": 954, "G2": 954, "G3": 95}:
+    if grid_counts != {"G0": 980, "G1": 954, "G2": 954, "G3": 111}:
         raise MCorePhase1RosterConfigurationError("execution grid counts drifted")
     g3_rows = [row for row in executions if row["solver_grid_id"] == "G3"]
-    if {row["g3_candidate_rank"] for row in g3_rows} != set(range(1, 96)):
-        raise MCorePhase1RosterConfigurationError("G3 selected rank set drifted")
-    if any(row["g3_candidate_selected"] is not True for row in g3_rows):
-        raise MCorePhase1RosterConfigurationError("a G3 row is not hash-selected")
+    selected_rows = [row for row in g3_rows if row["planned_grid_role"] == _G3_HASH_SELECTED_ROLE]
+    support_rows = [
+        row for row in g3_rows if row["planned_grid_role"] == _G3_REFERENCE_SUPPORT_ROLE
+    ]
+    if len(selected_rows) != counts["g3_hash_selected_execution_rows"]:
+        raise MCorePhase1RosterConfigurationError("G3 hash-selected row count drifted")
+    if len(support_rows) != counts["g3_reference_support_execution_rows"]:
+        raise MCorePhase1RosterConfigurationError("G3 reference-support row count drifted")
+    expected_g3_order = [
+        scenario_id for scenario_id in canonical_ids if scenario_id in selected_set
+    ] + list(support_ids)
+    if [row["canonical_scenario_id"] for row in g3_rows] != expected_g3_order:
+        raise MCorePhase1RosterConfigurationError(
+            "G3 execution scenario order or reference closure drifted"
+        )
+    if {row["canonical_scenario_id"] for row in selected_rows} != selected_set:
+        raise MCorePhase1RosterConfigurationError("G3 hash-selected identities drifted")
+    if {row["canonical_scenario_id"] for row in support_rows} != support_set:
+        raise MCorePhase1RosterConfigurationError("G3 reference-support identities drifted")
+    if any(row["g3_candidate_selected"] is not True for row in selected_rows):
+        raise MCorePhase1RosterConfigurationError("a G3 hash-selected row lost selection")
+    if any(row["g3_candidate_selected"] is not False for row in support_rows):
+        raise MCorePhase1RosterConfigurationError("a G3 reference-support row became hash-selected")
+    g3_by_canonical_id = {row["canonical_scenario_id"]: row for row in g3_rows}
+    if not set(required_reference_ids) <= set(g3_by_canonical_id):
+        raise MCorePhase1RosterConfigurationError("G3 same-grid reference closure is incomplete")
+    canonical_by_id = {row["scenario_id"]: row for row in canonical}
+    for selected_id in selected_ids:
+        reference_id = _g3_reference_scenario_id(canonical_by_id[selected_id])
+        reference = g3_by_canonical_id.get(reference_id)
+        if reference is None or reference["solver_grid_id"] != "G3":
+            raise MCorePhase1RosterConfigurationError(
+                "G3 selected scenario acquired a cross-grid reference"
+            )
+    expected_standard_keys = [
+        (grid, scenario_id) for grid in ("G0", "G1", "G2") for scenario_id in canonical_ids
+    ]
+    observed_standard_keys = [
+        (row["solver_grid_id"], row["canonical_scenario_id"])
+        for row in executions
+        if row["canonical_scenario_id"] is not None and row["solver_grid_id"] != "G3"
+    ]
+    if observed_standard_keys != expected_standard_keys:
+        raise MCorePhase1RosterConfigurationError("standard-grid execution expansion drifted")
     for row in executions:
+        if (
+            row["is_scientific_sample"] is not False
+            or row["eligible_for_pooling"] is not False
+            or row["runtime_repeat_is_scientific_sample"] is not False
+        ):
+            raise MCorePhase1RosterConfigurationError(
+                "an execution row became a scientific sample or pooling unit"
+            )
         if row["canonical_scenario_id"] is None:
             if (
                 row["g3_candidate_sha256"] is not None
                 or row["g3_candidate_rank"] is not None
                 or row["g3_candidate_selected"] is not False
+                or row["planned_grid_role"] != "LEGACY_G0_ONLY"
+                or row["solver_grid_id"] != "G0"
             ):
                 raise MCorePhase1RosterConfigurationError(
                     "legacy row acquired G3 candidate membership"
                 )
             continue
+        canonical_id = row["canonical_scenario_id"]
+        if type(canonical_id) is not str or canonical_id not in rank_by_id:
+            raise MCorePhase1RosterConfigurationError(
+                "execution row points outside the canonical roster"
+            )
         rank = row["g3_candidate_rank"]
+        digest = row["g3_candidate_sha256"]
         selected = row["g3_candidate_selected"]
-        if type(rank) is not int or type(selected) is not bool or selected is not (rank <= 95):
+        expected_digest, expected_rank = rank_by_id[canonical_id]
+        if (
+            type(rank) is not int
+            or type(digest) is not str
+            or _HEX64.fullmatch(digest) is None
+            or type(selected) is not bool
+            or (digest, rank) != (expected_digest, expected_rank)
+            or selected is not (canonical_id in selected_set)
+        ):
             raise MCorePhase1RosterConfigurationError("G3 candidate-selected semantics drifted")
+        grid = row["solver_grid_id"]
+        if row["execution_unit_id"] != f"EXECUTION::{grid}::{canonical_id}":
+            raise MCorePhase1RosterConfigurationError("execution unit identity drifted")
+        if grid in {"G0", "G1", "G2"}:
+            expected_role = _STANDARD_GRID_ROLE
+        elif canonical_id in selected_set:
+            expected_role = _G3_HASH_SELECTED_ROLE
+        elif canonical_id in support_set:
+            expected_role = _G3_REFERENCE_SUPPORT_ROLE
+        else:
+            raise MCorePhase1RosterConfigurationError("unexpected G3 canonical execution")
+        if row["planned_grid_role"] != expected_role:
+            raise MCorePhase1RosterConfigurationError("planned grid role drifted")
     if sum(row["is_primary"] is True for row in definitions) != 1:
         raise MCorePhase1RosterConfigurationError("primary definition count drifted")
     if any(row["measurement_status"] != "UNRESOLVED" for row in primary):
@@ -1109,16 +1361,31 @@ def _manifest_for(
         for filename in _ARTIFACT_FILENAMES
     ]
     execution_rows = artifacts["execution_rows.jsonl"]
-    selected = [
-        {
-            "canonical_scenario_id": row["canonical_scenario_id"],
+    canonical_rows = artifacts["canonical_scenarios.jsonl"]
+    _rank_by_id, selected_ids, required_reference_ids, support_ids = _g3_execution_plan(
+        config.document, canonical_rows
+    )
+    g3_by_canonical_id = {
+        row["canonical_scenario_id"]: row for row in execution_rows if row["solver_grid_id"] == "G3"
+    }
+
+    def manifest_g3_record(canonical_scenario_id: str) -> dict[str, Any]:
+        row = g3_by_canonical_id[canonical_scenario_id]
+        return {
+            "execution_unit_id": row["execution_unit_id"],
+            "canonical_scenario_id": canonical_scenario_id,
             "g3_candidate_rank": row["g3_candidate_rank"],
             "g3_candidate_sha256": row["g3_candidate_sha256"],
+            "g3_candidate_selected": row["g3_candidate_selected"],
+            "planned_grid_role": row["planned_grid_role"],
+            "is_scientific_sample": row["is_scientific_sample"],
         }
-        for row in execution_rows
-        if row["solver_grid_id"] == "G3"
+
+    selected = [manifest_g3_record(scenario_id) for scenario_id in selected_ids]
+    support = [manifest_g3_record(scenario_id) for scenario_id in support_ids]
+    required_references = [
+        manifest_g3_record(scenario_id) for scenario_id in required_reference_ids
     ]
-    selected.sort(key=lambda row: row["g3_candidate_rank"])
     manifest = {
         "manifest_schema_version": "0.2.0",
         "document_id": "M-CORE-PHASE1-ROSTER-BUNDLE-v0.2",
@@ -1142,6 +1409,12 @@ def _manifest_for(
             "candidate_count": len(artifacts["canonical_scenarios.jsonl"]),
             "selection_count": len(selected),
             "selected_in_rank_order": selected,
+            "reference_closure_rule": config.document["g3_selection"]["reference_closure_rule"],
+            "required_reference_count": len(required_references),
+            "hash_selected_reference_count": len(set(required_reference_ids) & set(selected_ids)),
+            "required_references_in_rank_order": required_references,
+            "reference_support_count": len(support),
+            "reference_support_in_rank_order": support,
         },
         "primary_measurement": dict(config.document["measurement_cube"]["primary"]),
         "claim_boundaries": {

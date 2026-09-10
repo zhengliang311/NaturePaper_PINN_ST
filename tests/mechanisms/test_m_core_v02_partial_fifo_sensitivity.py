@@ -62,16 +62,16 @@ def test_loader_binds_all_four_upstream_byte_identities() -> None:
     binding = configuration.document["identity_binding"]
     expected = {
         "base_state_config_sha256": (
-            "83483d552ea0cfdd44d9ac0542e820e77ffe9541bc6bae1b18a2c6725ec5db02"
+            "02bc819a57bb177493c1460df8302ba07f19c3522f6d0781534b05e3832d2f78"
         ),
         "matched_union_config_sha256": (
             "0a15fe59be1f7626ff6322ef8cc5b6cb262fd67c986d0034f043cf92d79ac957"
         ),
         "output_coordinate_config_sha256": (
-            "95c7497c8e9e6098be2c0382437d9f7521f74c6aa29f1a57b91c846062f5f76b"
+            "eedfd8bedef97b04e366291faaec6de6b68a3c039f16490017e5561ca8799cce"
         ),
         "phase1_roster_config_sha256": (
-            "b3a43a0ef778c9d7c90d738a5e2df5808097b850e8b04817f9ec64b8aaa25d23"
+            "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220"
         ),
     }
     assert {key: binding[key] for key in expected} == expected
@@ -123,8 +123,14 @@ def test_phase1_roster_expansion_is_exact_and_not_a_sample_count() -> None:
     ]
     assert roster["expected_logical_rows"] == 3816
     assert roster["expected_canonical_scenarios"] == 2862
-    assert roster["expected_execution_rows_including_26_unexpanded_legacy_rows"] == 8897
-    assert roster["expected_maximum_full_sensitivity_keys"] == 1_708_224
+    assert roster["expected_execution_rows_including_26_unexpanded_legacy_rows"] == 8945
+    assert roster["expected_g3_rows"] == 333
+    assert roster["expected_maximum_full_sensitivity_keys"] == 1_717_440
+    assert roster["g3_hash_selected_base_scenario_groups"] == 95
+    assert roster["g3_reference_support_base_scenario_groups"] == 16
+    assert roster["g3_reference_support_expanded_rows"] == 48
+    assert roster["g3_reference_support_groups_are_hash_selected"] is False
+    assert roster["g3_reference_support_rows_are_scientific_samples"] is False
     assert roster["rows_are_scientific_samples"] is False
 
 

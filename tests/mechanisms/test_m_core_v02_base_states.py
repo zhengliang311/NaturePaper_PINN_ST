@@ -75,7 +75,7 @@ def test_configuration_binds_exact_current_phase1_roster_axes_and_epsilons() -> 
         "0.200",
     )
     assert binding["config_sha256"] == (
-        "b3a43a0ef778c9d7c90d738a5e2df5808097b850e8b04817f9ec64b8aaa25d23"
+        "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220"
     )
     assert states.POSITIVE_INITIAL_STATE_EPSILON_LABELS == tuple(
         binding["positive_initial_state_epsilon_labels"]
@@ -400,7 +400,7 @@ def test_revalidation_detects_frozen_object_tampering_and_exact_type_forgery() -
             MappingProxyType({link: _immutable([0.2] * 4) for link in states.LINK_ORDER}),
             0.25,
             states.M_CORE_V02_BASE_STATES_CONFIG_SHA256,
-            "b3a43a0ef778c9d7c90d738a5e2df5808097b850e8b04817f9ec64b8aaa25d23",
+            "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220",
         )
 
 
@@ -415,7 +415,7 @@ def test_direct_result_construction_enforces_fixed_state_and_perturbation_semant
             forged_densities,
             0.25,
             states.M_CORE_V02_BASE_STATES_CONFIG_SHA256,
-            "b3a43a0ef778c9d7c90d738a5e2df5808097b850e8b04817f9ec64b8aaa25d23",
+            "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220",
         )
 
     valid = states.construct_m_core_v02_initial_state_perturbation(
@@ -515,7 +515,7 @@ def test_result_constructor_uses_one_stable_snapshot_of_dynamic_mappingproxy() -
         MappingProxyType(switching),
         0.25,
         states.M_CORE_V02_BASE_STATES_CONFIG_SHA256,
-        "b3a43a0ef778c9d7c90d738a5e2df5808097b850e8b04817f9ec64b8aaa25d23",
+        "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220",
     )
 
     assert switching.reads == len(states.LINK_ORDER)

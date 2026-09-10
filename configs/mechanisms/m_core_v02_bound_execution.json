@@ -1,0 +1,391 @@
+{
+    "attempt_identity": {
+        "allowed_execution_scope": "SOFTWARE_VERIFICATION_FIXTURE",
+        "attempt_digest_includes": [
+            "semantic_sha256",
+            "implementation_id",
+            "source_snapshot_id",
+            "source_archive_sha256",
+            "host_role",
+            "runtime_stack_id",
+            "runtime_stack_sha256",
+            "dependency_closure_manifest_sha256",
+            "host_identity_receipt_sha256",
+            "host_completion_receipt_sha256",
+            "runtime_receipt_sha256",
+            "thread_environment_id",
+            "shard_id",
+            "scheduled_repeat_id",
+            "attempt_id"
+        ],
+        "formal_research_execution_allowed": false,
+        "receiver_write_policy": "EXCLUSIVE_CREATE_NO_OVERWRITE",
+        "result_digest_layers": {
+            "attempt_artifact_sha256": "semantic_plus_attempt_plus_scientific_result_binding",
+            "scientific_result_payload_sha256": "semantic_plus_ordered_numerical_result_excluding_attempt",
+            "semantic_sha256": "scientific_execution_inputs_excluding_attempt_and_result"
+        },
+        "result_artifact_digest_excluded_until_an_outcome_exists": true,
+        "roster_unbound_fields_fully_bound": [
+            "implementation_id",
+            "source_snapshot_id",
+            "source_archive_sha256",
+            "host_role",
+            "runtime_stack_id",
+            "thread_environment_id",
+            "shard_id",
+            "scheduled_repeat_id",
+            "attempt_id"
+        ],
+        "runtime_repeats_are_scientific_samples": false
+    },
+    "capacity_event": {
+        "event_factor_definition": "one_minus_capacity_loss",
+        "event_location_by_movement_index": [
+            "UPSTREAM",
+            null,
+            "FEEDBACK_RETURN",
+            "MATCHED_BYPASS",
+            "PRIMARY_EXIT"
+        ],
+        "event_onset": 2.0,
+        "event_onset_semantics": "right_continuous",
+        "loss_schedule": {
+            "ABRUPT": {
+                "at_or_after_4": "0",
+                "from_2_inclusive_to_4_exclusive": "epsilon"
+            },
+            "LONG_LINEAR": {
+                "at_or_after_8": "0",
+                "from_2_inclusive_to_4_exclusive": "epsilon",
+                "from_4_inclusive_to_8_exclusive": "epsilon_times_(8_minus_t)_over_4"
+            },
+            "SHORT_LINEAR": {
+                "at_or_after_5": "0",
+                "from_2_inclusive_to_4_exclusive": "epsilon",
+                "from_4_inclusive_to_5_exclusive": "epsilon_times_(5_minus_t)"
+            }
+        },
+        "no_event_loss": 0.0
+    },
+    "claim_boundary": {
+        "causal_effect_claimed": false,
+        "empirical_evidence_claimed": false,
+        "field_control_effectiveness_claimed": false,
+        "operational_safety_claimed": false,
+        "publication_readiness_claimed": false,
+        "research_simulation_executed": false
+    },
+    "execution_authorized": false,
+    "external_queue": {
+        "class_order": [
+            "AGGREGATE_VEHICLE_CLASS"
+        ],
+        "initial_queue": 0.0,
+        "source_order": [
+            "SOURCE"
+        ],
+        "step_start_available_rate": "Q_n_over_dt_plus_arrival_n",
+        "update": "Q_n_plus_1_equals_Q_n_plus_dt_times_arrival_n_minus_admitted_n"
+    },
+    "identity_binding": {
+        "base_state_config_path": "configs/mechanisms/m_core_v02_base_states.json",
+        "base_state_config_sha256": "02bc819a57bb177493c1460df8302ba07f19c3522f6d0781534b05e3832d2f78",
+        "matched_union_config_path": "configs/mechanisms/m_core_matched_union_network_development_v0.2.json",
+        "matched_union_config_sha256": "0a15fe59be1f7626ff6322ef8cc5b6cb262fd67c986d0034f043cf92d79ac957",
+        "network_source_path": "src/cascade_pinn/physics/network.py",
+        "network_source_sha256": "84a54d28aa17a25010ec18952782962fb3a0627c1e557eadccad8a484ba9c31e",
+        "operating_point_config_path": "configs/mechanisms/m_core_v02_operating_point_sensitivity.json",
+        "operating_point_config_sha256": "0f1ddcbabb275029d32912feb1036c3ff9d86250e4d3a7141ecad76b7c8607bc",
+        "output_coordinate_config_path": "configs/mechanisms/m_core_v02_output_coordinates.json",
+        "output_coordinate_config_sha256": "eedfd8bedef97b04e366291faaec6de6b68a3c039f16490017e5561ca8799cce",
+        "partial_fifo_config_path": "configs/mechanisms/m_core_v02_partial_fifo_sensitivity.json",
+        "partial_fifo_config_sha256": "37abb293b30d46403c24ea1bd36ae9ed36d63747f52253ec9669ff6ff5891c17",
+        "partial_fifo_source_path": "src/cascade_pinn/physics/partial_fifo.py",
+        "partial_fifo_source_sha256": "190feb201b1997c25fa4c6322b09b00f29e07d45e66cc9c79491f82c977fb152",
+        "phase1_roster_config_path": "configs/mechanisms/m_core_phase1_roster_development_v0.2.json",
+        "phase1_roster_config_sha256": "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220",
+        "queued_network_source_path": "src/cascade_pinn/physics/queued_network.py",
+        "queued_network_source_sha256": "fe8efbe6692320f1f499a6afa918db302967e7eb77a6193da41cab6d0b4631f4",
+        "signal_execution_config_path": "configs/mechanisms/m_core_v02_signal_execution.json",
+        "signal_execution_config_sha256": "d11c21b35ecba8fd76169d75f006ca04e6b72c79e1070cad63bcb06b3e968b06"
+    },
+    "movement_diagnostic": {
+        "dormant_movement_positive_zero_blocks": [
+            "DEMAND",
+            "EXOGENOUS_EFFECTIVE_MOVEMENT_CAPACITY",
+            "REALIZED_FLOW"
+        ],
+        "dormant_union_movement_index_by_topology": {
+            "MATCHED_RETURN_OFF": 2,
+            "MATCHED_RETURN_ON": 3
+        },
+        "block_order": [
+            "DEMAND",
+            "EXOGENOUS_EFFECTIVE_MOVEMENT_CAPACITY",
+            "REALIZED_FLOW"
+        ],
+        "event_factor_is_exogenous": true,
+        "exogenous_effective_movement_capacity_definition": "nominal_movement_capacity_times_signal_factor_times_event_factor",
+        "exogenous_effective_movement_capacity_excludes": [
+            "demand",
+            "endogenous_receiving_supply"
+        ],
+        "movement_order": [
+            [
+                "SOURCE",
+                "TRUNK"
+            ],
+            [
+                "FEEDBACK_RETURN",
+                "TRUNK"
+            ],
+            [
+                "TRUNK",
+                "FEEDBACK_RETURN"
+            ],
+            [
+                "TRUNK",
+                "MATCHED_BYPASS"
+            ],
+            [
+                "TRUNK",
+                "PRIMARY_EXIT"
+            ]
+        ],
+        "nominal_capacity_by_topology": {
+            "MATCHED_RETURN_OFF": [
+                0.5,
+                0.5,
+                0.0,
+                0.25,
+                0.25
+            ],
+            "MATCHED_RETURN_ON": [
+                0.5,
+                0.5,
+                0.25,
+                0.0,
+                0.25
+            ]
+        },
+        "physical_invariant_absolute_tolerance": 1e-14,
+        "demand_source": [
+            "node_A.raw_incoming_demands[0]",
+            "node_A.raw_incoming_demands[1]",
+            "node_B.raw_incoming_demands[0]_times_beta_0",
+            "node_B.raw_incoming_demands[0]_times_beta_1",
+            "node_B.raw_incoming_demands[0]_times_beta_2"
+        ],
+        "realized_flow_source": [
+            "node_A_incoming_flow_0",
+            "node_A_incoming_flow_1",
+            "node_B_movement_flow_0_0",
+            "node_B_movement_flow_0_1",
+            "node_B_movement_flow_0_2"
+        ],
+        "event_factor_source": [
+            "event_factor_for_UPSTREAM",
+            "exact_unity_no_direct_event",
+            "event_factor_for_FEEDBACK_RETURN",
+            "event_factor_for_MATCHED_BYPASS",
+            "event_factor_for_PRIMARY_EXIT"
+        ],
+        "signal_factor_source": [
+            "unity",
+            "unity",
+            "projected_union_grant_0",
+            "projected_union_grant_1",
+            "projected_union_grant_2"
+        ]
+    },
+    "pre_event_pairing": {
+        "INITIAL_STATE_PERTURBATION": "REFERENCE_AND_PERTURBED_MUST_RUN_PRE_EVENT_SEPARATELY_FROM_THEIR_T0_STATES",
+        "MOVEMENT_CAPACITY_LOSS": "REFERENCE_AND_PERTURBED_MUST_HAVE_BITWISE_IDENTICAL_WITHIN_TOPOLOGY_PRE_EVENT_T2_TERMINAL_AND_MAY_REUSE_ONE_TERMINAL_OBJECT"
+    },
+    "partial_fifo_binding": {
+        "active_tensor_allowed_in_executable_node": false,
+        "executable_tensor_shape": [
+            1,
+            3,
+            3,
+            2
+        ],
+        "same_structure_off_on_full_union_tensor_bitwise_identical": true
+    },
+    "schema_version": "0.2.0",
+    "scientific_scope": {
+        "domain": "urban_road_traffic_network_signal_control",
+        "network_meaning": "road_transportation_network_only",
+        "purpose": "result_neutral_bound_queued_matched_execution_software_contract"
+    },
+    "segments": {
+        "ANALYSIS": {
+            "end_time": 10.0,
+            "start_time": 2.0
+        },
+        "PRE_EVENT": {
+            "end_time": 2.0,
+            "start_time": 0.0
+        },
+        "boundary_rule": "each_segment_contains_N_plus_1_absolute_model_time_boundaries",
+        "order": [
+            "PRE_EVENT",
+            "ANALYSIS"
+        ]
+    },
+    "semantic_identity": {
+        "excluded": [
+            "implementation_id",
+            "source_snapshot_id",
+            "attempt_id",
+            "source_archive_sha256",
+            "host_role",
+            "runtime_stack_id",
+            "runtime_stack_sha256",
+            "dependency_closure_manifest_sha256",
+            "host_identity_receipt_sha256",
+            "host_completion_receipt_sha256",
+            "runtime_receipt_sha256",
+            "thread_environment_id",
+            "shard_id",
+            "scheduled_repeat_id",
+            "results",
+            "errors"
+        ],
+        "included": [
+            "bound_contract_sha256",
+            "declared_direct_upstream_configuration_and_physics_source_sha256",
+            "topology_id",
+            "solver_grid_id",
+            "perturbation_family",
+            "base_state_id",
+            "direction_id",
+            "epsilon",
+            "applied_capacity_event_epsilon",
+            "event_location_id",
+            "recovery_id",
+            "event_context_id",
+            "restriction_structure_id",
+            "operating_point_id",
+            "roster_execution_unit_id",
+            "roster_parent_pair_id",
+            "roster_canonical_scenario_id",
+            "roster_row_content_sha256",
+            "raw_pair_member_role",
+            "logical_measurement_anchor_eligible",
+            "scientific_execution_id",
+            "pre_event_signal_plan_sha256",
+            "analysis_signal_plan_sha256",
+            "pre_event_union_controller_sha256",
+            "analysis_union_controller_sha256",
+            "source_arrival_label",
+            "source_arrival_milli",
+            "source_arrival_binary64_hex",
+            "pre_event_arrival_interval_array_sha256",
+            "analysis_arrival_interval_array_sha256",
+            "initial_state_content_sha256"
+        ]
+    },
+    "status": "RESULT_NEUTRAL_BOUND_QUEUED_MATCHED_EXECUTION_CONTRACT_EXECUTION_HELD",
+    "terminal_boundary": {
+        "allowed_segment": "ANALYSIS",
+        "boundary_index": "N",
+        "cumulative_ledgers_advance": false,
+        "density_state_advance": false,
+        "external_queue_advance": false,
+        "flow_operation": "compute_flows_only",
+        "model_time": "segment_end_time",
+        "required_inputs": [
+            "final_density",
+            "final_external_queue",
+            "terminal_arrival_rate"
+        ],
+        "source_available_rate": "final_external_queue_over_dt_plus_terminal_arrival_rate",
+        "terminal_flux_integrated_into_interval_totals": false
+    },
+    "trajectory_accumulation": {
+        "analysis_cumulative_admitted_and_discharged_initial_value": 0.0,
+        "analysis_cumulative_reset_time": 2.0,
+        "summation":"math_fsum_of_dt_times_each_interval_rate",
+        "integrated_interval_count":"N",
+        "pre_event_totals_subtracted":false,
+        "terminal_dry_run_integrated":false,
+        "analysis_initial_density_rule": "exact_PRE_EVENT_final_link_densities",
+        "analysis_initial_external_queue_rule": "exact_PRE_EVENT_final_external_queue_including_nonzero_queue",
+        "only_analysis_coordinate_cumulatives_reset_at_t2": true,
+        "physical_external_queue_reset_at_t2": false
+    },
+    "operating_point_overlay": {
+        "critical_boundary_U_ON_1_000_BOUNDARY_allowed_in_strict_subcritical_research_path": false,
+        "must_remain_identical": [
+            "network_topology",
+            "base_state_vectors",
+            "sink_supplies",
+            "fundamental_diagram",
+            "turning_ratios",
+            "nominal_capacities",
+            "signal_plan",
+            "partial_fifo_union_tensor"
+        ],
+        "off_on_source_arrival_must_be_exactly_equal": true,
+        "only_mutable_scientific_input": "common_SOURCE_arrival_rate_on_every_interval",
+        "epsilon_static_star_scope": "ON_ACTIVE_BRANCH_OR_PRIMARY_EXIT_ANALYTIC_PRE_EVENT_SERVICE_ONLY_NOT_A_GENERIC_CAPACITY_OR_CASCADE_THRESHOLD",
+        "other_topology_or_event_location_threshold_policy": "DERIVE_FROM_LOCAL_D_AND_K_OR_NOT_APPLICABLE",
+        "formal_operating_point_expansion_status": "FROZEN_U60_U80_U90_INPUT_MATRIX_EXECUTION_HELD_NO_RESULT_BASED_SELECTION"
+    },
+    "operating_point_matrix": {
+        "analytic_boundary_excluded_operating_point_id": "U_ON_1_000_BOUNDARY",
+        "canonical_matched_roster_execution_count": 2973,
+        "execution_authorized": false,
+        "expansion_order": "roster_execution_order_then_restriction_structure_order_then_operating_point_order",
+        "g3_reference_support_expanded_count": 144,
+        "g3_reference_support_roster_count": 16,
+        "legacy_execution_count_excluded": 26,
+        "matched_partial_fifo_execution_count": 8919,
+        "measurement_scheduled_semantic_execution_count": 26613,
+        "measurement_scheduled_semantic_execution_count_per_operating_point": 8871,
+        "operating_point_expanded_execution_count": 26757,
+        "primary_operating_point_measurement_scheduled_semantic_execution_count": 8871,
+        "primary_operating_point_semantic_execution_count": 8919,
+        "primary_operating_point_id": "U_ON_0_800_DEMAND",
+        "reference_support_excluded_from_measurement_and_pooling": true,
+        "reference_support_only_semantic_execution_count": 144,
+        "restriction_structure_order": [
+            "PF0_CROSS_FIFO_NONE",
+            "PF1_NESTED_TWO_STRIP",
+            "PF2_ACTIVE_PAIR_FULL_FIFO"
+        ],
+        "status": "FROZEN_RESULT_NEUTRAL_OPERATING_POINT_EXECUTION_MATRIX_EXECUTION_HELD",
+        "strict_subcritical_operating_point_order": [
+            "U_ON_0_600_DEMAND",
+            "U_ON_0_800_DEMAND",
+            "U_ON_0_900_DEMAND"
+        ],
+        "supporting_operating_point_semantic_execution_count": 17838,
+        "supporting_operating_points_measurement_scheduled_semantic_execution_count": 17742,
+        "supporting_operating_point_ids": [
+            "U_ON_0_600_DEMAND",
+            "U_ON_0_900_DEMAND"
+        ],
+        "execution_semantics_are_scientific_samples": false,
+        "runtime_attempts_are_scientific_samples": false
+    },
+    "dependency_closure_and_runtime": {
+        "declared_source_sha256_scope": "DIRECT_SOURCES_ONLY_NOT_A_COMPLETE_DEPENDENCY_CLOSURE",
+        "complete_source_archive_and_dependency_closure_manifest_sha256_required_in_attempt_identity": true,
+        "same_semantic_identity_across_hosts_and_runtimes_required": true,
+        "different_host_or_runtime_requires_distinct_attempt_identity": true,
+        "host_or_runtime_attempts_are_scientific_repeats": false,
+        "cross_runtime_equivalence_threshold_status": "UNFROZEN_EXECUTION_HELD"
+    },
+    "formal_execution_holds": {
+        "cross_runtime_equivalence_threshold": "UNFROZEN_EXECUTION_HELD",
+        "g3_reference_support": "CLOSED_WITH_16_ADDITIONAL_ZERO_REFERENCE_SUPPORT_ROWS",
+        "legacy_execution_rows_allowed": false,
+        "operating_point_matrix": "CLOSED_26757_SEMANTIC_EXECUTIONS_U100_ANALYTIC_ONLY",
+        "result_receiver": "EXCLUSIVE_CREATE_NO_OVERWRITE_REQUIRED",
+        "shard_assignment_and_attempt_receipts": "REQUIRED_BEFORE_FORMAL_EXECUTION",
+        "formal_execution_authorized": false
+    }
+}

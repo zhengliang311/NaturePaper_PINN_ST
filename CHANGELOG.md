@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-09-11 — M-Core v0.2 bound execution and raw-response pairing
+
+- Closed the G3 same-grid reference set without changing the original 95-row
+  hash selection by adding 16 reference-support-only execution rows. The
+  strict-subcritical U60/U80/U90 by PF0/PF1/PF2 matrix now contains 26,757
+  semantic executions, of which 26,613 are measurement-scheduled and 144 are
+  G3 reference support; U100 and 26 legacy rows remain excluded.
+- Added a fully bound PRE_EVENT-to-ANALYSIS queued road-traffic software
+  execution with exact initial-state handoff, source/sink and augmented-mass
+  evidence, N+1 movement demand/capacity/flow diagnostics, signed-zero
+  protection and a terminal dry run that does not advance state or cumulative
+  flow.
+- Added failure-preserving eight-stage attempt records. Completed stages retain
+  independently revalidated typed evidence; failures cannot carry scientific
+  result digests; retries bind a complete ordered chain of failed parent
+  records and never overwrite an earlier attempt.
+- Added the logical-anchor-preserving raw-response catalog: 29,394 same-grid
+  pairs, 64 raw coordinate responses and 192 separately normed numerators per
+  pair, plus 5,832 explicit structural-not-applicable contexts. Every response
+  is re-extracted from two qualified outcomes; zero aliases retain their
+  logical event/direction/recovery anchors; G3 support rows can only serve as
+  references; and no input denominator or directional gain is computed.
+- Required within-pair implementation, source archive, host identity, runtime
+  stack, dependency closure, thread environment and scheduled-repeat equality.
+  Cross-machine replays remain separate compatibility evidence. A fully
+  validated immutable catalog session provides constant-time batch lookup
+  without weakening per-pair traffic outcome validation.
+- Independently reran 38 bound-execution, 28 attempt and 27 raw-pair focused
+  tests. The complete mechanism suite passes 904 tests and the traffic-physics
+  suite passes 470 tests with warnings treated as errors. No road-traffic
+  research experiment was run, and no empirical, causal, resilience or
+  Nature-family readiness claim is made.
+
 ## 2026-09-11 — M-Core v0.2 signal and sensitivity contracts
 
 - Replaced the ambiguous movement-capacity coordinate with the explicit

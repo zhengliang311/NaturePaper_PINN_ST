@@ -48,8 +48,8 @@ def test_runner_builds_and_validates_strict_six_file_bundle(local_tmp_path: Path
 
     assert manifest["status"] == roster.ROSTER_STATUS
     assert manifest["execution_authorized"] is False
-    assert manifest["expected_counts"]["execution_rows"] == 2983
-    assert manifest["expected_counts"]["maximum_full_sensitivity_keys"] == 572736
+    assert manifest["expected_counts"]["execution_rows"] == 2999
+    assert manifest["expected_counts"]["maximum_full_sensitivity_keys"] == 575808
     assert manifest["g3_selection"]["selection_count"] == 95
     assert set(path.name for path in local_tmp_path.iterdir()) == {
         "manifest.json",
