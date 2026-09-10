@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-09-11 — M-Core v0.2 finite-amplitude input norms
+
+- Replaced the generic dose-label denominator with explicit, result-neutral
+  finite-amplitude input coordinates for movement-capacity loss and initial
+  traffic-state perturbations. Capacity loss now has separate physical-rate
+  and dimensionless-fraction views with analytic H4 L1/L2/L-infinity factors;
+  initial state uses one five-road fixed-domain jam-storage norm that is
+  invariant across G0--G3.
+- Preserved zero-dose aliases as exact positive-zero degenerate cases, retained
+  positive doses on dormant movements as structural nonapplicability with no
+  numerical value, and kept independent event-location, recovery-profile and
+  behaviour-parameter contrasts nonnumeric until common coordinates and
+  matched pairs are frozen.
+- Required canonical raw-context reconstruction and independently specified
+  family/norm slots at every public validation boundary. Physical/scaled view,
+  norm-slot, source-context and self-consistently re-signed value substitutions
+  are rejected; no traffic response, numerator, ratio, gain or supremum enters
+  the input-norm API.
+- The focused suite passes 87 tests, including a three-base-state by
+  four-direction by two-event-context extreme-dose G0--G2 grid check and
+  substitutions on every retained initial context axis. Ruff, formatting,
+  bytecode compilation and package-export checks pass; independent review
+  found no P0 or P1 issue. No road-traffic research experiment was run and no
+  empirical, causal,
+  resilience or Nature-family readiness claim is made.
+
 ## 2026-09-11 — M-Core v0.2 bound execution and raw-response pairing
 
 - Closed the G3 same-grid reference set without changing the original 95-row
