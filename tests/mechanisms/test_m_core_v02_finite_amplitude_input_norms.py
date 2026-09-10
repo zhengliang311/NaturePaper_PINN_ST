@@ -5,6 +5,10 @@ import hashlib
 import inspect
 import json
 import math
+import subprocess
+import sys
+import textwrap
+from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
@@ -26,6 +30,13 @@ def session(
     catalog: raw_pairing.MCoreV02RawResponsePairingCatalog,
 ) -> raw_pairing.ValidatedMCoreV02RawResponsePairingSession:
     return raw_pairing.open_m_core_v02_raw_response_pairing_session(catalog)
+
+
+@pytest.fixture(scope="module")
+def input_session(
+    session: raw_pairing.ValidatedMCoreV02RawResponsePairingSession,
+) -> subject.ValidatedMCoreV02InputNormSession:
+    return subject.open_m_core_v02_input_norm_session(session)
 
 
 def _plan(
@@ -737,3 +748,433 @@ def test_public_input_norm_api_cannot_accept_responses_or_emit_gain_ratio_or_sup
         if isinstance(node, ast.Call) and isinstance(node.func, (ast.Attribute, ast.Name))
     }
     assert called_names.isdisjoint(forbidden_calls)
+
+
+def test_complete_expected_slot_inventory_has_exact_counts_order_and_unique_dimensions(
+    input_session: subject.ValidatedMCoreV02InputNormSession,
+) -> None:
+    assert subject.CAPACITY_RAW_CONTEXT_COUNT == 19_980
+    assert subject.CAPACITY_STRUCTURAL_CONTEXT_COUNT == 5_832
+    assert subject.INITIAL_RAW_CONTEXT_COUNT == 9_414
+    assert subject.CAPACITY_INPUT_NORM_SLOT_COUNT == 154_872
+    assert subject.INITIAL_INPUT_NORM_SLOT_COUNT == 28_242
+    assert subject.HELD_INPUT_NORM_SLOT_COUNT == 9
+    assert subject.TOTAL_INPUT_NORM_SLOT_COUNT == 183_123
+    assert input_session.expected_slot_count == subject.TOTAL_INPUT_NORM_SLOT_COUNT
+    assert input_session.expected_inventory_sha256 == (
+        "f34112a8bd6063ddcbf4504fb820a53d1fea31065665fd9e7827a4d6d6258060"
+    )
+    assert len(input_session.initial_mechanical_value_by_key) == 858
+    assert input_session.initial_mechanical_value_cache_sha256 == (
+        "7da120a767d0de92890797c5ead53fb8f50b9162fc22483838007d6bfc110e30"
+    )
+    assert input_session.validation_receipt_sha256 == (
+        "144056544f8204c1cf1bde29ec3e0b5a2eb691185a4c32d866ebb916f2c2ac4a"
+    )
+
+    type_counts: Counter[str] = Counter()
+    logical_slot_key_digests: set[str] = set()
+    ordered_semantic_digests: set[str] = set()
+    first: subject.ExpectedInputNormSlot | None = None
+    last: subject.ExpectedInputNormSlot | None = None
+    for expected_ordinal, slot in enumerate(
+        subject.iter_m_core_v02_expected_input_norm_slots(input_session)
+    ):
+        if first is None:
+            first = slot
+        last = slot
+        assert slot.ordinal == expected_ordinal
+        assert slot.slot_id == f"INPUT_NORM_SLOT::{slot.logical_slot_key_sha256}"
+        assert slot.logical_slot_key_sha256 not in logical_slot_key_digests
+        assert slot.semantic_sha256 not in ordered_semantic_digests
+        logical_slot_key_digests.add(slot.logical_slot_key_sha256)
+        ordered_semantic_digests.add(slot.semantic_sha256)
+        type_counts[slot.evidence_type_id] += 1
+
+    assert len(logical_slot_key_digests) == len(ordered_semantic_digests) == 183_123
+    assert type_counts == {
+        subject.CAPACITY_PHYSICAL_EVIDENCE_TYPE_ID: 77_436,
+        subject.CAPACITY_SCALED_EVIDENCE_TYPE_ID: 77_436,
+        subject.INITIAL_FIXED_DOMAIN_EVIDENCE_TYPE_ID: 28_242,
+        subject.UNAVAILABLE_EVIDENCE_TYPE_ID: 9,
+    }
+    assert first is not None and first.ordinal == 0
+    assert first.family_id == subject.MOVEMENT_CAPACITY_AMPLITUDE
+    assert first.evidence_type_id == subject.CAPACITY_PHYSICAL_EVIDENCE_TYPE_ID
+    assert first.norm_id == "L1"
+    assert last is not None and last.ordinal == 183_122
+    assert last.family_id == subject.BEHAVIOUR_PARAMETER_PERTURBATION
+    assert last.norm_id == "LINFINITY"
+
+    moved = replace(first, ordinal=99)
+    assert moved.slot_id == first.slot_id
+    assert moved.logical_slot_key_sha256 == first.logical_slot_key_sha256
+    assert moved.semantic_sha256 != first.semantic_sha256
+    changed_disposition = replace(first, expected_disposition=subject.APPLICABLE)
+    assert changed_disposition.slot_id == first.slot_id
+    assert changed_disposition.logical_slot_key_sha256 == first.logical_slot_key_sha256
+    assert changed_disposition.semantic_sha256 != first.semantic_sha256
+    changed_disposition_role = replace(
+        first,
+        disposition_role_id=subject.STRUCTURAL_DISPOSITION_ROLE_ID,
+    )
+    assert changed_disposition_role.slot_id == first.slot_id
+    assert changed_disposition_role.logical_slot_key_sha256 == (first.logical_slot_key_sha256)
+    assert changed_disposition_role.semantic_sha256 != first.semantic_sha256
+
+
+def test_input_session_first_publication_is_atomic_and_retryable_in_isolated_processes() -> None:
+    common = """
+        from cascade_pinn.mechanisms import m_core_v02_finite_amplitude_input_norms as subject
+        from cascade_pinn.mechanisms import m_core_v02_raw_response_pairing as raw_pairing
+
+        catalog = raw_pairing.construct_m_core_v02_raw_response_pairing_catalog()
+        raw_session = raw_pairing.open_m_core_v02_raw_response_pairing_session(catalog)
+        assert subject._TRUSTED_INPUT_NORM_SESSION is None
+    """
+    concurrent = (
+        common
+        + """
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+
+        original_load = subject.load_m_core_v02_finite_amplitude_input_norm_contract
+        entered = threading.Event()
+        release = threading.Event()
+        count_lock = threading.Lock()
+        load_count = 0
+
+        def delayed_load(*args, **kwargs):
+            global load_count
+            with count_lock:
+                load_count += 1
+            entered.set()
+            if not release.wait(30):
+                raise RuntimeError("concurrent initialization release timed out")
+            return original_load(*args, **kwargs)
+
+        subject.load_m_core_v02_finite_amplitude_input_norm_contract = delayed_load
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            first_future = executor.submit(subject.open_m_core_v02_input_norm_session, raw_session)
+            assert entered.wait(30)
+            second_future = executor.submit(subject.open_m_core_v02_input_norm_session, raw_session)
+            release.set()
+            first = first_future.result(timeout=60)
+            second = second_future.result(timeout=60)
+        assert first is second is subject._TRUSTED_INPUT_NORM_SESSION
+        assert load_count == 1
+        assert type(subject._INPUT_NORM_SESSION_LOCK) is type(threading.Lock())
+        assert subject.open_m_core_v02_input_norm_batch_validator(first).next_expected_ordinal == 0
+        assert subject.open_m_core_v02_input_norm_batch_validator(second).next_expected_ordinal == 0
+    """
+    )
+    failed_then_retried = (
+        common
+        + """
+        original_load = subject.load_m_core_v02_finite_amplitude_input_norm_contract
+        failure_count = 0
+
+        def fail_once(*args, **kwargs):
+            global failure_count
+            failure_count += 1
+            raise RuntimeError("injected input-only initialization failure")
+
+        subject.load_m_core_v02_finite_amplitude_input_norm_contract = fail_once
+        try:
+            subject.open_m_core_v02_input_norm_session(raw_session)
+        except RuntimeError as error:
+            assert str(error) == "injected input-only initialization failure"
+        else:
+            raise AssertionError("injected initialization failure was not preserved")
+        assert failure_count == 1
+        assert subject._TRUSTED_INPUT_NORM_SESSION is None
+        subject.load_m_core_v02_finite_amplitude_input_norm_contract = original_load
+        retried = subject.open_m_core_v02_input_norm_session(raw_session)
+        assert retried is subject._TRUSTED_INPUT_NORM_SESSION
+        validator = subject.open_m_core_v02_input_norm_batch_validator(retried)
+        assert validator.next_expected_ordinal == 0
+    """
+    )
+    for program in (concurrent, failed_then_retried):
+        completed = subprocess.run(
+            [sys.executable, "-c", textwrap.dedent(program)],
+            cwd=subject.PROJECT_ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        assert completed.returncode == 0, completed.stderr
+
+
+def test_session_cached_initial_mechanics_are_bit_exact_with_public_reconstruction(
+    catalog: raw_pairing.MCoreV02RawResponsePairingCatalog,
+    session: raw_pairing.ValidatedMCoreV02RawResponsePairingSession,
+    input_session: subject.ValidatedMCoreV02InputNormSession,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    validated_input_contract = subject.load_m_core_v02_finite_amplitude_input_norm_contract()
+    validated_base_contract = base_states.load_m_core_v02_base_states_configuration()
+    allowed_epsilons = base_states._validate_bound_roster(  # type: ignore[attr-defined]
+        validated_base_contract,
+        raw_pairing.phase1_roster.M_CORE_PHASE1_ROSTER_V02_CONFIG_PATH,
+    )
+    monkeypatch.setattr(
+        subject,
+        "load_m_core_v02_finite_amplitude_input_norm_contract",
+        lambda *args, **kwargs: validated_input_contract,
+    )
+    monkeypatch.setattr(
+        base_states,
+        "load_m_core_v02_base_states_configuration",
+        lambda *args, **kwargs: validated_base_contract,
+    )
+    monkeypatch.setattr(
+        base_states,
+        "_validate_bound_roster",
+        lambda *args, **kwargs: allowed_epsilons,
+    )
+
+    representatives: dict[tuple[str, str, int, str], raw_pairing.RawResponsePairPlan] = {}
+    initial_plan_count = 0
+    for plan in catalog.raw_pair_plans:
+        if plan.perturbation_family != "INITIAL_STATE_PERTURBATION":
+            continue
+        initial_plan_count += 1
+        key = (
+            plan.base_state_id,
+            plan.logical_direction_id,
+            plan.epsilon_milli,
+            plan.solver_grid_id,
+        )
+        representatives.setdefault(key, plan)
+    assert initial_plan_count == 9_414
+    assert len(representatives) == 286
+    expected_cache_keys = {
+        (*key, norm_id) for key in representatives for norm_id in subject.NORM_ORDER
+    }
+    assert len(expected_cache_keys) == 858
+    assert set(input_session.initial_mechanical_value_by_key) == expected_cache_keys
+
+    for key, plan in representatives.items():
+        for norm_id in subject.NORM_ORDER:
+            public = subject.construct_m_core_v02_initial_fixed_domain_input_norm(
+                session,
+                plan,
+                norm_id,
+            )
+            cache_key = (*key, norm_id)
+            cached_value, cached_diagnostic = input_session.initial_mechanical_value_by_key[
+                cache_key
+            ]
+            assert cached_value.hex() == public.value.hex()
+            assert cached_diagnostic.hex() == public.support_rms_l2_diagnostic.hex()
+
+
+def test_complete_streaming_batch_reuses_session_is_chunk_invariant_and_constant_object_memory(
+    input_session: subject.ValidatedMCoreV02InputNormSession,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def forbidden_revalidation(*args: object, **kwargs: object) -> object:
+        raise AssertionError("validated batch repeated an upstream receive-boundary operation")
+
+    monkeypatch.setattr(
+        subject,
+        "load_m_core_v02_finite_amplitude_input_norm_contract",
+        forbidden_revalidation,
+    )
+    monkeypatch.setattr(
+        raw_pairing,
+        "resolve_m_core_v02_raw_response_context",
+        forbidden_revalidation,
+    )
+    recordwise = subject.open_m_core_v02_input_norm_batch_validator(input_session)
+    chunkwise = subject.open_m_core_v02_input_norm_batch_validator(input_session)
+    assert not hasattr(recordwise, "__dict__")
+    assert set(recordwise.__slots__) == {
+        "_accepted_count",
+        "_evidence_digest",
+        "_expected_iterator",
+        "_failed",
+        "_finalized",
+        "_next_expected",
+        "_session",
+    }
+
+    chunk: list[object] = []
+    maximum_resident_evidence_count = 0
+    for evidence in subject.iter_m_core_v02_input_norm_evidence(input_session):
+        recordwise.accept(evidence)
+        chunk.append(evidence)
+        maximum_resident_evidence_count = max(maximum_resident_evidence_count, len(chunk))
+        if len(chunk) == 257:
+            assert chunkwise.accept_chunk(chunk) == len(chunk)
+            chunk.clear()
+    if chunk:
+        assert chunkwise.accept_chunk(chunk) == len(chunk)
+        chunk.clear()
+
+    recordwise_receipt = recordwise.finalize()
+    chunkwise_receipt = chunkwise.finalize()
+    assert maximum_resident_evidence_count == 257
+    assert recordwise_receipt == chunkwise_receipt
+    assert recordwise_receipt.accepted_slot_count == 183_123
+    assert recordwise_receipt.expected_inventory_sha256 == (input_session.expected_inventory_sha256)
+    assert recordwise_receipt.status == subject.INPUT_NORM_BATCH_STATUS
+    assert recordwise_receipt.receipt_scope_id == (subject.INPUT_NORM_BATCH_RECEIPT_SCOPE_ID)
+    assert recordwise_receipt.scientific_sample is False
+    assert recordwise_receipt.execution_authorized is False
+    subject.validate_m_core_v02_input_norm_batch_receipt(
+        input_session,
+        recordwise_receipt,
+    )
+
+    replacement_stream_sha256 = "0" * 64
+    replacement_payload = {
+        "accepted_slot_count": recordwise_receipt.accepted_slot_count,
+        "configuration_sha256": recordwise_receipt.configuration_sha256,
+        "evidence_stream_sha256": replacement_stream_sha256,
+        "execution_authorized": False,
+        "expected_inventory_sha256": recordwise_receipt.expected_inventory_sha256,
+        "input_session_receipt_sha256": recordwise_receipt.input_session_receipt_sha256,
+        "receipt_scope_id": recordwise_receipt.receipt_scope_id,
+        "scientific_sample": False,
+        "status": recordwise_receipt.status,
+    }
+    replacement_content_sha256 = hashlib.sha256(
+        (
+            json.dumps(
+                replacement_payload,
+                allow_nan=False,
+                ensure_ascii=False,
+                separators=(",", ":"),
+                sort_keys=True,
+            )
+            + "\n"
+        ).encode("utf-8")
+    ).hexdigest()
+    self_consistent_unissued = replace(
+        recordwise_receipt,
+        evidence_stream_sha256=replacement_stream_sha256,
+        content_sha256=replacement_content_sha256,
+    )
+    with pytest.raises(
+        subject.MCoreV02FiniteAmplitudeInputNormValidationError,
+        match="not issued",
+    ):
+        subject.validate_m_core_v02_input_norm_batch_receipt(
+            input_session,
+            self_consistent_unissued,
+        )
+
+    first = next(subject.iter_m_core_v02_input_norm_evidence(input_session))
+    with pytest.raises(
+        subject.MCoreV02FiniteAmplitudeInputNormValidationError,
+        match="already finalized",
+    ):
+        recordwise.accept(first)
+
+
+def test_streaming_batch_rejects_missing_duplicate_wrong_type_context_view_and_norm(
+    input_session: subject.ValidatedMCoreV02InputNormSession,
+) -> None:
+    evidence_iterator = subject.iter_m_core_v02_input_norm_evidence(input_session)
+    first_six = [next(evidence_iterator) for _ in range(6)]
+    physical_l1, physical_l2, _physical_linf, scaled_l1, _scaled_l2, _scaled_linf = first_six
+    next_context_physical_l1 = next(evidence_iterator)
+
+    missing = subject.open_m_core_v02_input_norm_batch_validator(input_session)
+    with pytest.raises(
+        subject.MCoreV02FiniteAmplitudeInputNormValidationError,
+        match="missing input-norm evidence",
+    ):
+        missing.finalize()
+
+    duplicate = subject.open_m_core_v02_input_norm_batch_validator(input_session)
+    duplicate.accept(physical_l1)
+    with pytest.raises(
+        subject.MCoreV02FiniteAmplitudeInputNormValidationError,
+        match="wrong source, family, type, view, unit, norm, or disposition slot",
+    ):
+        duplicate.accept(physical_l1)
+
+    wrong_norm = subject.open_m_core_v02_input_norm_batch_validator(input_session)
+    with pytest.raises(subject.MCoreV02FiniteAmplitudeInputNormValidationError):
+        wrong_norm.accept(physical_l2)
+
+    wrong_type_and_view = subject.open_m_core_v02_input_norm_batch_validator(input_session)
+    with pytest.raises(subject.MCoreV02FiniteAmplitudeInputNormValidationError):
+        wrong_type_and_view.accept(scaled_l1)
+
+    wrong_context = subject.open_m_core_v02_input_norm_batch_validator(input_session)
+    with pytest.raises(subject.MCoreV02FiniteAmplitudeInputNormValidationError):
+        wrong_context.accept(next_context_physical_l1)
+
+
+def test_batch_failure_objects_and_iterator_exceptions_poison_without_degenerate_alias(
+    input_session: subject.ValidatedMCoreV02InputNormSession,
+) -> None:
+    evidence_iterator = subject.iter_m_core_v02_input_norm_evidence(input_session)
+    first = next(evidence_iterator)
+    second = next(evidence_iterator)
+
+    failure_object = subject.open_m_core_v02_input_norm_batch_validator(input_session)
+    with pytest.raises(TypeError, match="never a failure or exception"):
+        failure_object.accept(RuntimeError("road traffic input preparation failed"))
+    assert failure_object.accepted_count == 0
+    with pytest.raises(
+        subject.MCoreV02FiniteAmplitudeInputNormValidationError,
+        match="poisoned",
+    ):
+        failure_object.accept(first)
+
+    def interrupted_chunk() -> object:
+        yield first
+        raise RuntimeError("input-only chunk retrieval failed")
+
+    iterator_failure = subject.open_m_core_v02_input_norm_batch_validator(input_session)
+    with pytest.raises(
+        subject.MCoreV02FiniteAmplitudeInputNormValidationError,
+        match="iterator failed",
+    ) as caught:
+        iterator_failure.accept_chunk(interrupted_chunk())  # type: ignore[arg-type]
+    assert isinstance(caught.value.__cause__, RuntimeError)
+    assert iterator_failure.accepted_count == 1
+    with pytest.raises(
+        subject.MCoreV02FiniteAmplitudeInputNormValidationError,
+        match="poisoned",
+    ):
+        iterator_failure.accept(second)
+    with pytest.raises(
+        subject.MCoreV02FiniteAmplitudeInputNormValidationError,
+        match="poisoned",
+    ):
+        iterator_failure.finalize()
+
+
+def test_batch_public_api_remains_input_only_and_formal_research_held() -> None:
+    assert "O(1) evidence objects beyond its validated session" in (
+        subject.MCoreV02InputNormBatchValidator.__doc__ or ""
+    )
+    receipt_doc = subject.InputNormBatchValidationReceipt.__doc__ or ""
+    assert "Process-local" in receipt_doc
+    assert "non-cryptographic" in receipt_doc
+    assert "not a signature or persistent attestation" in receipt_doc
+    assert subject.INPUT_NORM_BATCH_RECEIPT_SCOPE_ID == (
+        "PROCESS_LOCAL_NON_CRYPTOGRAPHIC_NON_PERSISTENT"
+    )
+    for name in (
+        "iter_m_core_v02_expected_input_norm_slots",
+        "iter_m_core_v02_input_norm_evidence",
+        "open_m_core_v02_input_norm_batch_validator",
+        "open_m_core_v02_input_norm_session",
+        "validate_m_core_v02_input_norm_batch_receipt",
+    ):
+        parameter_names = set(inspect.signature(getattr(subject, name)).parameters)
+        assert parameter_names.isdisjoint(
+            {"response", "output", "outcome", "numerator", "gain", "ratio", "supremum"}
+        )
+    for name in subject.MCoreV02InputNormBatchValidator.__dict__:
+        assert all(
+            forbidden not in name.lower().split("_") for forbidden in ("gain", "ratio", "supremum")
+        )

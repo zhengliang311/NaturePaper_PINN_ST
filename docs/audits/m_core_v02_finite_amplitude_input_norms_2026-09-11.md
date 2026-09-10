@@ -61,8 +61,8 @@ so changing G0--G3 cannot change the same semantic input norm.
 
 The raw-pair catalog contains 19,980 applicable-or-zero capacity contexts and
 5,832 topology-dormant positive-dose contexts. Across two views and three norm
-slots, a future complete materialization therefore has 154,872 capacity input
-records. This count is a design identity, not a scientific sample size.
+slots, the complete streamed inventory therefore contains 154,872 capacity
+input records. This count is a design identity, not a scientific sample size.
 
 ## Initial traffic-state coordinates
 
@@ -125,49 +125,86 @@ family slot. This rejects:
 - physical/scaled view substitution;
 - source-context or semantic-digest replacement;
 - event, recovery, direction, topology, grid, operating-point or restriction
-  context replacement; and
+context replacement; and
 - a self-consistent but noncanonical value and recomputed content digest.
 
 The content digest alone is not an admission decision. Only reconstruction
 against the canonical raw context is.
 
+## Complete input-only batch boundary
+
+The validated input session closes one exact ordered inventory of 183,123
+logical slots: 154,872 capacity-loss slots, 28,242 initial-state slots and nine
+explicitly unavailable slots for the three held perturbation families. Each
+logical slot key is independent of ordinal position and disposition metadata;
+those fields remain bound in the ordered semantic digest. The complete
+inventory contains no duplicate logical key.
+
+Initial-state mechanics are cached only by the 858 distinct combinations of
+base state, perturbation direction, dose, grid and norm. Every cached binary64
+value and support diagnostic is exhaustively equivalent to the public
+reconstruction path. The session is published atomically after complete
+construction; concurrent first callers receive the same validated object, and
+a failed construction publishes nothing and remains safely retryable.
+
+Expected slots and their input-only evidence are exposed as iterators. The
+strict-order validator rejects missing, extra, duplicate, reordered, wrongly
+typed, wrongly disposed or mechanically inconsistent evidence and becomes
+unusable after any failed admission. Beyond the already validated session it
+retains only constant additional evidence-object state. Successful completion
+produces a marker explicitly limited to the current process: it is neither a
+cryptographic signature nor a persistent attestation, scientific sample or
+execution authorization.
+
 ## Verification
 
-The focused test file passes 87 tests with warnings treated as errors. It
+The focused test file passes 94 tests with warnings treated as errors. It
 covers canonical JSON and duplicate-key rejection, byte and upstream digest
 drift, mapping-key-order semantics, capacity analytic factors at every event
 location and recovery profile, G0--G3 invariance, fixed-domain initial-state
 factors, all three base states, all four directions, both event backgrounds,
 the smallest and largest positive scheduled doses, zero and dormant cases,
 held families, every retained initial context axis and norm-slot substitution,
-negative zero, and the absence of response/gain/ratio/supremum APIs.
+negative zero, and the absence of response/gain/ratio/supremum APIs. Batch
+coverage additionally traverses all 183,123 logical slots and evidence records,
+exhaustively compares all 858 cached mechanics, exercises concurrent first
+publication and construction-failure recovery, and tests strict-stream failure
+poisoning and process-local receipt limits.
 
 Ruff lint and format checks, Python bytecode compilation and package-import
-checks pass. Two independent read-only reviews reported P0 = 0 and P1 = 0 for
-the current per-record public admission boundary. No road-traffic research
-simulation was run for this milestone.
+checks pass. Independent read-only review reported P0 = 0 and P1 = 0 for the
+per-record and complete-batch public admission boundaries. No road-traffic
+research simulation was run for this milestone.
 
 The implementation and focused-test SHA-256 identities are:
 
 - implementation:
-  `0e57b3c5512e442f027538fc574f6a05824664c5f7715bce21d00e8f44555a7d`;
+  `19073c26a237cd40a11713fe3e0b55105def0e97fbc32bd5f4447af04ac2d375`;
 - focused tests:
-  `c3b6986c9be30ef3d527df2563a2daf91f154f79e0146942df21fa20e9ff9c9b`.
+  `f6755b91dc0b2859b6e27a33f1d124b205759006ffe5565034e44710f02e584d`;
+- expected-slot inventory:
+  `f34112a8bd6063ddcbf4504fb820a53d1fea31065665fd9e7827a4d6d6258060`;
+- initial-mechanics cache:
+  `7da120a767d0de92890797c5ead53fb8f50b9162fc22483838007d6bfc110e30`;
+- validated input-session receipt:
+  `144056544f8204c1cf1bde29ec3e0b5a2eb691185a4c32d866ebb916f2c2ac4a`;
+- complete evidence stream:
+  `cb2efd150c438de8f3094ed02ced8a4977953d606dcc1ff8f49f28700259e6ad`;
+- process-local complete-batch marker:
+  `6a3a02ee13029f34ff12c83e1da51e237960cadbda9dffca06b0927a4f3d4066`.
 
 ## Remaining work before server research execution
 
 Formal execution remains held. The next software/evidence closures are:
 
-1. add batch materialization with an exact, unique expected-slot set and one
-   validated-session reuse boundary;
-2. define independent positive-dose pairs and common coordinates for event
+1. define independent positive-dose pairs and common coordinates for event
    location, recovery profile and behaviour perturbations, or retain them as
    explicitly unavailable;
-3. implement result-blind balanced sharding and an authenticating,
+2. complete result-blind balanced sharding and an authenticating,
    no-overwrite, failure-preserving archive receiver;
-4. freeze cross-runtime numerical-equivalence tolerances using a separately
+3. freeze cross-runtime numerical-equivalence tolerances using a separately
    labelled non-scientific calibration exercise; and
-5. add a nonzero PRE_EVENT source-queue fixture and independent replay of the
+4. close the nonzero PRE_EVENT source-queue fixture and independent replay of the
    complete raw-response path.
 
 Only after these boundaries pass may committed server archives be prepared for

@@ -11,11 +11,13 @@ import hashlib
 import json
 import math
 import re
+import threading
 import unicodedata
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field, fields
 from pathlib import Path
 from types import MappingProxyType
+from typing import Protocol
 
 from cascade_pinn.mechanisms import m_core_phase1_roster_v02 as phase1_roster
 from cascade_pinn.mechanisms import m_core_v02_base_states as base_states
@@ -47,6 +49,18 @@ FAMILY_ORDER = (
 )
 NORM_ORDER = ("L1", "L2", "LINFINITY")
 
+CAPACITY_RAW_CONTEXT_COUNT = 19_980
+INITIAL_RAW_CONTEXT_COUNT = 9_414
+CAPACITY_STRUCTURAL_CONTEXT_COUNT = 5_832
+CAPACITY_INPUT_NORM_SLOT_COUNT = (
+    (CAPACITY_RAW_CONTEXT_COUNT + CAPACITY_STRUCTURAL_CONTEXT_COUNT) * 2 * len(NORM_ORDER)
+)
+INITIAL_INPUT_NORM_SLOT_COUNT = INITIAL_RAW_CONTEXT_COUNT * len(NORM_ORDER)
+HELD_INPUT_NORM_SLOT_COUNT = 3 * len(NORM_ORDER)
+TOTAL_INPUT_NORM_SLOT_COUNT = (
+    CAPACITY_INPUT_NORM_SLOT_COUNT + INITIAL_INPUT_NORM_SLOT_COUNT + HELD_INPUT_NORM_SLOT_COUNT
+)
+
 APPLICABLE = "APPLICABLE"
 DEGENERATE = "DEGENERATE"
 STRUCTURAL_NOT_APPLICABLE = "STRUCTURAL_NOT_APPLICABLE"
@@ -71,6 +85,21 @@ INITIAL_SUPPORT_RMS_DIAGNOSTIC_VIEW_ID = "T0_DIRECTION_SUPPORT_JAM_MASS_RMS"
 INITIAL_SUPPORT_RMS_DIAGNOSTIC_ROLE = "DIAGNOSTIC_ONLY_NOT_THE_FIXED_DOMAIN_INPUT_NORM"
 UNAVAILABLE_VIEW_ID = "UNAVAILABLE_NOT_NUMERIC"
 UNAVAILABLE_UNIT_ID = "UNDEFINED"
+
+RAW_PAIR_SOURCE_KIND_ID = "RAW_PAIR_PLAN"
+STRUCTURAL_SOURCE_KIND_ID = "STRUCTURAL_NOT_APPLICABLE_CONTEXT"
+HELD_SOURCE_KIND_ID = "HELD_FAMILY"
+RAW_MECHANICAL_DISPOSITION_ROLE_ID = "RAW_CONTEXT_MECHANICALLY_RECONSTRUCTED"
+STRUCTURAL_DISPOSITION_ROLE_ID = "STRUCTURAL_CONTEXT_NO_EXECUTION"
+HELD_DISPOSITION_ROLE_ID = "HELD_FAMILY_NO_INDEPENDENT_CONTRAST"
+
+CAPACITY_PHYSICAL_EVIDENCE_TYPE_ID = "CAPACITY_PHYSICAL_INPUT_NORM"
+CAPACITY_SCALED_EVIDENCE_TYPE_ID = "CAPACITY_SCALED_INPUT_NORM"
+INITIAL_FIXED_DOMAIN_EVIDENCE_TYPE_ID = "INITIAL_FIXED_DOMAIN_INPUT_NORM"
+UNAVAILABLE_EVIDENCE_TYPE_ID = "UNAVAILABLE_INPUT_NORM"
+
+INPUT_NORM_BATCH_STATUS = "COMPLETE_RESULT_NEUTRAL_INPUT_EVIDENCE_FORMAL_RESEARCH_HELD"
+INPUT_NORM_BATCH_RECEIPT_SCOPE_ID = "PROCESS_LOCAL_NON_CRYPTOGRAPHIC_NON_PERSISTENT"
 
 CAPACITY_PHYSICAL_FLOOR = 1.0e-12
 CAPACITY_SCALED_FLOOR = 1.0e-12
@@ -144,6 +173,14 @@ class MCoreV02FiniteAmplitudeInputNormConfigurationError(ValueError):
 
 class MCoreV02FiniteAmplitudeInputNormValidationError(ValueError):
     """Input-norm evidence failed exact reconstruction."""
+
+
+class _IncrementalSha256(Protocol):
+    def update(self, data: bytes) -> None: ...
+
+    def copy(self) -> _IncrementalSha256: ...
+
+    def hexdigest(self) -> str: ...
 
 
 def _sha256(raw: bytes) -> str:
@@ -1305,33 +1342,78 @@ def _fixed_domain_initial_norm(
     return moment if norm_id == "L1" else math.sqrt(moment)
 
 
-def _initial_record_from_plan(
+def _trusted_initial_value_and_diagnostic(
     plan: raw_pairing.RawResponsePairPlan,
     norm_id: str,
+) -> tuple[float, float]:
+    """Reapply validated base-state mechanics without reopening configuration files."""
+
+    base = base_states._construct_base_state(  # type: ignore[attr-defined]
+        plan.base_state_id,
+        plan.solver_grid_id,
+    )
+    refinement = base_states.GRID_REFINEMENT[plan.solver_grid_id]
+    cells = base_states._BASE_CELLS_PER_LINK * refinement  # type: ignore[attr-defined]
+    direction = base_states._frozen_link_vectors(  # type: ignore[attr-defined]
+        base_states._EXPECTED_DIRECTIONS[plan.logical_direction_id],  # type: ignore[attr-defined]
+        refinement=refinement,
+        name="trusted_batch_direction",
+    )
+    perturbed_densities = MappingProxyType(
+        {
+            link_id: base_states._immutable_vector(  # type: ignore[attr-defined]
+                tuple(
+                    float(base.densities[link_id][index])
+                    + plan.epsilon * float(direction[link_id][index])
+                    for index in range(cells)
+                ),
+                expected_size=cells,
+                name=f"trusted_batch_perturbed.{link_id}",
+            )
+            for link_id in base_states.LINK_ORDER
+        }
+    )
+    support_diagnostic = base_states.initial_state_input_norm(
+        base.densities,
+        perturbed_densities,
+        direction,
+        solver_grid_id=plan.solver_grid_id,
+    )
+    normalized_values: list[float] = []
+    weighted_terms: list[float] = []
+    power = 1 if norm_id == "L1" else 2
+    for link_id in base_states.LINK_ORDER:
+        delta = perturbed_densities[link_id] - base.densities[link_id]
+        for item in delta:
+            normalized = float(item) / output_coordinates.JAM_DENSITY
+            normalized_values.append(abs(normalized))
+            if norm_id != "LINFINITY":
+                cell_jam_mass = output_coordinates.JAM_DENSITY * base.dx
+                weighted_terms.append(cell_jam_mass * abs(normalized) ** power)
+    if norm_id == "LINFINITY":
+        value = max(normalized_values, default=0.0)
+    else:
+        moment = math.fsum(weighted_terms) / FIXED_DOMAIN_JAM_STORAGE
+        value = moment if norm_id == "L1" else math.sqrt(moment)
+    return value, support_diagnostic
+
+
+def _initial_record_from_values(
+    plan: raw_pairing.RawResponsePairPlan,
+    norm_id: str,
+    *,
+    value: float,
+    support_diagnostic: float,
 ) -> InitialFixedDomainInputNorm:
-    if plan.perturbation_family != "INITIAL_STATE_PERTURBATION":
-        raise ValueError("initial constructor requires an initial-state raw-pair plan")
-    if plan.zero_alias:
-        value = 0.0
-        support_diagnostic = 0.0
+    if value <= INITIAL_FIXED_DOMAIN_FLOOR and value > 0.0:
+        disposition = DEGENERATE
+        reason = "POSITIVE_MECHANICAL_NORM_AT_OR_BELOW_VIEW_FLOOR"
+    elif value.hex() == (0.0).hex():
         disposition = DEGENERATE
         reason = "EXACT_ZERO_LOGICAL_ALIAS"
     else:
-        base = base_states.construct_m_core_v02_base_state(plan.base_state_id, plan.solver_grid_id)
-        perturbed = base_states.construct_m_core_v02_initial_state_perturbation(
-            plan.base_state_id,
-            plan.logical_direction_id,
-            plan.epsilon,
-            plan.solver_grid_id,
-        )
-        value = _fixed_domain_initial_norm(base, perturbed, norm_id)
-        support_diagnostic = perturbed.input_norm
-        if value <= INITIAL_FIXED_DOMAIN_FLOOR:
-            disposition = DEGENERATE
-            reason = "POSITIVE_MECHANICAL_NORM_AT_OR_BELOW_VIEW_FLOOR"
-        else:
-            disposition = APPLICABLE
-            reason = "POSITIVE_MECHANICAL_NORM_ABOVE_VIEW_FLOOR"
+        disposition = APPLICABLE
+        reason = "POSITIVE_MECHANICAL_NORM_ABOVE_VIEW_FLOOR"
     return InitialFixedDomainInputNorm(
         configuration_sha256=M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256,
         source_context_id=plan.pairing_id,
@@ -1368,6 +1450,33 @@ def _initial_record_from_plan(
         reason_id=reason,
         scientific_sample=False,
         execution_authorized=False,
+    )
+
+
+def _initial_record_from_plan(
+    plan: raw_pairing.RawResponsePairPlan,
+    norm_id: str,
+) -> InitialFixedDomainInputNorm:
+    if plan.perturbation_family != "INITIAL_STATE_PERTURBATION":
+        raise ValueError("initial constructor requires an initial-state raw-pair plan")
+    if plan.zero_alias:
+        value = 0.0
+        support_diagnostic = 0.0
+    else:
+        base = base_states.construct_m_core_v02_base_state(plan.base_state_id, plan.solver_grid_id)
+        perturbed = base_states.construct_m_core_v02_initial_state_perturbation(
+            plan.base_state_id,
+            plan.logical_direction_id,
+            plan.epsilon,
+            plan.solver_grid_id,
+        )
+        value = _fixed_domain_initial_norm(base, perturbed, norm_id)
+        support_diagnostic = perturbed.input_norm
+    return _initial_record_from_values(
+        plan,
+        norm_id,
+        value=value,
+        support_diagnostic=support_diagnostic,
     )
 
 
@@ -1516,41 +1625,1016 @@ def validate_m_core_v02_held_input_norm(
     _compare_reconstructed(evidence, expected, name="held input evidence")
 
 
+def _held_input_norm_trusted(family_id: str, norm_id: str) -> UnavailableInputNorm:
+    return UnavailableInputNorm(
+        configuration_sha256=M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256,
+        family_id=family_id,
+        norm_id=norm_id,
+        disposition=HELD,
+        view_id=UNAVAILABLE_VIEW_ID,
+        unit_id=UNAVAILABLE_UNIT_ID,
+        value=None,
+        reason_id=_HELD_REASON[family_id],
+        categorical_id_numeric_encoding_allowed=False,
+        scientific_sample=False,
+        execution_authorized=False,
+    )
+
+
+def _logical_slot_key_payload(slot: ExpectedInputNormSlot) -> dict[str, object]:
+    return {
+        "configuration_sha256": slot.configuration_sha256,
+        "evidence_type_id": slot.evidence_type_id,
+        "family_id": slot.family_id,
+        "norm_id": slot.norm_id,
+        "source_context_id": slot.source_context_id,
+        "source_kind_id": slot.source_kind_id,
+        "source_semantic_sha256": slot.source_semantic_sha256,
+        "unit_id": slot.unit_id,
+        "view_id": slot.view_id,
+    }
+
+
+@dataclass(frozen=True, slots=True)
+class ExpectedInputNormSlot:
+    """One canonical input-only slot descriptor; it contains no traffic result."""
+
+    configuration_sha256: str
+    ordinal: int
+    source_context_id: str
+    source_kind_id: str
+    source_semantic_sha256: str
+    family_id: str
+    evidence_type_id: str
+    view_id: str
+    unit_id: str
+    norm_id: str
+    disposition_role_id: str
+    expected_disposition: str
+    slot_id: str = field(init=False)
+    logical_slot_key_sha256: str = field(init=False)
+    semantic_sha256: str = field(init=False)
+
+    def __post_init__(self) -> None:
+        if type(self) is not ExpectedInputNormSlot:
+            raise TypeError("expected input-norm slot must have the exact type")
+        if self.configuration_sha256 != M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "expected slot configuration digest drifted"
+            )
+        if type(self.ordinal) is not int or isinstance(self.ordinal, bool) or self.ordinal < 0:
+            raise TypeError("expected slot ordinal must be an exact nonnegative integer")
+        for name in (
+            "source_context_id",
+            "source_kind_id",
+            "family_id",
+            "evidence_type_id",
+            "view_id",
+            "unit_id",
+            "norm_id",
+            "disposition_role_id",
+            "expected_disposition",
+        ):
+            _identifier(getattr(self, name), name=f"expected_slot.{name}")
+        _hex64(
+            self.source_semantic_sha256,
+            name="expected_slot.source_semantic_sha256",
+        )
+        if self.norm_id not in NORM_ORDER or self.expected_disposition not in DISPOSITION_ORDER:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "expected slot norm or disposition is outside the frozen axes"
+            )
+        logical_slot_key_sha256 = _sha256(_canonical_bytes(_logical_slot_key_payload(self)))
+        ordered_semantic_sha256 = _sha256(
+            _canonical_bytes(
+                {
+                    **_logical_slot_key_payload(self),
+                    "disposition_role_id": self.disposition_role_id,
+                    "expected_disposition": self.expected_disposition,
+                    "ordinal": self.ordinal,
+                }
+            )
+        )
+        object.__setattr__(
+            self,
+            "slot_id",
+            f"INPUT_NORM_SLOT::{logical_slot_key_sha256}",
+        )
+        object.__setattr__(
+            self,
+            "logical_slot_key_sha256",
+            logical_slot_key_sha256,
+        )
+        object.__setattr__(self, "semantic_sha256", ordered_semantic_sha256)
+
+
+def _new_ordered_digest(domain_id: str) -> _IncrementalSha256:
+    digest = hashlib.sha256()
+    digest.update(f"{domain_id}\n".encode("ascii"))
+    return digest
+
+
+def _finish_ordered_digest(digest: _IncrementalSha256, count: int) -> str:
+    final = digest.copy()
+    final.update(f"COUNT::{count}\n".encode("ascii"))
+    return final.hexdigest()
+
+
+def _held_source_semantic_sha256(family_id: str) -> str:
+    return _sha256(
+        _canonical_bytes(
+            {
+                "configuration_sha256": M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256,
+                "family_id": family_id,
+                "source_kind_id": HELD_SOURCE_KIND_ID,
+            }
+        )
+    )
+
+
+def _make_expected_slot(
+    *,
+    ordinal: int,
+    source_context_id: str,
+    source_kind_id: str,
+    source_semantic_sha256: str,
+    family_id: str,
+    evidence_type_id: str,
+    view_id: str,
+    unit_id: str,
+    norm_id: str,
+    disposition_role_id: str,
+    expected_disposition: str,
+) -> ExpectedInputNormSlot:
+    return ExpectedInputNormSlot(
+        configuration_sha256=M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256,
+        ordinal=ordinal,
+        source_context_id=source_context_id,
+        source_kind_id=source_kind_id,
+        source_semantic_sha256=source_semantic_sha256,
+        family_id=family_id,
+        evidence_type_id=evidence_type_id,
+        view_id=view_id,
+        unit_id=unit_id,
+        norm_id=norm_id,
+        disposition_role_id=disposition_role_id,
+        expected_disposition=expected_disposition,
+    )
+
+
+def _iter_expected_slots_from_raw_session(
+    raw_session: raw_pairing.ValidatedMCoreV02RawResponsePairingSession,
+) -> Iterator[ExpectedInputNormSlot]:
+    ordinal = 0
+    capacity_views = (
+        (
+            CAPACITY_PHYSICAL_EVIDENCE_TYPE_ID,
+            CAPACITY_PHYSICAL_VIEW_ID,
+            CAPACITY_PHYSICAL_UNIT_ID,
+            True,
+        ),
+        (
+            CAPACITY_SCALED_EVIDENCE_TYPE_ID,
+            CAPACITY_SCALED_VIEW_ID,
+            CAPACITY_SCALED_UNIT_ID,
+            False,
+        ),
+    )
+    for context in raw_session.catalog.raw_pair_plans:
+        if context.perturbation_family != "MOVEMENT_CAPACITY_LOSS":
+            continue
+        for evidence_type_id, view_id, unit_id, physical in capacity_views:
+            for norm_id in NORM_ORDER:
+                _value, disposition, _reason = _capacity_value_and_disposition(
+                    context,
+                    norm_id=norm_id,
+                    physical=physical,
+                )
+                yield _make_expected_slot(
+                    ordinal=ordinal,
+                    source_context_id=context.pairing_id,
+                    source_kind_id=RAW_PAIR_SOURCE_KIND_ID,
+                    source_semantic_sha256=context.semantic_sha256,
+                    family_id=MOVEMENT_CAPACITY_AMPLITUDE,
+                    evidence_type_id=evidence_type_id,
+                    view_id=view_id,
+                    unit_id=unit_id,
+                    norm_id=norm_id,
+                    disposition_role_id=RAW_MECHANICAL_DISPOSITION_ROLE_ID,
+                    expected_disposition=disposition,
+                )
+                ordinal += 1
+    for context in raw_session.catalog.structural_not_applicable_contexts:
+        if context.perturbation_family != "MOVEMENT_CAPACITY_LOSS":
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "non-capacity structural context entered the input-norm inventory"
+            )
+        for evidence_type_id, view_id, unit_id, physical in capacity_views:
+            for norm_id in NORM_ORDER:
+                _value, disposition, _reason = _capacity_value_and_disposition(
+                    context,
+                    norm_id=norm_id,
+                    physical=physical,
+                )
+                yield _make_expected_slot(
+                    ordinal=ordinal,
+                    source_context_id=context.context_id,
+                    source_kind_id=STRUCTURAL_SOURCE_KIND_ID,
+                    source_semantic_sha256=context.semantic_sha256,
+                    family_id=MOVEMENT_CAPACITY_AMPLITUDE,
+                    evidence_type_id=evidence_type_id,
+                    view_id=view_id,
+                    unit_id=unit_id,
+                    norm_id=norm_id,
+                    disposition_role_id=STRUCTURAL_DISPOSITION_ROLE_ID,
+                    expected_disposition=disposition,
+                )
+                ordinal += 1
+    for context in raw_session.catalog.raw_pair_plans:
+        if context.perturbation_family != "INITIAL_STATE_PERTURBATION":
+            continue
+        disposition = DEGENERATE if context.zero_alias else APPLICABLE
+        for norm_id in NORM_ORDER:
+            yield _make_expected_slot(
+                ordinal=ordinal,
+                source_context_id=context.pairing_id,
+                source_kind_id=RAW_PAIR_SOURCE_KIND_ID,
+                source_semantic_sha256=context.semantic_sha256,
+                family_id=INITIAL_STATE_PERTURBATION,
+                evidence_type_id=INITIAL_FIXED_DOMAIN_EVIDENCE_TYPE_ID,
+                view_id=INITIAL_FIXED_DOMAIN_VIEW_ID,
+                unit_id=INITIAL_FIXED_DOMAIN_UNIT_ID,
+                norm_id=norm_id,
+                disposition_role_id=RAW_MECHANICAL_DISPOSITION_ROLE_ID,
+                expected_disposition=disposition,
+            )
+            ordinal += 1
+    for family_id in (
+        EVENT_LOCATION_RELOCATION,
+        EVENT_RECOVERY_PROFILE,
+        BEHAVIOUR_PARAMETER_PERTURBATION,
+    ):
+        source_context_id = f"HELD_FAMILY::{family_id}"
+        source_semantic_sha256 = _held_source_semantic_sha256(family_id)
+        for norm_id in NORM_ORDER:
+            yield _make_expected_slot(
+                ordinal=ordinal,
+                source_context_id=source_context_id,
+                source_kind_id=HELD_SOURCE_KIND_ID,
+                source_semantic_sha256=source_semantic_sha256,
+                family_id=family_id,
+                evidence_type_id=UNAVAILABLE_EVIDENCE_TYPE_ID,
+                view_id=UNAVAILABLE_VIEW_ID,
+                unit_id=UNAVAILABLE_UNIT_ID,
+                norm_id=norm_id,
+                disposition_role_id=HELD_DISPOSITION_ROLE_ID,
+                expected_disposition=HELD,
+            )
+            ordinal += 1
+    if ordinal != TOTAL_INPUT_NORM_SLOT_COUNT:
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "complete expected input-norm slot count drifted"
+        )
+
+
+_VALIDATED_INPUT_NORM_SESSION_SEAL = object()
+_BATCH_VALIDATION_RECEIPT_SEAL = object()
+_ISSUED_BATCH_RECEIPT_SHA256: set[str] = set()
+_INPUT_NORM_SESSION_LOCK = threading.Lock()
+
+
+def _initial_mechanical_key(
+    plan: raw_pairing.RawResponsePairPlan,
+    norm_id: str,
+) -> tuple[str, str, int, str, str]:
+    return (
+        plan.base_state_id,
+        plan.logical_direction_id,
+        plan.epsilon_milli,
+        plan.solver_grid_id,
+        norm_id,
+    )
+
+
+def _initial_value_cache_sha256(
+    cache: Mapping[tuple[str, str, int, str, str], tuple[float, float]],
+) -> str:
+    records: list[dict[str, object]] = []
+    for key in sorted(cache):
+        value, diagnostic = cache[key]
+        records.append(
+            {
+                "base_state_id": key[0],
+                "direction_id": key[1],
+                "epsilon_milli": key[2],
+                "norm_id": key[4],
+                "solver_grid_id": key[3],
+                "support_diagnostic_hex": diagnostic.hex(),
+                "value_hex": value.hex(),
+            }
+        )
+    return _sha256(_canonical_bytes(records))
+
+
+@dataclass(frozen=True, slots=True)
+class ValidatedMCoreV02InputNormSession:
+    """One input-only batch boundary over a fully validated raw-pair session."""
+
+    contract: MCoreV02FiniteAmplitudeInputNormContract
+    raw_session: raw_pairing.ValidatedMCoreV02RawResponsePairingSession
+    capacity_raw_context_count: int
+    capacity_structural_context_count: int
+    initial_raw_context_count: int
+    initial_mechanical_value_by_key: Mapping[tuple[str, str, int, str, str], tuple[float, float]]
+    initial_mechanical_value_cache_sha256: str
+    expected_slot_count: int
+    expected_inventory_sha256: str
+    validation_receipt_sha256: str
+    _validation_seal: object = field(repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        if type(self) is not ValidatedMCoreV02InputNormSession:
+            raise TypeError("input-norm session must have the exact type")
+        if type(self.contract) is not MCoreV02FiniteAmplitudeInputNormContract:
+            raise TypeError("input-norm session contract must have the exact type")
+        if type(self.raw_session) is not raw_pairing.ValidatedMCoreV02RawResponsePairingSession:
+            raise TypeError("input-norm session raw session must have the exact type")
+        if type(self.initial_mechanical_value_by_key) is not _MAPPING_PROXY_TYPE:
+            raise TypeError("input-norm session initial-value cache must be an exact mappingproxy")
+        for key, values in self.initial_mechanical_value_by_key.items():
+            if (
+                type(key) is not tuple
+                or len(key) != 5
+                or type(key[2]) is not int
+                or isinstance(key[2], bool)
+                or key[4] not in NORM_ORDER
+                or type(values) is not tuple
+                or len(values) != 2
+            ):
+                raise TypeError("input-norm session initial-value cache structure drifted")
+            _exact_nonnegative_float(values[0], name="input_session.cached_initial_value")
+            _exact_nonnegative_float(values[1], name="input_session.cached_initial_diagnostic")
+        if self.initial_mechanical_value_cache_sha256 != _initial_value_cache_sha256(
+            self.initial_mechanical_value_by_key
+        ):
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "input-norm session initial-value cache digest drifted"
+            )
+        expected_counts = (
+            CAPACITY_RAW_CONTEXT_COUNT,
+            CAPACITY_STRUCTURAL_CONTEXT_COUNT,
+            INITIAL_RAW_CONTEXT_COUNT,
+            TOTAL_INPUT_NORM_SLOT_COUNT,
+        )
+        observed_counts = (
+            self.capacity_raw_context_count,
+            self.capacity_structural_context_count,
+            self.initial_raw_context_count,
+            self.expected_slot_count,
+        )
+        if any(type(value) is not int or isinstance(value, bool) for value in observed_counts):
+            raise TypeError("input-norm session counts must be exact integers")
+        if observed_counts != expected_counts:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "input-norm session count closure drifted"
+            )
+        _hex64(
+            self.expected_inventory_sha256,
+            name="input_session.expected_inventory_sha256",
+        )
+        expected_receipt = _sha256(
+            _canonical_bytes(
+                {
+                    "capacity_raw_context_count": self.capacity_raw_context_count,
+                    "capacity_structural_context_count": self.capacity_structural_context_count,
+                    "configuration_sha256": self.contract.sha256,
+                    "expected_inventory_sha256": self.expected_inventory_sha256,
+                    "expected_slot_count": self.expected_slot_count,
+                    "initial_raw_context_count": self.initial_raw_context_count,
+                    "initial_mechanical_value_cache_sha256": (
+                        self.initial_mechanical_value_cache_sha256
+                    ),
+                    "raw_validation_receipt_sha256": (self.raw_session.validation_receipt_sha256),
+                }
+            )
+        )
+        if self.validation_receipt_sha256 != expected_receipt:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "input-norm session receipt digest drifted"
+            )
+        if self._validation_seal is not _VALIDATED_INPUT_NORM_SESSION_SEAL:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "input-norm session was not issued by the validated boundary"
+            )
+
+
+_TRUSTED_INPUT_NORM_SESSION: ValidatedMCoreV02InputNormSession | None = None
+
+
+def _construct_input_norm_session_trusted(
+    raw_session: raw_pairing.ValidatedMCoreV02RawResponsePairingSession,
+) -> ValidatedMCoreV02InputNormSession:
+    contract = load_m_core_v02_finite_amplitude_input_norm_contract()
+    base_states.load_m_core_v02_base_states_configuration()
+    capacity_raw_count = sum(
+        item.perturbation_family == "MOVEMENT_CAPACITY_LOSS"
+        for item in raw_session.catalog.raw_pair_plans
+    )
+    initial_raw_count = sum(
+        item.perturbation_family == "INITIAL_STATE_PERTURBATION"
+        for item in raw_session.catalog.raw_pair_plans
+    )
+    capacity_structural_count = len(raw_session.catalog.structural_not_applicable_contexts)
+    if (
+        capacity_raw_count != CAPACITY_RAW_CONTEXT_COUNT
+        or initial_raw_count != INITIAL_RAW_CONTEXT_COUNT
+        or capacity_structural_count != CAPACITY_STRUCTURAL_CONTEXT_COUNT
+        or capacity_raw_count + initial_raw_count != raw_pairing.RAW_RESPONSE_PAIR_COUNT
+    ):
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "raw context family counts do not close the expected input inventory"
+        )
+    initial_values: dict[tuple[str, str, int, str, str], tuple[float, float]] = {}
+    for plan in raw_session.catalog.raw_pair_plans:
+        if plan.perturbation_family != "INITIAL_STATE_PERTURBATION":
+            continue
+        for norm_id in NORM_ORDER:
+            key = _initial_mechanical_key(plan, norm_id)
+            if key in initial_values:
+                continue
+            if plan.zero_alias:
+                values = (0.0, 0.0)
+            else:
+                values = _trusted_initial_value_and_diagnostic(plan, norm_id)
+            initial_values[key] = values
+    frozen_initial_values = MappingProxyType(initial_values)
+    initial_value_cache_sha256 = _initial_value_cache_sha256(frozen_initial_values)
+    inventory_digest = _new_ordered_digest("M_CORE_V02_EXPECTED_INPUT_NORM_SLOT_INVENTORY")
+    inventory_count = 0
+    unique_logical_slot_key_digests: set[bytes] = set()
+    for slot in _iter_expected_slots_from_raw_session(raw_session):
+        if slot.ordinal != inventory_count:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "expected input-norm slot order is not contiguous"
+            )
+        inventory_digest.update(f"{slot.semantic_sha256}\n".encode("ascii"))
+        logical_slot_key_digest = bytes.fromhex(slot.logical_slot_key_sha256)
+        if logical_slot_key_digest in unique_logical_slot_key_digests:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "disposition- and ordinal-independent logical slot keys are not globally unique"
+            )
+        unique_logical_slot_key_digests.add(logical_slot_key_digest)
+        inventory_count += 1
+    if inventory_count != TOTAL_INPUT_NORM_SLOT_COUNT:
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "expected input-norm inventory is incomplete"
+        )
+    inventory_sha256 = _finish_ordered_digest(inventory_digest, inventory_count)
+    receipt_sha256 = _sha256(
+        _canonical_bytes(
+            {
+                "capacity_raw_context_count": capacity_raw_count,
+                "capacity_structural_context_count": capacity_structural_count,
+                "configuration_sha256": contract.sha256,
+                "expected_inventory_sha256": inventory_sha256,
+                "expected_slot_count": inventory_count,
+                "initial_raw_context_count": initial_raw_count,
+                "initial_mechanical_value_cache_sha256": initial_value_cache_sha256,
+                "raw_validation_receipt_sha256": raw_session.validation_receipt_sha256,
+            }
+        )
+    )
+    return ValidatedMCoreV02InputNormSession(
+        contract=contract,
+        raw_session=raw_session,
+        capacity_raw_context_count=capacity_raw_count,
+        capacity_structural_context_count=capacity_structural_count,
+        initial_raw_context_count=initial_raw_count,
+        initial_mechanical_value_by_key=frozen_initial_values,
+        initial_mechanical_value_cache_sha256=initial_value_cache_sha256,
+        expected_slot_count=inventory_count,
+        expected_inventory_sha256=inventory_sha256,
+        validation_receipt_sha256=receipt_sha256,
+        _validation_seal=_VALIDATED_INPUT_NORM_SESSION_SEAL,
+    )
+
+
+def open_m_core_v02_input_norm_session(
+    raw_session: raw_pairing.ValidatedMCoreV02RawResponsePairingSession,
+) -> ValidatedMCoreV02InputNormSession:
+    """Validate once and atomically publish one immutable input-only session."""
+
+    global _TRUSTED_INPUT_NORM_SESSION
+    if type(raw_session) is not raw_pairing.ValidatedMCoreV02RawResponsePairingSession:
+        raise TypeError("raw_session must be exact ValidatedMCoreV02RawResponsePairingSession")
+    first = raw_session.catalog.raw_pair_plans[0]
+    accepted_first = raw_pairing.resolve_m_core_v02_raw_response_context(
+        raw_session,
+        first.logical_scenario_id,
+        solver_grid_id=first.solver_grid_id,
+        restriction_structure_id=first.restriction_structure_id,
+        operating_point_id=first.operating_point_id,
+    )
+    if accepted_first is not first:
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "raw session did not preserve its canonical first context"
+        )
+    published = _TRUSTED_INPUT_NORM_SESSION
+    if published is not None:
+        if published.raw_session is not raw_session:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "input-norm session raw boundary identity changed"
+            )
+        return published
+    with _INPUT_NORM_SESSION_LOCK:
+        published = _TRUSTED_INPUT_NORM_SESSION
+        if published is not None:
+            if published.raw_session is not raw_session:
+                raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                    "input-norm session raw boundary identity changed"
+                )
+            return published
+        candidate = _construct_input_norm_session_trusted(raw_session)
+        _TRUSTED_INPUT_NORM_SESSION = candidate
+        return candidate
+
+
+def _validated_input_norm_session(
+    session: ValidatedMCoreV02InputNormSession,
+) -> ValidatedMCoreV02InputNormSession:
+    if type(session) is not ValidatedMCoreV02InputNormSession:
+        raise TypeError("session must be exact ValidatedMCoreV02InputNormSession")
+    if session is not _TRUSTED_INPUT_NORM_SESSION:
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "input-norm session was not issued by the live validated boundary"
+        )
+    return session
+
+
+def iter_m_core_v02_expected_input_norm_slots(
+    session: ValidatedMCoreV02InputNormSession,
+) -> Iterator[ExpectedInputNormSlot]:
+    """Yield the complete canonical slot inventory without retaining it in memory."""
+
+    accepted = _validated_input_norm_session(session)
+    yield from _iter_expected_slots_from_raw_session(accepted.raw_session)
+
+
+InputNormEvidence = (
+    CapacityPhysicalInputNorm
+    | CapacityScaledInputNorm
+    | InitialFixedDomainInputNorm
+    | UnavailableInputNorm
+)
+
+
+def _context_for_expected_slot(
+    session: ValidatedMCoreV02InputNormSession,
+    slot: ExpectedInputNormSlot,
+) -> raw_pairing.RawResponsePairPlan | raw_pairing.ContextualStructuralNotApplicable | None:
+    if slot.source_kind_id == RAW_PAIR_SOURCE_KIND_ID:
+        context = session.raw_session.plan_by_pairing_id.get(slot.source_context_id)
+    elif slot.source_kind_id == STRUCTURAL_SOURCE_KIND_ID:
+        context = session.raw_session.structural_na_by_context_id.get(slot.source_context_id)
+    elif slot.source_kind_id == HELD_SOURCE_KIND_ID:
+        return None
+    else:
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "expected slot source kind is unknown"
+        )
+    if context is None or context.semantic_sha256 != slot.source_semantic_sha256:
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "expected slot source is absent from the validated raw indexes"
+        )
+    return context
+
+
+def _construct_expected_evidence_trusted(
+    session: ValidatedMCoreV02InputNormSession,
+    slot: ExpectedInputNormSlot,
+) -> InputNormEvidence:
+    context = _context_for_expected_slot(session, slot)
+    if slot.evidence_type_id == CAPACITY_PHYSICAL_EVIDENCE_TYPE_ID:
+        if type(context) not in (
+            raw_pairing.RawResponsePairPlan,
+            raw_pairing.ContextualStructuralNotApplicable,
+        ):
+            raise TypeError("physical capacity slot lacks a canonical capacity context")
+        kwargs = _capacity_record_kwargs(context, slot.norm_id, physical=True)
+        evidence: InputNormEvidence = CapacityPhysicalInputNorm(
+            **kwargs,  # type: ignore[arg-type]
+            view_id=CAPACITY_PHYSICAL_VIEW_ID,
+            unit_id=CAPACITY_PHYSICAL_UNIT_ID,
+            floor_id=CAPACITY_PHYSICAL_FLOOR_ID,
+            floor_value=CAPACITY_PHYSICAL_FLOOR,
+        )
+    elif slot.evidence_type_id == CAPACITY_SCALED_EVIDENCE_TYPE_ID:
+        if type(context) not in (
+            raw_pairing.RawResponsePairPlan,
+            raw_pairing.ContextualStructuralNotApplicable,
+        ):
+            raise TypeError("scaled capacity slot lacks a canonical capacity context")
+        kwargs = _capacity_record_kwargs(context, slot.norm_id, physical=False)
+        evidence = CapacityScaledInputNorm(
+            **kwargs,  # type: ignore[arg-type]
+            view_id=CAPACITY_SCALED_VIEW_ID,
+            unit_id=CAPACITY_SCALED_UNIT_ID,
+            floor_id=CAPACITY_SCALED_FLOOR_ID,
+            floor_value=CAPACITY_SCALED_FLOOR,
+        )
+    elif slot.evidence_type_id == INITIAL_FIXED_DOMAIN_EVIDENCE_TYPE_ID:
+        if type(context) is not raw_pairing.RawResponsePairPlan:
+            raise TypeError("initial-state slot lacks an exact raw-pair plan")
+        cached_values = session.initial_mechanical_value_by_key.get(
+            _initial_mechanical_key(context, slot.norm_id)
+        )
+        if cached_values is None:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "initial-state slot is absent from the validated mechanical cache"
+            )
+        evidence = _initial_record_from_values(
+            context,
+            slot.norm_id,
+            value=cached_values[0],
+            support_diagnostic=cached_values[1],
+        )
+    elif slot.evidence_type_id == UNAVAILABLE_EVIDENCE_TYPE_ID:
+        if context is not None:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "held slot unexpectedly acquired a raw context"
+            )
+        evidence = _held_input_norm_trusted(slot.family_id, slot.norm_id)
+    else:
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "expected slot evidence type is unknown"
+        )
+    dimensions = _evidence_slot_dimensions(evidence)
+    if dimensions != _slot_dimensions(slot):
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "mechanical evidence disagrees with its expected slot identity"
+        )
+    return evidence
+
+
+def iter_m_core_v02_input_norm_evidence(
+    session: ValidatedMCoreV02InputNormSession,
+) -> Iterator[InputNormEvidence]:
+    """Stream mechanically reconstructed input-only evidence in canonical order."""
+
+    accepted = _validated_input_norm_session(session)
+    for slot in _iter_expected_slots_from_raw_session(accepted.raw_session):
+        yield _construct_expected_evidence_trusted(accepted, slot)
+
+
+def _slot_dimensions(slot: ExpectedInputNormSlot) -> tuple[str, ...]:
+    return (
+        slot.source_context_id,
+        slot.source_kind_id,
+        slot.source_semantic_sha256,
+        slot.family_id,
+        slot.evidence_type_id,
+        slot.view_id,
+        slot.unit_id,
+        slot.norm_id,
+        slot.disposition_role_id,
+        slot.expected_disposition,
+    )
+
+
+def _evidence_slot_dimensions(evidence: InputNormEvidence) -> tuple[str, ...]:
+    if type(evidence) is CapacityPhysicalInputNorm:
+        evidence_type_id = CAPACITY_PHYSICAL_EVIDENCE_TYPE_ID
+        source_context_id = evidence.source_context_id
+        source_semantic_sha256 = evidence.source_semantic_sha256
+        if evidence.disposition == STRUCTURAL_NOT_APPLICABLE:
+            source_kind_id = STRUCTURAL_SOURCE_KIND_ID
+            role_id = STRUCTURAL_DISPOSITION_ROLE_ID
+        else:
+            source_kind_id = RAW_PAIR_SOURCE_KIND_ID
+            role_id = RAW_MECHANICAL_DISPOSITION_ROLE_ID
+    elif type(evidence) is CapacityScaledInputNorm:
+        evidence_type_id = CAPACITY_SCALED_EVIDENCE_TYPE_ID
+        source_context_id = evidence.source_context_id
+        source_semantic_sha256 = evidence.source_semantic_sha256
+        if evidence.disposition == STRUCTURAL_NOT_APPLICABLE:
+            source_kind_id = STRUCTURAL_SOURCE_KIND_ID
+            role_id = STRUCTURAL_DISPOSITION_ROLE_ID
+        else:
+            source_kind_id = RAW_PAIR_SOURCE_KIND_ID
+            role_id = RAW_MECHANICAL_DISPOSITION_ROLE_ID
+    elif type(evidence) is InitialFixedDomainInputNorm:
+        evidence_type_id = INITIAL_FIXED_DOMAIN_EVIDENCE_TYPE_ID
+        source_context_id = evidence.source_context_id
+        source_semantic_sha256 = evidence.source_semantic_sha256
+        source_kind_id = RAW_PAIR_SOURCE_KIND_ID
+        role_id = RAW_MECHANICAL_DISPOSITION_ROLE_ID
+    elif type(evidence) is UnavailableInputNorm:
+        evidence_type_id = UNAVAILABLE_EVIDENCE_TYPE_ID
+        source_context_id = f"HELD_FAMILY::{evidence.family_id}"
+        source_semantic_sha256 = _held_source_semantic_sha256(evidence.family_id)
+        source_kind_id = HELD_SOURCE_KIND_ID
+        role_id = HELD_DISPOSITION_ROLE_ID
+    else:
+        raise TypeError("batch item must be an exact input-norm evidence type")
+    return (
+        source_context_id,
+        source_kind_id,
+        source_semantic_sha256,
+        evidence.family_id,
+        evidence_type_id,
+        evidence.view_id,
+        evidence.unit_id,
+        evidence.norm_id,
+        role_id,
+        evidence.disposition,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class InputNormBatchValidationReceipt:
+    """Process-local, non-cryptographic marker; not a signature or persistent attestation."""
+
+    configuration_sha256: str
+    input_session_receipt_sha256: str
+    expected_inventory_sha256: str
+    accepted_slot_count: int
+    evidence_stream_sha256: str
+    status: str
+    receipt_scope_id: str
+    scientific_sample: bool
+    execution_authorized: bool
+    content_sha256: str
+    _validation_seal: object = field(repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        if type(self) is not InputNormBatchValidationReceipt:
+            raise TypeError("batch receipt must have the exact type")
+        if (
+            self.configuration_sha256 != M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256
+            or self.accepted_slot_count != TOTAL_INPUT_NORM_SLOT_COUNT
+            or self.status != INPUT_NORM_BATCH_STATUS
+            or self.receipt_scope_id != INPUT_NORM_BATCH_RECEIPT_SCOPE_ID
+            or self.scientific_sample is not False
+            or self.execution_authorized is not False
+        ):
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "batch receipt crossed its complete input-only held boundary"
+            )
+        if type(self.accepted_slot_count) is not int or isinstance(self.accepted_slot_count, bool):
+            raise TypeError("batch receipt count must be an exact integer")
+        for name in (
+            "input_session_receipt_sha256",
+            "expected_inventory_sha256",
+            "evidence_stream_sha256",
+            "content_sha256",
+        ):
+            _hex64(getattr(self, name), name=f"batch_receipt.{name}")
+        payload = {
+            "accepted_slot_count": self.accepted_slot_count,
+            "configuration_sha256": self.configuration_sha256,
+            "evidence_stream_sha256": self.evidence_stream_sha256,
+            "execution_authorized": False,
+            "expected_inventory_sha256": self.expected_inventory_sha256,
+            "input_session_receipt_sha256": self.input_session_receipt_sha256,
+            "receipt_scope_id": self.receipt_scope_id,
+            "scientific_sample": False,
+            "status": self.status,
+        }
+        if self.content_sha256 != _sha256(_canonical_bytes(payload)):
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "batch receipt content digest drifted"
+            )
+        if self._validation_seal is not _BATCH_VALIDATION_RECEIPT_SEAL:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "batch receipt was not issued by the streaming validator"
+            )
+
+
+class MCoreV02InputNormBatchValidator:
+    """Strict-order validator retaining O(1) evidence objects beyond its validated session."""
+
+    __slots__ = (
+        "_accepted_count",
+        "_evidence_digest",
+        "_expected_iterator",
+        "_failed",
+        "_finalized",
+        "_next_expected",
+        "_session",
+    )
+
+    def __init__(self, session: ValidatedMCoreV02InputNormSession) -> None:
+        self._session = _validated_input_norm_session(session)
+        self._expected_iterator = iter_m_core_v02_expected_input_norm_slots(self._session)
+        self._next_expected = next(self._expected_iterator, None)
+        self._accepted_count = 0
+        self._evidence_digest = _new_ordered_digest(
+            "M_CORE_V02_COMPLETE_INPUT_NORM_EVIDENCE_STREAM"
+        )
+        self._failed = False
+        self._finalized = False
+
+    @property
+    def accepted_count(self) -> int:
+        return self._accepted_count
+
+    @property
+    def next_expected_ordinal(self) -> int | None:
+        return None if self._next_expected is None else self._next_expected.ordinal
+
+    def _ensure_open(self) -> None:
+        if self._failed:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "batch validator is poisoned by an earlier validation failure"
+            )
+        if self._finalized:
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "batch validator is already finalized"
+            )
+
+    def accept(self, evidence: object) -> None:
+        self._ensure_open()
+        try:
+            expected_slot = self._next_expected
+            if expected_slot is None:
+                raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                    "extra input-norm evidence follows the complete expected set"
+                )
+            if type(evidence) not in (
+                CapacityPhysicalInputNorm,
+                CapacityScaledInputNorm,
+                InitialFixedDomainInputNorm,
+                UnavailableInputNorm,
+            ):
+                raise TypeError(
+                    "batch item must be exact input-norm evidence, never a failure or exception"
+                )
+            observed_dimensions = _evidence_slot_dimensions(evidence)  # type: ignore[arg-type]
+            if observed_dimensions != _slot_dimensions(expected_slot):
+                raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                    "batch evidence occupied the wrong source, family, type, "
+                    "view, unit, norm, or disposition slot"
+                )
+            expected_evidence = _construct_expected_evidence_trusted(
+                self._session,
+                expected_slot,
+            )
+            _compare_reconstructed(
+                evidence,
+                expected_evidence,
+                name="streamed input-norm evidence",
+            )
+            self._evidence_digest.update(f"{evidence.content_sha256}\n".encode("ascii"))
+            self._accepted_count += 1
+            self._next_expected = next(self._expected_iterator, None)
+        except Exception:
+            self._failed = True
+            raise
+
+    def accept_chunk(self, evidence_items: Iterable[object]) -> int:
+        self._ensure_open()
+        try:
+            evidence_iterator = iter(evidence_items)
+        except Exception as exc:
+            self._failed = True
+            raise TypeError("evidence_items must be an exception-safe iterable") from exc
+        start_count = self._accepted_count
+        while True:
+            try:
+                evidence = next(evidence_iterator)
+            except StopIteration:
+                break
+            except Exception as exc:
+                self._failed = True
+                raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                    "input evidence iterator failed before its chunk boundary"
+                ) from exc
+            self.accept(evidence)
+        return self._accepted_count - start_count
+
+    def finalize(self) -> InputNormBatchValidationReceipt:
+        self._ensure_open()
+        if self._next_expected is not None or self._accepted_count != (
+            self._session.expected_slot_count
+        ):
+            self._failed = True
+            raise MCoreV02FiniteAmplitudeInputNormValidationError(
+                "missing input-norm evidence prevents exact-set finalization"
+            )
+        evidence_sha256 = _finish_ordered_digest(
+            self._evidence_digest,
+            self._accepted_count,
+        )
+        payload = {
+            "accepted_slot_count": self._accepted_count,
+            "configuration_sha256": M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256,
+            "evidence_stream_sha256": evidence_sha256,
+            "execution_authorized": False,
+            "expected_inventory_sha256": self._session.expected_inventory_sha256,
+            "input_session_receipt_sha256": self._session.validation_receipt_sha256,
+            "receipt_scope_id": INPUT_NORM_BATCH_RECEIPT_SCOPE_ID,
+            "scientific_sample": False,
+            "status": INPUT_NORM_BATCH_STATUS,
+        }
+        receipt = InputNormBatchValidationReceipt(
+            configuration_sha256=M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256,
+            input_session_receipt_sha256=self._session.validation_receipt_sha256,
+            expected_inventory_sha256=self._session.expected_inventory_sha256,
+            accepted_slot_count=self._accepted_count,
+            evidence_stream_sha256=evidence_sha256,
+            status=INPUT_NORM_BATCH_STATUS,
+            receipt_scope_id=INPUT_NORM_BATCH_RECEIPT_SCOPE_ID,
+            scientific_sample=False,
+            execution_authorized=False,
+            content_sha256=_sha256(_canonical_bytes(payload)),
+            _validation_seal=_BATCH_VALIDATION_RECEIPT_SEAL,
+        )
+        _ISSUED_BATCH_RECEIPT_SHA256.add(receipt.content_sha256)
+        self._finalized = True
+        return receipt
+
+
+def open_m_core_v02_input_norm_batch_validator(
+    session: ValidatedMCoreV02InputNormSession,
+) -> MCoreV02InputNormBatchValidator:
+    return MCoreV02InputNormBatchValidator(_validated_input_norm_session(session))
+
+
+def validate_m_core_v02_input_norm_batch_receipt(
+    session: ValidatedMCoreV02InputNormSession,
+    receipt: InputNormBatchValidationReceipt,
+) -> None:
+    accepted = _validated_input_norm_session(session)
+    if type(receipt) is not InputNormBatchValidationReceipt:
+        raise TypeError("receipt must be exact InputNormBatchValidationReceipt")
+    InputNormBatchValidationReceipt.__post_init__(receipt)
+    if (
+        receipt.input_session_receipt_sha256 != accepted.validation_receipt_sha256
+        or receipt.expected_inventory_sha256 != accepted.expected_inventory_sha256
+        or receipt.content_sha256 not in _ISSUED_BATCH_RECEIPT_SHA256
+    ):
+        raise MCoreV02FiniteAmplitudeInputNormValidationError(
+            "batch receipt was not issued for this exact validated input session"
+        )
+
+
 __all__ = [
     "APPLICABLE",
     "BEHAVIOUR_PARAMETER_PERTURBATION",
+    "CAPACITY_INPUT_NORM_SLOT_COUNT",
+    "CAPACITY_PHYSICAL_EVIDENCE_TYPE_ID",
     "CAPACITY_PHYSICAL_VIEW_ID",
+    "CAPACITY_RAW_CONTEXT_COUNT",
     "CAPACITY_SCALED_VIEW_ID",
+    "CAPACITY_SCALED_EVIDENCE_TYPE_ID",
+    "CAPACITY_STRUCTURAL_CONTEXT_COUNT",
     "CapacityPhysicalInputNorm",
     "CapacityScaledInputNorm",
     "DEGENERATE",
     "DISPOSITION_ORDER",
     "EVENT_LOCATION_RELOCATION",
     "EVENT_RECOVERY_PROFILE",
+    "ExpectedInputNormSlot",
     "FAMILY_ORDER",
     "HELD",
+    "HELD_INPUT_NORM_SLOT_COUNT",
+    "INPUT_NORM_BATCH_RECEIPT_SCOPE_ID",
+    "INPUT_NORM_BATCH_STATUS",
+    "INITIAL_INPUT_NORM_SLOT_COUNT",
+    "INITIAL_FIXED_DOMAIN_EVIDENCE_TYPE_ID",
     "INITIAL_FIXED_DOMAIN_VIEW_ID",
+    "INITIAL_RAW_CONTEXT_COUNT",
     "INITIAL_STATE_PERTURBATION",
+    "InputNormBatchValidationReceipt",
     "InitialFixedDomainInputNorm",
     "M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_PATH",
     "M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256",
     "M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_STATUS",
     "MOVEMENT_CAPACITY_AMPLITUDE",
+    "MCoreV02InputNormBatchValidator",
     "MCoreV02FiniteAmplitudeInputNormConfigurationError",
     "MCoreV02FiniteAmplitudeInputNormContract",
     "MCoreV02FiniteAmplitudeInputNormValidationError",
     "NORM_ORDER",
     "STRUCTURAL_NOT_APPLICABLE",
+    "TOTAL_INPUT_NORM_SLOT_COUNT",
     "UNAVAILABLE_VIEW_ID",
+    "UNAVAILABLE_EVIDENCE_TYPE_ID",
     "UnavailableInputNorm",
+    "ValidatedMCoreV02InputNormSession",
     "construct_m_core_v02_capacity_physical_input_norm",
     "construct_m_core_v02_capacity_scaled_input_norm",
     "construct_m_core_v02_held_input_norm",
     "construct_m_core_v02_initial_fixed_domain_input_norm",
+    "iter_m_core_v02_expected_input_norm_slots",
+    "iter_m_core_v02_input_norm_evidence",
     "load_m_core_v02_finite_amplitude_input_norm_contract",
+    "open_m_core_v02_input_norm_batch_validator",
+    "open_m_core_v02_input_norm_session",
     "validate_m_core_v02_capacity_physical_input_norm",
     "validate_m_core_v02_capacity_scaled_input_norm",
     "validate_m_core_v02_finite_amplitude_input_norm_contract",
     "validate_m_core_v02_held_input_norm",
     "validate_m_core_v02_initial_fixed_domain_input_norm",
+    "validate_m_core_v02_input_norm_batch_receipt",
 ]

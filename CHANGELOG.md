@@ -18,13 +18,21 @@
   norm-slot, source-context and self-consistently re-signed value substitutions
   are rejected; no traffic response, numerator, ratio, gain or supremum enters
   the input-norm API.
-- The focused suite passes 87 tests, including a three-base-state by
+- Added an atomically published validated input session, a complete ordered
+  183,123-slot input-only inventory and a strict streaming batch validator.
+  Logical keys are independent of order and disposition metadata; 858 unique
+  initial-state mechanics are exhaustively bitwise-equivalent to the public
+  reconstruction path. The final marker is explicitly process-local,
+  non-cryptographic, non-persistent and neither a scientific sample nor an
+  execution authorization.
+- The focused suite passes 94 tests, including a three-base-state by
   four-direction by two-event-context extreme-dose G0--G2 grid check and
-  substitutions on every retained initial context axis. Ruff, formatting,
-  bytecode compilation and package-export checks pass; independent review
-  found no P0 or P1 issue. No road-traffic research experiment was run and no
-  empirical, causal,
-  resilience or Nature-family readiness claim is made.
+  substitutions on every retained initial context axis, complete-slot/evidence
+  streaming, concurrent first publication, failure recovery and exhaustive
+  cache equivalence. Ruff, formatting, bytecode compilation and package-export
+  checks pass; independent review found no P0 or P1 issue. No road-traffic
+  research experiment was run and no empirical, causal, resilience or
+  Nature-family readiness claim is made.
 
 ## 2026-09-11 — M-Core v0.2 bound execution and raw-response pairing
 
