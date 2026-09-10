@@ -2236,27 +2236,65 @@ def _network_replay_spec_sha256(spec: object) -> str:
     return _sha256(_canonical_bytes({"links": links, "junctions": junctions}))
 
 
-def _validate_queued_result_network_binding(
-    execution: BoundQueuedMatchedExecution,
-    result: queued_network.QueuedNetworkSimulationResult,
+def validate_m_core_v02_queued_segment_software_adapter_result(
     *,
+    canonical_network: SynchronousNetworkCTM,
+    lane_counts: Mapping[str, int],
+    result: queued_network.QueuedNetworkSimulationResult,
     segment_id: str,
 ) -> None:
-    expected_spec = execution.network.replay_spec
+    """Bind one queued segment to its exact M-Core numerical inputs.
+
+    This is a roster-independent software-validation adapter.  It confers no
+    execution authority and deliberately validates both the replay structure
+    and the physical binary64 parameters needed to interpret a source queue.
+    """
+
+    if type(segment_id) is not str or not segment_id:
+        raise TypeError("segment_id must be an exact non-empty string")
+    if type(canonical_network) is not SynchronousNetworkCTM:
+        raise TypeError("canonical_network must be exact SynchronousNetworkCTM")
+    SynchronousNetworkCTM.__post_init__(canonical_network)
+    if type(result) is not queued_network.QueuedNetworkSimulationResult:
+        raise TypeError("result must be exact QueuedNetworkSimulationResult")
+    queued_network.QueuedNetworkSimulationResult.__post_init__(result)
+    expected_spec = canonical_network.replay_spec
     observed_spec = result.network_result.network_spec
     if _network_replay_spec_sha256(observed_spec) != _network_replay_spec_sha256(expected_spec):
         raise MCoreV02BoundExecutionValidationError(
-            f"{segment_id} result network replay-spec disagrees with the bound execution"
+            f"{segment_id} result network replay-spec disagrees with the canonical network"
         )
     if (
-        result.network_result.dt.hex() != execution.network.dt.hex()
-        or result.mass_balance_tolerance.hex() != execution.network.mass_balance_tolerance.hex()
-        or result.require_acyclic is not execution.network.require_acyclic
-        or tuple(result.lane_counts.items()) != tuple(execution.lane_counts.items())
+        result.network_result.dt.hex() != canonical_network.dt.hex()
+        or result.mass_balance_tolerance.hex() != canonical_network.mass_balance_tolerance.hex()
+        or result.require_acyclic is not canonical_network.require_acyclic
+        or tuple(result.lane_counts.items()) != tuple(lane_counts.items())
     ):
         raise MCoreV02BoundExecutionValidationError(
             f"{segment_id} result dt, lane counts, tolerance, or acyclicity drifted"
         )
+    expected_source = next(link for link in expected_spec.links if link.link_id == SOURCE_ORDER[0])
+    observed_source = next(link for link in observed_spec.links if link.link_id == SOURCE_ORDER[0])
+    expected_fd = expected_source.fd
+    observed_fd = observed_source.fd
+    for parameter_name, observed, expected in (
+        ("free-flow speed", observed_fd.free_flow_speed, expected_fd.free_flow_speed),
+        (
+            "congestion-wave speed",
+            observed_fd.congestion_wave_speed,
+            expected_fd.congestion_wave_speed,
+        ),
+        ("jam density", observed_fd.jam_density, expected_fd.jam_density),
+        ("capacity", observed_fd.capacity, expected_fd.capacity),
+    ):
+        if (
+            type(observed) is not float
+            or type(expected) is not float
+            or observed.hex() != expected.hex()
+        ):
+            raise MCoreV02BoundExecutionValidationError(
+                f"{segment_id} SOURCE fundamental-diagram {parameter_name} drifted"
+            )
     observed_source_history = result.network_result.source_demand_history[SOURCE_ORDER[0]]
     expected_source_history = result.external_queues.step_start_available_rates[:, 0, 0]
     if not np.array_equal(observed_source_history, expected_source_history):
@@ -2264,14 +2302,112 @@ def _validate_queued_result_network_binding(
             f"{segment_id} source demand history drifted from Q/dt plus arrival"
         )
     for sink_id in SINK_ORDER:
-        sink_supply = execution.network.sink_supplies[sink_id]
+        sink_supply = canonical_network.sink_supplies[sink_id]
         if type(sink_supply) is not float:
-            raise TypeError("bound M-Core sink supplies must be exact constant floats")
+            raise TypeError("canonical M-Core sink supplies must be exact constant floats")
         observed_history = result.network_result.sink_supply_history[sink_id]
-        if any(float(value).hex() != sink_supply.hex() for value in observed_history):
+        if any(
+            type(value) is not np.float64 or float(value).hex() != sink_supply.hex()
+            for value in observed_history
+        ):
             raise MCoreV02BoundExecutionValidationError(
                 f"{segment_id} sink supply history for {sink_id} drifted"
             )
+
+
+def run_m_core_v02_queued_segment_software_adapter(
+    *,
+    canonical_network: SynchronousNetworkCTM,
+    initial_densities: Mapping[str, NDArray[np.float64]],
+    lane_counts: Mapping[str, int],
+    initial_external_queue: float,
+    arrival_rates: NDArray[np.float64],
+    start_time: float,
+    segment_id: str,
+) -> queued_network.QueuedNetworkSimulationResult:
+    """Run one local M-Core queued segment without any roster semantics."""
+
+    queue = _exact_float(initial_external_queue, name="initial_external_queue")
+    start = _exact_float(start_time, name="start_time")
+    result = queued_network.run_queued_synchronous_network(
+        canonical_network,
+        initial_densities,
+        source_link_ids=SOURCE_ORDER,
+        sink_link_ids=SINK_ORDER,
+        class_ids=VEHICLE_CLASS_ORDER,
+        lane_counts=lane_counts,
+        initial_queues=np.asarray([[queue]], dtype=np.float64),
+        arrival_rates=arrival_rates,
+        start_time=start,
+    )
+    validate_m_core_v02_queued_segment_software_adapter_result(
+        canonical_network=canonical_network,
+        lane_counts=lane_counts,
+        result=result,
+        segment_id=segment_id,
+    )
+    return result
+
+
+def extract_m_core_v02_queued_segment_terminal_state(
+    result: queued_network.QueuedNetworkSimulationResult,
+) -> tuple[Mapping[str, NDArray[np.float64]], float]:
+    """Extract the exact terminal density and external queue without resetting either."""
+
+    if type(result) is not queued_network.QueuedNetworkSimulationResult:
+        raise TypeError("result must be exact QueuedNetworkSimulationResult")
+    queued_network.QueuedNetworkSimulationResult.__post_init__(result)
+    if result.link_ids != LINK_ORDER or result.queues.shape[1:] != (1, 1):
+        raise MCoreV02BoundExecutionValidationError("queued terminal axes drifted")
+    densities = MappingProxyType(
+        {link_id: result.link_densities[link_id][-1] for link_id in LINK_ORDER}
+    )
+    queue = float(result.queues[-1, 0, 0])
+    _exact_float(queue, name="terminal_external_queue")
+    return densities, queue
+
+
+def compute_m_core_v02_terminal_flow_dry_run_core(
+    *,
+    canonical_network: SynchronousNetworkCTM,
+    final_densities: Mapping[str, NDArray[np.float64]],
+    final_external_queue: float,
+    terminal_arrival_rate: float,
+    model_time: float,
+) -> tuple[float, NetworkFluxResult]:
+    """Compute one boundary flow without advancing density, queue, or ledgers."""
+
+    if type(canonical_network) is not SynchronousNetworkCTM:
+        raise TypeError("canonical_network must be exact SynchronousNetworkCTM")
+    SynchronousNetworkCTM.__post_init__(canonical_network)
+    queue = _exact_float(final_external_queue, name="final_external_queue")
+    arrival = _exact_float(terminal_arrival_rate, name="terminal_arrival_rate")
+    time = _exact_float(model_time, name="model_time")
+    available = queue / canonical_network.dt + arrival
+    if not math.isfinite(available) or available < 0.0:
+        raise ValueError("terminal source availability became invalid")
+    available = float(available)
+    before = tuple(_array_sha256(final_densities[link_id]) for link_id in LINK_ORDER)
+    flow_network = _network_with_source_available(canonical_network, available)
+    flows = flow_network.compute_flows(final_densities, time=time)
+    after = tuple(_array_sha256(final_densities[link_id]) for link_id in LINK_ORDER)
+    if after != before:
+        raise MCoreV02BoundExecutionValidationError("terminal dry-run advanced density state")
+    return available, flows
+
+
+def _validate_queued_result_network_binding(
+    execution: BoundQueuedMatchedExecution,
+    result: queued_network.QueuedNetworkSimulationResult,
+    *,
+    segment_id: str,
+) -> None:
+    validate_m_core_v02_queued_segment_software_adapter_result(
+        canonical_network=execution.network,
+        lane_counts=execution.lane_counts,
+        result=result,
+        segment_id=segment_id,
+    )
 
 
 def _validate_network_binding(execution: BoundQueuedMatchedExecution) -> None:
@@ -3089,15 +3225,14 @@ def bind_m_core_v02_analysis_initial_state(
 
     validate_m_core_v02_bound_execution(execution)
     _validate_pre_event_result_binding(execution, pre_event_result)
+    terminal_densities, queue = extract_m_core_v02_queued_segment_terminal_state(pre_event_result)
     cells = 4 * base_states.GRID_REFINEMENT[execution.semantic_identity.solver_grid_id]
     densities = _freeze_density_mapping(
-        pre_event_result.network_result.final_density,
+        terminal_densities,
         name="pre_event_final_densities",
         cells_per_link=cells,
         require_evidence=True,
     )
-    queue = float(pre_event_result.queues[-1, 0, 0])
-    _exact_float(queue, name="pre_event_final_external_queue")
     discharged = _readonly(
         np.zeros(2, dtype=np.float64),
         name="analysis_cumulative_discharged_initial",
@@ -3164,16 +3299,14 @@ def run_m_core_v02_pre_event_software_fixture(
     validate_m_core_v02_bound_execution(execution)
     if execution.execution_scope != SOFTWARE_VERIFICATION_FIXTURE:
         raise MCoreV02FormalExecutionHeld("formal PRE_EVENT execution remains held")
-    result = queued_network.run_queued_synchronous_network(
-        execution.network,
-        execution.initial_densities,
-        source_link_ids=SOURCE_ORDER,
-        sink_link_ids=SINK_ORDER,
-        class_ids=VEHICLE_CLASS_ORDER,
+    result = run_m_core_v02_queued_segment_software_adapter(
+        canonical_network=execution.network,
+        initial_densities=execution.initial_densities,
         lane_counts=execution.lane_counts,
-        initial_queues=np.zeros((1, 1), dtype=np.float64),
+        initial_external_queue=execution.initial_external_queue,
         arrival_rates=execution.pre_event_arrival_rates,
         start_time=0.0,
+        segment_id="PRE_EVENT",
     )
     _validate_pre_event_result_binding(execution, result)
     return result
@@ -3251,19 +3384,14 @@ def run_m_core_v02_analysis_software_fixture(
         pre_event_result,
         analysis_initial_state,
     )
-    initial_queue = np.asarray(
-        [[analysis_initial_state.analysis_initial_external_queue]], dtype=np.float64
-    )
-    result = queued_network.run_queued_synchronous_network(
-        execution.network,
-        analysis_initial_state.analysis_initial_densities,
-        source_link_ids=SOURCE_ORDER,
-        sink_link_ids=SINK_ORDER,
-        class_ids=VEHICLE_CLASS_ORDER,
+    result = run_m_core_v02_queued_segment_software_adapter(
+        canonical_network=execution.network,
+        initial_densities=analysis_initial_state.analysis_initial_densities,
         lane_counts=execution.lane_counts,
-        initial_queues=initial_queue,
+        initial_external_queue=analysis_initial_state.analysis_initial_external_queue,
         arrival_rates=execution.analysis_arrival_rates,
         start_time=2.0,
+        segment_id="ANALYSIS",
     )
     _validate_analysis_result_binding(execution, analysis_initial_state, result)
     return result
@@ -3321,6 +3449,27 @@ class AnalysisCumulativeFlowEvidence:
         object.__setattr__(self, "cumulative_discharged", discharged)
 
 
+def accumulate_m_core_v02_interval_rates_fsum(
+    interval_rates: NDArray[np.float64],
+    *,
+    dt: float,
+) -> NDArray[np.float64]:
+    """Return exact binary64 ``N+1`` prefixes using one shared ``math.fsum`` rule."""
+
+    rates = _readonly(interval_rates, name="interval_rates", ndim=2)
+    time_step = _exact_float(dt, name="dt")
+    if time_step <= 0.0 or np.any(rates < 0.0):
+        raise ValueError("dt must be positive and interval rates must be non-negative")
+    cumulative = np.empty((rates.shape[0] + 1, rates.shape[1]), dtype=np.float64)
+    cumulative[0] = 0.0
+    for boundary in range(1, rates.shape[0] + 1):
+        for component in range(rates.shape[1]):
+            cumulative[boundary, component] = math.fsum(
+                time_step * float(rate) for rate in rates[:boundary, component]
+            )
+    return _readonly(cumulative, name="cumulative_interval_rates", ndim=2)
+
+
 def accumulate_m_core_v02_analysis_cumulative_flows(
     execution: BoundQueuedMatchedExecution,
     admitted_interval_rates: NDArray[np.float64],
@@ -3345,18 +3494,19 @@ def accumulate_m_core_v02_analysis_cumulative_flows(
     if np.any(admitted_rates < 0.0) or np.any(discharged_rates < 0.0):
         raise ValueError("interval rates must be non-negative")
     dt = execution.network.dt
-    admitted = np.empty(count + 1, dtype=np.float64)
-    discharged = np.empty((count + 1, 2), dtype=np.float64)
-    admitted[0] = 0.0
-    discharged[0] = 0.0
-    for boundary in range(1, count + 1):
-        admitted[boundary] = math.fsum(dt * float(rate) for rate in admitted_rates[:boundary])
-        for sink_index in range(2):
-            discharged[boundary, sink_index] = math.fsum(
-                dt * float(rate) for rate in discharged_rates[:boundary, sink_index]
-            )
-    frozen_admitted = _readonly(admitted, name="cumulative_admitted", ndim=1)
-    frozen_discharged = _readonly(discharged, name="cumulative_discharged", ndim=2)
+    admitted_prefixes = accumulate_m_core_v02_interval_rates_fsum(
+        np.ascontiguousarray(admitted_rates[:, None], dtype=np.float64),
+        dt=dt,
+    )
+    frozen_admitted = _readonly(
+        np.ascontiguousarray(admitted_prefixes[:, 0], dtype=np.float64),
+        name="cumulative_admitted",
+        ndim=1,
+    )
+    frozen_discharged = accumulate_m_core_v02_interval_rates_fsum(
+        discharged_rates,
+        dt=dt,
+    )
     payload = {
         "semantic_sha256": execution.semantic_identity.content_sha256,
         "interval_count": count,
@@ -3634,12 +3784,13 @@ def _compute_analysis_boundary_diagnostic(
         cells_per_link=cells,
         require_evidence=True,
     )
-    available = queue / execution.network.dt + arrival
-    if not math.isfinite(available) or available < 0.0:
-        raise ValueError("boundary source availability became invalid")
-    available = float(available)
-    flow_network = _network_with_source_available(execution.network, available)
-    flows = flow_network.compute_flows(state, time=model_time)
+    available, flows = compute_m_core_v02_terminal_flow_dry_run_core(
+        canonical_network=execution.network,
+        final_densities=state,
+        final_external_queue=queue,
+        terminal_arrival_rate=arrival,
+        model_time=model_time,
+    )
     node_a = flows.node_flows["A"]
     node_b = flows.node_flows["B"]
     ratios = np.asarray(execution.matched_arm.turning_ratios_in_b_order, dtype=np.float64)
@@ -4380,23 +4531,28 @@ __all__ = [
     "TerminalBoundaryDryRun",
     "VEHICLE_CLASS_ORDER",
     "accumulate_m_core_v02_analysis_cumulative_flows",
+    "accumulate_m_core_v02_interval_rates_fsum",
     "analytic_pre_event_static_threshold_if_applicable",
     "assemble_m_core_v02_software_verification_outcome",
     "bind_m_core_v02_analysis_initial_state",
     "capacity_loss_at",
     "compute_m_core_v02_analysis_boundary_diagnostic",
     "compute_m_core_v02_terminal_boundary_dry_run",
+    "compute_m_core_v02_terminal_flow_dry_run_core",
     "construct_m_core_v02_bound_execution",
     "construct_m_core_v02_operating_point_execution_matrix",
     "construct_m_core_v02_software_verification_attempt_identity",
     "event_factors_at",
+    "extract_m_core_v02_queued_segment_terminal_state",
     "load_m_core_v02_bound_execution_contract",
     "run_m_core_v02_analysis_software_fixture",
     "run_m_core_v02_pre_event_software_fixture",
+    "run_m_core_v02_queued_segment_software_adapter",
     "run_m_core_v02_two_segment_software_fixture",
     "validate_m_core_v02_arrival_only_overlay",
     "validate_m_core_v02_bound_execution",
     "validate_m_core_v02_bound_execution_contract",
     "validate_m_core_v02_operating_point_execution_matrix",
+    "validate_m_core_v02_queued_segment_software_adapter_result",
     "validate_m_core_v02_software_verification_outcome",
 ]

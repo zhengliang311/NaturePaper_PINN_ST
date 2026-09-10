@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-09-11 — M-Core v0.2 nonzero PRE_EVENT source-queue fixture
+
+- Added a software-only two-segment road-traffic fixture in which PRE_EVENT
+  arrivals exceed SOURCE fundamental-diagram capacity, producing queue 0.025
+  after the first interval and 0.5 at the handoff boundary. ANALYSIS starts
+  from the exact terminal road density and nonzero external queue; neither is
+  reset.
+- Refactored formal software-verification wrappers and the isolated fixture to
+  share the queued-segment runner, terminal-state extraction, per-prefix
+  `math.fsum` accumulation and non-advancing terminal-flow dry run. The formal
+  PRE_EVENT wrapper now uses its bound initial queue instead of a literal zero.
+- Bound each segment to the canonical replay specification, SOURCE
+  fundamental diagram, time step, lane counts, mass tolerance, acyclicity,
+  source-demand history and sink-supply histories. A self-consistent alternate
+  SOURCE-capacity result, queue reset, signed-zero dormant factor, hostile text
+  type and dependency drift fail closed.
+- The fixture, bound-execution and queued-network suites pass 99 tests with
+  warnings treated as errors; independent review found no P0 or P1 issue. This
+  remains a local software fixture, not a formal road-traffic research run,
+  attempt, scientific sample or Nature-family readiness claim.
+
 ## 2026-09-11 — M-Core v0.2 finite-amplitude input norms
 
 - Replaced the generic dose-label denominator with explicit, result-neutral

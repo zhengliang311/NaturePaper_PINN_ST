@@ -324,6 +324,27 @@ def test_terminal_dry_run_never_calls_step_and_preserves_nonzero_queue(
     assert terminal.terminal_flux_integrated is False
 
 
+def test_formal_pre_event_wrapper_passes_bound_initial_queue_to_shared_adapter(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    execution = _execution()
+    captured: dict[str, object] = {}
+
+    def intercept_adapter(**kwargs: object) -> None:
+        captured.update(kwargs)
+        raise RuntimeError("adapter intercepted")
+
+    monkeypatch.setattr(
+        subject,
+        "run_m_core_v02_queued_segment_software_adapter",
+        intercept_adapter,
+    )
+    with pytest.raises(RuntimeError, match="adapter intercepted"):
+        subject.run_m_core_v02_pre_event_software_fixture(execution)
+    assert captured["initial_external_queue"] is execution.initial_external_queue
+    assert captured["segment_id"] == "PRE_EVENT"
+
+
 def test_analysis_cumulative_coordinates_reset_and_integrate_only_n_intervals() -> None:
     execution = _execution()
     count = execution.analysis_signal_plan.step_count
@@ -337,6 +358,16 @@ def test_analysis_cumulative_coordinates_reset_and_integrate_only_n_intervals() 
     assert evidence.cumulative_admitted[-1] == pytest.approx(1.6)
     assert evidence.cumulative_discharged[-1].tolist() == pytest.approx([0.8, 0.8])
     assert evidence.terminal_dry_run_integrated is False
+    expected_admitted = subject.accumulate_m_core_v02_interval_rates_fsum(
+        admitted[:, None],
+        dt=execution.network.dt,
+    )[:, 0]
+    expected_discharged = subject.accumulate_m_core_v02_interval_rates_fsum(
+        discharged,
+        dt=execution.network.dt,
+    )
+    assert evidence.cumulative_admitted.tobytes() == expected_admitted.tobytes()
+    assert evidence.cumulative_discharged.tobytes() == expected_discharged.tobytes()
     with pytest.raises(ValueError, match="exactly N"):
         subject.accumulate_m_core_v02_analysis_cumulative_flows(
             execution,
