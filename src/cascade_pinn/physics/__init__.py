@@ -9,6 +9,12 @@ from .ctm import (
     SimulationResult,
     StepResult,
 )
+from .external_queue import (
+    AugmentedMassLedger,
+    ExternalQueueTrajectory,
+    evolve_external_queues,
+    reconstruct_augmented_mass_ledger,
+)
 from .fundamental_diagram import (
     TriangularFundamentalDiagram,
     cfl_number,
@@ -27,6 +33,13 @@ from .junctions import (
     JunctionFlowResult,
     full_fifo_diverge,
     priority_merge,
+)
+from .matched_signal_projection import (
+    MatchedEndpointSignalProjection,
+    MatchedUnionSignalIdentity,
+    UnionActiveSignalProjection,
+    project_matched_off_on_signal_grants,
+    project_union_signal_grants,
 )
 from .network import (
     CapacityFactor,
@@ -65,10 +78,12 @@ from .signals import (
 )
 
 __all__ = [
+    "AugmentedMassLedger",
     "CapacityFactor",
     "ClosedBoundary",
     "ConstantCapacityProfile",
     "DAGNetworkCTM",
+    "ExternalQueueTrajectory",
     "FlowSignal",
     "GeneralJunctionFlowResult",
     "GodunovCTM",
@@ -78,6 +93,8 @@ __all__ = [
     "JunctionFlowResult",
     "MassBalanceStep",
     "MassLedger",
+    "MatchedEndpointSignalProjection",
+    "MatchedUnionSignalIdentity",
     "NetworkFluxResult",
     "NetworkJunction",
     "NetworkJunctionReplaySpec",
@@ -99,8 +116,10 @@ __all__ = [
     "SimulationResult",
     "StepResult",
     "TriangularFundamentalDiagram",
+    "UnionActiveSignalProjection",
     "cfl_number",
     "compose_capacity_factors",
+    "evolve_external_queues",
     "fixed_bottleneck",
     "full_fifo_diverge",
     "general_full_fifo_junction",
@@ -108,6 +127,9 @@ __all__ = [
     "mutual_restriction_partial_fifo_junction",
     "riemann_flux",
     "priority_merge",
+    "project_matched_off_on_signal_grants",
+    "project_union_signal_grants",
+    "reconstruct_augmented_mass_ledger",
     "run_integrated_signal_network",
     "validate_cfl",
 ]

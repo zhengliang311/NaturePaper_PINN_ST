@@ -1,0 +1,310 @@
+{
+  "schema_version": "0.2.0",
+  "document_id": "M-CORE-PHASE1-RESULT-INFORMED-DEVELOPMENT-ROSTER-v0.2",
+  "status": "DESIGN_ROSTER_COMPLETE_EXECUTION_HELD",
+  "execution_authorized": false,
+  "scientific_scope": {
+    "domain": "urban_road_traffic_network_signal_control",
+    "network_meaning": "road_transportation_network_only",
+    "purpose": "result_informed_development_roster_only",
+    "empirical_evidence_claimed": false,
+    "causal_effect_claimed": false,
+    "field_control_effectiveness_claimed": false,
+    "publication_readiness_claimed": false,
+    "computer_network_interpretation_allowed": false
+  },
+  "canonicalization": {
+    "scope": "emitted_manifest_and_jsonl_rows",
+    "encoding": "UTF-8",
+    "unicode_normalization": "NFC",
+    "line_endings": "LF",
+    "terminal_lf_count": 1,
+    "json_object_keys": "lexicographically_sorted",
+    "json_separators": [",", ":"],
+    "json_ensure_ascii": false,
+    "duplicate_object_keys": "FORBIDDEN",
+    "nonfinite_numbers": "FORBIDDEN",
+    "row_self_hash_algorithm": "SHA-256",
+    "self_hash_authenticity_role": "accidental_corruption_detection_only"
+  },
+  "numeric_label_policy": {
+    "epsilon_storage": "canonical_decimal_string_with_three_fractional_digits",
+    "epsilon_exact_companion": "epsilon_milli_exact_integer",
+    "boolean_as_integer_allowed": false,
+    "binary_float_in_identity_preimage_allowed": false
+  },
+  "required_roster_fields": [
+    "scenario_id",
+    "parent_pair_id",
+    "topology_id",
+    "base_state_id",
+    "perturbation_family",
+    "direction_id",
+    "epsilon",
+    "event_location_id",
+    "recovery_id",
+    "behaviour_id",
+    "solver_grid_id",
+    "horizon_id",
+    "active_set_id",
+    "state_coordinate_id",
+    "norm_id",
+    "counterexample_role",
+    "seed",
+    "implementation_id",
+    "source_snapshot_id",
+    "source_archive_sha256",
+    "host_role",
+    "runtime_stack_id",
+    "thread_environment_id",
+    "shard_id",
+    "scheduled_repeat_id",
+    "attempt_id"
+  ],
+  "common_fixed_coordinates": {
+    "behaviour_id": "B0_FIXED_ROUTE_ONLY",
+    "seed": 0,
+    "counterexample_role": "MATCHED_RESULT_INFORMED_DEVELOPMENT",
+    "unbound_execution_fields": [
+      "implementation_id",
+      "source_snapshot_id",
+      "source_archive_sha256",
+      "host_role",
+      "runtime_stack_id",
+      "thread_environment_id",
+      "shard_id",
+      "scheduled_repeat_id",
+      "attempt_id"
+    ]
+  },
+  "matched_topologies": [
+    {
+      "topology_id": "MATCHED_RETURN_OFF",
+      "alpha": "0.000",
+      "zero_baseline_event_location_id": "FEEDBACK_RETURN"
+    },
+    {
+      "topology_id": "MATCHED_RETURN_ON",
+      "alpha": "1.000",
+      "zero_baseline_event_location_id": "MATCHED_BYPASS"
+    }
+  ],
+  "base_state_ids": [
+    "FREE",
+    "NEAR_CRITICAL",
+    "QUEUED_BUT_FEASIBLE"
+  ],
+  "fixed_model_parameters": {
+    "lane_count_per_road_link": 1,
+    "lane_count_is_digest_bound_before_execution": true,
+    "event_time_units": "frozen_free_flow_link_travel_time_units",
+    "event_onset": "2.000",
+    "event_plateau_end": "4.000",
+    "recovery_time_support": {
+      "ABRUPT": ["4.000", "4.000"],
+      "SHORT_LINEAR": ["4.000", "5.000"],
+      "LONG_LINEAR": ["4.000", "8.000"]
+    },
+    "topology_graph_rule": {
+      "nominal_alpha_graph": "OFF_must_be_acyclic_and_ON_must_contain_the_declared_directed_cycle",
+      "effective_event_time_graph": "RETAIN_AND_REPORT_WITHOUT_REQUIRING_ON_TO_REMAIN_CYCLIC_DURING_FULL_CLOSURE",
+      "graph_edge_support": "strictly_positive_turning_fraction_and_strictly_positive_nominal_or_effective_movement_capacity"
+    }
+  },
+  "capacity_event_matrix": {
+    "perturbation_family": "MOVEMENT_CAPACITY_LOSS",
+    "direction_id": "MOVEMENT_BY_TIME_FRACTIONAL_CAPACITY_LOSS_FIELD",
+    "event_location_ids": [
+      "UPSTREAM",
+      "PRIMARY_EXIT",
+      "FEEDBACK_RETURN",
+      "MATCHED_BYPASS"
+    ],
+    "recovery_ids": [
+      "ABRUPT",
+      "SHORT_LINEAR",
+      "LONG_LINEAR"
+    ],
+    "epsilon_values": [
+      "0.000",
+      "0.010",
+      "0.020",
+      "0.040",
+      "0.080",
+      "0.125",
+      "0.180",
+      "0.250",
+      "0.350",
+      "0.500",
+      "0.650",
+      "0.800",
+      "1.000"
+    ],
+    "classification_precedence": [
+      "EPSILON_ZERO_IS_DEGENERATE_ALIAS",
+      "POSITIVE_EPSILON_ON_ZERO_BASELINE_MOVEMENT_IS_NOT_APPLICABLE",
+      "OTHER_POSITIVE_EPSILON_IS_UNRESOLVED"
+    ]
+  },
+  "initial_state_matrix": {
+    "perturbation_family": "INITIAL_STATE_PERTURBATION",
+    "direction_ids": [
+      "UPSTREAM_BUMP",
+      "DOWNSTREAM_BUMP",
+      "MASS_PRESERVING_UPSTREAM_SHIFT",
+      "NEAR_SPILLBACK_WAVE_PACKET"
+    ],
+    "epsilon_values": [
+      "0.000",
+      "0.010",
+      "0.020",
+      "0.040",
+      "0.080",
+      "0.120",
+      "0.200"
+    ],
+    "event_contexts": [
+      {
+        "event_context_id": "NO_EVENT",
+        "event_location_id": "NO_EVENT",
+        "recovery_id": "NO_EVENT",
+        "context_capacity_epsilon": "0.000"
+      },
+      {
+        "event_context_id": "FIXED_CAPACITY_EVENT_EPSILON_0_500",
+        "event_location_id": "PRIMARY_EXIT",
+        "recovery_id": "SHORT_LINEAR",
+        "context_capacity_epsilon": "0.500"
+      }
+    ],
+    "classification_precedence": [
+      "EPSILON_ZERO_IS_DEGENERATE_ALIAS",
+      "POSITIVE_EPSILON_IS_UNRESOLVED"
+    ]
+  },
+  "solver_grids": [
+    {"solver_grid_id": "G0", "cells_per_link": 4, "dt": "0.1000", "cfl": "0.4000"},
+    {"solver_grid_id": "G1", "cells_per_link": 8, "dt": "0.0500", "cfl": "0.4000"},
+    {"solver_grid_id": "G2", "cells_per_link": 16, "dt": "0.0250", "cfl": "0.4000"},
+    {"solver_grid_id": "G3", "cells_per_link": 32, "dt": "0.0125", "cfl": "0.4000"}
+  ],
+  "g3_selection": {
+    "candidate_domain": "ALL_954_MATCHED_CANONICAL_SCENARIO_IDS_BEFORE_GRID_EXPANSION",
+    "domain_separator": "MCORE02|PHASE1|G3|",
+    "text_encoding": "strict_ASCII",
+    "digest": "SHA-256",
+    "sort_key": ["full_32_byte_digest_lexicographic", "canonical_scenario_id_ASCII"],
+    "selection_count_formula": "floor(954*0.10)",
+    "selection_count": 95,
+    "selected_ranks_one_based": [1, 95],
+    "candidate_selected_field_semantics": "canonical_scenario_is_selected_for_a_G3_execution_not_current_row_uses_G3"
+  },
+  "cross_runtime_sentinel_selection": {
+    "status": "NOT_SCHEDULED_EXECUTION_HELD",
+    "target_fraction": "0.050",
+    "selection_and_balanced_shard_rule_required_before_dispatch": true,
+    "host_runtime_source_shard_repeat_and_attempt_fields_remain_null": true
+  },
+  "legacy_context": {
+    "counterexample_role": "DESCRIPTIVE_CONFOUNDED_CONTEXT",
+    "topology_ids": ["DAG", "CYCLE"],
+    "base_state_id": "T1_V8_PRIMARY_BETA_080_H40",
+    "perturbation_family": "LEGACY_PRIMARY_EXIT_CAPACITY_LOSS",
+    "direction_id": "LEGACY_MOVEMENT_CAPACITY_LOSS_FIELD",
+    "event_location_id": "PRIMARY_EXIT",
+    "recovery_id": "LEGACY_V01_LINEAR",
+    "epsilon_values": [
+      "0.000",
+      "0.010",
+      "0.020",
+      "0.040",
+      "0.080",
+      "0.125",
+      "0.180",
+      "0.250",
+      "0.350",
+      "0.500",
+      "0.650",
+      "0.800",
+      "1.000"
+    ],
+    "solver_grid_id": "G0",
+    "cycle_effect_identified": false
+  },
+  "measurement_cube": {
+    "state_coordinate_ids": [
+      "NORMALIZED_DENSITY",
+      "REMAINING_STORAGE",
+      "MOVEMENT_DEMAND_CAPACITY_FLOW",
+      "EXTERNAL_QUEUE_CUMULATIVE_FLOW"
+    ],
+    "norm_ids": ["L1", "L2", "LINFINITY"],
+    "active_set_ids": [
+      "UPSTREAM_CAUSAL_CONE_EXCLUDING_DIRECT",
+      "DIRECT_EVENT_ROAD",
+      "FEEDBACK_LOOP",
+      "ALL_ROAD_CELLS"
+    ],
+    "horizon_ids": ["H1", "H2", "H4", "H8"],
+    "primary": {
+      "state_coordinate_id": "NORMALIZED_DENSITY",
+      "norm_id": "L2",
+      "active_set_id": "UPSTREAM_CAUSAL_CONE_EXCLUDING_DIRECT",
+      "horizon_id": "H4"
+    },
+    "supporting_coordinate_layouts": {
+      "status": "NOT_YET_EXECUTABLE_EXECUTION_HELD",
+      "movement_demand_capacity_flow_vector_layout_frozen": false,
+      "external_queue_cumulative_flow_vector_layout_frozen": false
+    },
+    "heterogeneous_definitions_pooled": false,
+    "definitions_are_scientific_samples": false
+  },
+  "expected_counts": {
+    "capacity_logical_rows": 936,
+    "capacity_not_applicable_rows": 216,
+    "capacity_degenerate_alias_rows": 72,
+    "capacity_positive_unresolved_rows": 648,
+    "capacity_canonical_scenarios": 654,
+    "capacity_canonical_zero_parents": 6,
+    "initial_state_logical_rows": 336,
+    "initial_state_not_applicable_rows": 0,
+    "initial_state_degenerate_alias_rows": 48,
+    "initial_state_positive_unresolved_rows": 288,
+    "initial_state_canonical_scenarios": 300,
+    "initial_state_canonical_zero_parents": 12,
+    "logical_rows": 1272,
+    "logical_not_applicable_rows": 216,
+    "logical_degenerate_alias_rows": 120,
+    "logical_unresolved_rows": 936,
+    "canonical_scenarios": 954,
+    "standard_grid_execution_rows": 2862,
+    "g3_execution_rows": 95,
+    "legacy_execution_rows": 26,
+    "execution_rows": 2983,
+    "measurement_definitions": 192,
+    "primary_template_rows": 2983,
+    "maximum_full_sensitivity_keys": 572736
+  },
+  "execution_hold_reasons": [
+    "matched_union_road_network_contract_not_yet_implemented_and_validated",
+    "union_to_active_signal_projection_not_yet_implemented_and_validated",
+    "explicit_external_queue_coordinate_not_yet_implemented_and_validated",
+    "initial_state_direction_vectors_and_feasibility_not_yet_implemented_and_validated",
+    "supporting_compound_measurement_coordinate_layouts_not_yet_frozen",
+    "cross_runtime_sentinel_and_balanced_shard_rule_not_yet_frozen",
+    "source_archive_runtime_host_shard_repeat_and_attempt_bindings_are_null"
+  ],
+  "retention_and_inference_boundaries": {
+    "all_logical_rows_retained": true,
+    "not_applicable_assigned_only_by_frozen_structure": true,
+    "retry_overwrites_original_attempt": false,
+    "runtime_repeats_are_scientific_samples": false,
+    "epsilon_levels_are_scientific_samples": false,
+    "solver_grids_are_scientific_samples": false,
+    "measurement_definitions_are_scientific_samples": false,
+    "host_or_runtime_results_pooled": false,
+    "selective_reporting_allowed": false,
+    "simulation_execution_claimed": false
+  }
+}

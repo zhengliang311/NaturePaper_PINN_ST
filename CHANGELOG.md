@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-09-09 — M-Core v0.2 result-neutral roster and physics primitives
+
+- Materialized and strictly validated the held Phase 1 design roster: 1,272
+  logical rows, 954 canonical matched scenarios, 2,983 planned execution units,
+  192 measurement definitions and an outcome-empty primary template.
+- Added full-digest G3 sentinel selection, canonical JSONL/self-hash validation,
+  exact alias and not-applicable semantics, and explicit null execution/runtime
+  bindings; no v0.2 road-traffic simulation was run.
+- Added an identity-safe fixed-union return/bypass signal projection with
+  dormant-movement protection and strict scientific numeric input types.
+- Added explicit source queues and an independent network-plus-queue mass
+  account with ordered source/class/sink identity binding, immutable retained
+  histories, full-drain rounding audit and conservative finite-horizon/censoring
+  language.
+- Recorded the two remaining integration blockers: a union-aware signal/network
+  runner and stepwise coupling of queue availability to realized source inflow.
+
 ## 2026-09-09 — M-Core v0.2 Phase 1 design correction
 
 - Corrected the result-informed M-Core design before v0.2 execution: nominal
