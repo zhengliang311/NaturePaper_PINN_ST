@@ -13,6 +13,7 @@ from cascade_pinn.mechanisms.m_core_v02_output_coordinates import (
     APPLICABLE,
     DEGENERATE,
     DENOMINATOR_FLOOR,
+    EXOGENOUS_EFFECTIVE_MOVEMENT_CAPACITY_DEFINITION,
     EXTERNAL_BLOCK_ORDER,
     GRID_ORDER,
     HORIZON_ORDER,
@@ -144,12 +145,27 @@ def test_configuration_is_canonical_byte_bound_and_execution_held(tmp_path: Path
         "applies_to": (
             "movement_block_vs_positive_union_reference_scale",
             "realized_flow_vs_demand",
-            "realized_flow_vs_effective_capacity",
+            "realized_flow_vs_exogenous_effective_movement_capacity",
             "remaining_storage_selected_and_dormant_lower_envelope",
             "remaining_storage_unselected_road_capacity_upper_envelope",
         ),
         "interpretation": "absolute_tolerance_only_no_relative_tolerance",
     }
+    movement_contract = contract.document["coordinates"]["MOVEMENT_DEMAND_CAPACITY_FLOW"]
+    assert MOVEMENT_BLOCK_ORDER == (
+        "DEMAND",
+        "EXOGENOUS_EFFECTIVE_MOVEMENT_CAPACITY",
+        "REALIZED_FLOW",
+    )
+    assert movement_contract["block_order"] == MOVEMENT_BLOCK_ORDER
+    assert (
+        movement_contract["exogenous_effective_movement_capacity_definition"]
+        == EXOGENOUS_EFFECTIVE_MOVEMENT_CAPACITY_DEFINITION
+    )
+    assert (
+        movement_contract["exogenous_effective_movement_capacity_definition_status"]
+        == "RUNNER_BINDING_REQUIRED_BEFORE_RESEARCH_EXECUTION"
+    )
     assert VEHICLE_CLASS_ORDER == ("AGGREGATE_VEHICLE_CLASS",)
     assert contract.document["coordinates"]["EXTERNAL_QUEUE_CUMULATIVE_FLOW"][
         "coordinate_order"
@@ -553,6 +569,30 @@ def test_movement_dormant_columns_and_flow_bounds_fail_closed(
             zeros,
             zeros.copy(),
             impossible_flow,
+            times,
+            solver_grid_id="G0",
+            horizon_id="H1",
+            projection=projection,
+            active_set_id="ALL_ROAD_CELLS",
+        )
+
+    (
+        capacity_only_violation_demand,
+        capacity_only_violation_capacity,
+        capacity_only_violation_flow,
+    ) = _movement_arrays(times, topology=topology)
+    capacity_only_violation_demand[:, 0] = 0.3
+    capacity_only_violation_capacity[:, 0] = 0.1
+    capacity_only_violation_flow[:, 0] = 0.2
+    assert np.all(capacity_only_violation_flow[:, 0] <= capacity_only_violation_demand[:, 0])
+    with pytest.raises(
+        MCoreV02CoordinateValidationError,
+        match="exceeds demand or exogenous effective movement capacity",
+    ):
+        extract_movement_demand_capacity_flow(
+            capacity_only_violation_demand,
+            capacity_only_violation_capacity,
+            capacity_only_violation_flow,
             times,
             solver_grid_id="G0",
             horizon_id="H1",

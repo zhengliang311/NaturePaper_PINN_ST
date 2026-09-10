@@ -27,7 +27,7 @@ M_CORE_V02_OUTPUT_COORDINATES_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_v02_output_coordinates.json"
 )
 M_CORE_V02_OUTPUT_COORDINATES_CONFIG_SHA256 = (
-    "de394e244abd2aa480bda4feb1a2900e7f8f27b061f8decc288a17e46502aed0"
+    "95c7497c8e9e6098be2c0382437d9f7521f74c6aa29f1a57b91c846062f5f76b"
 )
 M_CORE_MATCHED_UNION_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_matched_union_network_development_v0.2.json"
@@ -78,7 +78,15 @@ NORM_ORDER = ("L1", "L2", "LINFINITY")
 GRID_ORDER = ("G0", "G1", "G2", "G3")
 HORIZON_ORDER = ("H1", "H2", "H4", "H8")
 TOPOLOGY_ORDER = ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON")
-MOVEMENT_BLOCK_ORDER = ("DEMAND", "EFFECTIVE_CAPACITY", "REALIZED_FLOW")
+MOVEMENT_BLOCK_ORDER = (
+    "DEMAND",
+    "EXOGENOUS_EFFECTIVE_MOVEMENT_CAPACITY",
+    "REALIZED_FLOW",
+)
+EXOGENOUS_EFFECTIVE_MOVEMENT_CAPACITY_DEFINITION = (
+    "K_equals_nominal_movement_capacity_times_signal_factor_times_event_factor_"
+    "and_excludes_demand_and_endogenous_receiving_supply"
+)
 EXTERNAL_BLOCK_ORDER = (
     "EXTERNAL_QUEUE",
     "CUMULATIVE_ADMITTED",
@@ -496,7 +504,7 @@ def _validate_configuration_document(document: Mapping[str, Any]) -> None:
         "applies_to": [
             "movement_block_vs_positive_union_reference_scale",
             "realized_flow_vs_demand",
-            "realized_flow_vs_effective_capacity",
+            "realized_flow_vs_exogenous_effective_movement_capacity",
             "remaining_storage_selected_and_dormant_lower_envelope",
             "remaining_storage_unselected_road_capacity_upper_envelope",
         ],
@@ -538,13 +546,15 @@ def _validate_configuration_document(document: Mapping[str, Any]) -> None:
         or tuple(movement.get("block_order", ())) != MOVEMENT_BLOCK_ORDER
         or movement.get("sample_location") != "N_plus_1_step_boundary_records_required"
         or movement.get("dormant_union_movement_index_by_topology") != dict(_DORMANT_MOVEMENT_INDEX)
-        or movement.get("effective_capacity_definition_status")
+        or movement.get("exogenous_effective_movement_capacity_definition")
+        != EXOGENOUS_EFFECTIVE_MOVEMENT_CAPACITY_DEFINITION
+        or movement.get("exogenous_effective_movement_capacity_definition_status")
         != "RUNNER_BINDING_REQUIRED_BEFORE_RESEARCH_EXECUTION"
         or tuple(movement.get("raw_physical_invariants", ()))
         != (
             "each_block_is_no_greater_than_its_positive_union_reference_scale",
             "realized_flow_is_no_greater_than_demand",
-            "realized_flow_is_no_greater_than_effective_capacity",
+            "realized_flow_is_no_greater_than_exogenous_effective_movement_capacity",
             "alpha_conditioned_dormant_union_movement_is_exact_positive_zero",
         )
     ):
@@ -1470,12 +1480,12 @@ def _validate_coordinate_extraction_layout(extraction: CoordinateExtraction) -> 
                 raise MCoreV02CoordinateValidationError(
                     "movement coordinate exceeds its frozen nominal scale"
                 )
-        demand, capacity, flow = (block.values for block in blocks)
+        demand, exogenous_movement_capacity, flow = (block.values for block in blocks)
         if np.any(flow > demand + PHYSICAL_INVARIANT_ATOL) or np.any(
-            flow > capacity + PHYSICAL_INVARIANT_ATOL
+            flow > exogenous_movement_capacity + PHYSICAL_INVARIANT_ATOL
         ):
             raise MCoreV02CoordinateValidationError(
-                "realized movement flow exceeds demand or effective capacity"
+                "realized movement flow exceeds demand or exogenous effective movement capacity"
             )
         dormant = _DORMANT_MOVEMENT_INDEX[disposition.projection.topology_id]
         if dormant in selected_indices:
@@ -1957,7 +1967,7 @@ def _validate_movement_trajectory(
 
 def extract_movement_demand_capacity_flow(
     demand: NDArray[np.float64] | None,
-    effective_capacity: NDArray[np.float64] | None,
+    exogenous_effective_movement_capacity: NDArray[np.float64] | None,
     realized_flow: NDArray[np.float64] | None,
     boundary_times: NDArray[np.float64] | None,
     *,
@@ -1967,7 +1977,13 @@ def extract_movement_demand_capacity_flow(
     active_set_id: str,
     movement_order: tuple[tuple[str, str], ...] = MOVEMENT_ORDER,
 ) -> CoordinateExtraction:
-    """Extract D/K/F blocks at every solver boundary, including the last one."""
+    """Extract D/K/F blocks at every solver boundary, including the last one.
+
+    K is the nominal movement capacity multiplied by the signal factor and the
+    event factor.  It excludes both movement demand and endogenous receiving
+    supply, and remains runner-binding-required until those exogenous factors
+    are provided by a validated execution contract.
+    """
 
     _validate_movement_order(movement_order)
     _validate_grid_horizon_ids(solver_grid_id, horizon_id)
@@ -1982,8 +1998,8 @@ def extract_movement_demand_capacity_flow(
     trajectories = (
         _validate_movement_trajectory(demand, name="demand", boundary_count=times.size),
         _validate_movement_trajectory(
-            effective_capacity,
-            name="effective_capacity",
+            exogenous_effective_movement_capacity,
+            name="exogenous_effective_movement_capacity",
             boundary_count=times.size,
         ),
         _validate_movement_trajectory(
@@ -1996,14 +2012,15 @@ def extract_movement_demand_capacity_flow(
         for trajectory in trajectories
     ):
         raise MCoreV02CoordinateValidationError(
-            "movement demand, effective capacity or flow exceeds its frozen nominal scale"
+            "movement demand, exogenous effective movement capacity or flow "
+            "exceeds its frozen nominal scale"
         )
-    demand_values, capacity_values, flow_values = trajectories
+    demand_values, exogenous_capacity_values, flow_values = trajectories
     if np.any(flow_values > demand_values + PHYSICAL_INVARIANT_ATOL) or np.any(
-        flow_values > capacity_values + PHYSICAL_INVARIANT_ATOL
+        flow_values > exogenous_capacity_values + PHYSICAL_INVARIANT_ATOL
     ):
         raise MCoreV02CoordinateValidationError(
-            "realized movement flow exceeds demand or effective capacity"
+            "realized movement flow exceeds demand or exogenous effective movement capacity"
         )
     dormant_index = _DORMANT_MOVEMENT_INDEX[projection.topology_id]
     if any(np.any(trajectory[:, dormant_index] != 0.0) for trajectory in trajectories):
@@ -2429,6 +2446,7 @@ __all__ = [
     "COORDINATE_ORDER",
     "DEGENERATE",
     "DENOMINATOR_FLOOR",
+    "EXOGENOUS_EFFECTIVE_MOVEMENT_CAPACITY_DEFINITION",
     "EXTERNAL_BLOCK_ORDER",
     "GRID_ORDER",
     "HORIZON_ORDER",

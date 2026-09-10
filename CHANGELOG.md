@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-09-11 — M-Core v0.2 signal and sensitivity contracts
+
+- Replaced the ambiguous movement-capacity coordinate with the explicit
+  exogenous effective movement capacity, defined as nominal movement capacity
+  times signal and event factors and excluding demand and endogenous receiving
+  supply; retained N+1 D/K/F boundaries and separate demand/capacity flow
+  bounds.
+- Added one topology-independent pass-through union signal controller with
+  topology-specific dormant-movement projections, absolute PRE_EVENT and
+  ANALYSIS clocks, right-continuous event timing at `t = 2`, and distinct outer
+  plan identities for the matched OFF/ON road networks.
+- Added result-blind PF0/PF1/PF2 partial-FIFO restriction structures with a
+  shared union tensor, endpoint-only solver-response scope, complete roster
+  expansion arithmetic and a no-selection robustness envelope.
+- Added U60/U80/U90 strictly subcritical common-arrival sensitivity levels and
+  an explicitly boundary-only U100 analytical fixture; an executable
+  arrival-only overlay remains a runner requirement.
+- Closed independent adversarial findings involving indirect topology leakage,
+  invalid traffic-state pairing language, same-byte path splicing, duplicate or
+  reordered frozen mappings, hostile runtime identities and ambiguous
+  statistical-identification wording. No v0.2 road-traffic research simulation
+  was run, and no scientific or Nature-family readiness claim is made.
+
 ## 2026-09-11 — M-Core v0.2 matched execution-coordinate contracts
 
 - Implemented the byte-bound five-link matched fixed-union urban road network,
