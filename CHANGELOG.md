@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-09-11 — M-Core v0.2 result-blind logical dispatch
+
+- Built a deterministic host-neutral work plan for 26,757 retained urban-road
+  traffic semantics: 26,613 measurement-scheduled executions plus 144 G3
+  reference-support semantics, grouped into 585 indivisible reference--
+  perturbation parent blocks and balanced across eight logical shards.
+- Repeated the frozen 855-semantic G3 compatibility set and an independent
+  24-block/972-semantic all-axis sentinel set on every target, then closed each
+  target over its exact same-grid references. The resulting 43,902 planned
+  target--semantic coordinates are computations, not observations, replicates
+  or additional scientific samples.
+- Kept logical scientific contents invariant to target order, name and
+  identity. Placement accepts only `PRE_RESULT` identities, requires equal
+  admission receipts within every reference closure and forbids host/runtime
+  completion receipts until the later post-result evidence layer.
+- The author dispatch suite passes 24 tests and its selected upstream
+  regression passes 39. Independent read-only review reran 24 dispatch, 7
+  upstream smoke and 28 complete raw-pairing tests, reconstructed all counts,
+  rejected nine adversarial mutation classes and found P0/P1/P2 = 0.
+- This is a local result-blind planning contract. No server or road-traffic
+  research simulation was run; authenticated source/runtime evidence, durable
+  artifacts, lifecycle/receiver semantics and cross-runtime calibration remain
+  required before formal execution.
+
 ## 2026-09-11 — Current Nature submission-format recheck
 
 - Rechecked the official Nature initial, formatting, final, figure, Extended

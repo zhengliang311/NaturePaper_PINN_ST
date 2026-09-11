@@ -1,0 +1,273 @@
+{
+  "balance": {
+    "assignment_objective_order": [
+      "MINIMIZE_MAX_NORMALIZED_AXIS_DEVIATION",
+      "MINIMIZE_SUM_NORMALIZED_SQUARED_AXIS_AND_WEIGHT_DEVIATION",
+      "MINIMIZE_CURRENT_SHARD_WEIGHT",
+      "SHARD_ID_ASCII"
+    ],
+    "axes": [
+      "topology_id",
+      "perturbation_family",
+      "base_state_id",
+      "direction_id",
+      "epsilon_label",
+      "event_location_id",
+      "recovery_id",
+      "solver_grid_id",
+      "planned_grid_role",
+      "canonical_role",
+      "restriction_structure_id",
+      "operating_point_id"
+    ],
+    "block_order": [
+      "DESCENDING_MAX_AXIS_RARITY_FRACTION",
+      "DESCENDING_SUM_AXIS_RARITY_FRACTION",
+      "DESCENDING_SEMANTIC_EXECUTION_WEIGHT",
+      "BLOCK_HASH_ASCENDING",
+      "PARENT_PAIR_ID_ASCII"
+    ],
+    "coverage_required_when_carrier_block_count_at_least_shard_count": true,
+    "level_range_limit_multiplier_of_max_single_block_contribution": 3,
+    "maximum_total_semantic_weight_range": 72
+  },
+  "claim_boundary": {
+    "causal_effect_claimed": false,
+    "empirical_evidence_claimed": false,
+    "field_control_effectiveness_claimed": false,
+    "formal_research_execution_allowed": false,
+    "publication_readiness_claimed": false,
+    "research_simulation_executed": false
+  },
+  "cross_runtime_sentinel": {
+    "candidate_domain": "PARENT_BLOCKS_WITH_ONLY_STANDARD_G0_G1_G2_EXECUTIONS",
+    "candidate_parent_block_count": 485,
+    "candidate_semantic_execution_count": 20952,
+    "count_rule": "FLOOR_CANDIDATE_BLOCK_COUNT_TIMES_NUMERATOR_DIVIDED_BY_DENOMINATOR",
+    "disjoint_from_all_g3_parent_blocks": true,
+    "duplicated_attempts_are_scientific_samples": false,
+    "fraction_denominator": 20,
+    "fraction_numerator": 1,
+    "hash_domain_separator": "M_CORE_V02_CROSS_RUNTIME_SENTINEL_BLOCK_V01",
+    "expected_selected_parent_pair_id_projection_sha256": "725a7e1700d2cdb97c2436c346ac0d993197fc775e7038c7ff8e3fd7f14ec7a1",
+    "expected_selected_semantic_execution_id_projection_sha256": "11decf363337148014ea0f20ccde572b65686a5442dbe7e5723d75af57c4193e",
+    "sampling_unit": "COMPLETE_PARENT_PAIR_ID_BLOCK",
+    "selected_parent_block_count": 24,
+    "selected_semantic_execution_count": 972,
+    "selection_objective_order": [
+      "MINIMIZE_MAX_NORMALIZED_PREFIX_AXIS_DEVIATION",
+      "MINIMIZE_SUM_NORMALIZED_SQUARED_PREFIX_AXIS_AND_WEIGHT_DEVIATION",
+      "SENTINEL_HASH_ASCENDING",
+      "PARENT_PAIR_ID_ASCII"
+    ],
+    "tie_break": "FULL_SHA256_THEN_PARENT_PAIR_ID_ASCII"
+  },
+  "dependency_binding": {
+    "bound_execution_config_path": "configs/mechanisms/m_core_v02_bound_execution.json",
+    "bound_execution_config_sha256": "6b30d14ba1abed49b486cf329f25334238ba96de1158b48fae52d80094a56bf2",
+    "execution_attempt_config_path": "configs/mechanisms/m_core_v02_execution_attempt.json",
+    "execution_attempt_config_sha256": "23a0cbf9c18469cc156776013a1848418a5c93be5a192e8f948baada9154fc43",
+    "operating_matrix_content_sha256": "e97a47033d217607311fd864e77ebafc96d86b64c0dbe1c1acaec873c45e5108",
+    "phase1_roster_config_path": "configs/mechanisms/m_core_phase1_roster_development_v0.2.json",
+    "phase1_roster_config_sha256": "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e7725376132945dc8fe220",
+    "raw_pairing_catalog_semantic_sha256": "5318dbef655e79b291355911fb5e57807cf63d1e8ff5cab97068132bd904dddb",
+    "raw_pairing_config_path": "configs/mechanisms/m_core_v02_raw_response_pairing.json",
+    "raw_pairing_config_sha256": "2b14ff549238b893105fc4f8f150d13ecde11ca4279abd910877ce0205e2677e",
+    "raw_pairing_validation_receipt_sha256": "9674148aa0352c50048224573c4b7b739d8b5492c3fc06c4e82c71917d719149",
+    "roster_universe_sha256": "cc3c6171c5d0a58af19199ec2e7b6ef83c82f34aad6f580ce4d951add25b108b"
+  },
+  "expected_universe": {
+    "canonical_roster_execution_unit_count": 2973,
+    "g3_hash_selected_measurement_semantic_execution_count": 855,
+    "g3_parent_block_count": 100,
+    "g3_reference_support_semantic_execution_count": 144,
+    "legacy_execution_unit_count": 26,
+    "logical_parent_block_count": 585,
+    "measurement_scheduled_semantic_execution_count": 26613,
+    "semantic_execution_count": 26757,
+    "structural_not_applicable_attempt_count": 0,
+    "u100_attempt_count": 0
+  },
+  "forbidden_runtime_observation_inputs": [
+    "outcome",
+    "status",
+    "latency",
+    "result"
+  ],
+  "logical_sharding": {
+    "block_hash_domain_separator": "M_CORE_V02_LOGICAL_BLOCK_ORDER_V01",
+    "block_weight": "COUNT_OF_EXPANDED_STRICT_SUBCRITICAL_PF0_PF1_PF2_SEMANTIC_EXECUTIONS",
+    "expected_shard_block_counts": [
+      73,
+      73,
+      73,
+      73,
+      74,
+      73,
+      72,
+      74
+    ],
+    "expected_g3_reference_support_semantic_counts_per_shard": [
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18
+    ],
+    "expected_g3_hash_selected_semantic_counts_per_shard": [
+      99,
+      117,
+      108,
+      108,
+      90,
+      117,
+      117,
+      99
+    ],
+    "expected_parent_to_shard_projection_sha256": "95adf0c0d2fe268f59ca913bc462cdfd4d024ff510d4bdec21dff81ba0906bb9",
+    "expected_shard_semantic_execution_counts": [
+      3357,
+      3348,
+      3339,
+      3312,
+      3348,
+      3375,
+      3321,
+      3357
+    ],
+    "expected_total_semantic_weight_range": 63,
+    "host_or_runtime_identity_is_an_input": false,
+    "parent_pair_id_block_must_not_split": true,
+    "shard_count": 8,
+    "shard_id_format": "LOGICAL_SHARD_{zero_padded_two_digit_index}",
+    "tie_break": "FULL_SHA256_THEN_PARENT_PAIR_ID_ASCII"
+  },
+  "post_closure_balance": {
+    "all_axis_cross_runtime_sentinel_semantic_execution_count": 972,
+    "expected_dispatched_semantic_execution_count_range": 27,
+    "expected_dispatched_semantic_execution_counts_per_shard": [
+      5481,
+      5481,
+      5481,
+      5508,
+      5508,
+      5481,
+      5481,
+      5481
+    ],
+    "expected_g3_hash_selected_projection_sha256": "fa8030647a0a77fd78d892fd21b77f7bf1dddcbb3a9feb6abe01e17e519e7015",
+    "expected_initial_parent_to_shard_projection_sha256": "454ae67048bf47a162f4438a4a0bb08e1205baeb1cfccc85f463bcdff853f6fa",
+    "expected_primary_measurement_semantic_execution_counts_per_shard": [
+      3339,
+      3330,
+      3321,
+      3294,
+      3330,
+      3357,
+      3303,
+      3339
+    ],
+    "expected_refinement_iteration_count": 4,
+    "expected_shared_compatibility_and_reference_closure_count": 2295,
+    "expected_shared_compatibility_semantic_execution_count": 1827,
+    "expected_total_dispatched_attempt_coordinate_count": 43902,
+    "g3_hash_selected_measurement_semantic_execution_count": 855,
+    "maximum_dispatched_semantic_execution_count_range": 27,
+    "one_logical_shard_per_target": true,
+    "post_closure_workload_definition": "UNION_OF_PRIMARY_MEASUREMENT_G3_HASH_SELECTED_COMPATIBILITY_ALL_AXIS_SENTINEL_AND_RAW_PAIR_REFERENCE_CLOSURE",
+    "reference_closure_included_in_balance": true,
+    "refinement_candidate_shard_pairs": "CURRENT_MAX_DISPATCHED_COUNT_SHARDS_TO_CURRENT_MIN_DISPATCHED_COUNT_SHARDS",
+    "refinement_hard_constraints": [
+      "COMPLETE_PARENT_PAIR_ID_BLOCKS",
+      "EXACT_18_G3_REFERENCE_SUPPORT_SEMANTICS_PER_SHARD",
+      "TOTAL_SEMANTIC_WEIGHT_RANGE_AT_MOST_72",
+      "ALL_COVERABLE_AXIS_LEVELS_PRESENT_PER_SHARD",
+      "AXIS_LEVEL_RANGE_AT_MOST_THREE_MAXIMUM_SINGLE_BLOCK_CONTRIBUTIONS"
+    ],
+    "refinement_move": "PAIRWISE_PARENT_BLOCK_SWAP",
+    "refinement_objective_order": [
+      "MINIMIZE_DISPATCHED_COUNT_RANGE",
+      "MINIMIZE_SUM_SQUARED_EIGHT_SCALED_DISPATCHED_COUNT_DEVIATION",
+      "MINIMIZE_MAXIMUM_DISPATCHED_COUNT"
+    ],
+    "refinement_tie_break": "SOURCE_PARENT_PAIR_ID_ASCII_THEN_DESTINATION_PARENT_PAIR_ID_ASCII_THEN_SHARD_ID_ASCII",
+    "shared_compatibility_domains_disjoint": true,
+    "target_count": 8
+  },
+  "placement": {
+    "all_target_environment_identities_unique": true,
+    "all_targets_required_equal_fields": [
+      "execution_scope",
+      "implementation_id",
+      "source_snapshot_id",
+      "source_archive_sha256"
+    ],
+    "attempt_instance_fields_allowed_to_differ_within_pair": [
+      "semantic_sha256",
+      "shard_id",
+      "attempt_id",
+      "content_sha256"
+    ],
+    "cross_runtime_sentinel_repeated_on_every_target": true,
+    "environment_identity_excluded_fields": [
+      "scheduled_repeat_id",
+      "admission_receipt_sha256"
+    ],
+    "environment_identity_fields": [
+      "host_role",
+      "host_identity_receipt_sha256",
+      "runtime_stack_id",
+      "runtime_stack_sha256",
+      "dependency_closure_manifest_sha256",
+      "thread_environment_id"
+    ],
+    "g3_hash_selected_compatibility_repeated_on_every_target": true,
+    "g3_hash_selected_measurement_semantic_execution_count": 855,
+    "g3_reference_support_role": "REFERENCE_ONLY_NEVER_PERTURBED_OR_LOGICAL_ANCHOR",
+    "formal_attempt_identity_constructed_by_this_precontract": false,
+    "forbidden_post_result_identity_fields": [
+      "host_completion_receipt_sha256",
+      "runtime_receipt_sha256"
+    ],
+    "logical_plan_must_not_change_with_target_list": true,
+    "minimum_distinct_runtime_stack_dependency_identities": 2,
+    "one_logical_shard_per_target": true,
+    "all_members_of_same_parent_pair_id_share_logical_shard": true,
+    "pair_attempt_identity_shard_ids_may_differ": true,
+    "post_completion_receipt_binding": "DEFERRED_NOT_REQUIRED_OR_SYNTHESIZED_BY_THIS_PRECONTRACT",
+    "primary_shard_assignment": "SORT_ENVIRONMENT_ID_ASCENDING_THEN_ONE_TO_ONE_WITH_LOGICAL_SHARDS",
+    "primary_semantic_execution_count": 26613,
+    "primary_semantic_execution_domain": "MEASUREMENT_SCHEDULED_ONLY_EXCLUDES_G3_REFERENCE_SUPPORT",
+    "reference_closure_equal_environment_fields": [
+      "execution_scope",
+      "implementation_id",
+      "source_snapshot_id",
+      "source_archive_sha256",
+      "host_role",
+      "runtime_stack_id",
+      "runtime_stack_sha256",
+      "dependency_closure_manifest_sha256",
+      "host_identity_receipt_sha256",
+      "admission_receipt_sha256",
+      "thread_environment_id",
+      "scheduled_repeat_id"
+    ],
+    "reference_closure_required_per_host_runtime_repeat": true,
+    "required_target_count": 8,
+    "required_target_count_scope": "CURRENT_EIGHT_CPU_ENVIRONMENT_DESIGN_CAPACITY_REQUIRES_NEW_PLACEMENT_VERSION_TO_CHANGE",
+    "raw_pair_members_from_distinct_parent_pair_ids_may_have_different_logical_shards": true,
+    "runtime_and_repeat_copies_are_scientific_samples": false,
+    "target_authenticity_verified_by_this_contract": false,
+    "upstream_attempt_identity_phase_required": "PRE_RESULT"
+  },
+  "schema_version": "0.2.0",
+  "scientific_scope": {
+    "domain": "urban_road_traffic_network_signal_control",
+    "network_meaning": "road_transportation_network_only",
+    "purpose": "result_blind_parent_block_sharding_and_pre_execution_host_runtime_placement"
+  },
+  "status": "RESULT_BLIND_DISPATCH_PRECONTRACT_FORMAL_RESEARCH_HELD"
+}
