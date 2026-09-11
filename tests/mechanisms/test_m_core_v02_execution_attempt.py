@@ -25,8 +25,7 @@ def _attempt_fields(*, suffix: str) -> dict[str, str]:
         "runtime_stack_sha256": "2" * 64,
         "dependency_closure_manifest_sha256": "3" * 64,
         "host_identity_receipt_sha256": "4" * 64,
-        "host_completion_receipt_sha256": "5" * 64,
-        "runtime_receipt_sha256": "6" * 64,
+        "admission_receipt_sha256": "5" * 64,
         "thread_environment_id": f"THREAD_ENVIRONMENT_{suffix}",
         "shard_id": f"SHARD_{suffix}",
         "scheduled_repeat_id": f"REPEAT_{suffix}",
@@ -135,6 +134,7 @@ def test_contract_is_canonical_byte_bound_deeply_frozen_and_upstream_bound(
     )
     assert contract.document["execution_authorized"] is False
     assert contract.document["execution_scope"]["formal_research_execution"] == "HELD"
+    assert contract.document["digest_layers"]["attempt_identity_phase"] == "PRE_RESULT"
     assert tuple(contract.document["stage_order"]) == subject.STAGE_ORDER
     qualification = contract.document["pairing_qualification"]
     assert qualification["measurement_scheduled_success"] == {
@@ -333,6 +333,28 @@ def test_cross_attempt_science_is_host_neutral_but_artifacts_are_host_specific(
     assert successful_record.successful_outcome.attempt_artifact_sha256 != (
         record_b.successful_outcome.attempt_artifact_sha256
     )
+
+
+def test_admission_identity_is_attempt_specific_but_scientific_result_is_not(
+    successful_record: subject.BoundExecutionAttemptRecord,
+    execution_a: bound.BoundQueuedMatchedExecution,
+) -> None:
+    attempt_fields = _attempt_fields(suffix="HOST_A")
+    attempt_fields["admission_receipt_sha256"] = "7" * 64
+    changed_attempt = bound.construct_m_core_v02_software_verification_attempt_identity(
+        execution_a.semantic_identity,
+        **attempt_fields,
+    )
+    changed_execution = replace(execution_a, attempt_identity=changed_attempt)
+    changed_record = subject.run_m_core_v02_execution_attempt(changed_execution)
+    assert changed_record.status is subject.ExecutionAttemptStatus.SUCCESS
+    assert changed_record.scientific_result_payload_sha256 == (
+        successful_record.scientific_result_payload_sha256
+    )
+    assert changed_record.attempt_identity.content_sha256 != (
+        successful_record.attempt_identity.content_sha256
+    )
+    assert changed_record.attempt_artifact_sha256 != successful_record.attempt_artifact_sha256
 
 
 def test_g3_reference_support_is_reference_only_and_not_a_logical_measurement_anchor(

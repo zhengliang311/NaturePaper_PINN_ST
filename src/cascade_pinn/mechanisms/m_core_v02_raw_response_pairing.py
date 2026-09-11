@@ -37,7 +37,7 @@ M_CORE_V02_RAW_RESPONSE_PAIRING_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_v02_raw_response_pairing.json"
 )
 M_CORE_V02_RAW_RESPONSE_PAIRING_CONFIG_SHA256 = (
-    "3f8f341e13827816c6dd36595a1cd00cbf7423e55a70a8cfab6cfda30dba92c0"
+    "2b14ff549238b893105fc4f8f150d13ecde11ca4279abd910877ce0205e2677e"
 )
 M_CORE_V02_RAW_RESPONSE_PAIRING_STATUS = (
     "BOUND_RAW_RESPONSE_PAIRING_SOFTWARE_FIXTURE_CONTRACT_FORMAL_EXECUTION_HELD"
@@ -76,9 +76,9 @@ _ROSTER_CONFIG_SHA256 = "8107f47ef7e9a2dbb21f1a06d8b00ce36d81793c87e772537613294
 _OUTPUT_CONFIG_PATH = "configs/mechanisms/m_core_v02_output_coordinates.json"
 _OUTPUT_CONFIG_SHA256 = "eedfd8bedef97b04e366291faaec6de6b68a3c039f16490017e5561ca8799cce"
 _BOUND_CONFIG_PATH = "configs/mechanisms/m_core_v02_bound_execution.json"
-_BOUND_CONFIG_SHA256 = "3bdd8d557b5af015cad0b54ce188a87a46589bd759627771512c27954ad92063"
+_BOUND_CONFIG_SHA256 = "6b30d14ba1abed49b486cf329f25334238ba96de1158b48fae52d80094a56bf2"
 _ATTEMPT_CONFIG_PATH = "configs/mechanisms/m_core_v02_execution_attempt.json"
-_ATTEMPT_CONFIG_SHA256 = "eca399f2148ecb64492c7e13866b0fe4c261001b8eb0be00f63888371a22afd4"
+_ATTEMPT_CONFIG_SHA256 = "23a0cbf9c18469cc156776013a1848418a5c93be5a192e8f948baada9154fc43"
 _DEPENDENCY_BINDINGS = (
     (_BOUND_CONFIG_PATH, _BOUND_CONFIG_SHA256),
     (_ATTEMPT_CONFIG_PATH, _ATTEMPT_CONFIG_SHA256),
@@ -133,13 +133,12 @@ _ATTEMPT_ENVIRONMENT_EQUAL_FIELDS = (
     "runtime_stack_sha256",
     "dependency_closure_manifest_sha256",
     "host_identity_receipt_sha256",
+    "admission_receipt_sha256",
     "thread_environment_id",
     "scheduled_repeat_id",
 )
 _ATTEMPT_INSTANCE_DIFFERENCE_FIELDS = (
     "semantic_sha256",
-    "host_completion_receipt_sha256",
-    "runtime_receipt_sha256",
     "shard_id",
     "attempt_id",
     "content_sha256",
@@ -287,7 +286,7 @@ def _thaw(value: object) -> object:
 
 
 def _canonical_configuration_path() -> Path:
-    literal_sha = "3f8f341e13827816c6dd36595a1cd00cbf7423e55a70a8cfab6cfda30dba92c0"
+    literal_sha = "2b14ff549238b893105fc4f8f150d13ecde11ca4279abd910877ce0205e2677e"
     if M_CORE_V02_RAW_RESPONSE_PAIRING_CONFIG_SHA256 != literal_sha:
         raise MCoreV02RawResponsePairingConfigurationError(
             "runtime raw-pairing configuration digest identity drifted"

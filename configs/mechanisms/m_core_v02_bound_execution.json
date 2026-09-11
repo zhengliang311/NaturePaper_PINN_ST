@@ -2,6 +2,7 @@
     "attempt_identity": {
         "allowed_execution_scope": "SOFTWARE_VERIFICATION_FIXTURE",
         "attempt_digest_includes": [
+            "execution_scope",
             "semantic_sha256",
             "implementation_id",
             "source_snapshot_id",
@@ -11,14 +12,15 @@
             "runtime_stack_sha256",
             "dependency_closure_manifest_sha256",
             "host_identity_receipt_sha256",
-            "host_completion_receipt_sha256",
-            "runtime_receipt_sha256",
+            "admission_receipt_sha256",
             "thread_environment_id",
             "shard_id",
             "scheduled_repeat_id",
             "attempt_id"
         ],
         "formal_research_execution_allowed": false,
+        "host_identity_receipt_phase": "PRE_ADMISSION",
+        "identity_phase": "PRE_RESULT",
         "receiver_write_policy": "EXCLUSIVE_CREATE_NO_OVERWRITE",
         "result_digest_layers": {
             "attempt_artifact_sha256": "semantic_plus_attempt_plus_scientific_result_binding",
@@ -35,7 +37,8 @@
             "thread_environment_id",
             "shard_id",
             "scheduled_repeat_id",
-            "attempt_id"
+            "attempt_id",
+            "admission_receipt_sha256"
         ],
         "runtime_repeats_are_scientific_samples": false
     },
@@ -236,6 +239,7 @@
     },
     "semantic_identity": {
         "excluded": [
+            "execution_scope",
             "implementation_id",
             "source_snapshot_id",
             "attempt_id",
@@ -245,8 +249,7 @@
             "runtime_stack_sha256",
             "dependency_closure_manifest_sha256",
             "host_identity_receipt_sha256",
-            "host_completion_receipt_sha256",
-            "runtime_receipt_sha256",
+            "admission_receipt_sha256",
             "thread_environment_id",
             "shard_id",
             "scheduled_repeat_id",

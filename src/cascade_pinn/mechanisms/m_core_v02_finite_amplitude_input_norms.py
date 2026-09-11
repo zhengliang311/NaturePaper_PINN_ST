@@ -29,7 +29,7 @@ M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_v02_finite_amplitude_input_norms.json"
 )
 M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_CONFIG_SHA256 = (
-    "64876d9caa8f1b42f1e2b5ab3ef768818c22cf92320d5ec3c30e6a42ea30d18d"
+    "8bd1e6cb9676aee855507922921e8cceb85f41b7208262b722e5cb5d81e996a7"
 )
 M_CORE_V02_FINITE_AMPLITUDE_INPUT_NORMS_STATUS = (
     "RESULT_NEUTRAL_INPUT_NORM_SOFTWARE_CONTRACT_FORMAL_RESEARCH_HELD"
@@ -121,7 +121,7 @@ _GRID_RULE_FIXED_DOMAIN = (
 _HEX64 = re.compile(r"[0-9a-f]{64}", re.ASCII)
 _MAPPING_PROXY_TYPE = type(MappingProxyType({}))
 _EXACT_MAPPING_TYPES = (dict, _MAPPING_PROXY_TYPE)
-_CONFIG_SHA_LITERAL = "64876d9caa8f1b42f1e2b5ab3ef768818c22cf92320d5ec3c30e6a42ea30d18d"
+_CONFIG_SHA_LITERAL = "8bd1e6cb9676aee855507922921e8cceb85f41b7208262b722e5cb5d81e996a7"
 _UPSTREAM_BINDINGS = MappingProxyType(
     {
         "base_states_config_path": "configs/mechanisms/m_core_v02_base_states.json",
@@ -142,7 +142,7 @@ _UPSTREAM_BINDINGS = MappingProxyType(
             "configs/mechanisms/m_core_v02_raw_response_pairing.json"
         ),
         "raw_response_pairing_config_sha256": (
-            "3f8f341e13827816c6dd36595a1cd00cbf7423e55a70a8cfab6cfda30dba92c0"
+            "2b14ff549238b893105fc4f8f150d13ecde11ca4279abd910877ce0205e2677e"
         ),
     }
 )

@@ -34,7 +34,7 @@ M_CORE_V02_PRE_EVENT_QUEUE_SOFTWARE_FIXTURE_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_v02_pre_event_queue_software_fixture.json"
 )
 M_CORE_V02_PRE_EVENT_QUEUE_SOFTWARE_FIXTURE_CONFIG_SHA256 = (
-    "f053f7d51fe1223cce23ce0ebce5a50250587f2e5f1c96975cb7077e0aea8ad2"
+    "01c5a76c2f041d9c6572ca59bda11fa9c1360b3fc5d185dcf9be179c8e36c8bd"
 )
 SOFTWARE_VERIFICATION_ONLY = "SOFTWARE_VERIFICATION_ONLY"
 FIXTURE_STATUS = "SOFTWARE_VERIFICATION_ONLY_NONZERO_PRE_EVENT_SOURCE_QUEUE"
@@ -87,7 +87,7 @@ _DIRECT_DEPENDENCIES = (
         "bound_execution_config_path",
         "configs/mechanisms/m_core_v02_bound_execution.json",
         "bound_execution_config_sha256",
-        "3bdd8d557b5af015cad0b54ce188a87a46589bd759627771512c27954ad92063",
+        "6b30d14ba1abed49b486cf329f25334238ba96de1158b48fae52d80094a56bf2",
     ),
     (
         "matched_union_config_path",
@@ -147,7 +147,7 @@ _DIRECT_DEPENDENCIES = (
         "bound_execution_source_path",
         "src/cascade_pinn/mechanisms/m_core_v02_bound_execution.py",
         "bound_execution_source_sha256",
-        "d25e84eb776503d5fcf42659b9669c577859e7be70053988d25cc1cc7d428728",
+        "efe5ba22b5c987275727e34ee544d32e00478f87a5572654b16eec1311805a86",
     ),
     (
         "operating_point_source_path",

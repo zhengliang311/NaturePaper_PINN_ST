@@ -762,14 +762,14 @@ def test_complete_expected_slot_inventory_has_exact_counts_order_and_unique_dime
     assert subject.TOTAL_INPUT_NORM_SLOT_COUNT == 183_123
     assert input_session.expected_slot_count == subject.TOTAL_INPUT_NORM_SLOT_COUNT
     assert input_session.expected_inventory_sha256 == (
-        "f34112a8bd6063ddcbf4504fb820a53d1fea31065665fd9e7827a4d6d6258060"
+        "bf8ff1507380cb616977a1b5045e91f2f47c6591e278c69bf0d4ca2069c8229f"
     )
     assert len(input_session.initial_mechanical_value_by_key) == 858
     assert input_session.initial_mechanical_value_cache_sha256 == (
         "7da120a767d0de92890797c5ead53fb8f50b9162fc22483838007d6bfc110e30"
     )
     assert input_session.validation_receipt_sha256 == (
-        "144056544f8204c1cf1bde29ec3e0b5a2eb691185a4c32d866ebb916f2c2ac4a"
+        "de65e347bc43ad89d8574a1f07d011bc7f92fb53aecd694f9303cd87e167b4a9"
     )
 
     type_counts: Counter[str] = Counter()

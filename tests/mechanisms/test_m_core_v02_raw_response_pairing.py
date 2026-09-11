@@ -19,7 +19,6 @@ from cascade_pinn.mechanisms import m_core_v02_raw_response_pairing as subject
 
 def _attempt_fields(*, environment: str, attempt_label: str) -> dict[str, str]:
     environment_digit = str((sum(ord(character) for character in environment) % 8) + 1)
-    attempt_digit = str((sum(ord(character) for character in attempt_label) % 8) + 1)
     return {
         "implementation_id": "RAW_PAIR_IMPLEMENTATION_SHARED",
         "source_snapshot_id": "RAW_PAIR_SOURCE_SNAPSHOT_SHARED",
@@ -29,8 +28,7 @@ def _attempt_fields(*, environment: str, attempt_label: str) -> dict[str, str]:
         "runtime_stack_sha256": "2" * 64,
         "dependency_closure_manifest_sha256": "3" * 64,
         "host_identity_receipt_sha256": environment_digit * 64,
-        "host_completion_receipt_sha256": attempt_digit * 64,
-        "runtime_receipt_sha256": attempt_digit * 64,
+        "admission_receipt_sha256": environment_digit * 64,
         "thread_environment_id": f"RAW_PAIR_THREAD_{environment}",
         "shard_id": f"RAW_PAIR_SHARD_{attempt_label}",
         "scheduled_repeat_id": f"RAW_PAIR_REPEAT_{environment}",
@@ -87,13 +85,17 @@ def _execution(
     side: str,
     environment: str,
     attempt_label: str,
+    admission_receipt_sha256: str | None = None,
 ) -> bound.BoundQueuedMatchedExecution:
     execution_id = getattr(plan, f"{side}_execution_unit_id")
+    attempt_fields = _attempt_fields(environment=environment, attempt_label=attempt_label)
+    if admission_receipt_sha256 is not None:
+        attempt_fields["admission_receipt_sha256"] = admission_receipt_sha256
     return bound.construct_m_core_v02_bound_execution(
         execution_id,
         restriction_structure_id=plan.restriction_structure_id,
         operating_point_id=plan.operating_point_id,
-        **_attempt_fields(environment=environment, attempt_label=attempt_label),
+        **attempt_fields,
     )
 
 
@@ -195,6 +197,10 @@ def test_contract_is_canonical_byte_bound_and_raw_only(tmp_path: Path) -> None:
         )
         == subject._ATTEMPT_ENVIRONMENT_EQUAL_FIELDS
     )
+    policy = contract.document["within_pair_attempt_environment_equality"]
+    assert "admission_receipt_sha256" in policy["required_equal_fields"]
+    assert "host_completion_receipt_sha256" not in policy["allowed_instance_differences"]
+    assert "runtime_receipt_sha256" not in policy["allowed_instance_differences"]
     copied = tmp_path / "copied.json"
     copied.write_bytes(contract.path.read_bytes())
     with pytest.raises(subject.MCoreV02RawResponsePairingConfigurationError):
@@ -700,6 +706,39 @@ def test_within_pair_cross_environment_attempts_are_rejected(
             reference_attempt_record=reference_record_a,
             perturbed_execution=perturbed_b,
             perturbed_attempt_record=perturbed_record_b,
+        )
+
+
+def test_within_pair_differing_admission_receipts_are_rejected(
+    session: subject.ValidatedMCoreV02RawResponsePairingSession,
+    capacity_plan: subject.RawResponsePairPlan,
+    capacity_attempts_a: tuple[
+        bound.BoundQueuedMatchedExecution,
+        attempt.BoundExecutionAttemptRecord,
+        bound.BoundQueuedMatchedExecution,
+        attempt.BoundExecutionAttemptRecord,
+    ],
+) -> None:
+    reference, reference_record, _perturbed, _perturbed_record = capacity_attempts_a
+    changed_perturbed = _execution(
+        capacity_plan,
+        side="perturbed",
+        environment="ENV_A",
+        attempt_label="PERT_ADMISSION_CHANGED",
+        admission_receipt_sha256="8" * 64,
+    )
+    changed_record = attempt.run_m_core_v02_execution_attempt(changed_perturbed)
+    with pytest.raises(
+        subject.MCoreV02RawResponsePairingValidationError,
+        match="admission_receipt_sha256",
+    ):
+        subject.bind_m_core_v02_raw_response_pair(
+            session,
+            capacity_plan,
+            reference_execution=reference,
+            reference_attempt_record=reference_record,
+            perturbed_execution=changed_perturbed,
+            perturbed_attempt_record=changed_record,
         )
 
 

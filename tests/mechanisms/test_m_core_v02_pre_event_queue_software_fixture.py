@@ -40,6 +40,14 @@ def test_configuration_is_canonical_byte_bound_and_deeply_frozen(tmp_path) -> No
     contract = subject.load_m_core_v02_pre_event_queue_fixture_contract()
     subject.validate_m_core_v02_pre_event_queue_fixture_contract(contract)
     assert contract.document["dependency_closure_sha256"] == (subject._dependency_closure_sha256())
+    dependency_binding = contract.document["dependency_binding"]
+    assert dependency_binding["bound_execution_config_sha256"] == (
+        bound_execution.M_CORE_V02_BOUND_EXECUTION_CONFIG_SHA256
+    )
+    assert (
+        dependency_binding["bound_execution_source_sha256"]
+        == hashlib.sha256(Path(bound_execution.__file__).read_bytes()).hexdigest()
+    )
     declared_paths = {
         relative_path
         for _path_key, relative_path, _digest_key, _digest in subject._DIRECT_DEPENDENCIES

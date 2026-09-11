@@ -38,7 +38,7 @@ M_CORE_V02_EXECUTION_ATTEMPT_CONFIG_PATH = (
     _REPOSITORY_ROOT / "configs" / "mechanisms" / "m_core_v02_execution_attempt.json"
 )
 M_CORE_V02_EXECUTION_ATTEMPT_CONFIG_SHA256 = (
-    "eca399f2148ecb64492c7e13866b0fe4c261001b8eb0be00f63888371a22afd4"
+    "23a0cbf9c18469cc156776013a1848418a5c93be5a192e8f948baada9154fc43"
 )
 M_CORE_V02_EXECUTION_ATTEMPT_STATUS = (
     "FAILURE_PRESERVING_SOFTWARE_FIXTURE_ATTEMPT_CONTRACT_FORMAL_EXECUTION_HELD"
@@ -57,7 +57,7 @@ STAGE_ORDER = (
 )
 
 _BOUND_CONFIG_RELATIVE_PATH = "configs/mechanisms/m_core_v02_bound_execution.json"
-_BOUND_CONFIG_SHA256 = "3bdd8d557b5af015cad0b54ce188a87a46589bd759627771512c27954ad92063"
+_BOUND_CONFIG_SHA256 = "6b30d14ba1abed49b486cf329f25334238ba96de1158b48fae52d80094a56bf2"
 _TRANSITIVE_UPSTREAM_BINDINGS = (
     (
         "configs/mechanisms/m_core_matched_union_network_development_v0.2.json",
@@ -251,7 +251,7 @@ def _thaw_json(value: object) -> object:
 
 
 def _validate_runtime_config_digest_identity() -> None:
-    literal = "eca399f2148ecb64492c7e13866b0fe4c261001b8eb0be00f63888371a22afd4"
+    literal = "23a0cbf9c18469cc156776013a1848418a5c93be5a192e8f948baada9154fc43"
     if (
         type(M_CORE_V02_EXECUTION_ATTEMPT_CONFIG_SHA256) is not str
         or M_CORE_V02_EXECUTION_ATTEMPT_CONFIG_SHA256 != literal
@@ -316,6 +316,14 @@ def _validate_document(document: object) -> Mapping[str, Any]:
     ):
         raise MCoreV02ExecutionAttemptConfigurationError(
             "attempt status, authorization, or stage order drifted"
+        )
+    digest_layers = frozen.get("digest_layers")
+    if (
+        type(digest_layers) is not _MAPPING_PROXY_TYPE
+        or digest_layers.get("attempt_identity_phase") != bound_execution.PRE_RESULT_IDENTITY_PHASE
+    ):
+        raise MCoreV02ExecutionAttemptConfigurationError(
+            "attempt identity must remain explicitly pre-result"
         )
     return frozen  # type: ignore[return-value]
 

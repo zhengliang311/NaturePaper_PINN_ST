@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-09-11 — M-Core v0.2 pre-result attempt identity
+
+- Corrected `ExecutionAttemptIdentity` to contain only information available
+  before a traffic-simulation worker produces an outcome. The fixed
+  `PRE_RESULT` payload now binds the pre-admission host identity and admission
+  receipt; host and runtime completion receipts are forbidden in this identity
+  and remain obligations of a later post-result evidence layer.
+- Made the admission receipt attempt-specific but science-neutral: changing it
+  changes the attempt and record-artifact digests without changing the traffic
+  semantic or reconstructed scientific-result digest. A reference/perturbed
+  raw response now requires the same admission receipt as well as the same
+  source, implementation, host, runtime, dependency and repeat environment.
+- Rebound five transitive configurations and their frozen derived receipts.
+  The five related suites pass 215/215 tests; an independent complete raw-pair
+  run passes 28 tests, selected adversarial checks pass 10 tests, and 57
+  declared path/digest bindings match the current bytes. Ruff, formatting,
+  bytecode and whitespace checks pass, with independent P0/P1/P2 = 0.
+- This is a local software-contract correction. No road-traffic research
+  simulation was run, and durable artifact receipt, lifecycle, provenance and
+  cross-runtime calibration remain required before formal server dispatch.
+
 ## 2026-09-11 — Nature Source Data result-neutral field coverage
 
 - Closed the empty Source Data interface over all 25 planned Main Figure

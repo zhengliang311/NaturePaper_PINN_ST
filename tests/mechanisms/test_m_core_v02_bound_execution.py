@@ -37,8 +37,7 @@ def _attempt_fields(*, suffix: str = "A") -> dict[str, str]:
         "runtime_stack_sha256": "2" * 64,
         "dependency_closure_manifest_sha256": "3" * 64,
         "host_identity_receipt_sha256": "4" * 64,
-        "host_completion_receipt_sha256": "5" * 64,
-        "runtime_receipt_sha256": "6" * 64,
+        "admission_receipt_sha256": "5" * 64,
         "thread_environment_id": f"THREAD_ENVIRONMENT_{suffix}",
         "shard_id": f"SHARD_{suffix}",
         "scheduled_repeat_id": f"REPEAT_{suffix}",
@@ -211,6 +210,68 @@ def test_semantic_and_attempt_identity_are_separate() -> None:
     assert first.attempt_identity.content_sha256 != second.attempt_identity.content_sha256
     assert first.attempt_identity.source_archive_sha256 == "1" * 64
     assert first.attempt_identity.dependency_closure_manifest_sha256 == "3" * 64
+
+
+@pytest.mark.parametrize(
+    "forbidden_field",
+    ["host_completion_receipt_sha256", "runtime_receipt_sha256"],
+)
+def test_pre_result_attempt_identity_rejects_post_result_receipt_kwargs(
+    forbidden_field: str,
+) -> None:
+    execution = _execution()
+    attempt_fields = _attempt_fields(suffix="FORBIDDEN")
+    attempt_fields[forbidden_field] = "6" * 64
+    with pytest.raises(TypeError, match=forbidden_field):
+        subject.construct_m_core_v02_software_verification_attempt_identity(
+            execution.semantic_identity,
+            **attempt_fields,
+        )
+
+
+def test_pre_result_identity_schema_and_configuration_forbid_post_result_receipts() -> None:
+    execution = _execution()
+    identity = execution.attempt_identity
+    assert identity.identity_phase == subject.PRE_RESULT_IDENTITY_PHASE
+    assert tuple(field.name for field in fields(subject.ExecutionAttemptIdentity)) == (
+        *subject.PRE_RESULT_ATTEMPT_DIGEST_FIELDS,
+        "content_sha256",
+    )
+    payload = subject._attempt_payload(identity)
+    assert tuple(payload) == subject.PRE_RESULT_ATTEMPT_DIGEST_FIELDS
+    assert "host_completion_receipt_sha256" not in payload
+    assert "runtime_receipt_sha256" not in payload
+
+    for forbidden_field in ("host_completion_receipt_sha256", "runtime_receipt_sha256"):
+        document = json.loads(subject.M_CORE_V02_BOUND_EXECUTION_CONFIG_PATH.read_text("utf-8"))
+        document["attempt_identity"][forbidden_field] = "0" * 64
+        with pytest.raises(
+            subject.MCoreV02BoundExecutionConfigurationError,
+            match="post-result receipt fields",
+        ):
+            subject._validate_document(document)
+
+
+def test_admission_receipt_changes_preidentity_and_artifact_but_not_science() -> None:
+    first_execution = _execution(
+        ZERO_ON,
+        restriction="PF0_CROSS_FIFO_NONE",
+        suffix="ADMISSION",
+    )
+    changed_fields = _attempt_fields(suffix="ADMISSION")
+    changed_fields["admission_receipt_sha256"] = "7" * 64
+    second_attempt = subject.construct_m_core_v02_software_verification_attempt_identity(
+        first_execution.semantic_identity,
+        **changed_fields,
+    )
+    second_execution = replace(first_execution, attempt_identity=second_attempt)
+
+    first = subject.run_m_core_v02_two_segment_software_fixture(first_execution)
+    second = subject.run_m_core_v02_two_segment_software_fixture(second_execution)
+    assert first.semantic_sha256 == second.semantic_sha256
+    assert first.scientific_result_payload_sha256 == second.scientific_result_payload_sha256
+    assert first.attempt_sha256 != second.attempt_sha256
+    assert first.attempt_artifact_sha256 != second.attempt_artifact_sha256
 
 
 def test_formal_scope_and_critical_boundary_are_held() -> None:

@@ -25,9 +25,10 @@ import re
 import unicodedata
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from dataclasses import fields as dataclass_fields
 from pathlib import Path
 from types import MappingProxyType
-from typing import Any
+from typing import Any, ClassVar
 
 import numpy as np
 from numpy.typing import NDArray
@@ -54,12 +55,33 @@ M_CORE_V02_BOUND_EXECUTION_CONFIG_PATH = (
     PROJECT_ROOT / "configs" / "mechanisms" / "m_core_v02_bound_execution.json"
 )
 M_CORE_V02_BOUND_EXECUTION_CONFIG_SHA256 = (
-    "3bdd8d557b5af015cad0b54ce188a87a46589bd759627771512c27954ad92063"
+    "6b30d14ba1abed49b486cf329f25334238ba96de1158b48fae52d80094a56bf2"
 )
 M_CORE_V02_BOUND_EXECUTION_STATUS = (
     "RESULT_NEUTRAL_BOUND_QUEUED_MATCHED_EXECUTION_CONTRACT_EXECUTION_HELD"
 )
 SOFTWARE_VERIFICATION_FIXTURE = "SOFTWARE_VERIFICATION_FIXTURE"
+PRE_RESULT_IDENTITY_PHASE = "PRE_RESULT"
+PRE_RESULT_ATTEMPT_DIGEST_FIELDS = (
+    "execution_scope",
+    "semantic_sha256",
+    "implementation_id",
+    "source_snapshot_id",
+    "source_archive_sha256",
+    "host_role",
+    "runtime_stack_id",
+    "runtime_stack_sha256",
+    "dependency_closure_manifest_sha256",
+    "host_identity_receipt_sha256",
+    "admission_receipt_sha256",
+    "thread_environment_id",
+    "shard_id",
+    "scheduled_repeat_id",
+    "attempt_id",
+)
+_FORBIDDEN_POST_RESULT_IDENTITY_FIELDS = frozenset(
+    {"host_completion_receipt_sha256", "runtime_receipt_sha256"}
+)
 MOVEMENT_PHYSICAL_INVARIANT_ATOL = 1.0e-14
 
 LINK_ORDER = (
@@ -142,7 +164,7 @@ RAW_PAIR_MEMBER_ROLE_BY_PLANNED_GRID_ROLE = MappingProxyType(
     }
 )
 
-_EXPECTED_CONFIG_SHA256 = "3bdd8d557b5af015cad0b54ce188a87a46589bd759627771512c27954ad92063"
+_EXPECTED_CONFIG_SHA256 = "6b30d14ba1abed49b486cf329f25334238ba96de1158b48fae52d80094a56bf2"
 _PATH_TYPE = type(Path("."))
 _MAPPING_PROXY_TYPE = type(MappingProxyType({}))
 _EXACT_MAPPING_TYPES = (dict, _MAPPING_PROXY_TYPE)
@@ -448,9 +470,27 @@ def _canonical_config_path() -> Path:
     return expected
 
 
+def _contains_forbidden_post_result_identity_field(value: object) -> bool:
+    if type(value) is str:
+        return value in _FORBIDDEN_POST_RESULT_IDENTITY_FIELDS
+    if type(value) is dict:
+        return any(
+            key in _FORBIDDEN_POST_RESULT_IDENTITY_FIELDS
+            or _contains_forbidden_post_result_identity_field(item)
+            for key, item in value.items()
+        )
+    if type(value) is list:
+        return any(_contains_forbidden_post_result_identity_field(item) for item in value)
+    return False
+
+
 def _validate_document(document: object) -> dict[str, Any]:
     if type(document) is not dict:
         raise MCoreV02BoundExecutionConfigurationError("configuration root must be exact dict")
+    if _contains_forbidden_post_result_identity_field(document):
+        raise MCoreV02BoundExecutionConfigurationError(
+            "post-result receipt fields are forbidden in the pre-result identity contract"
+        )
     expected_root_keys = {
         "attempt_identity",
         "capacity_event",
@@ -697,30 +737,16 @@ def _validate_document(document: object) -> dict[str, Any]:
         "shard_id",
         "scheduled_repeat_id",
         "attempt_id",
+        "admission_receipt_sha256",
     )
     if (
         type(attempt) is not dict
         or attempt.get("allowed_execution_scope") != SOFTWARE_VERIFICATION_FIXTURE
         or attempt.get("formal_research_execution_allowed") is not False
+        or attempt.get("identity_phase") != PRE_RESULT_IDENTITY_PHASE
+        or attempt.get("host_identity_receipt_phase") != "PRE_ADMISSION"
         or tuple(attempt.get("roster_unbound_fields_fully_bound", ())) != expected_roster_fields
-        or tuple(attempt.get("attempt_digest_includes", ()))
-        != (
-            "semantic_sha256",
-            "implementation_id",
-            "source_snapshot_id",
-            "source_archive_sha256",
-            "host_role",
-            "runtime_stack_id",
-            "runtime_stack_sha256",
-            "dependency_closure_manifest_sha256",
-            "host_identity_receipt_sha256",
-            "host_completion_receipt_sha256",
-            "runtime_receipt_sha256",
-            "thread_environment_id",
-            "shard_id",
-            "scheduled_repeat_id",
-            "attempt_id",
-        )
+        or tuple(attempt.get("attempt_digest_includes", ())) != PRE_RESULT_ATTEMPT_DIGEST_FIELDS
     ):
         raise MCoreV02BoundExecutionConfigurationError("attempt identity semantics drifted")
     if (
@@ -837,6 +863,7 @@ def _validate_document(document: object) -> dict[str, Any]:
         type(semantic) is not dict
         or tuple(semantic.get("excluded", ()))
         != (
+            "execution_scope",
             "implementation_id",
             "source_snapshot_id",
             "attempt_id",
@@ -846,8 +873,7 @@ def _validate_document(document: object) -> dict[str, Any]:
             "runtime_stack_sha256",
             "dependency_closure_manifest_sha256",
             "host_identity_receipt_sha256",
-            "host_completion_receipt_sha256",
-            "runtime_receipt_sha256",
+            "admission_receipt_sha256",
             "thread_environment_id",
             "shard_id",
             "scheduled_repeat_id",
@@ -1371,6 +1397,9 @@ def _semantic_digest(identity: MCoreV02ExecutionSemanticIdentity) -> str:
 
 @dataclass(frozen=True, slots=True)
 class ExecutionAttemptIdentity:
+    """Pre-result execution-context identity; no completion evidence is admitted."""
+
+    identity_phase: ClassVar[str] = PRE_RESULT_IDENTITY_PHASE
     execution_scope: str
     semantic_sha256: str
     implementation_id: str
@@ -1381,8 +1410,7 @@ class ExecutionAttemptIdentity:
     runtime_stack_sha256: str
     dependency_closure_manifest_sha256: str
     host_identity_receipt_sha256: str
-    host_completion_receipt_sha256: str
-    runtime_receipt_sha256: str
+    admission_receipt_sha256: str
     thread_environment_id: str
     shard_id: str
     scheduled_repeat_id: str
@@ -1390,6 +1418,13 @@ class ExecutionAttemptIdentity:
     content_sha256: str
 
     def __post_init__(self) -> None:
+        if type(self).identity_phase != PRE_RESULT_IDENTITY_PHASE:
+            raise TypeError("attempt identity phase must remain PRE_RESULT")
+        if tuple(field.name for field in dataclass_fields(type(self))) != (
+            *PRE_RESULT_ATTEMPT_DIGEST_FIELDS,
+            "content_sha256",
+        ):
+            raise TypeError("attempt identity admits a field outside the pre-result schema")
         scope = _identifier(self.execution_scope, name="attempt.execution_scope")
         if scope != SOFTWARE_VERIFICATION_FIXTURE:
             raise MCoreV02FormalExecutionHeld(
@@ -1414,18 +1449,14 @@ class ExecutionAttemptIdentity:
             name="attempt.dependency_closure_manifest_sha256",
         )
         _hex64(self.host_identity_receipt_sha256, name="attempt.host_identity_receipt_sha256")
-        _hex64(
-            self.host_completion_receipt_sha256,
-            name="attempt.host_completion_receipt_sha256",
-        )
-        _hex64(self.runtime_receipt_sha256, name="attempt.runtime_receipt_sha256")
+        _hex64(self.admission_receipt_sha256, name="attempt.admission_receipt_sha256")
         _hex64(self.content_sha256, name="attempt.content_sha256")
         if self.content_sha256 != _attempt_digest(self):
             raise ValueError("attempt content SHA disagrees with attempt identity")
 
 
 def _attempt_payload(identity: ExecutionAttemptIdentity) -> dict[str, str]:
-    return {
+    payload = {
         "execution_scope": identity.execution_scope,
         "semantic_sha256": identity.semantic_sha256,
         "implementation_id": identity.implementation_id,
@@ -1436,13 +1467,15 @@ def _attempt_payload(identity: ExecutionAttemptIdentity) -> dict[str, str]:
         "runtime_stack_sha256": identity.runtime_stack_sha256,
         "dependency_closure_manifest_sha256": identity.dependency_closure_manifest_sha256,
         "host_identity_receipt_sha256": identity.host_identity_receipt_sha256,
-        "host_completion_receipt_sha256": identity.host_completion_receipt_sha256,
-        "runtime_receipt_sha256": identity.runtime_receipt_sha256,
+        "admission_receipt_sha256": identity.admission_receipt_sha256,
         "thread_environment_id": identity.thread_environment_id,
         "shard_id": identity.shard_id,
         "scheduled_repeat_id": identity.scheduled_repeat_id,
         "attempt_id": identity.attempt_id,
     }
+    if tuple(payload) != PRE_RESULT_ATTEMPT_DIGEST_FIELDS:
+        raise TypeError("attempt payload admits a field outside the pre-result schema")
+    return payload
 
 
 def _attempt_digest(identity: ExecutionAttemptIdentity) -> str:
@@ -1464,8 +1497,7 @@ def construct_m_core_v02_software_verification_attempt_identity(
     runtime_stack_sha256: str,
     dependency_closure_manifest_sha256: str,
     host_identity_receipt_sha256: str,
-    host_completion_receipt_sha256: str,
-    runtime_receipt_sha256: str,
+    admission_receipt_sha256: str,
     thread_environment_id: str,
     shard_id: str,
     scheduled_repeat_id: str,
@@ -1486,8 +1518,7 @@ def construct_m_core_v02_software_verification_attempt_identity(
         "runtime_stack_sha256": runtime_stack_sha256,
         "dependency_closure_manifest_sha256": dependency_closure_manifest_sha256,
         "host_identity_receipt_sha256": host_identity_receipt_sha256,
-        "host_completion_receipt_sha256": host_completion_receipt_sha256,
-        "runtime_receipt_sha256": runtime_receipt_sha256,
+        "admission_receipt_sha256": admission_receipt_sha256,
         "thread_environment_id": thread_environment_id,
         "shard_id": shard_id,
         "scheduled_repeat_id": scheduled_repeat_id,
@@ -2825,8 +2856,7 @@ def construct_m_core_v02_bound_execution(
     runtime_stack_sha256: str,
     dependency_closure_manifest_sha256: str,
     host_identity_receipt_sha256: str,
-    host_completion_receipt_sha256: str,
-    runtime_receipt_sha256: str,
+    admission_receipt_sha256: str,
     thread_environment_id: str,
     shard_id: str,
     scheduled_repeat_id: str,
@@ -3015,8 +3045,7 @@ def construct_m_core_v02_bound_execution(
         runtime_stack_sha256=runtime_stack_sha256,
         dependency_closure_manifest_sha256=dependency_closure_manifest_sha256,
         host_identity_receipt_sha256=host_identity_receipt_sha256,
-        host_completion_receipt_sha256=host_completion_receipt_sha256,
-        runtime_receipt_sha256=runtime_receipt_sha256,
+        admission_receipt_sha256=admission_receipt_sha256,
         thread_environment_id=thread_environment_id,
         shard_id=shard_id,
         scheduled_repeat_id=scheduled_repeat_id,
@@ -4502,6 +4531,8 @@ __all__ = [
     "M_CORE_V02_BOUND_EXECUTION_CONFIG_PATH",
     "M_CORE_V02_BOUND_EXECUTION_CONFIG_SHA256",
     "M_CORE_V02_BOUND_EXECUTION_STATUS",
+    "PRE_RESULT_ATTEMPT_DIGEST_FIELDS",
+    "PRE_RESULT_IDENTITY_PHASE",
     "MCoreV02BoundExecutionConfigurationError",
     "MCoreV02BoundExecutionContract",
     "MCoreV02BoundExecutionValidationError",
