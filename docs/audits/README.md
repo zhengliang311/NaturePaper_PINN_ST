@@ -22,6 +22,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `m_core_v02_nonzero_pre_event_queue_fixture_2026-09-11.md`：M-Core v0.2 事件前外部源排队形成、跨阶段非零队列与交通状态精确交接、共享排队路网适配器、逐前缀累计流及终端边界干运行复核；仅属软件验证夹具。
 - `m_core_v02_pre_result_attempt_identity_2026-09-11.md`：M-Core v0.2 尝试身份的 PRE_RESULT 因果次序修正；准入收据进入身份，主机/运行时完成收据移至结果后证据层，并闭合原始响应同准入配对、57 组依赖摘要和 215 项相关回归；正式研究执行仍保持阻断。
 - `nature_source_data_template_field_coverage_2026-09-11.md`：Nature 结果中立图表架构的 25 面板、129 个唯一最低字段与 139 列空 Source Data 联合模板闭合；四个信息时钟分列，五个模板字节身份及结果声明反例测试已冻结，未填入任何科学结果。
+- `nature_submission_format_recheck_2026-09-11.md`：对 Nature 当前初投、终稿、主图、Extended Data、SI 与 AI 使用政策的官方页面复核；现有机器约束仍适用，精确主图尺寸保持 89/183 mm，旧目标期刊优先级由当日新颖性证据更新所取代。
 - `t2_sumo_asset_role_freeze_2026-08-27.md`：原创双走廊 SUMO 结构活动的外部资产隔离、内部开发冻结、硬门与停止规则；当前活动未运行。
 - `t2_adapter_contract_redteam_2026-08-27.md`：T2 schema 0.3.0 的执行前反证、拒绝依据与 0.4.0 修正规则。
 - `t2_demand_behaviour_freeze_gap_2026-08-27.md`：T2 v0.4 需求生成、OD 路线与 B1/B2 行为语义的执行前缺口和 v0.5 必需冻结项。

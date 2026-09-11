@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-09-11 — Current Nature submission-format recheck
+
+- Rechecked the official Nature initial, formatting, final, figure, Extended
+  Data, Supplementary Information and AI-use pages. Current manuscript lengths,
+  reference guidance, exact 89/183 mm main-figure widths, 170 mm height,
+  editable 5--7 pt text, ten Extended Data items and SI size limits remain
+  compatible with the existing result-neutral preparation contract.
+- Kept main production artwork and Extended Data export rules distinct:
+  editable vector layers remain preferred for main line art, whereas Extended
+  Data files are flattened/rasterized JPEG, TIFF or EPS within the online size
+  limits.
+- Recorded the current risk-based AI policy. Material methodological critique,
+  software assistance and literature synthesis require named-author
+  verification, human accountability and accurate disclosure; AI is not an
+  author and cannot replace scholarly judgement or generate unverifiable
+  analyses presented as human-derived.
+- Superseded the older default preference for Nature Computational Science
+  where it conflicts with the current novelty audit. Journal selection remains
+  conditional on the eventual scientific contribution and a fresh
+  target-specific official recheck immediately before submission.
+
 ## 2026-09-11 — Literature novelty surveillance and claim narrowing
 
 - Added a primary-source novelty audit covering 77 cited records: 53
