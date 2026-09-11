@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-09-11 — Literature novelty surveillance and claim narrowing
+
+- Added a primary-source novelty audit covering 77 cited records: 53
+  peer-reviewed studies, eight original preprints, six official data resources
+  and ten official journal-scope or publication-standard pages. All 31
+  high-risk 2025--2026 entries were checked individually for title, authors,
+  year, persistent identifier and publication status.
+- Rejected broad priority claims for traffic cascades, spillback-aware signal
+  control, finite-amplitude traffic instability, sparse physics-informed
+  traffic estimation, incident detection/recovery, weak-entropy neural
+  solvers, graph operators and differentiable network traffic simulation.
+  Recent arXiv-only methods remain labelled as preprints rather than journal
+  publications.
+- Retained a narrower, falsifiable combination: event-qualified directed
+  junction spillback amplification, a nonanticipative feedback-recoverability
+  boundary, and issue-time joint state--supply-loss--recovery inference. A
+  Nature-level route remains conditional on a reproducible cross-city
+  phenomenon, construction-independent operational endpoints and prospective
+  or field causal intervention with spillover-harm assessment.
+- The resulting status is `CONDITIONAL_GO / NO_NATURE_READINESS`; it authorizes
+  continued evidence generation, not a novelty, causality, resilience or
+  publication-readiness claim.
+
 ## 2026-09-11 — M-Core v0.2 pre-result attempt identity
 
 - Corrected `ExecutionAttemptIdentity` to contain only information available
