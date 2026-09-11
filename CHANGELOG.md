@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-09-11 — Nature Source Data result-neutral field coverage
+
+- Closed the empty Source Data interface over all 25 planned Main Figure
+  panels: 209 field mentions resolve to 129 unique panel fields, and the stable
+  union template contains 139 unique columns after common-field overlap. The
+  four information-availability clocks remain distinct from generic event
+  time.
+- Kept the CSV header-only and added no observations, simulated values, effect
+  directions or claims. Completed exports must use panel-applicable columns,
+  explain missing applicable values and avoid treating devices, seeds or
+  repeated computations as scientific samples.
+- Added exact panel-field and five-template byte identities, duplicate-field
+  rejection and adversarial active, passive, quantified and qualitative result
+  sentences. The result-neutral suite passes 20 tests, the complete governance
+  suite passes 131 tests, and independent review reports P0/P1/P2 = 0.
+
 ## 2026-09-11 — M-Core v0.2 nonzero PRE_EVENT source-queue fixture
 
 - Added a software-only two-segment road-traffic fixture in which PRE_EVENT

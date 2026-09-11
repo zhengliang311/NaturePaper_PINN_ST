@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import re
 from pathlib import Path
 from typing import Any
@@ -29,6 +31,13 @@ AUTHOR_METADATA = (
     ROOT / "configs" / "governance" / "submission_templates" / "nature_author_metadata_empty.csv"
 )
 TEMPLATE_FILES = (ARTICLE, DISPLAY, ARCHITECTURE, SOURCE_DATA, AUTHOR_METADATA)
+RESULT_NEUTRAL_TEMPLATE_SHA256 = {
+    ARTICLE: "fccd79967e80825a59729936cb310cdcc84725ac1dfecfd6b1060ea49979825a",
+    DISPLAY: "3da5b51ef6033622142543f3a67c0f2515774a6793d80f32cba298d99fee32d8",
+    ARCHITECTURE: "57477ff60730c9324db077c8dad3d1557363c7b124c87175d3a79bf3b5f2d2ba",
+    SOURCE_DATA: "ba8d601b3cc84211d52d8ccfcfc3e1ff9f20b87fa75bbe49e5b5dbb0b67619f8",
+    AUTHOR_METADATA: "19ce70467052207058227cfc44d909eea55d136bc3db4eeb42e7fedb53dea02a",
+}
 
 FIGURE_TABLE_FIELDS = {
     "Scientific question",
@@ -70,16 +79,25 @@ METHOD_HEADINGS = {
     "### Reproducibility and Source Data",
     "### Ethics, privacy, and field operations",
 }
-SOURCE_DATA_REQUIRED_HEADERS = {
+SOURCE_DATA_BASE_HEADERS = (
     "source_row_id",
     "figure_number",
     "panel_label",
     "city_id",
+    "site_id",
     "event_cluster_id",
+    "event_id",
+    "assignment_cluster_id",
     "scientific_unit_type",
     "scientific_unit_id",
+    "road_element_id",
+    "time_utc",
+    "prediction_horizon_seconds",
     "method_family",
+    "method_name",
+    "comparator_name",
     "endpoint_name",
+    "component_name",
     "observed_value",
     "predicted_value",
     "effect_measure",
@@ -89,7 +107,16 @@ SOURCE_DATA_REQUIRED_HEADERS = {
     "missingness_reason",
     "failure_reason",
     "source_reference",
-}
+)
+SOURCE_DATA_CLOCK_HEADERS = (
+    "source_event_time_utc",
+    "receipt_time_utc",
+    "available_time_utc",
+    "issue_time_utc",
+)
+EXPECTED_MAIN_FIGURE_PANEL_COUNT = 25
+EXPECTED_MINIMUM_SOURCE_DATA_FIELD_COUNT = 129
+EXPECTED_PANEL_FIELD_MAP_SHA256 = "b90ab908ffa5c185df4ea547b939b965beaa9387a28edc7cf014df1c3ec93d51"
 AUTHOR_REQUIRED_HEADERS = {
     "author_order",
     "full_name",
@@ -107,6 +134,24 @@ UNSUPPORTED_CLAIM_PATTERNS = {
     "probability_value": re.compile(r"(?i)\b[qp]\s*(?:<=|>=|=|<|>)\s*\d"),
     "percentage_effect": re.compile(
         r"(?i)\b(?:improved?|reduced?|increased?|outperformed?)\b[^\n]{0,50}\b\d+(?:\.\d+)?\s*%"
+    ),
+    "quantified_outcome": re.compile(
+        r"(?i)\b(?:reduced?|increased?|improved?|decreased?|lowered?|raised?|cut)\b"
+        r"[^\n.]{0,60}\b(?:by\s+)?\d+(?:\.\d+)?\s*"
+        r"(?:seconds?|minutes?|hours?|vehicles?|trips?|percentage\s+points?|%)\b"
+    ),
+    "comparative_outcome": re.compile(
+        r"(?i)\b(?:candidate|proposed)\s+(?:model|method|controller|strategy)\b"
+        r"[^\n.]{0,80}\b(?:(?:yielded|achieved|produced|showed|had)\s+"
+        r"(?:statistically\s+)?(?:better|worse|lower|higher|superior|inferior)\b|"
+        r"outperformed\b|was\s+(?:statistically\s+)?(?:superior|inferior)\b)"
+    ),
+    "passive_quantified_comparison": re.compile(
+        r"(?i)\b(?:mean\s+)?(?:delay|travel\s+time|queue\s+length|throughput|risk|error)\b"
+        r"[^\n.]{0,40}\bwas\s+\d+(?:\.\d+)?\s*"
+        r"(?:seconds?|minutes?|hours?|vehicles?|trips?|percentage\s+points?|%)\s+"
+        r"(?:lower|higher|shorter|longer)\b[^\n.]{0,60}\bunder\s+the\s+"
+        r"(?:candidate|proposed)\s+(?:model|method|controller|strategy)\b"
     ),
     "reported_result": re.compile(
         r"(?i)\b(?:we|this study)\s+(?:find|finds|found|show|shows|showed|demonstrate|"
@@ -151,10 +196,51 @@ def _header_only_csv(path: Path) -> list[str]:
     return header
 
 
+def _main_figure_minimum_source_data_fields(
+    text: str,
+) -> dict[tuple[int, str], tuple[str, ...]]:
+    panels: dict[tuple[int, str], tuple[str, ...]] = {}
+    for figure_number in range(1, 6):
+        figure_heading = rf"^## Main Figure {figure_number}\b"
+        figure_body = r"(?P<body>.*?)(?=^## Main Figure |^## Extended Data routing)"
+        match = re.search(
+            figure_heading + figure_body,
+            text,
+            flags=re.MULTILINE | re.DOTALL,
+        )
+        assert match is not None, f"Main Figure {figure_number} block missing"
+        for line in match.group("body").splitlines():
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if len(cells) != 6 or cells[0] not in {"a", "b", "c", "d", "e"}:
+                continue
+            fields = tuple(re.findall(r"`([a-z][a-z0-9_]*)`", cells[-1]))
+            assert fields, (
+                f"Main Figure {figure_number}{cells[0]} has no Minimum Source Data fields"
+            )
+            assert len(fields) == len(set(fields)), (
+                f"Main Figure {figure_number}{cells[0]} repeats a Minimum Source Data field"
+            )
+            assert cells[-1] == ", ".join(f"`{field}`" for field in fields), (
+                f"Main Figure {figure_number}{cells[0]} has unparsed Source Data text"
+            )
+            panel_id = (figure_number, cells[0])
+            assert panel_id not in panels
+            panels[panel_id] = fields
+    return panels
+
+
 @pytest.mark.parametrize("path", TEMPLATE_FILES, ids=lambda path: path.name)
 def test_template_files_are_strict_utf8_lf_and_english(path: Path) -> None:
     text = _strict_text(path)
     assert CJK_CHARACTER.search(text) is None
+
+
+def test_result_neutral_template_bytes_are_frozen_for_explicit_review() -> None:
+    assert set(RESULT_NEUTRAL_TEMPLATE_SHA256) == set(TEMPLATE_FILES)
+    for path in TEMPLATE_FILES:
+        assert (
+            hashlib.sha256(path.read_bytes()).hexdigest() == (RESULT_NEUTRAL_TEMPLATE_SHA256[path])
+        )
 
 
 def test_architecture_has_result_neutral_article_and_five_figures() -> None:
@@ -203,6 +289,36 @@ def test_each_main_figure_defines_questions_inputs_units_errors_and_source_data(
         ]
         assert panel_labels == ["a", "b", "c", "d", "e"]
 
+    panel_fields = _main_figure_minimum_source_data_fields(text)
+    assert list(panel_fields) == [
+        (figure_number, panel_label)
+        for figure_number in range(1, 6)
+        for panel_label in ("a", "b", "c", "d", "e")
+    ]
+    assert len(panel_fields) == EXPECTED_MAIN_FIGURE_PANEL_COUNT
+    assert all(panel_fields.values())
+
+    unique_fields = tuple(
+        dict.fromkeys(field for fields in panel_fields.values() for field in fields)
+    )
+    assert len(unique_fields) == EXPECTED_MINIMUM_SOURCE_DATA_FIELD_COUNT
+    canonical_panel_field_map = json.dumps(
+        [
+            {
+                "figure_number": figure_number,
+                "panel_label": panel_label,
+                "fields": list(fields),
+            }
+            for (figure_number, panel_label), fields in panel_fields.items()
+        ],
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    ).encode("utf-8")
+    assert hashlib.sha256(canonical_panel_field_map).hexdigest() == (
+        EXPECTED_PANEL_FIELD_MAP_SHA256
+    )
+
 
 def test_extended_data_and_supplementary_routing_match_policy_limits() -> None:
     document = _architecture()
@@ -225,9 +341,21 @@ def test_extended_data_and_supplementary_routing_match_policy_limits() -> None:
 
 
 def test_source_data_and_author_csv_files_are_header_only() -> None:
-    source_header = set(_header_only_csv(SOURCE_DATA))
+    source_header = _header_only_csv(SOURCE_DATA)
     author_header = set(_header_only_csv(AUTHOR_METADATA))
-    assert SOURCE_DATA_REQUIRED_HEADERS <= source_header
+    panel_fields = _main_figure_minimum_source_data_fields(_strict_text(DISPLAY))
+    ordered_panel_fields = tuple(
+        dict.fromkeys(field for fields in panel_fields.values() for field in fields)
+    )
+    expected_source_header = list(dict.fromkeys((*SOURCE_DATA_BASE_HEADERS, *ordered_panel_fields)))
+
+    assert source_header == expected_source_header
+    assert set(ordered_panel_fields) <= set(source_header)
+    assert len(ordered_panel_fields) == EXPECTED_MINIMUM_SOURCE_DATA_FIELD_COUNT
+    assert set(SOURCE_DATA_CLOCK_HEADERS) <= set(panel_fields[(1, "b")])
+    assert len({source_header.index(field) for field in SOURCE_DATA_CLOCK_HEADERS}) == 4
+    assert "time_utc" in source_header
+    assert "time_utc" not in SOURCE_DATA_CLOCK_HEADERS
     assert AUTHOR_REQUIRED_HEADERS == author_header
 
 
@@ -249,6 +377,42 @@ def test_unsupported_result_significance_and_readiness_claims_are_absent() -> No
                 (path.name, claim_type, match.group(0)) for match in pattern.finditer(text)
             )
     assert findings == []
+
+
+@pytest.mark.parametrize(
+    ("claim_type", "unsupported_sentence"),
+    (
+        ("quantified_outcome", "The proposed method reduced mean delay by 12 seconds."),
+        (
+            "comparative_outcome",
+            "The candidate model yielded better outcomes across the study cities.",
+        ),
+        ("quantified_outcome", "The proposed method cut mean delay by 12 seconds."),
+        ("comparative_outcome", "The proposed model outperformed every comparator."),
+        ("comparative_outcome", "The proposed strategy was superior to baseline."),
+        (
+            "passive_quantified_comparison",
+            "Mean delay was 12 seconds lower under the proposed strategy.",
+        ),
+    ),
+)
+def test_unsupported_claim_patterns_reject_unbracketed_result_sentences(
+    claim_type: str,
+    unsupported_sentence: str,
+) -> None:
+    assert UNSUPPORTED_CLAIM_PATTERNS[claim_type].search(unsupported_sentence) is not None
+
+
+def test_panel_source_data_parser_rejects_duplicate_fields_within_one_panel() -> None:
+    text = _strict_text(DISPLAY)
+    duplicated = text.replace(
+        "`road_element_id`, `movement_id`, `event_category`",
+        "`road_element_id`, `movement_id`, `movement_id`, `event_category`",
+        1,
+    )
+    assert duplicated != text
+    with pytest.raises(AssertionError, match="repeats a Minimum Source Data field"):
+        _main_figure_minimum_source_data_fields(duplicated)
 
 
 def test_article_contains_methods_availability_ai_and_author_placeholders() -> None:

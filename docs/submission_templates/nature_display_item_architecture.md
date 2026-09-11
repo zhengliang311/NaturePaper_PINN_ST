@@ -134,11 +134,26 @@ scientific evidence. Each item must be cited in the main text.
 
 ## Source Data companion files
 
-- `nature_source_data_empty.csv` is header-only. Populate it only with real,
-  checked scientific observations or derived values.
+- `nature_source_data_empty.csv` is a header-only union schema. Its columns
+  comprise the common lineage fields and every unique field listed for the 25
+  Main Figure panels above. Populate it only with real, checked scientific
+  observations or derived values.
+- For the completed Source Data package, export the applicable columns by
+  Figure and panel. Retain the stable common lineage fields, but omit fields
+  that are structurally inapplicable to that panel instead of producing a
+  monolithic table of unexplained empty cells.
 - Preserve a stable row identifier for each reported value and include the
   scientific sampling unit, method, endpoint, uncertainty, and missingness
-  fields needed to reconstruct the panel.
+  fields needed to reconstruct the panel. Every blank value in an applicable
+  column must be accompanied by an explicit applicability state or a specific
+  missingness, unknown-outcome, exclusion, or failure reason.
+- Keep `source_event_time_utc`, `receipt_time_utc`, `available_time_utc`, and
+  `issue_time_utc` as four distinct clocks. The generic `time_utc` lineage
+  field does not replace any of them.
+- Computing devices, operating systems, random seeds, optimization repeats,
+  and repeated evaluations are not independent scientific samples. Link paired
+  computing-condition records with `pair_id` and do not use them to inflate a
+  scientific sample size.
 - Provide separate human-readable field definitions and units with the completed
   Source Data package.
 - Do not add illustrative rows, synthetic values, or copied plot coordinates to
