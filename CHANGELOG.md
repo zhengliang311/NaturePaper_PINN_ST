@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-09-11 — M-Core v0.2 lossless attempt-artifact codec
+
+- Added a closed, explicitly tagged serializer and decoder for completed
+  `SUCCESS` and `FAILED` urban-road traffic simulation attempt records. The
+  worker manifest binds every payload while remaining deliberately distinct
+  from receiver completion evidence.
+- Preserved exact binary64 contents in one contiguous C-order little-endian
+  blob, arbitrary standard-output and standard-error bytes, strict UTF-8
+  failure tracebacks, collection order and repeated-object aliases. Unknown
+  types, cyclic graphs, noncanonical JSON, gaps, overlaps, nonfinite values and
+  negative zero fail closed.
+- Closed Python's boolean--integer equality edge case for all configuration and
+  wire-level counts and lengths. Big-endian arrays are rejected explicitly;
+  future formal hosts must be qualified as little-endian or use a separately
+  validated successor codec.
+- The author suite passes 35 tests with one Windows directory-symlink
+  capability skip, and related upstream suites pass 72 tests. Independent
+  review reran the full suite, rejected 33 adversarial exact-type and
+  byte-order mutations and found P0/P1/P2 = 0.
+- Persistence remains a non-authoritative software fixture: it emits no final
+  marker and does not establish a durable, race-resistant receiver. No server
+  or road-traffic research simulation was run, and formal execution remains
+  held.
+
 ## 2026-09-11 — M-Core v0.2 result-blind logical dispatch
 
 - Built a deterministic host-neutral work plan for 26,757 retained urban-road
