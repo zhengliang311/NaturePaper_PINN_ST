@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-09-11 — M-Core v0.2 execution lifecycle and retry closure
+
+- Added the strict result-neutral attempt sequence from planning through
+  receiver completion. Every later event requires its complete predecessor
+  chain, and model `FAILED` is separated from launcher, bootstrap, transport
+  and receiver failures, which remain `UNRESOLVED`.
+- Ordered admission before the `PRE_RESULT` identity and made receiver
+  completion acyclic: validation receipt, post-result evidence, terminal
+  lifecycle event, complete record and then the final marker. Legacy recursive
+  completion-receipt semantics fail closed.
+- Closed automatic retry because the current reported-failure digest has no
+  fixed external trust anchor. A transient infrastructure classification may
+  be a structural candidate, but it grants no authority; nonempty retry chains
+  are rejected at construction and full validation.
+- The author focused suite passes 46 tests and its combined regression passes
+  118. Independent reviewers passed 29 constructed attacks and 36 additional
+  mutations, reran all 46 focused tests, and found P0/P1/P2 = 0.
+- This is an immutable-evidence software contract, not authenticated failure
+  provenance or a durable receiver. No server or road-traffic research
+  simulation was run, and formal execution remains held.
+
 ## 2026-09-11 — M-Core v0.2 lossless attempt-artifact codec
 
 - Added a closed, explicitly tagged serializer and decoder for completed
