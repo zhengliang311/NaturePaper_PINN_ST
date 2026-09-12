@@ -11,6 +11,8 @@
 - CPU1 completed all twelve cases. Static exit-demand differences motivate the
   separate eight-case matched-utilization, analytic-steady-state comparison
   in DEC-009; the original common-demand results remain unchanged.
+- Both CPU1 comparisons completed: 20/20 cases, 5,200 network steps. Recorded
+  the results, limitations and next numerical comparisons in the server-pilot note.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
