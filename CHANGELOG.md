@@ -8,6 +8,9 @@
 - Preserved two-segment state/queue continuity, raw arrays, process logs and
   failed cases; the pilot does not release the formal validation study.
 - Fixed the initial experiment selection and computational budget in DEC-008.
+- CPU1 completed all twelve cases. Static exit-demand differences motivate the
+  separate eight-case matched-utilization, analytic-steady-state comparison
+  in DEC-009; the original common-demand results remain unchanged.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 

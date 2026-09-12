@@ -53,6 +53,20 @@ def test_plan_has_twelve_cases_and_the_preselected_computational_budget() -> Non
     )
 
 
+def test_matched_utilization_plan_is_separate_and_has_eight_cases() -> None:
+    plan = subject.pilot_plan("source", "MATCHED_UTILIZATION_STEADY")
+    assert plan["base_state"] == "ANALYTIC_FREE_STEADY"
+    assert plan["budget"] == {"case_count": 8, "network_steps": 2400, "cell_updates": 160000}
+    assert plan["source_arrival_by_topology"] == {
+        "MATCHED_RETURN_OFF": 0.4,
+        "MATCHED_RETURN_ON": 0.2,
+    }
+    cases = plan["cases"]
+    assert len(cases) == len({item["case_id"] for item in cases}) == 8
+    assert {item["case"]["solver_grid_id"] for item in cases} == {"G1", "G2"}
+    assert all(item["case"]["comparison_id"] == "MATCHED_UTILIZATION_STEADY" for item in cases)
+
+
 def test_existing_output_directory_is_preserved(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     sentinel = tmp_path / "keep.txt"
     sentinel.write_text("existing result", encoding="utf-8")
@@ -135,7 +149,7 @@ def test_retained_arrays_and_metrics_preserve_each_supported_axis(tmp_path: Path
         for key in LINK_ORDER
     )
     result = SimpleNamespace(
-        inputs=SimpleNamespace(network=SimpleNamespace(links=links)),
+        inputs=SimpleNamespace(network=SimpleNamespace(links=links), source_arrival_rate=0.5),
         pre_event=_synthetic_segment(0.0),
         analysis=_synthetic_segment(2.0),
     )

@@ -1,8 +1,9 @@
 """Two-segment development experiments for the matched road-traffic network.
 
-The pilot compares return-flow OFF/ON under the existing free initial state,
-partial-FIFO structure, constant signal policy and primary-exit capacity loss.
-It returns raw trajectories for server-side numerical analysis.
+The pilot compares return-flow OFF/ON at common external demand and, separately,
+at matched movement utilization from analytic steady states. Both comparisons
+use the existing partial-FIFO structure, constant signal policy and primary-exit
+capacity loss. Raw trajectories are returned for server-side numerical analysis.
 """
 
 from __future__ import annotations
@@ -36,6 +37,7 @@ class PilotCase:
     operating_point_id: str = "U_ON_0_800_DEMAND"
     event_location_id: str = "PRIMARY_EXIT"
     recovery_id: str = "SHORT_LINEAR"
+    comparison_id: str = "COMMON_DEMAND_FREE"
 
     def __post_init__(self) -> None:
         if self.topology_id not in signal.TOPOLOGY_ORDER:
@@ -46,6 +48,13 @@ class PilotCase:
             raise ValueError("initial pilot capacity-loss epsilon must be 0.0 or 0.5")
         if self.event_location_id != "PRIMARY_EXIT" or self.recovery_id != "SHORT_LINEAR":
             raise ValueError("initial pilot uses PRIMARY_EXIT with SHORT_LINEAR recovery")
+        if self.comparison_id not in ("COMMON_DEMAND_FREE", "MATCHED_UTILIZATION_STEADY"):
+            raise ValueError("unknown pilot comparison_id")
+        if (
+            self.comparison_id == "MATCHED_UTILIZATION_STEADY"
+            and self.operating_point_id != "U_ON_0_800_DEMAND"
+        ):
+            raise ValueError("matched-utilization comparison is fixed at utilization 0.8")
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,13 +99,36 @@ def build_pilot_inputs(case: PilotCase) -> PilotInputs:
         raise TypeError("case must be a PilotCase")
     pair = matched.build_m_core_matched_union_pair_v02(solver_grid_id=case.solver_grid_id)
     arm = pair.arm_by_topology[case.topology_id]
-    operating = operating_points.construct_m_core_v02_operating_point_sensitivity(
-        case.operating_point_id
-    )
-    if not operating.strict_subcritical or operating.boundary_only:
-        raise ValueError("pilot requires a strictly subcritical operating point")
-    source_arrival = operating.source_arrival_rate
-    base = base_states.construct_m_core_v02_base_state("FREE", case.solver_grid_id)
+    if case.comparison_id == "COMMON_DEMAND_FREE":
+        operating = operating_points.construct_m_core_v02_operating_point_sensitivity(
+            case.operating_point_id
+        )
+        if not operating.strict_subcritical or operating.boundary_only:
+            raise ValueError("pilot requires a strictly subcritical operating point")
+        source_arrival = operating.source_arrival_rate
+        initial_densities = base_states.construct_m_core_v02_base_state(
+            "FREE", case.solver_grid_id
+        ).densities
+    else:
+        # This separate comparison prescribes different external demands to
+        # match the 0.4 trunk flow and 0.2 primary-exit flow across topologies.
+        return_on = case.topology_id == "MATCHED_RETURN_ON"
+        source_arrival = 0.2 if return_on else 0.4
+        steady_flow = {
+            "SOURCE": source_arrival,
+            "TRUNK": 0.4,
+            "FEEDBACK_RETURN": 0.2 if return_on else 0.0,
+            "MATCHED_BYPASS": 0.0 if return_on else 0.2,
+            "PRIMARY_EXIT": 0.2,
+        }
+        initial_densities = {
+            link.link_id: np.full(
+                link.n_cells,
+                steady_flow[link.link_id] / link.fd.free_flow_speed,
+                dtype=np.float64,
+            )
+            for link in arm.network.links
+        }
     restriction = partial_fifo.get_m_core_v02_partial_fifo_endpoint_restriction(
         partial_fifo.build_m_core_v02_partial_fifo_sensitivity_companion(),
         structure_id="PF0_CROSS_FIFO_NONE",
@@ -146,7 +178,7 @@ def build_pilot_inputs(case: PilotCase) -> PilotInputs:
     return PilotInputs(
         case=case,
         network=network,
-        initial_densities=base.densities,
+        initial_densities=initial_densities,
         lane_counts=arm.lane_count_by_link,
         pre_event_arrival_rates=np.full(
             (plans["PRE_EVENT"].step_count, 1, 1), source_arrival, dtype=np.float64

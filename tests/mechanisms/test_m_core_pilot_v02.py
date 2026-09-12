@@ -150,6 +150,56 @@ def test_critical_boundary_is_not_a_supported_pilot_operating_point() -> None:
         subject.build_pilot_inputs(subject.PilotCase(operating_point_id="U_ON_1_000_BOUNDARY"))
 
 
+def test_matched_utilization_inputs_are_analytic_free_steady_states() -> None:
+    for topology, arrival, return_flow, bypass_flow in (
+        ("MATCHED_RETURN_OFF", 0.4, 0.0, 0.2),
+        ("MATCHED_RETURN_ON", 0.2, 0.2, 0.0),
+    ):
+        inputs = subject.build_pilot_inputs(
+            subject.PilotCase(
+                topology_id=topology,
+                epsilon=0.5,
+                comparison_id="MATCHED_UTILIZATION_STEADY",
+            )
+        )
+        expected_flow = {
+            "SOURCE": arrival,
+            "TRUNK": 0.4,
+            "FEEDBACK_RETURN": return_flow,
+            "MATCHED_BYPASS": bypass_flow,
+            "PRIMARY_EXIT": 0.2,
+        }
+        assert inputs.source_arrival_rate == arrival
+        assert inputs.network.source_demands == {"SOURCE": arrival}
+        assert np.all(inputs.pre_event_arrival_rates == arrival)
+        assert np.all(inputs.analysis_arrival_rates == arrival)
+        # This evaluates one algebraic flux map before the event; no CTM step runs.
+        flows = inputs.network.compute_flows(inputs.initial_densities, time=0.0)
+        assert flows.source_inflows["SOURCE"] == pytest.approx(arrival)
+        assert flows.sink_outflows["PRIMARY_EXIT"] == pytest.approx(0.2)
+        for link in inputs.network.links:
+            density = inputs.initial_densities[link.link_id]
+            target_flow = expected_flow[link.link_id]
+            assert np.all(density < link.fd.critical_density)
+            np.testing.assert_allclose(density, target_flow / link.fd.free_flow_speed)
+            np.testing.assert_allclose(link.fd.flux(density), target_flow)
+            np.testing.assert_allclose(flows.link_fluxes[link.link_id], target_flow)
+            np.testing.assert_allclose(np.diff(flows.link_fluxes[link.link_id]), 0.0, atol=1e-15)
+
+
+def test_matched_utilization_rejects_unknown_comparison_and_other_operating_levels() -> None:
+    with pytest.raises(ValueError):
+        subject.PilotCase(comparison_id="UNKNOWN")
+    for operating_point_id in ("U_ON_0_600_DEMAND", "U_ON_0_900_DEMAND"):
+        with pytest.raises(ValueError):
+            subject.build_pilot_inputs(
+                subject.PilotCase(
+                    comparison_id="MATCHED_UTILIZATION_STEADY",
+                    operating_point_id=operating_point_id,
+                )
+            )
+
+
 def test_two_segments_preserve_terminal_density_and_nonzero_external_queue(
     monkeypatch: pytest.MonkeyPatch,
     matched_inputs: tuple[subject.PilotInputs, subject.PilotInputs],

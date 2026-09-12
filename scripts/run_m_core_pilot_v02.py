@@ -1,4 +1,4 @@
-"""Run the preselected twelve-case road-traffic development pilot on a server."""
+"""Run preselected road-traffic development comparisons on a compute server."""
 
 from __future__ import annotations
 
@@ -32,9 +32,12 @@ def write_json(path: Path, value: object) -> None:
         handle.write("\n")
 
 
-def pilot_plan(source_commit: str) -> dict:
+def pilot_plan(source_commit: str, comparison: str = "COMMON_DEMAND_FREE") -> dict:
+    if comparison not in ("COMMON_DEMAND_FREE", "MATCHED_UTILIZATION_STEADY"):
+        raise ValueError("unknown pilot comparison")
+    matched = comparison == "MATCHED_UTILIZATION_STEADY"
     cases = []
-    for grid in ("G0", "G1", "G2"):
+    for grid in ("G1", "G2") if matched else ("G0", "G1", "G2"):
         for topology in ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON"):
             for epsilon in (0.0, 0.5):
                 cases.append(
@@ -50,19 +53,30 @@ def pilot_plan(source_commit: str) -> dict:
                         },
                     }
                 )
+                if matched:
+                    cases[-1]["case"]["comparison_id"] = comparison
     return {
         "execution_scope": "DEVELOPMENT_PILOT",
         "source_commit": source_commit,
+        "comparison_id": comparison,
         "created_utc": datetime.now(UTC).isoformat(),
         "formal_experiment_count": 0,
-        "base_state": "FREE",
+        "base_state": "ANALYTIC_FREE_STEADY" if matched else "FREE",
+        "source_arrival_by_topology": {
+            "MATCHED_RETURN_OFF": 0.4 if matched else 0.2,
+            "MATCHED_RETURN_ON": 0.2,
+        },
         "restriction_structure": "PF0_CROSS_FIFO_NONE",
         "pre_event_interval": [0.0, 2.0],
         "analysis_interval": [2.0, 10.0],
         "primary_response": "H4 normalized density, upstream support, L2",
         "common_support_response": "H4 normalized density, all road cells, L2",
         "input_norm": "H4 physical movement capacity loss, L2",
-        "budget": {"case_count": 12, "network_steps": 2800, "cell_updates": 168000},
+        "budget": {
+            "case_count": 8 if matched else 12,
+            "network_steps": 2400 if matched else 2800,
+            "cell_updates": 160000 if matched else 168000,
+        },
         "cases": cases,
     }
 
@@ -137,6 +151,7 @@ def retain_result(result: object, directory: Path) -> dict:
     with (directory / "trajectories.npz").open("xb") as handle:
         np.savez_compressed(handle, **arrays)
     return {
+        "actual_source_arrival_rate": result.inputs.source_arrival_rate,
         "metrics": metrics,
         "budget": {
             "case_count": 1,
@@ -232,9 +247,11 @@ def launch_case(directory: Path) -> dict:
     return receipt
 
 
-def run_pilot(output_directory: Path, source_commit: str) -> int:
+def run_pilot(
+    output_directory: Path, source_commit: str, comparison: str = "COMMON_DEMAND_FREE"
+) -> int:
     output_directory.mkdir(parents=True, exist_ok=False)
-    plan = pilot_plan(source_commit)
+    plan = pilot_plan(source_commit, comparison)
     write_json(output_directory / "plan.json", plan)
     directories = []
     for item in plan["cases"]:
@@ -242,7 +259,7 @@ def run_pilot(output_directory: Path, source_commit: str) -> int:
         directory.mkdir()
         write_json(directory / "case.json", item["case"])
         directories.append(directory)
-    # Measure the first G0 case before placing the remaining work on two CPU workers.
+    # Measure the first case before placing the remaining work on two CPU workers.
     receipts = [launch_case(directories[0])]
     if receipts[0]["status"] == "SUCCESS" and receipts[0]["exit_code"] == 0:
         with ThreadPoolExecutor(max_workers=2) as pool:
@@ -268,6 +285,11 @@ def main() -> int:
     choice.add_argument("--output-directory", type=Path)
     choice.add_argument("--worker-directory", type=Path)
     parser.add_argument("--source-commit")
+    parser.add_argument(
+        "--comparison",
+        choices=("COMMON_DEMAND_FREE", "MATCHED_UTILIZATION_STEADY"),
+        default="COMMON_DEMAND_FREE",
+    )
     args = parser.parse_args()
     sys.path.insert(0, str(ROOT / "src"))
     os.environ.update(THREAD_ENVIRONMENT)
@@ -275,7 +297,7 @@ def main() -> int:
         return run_worker(args.worker_directory.resolve())
     if not args.source_commit:
         parser.error("--source-commit is required for the server pilot")
-    return run_pilot(args.output_directory.resolve(), args.source_commit)
+    return run_pilot(args.output_directory.resolve(), args.source_commit, args.comparison)
 
 
 if __name__ == "__main__":
