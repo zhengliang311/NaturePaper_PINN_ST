@@ -16,6 +16,9 @@
 - Added the pre-result 24-case G1--G3 capacity-dose comparison and a transparent
   point-queue capacity-balance reference. Its thresholds distinguish local
   density redistribution from necessary network accumulation.
+- Added a trajectory-only diagnostic that separates event-capacity limitation,
+  physical receiving limitation and congestion-reduced receiving supply for all
+  active movements, with paired cumulative sink outflows; it does not rerun CTM.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
