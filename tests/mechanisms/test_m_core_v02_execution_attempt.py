@@ -759,3 +759,42 @@ def test_multihop_retry_requires_complete_unambiguous_failed_parent_chain(
             level_2,
             retry_parent_chain=(level_1, root),
         )
+
+
+def test_failure_traceback_sink_receives_the_bytes_bound_by_the_record(
+    monkeypatch: pytest.MonkeyPatch,
+    execution_a: bound.BoundQueuedMatchedExecution,
+) -> None:
+    _inject_failure_with_cached_prefix(
+        monkeypatch,
+        failed_stage_id=subject.STAGE_ORDER[0],
+        stage_values={},
+        exception=FloatingPointError("worker trace capture"),
+    )
+    captured: list[bytes] = []
+    record = subject.run_m_core_v02_execution_attempt(
+        execution_a, failure_traceback_sink=captured.append
+    )
+    assert record.status is subject.ExecutionAttemptStatus.FAILED
+    assert len(captured) == 1
+    assert b"FloatingPointError: worker trace capture" in captured[0]
+    assert hashlib.sha256(captured[0]).hexdigest() == record.failure_evidence.traceback_sha256
+
+
+def test_failure_traceback_sink_error_is_an_output_error(
+    monkeypatch: pytest.MonkeyPatch,
+    execution_a: bound.BoundQueuedMatchedExecution,
+) -> None:
+    _inject_failure_with_cached_prefix(
+        monkeypatch,
+        failed_stage_id=subject.STAGE_ORDER[0],
+        stage_values={},
+        exception=FloatingPointError("model failure before output failure"),
+    )
+
+    def disk_full(raw: bytes) -> None:
+        assert b"model failure before output failure" in raw
+        raise OSError("traceback disk full")
+
+    with pytest.raises(OSError, match="traceback disk full"):
+        subject.run_m_core_v02_execution_attempt(execution_a, failure_traceback_sink=disk_full)

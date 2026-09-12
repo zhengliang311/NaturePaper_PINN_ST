@@ -1,0 +1,27 @@
+{
+  "status": "ATTEMPT_RECEIVER_SOFTWARE_FIXTURE",
+  "scientific_scope": "urban_road_traffic_network_signal_control",
+  "formal_execution_authorized": false,
+  "operator_model": "cooperating_operator_in_a_controlled_directory",
+  "input": "existing_worker_artifact_bytes_and_MODEL_RECORD_READY_lifecycle",
+  "attempt_directory": "receiver_root/attempt_identity_sha256",
+  "existing_attempt_policy": "reject_without_overwrite",
+  "interrupted_write_policy": "retain_partial_directory_without_completion",
+  "completion_marker": "receiver.complete.json",
+  "publication": "write_and_fsync_files_then_read_back_then_atomic_marker_rename",
+  "completion_read": "require_marker_reconstruct_artifact_and_compare_existing_lifecycle_bindings",
+  "failure_mapping": {
+    "CONFIGURATION_FAILURE": "CONFIGURATION",
+    "VALIDATION_FAILURE": "VALIDATION",
+    "NUMERICAL_FAILURE": "NUMERICAL",
+    "RESOURCE_FAILURE": "INTERNAL",
+    "INTERNAL_FAILURE": "INTERNAL"
+  },
+  "original_failure_class_preserved": true,
+  "numerical_failure_quarantine": "QUARANTINED",
+  "automatic_retry": false,
+  "limitations": [
+    "software_fixture_only",
+    "power_loss_durability_not_qualified"
+  ]
+}

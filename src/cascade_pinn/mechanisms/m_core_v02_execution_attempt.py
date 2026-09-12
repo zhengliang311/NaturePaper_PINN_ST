@@ -989,6 +989,7 @@ def _build_failure_evidence(
     completed_stage_ids: tuple[str, ...],
     stage_artifacts: Mapping[str, str],
     exc: Exception,
+    traceback_utf8: bytes,
 ) -> ExecutionAttemptFailureEvidence:
     failure_class = _classify_failure(exc)
     exception_type_id = _safe_text(
@@ -1009,8 +1010,7 @@ def _build_failure_evidence(
             }
         )
     )
-    traceback_text = _safe_text(traceback.format_exc(), fallback="<traceback unavailable>")
-    traceback_sha = _sha256(traceback_text.encode("utf-8"))
+    traceback_sha = _sha256(traceback_utf8)
     frozen_artifacts = _freeze_digest_mapping(
         stage_artifacts,
         expected_items=tuple(stage_artifacts.items()),
@@ -1654,6 +1654,7 @@ def run_m_core_v02_execution_attempt(
     *,
     retry_of: BoundExecutionAttemptRecord | None = None,
     retry_ancestor_chain: tuple[BoundExecutionAttemptRecord, ...] = (),
+    failure_traceback_sink: Callable[[bytes], None] | None = None,
 ) -> BoundExecutionAttemptRecord:
     """Run one failure-preserving two-segment software-fixture attempt.
 
@@ -1661,6 +1662,11 @@ def run_m_core_v02_execution_attempt(
     an immutable ``FAILED`` record.  Contract/identity bootstrapping errors are
     fail-closed because no trusted attempt identity exists from which to build
     evidence.  ``BaseException`` subclasses are deliberately not intercepted.
+
+    On model failure, ``failure_traceback_sink`` receives the exact UTF-8 bytes
+    bound by the failed record, so a worker can persist them through the artifact
+    codec. Sink errors propagate as output-handling failures. The sink is not
+    called on success.
     """
 
     contract = load_m_core_v02_execution_attempt_contract()
@@ -1818,12 +1824,16 @@ def run_m_core_v02_execution_attempt(
     except Exception as exc:
         completed_tuple = tuple(completed)
         frozen_stage_artifacts = MappingProxyType(dict(stage_artifacts))
+        traceback_utf8 = _safe_text(
+            traceback.format_exc(), fallback="<traceback unavailable>"
+        ).encode("utf-8")
         failure = _build_failure_evidence(
             execution=trusted_execution,
             failed_stage_id=current_stage,
             completed_stage_ids=completed_tuple,
             stage_artifacts=frozen_stage_artifacts,
             exc=exc,
+            traceback_utf8=traceback_utf8,
         )
         artifact_sha = _record_artifact_sha256(
             contract=contract,
@@ -1868,6 +1878,8 @@ def run_m_core_v02_execution_attempt(
             execution_scope=SOFTWARE_VERIFICATION_FIXTURE,
             execution_authorized=False,
         )
+        if failure_traceback_sink is not None:
+            failure_traceback_sink(traceback_utf8)
         return record
 
     completed_tuple = tuple(completed)

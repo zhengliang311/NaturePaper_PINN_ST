@@ -29,7 +29,7 @@ M_CORE_V02_EXECUTION_LIFECYCLE_CONFIG_PATH = (
     _REPOSITORY_ROOT / "configs" / "mechanisms" / "m_core_v02_execution_lifecycle.json"
 )
 M_CORE_V02_EXECUTION_LIFECYCLE_CONFIG_SHA256 = (
-    "8d1f562d43c723a032b0122c4a4d7b4454b3303ba1bdb7c61aff3207551ccd6c"
+    "216a596896f6dc0b55c79469da2ea5ebac492f4aa503ee045fd8e11f3f505069"
 )
 M_CORE_V02_EXECUTION_LIFECYCLE_STATUS = (
     "RESULT_NEUTRAL_EXECUTION_LIFECYCLE_CONTRACT_FORMAL_EXECUTION_HELD"
@@ -146,7 +146,7 @@ _UPSTREAM_BINDINGS = (
     ),
     (
         "src/cascade_pinn/mechanisms/m_core_v02_execution_attempt.py",
-        "f0a6383887a8de7c6b406613d24379ed4033cc2a6aad15c9bb4a00a6739daae8",
+        "fed15ba36fd99f4804b20317726bdc532e12bba14e666317e130acbdd20e9e2a",
     ),
     (
         "docs/reproducibility/compute_environment_identity_admission_v0.3.md",
@@ -384,7 +384,7 @@ def _thaw_json(value: object) -> object:
 
 
 def _runtime_config_digest_identity() -> None:
-    literal = "8d1f562d43c723a032b0122c4a4d7b4454b3303ba1bdb7c61aff3207551ccd6c"
+    literal = "216a596896f6dc0b55c79469da2ea5ebac492f4aa503ee045fd8e11f3f505069"
     if (
         type(M_CORE_V02_EXECUTION_LIFECYCLE_CONFIG_SHA256) is not str
         or M_CORE_V02_EXECUTION_LIFECYCLE_CONFIG_SHA256 != literal

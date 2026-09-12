@@ -48,7 +48,7 @@ M_CORE_V02_ATTEMPT_ARTIFACT_CONFIG_PATH = (
     _REPOSITORY_ROOT / "configs" / "mechanisms" / "m_core_v02_attempt_artifact.json"
 )
 M_CORE_V02_ATTEMPT_ARTIFACT_CONFIG_SHA256 = (
-    "0bc345f3ab250552ed8a1c6f6ca327cea0a50e28898461d4579178b23bb28419"
+    "09fc0f11c5d4c71ff6c8ec2e3fd35a7f3879918fbd52c1c3da858a7451d0f1fe"
 )
 M_CORE_V02_ATTEMPT_ARTIFACT_STATUS = (
     "LOSSLESS_ATTEMPT_ARTIFACT_CODEC_SOFTWARE_FIXTURE_FORMAL_EXECUTION_HELD"
@@ -115,7 +115,7 @@ _UPSTREAM_BINDINGS = (
     ),
     (
         "src/cascade_pinn/mechanisms/m_core_v02_execution_attempt.py",
-        "f0a6383887a8de7c6b406613d24379ed4033cc2a6aad15c9bb4a00a6739daae8",
+        "fed15ba36fd99f4804b20317726bdc532e12bba14e666317e130acbdd20e9e2a",
     ),
 )
 

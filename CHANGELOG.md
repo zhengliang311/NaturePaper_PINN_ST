@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-09-12 — Attempt persistence and worker failure output
+
+- Added a compact receiver that preserves successful and failed worker files,
+  rejects existing attempt directories and publishes completion after readback.
+- Exposed the exact failure traceback through `failure_traceback_sink`; workers
+  can now encode failed records without intercepting private functions. Updated
+  the existing source bindings; numerical algorithms and record schemas are unchanged.
+- Added `scripts/inspect_m_core_attempt_artifact_v02.py` for server-side validation
+  with a small JSON response. Arrays and complete logs remain on the server.
+- Focused validation passes 14 receiver, 2 traceback, 46 lifecycle and 4 inspector
+  tests. CPU1's existing Python/NumPy/SciPy environment was checked read-only.
+- Recorded the next small-batch development step in DEC-007. Formal research
+  execution remains pending an explicit worker and scientific execution scope.
+
 ## 2026-09-11 — M-Core v0.2 execution lifecycle and retry closure
 
 - Added the strict result-neutral attempt sequence from planning through

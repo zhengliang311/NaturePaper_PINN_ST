@@ -50,8 +50,12 @@ def execution() -> bound.BoundQueuedMatchedExecution:
 def successful_record(
     execution: bound.BoundQueuedMatchedExecution,
 ) -> attempt.BoundExecutionAttemptRecord:
-    record = attempt.run_m_core_v02_execution_attempt(execution)
+    failure_tracebacks: list[bytes] = []
+    record = attempt.run_m_core_v02_execution_attempt(
+        execution, failure_traceback_sink=failure_tracebacks.append
+    )
     assert record.status is attempt.ExecutionAttemptStatus.SUCCESS
+    assert failure_tracebacks == []
     return record
 
 
@@ -96,7 +100,6 @@ def failed_record_and_traceback(
     stage_values = _successful_stage_values(execution, successful_record)
     failed_stage = attempt.STAGE_ORDER[3]
     original_execute = attempt._execute_stage
-    original_build_failure = attempt._build_failure_evidence
     captured: dict[str, bytes] = {}
 
     def injected(stage_id: str, operation: object) -> object:
@@ -105,21 +108,14 @@ def failed_record_and_traceback(
             raise FloatingPointError("codec deterministic failure")
         return stage_values[stage_id]
 
-    def capture_failure(**kwargs: object) -> attempt.ExecutionAttemptFailureEvidence:
-        traceback_text = attempt._safe_text(
-            attempt.traceback.format_exc(),
-            fallback="<traceback unavailable>",
-        )
-        captured["traceback"] = traceback_text.encode("utf-8")
-        return original_build_failure(**kwargs)  # type: ignore[arg-type]
-
     attempt._execute_stage = injected
-    attempt._build_failure_evidence = capture_failure
     try:
-        record = attempt.run_m_core_v02_execution_attempt(execution)
+        record = attempt.run_m_core_v02_execution_attempt(
+            execution,
+            failure_traceback_sink=lambda raw: captured.__setitem__("traceback", raw),
+        )
     finally:
         attempt._execute_stage = original_execute
-        attempt._build_failure_evidence = original_build_failure
     assert record.status is attempt.ExecutionAttemptStatus.FAILED
     assert record.completed_stage_ids == attempt.STAGE_ORDER[:3]
     assert record.failure_evidence is not None
