@@ -106,6 +106,7 @@ def summarize_pair(case: dict, arrays: dict, reference_arrays: dict) -> dict:
     times = arrays["analysis_times"]
     if not np.array_equal(times, reference_arrays["analysis_times"]):
         raise ValueError("paired trajectories have different time grids")
+    dt = np.diff(times)
     densities = {
         key: arrays["analysis_density"][:-1, index, :] for index, key in enumerate(LINK_ORDER)
     }
@@ -157,8 +158,16 @@ def summarize_pair(case: dict, arrays: dict, reference_arrays: dict) -> dict:
             nominal_receiving_capacity=float(links[key].fd.capacity),
             tolerance=tolerance,
         )
+        inlet = arrays[f"analysis_flux_{key}"][:, 0]
+        reference_inlet = reference_arrays[f"analysis_flux_{key}"][:, 0]
+        inlet_difference = np.cumsum((inlet - reference_inlet) * dt)
+        results[key].update(
+            cumulative_inlet_flow=float(np.dot(inlet, dt)),
+            reference_cumulative_inlet_flow=float(np.dot(reference_inlet, dt)),
+            paired_cumulative_inlet_difference=float(inlet_difference[-1]),
+            maximum_absolute_cumulative_inlet_difference=float(np.max(np.abs(inlet_difference))),
+        )
 
-    dt = np.diff(times)
     outflows = {}
     for index, key in enumerate(SINK_ORDER):
         perturbed = arrays["analysis_sink_discharge"][:, index]

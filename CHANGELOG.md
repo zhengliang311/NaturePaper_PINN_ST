@@ -18,7 +18,8 @@
   density redistribution from necessary network accumulation.
 - Added a trajectory-only diagnostic that separates event-capacity limitation,
   physical receiving limitation and congestion-reduced receiving supply for all
-  active movements, with paired cumulative sink outflows; it does not rerun CTM.
+  active movements, with paired cumulative movement inflows and sink outflows;
+  it does not rerun CTM.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
