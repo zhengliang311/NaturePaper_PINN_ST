@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-12 — Server development pilot
+
+- Saved the user's project working instructions in AGENTS.md.
+- Added a twelve-case matched-road-network development driver, server subprocess
+  launcher and paired density-response summary using the existing numerical core.
+- Preserved two-segment state/queue continuity, raw arrays, process logs and
+  failed cases; the pilot does not release the formal validation study.
+- Fixed the initial experiment selection and computational budget in DEC-008.
+
 ## 2026-09-12 — Attempt persistence and worker failure output
 
 - Added a compact receiver that preserves successful and failed worker files,
