@@ -23,6 +23,11 @@
 - Fixed a 16-case U80 long-recovery development comparison before execution to
   test the first cross-junction receiving restriction without changing demand;
   its point-queue reference now supports both existing linear recovery durations.
+- CPU1 completed all 16 long-recovery development cases. G2 and G3 consistently
+  identified upstream receiving restriction for return-off loss 0.8 and
+  return-on losses 0.5/0.8, while the lower-dose controls remained negative.
+  Raw trajectories remain on CPU1; only compact run and constraint summaries
+  were retained locally.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
