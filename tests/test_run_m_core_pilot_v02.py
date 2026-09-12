@@ -8,6 +8,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from cascade_pinn.mechanisms.m_core_pilot_v02 import PilotCase
 from cascade_pinn.mechanisms.m_core_v02_output_coordinates import LINK_ORDER
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "run_m_core_pilot_v02.py"
@@ -84,6 +85,42 @@ def test_dose_plan_has_twenty_four_cases_and_precomputed_budget() -> None:
         for grid in ("G1", "G2", "G3")
         for topology in ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON")
         for epsilon in (0.0, 0.18, 0.25, 0.5)
+    }
+
+
+def test_long_recovery_plan_has_sixteen_unique_supported_cases_and_exact_budget() -> None:
+    plan = subject.pilot_plan("source", "MATCHED_UTILIZATION_LONG_RECOVERY")
+    cases = [PilotCase(**item["case"]) for item in plan["cases"]]
+    assert len(cases) == len({item["case_id"] for item in plan["cases"]}) == 16
+    assert {(case.solver_grid_id, case.topology_id, case.epsilon) for case in cases} == {
+        (grid, topology, epsilon)
+        for grid in ("G2", "G3")
+        for topology in ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON")
+        for epsilon in (0.0, 0.25, 0.5, 0.8)
+    }
+    assert all(case.comparison_id == "MATCHED_UTILIZATION_LONG_RECOVERY" for case in cases)
+    assert all(case.recovery_id == "LONG_LINEAR" for case in cases)
+    steps = updates = 0
+    for case in cases:
+        refinement = 2 ** int(case.solver_grid_id[1:])
+        case_steps = 100 * refinement
+        steps += case_steps
+        updates += case_steps * 5 * 4 * refinement
+    assert (
+        plan["budget"]
+        == {
+            "case_count": 16,
+            "network_steps": steps,
+            "cell_updates": updates,
+        }
+        == {"case_count": 16, "network_steps": 9600, "cell_updates": 1280000}
+    )
+    assert plan["pre_event_interval"] == [0.0, 2.0]
+    assert plan["analysis_interval"] == [2.0, 10.0]
+    assert plan["base_state"] == "ANALYTIC_FREE_STEADY"
+    assert plan["source_arrival_by_topology"] == {
+        "MATCHED_RETURN_OFF": 0.4,
+        "MATCHED_RETURN_ON": 0.2,
     }
 
 

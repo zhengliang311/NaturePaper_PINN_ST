@@ -37,12 +37,19 @@ def pilot_plan(source_commit: str, comparison: str = "COMMON_DEMAND_FREE") -> di
         "COMMON_DEMAND_FREE",
         "MATCHED_UTILIZATION_STEADY",
         "MATCHED_UTILIZATION_DOSE",
+        "MATCHED_UTILIZATION_LONG_RECOVERY",
     ):
         raise ValueError("unknown pilot comparison")
     matched = comparison != "COMMON_DEMAND_FREE"
     dose_study = comparison == "MATCHED_UTILIZATION_DOSE"
-    grids = ("G1", "G2", "G3") if dose_study else (("G1", "G2") if matched else ("G0", "G1", "G2"))
-    doses = (0.0, 0.18, 0.25, 0.5) if dose_study else (0.0, 0.5)
+    long_recovery = comparison == "MATCHED_UTILIZATION_LONG_RECOVERY"
+    if long_recovery:
+        grids, doses = ("G2", "G3"), (0.0, 0.25, 0.5, 0.8)
+    else:
+        grids = (
+            ("G1", "G2", "G3") if dose_study else (("G1", "G2") if matched else ("G0", "G1", "G2"))
+        )
+        doses = (0.0, 0.18, 0.25, 0.5) if dose_study else (0.0, 0.5)
     cases = []
     for grid in grids:
         for topology in ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON"):
@@ -56,7 +63,7 @@ def pilot_plan(source_commit: str, comparison: str = "COMMON_DEMAND_FREE") -> di
                             "epsilon": epsilon,
                             "operating_point_id": "U_ON_0_800_DEMAND",
                             "event_location_id": "PRIMARY_EXIT",
-                            "recovery_id": "SHORT_LINEAR",
+                            "recovery_id": "LONG_LINEAR" if long_recovery else "SHORT_LINEAR",
                         },
                     }
                 )
@@ -80,9 +87,13 @@ def pilot_plan(source_commit: str, comparison: str = "COMMON_DEMAND_FREE") -> di
         "common_support_response": "H4 normalized density, all road cells, L2",
         "input_norm": "H4 physical movement capacity loss, L2",
         "budget": {
-            "case_count": 24 if dose_study else (8 if matched else 12),
-            "network_steps": 11200 if dose_study else (2400 if matched else 2800),
-            "cell_updates": 1344000 if dose_study else (160000 if matched else 168000),
+            "case_count": len(cases),
+            "network_steps": sum(
+                100 * 2 ** int(item["case"]["solver_grid_id"][1:]) for item in cases
+            ),
+            "cell_updates": sum(
+                2000 * 4 ** int(item["case"]["solver_grid_id"][1:]) for item in cases
+            ),
         },
         "cases": cases,
     }
@@ -298,6 +309,7 @@ def main() -> int:
             "COMMON_DEMAND_FREE",
             "MATCHED_UTILIZATION_STEADY",
             "MATCHED_UTILIZATION_DOSE",
+            "MATCHED_UTILIZATION_LONG_RECOVERY",
         ),
         default="COMMON_DEMAND_FREE",
     )

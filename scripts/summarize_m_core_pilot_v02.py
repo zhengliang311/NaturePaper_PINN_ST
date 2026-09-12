@@ -103,11 +103,12 @@ def _traffic_metrics(arrays: dict[str, Any]) -> dict[str, float]:
 
 
 def _capacity_balance_reference(case: dict[str, Any]) -> dict[str, float | str]:
-    """Continuous point-queue reference for the selected SHORT_LINEAR exit loss."""
+    """Continuous point-queue reference through clearance for a linear exit recovery."""
 
     if case.get("comparison_id") not in (
         "MATCHED_UTILIZATION_STEADY",
         "MATCHED_UTILIZATION_DOSE",
+        "MATCHED_UTILIZATION_LONG_RECOVERY",
     ):
         return {"status": "NOT_APPLICABLE"}
     topology = case["topology_id"]
@@ -117,6 +118,7 @@ def _capacity_balance_reference(case: dict[str, Any]) -> dict[str, float | str]:
         threshold, margin = 0.4, 0.1
     else:
         raise ValueError("unknown topology in capacity-balance reference")
+    recovery_duration = {"SHORT_LINEAR": 1.0, "LONG_LINEAR": 4.0}[case["recovery_id"]]
     epsilon = float(case["epsilon"])
     capacity_loss_rate = 0.25 * epsilon
     plateau_deficit_rate = capacity_loss_rate - margin
@@ -130,24 +132,38 @@ def _capacity_balance_reference(case: dict[str, Any]) -> dict[str, float | str]:
             "clear_time": 2.0,
         }
     queue_at_four = 2.0 * plateau_deficit_rate
-    recovery_peak_offset = plateau_deficit_rate / capacity_loss_rate
-    queue_peak = queue_at_four + plateau_deficit_rate**2 / (2.0 * capacity_loss_rate)
-    queue_at_five = 2.5 * capacity_loss_rate - 3.0 * margin
+    recovery_peak_offset = recovery_duration * plateau_deficit_rate / capacity_loss_rate
+    queue_peak = queue_at_four + recovery_duration * plateau_deficit_rate**2 / (
+        2.0 * capacity_loss_rate
+    )
+    queue_at_recovery_end = (2.0 + 0.5 * recovery_duration) * capacity_loss_rate - (
+        2.0 + recovery_duration
+    ) * margin
     plateau_area = 2.0 * plateau_deficit_rate
-    if queue_at_five >= 0.0:
-        recovery_area = 2.5 * plateau_deficit_rate - capacity_loss_rate / 6.0
-        post_recovery_area = queue_at_five**2 / (2.0 * margin)
+    if queue_at_recovery_end >= 0.0:
+        recovery_area = (
+            recovery_duration * (2.0 + 0.5 * recovery_duration) * plateau_deficit_rate
+            - capacity_loss_rate * recovery_duration**2 / 6.0
+        )
+        post_recovery_area = queue_at_recovery_end**2 / (2.0 * margin)
         queue_area = plateau_area + recovery_area + post_recovery_area
-        clear_time = 5.0 + queue_at_five / margin
+        clear_time = 4.0 + recovery_duration + queue_at_recovery_end / margin
     else:
         clear_offset = (
-            plateau_deficit_rate
-            + math.sqrt(plateau_deficit_rate**2 + 2.0 * capacity_loss_rate * queue_at_four)
-        ) / capacity_loss_rate
+            (
+                plateau_deficit_rate
+                + math.sqrt(
+                    plateau_deficit_rate**2
+                    + 2.0 * capacity_loss_rate * queue_at_four / recovery_duration
+                )
+            )
+            * recovery_duration
+            / capacity_loss_rate
+        )
         recovery_area = (
             queue_at_four * clear_offset
             + 0.5 * plateau_deficit_rate * clear_offset**2
-            - capacity_loss_rate * clear_offset**3 / 6.0
+            - capacity_loss_rate * clear_offset**3 / (6.0 * recovery_duration)
         )
         queue_area = plateau_area + recovery_area
         clear_time = 4.0 + clear_offset
@@ -378,6 +394,7 @@ def summarize(root: Path) -> dict[str, Any]:
             "Time spent is not total delay; observations end at model time 10.",
             "Grid differences are descriptive; no convergence threshold is inferred from outcomes.",
             "Capacity-balance references are analytic point queues, not fitted CTM predictions.",
+            "Analytic queue areas extend to clearance, which may occur after observation time 10.",
         ],
     }
 

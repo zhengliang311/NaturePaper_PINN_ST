@@ -23,7 +23,7 @@ def _assert_activation(value: dict, first: float | None, duration: float, count:
     assert value["interval_count"] == count
 
 
-def _steady_arrays(topology: str, times: np.ndarray) -> dict[str, np.ndarray]:
+def _steady_arrays(topology: str, times: np.ndarray, *, cells: int = 8) -> dict[str, np.ndarray]:
     return_on = topology == "MATCHED_RETURN_ON"
     flows = {
         "SOURCE": 0.2 if return_on else 0.4,
@@ -32,7 +32,7 @@ def _steady_arrays(topology: str, times: np.ndarray) -> dict[str, np.ndarray]:
         "MATCHED_BYPASS": 0.0 if return_on else 0.2,
         "PRIMARY_EXIT": 0.2,
     }
-    cells, intervals = 8, len(times) - 1
+    intervals = len(times) - 1
     density = np.empty((len(times), len(subject.LINK_ORDER), cells), dtype=np.float64)
     arrays = {"analysis_times": times, "analysis_density": density}
     for index, link in enumerate(subject.LINK_ORDER):
@@ -173,3 +173,27 @@ def test_inconsistent_retained_flow_is_not_reported_as_a_valid_constraint() -> N
             nominal_receiving_capacity=0.5,
             tolerance=1e-10,
         )
+
+
+def test_long_recovery_constraints_use_remaining_loss_after_short_recovery_has_ended() -> None:
+    topology = "MATCHED_RETURN_ON"
+    times = np.array([5.975, 6.0, 6.025])
+    reference = _steady_arrays(topology, times, cells=16)
+    arrays = _steady_arrays(topology, times, cells=16)
+    primary_inlet = np.array([0.18671875, 0.1875])
+    arrays["analysis_flux_PRIMARY_EXIT"][:, 0] = primary_inlet
+    case = {
+        **_case(topology, 0.5),
+        "comparison_id": "MATCHED_UTILIZATION_LONG_RECOVERY",
+        "solver_grid_id": "G2",
+        "recovery_id": "LONG_LINEAR",
+    }
+    result = subject.summarize_pair(case, arrays, reference)
+    assert set(result["constraints"]) == {"PRIMARY_EXIT", "FEEDBACK_RETURN", "TRUNK"}
+    primary = result["constraints"]["PRIMARY_EXIT"]
+    _assert_activation(primary["event_capacity_only"], 5.975, 0.05, 2)
+    _assert_activation(primary["physical_receiving_only"], None, 0.0, 0)
+    assert primary["rate_ranges"]["event_capacity"] == pytest.approx([0.18671875, 0.1875])
+    assert primary["cumulative_inlet_flow"] == pytest.approx(0.00935546875)
+    assert primary["reference_cumulative_inlet_flow"] == pytest.approx(0.01)
+    assert primary["paired_cumulative_inlet_difference"] == pytest.approx(-0.00064453125)

@@ -20,6 +20,9 @@
   physical receiving limitation and congestion-reduced receiving supply for all
   active movements, with paired cumulative movement inflows and sink outflows;
   it does not rerun CTM.
+- Fixed a 16-case U80 long-recovery development comparison before execution to
+  test the first cross-junction receiving restriction without changing demand;
+  its point-queue reference now supports both existing linear recovery durations.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 

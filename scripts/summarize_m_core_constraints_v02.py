@@ -99,7 +99,14 @@ def _pair(grid: str):
 def summarize_pair(case: dict, arrays: dict, reference_arrays: dict) -> dict:
     """Reconstruct junction inputs and compare cumulative sink outflows with epsilon=0."""
     parameters = PilotCase(**case)
-    if parameters.comparison_id != "MATCHED_UTILIZATION_DOSE" or parameters.epsilon <= 0.0:
+    if (
+        parameters.comparison_id
+        not in (
+            "MATCHED_UTILIZATION_DOSE",
+            "MATCHED_UTILIZATION_LONG_RECOVERY",
+        )
+        or parameters.epsilon <= 0.0
+    ):
         raise ValueError("constraint diagnosis requires a positive matched-utilization dose")
     arm = _pair(parameters.solver_grid_id).arm_by_topology[parameters.topology_id]
     links = {link.link_id: link for link in arm.network.links}
@@ -223,8 +230,13 @@ def _read_case(run_directory: Path, item: dict) -> dict:
 
 def summarize_run(run_directory: Path) -> dict:
     plan = json.loads((run_directory / "plan.json").read_text(encoding="utf-8"))
-    if plan["comparison_id"] != "MATCHED_UTILIZATION_DOSE":
-        raise ValueError("this diagnosis supports MATCHED_UTILIZATION_DOSE")
+    if plan["comparison_id"] not in (
+        "MATCHED_UTILIZATION_DOSE",
+        "MATCHED_UTILIZATION_LONG_RECOVERY",
+    ):
+        raise ValueError(
+            "this diagnosis requires a matched-utilization dose or recovery comparison"
+        )
 
     def pair_key(case: dict) -> str:
         return json.dumps(

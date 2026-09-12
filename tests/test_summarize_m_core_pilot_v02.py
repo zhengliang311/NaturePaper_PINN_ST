@@ -19,6 +19,7 @@ def _write_pilot(
     grids: tuple[str, ...] = GRIDS[:3],
     doses: tuple[float, ...] = (0.0, 0.5),
     comparison_id: str | None = None,
+    recovery_id: str = "SHORT_LINEAR",
 ) -> list[dict]:
     cases = []
     for topology_index, topology in enumerate(TOPOLOGIES):
@@ -30,7 +31,7 @@ def _write_pilot(
                     "epsilon": epsilon,
                     "operating_point_id": "U_ON_0_800_DEMAND",
                     "event_location_id": "PRIMARY_EXIT",
-                    "recovery_id": "SHORT_LINEAR",
+                    "recovery_id": recovery_id,
                 }
                 if comparison_id is not None:
                     case["comparison_id"] = comparison_id
@@ -117,6 +118,78 @@ def test_capacity_balance_reference_has_the_preselected_topology_thresholds() ->
     assert off_half["queue_time_integral"] == pytest.approx(0.09244791666666666)
     assert on_half["positive_capacity_deficit_mass"] == pytest.approx(0.1725)
     assert on_half["queue_time_integral"] == pytest.approx(0.5807291666666667)
+
+
+@pytest.mark.parametrize(
+    ("topology", "epsilon", "peak", "deficit_end", "clear_time"),
+    [
+        ("MATCHED_RETURN_OFF", 0.0, 0.0, None, 2.0),
+        ("MATCHED_RETURN_ON", 0.0, 0.0, None, 2.0),
+        ("MATCHED_RETURN_OFF", 0.25, 0.0, None, 2.0),
+        ("MATCHED_RETURN_ON", 0.25, 0.03, 4.8, 6.759591794226542),
+        ("MATCHED_RETURN_OFF", 0.5, 0.06, 4.8, 6.759591794226542),
+        ("MATCHED_RETURN_ON", 0.5, 0.24, 6.4, 12.0),
+        ("MATCHED_RETURN_OFF", 0.8, 0.30, 6.0, 10.0),
+        ("MATCHED_RETURN_ON", 0.8, 0.525, 7.0, 18.0),
+    ],
+)
+def test_long_recovery_reference_distinguishes_deficit_end_from_queue_clearance(
+    topology: str, epsilon: float, peak: float, deficit_end: float | None, clear_time: float
+) -> None:
+    from scripts.summarize_m_core_pilot_v02 import _capacity_balance_reference
+
+    result = _capacity_balance_reference(
+        {
+            "comparison_id": "MATCHED_UTILIZATION_LONG_RECOVERY",
+            "topology_id": topology,
+            "epsilon": epsilon,
+            "event_location_id": "PRIMARY_EXIT",
+            "recovery_id": "LONG_LINEAR",
+        }
+    )
+    assert result["queue_peak"] == pytest.approx(peak)
+    assert result["positive_capacity_deficit_mass"] == pytest.approx(peak)
+    assert result["clear_time"] == pytest.approx(clear_time)
+    if deficit_end is None:
+        assert result["status"] == "NO_AGGREGATE_CAPACITY_DEFICIT"
+        assert result["queue_time_integral"] == 0.0
+        assert "positive_deficit_end_time" not in result
+    else:
+        assert result["status"] == "POSITIVE_AGGREGATE_CAPACITY_DEFICIT"
+        assert result["positive_deficit_end_time"] == pytest.approx(deficit_end)
+        assert deficit_end < 8.0 and deficit_end < clear_time
+    if topology == "MATCHED_RETURN_ON" and epsilon == 0.8:
+        # The analytic area includes clearance at t=18, not just retained t<=10.
+        assert result["queue_time_integral"] == pytest.approx(14.0 / 3.0)
+
+
+def test_long_recovery_summary_pairs_all_doses_and_uses_its_own_capacity_norm(
+    tmp_path: Path,
+) -> None:
+    _write_pilot(
+        tmp_path,
+        (0.04, 0.035),
+        grids=("G2", "G3"),
+        doses=(0.0, 0.25, 0.5, 0.8),
+        comparison_id="MATCHED_UTILIZATION_LONG_RECOVERY",
+        recovery_id="LONG_LINEAR",
+    )
+    report = summarize(tmp_path)
+    assert report["status"] == "COMPLETE"
+    assert report["case_status_counts"] == {"READABLE": 16}
+    assert len(report["paired_responses"]) == 12
+    assert len(report["dose_responses"]) == 4
+    for response in report["dose_responses"]:
+        assert response["doses"] == [0.0, 0.25, 0.5, 0.8]
+    for pair in report["paired_responses"]:
+        expected = 0.25 * pair["case"]["epsilon"] * math.sqrt(19.0 / 24.0)
+        for response in pair["directional_responses"].values():
+            assert response["denominator"] == pytest.approx(expected)
+    finest = [
+        row for row in report["grid_comparisons"] if row["first"] == "G2" and row["second"] == "G3"
+    ]
+    assert len(finest) == 6
+    assert all(row["status"] == "COMPLETE" for row in finest)
 
 
 def test_physical_capacity_denominator_and_signed_topology_grid_differences(tmp_path: Path) -> None:

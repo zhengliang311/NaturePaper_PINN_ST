@@ -151,18 +151,21 @@ def test_critical_boundary_is_not_a_supported_pilot_operating_point() -> None:
 
 
 @pytest.mark.parametrize(
-    ("comparison_id", "grid", "epsilon"),
+    ("comparison_id", "grid", "epsilon", "recovery"),
     [
-        ("MATCHED_UTILIZATION_STEADY", "G0", 0.5),
-        ("MATCHED_UTILIZATION_DOSE", "G1", 0.25),
-        ("MATCHED_UTILIZATION_DOSE", "G2", 0.25),
-        ("MATCHED_UTILIZATION_DOSE", "G3", 0.25),
+        ("MATCHED_UTILIZATION_STEADY", "G0", 0.5, "SHORT_LINEAR"),
+        ("MATCHED_UTILIZATION_DOSE", "G1", 0.25, "SHORT_LINEAR"),
+        ("MATCHED_UTILIZATION_DOSE", "G2", 0.25, "SHORT_LINEAR"),
+        ("MATCHED_UTILIZATION_DOSE", "G3", 0.25, "SHORT_LINEAR"),
+        ("MATCHED_UTILIZATION_LONG_RECOVERY", "G2", 0.5, "LONG_LINEAR"),
+        ("MATCHED_UTILIZATION_LONG_RECOVERY", "G3", 0.5, "LONG_LINEAR"),
     ],
 )
 def test_matched_utilization_inputs_are_analytic_free_steady_states(
     comparison_id: str,
     grid: str,
     epsilon: float,
+    recovery: str,
 ) -> None:
     for topology, arrival, return_flow, bypass_flow in (
         ("MATCHED_RETURN_OFF", 0.4, 0.0, 0.2),
@@ -174,6 +177,7 @@ def test_matched_utilization_inputs_are_analytic_free_steady_states(
                 solver_grid_id=grid,
                 epsilon=epsilon,
                 comparison_id=comparison_id,
+                recovery_id=recovery,
             )
         )
         expected_flow = {
@@ -248,9 +252,83 @@ def test_existing_comparisons_retain_the_original_grid_and_dose_ranges() -> None
         for grid in ("G0", "G1", "G2"):
             for epsilon in (0.0, 0.5):
                 subject.PilotCase(comparison_id=comparison, solver_grid_id=grid, epsilon=epsilon)
-        for changes in ({"solver_grid_id": "G3"}, {"epsilon": 0.18}, {"epsilon": 0.25}):
+        for changes in (
+            {"solver_grid_id": "G3"},
+            {"epsilon": 0.18},
+            {"epsilon": 0.25},
+            {"recovery_id": "LONG_LINEAR"},
+        ):
             with pytest.raises(ValueError):
                 subject.PilotCase(comparison_id=comparison, **changes)
+    for changes in ({"epsilon": 0.8}, {"recovery_id": "LONG_LINEAR"}):
+        with pytest.raises(ValueError):
+            subject.PilotCase(
+                comparison_id="MATCHED_UTILIZATION_DOSE", solver_grid_id="G2", **changes
+            )
+
+
+def test_long_recovery_accepts_the_selected_sixteen_cases_and_preserves_event_timing() -> None:
+    cases = [
+        subject.PilotCase(
+            topology_id=topology,
+            solver_grid_id=grid,
+            epsilon=epsilon,
+            comparison_id="MATCHED_UTILIZATION_LONG_RECOVERY",
+            recovery_id="LONG_LINEAR",
+        )
+        for topology in ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON")
+        for grid in ("G2", "G3")
+        for epsilon in (0.0, 0.25, 0.5, 0.8)
+    ]
+    assert len(set(cases)) == 16
+    assert sum(case.epsilon == 0.0 for case in cases) == 4
+    inputs = subject.build_pilot_inputs(
+        next(
+            case
+            for case in cases
+            if case.topology_id == "MATCHED_RETURN_ON"
+            and case.solver_grid_id == "G2"
+            and case.epsilon == 0.5
+        )
+    )
+    for time, exit_factor in (
+        (1.9, 1.0),
+        (2.0, 0.5),
+        (4.0, 0.5),
+        (5.0, 0.625),
+        (6.0, 0.75),
+        (8.0, 1.0),
+        (10.0, 1.0),
+    ):
+        assert _factors(inputs.network.junctions[0], time) == (1.0, 1.0)
+        assert _factors(inputs.network.junctions[1], time) == (1.0, 0.0, exit_factor)
+    assert inputs.analysis_signal_plan.boundary_times[-1] == 10.0
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"solver_grid_id": "G0"},
+        {"solver_grid_id": "G1"},
+        {"epsilon": 0.18},
+        {"epsilon": 0.75},
+        {"recovery_id": "SHORT_LINEAR"},
+        {"recovery_id": "ABRUPT"},
+        {"operating_point_id": "U_ON_0_900_DEMAND"},
+    ],
+)
+def test_long_recovery_rejects_cases_outside_its_selected_design(
+    changes: dict[str, object],
+) -> None:
+    fields = {
+        "comparison_id": "MATCHED_UTILIZATION_LONG_RECOVERY",
+        "solver_grid_id": "G2",
+        "epsilon": 0.5,
+        "recovery_id": "LONG_LINEAR",
+    }
+    fields.update(changes)
+    with pytest.raises(ValueError):
+        subject.PilotCase(**fields)
 
 
 def test_matched_utilization_rejects_unknown_comparison_and_other_operating_levels() -> None:
