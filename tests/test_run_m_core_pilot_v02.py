@@ -67,6 +67,26 @@ def test_matched_utilization_plan_is_separate_and_has_eight_cases() -> None:
     assert all(item["case"]["comparison_id"] == "MATCHED_UTILIZATION_STEADY" for item in cases)
 
 
+def test_dose_plan_has_twenty_four_cases_and_precomputed_budget() -> None:
+    plan = subject.pilot_plan("source", "MATCHED_UTILIZATION_DOSE")
+    assert plan["budget"] == {
+        "case_count": 24,
+        "network_steps": 11200,
+        "cell_updates": 1344000,
+    }
+    cases = plan["cases"]
+    assert len(cases) == len({item["case_id"] for item in cases}) == 24
+    assert {
+        (item["case"]["solver_grid_id"], item["case"]["topology_id"], item["case"]["epsilon"])
+        for item in cases
+    } == {
+        (grid, topology, epsilon)
+        for grid in ("G1", "G2", "G3")
+        for topology in ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON")
+        for epsilon in (0.0, 0.18, 0.25, 0.5)
+    }
+
+
 def test_existing_output_directory_is_preserved(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     sentinel = tmp_path / "keep.txt"
     sentinel.write_text("existing result", encoding="utf-8")

@@ -12,11 +12,18 @@ import pytest
 from scripts.summarize_m_core_pilot_v02 import ACTIVE_SETS, GRIDS, TOPOLOGIES, main, summarize
 
 
-def _write_pilot(root: Path, amplitudes: tuple[float, float, float]) -> list[dict]:
+def _write_pilot(
+    root: Path,
+    amplitudes: tuple[float, ...],
+    *,
+    grids: tuple[str, ...] = GRIDS[:3],
+    doses: tuple[float, ...] = (0.0, 0.5),
+    comparison_id: str | None = None,
+) -> list[dict]:
     cases = []
     for topology_index, topology in enumerate(TOPOLOGIES):
-        for grid_index, grid in enumerate(GRIDS):
-            for epsilon in (0.0, 0.5):
+        for grid_index, grid in enumerate(grids):
+            for epsilon in doses:
                 case = {
                     "topology_id": topology,
                     "solver_grid_id": grid,
@@ -25,19 +32,24 @@ def _write_pilot(root: Path, amplitudes: tuple[float, float, float]) -> list[dic
                     "event_location_id": "PRIMARY_EXIT",
                     "recovery_id": "SHORT_LINEAR",
                 }
+                if comparison_id is not None:
+                    case["comparison_id"] = comparison_id
                 case_id = f"case-{topology_index}-{grid}-{epsilon}"
                 cases.append({"case_id": case_id, "case": case})
                 directory = root / case_id
                 directory.mkdir()
                 (directory / "case.json").write_text(json.dumps(case), encoding="utf-8")
                 (directory / "summary.json").write_text('{"status":"SUCCESS"}', encoding="utf-8")
-                dt = 0.1 / 2**grid_index
-                times = 2.0 + dt * np.arange(80 * 2**grid_index + 1, dtype=np.float64)
-                cells = 4 * 2**grid_index
+                refinement = 2 ** int(grid[1:])
+                dt = 0.1 / refinement
+                times = 2.0 + dt * np.arange(80 * refinement + 1, dtype=np.float64)
+                cells = 4 * refinement
                 density = np.zeros((times.size, 5, cells), dtype=np.float64)
                 density[:, (0, 1, 4), :] = 0.2
                 if epsilon:
-                    density[:, 0, :] += amplitudes[grid_index] * (topology_index + 1)
+                    density[:, 0, :] += (
+                        amplitudes[grid_index] * (epsilon / 0.5) * (topology_index + 1)
+                    )
                 np.savez(
                     directory / "trajectories.npz",
                     analysis_times=times,
@@ -49,6 +61,62 @@ def _write_pilot(root: Path, amplitudes: tuple[float, float, float]) -> list[dic
                 )
     (root / "plan.json").write_text(json.dumps({"cases": cases}), encoding="utf-8")
     return cases
+
+
+def test_g3_multidose_summary_retains_all_pairs_and_successive_differences(
+    tmp_path: Path,
+) -> None:
+    _write_pilot(
+        tmp_path,
+        (0.08, 0.07, 0.065),
+        grids=("G1", "G2", "G3"),
+        doses=(0.0, 0.18, 0.25, 0.5),
+        comparison_id="MATCHED_UTILIZATION_DOSE",
+    )
+    report = summarize(tmp_path)
+    assert report["status"] == "COMPLETE"
+    assert report["case_status_counts"] == {"READABLE": 24}
+    assert len(report["paired_responses"]) == 18
+    assert len(report["dose_responses"]) == 6
+    for response in report["dose_responses"]:
+        assert response["doses"] == [0.0, 0.18, 0.25, 0.5]
+        assert response["all_road_density_response_norm"]["observed_non_decreasing"] is True
+        assert response["extra_total_time_spent"]["observed_non_decreasing"] is True
+    finest = [
+        row for row in report["grid_comparisons"] if row["first"] == "G2" and row["second"] == "G3"
+    ]
+    assert len(finest) == 6
+    assert all(row["status"] == "COMPLETE" for row in finest)
+
+
+def test_capacity_balance_reference_has_the_preselected_topology_thresholds() -> None:
+    from scripts.summarize_m_core_pilot_v02 import _capacity_balance_reference
+
+    common = {
+        "comparison_id": "MATCHED_UTILIZATION_DOSE",
+        "event_location_id": "PRIMARY_EXIT",
+        "recovery_id": "SHORT_LINEAR",
+    }
+    off_quarter = _capacity_balance_reference(
+        {**common, "topology_id": "MATCHED_RETURN_OFF", "epsilon": 0.25}
+    )
+    on_quarter = _capacity_balance_reference(
+        {**common, "topology_id": "MATCHED_RETURN_ON", "epsilon": 0.25}
+    )
+    off_half = _capacity_balance_reference(
+        {**common, "topology_id": "MATCHED_RETURN_OFF", "epsilon": 0.5}
+    )
+    on_half = _capacity_balance_reference(
+        {**common, "topology_id": "MATCHED_RETURN_ON", "epsilon": 0.5}
+    )
+    assert off_quarter["capacity_loss_threshold"] == 0.4
+    assert off_quarter["positive_capacity_deficit_mass"] == 0.0
+    assert on_quarter["positive_capacity_deficit_mass"] == pytest.approx(0.02625)
+    assert on_quarter["queue_time_integral"] == pytest.approx(0.04622395833333333)
+    assert off_half["positive_capacity_deficit_mass"] == pytest.approx(0.0525)
+    assert off_half["queue_time_integral"] == pytest.approx(0.09244791666666666)
+    assert on_half["positive_capacity_deficit_mass"] == pytest.approx(0.1725)
+    assert on_half["queue_time_integral"] == pytest.approx(0.5807291666666667)
 
 
 def test_physical_capacity_denominator_and_signed_topology_grid_differences(tmp_path: Path) -> None:

@@ -150,7 +150,20 @@ def test_critical_boundary_is_not_a_supported_pilot_operating_point() -> None:
         subject.build_pilot_inputs(subject.PilotCase(operating_point_id="U_ON_1_000_BOUNDARY"))
 
 
-def test_matched_utilization_inputs_are_analytic_free_steady_states() -> None:
+@pytest.mark.parametrize(
+    ("comparison_id", "grid", "epsilon"),
+    [
+        ("MATCHED_UTILIZATION_STEADY", "G0", 0.5),
+        ("MATCHED_UTILIZATION_DOSE", "G1", 0.25),
+        ("MATCHED_UTILIZATION_DOSE", "G2", 0.25),
+        ("MATCHED_UTILIZATION_DOSE", "G3", 0.25),
+    ],
+)
+def test_matched_utilization_inputs_are_analytic_free_steady_states(
+    comparison_id: str,
+    grid: str,
+    epsilon: float,
+) -> None:
     for topology, arrival, return_flow, bypass_flow in (
         ("MATCHED_RETURN_OFF", 0.4, 0.0, 0.2),
         ("MATCHED_RETURN_ON", 0.2, 0.2, 0.0),
@@ -158,8 +171,9 @@ def test_matched_utilization_inputs_are_analytic_free_steady_states() -> None:
         inputs = subject.build_pilot_inputs(
             subject.PilotCase(
                 topology_id=topology,
-                epsilon=0.5,
-                comparison_id="MATCHED_UTILIZATION_STEADY",
+                solver_grid_id=grid,
+                epsilon=epsilon,
+                comparison_id=comparison_id,
             )
         )
         expected_flow = {
@@ -173,6 +187,8 @@ def test_matched_utilization_inputs_are_analytic_free_steady_states() -> None:
         assert inputs.network.source_demands == {"SOURCE": arrival}
         assert np.all(inputs.pre_event_arrival_rates == arrival)
         assert np.all(inputs.analysis_arrival_rates == arrival)
+        branch = (0.0, 1.0) if topology == "MATCHED_RETURN_OFF" else (1.0, 0.0)
+        assert _factors(inputs.network.junctions[1], 2.0) == (*branch, 1.0 - epsilon)
         # This evaluates one algebraic flux map before the event; no CTM step runs.
         flows = inputs.network.compute_flows(inputs.initial_densities, time=0.0)
         assert flows.source_inflows["SOURCE"] == pytest.approx(arrival)
@@ -185,6 +201,56 @@ def test_matched_utilization_inputs_are_analytic_free_steady_states() -> None:
             np.testing.assert_allclose(link.fd.flux(density), target_flow)
             np.testing.assert_allclose(flows.link_fluxes[link.link_id], target_flow)
             np.testing.assert_allclose(np.diff(flows.link_fluxes[link.link_id]), 0.0, atol=1e-15)
+
+
+def test_dose_comparison_accepts_the_full_twenty_four_case_design() -> None:
+    cases = [
+        subject.PilotCase(
+            topology_id=topology,
+            solver_grid_id=grid,
+            epsilon=epsilon,
+            comparison_id="MATCHED_UTILIZATION_DOSE",
+        )
+        for topology in ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON")
+        for grid in ("G1", "G2", "G3")
+        for epsilon in (0.0, 0.18, 0.25, 0.5)
+    ]
+    assert len(cases) == 24
+    assert sum(case.epsilon == 0.0 for case in cases) == 6
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"solver_grid_id": "G0"},
+        {"solver_grid_id": "G4"},
+        {"epsilon": 0.125},
+        {"epsilon": 0.35},
+        {"epsilon": 1.0},
+        {"operating_point_id": "U_ON_0_900_DEMAND"},
+    ],
+)
+def test_dose_comparison_rejects_cases_outside_its_selected_design(
+    changes: dict[str, object],
+) -> None:
+    fields = {
+        "comparison_id": "MATCHED_UTILIZATION_DOSE",
+        "solver_grid_id": "G1",
+        "epsilon": 0.18,
+    }
+    fields.update(changes)
+    with pytest.raises(ValueError):
+        subject.PilotCase(**fields)
+
+
+def test_existing_comparisons_retain_the_original_grid_and_dose_ranges() -> None:
+    for comparison in ("COMMON_DEMAND_FREE", "MATCHED_UTILIZATION_STEADY"):
+        for grid in ("G0", "G1", "G2"):
+            for epsilon in (0.0, 0.5):
+                subject.PilotCase(comparison_id=comparison, solver_grid_id=grid, epsilon=epsilon)
+        for changes in ({"solver_grid_id": "G3"}, {"epsilon": 0.18}, {"epsilon": 0.25}):
+            with pytest.raises(ValueError):
+                subject.PilotCase(comparison_id=comparison, **changes)
 
 
 def test_matched_utilization_rejects_unknown_comparison_and_other_operating_levels() -> None:

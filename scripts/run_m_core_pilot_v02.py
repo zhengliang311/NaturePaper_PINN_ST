@@ -33,13 +33,20 @@ def write_json(path: Path, value: object) -> None:
 
 
 def pilot_plan(source_commit: str, comparison: str = "COMMON_DEMAND_FREE") -> dict:
-    if comparison not in ("COMMON_DEMAND_FREE", "MATCHED_UTILIZATION_STEADY"):
+    if comparison not in (
+        "COMMON_DEMAND_FREE",
+        "MATCHED_UTILIZATION_STEADY",
+        "MATCHED_UTILIZATION_DOSE",
+    ):
         raise ValueError("unknown pilot comparison")
-    matched = comparison == "MATCHED_UTILIZATION_STEADY"
+    matched = comparison != "COMMON_DEMAND_FREE"
+    dose_study = comparison == "MATCHED_UTILIZATION_DOSE"
+    grids = ("G1", "G2", "G3") if dose_study else (("G1", "G2") if matched else ("G0", "G1", "G2"))
+    doses = (0.0, 0.18, 0.25, 0.5) if dose_study else (0.0, 0.5)
     cases = []
-    for grid in ("G1", "G2") if matched else ("G0", "G1", "G2"):
+    for grid in grids:
         for topology in ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON"):
-            for epsilon in (0.0, 0.5):
+            for epsilon in doses:
                 cases.append(
                     {
                         "case_id": f"{grid}_{topology}_E{int(epsilon * 1000):04d}",
@@ -73,9 +80,9 @@ def pilot_plan(source_commit: str, comparison: str = "COMMON_DEMAND_FREE") -> di
         "common_support_response": "H4 normalized density, all road cells, L2",
         "input_norm": "H4 physical movement capacity loss, L2",
         "budget": {
-            "case_count": 8 if matched else 12,
-            "network_steps": 2400 if matched else 2800,
-            "cell_updates": 160000 if matched else 168000,
+            "case_count": 24 if dose_study else (8 if matched else 12),
+            "network_steps": 11200 if dose_study else (2400 if matched else 2800),
+            "cell_updates": 1344000 if dose_study else (160000 if matched else 168000),
         },
         "cases": cases,
     }
@@ -287,7 +294,11 @@ def main() -> int:
     parser.add_argument("--source-commit")
     parser.add_argument(
         "--comparison",
-        choices=("COMMON_DEMAND_FREE", "MATCHED_UTILIZATION_STEADY"),
+        choices=(
+            "COMMON_DEMAND_FREE",
+            "MATCHED_UTILIZATION_STEADY",
+            "MATCHED_UTILIZATION_DOSE",
+        ),
         default="COMMON_DEMAND_FREE",
     )
     args = parser.parse_args()

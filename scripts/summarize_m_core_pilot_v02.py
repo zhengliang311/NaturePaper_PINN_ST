@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from collections import Counter
 from dataclasses import asdict
@@ -17,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cascade_pinn.mechanisms import m_core_v02_output_coordinates as coordinates  # noqa: E402
 
 ACTIVE_SETS = ("UPSTREAM_CAUSAL_CONE_EXCLUDING_DIRECT", "ALL_ROAD_CELLS")
-GRIDS = ("G0", "G1", "G2")
+GRIDS = ("G0", "G1", "G2", "G3")
 TOPOLOGIES = ("MATCHED_RETURN_OFF", "MATCHED_RETURN_ON")
 ARRAY_NAMES = (
     "analysis_times",
@@ -61,7 +62,7 @@ def _load_case(root: Path, planned: dict[str, Any]) -> tuple[dict[str, Any], dic
         ):
             raise ValueError("analysis time grid does not span the scheduled [2, 10] interval")
         count = times.size
-        cells = 4 * (2 ** GRIDS.index(case["solver_grid_id"]))
+        cells = 4 * (2 ** int(case["solver_grid_id"][1:]))
         shapes = ((count,), (count, 5, cells), (count,), (count,), (count - 1,), (count - 1, 2))
         for name, shape in zip(ARRAY_NAMES, shapes, strict=True):
             values = arrays[name]
@@ -89,6 +90,7 @@ def _traffic_metrics(arrays: dict[str, Any]) -> dict[str, float]:
     queue_area = area("analysis_queue")
     network_time = area("analysis_network_mass")
     return {
+        "maximum_density": float(arrays["analysis_density"].max()),
         "terminal_external_queue": float(arrays["analysis_queue"][-1]),
         "external_queue_area": queue_area,
         "network_time_spent": network_time,
@@ -97,6 +99,66 @@ def _traffic_metrics(arrays: dict[str, Any]) -> dict[str, float]:
         "cumulative_discharged_mass": float(
             np.dot(dt, np.sum(arrays["analysis_sink_discharge"], axis=1))
         ),
+    }
+
+
+def _capacity_balance_reference(case: dict[str, Any]) -> dict[str, float | str]:
+    """Continuous point-queue reference for the selected SHORT_LINEAR exit loss."""
+
+    if case.get("comparison_id") not in (
+        "MATCHED_UTILIZATION_STEADY",
+        "MATCHED_UTILIZATION_DOSE",
+    ):
+        return {"status": "NOT_APPLICABLE"}
+    topology = case["topology_id"]
+    if topology == "MATCHED_RETURN_ON":
+        threshold, margin = 0.2, 0.05
+    elif topology == "MATCHED_RETURN_OFF":
+        threshold, margin = 0.4, 0.1
+    else:
+        raise ValueError("unknown topology in capacity-balance reference")
+    epsilon = float(case["epsilon"])
+    capacity_loss_rate = 0.25 * epsilon
+    plateau_deficit_rate = capacity_loss_rate - margin
+    if plateau_deficit_rate <= 0.0:
+        return {
+            "status": "NO_AGGREGATE_CAPACITY_DEFICIT",
+            "capacity_loss_threshold": threshold,
+            "positive_capacity_deficit_mass": 0.0,
+            "queue_peak": 0.0,
+            "queue_time_integral": 0.0,
+            "clear_time": 2.0,
+        }
+    queue_at_four = 2.0 * plateau_deficit_rate
+    recovery_peak_offset = plateau_deficit_rate / capacity_loss_rate
+    queue_peak = queue_at_four + plateau_deficit_rate**2 / (2.0 * capacity_loss_rate)
+    queue_at_five = 2.5 * capacity_loss_rate - 3.0 * margin
+    plateau_area = 2.0 * plateau_deficit_rate
+    if queue_at_five >= 0.0:
+        recovery_area = 2.5 * plateau_deficit_rate - capacity_loss_rate / 6.0
+        post_recovery_area = queue_at_five**2 / (2.0 * margin)
+        queue_area = plateau_area + recovery_area + post_recovery_area
+        clear_time = 5.0 + queue_at_five / margin
+    else:
+        clear_offset = (
+            plateau_deficit_rate
+            + math.sqrt(plateau_deficit_rate**2 + 2.0 * capacity_loss_rate * queue_at_four)
+        ) / capacity_loss_rate
+        recovery_area = (
+            queue_at_four * clear_offset
+            + 0.5 * plateau_deficit_rate * clear_offset**2
+            - capacity_loss_rate * clear_offset**3 / 6.0
+        )
+        queue_area = plateau_area + recovery_area
+        clear_time = 4.0 + clear_offset
+    return {
+        "status": "POSITIVE_AGGREGATE_CAPACITY_DEFICIT",
+        "capacity_loss_threshold": threshold,
+        "positive_deficit_end_time": 4.0 + recovery_peak_offset,
+        "positive_capacity_deficit_mass": queue_peak,
+        "queue_peak": queue_peak,
+        "queue_time_integral": queue_area,
+        "clear_time": clear_time,
     }
 
 
@@ -165,6 +227,7 @@ def _pair(
                     key: perturbed_metrics[key] - value for key, value in reference_metrics.items()
                 },
             },
+            capacity_balance_reference=_capacity_balance_reference(case),
         )
     except (ValueError, TypeError, KeyError, RuntimeError) as exc:
         row.update(status="INVALID", error=f"{type(exc).__name__}: {exc}")
@@ -175,7 +238,9 @@ def _comparisons(pairs: list[dict[str, Any]], axis: str) -> list[dict[str, Any]]
     groups: dict[str, dict[str, dict[str, Any]]] = {}
     for row in pairs:
         groups.setdefault(_key(row["case"], axis), {})[row["case"][axis]] = row
-    edges = (("G0", "G1"), ("G1", "G2")) if axis == "solver_grid_id" else (TOPOLOGIES,)
+    edges = (
+        (("G0", "G1"), ("G1", "G2"), ("G2", "G3")) if axis == "solver_grid_id" else (TOPOLOGIES,)
+    )
     result = []
     for group, members in groups.items():
         for first, second in edges:
@@ -206,6 +271,56 @@ def _comparisons(pairs: list[dict[str, Any]], axis: str) -> list[dict[str, Any]]
                     }
                 row.update(status="COMPLETE", directional_response_differences=differences)
             result.append(row)
+    return result
+
+
+def _dose_responses(pairs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for row in pairs:
+        groups.setdefault(_key(row["case"], "epsilon"), []).append(row)
+    result = []
+    for group, members in groups.items():
+        members.sort(key=lambda row: row["case"]["epsilon"])
+        output: dict[str, Any] = {"case": json.loads(group)}
+        if any(row["status"] != "COMPLETE" for row in members):
+            output["status"] = "UNAVAILABLE"
+            result.append(output)
+            continue
+        doses = [0.0, *(float(row["case"]["epsilon"]) for row in members)]
+        density_norms = [
+            0.0,
+            *(
+                float(row["directional_responses"]["ALL_ROAD_CELLS"]["numerator"])
+                for row in members
+            ),
+        ]
+        extra_time = [
+            0.0,
+            *(
+                float(row["traffic_metrics"]["perturbed_minus_reference"]["total_time_spent"])
+                for row in members
+            ),
+        ]
+
+        def trend(values: list[float]) -> dict[str, Any]:
+            increments = [right - left for left, right in zip(values[:-1], values[1:], strict=True)]
+            return {
+                "values": values,
+                "successive_differences": increments,
+                "observed_non_decreasing": all(value >= 0.0 for value in increments),
+            }
+
+        output.update(
+            status="COMPLETE",
+            doses=doses,
+            all_road_density_response_norm=trend(density_norms),
+            extra_total_time_spent=trend(extra_time),
+            capacity_balance_references=[
+                _capacity_balance_reference({**members[0]["case"], "epsilon": dose})
+                for dose in doses
+            ],
+        )
+        result.append(output)
     return result
 
 
@@ -257,10 +372,12 @@ def summarize(root: Path) -> dict[str, Any]:
         "paired_responses": pairs,
         "topology_contrasts": _comparisons(pairs, "topology_id"),
         "grid_comparisons": _comparisons(pairs, "solver_grid_id"),
+        "dose_responses": _dose_responses(pairs),
         "limitations": [
             "Scheduled directional responses are development diagnostics, not a supremum estimate.",
             "Time spent is not total delay; observations end at model time 10.",
             "Grid differences are descriptive; no convergence threshold is inferred from outcomes.",
+            "Capacity-balance references are analytic point queues, not fitted CTM predictions.",
         ],
     }
 

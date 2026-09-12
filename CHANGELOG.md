@@ -13,6 +13,9 @@
   in DEC-009; the original common-demand results remain unchanged.
 - Both CPU1 comparisons completed: 20/20 cases, 5,200 network steps. Recorded
   the results, limitations and next numerical comparisons in the server-pilot note.
+- Added the pre-result 24-case G1--G3 capacity-dose comparison and a transparent
+  point-queue capacity-balance reference. Its thresholds distinguish local
+  density redistribution from necessary network accumulation.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 

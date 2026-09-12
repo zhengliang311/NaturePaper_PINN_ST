@@ -42,16 +42,26 @@ class PilotCase:
     def __post_init__(self) -> None:
         if self.topology_id not in signal.TOPOLOGY_ORDER:
             raise ValueError("pilot topology must be MATCHED_RETURN_OFF or MATCHED_RETURN_ON")
-        if self.solver_grid_id not in ("G0", "G1", "G2"):
-            raise ValueError("pilot grid must be G0, G1 or G2")
-        if type(self.epsilon) is not float or self.epsilon not in (0.0, 0.5):
-            raise ValueError("initial pilot capacity-loss epsilon must be 0.0 or 0.5")
+        if self.comparison_id not in (
+            "COMMON_DEMAND_FREE",
+            "MATCHED_UTILIZATION_STEADY",
+            "MATCHED_UTILIZATION_DOSE",
+        ):
+            raise ValueError("unknown pilot comparison_id")
+        if self.comparison_id == "MATCHED_UTILIZATION_DOSE":
+            grids = ("G1", "G2", "G3")
+            doses = (0.0, 0.18, 0.25, 0.5)
+        else:
+            grids = ("G0", "G1", "G2")
+            doses = (0.0, 0.5)
+        if self.solver_grid_id not in grids:
+            raise ValueError(f"pilot grid must be one of {grids}")
+        if type(self.epsilon) is not float or self.epsilon not in doses:
+            raise ValueError(f"pilot capacity-loss epsilon must be an exact float in {doses}")
         if self.event_location_id != "PRIMARY_EXIT" or self.recovery_id != "SHORT_LINEAR":
             raise ValueError("initial pilot uses PRIMARY_EXIT with SHORT_LINEAR recovery")
-        if self.comparison_id not in ("COMMON_DEMAND_FREE", "MATCHED_UTILIZATION_STEADY"):
-            raise ValueError("unknown pilot comparison_id")
         if (
-            self.comparison_id == "MATCHED_UTILIZATION_STEADY"
+            self.comparison_id != "COMMON_DEMAND_FREE"
             and self.operating_point_id != "U_ON_0_800_DEMAND"
         ):
             raise ValueError("matched-utilization comparison is fixed at utilization 0.8")
