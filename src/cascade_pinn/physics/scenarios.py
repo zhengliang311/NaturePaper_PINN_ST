@@ -233,3 +233,51 @@ class RiemannProblem:
         left_lengths = np.clip(position - edges[:-1], 0.0, widths)
         fractions = left_lengths / widths
         return fractions * self.left_density + (1.0 - fractions) * self.right_density
+
+    def exact_rarefaction_cell_averages(
+        self, cell_edges: ArrayLike, *, time: float
+    ) -> NDArray[np.float64]:
+        """Exact cell averages for a triangular-flux rarefaction entropy solution.
+
+        When the states straddle the critical density, the two affine flux
+        branches produce a critical-density plateau bounded by characteristics
+        moving at ``-w`` and ``v``.  If both states lie on one affine branch,
+        the rarefaction degenerates to a contact discontinuity.
+        """
+
+        if self.wave_type != "rarefaction":
+            raise ValueError(
+                "exact_rarefaction_cell_averages requires a rarefaction Riemann problem"
+            )
+        edges = np.asarray(cell_edges, dtype=np.float64)
+        if edges.ndim != 1 or edges.size < 2 or not np.all(np.isfinite(edges)):
+            raise ValueError("cell_edges must be a finite one-dimensional array")
+        widths = np.diff(edges)
+        if np.any(widths <= 0.0):
+            raise ValueError("cell_edges must be strictly increasing")
+        time = float(time)
+        if not np.isfinite(time) or time < 0.0:
+            raise ValueError("time must be finite and non-negative")
+
+        critical = self.fd.critical_density
+        if self.left_density >= critical >= self.right_density:
+            left_front = self.discontinuity - self.fd.congestion_wave_speed * time
+            right_front = self.discontinuity + self.fd.free_flow_speed * time
+            left_lengths = np.clip(left_front - edges[:-1], 0.0, widths)
+            right_lengths = np.clip(edges[1:] - right_front, 0.0, widths)
+            critical_lengths = widths - left_lengths - right_lengths
+            return (
+                left_lengths * self.left_density
+                + critical_lengths * critical
+                + right_lengths * self.right_density
+            ) / widths
+
+        speed = (
+            -self.fd.congestion_wave_speed
+            if self.right_density >= critical
+            else self.fd.free_flow_speed
+        )
+        position = self.discontinuity + speed * time
+        left_lengths = np.clip(position - edges[:-1], 0.0, widths)
+        fractions = left_lengths / widths
+        return fractions * self.left_density + (1.0 - fractions) * self.right_density
