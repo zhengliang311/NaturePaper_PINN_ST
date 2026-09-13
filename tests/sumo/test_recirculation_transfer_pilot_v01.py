@@ -1,10 +1,44 @@
 from __future__ import annotations
 
+import importlib.util
+import json
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import pytest
 
 from cascade_pinn.sumo import recirculation_transfer_pilot_v01 as pilot
+
+
+ROOT = Path(__file__).resolve().parents[2]
+RUNNER_PATH = (
+    ROOT / "scripts" / "sumo" / "run_m_core_recirculation_sumo_transfer_pilot_v01.py"
+)
+SPEC = importlib.util.spec_from_file_location("recirculation_transfer_runner", RUNNER_PATH)
+assert SPEC is not None and SPEC.loader is not None
+runner = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(runner)
+
+
+def test_baseline_recalibration_config_matches_executable_design() -> None:
+    config = json.loads(
+        (
+            ROOT
+            / "configs"
+            / "physics"
+            / "m_core_recirculation_sumo_transfer_baseline_v0.2.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert config["design_id"] == pilot.DESIGN_ID
+    assert config["case_matrix"]["planned_case_count"] == len(
+        runner._baseline_cases()
+    )
+    assert config["demand"]["source_headway_seconds"] == pilot.SOURCE_HEADWAY_SECONDS
+    assert config["demand"]["source_vehicle_count"] == 150
+    assert config["demand"]["cut_total_planned_vehicle_count_including_future_feeds"] == 297
+    assert config["simulation"]["planned_total_steps"] == 24000
+    assert config["baseline_acceptance"]["timeseries_bin_seconds"] == runner.BASELINE_BIN_SECONDS
+    assert config["execution_stop"]["disturbed_cases_enabled"] is False
 
 
 def test_fixed_case_matrix_and_loop_block() -> None:
@@ -25,11 +59,13 @@ def test_vehicle_plans_cover_full_source_horizon_and_cut_unfolding() -> None:
     on_sources = [plan for plan in on if plan.source_edge_id == "SOURCE"]
     cut_sources = [plan for plan in cut if plan.source_edge_id == "SOURCE"]
     feeds = [plan for plan in cut if plan.source_edge_id == "RETURN_IN"]
-    assert len(on_sources) == len(cut_sources) == 231
+    assert len(on_sources) == len(cut_sources) == 150
     assert on_sources[0].depart_seconds == 0.0
-    assert max(plan.depart_seconds for plan in on_sources) == pytest.approx(1196.0)
+    assert max(plan.depart_seconds for plan in on_sources) == pytest.approx(1192.0)
     assert all(plan.depart_seconds < 1200.0 for plan in on_sources)
     assert len(feeds) == sum(plan.recirculation_count for plan in cut_sources)
+    assert len(feeds) == 147
+    assert len(cut) == 297
     assert any(plan.depart_seconds >= 1200.0 for plan in feeds)
     assert not pilot.is_pending_vehicle(1250.0, 1200.0, inserted=False)
     assert pilot.is_pending_vehicle(100.0, 100.0, inserted=False)
@@ -102,6 +138,64 @@ def test_service_clock_affects_both_primary_movements_only() -> None:
     assert not closed.primary_exit_open
     assert pilot.primary_exit_service_state(720.0, pilot.EventArm.EVENT).red_yellow_green_state == "GGG"
     assert pilot.primary_exit_service_state(602.0, pilot.EventArm.NO_EVENT).red_yellow_green_state == "GGG"
+
+
+def _baseline_summary(
+    topology: pilot.Topology,
+    geometry: pilot.ApproachGeometry,
+    *,
+    mean_pending: float,
+) -> dict[str, object]:
+    bins = [
+        {
+            "start_seconds": 400.0 + 40.0 * index,
+            "end_seconds": 440.0 + 40.0 * index,
+            "mean_active": 20.0,
+            "mean_scheduled_due_pending": mean_pending,
+            "mean_occupancy": {"UPSTREAM": 0.2, "DOWNSTREAM": 0.2},
+            "entry_flows": {name: 5 for name in runner.FLOW_EDGES},
+        }
+        for index in range(5)
+    ]
+    return {
+        "case": {
+            "topology": topology.value,
+            "approach_geometry": geometry.value,
+            "event_arm": pilot.EventArm.NO_EVENT.value,
+        },
+        "classification": {"cascade_depth": 0},
+        "integrity_passed": True,
+        "external_lane_storage_m": 800.0,
+        "baseline_bins": bins,
+    }
+
+
+def test_baseline_assessment_requires_low_pending_on_each_topology() -> None:
+    acceptable = [
+        _baseline_summary(topology, geometry, mean_pending=0.2)
+        for topology in pilot.Topology
+        for geometry in pilot.ApproachGeometry
+    ]
+    assert runner._baseline_assessment(acceptable)["status"] == "PASS"
+
+    excessive_but_equal = [
+        _baseline_summary(topology, geometry, mean_pending=0.3)
+        for topology in pilot.Topology
+        for geometry in pilot.ApproachGeometry
+    ]
+    assessment = runner._baseline_assessment(excessive_but_equal)
+    assert assessment["status"] == "FAIL"
+    assert assessment["baseline_bin_seconds"] == 40.0
+    assert all(
+        not comparison["component_checks"]["on_mean_due_pending_le_0.25"]
+        for comparison in assessment["comparisons"]
+    )
+
+
+def test_runner_execution_matrix_contains_only_four_no_event_cases() -> None:
+    cases = runner._baseline_cases()
+    assert len(cases) == 4
+    assert all(case.event_arm is pilot.EventArm.NO_EVENT for case in cases)
 
 
 def test_persistent_classification_requires_strict_b_then_a() -> None:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the minimal matched ON/CUT recirculation transfer study in SUMO."""
+"""Run the matched ON/CUT no-event baseline recalibration in SUMO."""
 
 from __future__ import annotations
 
@@ -25,7 +25,10 @@ from cascade_pinn.sumo import recirculation_transfer_pilot_v01 as design  # noqa
 
 BASELINE_START_SECONDS = 400.0
 BASELINE_END_SECONDS = 600.0
-BASELINE_BIN_SECONDS = 10.0
+BASELINE_BIN_SECONDS = 40.0
+BASELINE_BIN_COUNT = int(
+    (BASELINE_END_SECONDS - BASELINE_START_SECONDS) / BASELINE_BIN_SECONDS
+)
 RUN_END_SECONDS = max(design.ANALYSIS_END_TIMES_SECONDS)
 COMMON_EDGES = ("UPSTREAM", "DOWNSTREAM")
 FLOW_EDGES = {
@@ -277,11 +280,13 @@ def _run_case(
     arrived: set[str] = set()
     last_external_edge: dict[str, str] = {}
     edge_entries = {edge: 0 for edge in design.EDGE_IDS}
-    baseline_entries = [defaultdict(int) for _ in range(20)]
-    baseline_occupancy_sums = [defaultdict(float) for _ in range(20)]
-    baseline_active_sums = [0.0] * 20
-    baseline_pending_sums = [0.0] * 20
-    baseline_samples = [0] * 20
+    baseline_entries = [defaultdict(int) for _ in range(BASELINE_BIN_COUNT)]
+    baseline_occupancy_sums = [
+        defaultdict(float) for _ in range(BASELINE_BIN_COUNT)
+    ]
+    baseline_active_sums = [0.0] * BASELINE_BIN_COUNT
+    baseline_pending_sums = [0.0] * BASELINE_BIN_COUNT
+    baseline_samples = [0] * BASELINE_BIN_COUNT
     b_flags: list[bool] = []
     a_flags: list[bool] = []
     network_time = {end: 0.0 for end in design.ANALYSIS_END_TIMES_SECONDS}
@@ -412,7 +417,7 @@ def _run_case(
         endpoint_metrics=metrics,
     )
     baseline_bins = []
-    for index in range(20):
+    for index in range(BASELINE_BIN_COUNT):
         samples = baseline_samples[index]
         baseline_bins.append(
             {
@@ -542,12 +547,18 @@ def _baseline_assessment(summaries: list[dict[str, Any]]) -> dict[str, Any]:
                 sum(on_active) / len(on_active), sum(cut_active) / len(cut_active)
             )
             <= 0.05,
+            "on_mean_due_pending_le_0.25": (
+                sum(on_pending) / len(on_pending) <= 0.25
+            ),
+            "cut_mean_due_pending_le_0.25": (
+                sum(cut_pending) / len(cut_pending) <= 0.25
+            ),
             "mean_due_pending_absolute_difference_le_0.25": abs(
                 sum(on_pending) / len(on_pending)
                 - sum(cut_pending) / len(cut_pending)
             )
             <= 0.25,
-            "ten_second_time_series_nad_le_0.10": max(
+            "forty_second_time_series_nad_le_0.10": max(
                 [normalized_absolute_deviation(on_active, cut_active)]
                 + list(flow_time_series_nad.values())
                 + list(occupancy_time_series_nad.values())
@@ -595,7 +606,11 @@ def _baseline_assessment(summaries: list[dict[str, Any]]) -> dict[str, Any]:
                 "bins": bin_differences,
             }
         )
-    return {"status": "PASS" if passed else "FAIL", "comparisons": comparisons}
+    return {
+        "status": "PASS" if passed else "FAIL",
+        "baseline_bin_seconds": BASELINE_BIN_SECONDS,
+        "comparisons": comparisons,
+    }
 
 
 def _run_case_recorded(
@@ -625,6 +640,17 @@ def _run_case_recorded(
         raise
 
 
+def _baseline_cases() -> tuple[Any, ...]:
+    matrix = tuple(design.case_matrix())
+    no_event = tuple(
+        case for case in matrix if case.event_arm is design.EventArm.NO_EVENT
+    )
+    event = tuple(case for case in matrix if case.event_arm is design.EventArm.EVENT)
+    if len(no_event) != 4 or len(event) != 4:
+        raise PilotRunError("case_matrix must contain four NO_EVENT and four EVENT cases")
+    return no_event
+
+
 def run_study(arguments: argparse.Namespace) -> int:
     output = arguments.output_root.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -632,24 +658,22 @@ def run_study(arguments: argparse.Namespace) -> int:
         output / "environment.json",
         {
             "created_unix_seconds": time.time(),
+            "design_id": design.DESIGN_ID,
+            "execution_phase": design.EXECUTION_PHASE,
             "platform": platform.platform(),
             "python": sys.version,
             "sumo": _version(arguments.sumo),
             "netconvert": _version(arguments.netconvert),
             "step_seconds": design.STEP_SECONDS,
+            "source_headway_seconds": design.SOURCE_HEADWAY_SECONDS,
+            "baseline_bin_seconds": BASELINE_BIN_SECONDS,
             "departure_end_seconds": RUN_END_SECONDS,
             "analysis_end_times_seconds": design.ANALYSIS_END_TIMES_SECONDS,
         },
     )
-    matrix = tuple(design.case_matrix())
-    no_event = tuple(case for case in matrix if case.event_arm is design.EventArm.NO_EVENT)
-    event = tuple(case for case in matrix if case.event_arm is design.EventArm.EVENT)
-    if len(no_event) != 4 or len(event) != 4:
-        raise PilotRunError("case_matrix must contain four NO_EVENT and four EVENT cases")
-
     outcomes = []
     summaries = []
-    for case in no_event:
+    for case in _baseline_cases():
         outcome, summary = _run_case_recorded(
             case,
             output / "cases" / case.case_id,
@@ -671,48 +695,29 @@ def run_study(arguments: argparse.Namespace) -> int:
         )
         _write_json(
             output / "run_summary.json",
-            {"status": "STOPPED_BASELINE_MISMATCH", "completed_cases": 4},
+            {
+                "status": "STOPPED_BASELINE_MISMATCH",
+                "completed_cases": 4,
+                "baseline_status": "FAIL",
+                "event_cases_completed": 0,
+            },
         )
         return 2
 
-    for case in event:
-        outcome, summary = _run_case_recorded(
-            case,
-            output / "cases" / case.case_id,
-            sumo=arguments.sumo,
-            netconvert=arguments.netconvert,
-        )
-        outcomes.append(outcome)
-        summaries.append(summary)
-        if not summary["integrity_passed"]:
-            invalid = {
-                "status": "INVALID_EVENT_INTEGRITY",
-                "completed_cases": len(outcomes),
-                "invalid_case_id": case.case_id,
-            }
-            _write_json(
-                output / "study-summary.json",
-                {**invalid, "outcomes": outcomes},
-            )
-            _write_json(output / "run_summary.json", invalid)
-            return 3
-    effects = design.summarize_event_effects(tuple(outcomes))
-    correspondence = design.summarize_cut_minus_on(effects)
     study_summary = {
-        "status": "COMPLETE",
+        "status": "BASELINE_RECALIBRATION_COMPLETE",
         "outcomes": outcomes,
-        "event_effects": effects,
-        "cut_minus_on": correspondence,
+        "baseline_assessment": baseline,
     }
     _write_json(output / "study-summary.json", study_summary)
     _write_json(
         output / "run_summary.json",
         {
-            "status": "COMPLETE",
-            "completed_cases": 8,
+            "status": "BASELINE_RECALIBRATION_COMPLETE",
+            "completed_cases": 4,
             "baseline_status": baseline["status"],
             "departure_end_seconds": RUN_END_SECONDS,
-            "correspondence": _plain(correspondence),
+            "event_cases_completed": 0,
         },
     )
     return 0

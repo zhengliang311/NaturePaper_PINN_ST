@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-09-13 — SUMO no-event baseline recalibration
+
+- Recorded the first four-case SUMO result as a true no-event ON-network
+  gridlock, with no disturbed case executed and no route, connection, vehicle
+  ledger, collision or teleport defect found.
+- Fixed one baseline-only recalibration at an 8.0 s source headway, five 40 s
+  comparison bins and an absolute due-pending limit for each topology as well
+  as their difference.
+- Restricted the current runner to four no-event cases. A passing result stops
+  for a separately specified pre-result stress design; a failing result pivots
+  the microscopic comparator without further baseline tuning.
+
 ## 2026-09-13 — Independent SUMO recirculation transfer design
 
 - Fixed an eight-case microscopic ON/CUT comparison before generating any SUMO

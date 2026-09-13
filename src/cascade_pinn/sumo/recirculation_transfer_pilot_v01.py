@@ -2,7 +2,9 @@
 
 The module deliberately contains no SUMO or TraCI import.  It fixes the case
 matrix, deterministic demand, microscopic network assets, event clock and
-analysis contrasts before any trajectory is generated on the server.
+analysis contrasts before any trajectory is generated on the server.  The
+current design revision is the no-event baseline recalibration; disturbed
+cases remain defined for later use but are not executable by the runner.
 """
 
 from __future__ import annotations
@@ -16,7 +18,9 @@ from typing import Iterable, Mapping, Sequence
 
 STEP_SECONDS = 0.2
 RUN_END_SECONDS = 1200.0
-SOURCE_HEADWAY_SECONDS = 5.2
+DESIGN_ID = "M_CORE_RECIRCULATION_SUMO_TRANSFER_BASELINE_RECALIBRATION_V02"
+EXECUTION_PHASE = "NO_EVENT_BASELINE_ONLY"
+SOURCE_HEADWAY_SECONDS = 8.0
 EVENT_ONSET_SECONDS = 600.0
 EVENT_MINIMUM_END_SECONDS = 640.0
 EVENT_RECOVERY_END_SECONDS = 720.0
@@ -187,7 +191,7 @@ def loop_counts_for_block() -> tuple[int, ...]:
 
 
 def _primary_exit_for_source(source_index: int) -> str:
-    # Exactly one third of the 231 fixed source departures uses the movement
+    # Exactly one third of the 150 fixed source departures uses the movement
     # sharing lane 0 in SHARED_APPROACH; both movements use lane 1 in the
     # SEPARATE_LANES network.
     return "PRIMARY_SHARED" if source_index % 3 == 0 else "PRIMARY_DEDICATED"
