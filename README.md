@@ -19,6 +19,11 @@ RSU 或公开 MAP-message 数据集，NYC EVENT 也不提供精确供给损失�
 资料，并并行开展一次非自适应、无控制的 CTM--SUMO 传播易感性反证。项目工作方式见
 [AGENTS.md](AGENTS.md)，数据结论见[公开样本探针](docs/audits/usdot_cvp_public_schema_probe_2026-09-13.md)。
 
+该机制反证现已固定为一个五路段、单车道完全 FIFO 的 CTM 参数矩阵：先在同一 CPU 环境完成
+24 条 G2/G3 条件，分别报告 PRIMARY 服务缺口坐标与共享车道总强迫、连续储存响应及 B--A
+传播次序。G2/G3 只用于定性一致性检查，不称数值收敛；SUMO 传播条件须等待独立的绿时—实现
+服务映射成立后才能执行。详见[事件传播易感性设计](docs/audits/m_core_event_propagation_susceptibility_design_2026-09-13.md)。
+
 计算环境被视为数值测量条件而非科学样本。CPU/GPU、操作系统、SUMO/TraCI、
 Python/科学库和确定性策略的差异必须通过预先定义的成对机器敏感性设计、等价性区间
 与单元级异质性检查；机器、设备和随机种子都不增加科学样本量。在正式机器证据与

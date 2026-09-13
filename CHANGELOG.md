@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-09-13 — Event-propagation susceptibility design
+
+- Fixed a five-link, one-lane full-FIFO CTM matrix crossing aggregate return
+  passage share, pre-event density and primary-exit service loss, without
+  retuning the closed SUMO metering study.
+- Scaled the primary movement capacity to stationary demand before applying the
+  event, so the registered service-deficit coordinate is physically consistent;
+  used interval-average recovery service so both grids receive the same forcing,
+  and separated primary-exit deficit from total shared-lane forcing.
+- Preserved reverse or simultaneous A/B activation explicitly and limited the
+  G2/G3 comparison to qualitative consistency rather than numerical convergence;
+  retained event-side source backlog and declared the equal-priority A merge.
+- Removed local trajectory execution from the focused tests. The fixed 24-case
+  matrix is reserved for a single server process, with compact JSON and logs only;
+  a microscopic transfer remains contingent on an independent green-time-to-service
+  characterization.
+
 ## 2026-09-13 — Public CV Pilot schema result
 
 - Confirmed that the public Tampa BSM, TIM and SPaT samples have neither a
