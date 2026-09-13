@@ -36,6 +36,9 @@
   downstream losses 0.5/0.8, K=0 for the 0.25 control, and the prescribed K=1/K=0
   limits for middle/upstream location controls. Strong location controls retain
   terminal density tails at time 20, so constraint release is not called full clearance.
+- Fixed the next 24-case road-recirculation and PF0/PF1/PF2 restriction-structure
+  study before trajectory generation. The cascade endpoint remains bounded by time 20;
+  an extended tail to time 32 only measures residual clearance and cannot create K=2.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
