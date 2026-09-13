@@ -1,5 +1,39 @@
 # Changelog
 
+## 2026-09-13 — SUMO PRIMARY service characterization preparation
+
+- Fixed a 51-point, all-PRIMARY saturated discharge experiment for SUMO 1.25,
+  with 0.2 s green-time spacing, 100 s queue formation and 120 observed cycles.
+- Mapped the four nominal CTM PRIMARY targets without applying feedback share a
+  second time to microscopic discharge, and allowed only fixed eight-cycle
+  interleaving of adjacent green durations when one measured point is inadequate.
+- Limited the first server run to capacity characterization. Every selected
+  platform--recovery sequence still requires direct saturated validation before
+  the continuous-route propagation matrix can run.
+
+## 2026-09-13 — Event-propagation susceptibility result
+
+- Completed all 24 fixed GPU2 CTM cases in one CPU process; all 16 event-reference
+  contrasts were valid and stable, and all eight G2/G3 comparisons were
+  qualitatively consistent without making a numerical-convergence claim.
+- Found seven K2 conditions and one K1 condition. Equal shared-lane forcing could
+  yield different propagation depth, while matched primary-deficit coordinates
+  retained different timing and storage responses; neither scalar coordinate is
+  sufficient by itself.
+- Reclassified normalized primary deficit as an implementation check and system
+  vehicle time as non-discriminating in this matrix. With no post-event service
+  reserve, the run does not measure recovery or traffic-signal-system resilience.
+
+## 2026-09-13 — Real-data candidate linkability recheck
+
+- Ranked Melbourne as the lowest-cost next linkability probe, with Amsterdam and
+  Sydney retained as backups; no validation-city role was assigned.
+- Kept real-event modelling on hold because the Melbourne event API needs a
+  `KeyId`, 15-minute public SCATS flow cannot adjudicate the fixed short-duration
+  cascade endpoints, and actual supply loss and recovery remain unverified.
+- Limited the next permitted action to one event, one nearby signal site and one
+  site-day after access is available; no bulk download or cross-city field splice.
+
 ## 2026-09-13 — Event-propagation server execution amendment
 
 - Retained the CPU2 attempt as infrastructure-interrupted after its SSH-owned

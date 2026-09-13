@@ -16,6 +16,9 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `novelty_surveillance_update_2026-09-11.md`：截至 2026-09-11 的深度新颖性监测；逐项核验 77 个一手记录和 31 个 2025--2026 高风险条目，给出逐主张碰撞矩阵、预印本状态、强比较器、真实数据缺口及条件式 Nature 层级证据路线。当前判定为 `CONDITIONAL_GO / NO_NATURE_READINESS`。
 - `nature_signalcontrol_asset_audit_v1.md`：已完成的外部项目资产、许可、污染和受控导入审计；当前结论为全部阻断导入。
 - `real_data_feasibility_v1.md`：公开现实数据的证据链适配、缺口和零结果导向可行性筛查。
+- `m_core_event_propagation_susceptibility_result_2026-09-13.md`：固定 24 条 CTM 条件的技术有效性、二维传播易感性证据、非判别性观测量与无恢复裕度边界。
+- `m_core_event_propagation_sumo_service_mapping_design_2026-09-13.md`：SUMO 1.25 上 51 点全 PRIMARY 饱和放行表征、名义服务目标映射与复合序列直接验证边界。
+- `real_data_candidate_linkability_recheck_2026-09-13.md`：Melbourne、Amsterdam 与 Sydney 的事件—路网—信号—交通状态可联结性复核及单事件最小探针决定。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。

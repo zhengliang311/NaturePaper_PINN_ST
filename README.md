@@ -19,10 +19,22 @@ RSU 或公开 MAP-message 数据集，NYC EVENT 也不提供精确供给损失�
 资料，并并行开展一次非自适应、无控制的 CTM--SUMO 传播易感性反证。项目工作方式见
 [AGENTS.md](AGENTS.md)，数据结论见[公开样本探针](docs/audits/usdot_cvp_public_schema_probe_2026-09-13.md)。
 
-该机制反证现已固定为一个五路段、单车道完全 FIFO 的 CTM 参数矩阵：先在同一 CPU 环境完成
-24 条 G2/G3 条件，分别报告 PRIMARY 服务缺口坐标与共享车道总强迫、连续储存响应及 B--A
-传播次序。G2/G3 只用于定性一致性检查，不称数值收敛；SUMO 传播条件须等待独立的绿时—实现
-服务映射成立后才能执行。详见[事件传播易感性设计](docs/audits/m_core_event_propagation_susceptibility_design_2026-09-13.md)。
+该机制反证的 24 条 G2/G3 CTM 条件已在 GPU2 的单个 CPU 进程中完整执行。16 个事件—参考
+对照全部技术有效，8 个物理事件条件中 1 个为 K1、7 个为 K2，且全部 G2/G3 定性判定一致。
+相同 `psi` 可以产生不同传播深度，匹配 `chi` 也不能复原传播时刻与储存响应，说明单一服务
+缺口或共享车道强迫坐标都不充分；这一结果不能归因为纯回流份额效应。由于事件后服务没有
+消散裕度，本矩阵不评价恢复能力。SUMO 传播条件仍须等待独立绿时—实现服务映射成立后才能
+执行。详见[事件传播易感性结果](docs/audits/m_core_event_propagation_susceptibility_result_2026-09-13.md)。
+
+SUMO 迁移前的 PRIMARY 饱和放行表征已固定为单进口车道上的 51 个绿时点：10 s 周期内
+PRIMARY 绿时从 0 至 10 s 按 0.2 s 递增，每点在 100 s 排队形成后观测 120 个周期。
+服务器结果尚未生成；该试验只测量信号控制服务率并选择候选平台—恢复序列。候选复合序列仍须在服务器直接
+执行，当前不授权连续路由传播矩阵。详见[SUMO 服务映射设计](docs/audits/m_core_event_propagation_sumo_service_mapping_design_2026-09-13.md)。
+
+现实数据候选复核把 Melbourne 列为最低成本的下一项联结性探针，但动态事件 API 需要
+`KeyId`，公开 15 min SCATS 流量也不足以独立裁决 5 min 持续阻塞和 20 min 传播顺序。
+因此 G1/G2、城市角色和现实事件建模仍保持未评估；取得凭据后只允许一个事件、一个邻近信号
+站点和一个站点日的最小探针。详见[现实数据候选复核](docs/audits/real_data_candidate_linkability_recheck_2026-09-13.md)。
 
 计算环境被视为数值测量条件而非科学样本。CPU/GPU、操作系统、SUMO/TraCI、
 Python/科学库和确定性策略的差异必须通过预先定义的成对机器敏感性设计、等价性区间

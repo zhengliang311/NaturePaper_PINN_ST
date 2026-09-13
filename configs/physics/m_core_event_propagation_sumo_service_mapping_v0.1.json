@@ -1,0 +1,86 @@
+{
+  "schema_version": "M-CORE-EVENT-PROPAGATION-SUMO-SERVICE-MAPPING-v0.1",
+  "design_id": "M_CORE_EVENT_PROPAGATION_SUMO_SERVICE_MAPPING_V01",
+  "status": "DEVELOPMENT_ONLY_PRE_RESULT",
+  "execution_location": "GPU2_SUMO_1_25_SERVER_ONLY",
+  "purpose": "Measure the saturated PRIMARY discharge realized by each 10-second signal programme before any shared-approach event-propagation run.",
+  "saturated_capacity_stream": {
+    "movement": "PRIMARY_ONLY",
+    "reason": "Measure the signal-controlled PRIMARY movement capacity once. Planned feedback share enters only the later nominal PRIMARY target and is not applied a second time to a mixed-stream discharge observation.",
+    "feedback_and_fifo_scope": "The continuous-route event-propagation network, not this independent capacity characterization."
+  },
+  "vehicle_and_lane_parameters": {
+    "source_vehicle_count": 6400,
+    "source_headway_seconds": 0.2,
+    "source_departure_end_seconds_exclusive": 1280.0,
+    "approach_lanes": 1,
+    "approach_length_m": 400.0,
+    "outgoing_length_m": 100.0,
+    "free_flow_speed_mps": 5.0,
+    "vehicle_length_m": 5.0,
+    "minimum_gap_m": 7.0,
+    "tau_seconds": 0.6,
+    "sigma": 0.0
+  },
+  "signal_grid": {
+    "cycle_seconds": 10.0,
+    "step_seconds": 0.2,
+    "primary_green_start_seconds": 0.0,
+    "primary_green_end_seconds": 10.0,
+    "primary_green_increment_seconds": 0.2,
+    "planned_point_count": 51,
+    "unused_return_movement_state": "CONTINUOUS_GREEN",
+    "warmup_primary_state": "RED"
+  },
+  "observation": {
+    "warmup_seconds": 100.0,
+    "observation_cycles": 120,
+    "observation_seconds": 1200.0,
+    "run_end_seconds": 1300.0,
+    "primary_service_measure": "First entry of each planned PRIMARY vehicle onto PRIMARY_EXIT during the observation window divided by 1200 seconds.",
+    "saturation_evidence": "At every observed cycle start, APPROACH is occupied and at least one scheduled source vehicle remains due but not inserted. The queued count is retained descriptively but is not required under full green."
+  },
+  "target_mapping": {
+    "planned_feedback_shares": [
+      0.0,
+      0.5
+    ],
+    "density_fractions": [
+      0.3,
+      0.4
+    ],
+    "baseline_target_rate_formula": "(1-phi)*delta*5*(1/12) vehicles per second",
+    "baseline_selection": "Use only a technically valid saturated capacity at or above the nominal target and within oversupply tolerance.",
+    "half_service_target": "one half of the nominal baseline target rate",
+    "absolute_rate_tolerance_veh_per_s": 0.0008333333333333334,
+    "relative_rate_tolerance": 0.01,
+    "recovery_midpoint_ratio_formula": "r+(1-r)*(j+0.5)/8 for j=0,...,7",
+    "recovery_cycle_count": 8,
+    "platform_cycle_count": 8,
+    "cumulative_deficit_absolute_tolerance_vehicles": 0.5,
+    "cumulative_deficit_relative_tolerance": 0.05,
+    "single_green_preference": "Use one measured green when it meets tolerance. Otherwise use an eight-cycle uniformly interleaved programme between two adjacent measured green durations that bracket the target.",
+    "recovery_selection": "Choose a nondecreasing eight-cycle green sequence that first minimizes summed midpoint-rate error, then require predicted cumulative service deficit within max(0.5 vehicle, 5 percent).",
+    "direct_validation": "Every selected 16-cycle platform-plus-recovery sequence must subsequently be run directly under saturated supply before it can authorize the event-propagation matrix.",
+    "failure_action": "HOLD_IF_ANY_REQUIRED_BASELINE_PLATFORM_OR_RECOVERY_TARGET_HAS_NO_TECHNICALLY_VALID_SUPPORT_OR_IF_PREDICTED_CUMULATIVE_DEFICIT_IS_OUTSIDE_TOLERANCE"
+  },
+  "technical_validity": {
+    "required_saturated_cycle_count": 120,
+    "saturated_cycle_definition": "APPROACH occupied and due-not-inserted source count positive at the cycle start",
+    "queued_cycle_count_role": "DESCRIPTIVE_NOT_REQUIRED",
+    "required_signal_readback_mismatches": 0,
+    "required_collision_count": 0,
+    "required_teleport_count": 0,
+    "required_vehicle_ledger_residual": 0,
+    "zero_green_required_primary_crossings": 0
+  },
+  "outputs": [
+    "environment.json",
+    "observations.json",
+    "mapping-decision.json",
+    "run-summary.json",
+    "run.log"
+  ],
+  "authorization": "A CHARACTERIZED result freezes candidate sequences but does not authorize the event-propagation matrix until direct server sequence validation passes.",
+  "claim_boundary": "This is a deterministic saturated-discharge characterization for choosing microscopic signal programmes. It is not an event-propagation result, urban-network validation, resilience evidence or PINN evidence."
+}
