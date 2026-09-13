@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-09-13 — Public CV Pilot schema result
+
+- Confirmed that the public Tampa BSM, TIM and SPaT samples have neither a
+  positive-duration common UTC envelope nor a globally common RSU, and that the
+  official catalog exposes no Tampa MAP-message dataset.
+- Confirmed that the public NYC EVENT schema is warning-centred and lacks exact
+  incident, supply-loss, first-availability, clearance and independent cascade
+  evidence; Tampa and NYC remain separate feasibility screens.
+- Preserved the GPU2 HTTP-403 attempt as an access-environment failure and
+  completed the same fixed metadata probe locally. No row-level payload was kept.
+- Kept G1/G2 unassessed and redirected real-data work to a co-temporal Tampa
+  full-data and independent operational-event request.
+
 ## 2026-09-13 — Public CV Pilot schema probe design
 
 - Fixed a metadata-only probe of the public Tampa BSM, TIM and SPaT samples and

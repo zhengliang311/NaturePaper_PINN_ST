@@ -65,6 +65,35 @@ supplemental_metadata_rechecks:
     adapter_status: "BLOCKED_PENDING_ACCESS_TERMS_AND_CONTENT_BLIND_FIXTURE_MATRIX"
     city_role_assigned: false
     confirmatory_eligibility_established: false
+  - rechecked_on: "2026-09-13"
+    mode: "OFFICIAL_SODA_SCHEMA_AND_AGGREGATES_NO_OUTCOME_SELECTION"
+    fixed_source_commit: "15af3a6a41663081ea1b005cdc1dc52a83e2da21"
+    compact_result: "artifacts/runs/usdot_cvp_schema_15af3a6_local/run_01/schema_probe_result.json"
+    status: "SCHEMA_ACCESSIBLE_BUT_NO_LINKABLE_EVENT_NETWORK_CHAIN"
+    observations:
+      - >-
+        Public Tampa BSM, TIM, and SPaT samples are readable but have no
+        positive-duration three-family UTC envelope and no globally common RSU.
+      - >-
+        The official catalog query found no Tampa MAP-message dataset; display
+        assets whose titles contain Map were excluded from this classification.
+      - >-
+        NYC EVENT is warning-centred and lacks exact event time/location,
+        first-availability, lane-capacity-loss, actual-clearance, and independent
+        network-cascade endpoint fields.
+      - >-
+        Tampa SPaT and TIM nested strings require a source-specific Python-literal
+        parser for the observed public samples; NYC nested EVENT messages parsed as JSON.
+      - >-
+        GPU2 and CPU1 shared egress received HTTP 403 from the first USDOT metadata
+        URL; the fixed probe completed locally, so this is an access-environment
+        limitation rather than evidence that the public asset is absent.
+    next_action: >-
+      Request co-temporal Tampa BSM, TIM, SPaT, MAP, RSU/intersection mapping,
+      message-availability clocks, and independent incident, lane-closure,
+      clearance, and recovery records before real-event modelling.
+    city_role_assigned: false
+    confirmatory_eligibility_established: false
 
 decision_rules:
   required_for_flagship_event_chain:
