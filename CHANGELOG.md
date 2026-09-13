@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-09-13 — SUMO control-state return-boundary replay design
+
+- Replaced the closed fixed-clock comparator with a control-state boundary
+  replay: each lane geometry records ON no-event return crossings once and
+  reuses the same step-aligned times and observed speeds in both CUT arms.
+- Preserved the 8.0 s demand and all baseline limits, with an unconditional
+  stop before disturbed cases if either replay baseline remains unmatched.
+- Fixed a storage-scaled service stress and event-validity checks before any
+  v0.3 trajectory: 20% primary service from 600--760 s, recovery to 840 s,
+  local stopped exposure, late network passage and non-gridlock at 960 s.
+
 ## 2026-09-13 — SUMO baseline recalibration result
 
 - Completed all four fixed v0.2 no-event cases on GPU2 and stopped before every

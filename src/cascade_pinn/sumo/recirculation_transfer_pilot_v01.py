@@ -3,8 +3,8 @@
 The module deliberately contains no SUMO or TraCI import.  It fixes the case
 matrix, deterministic demand, microscopic network assets, event clock and
 analysis contrasts before any trajectory is generated on the server.  The
-current design revision is the no-event baseline recalibration; disturbed
-cases remain defined for later use but are not executable by the runner.
+current design revision uses a frozen ON--NO_EVENT return-boundary replay for
+the CUT control; disturbed cases remain defined for later execution.
 """
 
 from __future__ import annotations
@@ -18,12 +18,12 @@ from typing import Iterable, Mapping, Sequence
 
 STEP_SECONDS = 0.2
 RUN_END_SECONDS = 1200.0
-DESIGN_ID = "M_CORE_RECIRCULATION_SUMO_TRANSFER_BASELINE_RECALIBRATION_V02"
-EXECUTION_PHASE = "NO_EVENT_BASELINE_ONLY"
+DESIGN_ID = "M_CORE_RECIRCULATION_SUMO_CONTROL_REPLAY_V03"
+EXECUTION_PHASE = "CONTROL_REPLAY_BASELINE_THEN_EVENT"
 SOURCE_HEADWAY_SECONDS = 8.0
 EVENT_ONSET_SECONDS = 600.0
-EVENT_MINIMUM_END_SECONDS = 640.0
-EVENT_RECOVERY_END_SECONDS = 720.0
+EVENT_MINIMUM_END_SECONDS = 760.0
+EVENT_RECOVERY_END_SECONDS = 840.0
 SERVICE_CYCLE_SECONDS = 10.0
 MINIMUM_SERVICE_FRACTION = 0.2
 ANALYSIS_END_TIMES_SECONDS = (960.0, 1200.0)
@@ -48,7 +48,7 @@ class Topology(str, Enum):
     """Whether the two return-road halves form a physical feedback path."""
 
     ON = "MATCHED_RETURN_ON"
-    CUT = "MATCHED_RETURN_CUT_INDEPENDENT"
+    CUT = "MATCHED_RETURN_CUT_CONTROL_REPLAY"
 
 
 class ApproachGeometry(str, Enum):
@@ -83,11 +83,23 @@ class VehiclePlan:
     vehicle_id: str
     route_id: str
     depart_seconds: float
+    depart_speed_mps: float | None
     edge_ids: tuple[str, ...]
     source_edge_id: str
     parent_vehicle_id: str | None
     recirculation_count: int
     segment_index: int
+    final_exit: str
+
+
+@dataclass(frozen=True)
+class ReturnBoundaryCrossing:
+    """One frozen ON--NO_EVENT entry into RETURN_IN for CUT replay."""
+
+    parent_vehicle_id: str
+    segment_index: int
+    depart_seconds: float
+    depart_speed_mps: float
     final_exit: str
 
 
@@ -210,18 +222,38 @@ def _source_departures(departure_end_seconds: float) -> Iterable[tuple[int, floa
 
 
 def build_vehicle_plans(
-    topology: Topology | str, *, departure_end_seconds: float = RUN_END_SECONDS
+    topology: Topology | str,
+    *,
+    departure_end_seconds: float = RUN_END_SECONDS,
+    return_boundary_crossings: Sequence[ReturnBoundaryCrossing] | None = None,
 ) -> tuple[VehiclePlan, ...]:
-    """Build the complete fixed source demand and its ON or CUT return paths."""
+    """Build fixed source demand and topology-specific return movements.
+
+    ON vehicles retain their continuous route and therefore reject a replay
+    schedule.  CUT vehicles require the frozen RETURN_IN crossings observed in
+    the matching ON--NO_EVENT reference run; no nominal travel-time clock is
+    available as a fallback.
+    """
 
     topology = Topology(topology)
+    if topology is Topology.ON and return_boundary_crossings is not None:
+        raise ValueError("ON vehicle plans do not accept return-boundary replay")
+    if topology is Topology.CUT and return_boundary_crossings is None:
+        raise ValueError("CUT vehicle plans require ON--NO_EVENT replay crossings")
+
+    replay_crossings = tuple(return_boundary_crossings or ())
+    if topology is Topology.CUT and not replay_crossings:
+        raise ValueError("CUT replay crossings must not be empty")
+
     block = loop_counts_for_block()
     plans: list[VehiclePlan] = []
+    source_specs: dict[str, tuple[int, float, int, str]] = {}
     for source_index, depart_seconds in _source_departures(departure_end_seconds):
         ordinal = source_index + 1
         source_id = f"source_{ordinal:04d}"
         loops = block[source_index % len(block)]
         final_exit = _primary_exit_for_source(source_index)
+        source_specs[source_id] = (ordinal, depart_seconds, loops, final_exit)
 
         if topology is Topology.ON:
             edges = ["SOURCE", "UPSTREAM", "DOWNSTREAM"]
@@ -233,6 +265,7 @@ def build_vehicle_plans(
                     vehicle_id=source_id,
                     route_id=f"route_{source_id}",
                     depart_seconds=depart_seconds,
+                    depart_speed_mps=None,
                     edge_ids=tuple(edges),
                     source_edge_id="SOURCE",
                     parent_vehicle_id=None,
@@ -253,6 +286,7 @@ def build_vehicle_plans(
                 vehicle_id=source_id,
                 route_id=f"route_{source_id}",
                 depart_seconds=depart_seconds,
+                depart_speed_mps=None,
                 edge_ids=tuple(source_edges),
                 source_edge_id="SOURCE",
                 parent_vehicle_id=None,
@@ -261,22 +295,80 @@ def build_vehicle_plans(
                 final_exit=final_exit,
             )
         )
-        base_depart_step = round(depart_seconds / STEP_SECONDS)
-        for segment_index in range(1, loops + 1):
-            feed_depart_step = base_depart_step + 350 + 300 * (segment_index - 1)
-            feed_depart_seconds = feed_depart_step * STEP_SECONDS
-            feed_id = f"feed_{ordinal:04d}_{segment_index:02d}"
-            feed_exit = "RETURN_OUT" if segment_index < loops else final_exit
+
+    if topology is Topology.CUT:
+        by_parent: dict[str, list[ReturnBoundaryCrossing]] = {}
+        seen: set[tuple[str, int]] = set()
+        for crossing in replay_crossings:
+            if not isinstance(crossing, ReturnBoundaryCrossing):
+                raise TypeError("return-boundary replay entries must be ReturnBoundaryCrossing")
+            key = (crossing.parent_vehicle_id, crossing.segment_index)
+            if key in seen:
+                raise ValueError(f"duplicate return-boundary crossing for {key}")
+            seen.add(key)
+            if crossing.parent_vehicle_id not in source_specs:
+                raise ValueError(
+                    f"return-boundary crossing has unknown parent {crossing.parent_vehicle_id}"
+                )
+            _, source_depart_seconds, loops, final_exit = source_specs[
+                crossing.parent_vehicle_id
+            ]
+            if crossing.segment_index < 1 or crossing.segment_index > loops:
+                raise ValueError(
+                    f"return-boundary segment is outside the parent route for {key}"
+                )
+            if crossing.final_exit != final_exit:
+                raise ValueError(f"return-boundary final exit does not match {key}")
+            if (
+                not math.isfinite(crossing.depart_seconds)
+                or crossing.depart_seconds <= source_depart_seconds
+                or not math.isclose(
+                    crossing.depart_seconds / STEP_SECONDS,
+                    round(crossing.depart_seconds / STEP_SECONDS),
+                    abs_tol=1e-9,
+                )
+            ):
+                raise ValueError(f"return-boundary departure time is invalid for {key}")
+            if (
+                not math.isfinite(crossing.depart_speed_mps)
+                or crossing.depart_speed_mps < 0.0
+                or crossing.depart_speed_mps > 5.0 + 1e-9
+            ):
+                raise ValueError(f"return-boundary departure speed is invalid for {key}")
+            by_parent.setdefault(crossing.parent_vehicle_id, []).append(crossing)
+
+        for parent_vehicle_id, parent_crossings in by_parent.items():
+            ordered = sorted(parent_crossings, key=lambda row: row.segment_index)
+            observed_segments = [row.segment_index for row in ordered]
+            if observed_segments != list(range(1, observed_segments[-1] + 1)):
+                raise ValueError(
+                    f"return-boundary segments are not a contiguous prefix for {parent_vehicle_id}"
+                )
+            if any(
+                later.depart_seconds <= earlier.depart_seconds
+                for earlier, later in zip(ordered, ordered[1:])
+            ):
+                raise ValueError(
+                    f"return-boundary times are not increasing for {parent_vehicle_id}"
+                )
+
+        for crossing in replay_crossings:
+            ordinal, _, loops, final_exit = source_specs[crossing.parent_vehicle_id]
+            feed_id = f"feed_{ordinal:04d}_{crossing.segment_index:02d}"
+            feed_exit = (
+                "RETURN_OUT" if crossing.segment_index < loops else final_exit
+            )
             plans.append(
                 VehiclePlan(
                     vehicle_id=feed_id,
                     route_id=f"route_{feed_id}",
-                    depart_seconds=feed_depart_seconds,
+                    depart_seconds=crossing.depart_seconds,
+                    depart_speed_mps=crossing.depart_speed_mps,
                     edge_ids=("RETURN_IN", "UPSTREAM", "DOWNSTREAM", feed_exit),
                     source_edge_id="RETURN_IN",
-                    parent_vehicle_id=source_id,
+                    parent_vehicle_id=crossing.parent_vehicle_id,
                     recirculation_count=loops,
-                    segment_index=segment_index,
+                    segment_index=crossing.segment_index,
                     final_exit=final_exit,
                 )
             )
@@ -527,7 +619,11 @@ def _tls_xml() -> str:
     return _serialize_xml(root)
 
 
-def _routes_xml(topology: Topology, departure_end_seconds: float) -> str:
+def _routes_xml(
+    topology: Topology,
+    departure_end_seconds: float,
+    return_boundary_crossings: Sequence[ReturnBoundaryCrossing] | None = None,
+) -> str:
     root = ET.Element("routes")
     ET.SubElement(
         root,
@@ -551,20 +647,30 @@ def _routes_xml(topology: Topology, departure_end_seconds: float) -> str:
         lcSpeedGain="0.0",
         lcKeepRight="0.0",
     )
-    plans = build_vehicle_plans(topology, departure_end_seconds=departure_end_seconds)
+    plans = build_vehicle_plans(
+        topology,
+        departure_end_seconds=departure_end_seconds,
+        return_boundary_crossings=return_boundary_crossings,
+    )
     for plan in plans:
         ET.SubElement(root, "route", id=plan.route_id, edges=" ".join(plan.edge_ids))
     for plan in plans:
-        ET.SubElement(
-            root,
-            "vehicle",
-            id=plan.vehicle_id,
-            type="deterministic_passenger",
-            route=plan.route_id,
-            depart=f"{plan.depart_seconds:.1f}",
-            departLane="best",
-            departSpeed="max",
+        depart_speed = (
+            "max"
+            if plan.depart_speed_mps is None
+            else format(plan.depart_speed_mps, ".12g")
         )
+        attributes = {
+            "id": plan.vehicle_id,
+            "type": "deterministic_passenger",
+            "route": plan.route_id,
+            "depart": f"{plan.depart_seconds:.1f}",
+            "departLane": "best",
+            "departSpeed": depart_speed,
+        }
+        if plan.source_edge_id == "RETURN_IN":
+            attributes["departPos"] = "0"
+        ET.SubElement(root, "vehicle", **attributes)
     return _serialize_xml(root)
 
 
@@ -583,7 +689,10 @@ def _sumocfg_xml() -> str:
 
 
 def plain_xml_assets(
-    case: PilotCase, *, departure_end_seconds: float = RUN_END_SECONDS
+    case: PilotCase,
+    *,
+    departure_end_seconds: float = RUN_END_SECONDS,
+    return_boundary_crossings: Sequence[ReturnBoundaryCrossing] | None = None,
 ) -> dict[str, str]:
     """Generate the six plain XML inputs consumed by netconvert and SUMO."""
 
@@ -594,7 +703,11 @@ def plain_xml_assets(
         "edges.edg.xml": _edges_xml(case.topology),
         "connections.con.xml": _connections_xml(case),
         "tls.tll.xml": _tls_xml(),
-        "routes.rou.xml": _routes_xml(case.topology, departure_end_seconds),
+        "routes.rou.xml": _routes_xml(
+            case.topology,
+            departure_end_seconds,
+            return_boundary_crossings=return_boundary_crossings,
+        ),
         "pilot.sumocfg": _sumocfg_xml(),
     }
 

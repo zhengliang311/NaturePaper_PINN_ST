@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Run the matched ON/CUT no-event baseline recalibration in SUMO."""
+"""Run the matched ON/CUT control-state return-boundary replay in SUMO."""
 
 from __future__ import annotations
 
 import argparse
 import gzip
 import json
+import math
 import os
 import platform
 import subprocess
@@ -77,11 +78,19 @@ def _version(binary: str) -> dict[str, Any]:
     }
 
 
-def _compile_assets(case: Any, directory: Path, netconvert: str) -> None:
+def _compile_assets(
+    case: Any,
+    directory: Path,
+    netconvert: str,
+    *,
+    return_boundary_crossings: tuple[Any, ...] | None,
+) -> None:
     assets = directory / "assets"
     assets.mkdir(parents=True)
     for name, content in design.plain_xml_assets(
-        case, departure_end_seconds=RUN_END_SECONDS
+        case,
+        departure_end_seconds=RUN_END_SECONDS,
+        return_boundary_crossings=return_boundary_crossings,
     ).items():
         (assets / name).write_text(content, encoding="utf-8", newline="\n")
     command = [
@@ -198,6 +207,34 @@ def _cascade_flags(
     return flags[0], flags[1]
 
 
+def _primary_vehicle_stopped_at_c(
+    connection: Any, approach_geometry: Any
+) -> bool:
+    lanes = (
+        ("DOWNSTREAM_1",)
+        if approach_geometry is design.ApproachGeometry.SEPARATE_LANES
+        else ("DOWNSTREAM_0", "DOWNSTREAM_1")
+    )
+    for lane_id in lanes:
+        lane_length = connection.lane.getLength(lane_id)
+        for vehicle_id in connection.lane.getLastStepVehicleIDs(lane_id):
+            if (
+                connection.vehicle.getSpeed(vehicle_id) > design.STOPPED_SPEED_MPS
+                or connection.vehicle.getLanePosition(vehicle_id)
+                < lane_length - design.UPSTREAM_BOUNDARY_ZONE_METERS
+            ):
+                continue
+            route = connection.vehicle.getRoute(vehicle_id)
+            route_index = connection.vehicle.getRouteIndex(vehicle_id)
+            if (
+                route_index + 1 < len(route)
+                and route[route_index + 1]
+                in {"PRIMARY_SHARED", "PRIMARY_DEDICATED"}
+            ):
+                return True
+    return False
+
+
 def _bin_index(time_seconds: float) -> int | None:
     if time_seconds <= BASELINE_START_SECONDS or time_seconds > BASELINE_END_SECONDS:
         return None
@@ -221,21 +258,54 @@ def _make_metrics(
     )
 
 
+def _make_return_boundary_crossing(
+    source_plan: Any,
+    *,
+    segment_index: int,
+    step_start_seconds: float,
+    observed_speed_mps: float,
+) -> Any:
+    if segment_index < 1 or segment_index > source_plan.recirculation_count:
+        raise PilotRunError(f"unexpected return segment for {source_plan.vehicle_id}")
+    if not math.isfinite(observed_speed_mps) or observed_speed_mps < 0.0:
+        raise PilotRunError(
+            f"invalid return-boundary speed for {source_plan.vehicle_id}"
+        )
+    return design.ReturnBoundaryCrossing(
+        parent_vehicle_id=source_plan.vehicle_id,
+        segment_index=segment_index,
+        depart_seconds=round(
+            round(step_start_seconds / design.STEP_SECONDS) * design.STEP_SECONDS,
+            10,
+        ),
+        depart_speed_mps=observed_speed_mps,
+        final_exit=source_plan.final_exit,
+    )
+
+
 def _run_case(
     case: Any,
     directory: Path,
     *,
     sumo: str,
     netconvert: str,
-) -> tuple[Any, dict[str, Any]]:
+    return_boundary_crossings: tuple[Any, ...] | None = None,
+) -> tuple[Any, dict[str, Any], tuple[Any, ...]]:
     directory.mkdir(parents=True)
-    _compile_assets(case, directory, netconvert)
+    _compile_assets(
+        case,
+        directory,
+        netconvert,
+        return_boundary_crossings=return_boundary_crossings,
+    )
 
     import traci  # type: ignore[import-not-found]
 
     plans = tuple(
         design.build_vehicle_plans(
-            case.topology, departure_end_seconds=RUN_END_SECONDS
+            case.topology,
+            departure_end_seconds=RUN_END_SECONDS,
+            return_boundary_crossings=return_boundary_crossings,
         )
     )
     source_plans = tuple(plan for plan in plans if plan.source_edge_id == "SOURCE")
@@ -279,6 +349,9 @@ def _run_case(
     departed: set[str] = set()
     arrived: set[str] = set()
     last_external_edge: dict[str, str] = {}
+    plan_by_vehicle_id = {plan.vehicle_id: plan for plan in plans}
+    return_crossing_count: dict[str, int] = defaultdict(int)
+    observed_return_crossings: list[Any] = []
     edge_entries = {edge: 0 for edge in design.EDGE_IDS}
     baseline_entries = [defaultdict(int) for _ in range(BASELINE_BIN_COUNT)]
     baseline_occupancy_sums = [
@@ -289,11 +362,14 @@ def _run_case(
     baseline_samples = [0] * BASELINE_BIN_COUNT
     b_flags: list[bool] = []
     a_flags: list[bool] = []
+    primary_constraint_flags: list[bool] = []
     network_time = {end: 0.0 for end in design.ANALYSIS_END_TIMES_SECONDS}
     pending_time = {end: 0.0 for end in design.ANALYSIS_END_TIMES_SECONDS}
     terminal_count = {end: 0 for end in design.ANALYSIS_END_TIMES_SECONDS}
     terminal_network = {end: 0 for end in design.ANALYSIS_END_TIMES_SECONDS}
     terminal_pending = {end: 0 for end in design.ANALYSIS_END_TIMES_SECONDS}
+    terminal_stopped = {end: 0 for end in design.ANALYSIS_END_TIMES_SECONDS}
+    recovery_entry_counts = {name: 0 for name in ("A", "B", "C")}
     collision_ids: set[str] = set()
     teleport_ids: set[str] = set()
     maximum_ledger_residual = 0
@@ -342,10 +418,29 @@ def _run_case(
                         stopped += 1
                     road_id = connection.vehicle.getRoadID(vehicle_id)
                     if road_id and not road_id.startswith(":"):
-                        if last_external_edge.get(vehicle_id) != road_id:
+                        previous_edge = last_external_edge.get(vehicle_id)
+                        if previous_edge != road_id:
                             if road_id in edge_entries:
                                 edge_entries[road_id] += 1
                                 step_entries[road_id] += 1
+                            if (
+                                case.topology is design.Topology.ON
+                                and case.event_arm is design.EventArm.NO_EVENT
+                                and previous_edge == "RETURN_OUT"
+                                and road_id == "RETURN_IN"
+                            ):
+                                source_plan = plan_by_vehicle_id[vehicle_id]
+                                segment_index = return_crossing_count[vehicle_id] + 1
+                                speed = float(connection.vehicle.getSpeed(vehicle_id))
+                                return_crossing_count[vehicle_id] = segment_index
+                                observed_return_crossings.append(
+                                    _make_return_boundary_crossing(
+                                        source_plan,
+                                        segment_index=segment_index,
+                                        step_start_seconds=before,
+                                        observed_speed_mps=speed,
+                                    )
+                                )
                             last_external_edge[vehicle_id] = road_id
                 maximum_stopped = max(maximum_stopped, stopped)
 
@@ -355,6 +450,17 @@ def _run_case(
                 if design.EVENT_ONSET_SECONDS < now <= 960.0 + 1e-9:
                     b_flags.append(b_constrained)
                     a_flags.append(a_constrained)
+                if (
+                    case.event_arm is design.EventArm.EVENT
+                    and design.EVENT_ONSET_SECONDS < now
+                    <= design.EVENT_RECOVERY_END_SECONDS + 1e-9
+                ):
+                    primary_constraint_flags.append(
+                        not service.primary_exit_open
+                        and _primary_vehicle_stopped_at_c(
+                            connection, case.approach_geometry
+                        )
+                    )
 
                 for end in design.ANALYSIS_END_TIMES_SECONDS:
                     if design.EVENT_ONSET_SECONDS < now <= end + 1e-9:
@@ -363,7 +469,14 @@ def _run_case(
                     if abs(now - end) <= design.STEP_SECONDS / 2:
                         terminal_network[end] = len(active_ids)
                         terminal_pending[end] = len(pending_ids)
+                        terminal_stopped[end] = stopped
                         terminal_count[end] = len(active_ids) + len(pending_ids)
+
+                if 920.0 < now <= 960.0 + 1e-9:
+                    for name in recovery_entry_counts:
+                        recovery_entry_counts[name] += sum(
+                            step_entries[edge] for edge in FLOW_EDGES[name]
+                        )
 
                 bin_index = _bin_index(now)
                 if bin_index is not None:
@@ -402,6 +515,37 @@ def _run_case(
     finally:
         connection.close()
 
+    observed_return_crossings_tuple = tuple(
+        sorted(
+            observed_return_crossings,
+            key=lambda row: (
+                row.depart_seconds,
+                row.parent_vehicle_id,
+                row.segment_index,
+            ),
+        )
+    )
+    if (
+        case.topology is design.Topology.ON
+        and case.event_arm is design.EventArm.NO_EVENT
+    ):
+        if len(observed_return_crossings_tuple) != edge_entries["RETURN_IN"]:
+            raise PilotRunError("return-boundary crossing count does not match edge entries")
+        crossing_keys = {
+            (row.parent_vehicle_id, row.segment_index)
+            for row in observed_return_crossings_tuple
+        }
+        if len(crossing_keys) != len(observed_return_crossings_tuple):
+            raise PilotRunError("return-boundary crossing keys are not unique")
+        for vehicle_id, count in return_crossing_count.items():
+            indices = sorted(
+                row.segment_index
+                for row in observed_return_crossings_tuple
+                if row.parent_vehicle_id == vehicle_id
+            )
+            if indices != list(range(1, count + 1)):
+                raise PilotRunError(f"return-boundary segment sequence is invalid for {vehicle_id}")
+
     classification = design.classify_cascade(
         tuple(b_flags),
         tuple(a_flags),
@@ -411,6 +555,33 @@ def _run_case(
         _make_metrics(end, network_time[end], pending_time[end], terminal_count[end])
         for end in design.ANALYSIS_END_TIMES_SECONDS
     )
+    primary_constraint_intervals = design.persistent_intervals(
+        tuple(primary_constraint_flags),
+        start_time_seconds=design.EVENT_ONSET_SECONDS + design.STEP_SECONDS,
+    )
+    if case.event_arm is design.EventArm.EVENT:
+        event_exposure_passed: bool | None = bool(primary_constraint_intervals)
+        recovery_activity_passed: bool | None = all(
+            value > 0 for value in recovery_entry_counts.values()
+        )
+        active_at_primary_end = terminal_network[design.ANALYSIS_END_TIMES_SECONDS[0]]
+        stopped_at_primary_end = terminal_stopped[
+            design.ANALYSIS_END_TIMES_SECONDS[0]
+        ]
+        terminal_not_all_stopped: bool | None = (
+            active_at_primary_end > 0
+            and stopped_at_primary_end < active_at_primary_end
+        )
+        event_interpretability_passed: bool | None = (
+            event_exposure_passed
+            and recovery_activity_passed
+            and terminal_not_all_stopped
+        )
+    else:
+        event_exposure_passed = None
+        recovery_activity_passed = None
+        terminal_not_all_stopped = None
+        event_interpretability_passed = None
     outcome = design.PilotOutcome(
         case=case,
         classification=classification,
@@ -441,12 +612,22 @@ def _run_case(
         "status": "SUCCESS",
         "case": _plain(case),
         "classification": _plain(classification),
+        "captured_control_return_boundary_crossing_count": len(
+            observed_return_crossings_tuple
+        ),
+        "primary_exit_constraint_intervals": _plain(primary_constraint_intervals),
+        "event_exposure_passed": event_exposure_passed,
+        "recovery_entry_counts_920_960": recovery_entry_counts,
+        "recovery_activity_passed": recovery_activity_passed,
+        "terminal_not_all_stopped_at_960": terminal_not_all_stopped,
+        "event_interpretability_passed": event_interpretability_passed,
         "endpoint_metrics": _plain(metrics),
         "baseline_bins": baseline_bins,
         "edge_entries": edge_entries,
         "maximum_stopped_vehicle_count": maximum_stopped,
         "terminal_network_vehicle_count": terminal_network,
         "terminal_scheduled_due_pending_count": terminal_pending,
+        "terminal_stopped_vehicle_count": terminal_stopped,
         "planned_vehicle_count": len(plans),
         "departed_vehicle_count": len(departed),
         "arrived_vehicle_count": len(arrived),
@@ -462,7 +643,7 @@ def _run_case(
         ),
     }
     _write_json(directory / "summary.json", summary)
-    return outcome, summary
+    return outcome, summary, observed_return_crossings_tuple
 
 
 def _baseline_assessment(summaries: list[dict[str, Any]]) -> dict[str, Any]:
@@ -619,13 +800,15 @@ def _run_case_recorded(
     *,
     sumo: str,
     netconvert: str,
-) -> tuple[Any, dict[str, Any]]:
+    return_boundary_crossings: tuple[Any, ...] | None = None,
+) -> tuple[Any, dict[str, Any], tuple[Any, ...]]:
     try:
         return _run_case(
             case,
             directory,
             sumo=sumo,
             netconvert=netconvert,
+            return_boundary_crossings=return_boundary_crossings,
         )
     except Exception as error:
         directory.mkdir(parents=True, exist_ok=True)
@@ -651,6 +834,30 @@ def _baseline_cases() -> tuple[Any, ...]:
     return no_event
 
 
+def _event_cases() -> tuple[Any, ...]:
+    matrix = tuple(design.case_matrix())
+    by_key = {
+        (case.topology, case.approach_geometry, case.event_arm): case
+        for case in matrix
+    }
+    event = tuple(
+        by_key[(topology, geometry, design.EventArm.EVENT)]
+        for geometry in design.ApproachGeometry
+        for topology in design.Topology
+    )
+    if len(event) != 4:
+        raise PilotRunError("case_matrix must contain four EVENT cases")
+    return event
+
+
+def _replay_for_case(
+    case: Any, schedules: dict[Any, tuple[Any, ...]]
+) -> tuple[Any, ...] | None:
+    if case.topology is design.Topology.ON:
+        return None
+    return schedules[case.approach_geometry]
+
+
 def run_study(arguments: argparse.Namespace) -> int:
     output = arguments.output_root.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -673,15 +880,62 @@ def run_study(arguments: argparse.Namespace) -> int:
     )
     outcomes = []
     summaries = []
-    for case in _baseline_cases():
-        outcome, summary = _run_case_recorded(
+    replay_schedules: dict[Any, tuple[Any, ...]] = {}
+    (output / "return-boundary-replay").mkdir()
+    baseline_cases = _baseline_cases()
+    on_no_event = tuple(
+        case for case in baseline_cases if case.topology is design.Topology.ON
+    )
+    cut_no_event = tuple(
+        case for case in baseline_cases if case.topology is design.Topology.CUT
+    )
+
+    for case in on_no_event:
+        outcome, summary, observed_crossings = _run_case_recorded(
             case,
             output / "cases" / case.case_id,
             sumo=arguments.sumo,
             netconvert=arguments.netconvert,
         )
+        if not observed_crossings:
+            raise PilotRunError(f"no return-boundary crossings observed for {case.case_id}")
+        replay_schedules[case.approach_geometry] = observed_crossings
+        _write_json(
+            output
+            / "return-boundary-replay"
+            / f"{case.approach_geometry.value}.json",
+            {
+                "schema_version": "M-CORE-SUMO-RETURN-BOUNDARY-REPLAY-v0.3",
+                "schedule_id": (
+                    f"ON_NO_EVENT_{case.approach_geometry.value}_"
+                    "RETURN_BOUNDARY_REPLAY"
+                ),
+                "source_case_id": case.case_id,
+                "source_event_arm": design.EventArm.NO_EVENT.value,
+                "approach_geometry": case.approach_geometry.value,
+                "step_time_semantics": (
+                    "A crossing first observed after step t is replayed at the "
+                    "start of that step, t-step_seconds."
+                ),
+                "step_seconds": design.STEP_SECONDS,
+                "record_count": len(observed_crossings),
+                "records": observed_crossings,
+            },
+        )
         outcomes.append(outcome)
         summaries.append(summary)
+
+    for case in cut_no_event:
+        outcome, summary, _unused_crossings = _run_case_recorded(
+            case,
+            output / "cases" / case.case_id,
+            sumo=arguments.sumo,
+            netconvert=arguments.netconvert,
+            return_boundary_crossings=_replay_for_case(case, replay_schedules),
+        )
+        outcomes.append(outcome)
+        summaries.append(summary)
+
     baseline = _baseline_assessment(summaries)
     _write_json(output / "baseline-assessment.json", baseline)
     if baseline["status"] != "PASS":
@@ -700,24 +954,96 @@ def run_study(arguments: argparse.Namespace) -> int:
                 "completed_cases": 4,
                 "baseline_status": "FAIL",
                 "event_cases_completed": 0,
+                "return_boundary_replay_record_counts": {
+                    geometry.value: len(records)
+                    for geometry, records in replay_schedules.items()
+                },
             },
         )
         return 2
 
+    event_summaries = []
+    for case in _event_cases():
+        outcome, summary, _unused_crossings = _run_case_recorded(
+            case,
+            output / "cases" / case.case_id,
+            sumo=arguments.sumo,
+            netconvert=arguments.netconvert,
+            return_boundary_crossings=_replay_for_case(case, replay_schedules),
+        )
+        outcomes.append(outcome)
+        summaries.append(summary)
+        event_summaries.append(summary)
+        if not summary["integrity_passed"]:
+            invalid = {
+                "status": "INVALID_EVENT_INTEGRITY",
+                "completed_cases": len(outcomes),
+                "event_cases_completed": len(event_summaries),
+                "invalid_case_id": case.case_id,
+            }
+            _write_json(
+                output / "study-summary.json",
+                {**invalid, "outcomes": outcomes, "baseline_assessment": baseline},
+            )
+            _write_json(output / "run_summary.json", invalid)
+            return 3
+
+    event_interpretability = [
+        {
+            "case": row["case"],
+            "event_exposure_passed": row["event_exposure_passed"],
+            "recovery_activity_passed": row["recovery_activity_passed"],
+            "terminal_not_all_stopped_at_960": row[
+                "terminal_not_all_stopped_at_960"
+            ],
+            "passed": row["event_interpretability_passed"],
+        }
+        for row in event_summaries
+    ]
+    if not all(row["passed"] for row in event_interpretability):
+        invalid = {
+            "status": "EVENT_NOT_INTERPRETABLE",
+            "completed_cases": 8,
+            "event_cases_completed": 4,
+            "baseline_status": baseline["status"],
+            "event_interpretability": event_interpretability,
+        }
+        _write_json(
+            output / "study-summary.json",
+            {
+                **invalid,
+                "outcomes": outcomes,
+                "baseline_assessment": baseline,
+            },
+        )
+        _write_json(output / "run_summary.json", invalid)
+        return 4
+
+    effects = design.summarize_event_effects(tuple(outcomes))
+    correspondence = design.summarize_cut_minus_on(effects)
     study_summary = {
-        "status": "BASELINE_RECALIBRATION_COMPLETE",
+        "status": "COMPLETE",
         "outcomes": outcomes,
         "baseline_assessment": baseline,
+        "event_interpretability": event_interpretability,
+        "event_effects": effects,
+        "cut_minus_on": correspondence,
     }
     _write_json(output / "study-summary.json", study_summary)
     _write_json(
         output / "run_summary.json",
         {
-            "status": "BASELINE_RECALIBRATION_COMPLETE",
-            "completed_cases": 4,
+            "status": "COMPLETE",
+            "completed_cases": 8,
             "baseline_status": baseline["status"],
             "departure_end_seconds": RUN_END_SECONDS,
-            "event_cases_completed": 0,
+            "event_cases_completed": 4,
+            "event_interpretability": event_interpretability,
+            "return_boundary_replay_record_counts": {
+                geometry.value: len(records)
+                for geometry, records in replay_schedules.items()
+            },
+            "correspondence": _plain(correspondence),
         },
     )
     return 0

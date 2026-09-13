@@ -1,0 +1,264 @@
+{
+  "schema_version": "M-CORE-RECIRCULATION-SUMO-CONTROL-REPLAY-v0.3",
+  "design_id": "M_CORE_RECIRCULATION_SUMO_CONTROL_REPLAY_V03",
+  "execution_phase": "CONTROL_REPLAY_BASELINE_THEN_EVENT",
+  "status": "DEVELOPMENT_ONLY_PRE_RESULT",
+  "purpose": "Determine whether replaying the observed no-event ON return-boundary clock can establish a matched CUT microscopic control and preserve the fixed CTM mechanism directions under one bounded signal-service stress.",
+  "relation_to_formal_t2": "SEPARATE_DEVELOPMENT_PILOT",
+  "execution_location": "SERVER_ONLY",
+  "supersedes_for_future_execution": "M_CORE_RECIRCULATION_SUMO_TRANSFER_BASELINE_RECALIBRATION_V02",
+  "case_matrix": {
+    "topology_ids": [
+      "MATCHED_RETURN_ON",
+      "MATCHED_RETURN_CUT_CONTROL_REPLAY"
+    ],
+    "lane_structure_ids": [
+      "SEPARATE_LANES",
+      "SHARED_APPROACH"
+    ],
+    "event_ids": [
+      "NO_EVENT",
+      "EVENT"
+    ],
+    "planned_case_count": 8,
+    "random_seed": 20260913
+  },
+  "fixed_network_and_demand": {
+    "unchanged_from_v0.2_except_cut_return_clock": true,
+    "junction_control": {
+      "A": "UNSIGNALIZED_PRIORITY",
+      "B": "UNSIGNALIZED_PRIORITY",
+      "C": "TRAFFIC_LIGHT"
+    },
+    "free_flow_speed_mps": 5.0,
+    "source_departure_start_seconds": 0.0,
+    "source_departure_end_seconds_exclusive": 1200.0,
+    "source_headway_seconds": 8.0,
+    "source_vehicle_count": 150,
+    "last_source_departure_seconds": 1192.0,
+    "vehicle_length_m": 5.0,
+    "minimum_gap_m": 7.0,
+    "tau_seconds": 0.6,
+    "key_controlled_lane_length_m": 100.0,
+    "stationary_vehicle_footprint_m": 12.0,
+    "nominal_stationary_storage_vehicles": 8.333333333333334
+  },
+  "control_replay_schedule": {
+    "one_schedule_per_lane_structure": true,
+    "donor_case": "MATCHED_RETURN_ON__<LANE_STRUCTURE>__NO_EVENT",
+    "observed_cut_plane": "RETURN_OUT_TO_RETURN_IN",
+    "observation_interval_seconds": [
+      0.0,
+      1200.0
+    ],
+    "required_fields_per_crossing": [
+      "parent_vehicle_id",
+      "segment_index",
+      "depart_seconds",
+      "depart_speed_mps",
+      "final_exit"
+    ],
+    "step_time_semantics": "If a vehicle is first observed on RETURN_IN after a step ending at t, replay departure is requested at the start of that step, t-0.2 seconds, with the speed observed at t.",
+    "schedule_order": "ascending_depart_seconds_then_parent_vehicle_id_then_segment_index",
+    "time_resolution_seconds": 0.2,
+    "schedule_id_rule": "ON_NO_EVENT_<LANE_STRUCTURE>_RETURN_BOUNDARY_REPLAY",
+    "consumers": [
+      "MATCHED_RETURN_CUT_CONTROL_REPLAY__<LANE_STRUCTURE>__NO_EVENT",
+      "MATCHED_RETURN_CUT_CONTROL_REPLAY__<LANE_STRUCTURE>__EVENT"
+    ],
+    "reuse_requirement": "The same ordered entries, departure times, parent identities, segment indices, final exits and requested insertion speeds are used unchanged in CUT_NO_EVENT and CUT_EVENT.",
+    "event_specific_donor_schedule_allowed": false,
+    "schedule_retiming_dropping_or_duplication_allowed": false,
+    "cut_insertion_rule": "At each recorded step-start departure time, request insertion with vehicle-front departPos=0 on RETURN_IN using the recorded parent identity, segment index, final exit and speed. SOURCE vehicles retain the default base departure position. If insertion is not feasible, retain the due entry in the external pending queue until insertion becomes feasible; do not force insertion or alter its scheduled time.",
+    "on_event_return_clock": "ENDOGENOUS_CLOSED_LOOP",
+    "pending_vehicle_definition": "A vehicle is pending only after its scheduled departure time has arrived and SUMO has not yet inserted it; future scheduled vehicles are excluded."
+  },
+  "execution_order": {
+    "phase_1_schedule_donors": [
+      "MATCHED_RETURN_ON__SEPARATE_LANES__NO_EVENT",
+      "MATCHED_RETURN_ON__SHARED_APPROACH__NO_EVENT"
+    ],
+    "phase_2_replay_baselines": [
+      "MATCHED_RETURN_CUT_CONTROL_REPLAY__SEPARATE_LANES__NO_EVENT",
+      "MATCHED_RETURN_CUT_CONTROL_REPLAY__SHARED_APPROACH__NO_EVENT"
+    ],
+    "baseline_gate_scope": "BOTH_LANE_STRUCTURES_MUST_PASS_BEFORE_ANY_EVENT_CASE",
+    "phase_3_event_cases": [
+      "MATCHED_RETURN_ON__SEPARATE_LANES__EVENT",
+      "MATCHED_RETURN_CUT_CONTROL_REPLAY__SEPARATE_LANES__EVENT",
+      "MATCHED_RETURN_ON__SHARED_APPROACH__EVENT",
+      "MATCHED_RETURN_CUT_CONTROL_REPLAY__SHARED_APPROACH__EVENT"
+    ],
+    "simulation_end_seconds": 1200.0,
+    "step_seconds": 0.2,
+    "planned_steps_per_case": 6000,
+    "planned_total_steps": 48000,
+    "steps_before_event_gate": 24000,
+    "time_to_teleport_seconds": -1,
+    "collision_action": "warn"
+  },
+  "baseline_acceptance": {
+    "comparison": "ON_NO_EVENT versus schedule-matched CUT_NO_EVENT within each lane structure",
+    "window_seconds": [
+      400.0,
+      600.0
+    ],
+    "timeseries_bin_seconds": 40.0,
+    "aggregate_relative_difference": "abs(ON-CUT)/max(abs(ON),abs(CUT)); if both values are zero, the difference is zero",
+    "timeseries_normalization": "sum(abs(ON_bin-CUT_bin))/sum(0.5*(abs(ON_bin)+abs(CUT_bin))); if the denominator is zero, equality is required",
+    "maximum_relative_difference_in_A_B_C_and_primary_return_flows": 0.025,
+    "maximum_relative_difference_in_mean_network_vehicle_count": 0.05,
+    "maximum_relative_difference_in_mean_common_link_occupancy": 0.05,
+    "maximum_mean_due_pending_vehicle_count_each_topology": 0.25,
+    "maximum_absolute_difference_in_mean_due_pending_vehicle_count": 0.25,
+    "maximum_normalized_absolute_difference_in_common_link_occupancy_timeseries": 0.1,
+    "maximum_normalized_absolute_difference_in_A_B_C_and_primary_return_flow_timeseries": 0.1,
+    "maximum_normalized_absolute_difference_in_network_vehicle_count_timeseries": 0.1,
+    "common_link_ids": [
+      "UPSTREAM",
+      "DOWNSTREAM"
+    ],
+    "required_no_event_classification": "K0",
+    "maximum_teleport_count": 0,
+    "maximum_collision_count": 0,
+    "required_vehicle_ledger_residual": 0,
+    "failure_action": "STOP_THE_ENTIRE_SUMO_ON_CUT_ROUTE_BEFORE_ANY_EVENT_CASE_WITHOUT_FURTHER_DEMAND_BIN_THRESHOLD_OR_DURATION_TUNING"
+  },
+  "event": {
+    "affected_node": "C",
+    "affected_movements": [
+      "PRIMARY_SHARED",
+      "PRIMARY_DEDICATED"
+    ],
+    "service_cycle_seconds": 10.0,
+    "onset_seconds": 600.0,
+    "minimum_service_fraction": 0.2,
+    "minimum_service_end_seconds": 760.0,
+    "linear_recovery_end_seconds": 840.0,
+    "service_fraction_during_recovery": "0.2 + 0.8 * (time_seconds - 760.0) / 80.0",
+    "service_fraction_after_recovery": 1.0,
+    "return_movement_remains_available": true,
+    "no_event_service_fraction": 1.0,
+    "storage_stress_calculation": {
+      "nominal_primary_arrival_rate_vehicles_per_second": 0.125,
+      "nominal_saturation_rate_vehicles_per_second": 0.3333333333333333,
+      "minimum_service_rate_vehicles_per_second": 0.06666666666666667,
+      "minimum_service_duration_seconds": 160.0,
+      "expected_accumulation_deficit_vehicles": 9.333333333333332,
+      "interpretation": "The expected deficit modestly exceeds the approximately 8.3-vehicle stationary storage of the 100 m controlled lane; it is a preregistered stress scale, not a calibrated prediction."
+    }
+  },
+  "cascade_endpoint": {
+    "analysis_window_seconds": [
+      600.0,
+      960.0
+    ],
+    "path_order": [
+      "B",
+      "A"
+    ],
+    "minimum_persistent_duration_seconds": 5.0,
+    "stopped_speed_threshold_mps": 0.1,
+    "receiver_entry_zone_length_m": 15.0,
+    "upstream_stopline_zone_length_m": 15.0,
+    "maximum_leader_gap_for_receiving_constraint_m": 30.0,
+    "qualification": "For one preregistered path-lane pair, the receiving-lane entry has stopped occupancy and corresponding upstream stop-line demand is stopped behind a stopped leader on that same receiving lane. States are never OR-combined across lane pairs. A and B are unsignalized, and direct C red-signal queues do not count as A or B.",
+    "K0": "Neither boundary has a qualifying persistent interval.",
+    "K1": "B alone has a qualifying persistent interval.",
+    "K2": "B and then A have qualifying persistent intervals with strictly increasing starts."
+  },
+  "event_validity": {
+    "applies_to_each_of_four_event_cases": true,
+    "minimum_contiguous_controlled_primary_stopped_exposure_seconds": 5.0,
+    "controlled_primary_stopped_exposure_definition": "During a closed portion of the pulse-width service cycle, at least one vehicle intending PRIMARY_SHARED or PRIMARY_DEDICATED is stopped below 0.1 m/s within 15 m of the C stop line for one contiguous interval.",
+    "late_passage_window_seconds": [
+      920.0,
+      960.0
+    ],
+    "minimum_A_passages_in_late_window": 1,
+    "minimum_B_passages_in_late_window": 1,
+    "minimum_C_passages_in_late_window": 1,
+    "terminal_check_seconds": 960.0,
+    "required_terminal_network_vehicle_count_greater_than": 0,
+    "required_terminal_stopped_vehicle_count_relation": "stopped_vehicles < network_vehicles",
+    "maximum_teleport_count": 0,
+    "maximum_collision_count": 0,
+    "required_vehicle_ledger_residual": 0,
+    "failure_action": "RETAIN_THE_RUN_AS_INVALID_EXPOSURE_BUT_DO_NOT_COMPUTE_OR_INTERPRET_EVENT_EFFECTS"
+  },
+  "analysis": {
+    "primary_endpoint_seconds": 960.0,
+    "tail_endpoint_seconds": 1200.0,
+    "metric_windows_seconds": [
+      [
+        600.0,
+        960.0
+      ],
+      [
+        600.0,
+        1200.0
+      ]
+    ],
+    "event_effect": "EVENT - NO_EVENT within the same topology and lane structure",
+    "contrast": "(CUT_EVENT - CUT_NO_EVENT) - (ON_EVENT - ON_NO_EVENT)",
+    "raw_cross_topology_totals_compared": false,
+    "total_vehicle_time_definition": "network_vehicle_time plus due-pending-vehicle time; future scheduled vehicles are excluded",
+    "metrics": [
+      "network_vehicle_time",
+      "pending_vehicle_time",
+      "total_vehicle_time",
+      "maximum_stopped_vehicles",
+      "terminal_network_vehicles",
+      "terminal_pending_vehicles",
+      "terminal_total_system_vehicles",
+      "cascade_classification",
+      "B_then_A_first_persistent_start"
+    ]
+  },
+  "correspondence_rule": {
+    "comparison_allowed_only_after_baseline_and_all_event_validity_pass": true,
+    "separate_lanes_classification": {
+      "MATCHED_RETURN_ON": "K2",
+      "MATCHED_RETURN_CUT_CONTROL_REPLAY": "K1"
+    },
+    "shared_approach_classification": {
+      "MATCHED_RETURN_ON": "K2",
+      "MATCHED_RETURN_CUT_CONTROL_REPLAY": "K2"
+    },
+    "total_vehicle_time_difference_in_differences_sign_at_960_and_1200_seconds": {
+      "SEPARATE_LANES": "NEGATIVE",
+      "SHARED_APPROACH": "POSITIVE"
+    },
+    "terminal_total_system_vehicle_difference_in_differences_sign_at_1200_seconds": {
+      "SEPARATE_LANES": "NEGATIVE",
+      "SHARED_APPROACH": "NEGATIVE"
+    },
+    "all_conditions_met_action": "RETAIN_AS_AN_INDEPENDENT_MICROSCOPIC_DEVELOPMENT_CORRESPONDENCE_RESULT",
+    "any_condition_not_met_action": "RETAIN_THE_NEGATIVE_RESULT_LIMIT_THE_CTM_FINDING_TO_ITS_NODE_RULE_AND_PIVOT_MECHANISM"
+  },
+  "result_invariance": {
+    "do_not_change_after_any_replay_or_event_result": [
+      "source_headway",
+      "control_replay_schedule",
+      "network_lengths",
+      "lane_structures",
+      "baseline_window",
+      "baseline_bins",
+      "acceptance_limits",
+      "event_schedule",
+      "cascade_thresholds",
+      "correspondence_rule"
+    ],
+    "no_automatic_extra_dose_resolution_or_duration": true
+  },
+  "claim_boundary": {
+    "scientific_role": "INDEPENDENT_MICROSCOPIC_PRESSURE_TEST",
+    "exact_scale_transfer": false,
+    "formal_t2_evidence": false,
+    "urban_network_evidence": false,
+    "traffic_control_resilience_evidence": false,
+    "pinn_evidence": false,
+    "nature_submission_evidence": false,
+    "statement": "A passing result would show qualitative correspondence in this deterministic lane-based mechanism test only. It is not an exact CTM-to-SUMO scale transfer and is not formal evidence for T2, real urban networks, traffic-control resilience, PINN performance or publication readiness."
+  }
+}
