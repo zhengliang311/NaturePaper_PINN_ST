@@ -62,6 +62,10 @@
   construction preserves total length, cells, initial mass and the A/C junction
   structures while replacing only the severed return input with an independent
   baseline-matched source. G4 is deferred because it would not yet change a decision.
+- Recorded a pre-trajectory execution-host substitution after CPU1 authentication
+  failed and CPU2's previously supported numerical environment was confirmed. The
+  scientific design and budget are unchanged, and old CPU2 arrays remain the required
+  single-source regression reference before any cut-loop case starts.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
