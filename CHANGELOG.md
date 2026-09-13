@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-09-13 — Matched midpoint recirculation cut
+
+- CPU2 completed both exact old-topology regression sentinels and all 12 fixed
+  midpoint-cut science cases: 14 actual cases, 26,880 network steps and
+  4,300,800 cell updates, with no failed or unstarted case.
+- The zero-event CUT state remained analytic and stationary across PF0/PF1/PF2.
+  A server-side compact comparison also matched the common links, the two return
+  half-links, combined return mass, A/B/C flows, network mass and total queue
+  exactly against the closed-return baseline on both grids.
+- PF0 changed from K2 with closed dynamic recirculation to K1 after the cut;
+  PF1/PF2 remained K2, while their finite-window traffic-time contrast changed
+  direction. This bounds the finding to an interaction between recirculation
+  topology and turning-restriction structure.
+- G2/G3 agreed on cascade class, order and the signs of the preselected traffic-time
+  and terminal-mass contrasts, so the fixed G4 condition was not met. The small CTM
+  mechanism study is now frozen; independent SUMO transfer is the next generator test.
+
 ## 2026-09-12 — Server development pilot
 
 - Saved the user's project working instructions in AGENTS.md.
