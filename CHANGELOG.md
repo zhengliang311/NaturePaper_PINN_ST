@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-13 — SUMO control-state replay result
+
+- Completed four no-event cases and two geometry-specific replay schedules,
+  each containing 131 observed return-boundary crossings.
+- Passed vehicle integrity, loading, mean activity and common-link occupancy
+  checks, but both geometries failed at least one fixed baseline flow criterion.
+- Stopped with zero disturbed cases as specified and closed the current SUMO
+  ON/CUT transfer route without shifting replay times or relaxing limits.
+
 ## 2026-09-13 — SUMO control-state return-boundary replay design
 
 - Replaced the closed fixed-clock comparator with a control-state boundary
