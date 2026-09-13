@@ -47,6 +47,9 @@
 - Excluded CPU2's unsupported NumPy 1.26 stack before trajectory generation; the
   cross-host run now uses a separate CPU2 environment within the declared NumPy 2.x
   range and treats host/runtime differences as combined sensitivity, not hardware causality.
+- Added a narrow comparison of the two compact scientific summaries with exact
+  discrete endpoints, a fixed mixed tolerance for continuous results and a separate
+  conservation-residual bound; runtime metadata and wall time are excluded.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
