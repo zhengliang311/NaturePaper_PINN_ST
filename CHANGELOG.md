@@ -39,6 +39,11 @@
 - Fixed the next 24-case road-recirculation and PF0/PF1/PF2 restriction-structure
   study before trajectory generation. The cascade endpoint remains bounded by time 20;
   an extended tail to time 32 only measures residual clearance and cannot create K=2.
+- Added the six-link recirculation model, bounded two-process server runner and
+  trajectory-only analysis of ordered receiving constraints, single/multiple C-node
+  blockers, paired traffic effects, terminal state and numerical conservation.
+- Fixed a same-source CPU1/CPU2 repetition before execution to detect endpoint-changing
+  host/runtime sensitivity; it is not treated as an independent scientific replicate.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
