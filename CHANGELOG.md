@@ -12,6 +12,9 @@
   completed the same fixed metadata probe locally. No row-level payload was kept.
 - Kept G1/G2 unassessed and redirected real-data work to a co-temporal Tampa
   full-data and independent operational-event request.
+- Prepared an external-facing ITS DataHub request for synchronized Tampa message,
+  map, controller, traffic-state and incident/recovery records; contact identity
+  remains intentionally unfilled and nothing was submitted.
 
 ## 2026-09-13 — Public CV Pilot schema probe design
 
