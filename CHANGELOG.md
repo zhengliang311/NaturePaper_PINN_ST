@@ -58,6 +58,10 @@
 - Recorded the restriction-structure interaction, single-blocker K2 cases and the
   unresolved return-loop clearance tail; these development trajectories remain outside
   the formal PINN and urban traffic-signal resilience evidence sets.
+- Fixed a midpoint feedback-cut comparison before implementation. The seven-link
+  construction preserves total length, cells, initial mass and the A/C junction
+  structures while replacing only the severed return input with an independent
+  baseline-matched source. G4 is deferred because it would not yet change a decision.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
