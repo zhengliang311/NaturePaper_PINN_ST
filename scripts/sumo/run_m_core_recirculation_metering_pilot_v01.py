@@ -641,12 +641,14 @@ def _run_case(
                 if design.EVENT_ONSET_SECONDS < now <= RUN_END_SECONDS + 1e-9:
                     target_red_queue_flags.append(target_red_queue)
                     source_entry_delay = source_entry_delay or bool(pending_ids)
-                    source_storage_overflow = source_storage_overflow or bool(
-                        pending_ids
+                    source_storage_overflow = source_storage_overflow or (
+                        case.arm is design.StudyArm.EVENT_SOURCE_METER
+                        and bool(pending_ids)
                     )
                     return_blocked_at_c = _return_vehicle_stopped_at_c(connection)
-                    return_storage_overflow = (
-                        return_storage_overflow or return_blocked_at_c
+                    return_storage_overflow = return_storage_overflow or (
+                        case.arm is design.StudyArm.EVENT_RETURN_METER
+                        and return_blocked_at_c
                     )
                     return_queue_reached_c = (
                         return_queue_reached_c or return_blocked_at_c
@@ -758,7 +760,10 @@ def _run_case(
     harms = []
     if source_storage_overflow or return_storage_overflow:
         harms.append("meter_queue_exceeds_80_m_holding_section")
-    if return_queue_reached_c:
+    if (
+        case.arm is design.StudyArm.EVENT_RETURN_METER
+        and return_queue_reached_c
+    ):
         harms.append("return_meter_queue_propagates_to_C")
     if source_entry_delay:
         harms.append("source_congestion_prevents_scheduled_network_entry")

@@ -87,3 +87,41 @@ K2 降为 K1/K0且级联深度不高于 SOURCE 计量；红灯实际形成至少
 该试验是确定性微观交通机制与控制位置开发试验。车辆、仿真步、案例和运行机器都不是统计重复。
 即使严格支持条件成立，也只说明本小型闭合回流网络中计量位置与回溢传播及有限时域交通累积的
 对应关系，不构成正式 T2、现实道路交通干预、交通信控系统韧性或 PINN 性能证据。
+
+## 执行结果
+
+首个源码提交 `50b6e8b3ccf5d700d71d2dc37756c98009775c9d` 在 GPU2 的首次尝试保留于
+`/home/erzhu419/NaturePaper_PINN_ST_runs/mcore_sumo_identity_metering_50b6e8b_gpu2/run_01`。
+SEPARATE_LANES 在推进交通时间前因 SUMO 1.25 将两个同步控制的主出口编译为
+`RETURN, DEDICATED, SHARED`，而运行器预期 `RETURN, SHARED, DEDICATED`，被运行时映射核对
+拒绝。该次尝试随后完整运行 SHARED_APPROACH 的两个阶段一案例，共计 12,000 步，但整体按
+技术无效停止，不解释其效应。由于两个主出口在全部事件时刻始终接受相同信号状态，修正提交
+`c82ebce` 只对齐编译后组序，不改变路网、需求或控制动作。
+
+修正提交在
+`/home/erzhu419/NaturePaper_PINN_ST_runs/mcore_sumo_identity_metering_c82ebce_gpu2/run_01`
+完成四个阶段一案例、24,000 个 SUMO 步。运行环境为 SUMO/netconvert 1.25.0、Python 3.12.3
+和同一台 GPU2 主机。四例均完整执行 6,000 步，600 s 共同微观状态直接相等，车辆账目最大
+残差为 0，信号命令回读无差异，碰撞与 teleport 均为 0；两种无事件臂均为 K0。
+
+两种事件无计量臂都产生了规定的 C 点停车暴露：SEPARATE_LANES 有 16 个持续区间，
+SHARED_APPROACH 有 11 个，首个区间均从约 614.8 s 开始并超过 5 s。但是两者在 600--960 s
+均未形成 B 或 A 的持续接收约束，级联分类仍为 K0。因此两个几何的阶段一均未成立，四个计量臂
+按事前规则全部未运行，不能计算 RETURN 与 SOURCE 计量收益或靶向优势。
+
+事件仍表现为局部交通累积。SEPARATE_LANES 的事件相对无事件总系统车辆时间在 960 s 和
+1200 s 均增加 674.2 veh·s，两个端点的系统车辆数分别同为 22 和 21。SHARED_APPROACH 的
+相应增量为 276.4 和 826.0 veh·s，端点系统车辆数分别增加 2 和 4；其 1200 s 已到期未进入
+车辆时间增加 949.0 veh·s。四例最大 RETURN 等候队列均为 0，而 SOURCE 等候队列最多为
+6 辆，并存在源入口延迟和紧急制动。这说明固定事件造成了有限时域延误，但没有达到本试验预注册
+的 B--A 级联构造。
+
+完成摘要中曾把无计量臂的源入口延迟同时标为 `meter_queue_exceeds_80_m_holding_section`。该标签
+在计量器始终为绿的案例中不成立；实现已限定只有被激活的目标计量器才可产生计量储存溢出标签。
+原始摘要不改写，此误标签未参与 K、C 暴露或阶段一判定，因而不改变本次停止结论，也不需要重复
+已经确定的四个阶段一案例。
+
+最终处置为 `PHASE_1_NOT_ESTABLISHED_TARGETING_NOT_RUN`。本固定入口计量试验结束，不增加事件
+强度、不修改需求、路长、计量位置或级联判据。紧凑环境、案例、共同状态比较和阶段摘要保留在
+`artifacts/runs/mcore_sumo_identity_metering_c82ebce_gpu2_run01_compact`；逐步轨迹与 XML 资产仅
+保留在 GPU2。该结果不提供正式 T2、城市交通信控系统韧性、PINN 或投稿成熟度证据。

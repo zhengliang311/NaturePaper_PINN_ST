@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-09-13 — Closed-network identity-matched metering result
+
+- Completed four same-network phase-one SUMO cases on GPU2, totalling 24,000
+  simulation steps; all direct 600 s state comparisons, command readbacks and
+  vehicle ledgers passed without collision or teleport.
+- Both lane-use geometries retained K0 under the fixed event despite valid
+  stopped exposure at C, so neither pair of metered arms ran and no targeting
+  effect was estimated.  The event nevertheless increased finite-horizon
+  system traffic time, which remains a local-delay result rather than a
+  registered B--A spillback cascade.
+- Restricted the meter-storage-overflow harm label to an actively metered arm.
+  The completed no-meter summaries had additionally emitted that label from
+  source insertion delay, but it did not enter either phase-one decision.
+
 ## 2026-09-13 — Closed-network identity-matched metering design
 
 - Aligned the SEPARATE_LANES runtime movement check with SUMO 1.25's compiled
