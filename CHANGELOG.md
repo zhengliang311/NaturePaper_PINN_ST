@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-13 — Event-propagation server execution amendment
+
+- Retained the CPU2 attempt as infrastructure-interrupted after its SSH-owned
+  process ended with one six-case group complete and no study or run summary;
+  no compact scientific values were inspected or combined.
+- Moved the unchanged 24-case matrix to one GPU2 Linux CPU process using an
+  isolated Python 3.13.12/NumPy 2.4.3 environment and `nohup`; the GPU is unused,
+  and neither host nor the partial attempt is treated as a scientific replicate.
+
 ## 2026-09-13 — Event-propagation susceptibility design
 
 - Fixed a five-link, one-lane full-FIFO CTM matrix crossing aggregate return
