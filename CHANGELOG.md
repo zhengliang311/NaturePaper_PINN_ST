@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-09-13 — Public CV Pilot schema probe design
+
+- Fixed a metadata-only probe of the public Tampa BSM, TIM and SPaT samples and
+  the New York City EVENT sample, with no city-role assignment or outcome-based
+  record selection.
+- Limited retained output to official field and licence metadata, aggregate
+  time/RSU coverage, attachment names and one structural parse result per nested
+  field; row-level payloads are not retained.
+- Made absence of a common Tampa interval, shared RSU or public MAP-message sample
+  a valid scientific result that redirects work to a full same-window data request.
+  The Tampa and New York City screens remain separate and column names alone never
+  establish event semantics.
+
 ## 2026-09-13 — Closed-network identity-matched metering result
 
 - Completed four same-network phase-one SUMO cases on GPU2, totalling 24,000

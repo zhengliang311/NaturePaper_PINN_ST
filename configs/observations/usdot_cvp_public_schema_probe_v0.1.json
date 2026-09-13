@@ -1,0 +1,96 @@
+{
+  "schema_version": "0.1.0",
+  "probe_id": "USDOT_CVP_PUBLIC_SCHEMA_v0.1",
+  "purpose": "Test whether the current public USDOT CV Pilot samples expose a co-temporal, co-located BSM-TIM-SPaT-MAP chain and exact incident evidence without selecting traffic outcomes.",
+  "official_story": "https://data.transportation.gov/stories/s/Connected-Vehicle-Pilot-CVP-Open-Data/hr8h-ufhq/",
+  "catalog_query": "https://api.us.socrata.com/api/catalog/v1?search_context=data.transportation.gov&q=Tampa%20CV%20Pilot%20MAP&limit=100",
+  "datasets": [
+    {
+      "id": "nm7w-nvbm",
+      "family": "BSM",
+      "site": "Tampa",
+      "expected_name": "Tampa CV Pilot Basic Safety Message (BSM) Sample",
+      "time_field": "metadata_recordgeneratedat",
+      "rsu_field": "metadata_rsuid",
+      "nested_fields": []
+    },
+    {
+      "id": "in46-gmir",
+      "family": "TIM",
+      "site": "Tampa",
+      "expected_name": "Tampa CV Pilot Traveler Information Message (TIM) Sample",
+      "time_field": "metadata_generatedat",
+      "rsu_field": "metadata_rsuid",
+      "nested_fields": [
+        "travelerdataframe_desc_nodes",
+        "travelerdataframe_content"
+      ]
+    },
+    {
+      "id": "xn7c-yu2n",
+      "family": "SPAT",
+      "site": "Tampa",
+      "expected_name": "Tampa CV Pilot Signal Phasing and Timing (SPaT) Sample",
+      "time_field": "metadata_generatedat",
+      "rsu_field": "metadata_rsuid",
+      "intersection_field": "spat_intersections",
+      "nested_fields": [
+        "spat_intersections_2"
+      ]
+    },
+    {
+      "id": "vxmm-9bi5",
+      "family": "EVENT",
+      "site": "New York City",
+      "expected_name": "New York City CV Pilot EVENT Data One Month Sample",
+      "time_field": null,
+      "rsu_field": null,
+      "nested_fields": [
+        "bsmlist",
+        "maplist",
+        "spatlist",
+        "timlist"
+      ]
+    }
+  ],
+  "nyc_event_exact_evidence_requirements": {
+    "exact_event_time": [
+      "eventheader_eventtime",
+      "event_time"
+    ],
+    "exact_event_location": [
+      "eventheader_eventlocation",
+      "event_latitude",
+      "event_longitude"
+    ],
+    "first_available_at": [
+      "available_at",
+      "received_at",
+      "published_at"
+    ],
+    "lane_capacity_loss": [
+      "lanes_blocked",
+      "capacity_loss",
+      "closure_fraction"
+    ],
+    "actual_clearance_or_reopening": [
+      "clearance_time",
+      "reopening_time"
+    ],
+    "independent_network_cascade_endpoint": [
+      "spillback_endpoint",
+      "junction_blockage_endpoint"
+    ]
+  },
+  "decision_rule": {
+    "tampa_joint_sample_necessary_but_not_sufficient_conditions": [
+      "a positive-duration common BSM-TIM-SPaT UTC envelope",
+      "at least one RSU identifier shared by BSM, TIM and SPaT globally",
+      "a public Tampa MAP-message dataset"
+    ],
+    "same_rsu_same_time_cooccurrence_requires_a_separate_joint_query": true,
+    "tampa_and_new_york_city_evidence_must_not_be_combined": true,
+    "column_name_presence_does_not_establish_event_semantics": true,
+    "scientific_negative_is_a_valid_probe_result": true
+  }
+}
