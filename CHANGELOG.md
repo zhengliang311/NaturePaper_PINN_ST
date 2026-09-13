@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-09-13 — SUMO baseline recalibration result
+
+- Completed all four fixed v0.2 no-event cases on GPU2 and stopped before every
+  disturbed case. The lower demand removed gridlock, insertion starvation and
+  structural failures, but the registered baseline still failed.
+- Localized the remaining mismatch to one or two vehicles crossing 40 s window
+  boundaries: long-horizon counts and mean network states matched, whereas the
+  fixed free-flow return clock did not reproduce microscopic return phases.
+- Closed the fixed-clock comparison without relaxing its limits. The next
+  admissible design question is a control-state return-boundary replay; failure
+  there ends this SUMO ON/CUT transfer route.
+
 ## 2026-09-13 — SUMO no-event baseline recalibration
 
 - Recorded the first four-case SUMO result as a true no-event ON-network
