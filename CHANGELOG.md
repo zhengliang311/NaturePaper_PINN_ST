@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-09-13 — Independent SUMO recirculation transfer design
+
+- Fixed an eight-case microscopic ON/CUT comparison before generating any SUMO
+  trajectory, with separate-lane and shared-approach expressions of turning
+  interaction and matched no-event cases run before disturbed cases.
+- Added deterministic full-horizon demand, plain SUMO network/route generation,
+  a C-junction service-loss clock, same-path B-then-A spillback classification,
+  and finite-window event-effect contrasts.
+- Added a server-only TraCI runner that stops before disturbed cases when the
+  no-event flows and common-link states do not match; raw step traces remain on
+  the server and only compact summaries are intended for local retention.
+
 ## 2026-09-13 — Matched midpoint recirculation cut
 
 - CPU2 completed both exact old-topology regression sentinels and all 12 fixed

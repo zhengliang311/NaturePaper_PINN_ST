@@ -1,0 +1,193 @@
+{
+  "schema_version": "M-CORE-RECIRCULATION-SUMO-TRANSFER-v0.1",
+  "design_id": "M_CORE_RECIRCULATION_SUMO_TRANSFER_PILOT_V01",
+  "status": "DEVELOPMENT_ONLY_PRE_RESULT",
+  "purpose": "Test whether the fixed CTM recirculation-by-turning-restriction interaction retains its qualitative direction in a microscopic lane-based traffic simulator.",
+  "relation_to_formal_t2": "SEPARATE_DEVELOPMENT_PILOT",
+  "execution_location": "SERVER_ONLY",
+  "case_matrix": {
+    "topology_ids": [
+      "MATCHED_RETURN_ON",
+      "MATCHED_RETURN_CUT_INDEPENDENT"
+    ],
+    "lane_structure_ids": [
+      "SEPARATE_LANES",
+      "SHARED_APPROACH"
+    ],
+    "event_ids": [
+      "NO_EVENT",
+      "EVENT"
+    ],
+    "planned_case_count": 8,
+    "random_seed": 20260913
+  },
+  "network": {
+    "junction_control": {
+      "A": "UNSIGNALIZED_PRIORITY",
+      "B": "UNSIGNALIZED_PRIORITY",
+      "C": "TRAFFIC_LIGHT"
+    },
+    "internal_junction_lanes": false,
+    "free_flow_speed_mps": 5.0,
+    "source_upstream_downstream_and_primary_length_m": 100.0,
+    "return_half_length_m": 50.0,
+    "upstream_and_downstream_lane_count": 2,
+    "vehicle": {
+      "length_m": 5.0,
+      "minimum_gap_m": 7.0,
+      "tau_seconds": 0.6,
+      "sigma": 0.0,
+      "acceleration_mps2": 2.0,
+      "comfortable_deceleration_mps2": 4.5,
+      "emergency_deceleration_mps2": 9.0,
+      "speed_factor": 1.0,
+      "speed_deviation": 0.0,
+      "lane_change_model": "LC2013",
+      "lane_change_strategic": 1.0,
+      "lane_change_cooperative": 1.0,
+      "lane_change_speed_gain": 0.0,
+      "lane_change_keep_right": 0.0
+    },
+    "separate_lanes": {
+      "return_lane_index": 0,
+      "primary_exit_lane_index": 1
+    },
+    "shared_approach": {
+      "return_and_shared_primary_lane_index": 0,
+      "dedicated_primary_lane_index": 1,
+      "shared_primary_route_fraction": 0.3333333333333333
+    }
+  },
+  "demand": {
+    "source_departure_start_seconds": 0.0,
+    "source_departure_end_seconds_exclusive": 1200.0,
+    "source_headway_seconds": 5.2,
+    "loop_count_block_size": 64,
+    "loop_count_rule": "two_adic_valuation_of_one_based_ordinal_with_ordinal_64_set_to_7",
+    "loop_count_sum_per_block": 64,
+    "cut_unfolding": "Each planned ON traversal of the return midpoint becomes one independently scheduled CUT vehicle on RETURN_IN; the corresponding CUT traversal leaves on RETURN_OUT.",
+    "first_cut_feed_offset_seconds": 70.0,
+    "subsequent_cut_feed_spacing_seconds": 60.0,
+    "insertion_lane": "best",
+    "insertion_speed": "max"
+  },
+  "simulation": {
+    "begin_seconds": 0.0,
+    "end_seconds": 1200.0,
+    "step_seconds": 0.2,
+    "planned_steps_per_case": 6000,
+    "planned_total_steps": 48000,
+    "time_to_teleport_seconds": -1,
+    "collision_action": "warn"
+  },
+  "event": {
+    "affected_node": "C",
+    "affected_movements": [
+      "PRIMARY_SHARED",
+      "PRIMARY_DEDICATED"
+    ],
+    "service_cycle_seconds": 10.0,
+    "onset_seconds": 600.0,
+    "minimum_service_fraction": 0.2,
+    "minimum_service_end_seconds": 640.0,
+    "linear_recovery_end_seconds": 720.0,
+    "return_movement_remains_available": true
+  },
+  "baseline_acceptance": {
+    "window_seconds": [
+      400.0,
+      600.0
+    ],
+    "maximum_relative_difference_in_A_B_C_and_primary_return_flows": 0.025,
+    "maximum_relative_difference_in_mean_network_vehicle_count": 0.05,
+    "maximum_absolute_difference_in_mean_pending_vehicle_count": 0.25,
+    "same_phase_timeseries_bin_seconds": 10.0,
+    "same_phase_common_link_ids": [
+      "UPSTREAM",
+      "DOWNSTREAM"
+    ],
+    "maximum_normalized_absolute_difference_in_common_link_occupancy_timeseries": 0.1,
+    "maximum_normalized_absolute_difference_in_A_B_C_and_primary_return_flow_timeseries": 0.1,
+    "maximum_relative_difference_in_mean_common_link_occupancy": 0.05,
+    "maximum_normalized_absolute_difference_in_network_vehicle_count_timeseries": 0.1,
+    "timeseries_normalization": "sum(abs(ON_bin-CUT_bin))/sum(0.5*(abs(ON_bin)+abs(CUT_bin))); if the denominator is zero, equality is required",
+    "required_no_event_classification": "K0",
+    "maximum_teleport_count": 0,
+    "maximum_collision_count": 0,
+    "failure_action": "STOP_BEFORE_EVENT_CASES"
+  },
+  "cascade_endpoint": {
+    "path_order": [
+      "B",
+      "A"
+    ],
+    "minimum_persistent_duration_seconds": 5.0,
+    "stopped_speed_threshold_mps": 0.1,
+    "receiver_entry_zone_length_m": 15.0,
+    "upstream_stopline_zone_length_m": 15.0,
+    "maximum_leader_gap_for_receiving_constraint_m": 30.0,
+    "separate_lanes_path_lane_index": 1,
+    "shared_approach_path_lane_index": 0,
+    "qualification": "A boundary is active only when a stopped vehicle occupies the preselected receiving lane entry zone and a stopped front vehicle on a corresponding upstream lane has a stopped leader on that exact receiving lane within 30 m. A and B are unsignalized priority junctions, so their boundary state cannot be caused by a red signal.",
+    "K0": "Neither boundary has a qualifying persistent interval.",
+    "K1": "B alone has a qualifying persistent interval.",
+    "K2": "B and then A have qualifying persistent intervals with strictly increasing starts."
+  },
+  "analysis": {
+    "primary_window_seconds": [
+      600.0,
+      960.0
+    ],
+    "tail_window_seconds": [
+      600.0,
+      1200.0
+    ],
+    "raw_cross_topology_totals_compared": false,
+    "pending_vehicle_definition": "A vehicle is pending only after its scheduled departure time has arrived and SUMO has not yet inserted it; future scheduled vehicles are excluded.",
+    "contrast": "(CUT_EVENT - CUT_NO_EVENT) - (ON_EVENT - ON_NO_EVENT)",
+    "metrics": [
+      "network_vehicle_time",
+      "pending_vehicle_time",
+      "total_vehicle_time",
+      "maximum_stopped_vehicles",
+      "terminal_network_vehicles",
+      "terminal_pending_vehicles",
+      "cascade_classification",
+      "B_then_A_first_persistent_start"
+    ]
+  },
+  "correspondence_rule": {
+    "separate_lanes_classification": {
+      "MATCHED_RETURN_ON": "K2",
+      "MATCHED_RETURN_CUT_INDEPENDENT": "K1"
+    },
+    "shared_approach_classification": {
+      "MATCHED_RETURN_ON": "K2",
+      "MATCHED_RETURN_CUT_INDEPENDENT": "K2"
+    },
+    "total_vehicle_time_difference_in_differences_sign": {
+      "SEPARATE_LANES": "NEGATIVE",
+      "SHARED_APPROACH": "POSITIVE"
+    },
+    "tail_terminal_total_vehicle_difference_in_differences_sign": "NEGATIVE",
+    "all_conditions_met_action": "CONTINUE_TO_REAL_ENDPOINT_MAPPING_AS_DEVELOPMENT",
+    "any_condition_not_met_action": "LIMIT_CTM_FINDING_AND_PIVOT_MECHANISM"
+  },
+  "result_invariance": {
+    "do_not_change_after_any_event_result": [
+      "demand",
+      "network_lengths",
+      "lane_structures",
+      "event_schedule",
+      "cascade_thresholds",
+      "correspondence_rule"
+    ],
+    "no_automatic_extra_dose_or_resolution": true
+  },
+  "limitations": [
+    "This is a deterministic microscopic mechanism pilot, not an empirical city experiment.",
+    "Lane-level service availability is a physical correspondence test, not an exact implementation of the CTM partial-FIFO coefficient.",
+    "Cases, vehicles, time steps and machines are not statistical replicates.",
+    "The pilot provides no evidence for adaptive signal-control benefit, urban traffic-control resilience, PINN performance or publication readiness."
+  ]
+}
