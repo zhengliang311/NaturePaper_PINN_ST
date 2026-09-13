@@ -112,15 +112,24 @@ def test_assets_fix_meter_storage_and_signal_movements() -> None:
         "0",
     )
     assert controlled[("DOWNSTREAM", "RETURN_OUT")] == (pilot.C_TLS_ID, "0", "0")
-    assert controlled[("DOWNSTREAM", "PRIMARY_SHARED")] == (
+    assert controlled[("DOWNSTREAM", "PRIMARY_SHARED")][0::2] == (
         pilot.C_TLS_ID,
-        "1",
         "1",
     )
-    assert controlled[("DOWNSTREAM", "PRIMARY_DEDICATED")] == (
+    assert controlled[("DOWNSTREAM", "PRIMARY_DEDICATED")][0::2] == (
         pilot.C_TLS_ID,
-        "2",
         "1",
+    )
+    assert {
+        controlled[("DOWNSTREAM", "PRIMARY_SHARED")][1],
+        controlled[("DOWNSTREAM", "PRIMARY_DEDICATED")][1],
+    } == {"1", "2"}
+    assert runner._expected_controlled_links(
+        pilot.ApproachGeometry.SEPARATE_LANES
+    )[pilot.C_TLS_ID] == (
+        (("DOWNSTREAM_0", "RETURN_OUT_0"),),
+        (("DOWNSTREAM_1", "PRIMARY_DEDICATED_0"),),
+        (("DOWNSTREAM_1", "PRIMARY_SHARED_0"),),
     )
 
 

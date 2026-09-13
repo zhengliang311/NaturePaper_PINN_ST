@@ -174,8 +174,8 @@ def _expected_controlled_links(geometry: Any) -> dict[str, tuple[tuple[tuple[str
     if geometry is design.ApproachGeometry.SEPARATE_LANES:
         c_links = (
             (("DOWNSTREAM_0", "RETURN_OUT_0"),),
-            (("DOWNSTREAM_1", "PRIMARY_SHARED_0"),),
             (("DOWNSTREAM_1", "PRIMARY_DEDICATED_0"),),
+            (("DOWNSTREAM_1", "PRIMARY_SHARED_0"),),
         )
     else:
         c_links = (

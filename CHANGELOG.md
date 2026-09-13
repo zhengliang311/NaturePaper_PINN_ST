@@ -2,6 +2,9 @@
 
 ## 2026-09-13 — Closed-network identity-matched metering design
 
+- Aligned the SEPARATE_LANES runtime movement check with SUMO 1.25's compiled
+  ordering of the two synchronously controlled primary exits after the first
+  case was correctly rejected before advancing traffic time.
 - Fixed an eight-case closed-return SUMO comparison of no event, event without
   metering, return-targeted metering and equal-action source metering across two
   lane-use geometries, using independent full-horizon reruns and direct 600 s
