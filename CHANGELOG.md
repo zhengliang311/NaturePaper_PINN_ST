@@ -32,6 +32,10 @@
   server runner and a trajectory-only summary of persistent receiving constraints.
   Cascade depth counts only strictly ordered, distinct upstream junction boundaries;
   event-node capacity limitation and the external source queue are excluded.
+- CPU1 completed all twelve serial-network cases. Both grids identified K=2 for
+  downstream losses 0.5/0.8, K=0 for the 0.25 control, and the prescribed K=1/K=0
+  limits for middle/upstream location controls. Strong location controls retain
+  terminal density tails at time 20, so constraint release is not called full clearance.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
