@@ -1,11 +1,11 @@
-"""Step-coupled external queue for a single-source road-network CTM.
+"""Step-coupled external queues for a road-network CTM.
 
-The coupling in this module is deliberately narrow.  It supports exactly one
-external source and one aggregate conserved vehicle class, while allowing one
-or more external sinks.  At every boundary it computes ``Q / dt + arrival``
-before advancing the network, supplies that value as the source-link demand,
-uses the realised source inflow as admission, and then applies the canonical
-non-negative full-drain queue update.
+The coupling in this module supports one or more external sources, exactly one
+aggregate conserved vehicle class, and one or more external sinks.  At every
+source boundary it computes ``Q / dt + arrival`` before advancing the network,
+supplies that value as the source-link demand, uses the realised source inflow
+as admission, and then applies the canonical non-negative full-drain queue
+update.
 
 This is a software verification primitive.  It neither allocates aggregate
 flow among several vehicle classes nor infers a total-delay estimand.
@@ -1215,7 +1215,7 @@ def _require_acyclic_network_spec(spec: NetworkReplaySpec) -> None:
 
 @dataclass(frozen=True, slots=True)
 class QueuedNetworkSimulationResult:
-    """Tamper-evident coupled network and single external-queue history."""
+    """Tamper-evident coupled network and external-source queue history."""
 
     source_link_ids: tuple[str, ...]
     sink_link_ids: tuple[str, ...]
@@ -1236,8 +1236,6 @@ class QueuedNetworkSimulationResult:
         sinks = _ordered_identifiers(self.sink_link_ids, name="sink_link_ids")
         classes = _ordered_identifiers(self.class_ids, name="class_ids")
         links = _ordered_identifiers(self.link_ids, name="link_ids")
-        if len(sources) != 1:
-            raise ValueError("queued network supports exactly one external source")
         if len(classes) != 1:
             raise ValueError("queued network supports exactly one aggregate vehicle class")
         lanes = _strict_lane_counts(self.lane_counts, link_ids=links)
@@ -1358,13 +1356,16 @@ class QueuedNetworkSimulationResult:
             raise ValueError("network and external-queue horizons must match")
         if self.network_result.dt != self.external_queues.dt:
             raise ValueError("network and external-queue dt must match exactly")
-        available = self.external_queues.step_start_available_rates[:, 0, 0]
-        admitted = self.external_queues.admitted_rates[:, 0, 0]
-        source_id = sources[0]
-        if not np.array_equal(self.network_result.source_demand_history[source_id], available):
-            raise ValueError("network source demand must equal Q/dt + arrival at every step")
-        if not np.array_equal(self.network_result.source_inflows[source_id], admitted):
-            raise ValueError("external queue admission must equal realised source inflow")
+        for source_index, source_id in enumerate(sources):
+            available = self.external_queues.step_start_available_rates[:, source_index, 0]
+            admitted = self.external_queues.admitted_rates[:, source_index, 0]
+            if not np.array_equal(
+                self.network_result.source_demand_history[source_id],
+                available,
+            ):
+                raise ValueError("network source demand must equal Q/dt + arrival at every step")
+            if not np.array_equal(self.network_result.source_inflows[source_id], admitted):
+                raise ValueError("external queue admission must equal realised source inflow")
         expected_sink_history = np.stack(
             [self.network_result.sink_outflows[sink_id] for sink_id in sinks], axis=1
         )[:, :, None]
@@ -1492,21 +1493,20 @@ def run_queued_synchronous_network(
     arrival_rates: object,
     start_time: object = 0.0,
 ) -> QueuedNetworkSimulationResult:
-    """Advance a single-source CTM with an explicitly step-coupled queue.
+    """Advance a single-class CTM with explicitly step-coupled source queues.
 
-    ``arrival_rates`` must have exact shape ``(steps, 1, 1)`` and
-    ``initial_queues`` exact shape ``(1, 1)``.  Requiring explicit source and
-    class axes prevents scalar or singleton broadcasting from concealing a
-    future multi-source or multi-class interpretation.
+    For ``S`` source links, ``arrival_rates`` must have exact shape
+    ``(steps, S, 1)`` and ``initial_queues`` exact shape ``(S, 1)``.  Source
+    axes follow ``source_link_ids`` exactly; the conserved-class axis remains
+    restricted to one aggregate vehicle class.
     """
 
     sources = _ordered_identifiers(source_link_ids, name="source_link_ids")
     sinks = _ordered_identifiers(sink_link_ids, name="sink_link_ids")
     classes = _ordered_identifiers(class_ids, name="class_ids")
-    if len(sources) != 1:
-        raise ValueError("queued network supports exactly one external source")
     if len(classes) != 1:
         raise ValueError("queued network supports exactly one aggregate vehicle class")
+    source_count = len(sources)
     start = _strict_binary64(start_time, name="start_time", nonnegative=False)
     initial_queue = _strict_float64_array(
         initial_queues,
@@ -1520,17 +1520,17 @@ def run_queued_synchronous_network(
         ndim=3,
         nonnegative=True,
     )
-    if initial_queue.shape != (1, 1):
-        raise ValueError("initial_queues must have exact shape (1, 1)")
-    if arrivals.shape[1:] != (1, 1) or arrivals.shape[0] < 1:
-        raise ValueError("arrival_rates must have exact nonempty shape (steps, 1, 1)")
+    if initial_queue.shape != (source_count, 1):
+        raise ValueError("initial_queues must have exact shape (sources, 1)")
+    if arrivals.shape[1:] != (source_count, 1) or arrivals.shape[0] < 1:
+        raise ValueError(
+            "arrival_rates must have exact nonempty shape (steps, sources, 1)"
+        )
 
     links, junctions, strict_sink_supplies = _safe_static_network(network)
     link_ids = tuple(link.link_id for link in links)
     expected_sources = tuple(link.link_id for link in links if link.upstream_node is None)
     expected_sinks = tuple(link.link_id for link in links if link.downstream_node is None)
-    if len(expected_sources) != 1:
-        raise ValueError("network must contain exactly one external source link")
     if sources != expected_sources:
         raise ValueError("source_link_ids must exactly match network link order")
     if sinks != expected_sinks:
@@ -1562,14 +1562,18 @@ def run_queued_synchronous_network(
     flux_history = {
         link.link_id: np.empty((steps_count, link.n_cells + 1), dtype=np.float64) for link in links
     }
-    source_history = {sources[0]: np.empty(steps_count, dtype=np.float64)}
+    source_history = {
+        source_id: np.empty(steps_count, dtype=np.float64) for source_id in sources
+    }
     sink_history = {sink_id: np.empty(steps_count, dtype=np.float64) for sink_id in sinks}
-    source_demand_history = {sources[0]: np.empty(steps_count, dtype=np.float64)}
+    source_demand_history = {
+        source_id: np.empty(steps_count, dtype=np.float64) for source_id in sources
+    }
     sink_supply_history = {sink_id: np.empty(steps_count, dtype=np.float64) for sink_id in sinks}
     for link_id in link_ids:
         density_history[link_id][0] = state[link_id]
 
-    queue_history = np.empty((steps_count + 1, 1, 1), dtype=np.float64)
+    queue_history = np.empty((steps_count + 1, source_count, 1), dtype=np.float64)
     queue_history[0] = initial_queue
     available_history = np.empty_like(arrivals)
     admitted_history = np.empty_like(arrivals)
@@ -1577,37 +1581,80 @@ def run_queued_synchronous_network(
     node_history: list[Mapping[str, object]] = []
 
     for step in range(steps_count):
-        with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
-            available = queue_history[step, 0, 0] / dt + arrivals[step, 0, 0]
-        if not math.isfinite(float(available)) or available < 0.0:
-            raise ValueError("step-start source availability must remain finite and non-negative")
-        available_history[step, 0, 0] = available
-        stepping_network = SynchronousNetworkCTM(
-            links=links,
-            junctions=junctions,
-            dt=dt,
-            source_demands={sources[0]: float(available)},
-            sink_supplies=strict_sink_supplies,
-            mass_balance_tolerance=float(network.mass_balance_tolerance),
-            require_acyclic=bool(network.require_acyclic),
-        )
-        result = stepping_network.step(state, time=float(times[step]))
-        admitted = float(result.flows.source_inflows[sources[0]])
-        if admitted < 0.0 or admitted > float(available):
-            raise RuntimeError("realised source inflow left the available-flow interval")
-        admitted_history[step, 0, 0] = admitted
-        with np.errstate(over="ignore", invalid="ignore"):
-            next_queue = dt * (float(available) - admitted)
-        if not math.isfinite(next_queue) or next_queue < 0.0:
-            raise RuntimeError("canonical external-queue update became invalid")
-        queue_history[step + 1, 0, 0] = next_queue
+        if source_count == 1:
+            with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+                available = queue_history[step, 0, 0] / dt + arrivals[step, 0, 0]
+            if not math.isfinite(float(available)) or available < 0.0:
+                raise ValueError(
+                    "step-start source availability must remain finite and non-negative"
+                )
+            available_history[step, 0, 0] = available
+            stepping_network = SynchronousNetworkCTM(
+                links=links,
+                junctions=junctions,
+                dt=dt,
+                source_demands={sources[0]: float(available)},
+                sink_supplies=strict_sink_supplies,
+                mass_balance_tolerance=float(network.mass_balance_tolerance),
+                require_acyclic=bool(network.require_acyclic),
+            )
+            result = stepping_network.step(state, time=float(times[step]))
+            admitted = float(result.flows.source_inflows[sources[0]])
+            if admitted < 0.0 or admitted > float(available):
+                raise RuntimeError("realised source inflow left the available-flow interval")
+            admitted_history[step, 0, 0] = admitted
+            with np.errstate(over="ignore", invalid="ignore"):
+                next_queue = dt * (float(available) - admitted)
+            if not math.isfinite(next_queue) or next_queue < 0.0:
+                raise RuntimeError("canonical external-queue update became invalid")
+            queue_history[step + 1, 0, 0] = next_queue
+        else:
+            with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+                available_by_source = (
+                    queue_history[step, :, 0] / dt + arrivals[step, :, 0]
+                )
+            if not np.all(np.isfinite(available_by_source)) or np.any(
+                available_by_source < 0.0
+            ):
+                raise ValueError(
+                    "step-start source availability must remain finite and non-negative"
+                )
+            available_history[step, :, 0] = available_by_source
+            stepping_network = SynchronousNetworkCTM(
+                links=links,
+                junctions=junctions,
+                dt=dt,
+                source_demands={
+                    source_id: float(available_by_source[source_index])
+                    for source_index, source_id in enumerate(sources)
+                },
+                sink_supplies=strict_sink_supplies,
+                mass_balance_tolerance=float(network.mass_balance_tolerance),
+                require_acyclic=bool(network.require_acyclic),
+            )
+            result = stepping_network.step(state, time=float(times[step]))
+            admitted_by_source = np.array(
+                [result.flows.source_inflows[source_id] for source_id in sources],
+                dtype=np.float64,
+            )
+            if np.any(admitted_by_source < 0.0) or np.any(
+                admitted_by_source > available_by_source
+            ):
+                raise RuntimeError("realised source inflow left the available-flow interval")
+            admitted_history[step, :, 0] = admitted_by_source
+            with np.errstate(over="ignore", invalid="ignore"):
+                next_queues = dt * (available_by_source - admitted_by_source)
+            if not np.all(np.isfinite(next_queues)) or np.any(next_queues < 0.0):
+                raise RuntimeError("canonical external-queue update became invalid")
+            queue_history[step + 1, :, 0] = next_queues
 
         state = MappingProxyType({link_id: result.densities[link_id] for link_id in link_ids})
         for link_id in link_ids:
             density_history[link_id][step + 1] = result.densities[link_id]
             flux_history[link_id][step] = result.flows.link_fluxes[link_id]
-        source_history[sources[0]][step] = admitted
-        source_demand_history[sources[0]][step] = result.flows.raw_source_demands[sources[0]]
+        for source_id in sources:
+            source_history[source_id][step] = result.flows.source_inflows[source_id]
+            source_demand_history[source_id][step] = result.flows.raw_source_demands[source_id]
         for sink_id in sinks:
             sink_history[sink_id][step] = result.flows.sink_outflows[sink_id]
             sink_supply_history[sink_id][step] = result.flows.raw_sink_supplies[sink_id]

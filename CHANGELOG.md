@@ -66,6 +66,19 @@
   failed and CPU2's previously supported numerical environment was confirmed. The
   scientific design and budget are unchanged, and old CPU2 arrays remain the required
   single-source regression reference before any cut-loop case starts.
+- Generalized the existing queued-network coupling from one to multiple external
+  sources while retaining one aggregate vehicle class. The original scalar path is
+  unchanged; both preselected old cases retained identical pre-event and analysis
+  result bindings after the modification.
+- Added the seven-link midpoint-cut model, its two-source server runner, a compact
+  trajectory summarizer and a CUT-versus-return-ON event-effect comparison. The runner
+  recomputes both single-source sentinels and starts no CUT cases unless every retained
+  array and selected scientific summary field exactly matches the prior CPU2 run.
+- The focused integration set passes 104 tests covering the queue core, old and new
+  mechanism models, execution budgets, fail-closed sentinel ordering, zero-event
+  analytic state, cascade endpoints, two-source queues and cross-topology contrasts.
+- Bound G4 escalation to strict G2/G3 sign reversals in traffic-time or terminal-mass
+  effects; zero-to-nonzero changes and descriptive density/flow metrics cannot trigger it.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 

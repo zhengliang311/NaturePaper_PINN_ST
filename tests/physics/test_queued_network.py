@@ -115,6 +115,28 @@ def _two_sink_network() -> SynchronousNetworkCTM:
     )
 
 
+def _two_source_network() -> SynchronousNetworkCTM:
+    return SynchronousNetworkCTM(
+        links=(
+            _link("source_a", None, "merge"),
+            _link("source_b", None, "merge"),
+            _link("sink", "merge", None),
+        ),
+        junctions=(
+            NetworkJunction(
+                node_id="merge",
+                node_type="priority_merge",
+                incoming_links=("source_a", "source_b"),
+                outgoing_links=("sink",),
+                priorities=(1.0, 1.0),
+            ),
+        ),
+        dt=0.1,
+        source_demands={"source_a": 0.0, "source_b": 0.0},
+        sink_supplies={"sink": 10.0},
+    )
+
+
 def _general_internal_network() -> SynchronousNetworkCTM:
     return SynchronousNetworkCTM(
         links=(
@@ -297,7 +319,57 @@ def test_identity_axes_require_exact_tuples(field: str) -> None:
         )
 
 
-def test_rejects_multiple_classes_and_network_sources() -> None:
+def test_two_asymmetric_sources_retain_axis_order_and_close_mass_ledger() -> None:
+    network = _two_source_network()
+    initial = _initial(network)
+    initial["source_a"][:] = network.links[0].fd.jam_density
+    arrivals = np.array(
+        [
+            [[2.0], [0.5]],
+            [[0.0], [0.25]],
+            [[0.0], [0.0]],
+        ],
+        dtype=np.float64,
+    )
+
+    result = run_queued_synchronous_network(
+        network,
+        initial,
+        source_link_ids=("source_a", "source_b"),
+        sink_link_ids=("sink",),
+        class_ids=("aggregate_vehicle",),
+        lane_counts={"source_a": 1, "source_b": 1, "sink": 1},
+        initial_queues=np.array([[0.1], [0.0]], dtype=np.float64),
+        arrival_rates=arrivals,
+    )
+
+    assert result.source_link_ids == ("source_a", "source_b")
+    assert result.arrival_rates.shape == (3, 2, 1)
+    assert result.queues.shape == (4, 2, 1)
+    assert result.step_start_available_rates[0, 0, 0] == 3.0
+    assert result.step_start_available_rates[0, 1, 0] == 0.5
+    assert result.admitted_rates[0, 0, 0] == 0.0
+    assert result.admitted_rates[0, 1, 0] == 0.5
+    assert result.queues[1, 0, 0] == pytest.approx(0.3)
+    assert result.queues[1, 1, 0] == 0.0
+    for source_index, source_id in enumerate(result.source_link_ids):
+        np.testing.assert_array_equal(
+            result.network_result.source_demand_history[source_id],
+            result.step_start_available_rates[:, source_index, 0],
+        )
+        np.testing.assert_array_equal(
+            result.network_result.source_inflows[source_id],
+            result.admitted_rates[:, source_index, 0],
+        )
+    np.testing.assert_allclose(result.augmented_mass_ledger.step_residuals, 0.0, atol=1e-14)
+    np.testing.assert_allclose(
+        result.augmented_mass_ledger.cumulative_residuals,
+        0.0,
+        atol=1e-14,
+    )
+
+
+def test_rejects_multiple_classes() -> None:
     network = _line_network()
     with pytest.raises(ValueError, match="exactly one aggregate"):
         run_queued_synchronous_network(
@@ -311,35 +383,49 @@ def test_rejects_multiple_classes_and_network_sources() -> None:
             arrival_rates=np.zeros((1, 1, 1), dtype=np.float64),
         )
 
-    multi_source = SynchronousNetworkCTM(
-        links=(
-            _link("source_a", None, "merge"),
-            _link("source_b", None, "merge"),
-            _link("sink", "merge", None),
-        ),
-        junctions=(
-            NetworkJunction(
-                node_id="merge",
-                node_type="priority_merge",
-                incoming_links=("source_a", "source_b"),
-                outgoing_links=("sink",),
-                priorities=(1.0, 1.0),
-            ),
-        ),
-        dt=0.1,
-        source_demands={"source_a": 0.0, "source_b": 0.0},
-        sink_supplies={"sink": 10.0},
-    )
-    with pytest.raises(ValueError, match="exactly one external source"):
+
+
+def test_rejects_two_source_axis_order_and_missing_dimensions() -> None:
+    network = _two_source_network()
+    common = {
+        "network": network,
+        "initial_densities": _initial(network),
+        "sink_link_ids": ("sink",),
+        "class_ids": ("aggregate_vehicle",),
+        "lane_counts": {"source_a": 1, "source_b": 1, "sink": 1},
+    }
+    with pytest.raises(ValueError, match="source_link_ids.*network link order"):
         run_queued_synchronous_network(
-            multi_source,
-            _initial(multi_source),
-            source_link_ids=("source_a",),
-            sink_link_ids=("sink",),
-            class_ids=("aggregate_vehicle",),
-            lane_counts={"source_a": 1, "source_b": 1, "sink": 1},
-            initial_queues=np.zeros((1, 1), dtype=np.float64),
-            arrival_rates=np.zeros((1, 1, 1), dtype=np.float64),
+            common["network"],
+            common["initial_densities"],
+            source_link_ids=("source_b", "source_a"),
+            sink_link_ids=common["sink_link_ids"],
+            class_ids=common["class_ids"],
+            lane_counts=common["lane_counts"],
+            initial_queues=np.zeros((2, 1), dtype=np.float64),
+            arrival_rates=np.zeros((1, 2, 1), dtype=np.float64),
+        )
+    with pytest.raises(ValueError, match="initial_queues must be 2-dimensional"):
+        run_queued_synchronous_network(
+            common["network"],
+            common["initial_densities"],
+            source_link_ids=("source_a", "source_b"),
+            sink_link_ids=common["sink_link_ids"],
+            class_ids=common["class_ids"],
+            lane_counts=common["lane_counts"],
+            initial_queues=np.zeros(2, dtype=np.float64),
+            arrival_rates=np.zeros((1, 2, 1), dtype=np.float64),
+        )
+    with pytest.raises(ValueError, match="arrival_rates must be 3-dimensional"):
+        run_queued_synchronous_network(
+            common["network"],
+            common["initial_densities"],
+            source_link_ids=("source_a", "source_b"),
+            sink_link_ids=common["sink_link_ids"],
+            class_ids=common["class_ids"],
+            lane_counts=common["lane_counts"],
+            initial_queues=np.zeros((2, 1), dtype=np.float64),
+            arrival_rates=np.zeros((1, 2), dtype=np.float64),
         )
 
 
