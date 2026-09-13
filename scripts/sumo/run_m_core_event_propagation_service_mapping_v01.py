@@ -92,6 +92,14 @@ def _binary_version(binary: str) -> dict[str, Any]:
     }
 
 
+def _reports_sumo_125(version: dict[str, Any]) -> bool:
+    """Accept the SUMO 1.25 banner emitted by the server package."""
+
+    return version["return_code"] == 0 and version["first_line"].strip().endswith(
+        " 1.25.0"
+    )
+
+
 def _compile_assets(directory: Path, netconvert_binary: str) -> None:
     directory.mkdir(parents=True)
     for name, content in design.plain_xml_assets().items():
@@ -361,11 +369,8 @@ def run_study(arguments: argparse.Namespace) -> int:
         "netconvert": netconvert_version,
     }
     _write_json(output / "environment.json", environment)
-    if (
-        sumo_version["return_code"] != 0
-        or "Version 1.25.0" not in sumo_version["first_line"]
-        or netconvert_version["return_code"] != 0
-        or "Version 1.25.0" not in netconvert_version["first_line"]
+    if not _reports_sumo_125(sumo_version) or not _reports_sumo_125(
+        netconvert_version
     ):
         raise ServiceMappingRunError("SUMO and netconvert must both report version 1.25.0")
 

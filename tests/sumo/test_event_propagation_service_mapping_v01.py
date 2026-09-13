@@ -278,3 +278,24 @@ def test_runner_is_server_bound_and_has_no_trajectory_outputs() -> None:
     assert runner._due_vehicle_count(0.0) == 1
     assert runner._due_vehicle_count(99.8) == 500
     assert runner._due_vehicle_count(1280.0) == 6400
+
+
+def test_server_sumo_125_banner_is_accepted() -> None:
+    assert runner._reports_sumo_125(
+        {
+            "return_code": 0,
+            "first_line": "Eclipse SUMO sumo 1.25.0",
+        }
+    )
+    assert runner._reports_sumo_125(
+        {
+            "return_code": 0,
+            "first_line": "Eclipse SUMO netconvert 1.25.0",
+        }
+    )
+    assert not runner._reports_sumo_125(
+        {
+            "return_code": 0,
+            "first_line": "Eclipse SUMO sumo 1.24.0",
+        }
+    )
