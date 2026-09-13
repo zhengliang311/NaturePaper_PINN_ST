@@ -70,8 +70,8 @@ def test_plain_xml_has_one_shared_lane_and_existing_vehicle_parameters() -> None
         )
         for row in connections
     ] == [
-        ("APPROACH", "PRIMARY_EXIT", "0", "0"),
-        ("APPROACH", "RETURN_EXIT", "0", "1"),
+        ("APPROACH", "RETURN_EXIT", "0", "0"),
+        ("APPROACH", "PRIMARY_EXIT", "0", "1"),
     ]
 
     routes = ET.fromstring(assets["routes.rou.xml"])
@@ -88,11 +88,11 @@ def test_plain_xml_has_one_shared_lane_and_existing_vehicle_parameters() -> None
 
 
 def test_signal_clock_and_ctm_scaled_targets_are_exact() -> None:
-    assert mapping.signal_state(99.8, 10.0) == "rG"
+    assert mapping.signal_state(99.8, 10.0) == "Gr"
     assert mapping.signal_state(100.0, 3.0) == "GG"
     assert mapping.signal_state(102.8, 3.0) == "GG"
-    assert mapping.signal_state(103.0, 3.0) == "rG"
-    assert mapping.signal_state(109.8, 3.0) == "rG"
+    assert mapping.signal_state(103.0, 3.0) == "Gr"
+    assert mapping.signal_state(109.8, 3.0) == "Gr"
     assert mapping.signal_state(110.0, 3.0) == "GG"
 
     assert mapping.primary_target_rate(0.0, 0.3) == 0.125

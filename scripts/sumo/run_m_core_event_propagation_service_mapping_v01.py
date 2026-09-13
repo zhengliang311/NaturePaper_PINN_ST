@@ -156,12 +156,12 @@ def _validate_runtime_mapping(connection: Any) -> dict[str, Any]:
         for group in controlled
     )
     expected = (
-        ((design.APPROACH_LANE_ID, f"{design.PRIMARY_EDGE_ID}_0"),),
         ((design.APPROACH_LANE_ID, f"{design.RETURN_EDGE_ID}_0"),),
+        ((design.APPROACH_LANE_ID, f"{design.PRIMARY_EDGE_ID}_0"),),
     )
     if normalized != expected:
         raise ServiceMappingRunError(
-            f"controlled-link order differs from PRIMARY/RETURN design: {normalized!r}"
+            f"controlled-link order differs from RETURN/PRIMARY design: {normalized!r}"
         )
     return {
         "required_lanes_present": True,

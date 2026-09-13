@@ -87,13 +87,13 @@ def planned_movements() -> tuple[str, ...]:
 
 
 def signal_state(time_seconds: float, primary_green_seconds: float) -> str:
-    """Return PRIMARY/RETURN states for the interval starting at ``time_seconds``."""
+    """Return RETURN/PRIMARY states for the interval starting at ``time_seconds``."""
 
     MappingPoint(primary_green_seconds)
     if time_seconds < WARMUP_SECONDS:
-        return "rG"
+        return "Gr"
     position = round((time_seconds - WARMUP_SECONDS) % SERVICE_CYCLE_SECONDS, 10)
-    return "GG" if position < primary_green_seconds - 1e-12 else "rG"
+    return "GG" if position < primary_green_seconds - 1e-12 else "Gr"
 
 
 def _serialize_xml(root: ET.Element) -> str:
@@ -146,7 +146,7 @@ def _connections_xml() -> str:
         "connection",
         **{
             "from": "APPROACH",
-            "to": PRIMARY_EDGE_ID,
+            "to": RETURN_EDGE_ID,
             "fromLane": "0",
             "toLane": "0",
             "tl": TLS_ID,
@@ -158,7 +158,7 @@ def _connections_xml() -> str:
         "connection",
         **{
             "from": "APPROACH",
-            "to": RETURN_EDGE_ID,
+            "to": PRIMARY_EDGE_ID,
             "fromLane": "0",
             "toLane": "0",
             "tl": TLS_ID,
@@ -178,7 +178,7 @@ def _tls_xml() -> str:
         programID="baseline",
         offset="0",
     )
-    ET.SubElement(logic, "phase", duration="100000", state="rG")
+    ET.SubElement(logic, "phase", duration="100000", state="Gr")
     return _serialize_xml(root)
 
 
