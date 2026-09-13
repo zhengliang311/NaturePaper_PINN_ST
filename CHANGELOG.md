@@ -50,6 +50,14 @@
 - Added a narrow comparison of the two compact scientific summaries with exact
   discrete endpoints, a fixed mixed tolerance for continuous results and a separate
   conservation-residual bound; runtime metadata and wall time are excluded.
+- CPU1 and CPU2 each completed all 24 recirculation/PF cases from the same frozen
+  source. Both produced K0=12, K1=2 and K2=10, with zero differences across the
+  preselected discrete and continuous cross-environment comparisons.
+- Preserved the zero-step packaging failures caused by an omitted tracked mechanism
+  configuration, then recovered in new directories from a locally smoke-checked archive.
+- Recorded the restriction-structure interaction, single-blocker K2 cases and the
+  unresolved return-loop clearance tail; these development trajectories remain outside
+  the formal PINN and urban traffic-signal resilience evidence sets.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
