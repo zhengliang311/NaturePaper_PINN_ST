@@ -20,6 +20,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `m_core_event_propagation_sumo_service_mapping_design_2026-09-13.md`：SUMO 1.25 上 51 点全 PRIMARY 饱和放行表征、名义服务目标映射与复合序列直接验证边界。
 - `m_core_event_propagation_sumo_service_mapping_result_2026-09-14.md`：51 点 GPU2 实测容量曲线、两次首步前修正、连续 CTM 目标的离散可实现性及精确服务迁移路线关闭决定。
 - `real_data_candidate_linkability_recheck_2026-09-13.md`：Melbourne、Amsterdam 与 Sydney 的事件—路网—信号—交通状态可联结性复核及单事件最小探针决定。
+- `t0_rarefaction_development_result_2026-09-14.md`：三角 LWR 跨临界稀疏波解析熵解、三网格 CPU1 开发运行和当前证据边界。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-09-14 — T0 triangular-LWR rarefaction development result
+
+- Added the exact cell-average entropy solution for a cross-critical triangular
+  LWR rarefaction, including its critical-density plateau and same-branch contact
+  degeneracies.
+- Ran the fixed 50/100/200-cell development case on CPU1; terminal L1 error
+  decreased at every refinement, with bounded density/flux and numerical-precision
+  mass and ledger residuals.
+- Kept the result at development scope because physical-duration, independent-
+  implementation, network, field-data and PINN evidence remain absent.
+
 ## 2026-09-14 — SUMO PRIMARY service characterization result
 
 - Completed all 51 fixed GPU2 capacity points and 331,500 SUMO steps; every
