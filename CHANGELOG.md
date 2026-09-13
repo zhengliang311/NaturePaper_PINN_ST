@@ -44,6 +44,9 @@
   blockers, paired traffic effects, terminal state and numerical conservation.
 - Fixed a same-source CPU1/CPU2 repetition before execution to detect endpoint-changing
   host/runtime sensitivity; it is not treated as an independent scientific replicate.
+- Excluded CPU2's unsupported NumPy 1.26 stack before trajectory generation; the
+  cross-host run now uses a separate CPU2 environment within the declared NumPy 2.x
+  range and treats host/runtime differences as combined sensitivity, not hardware causality.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
