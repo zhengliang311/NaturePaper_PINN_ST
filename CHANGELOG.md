@@ -28,6 +28,10 @@
   return-on losses 0.5/0.8, while the lower-dose controls remained negative.
   Raw trajectories remain on CPU1; only compact run and constraint summaries
   were retained locally.
+- Added the pre-result twelve-case A--B--C serial road-network pilot, a two-worker
+  server runner and a trajectory-only summary of persistent receiving constraints.
+  Cascade depth counts only strictly ordered, distinct upstream junction boundaries;
+  event-node capacity limitation and the external source queue are excluded.
 
 ## 2026-09-12 — Attempt persistence and worker failure output
 
