@@ -1,0 +1,127 @@
+{
+  "schema_version": "PINN-MOVING-SHOCK-VERTICAL-SLICE-v0.1",
+  "experiment_id": "PINN-MOVING-SHOCK-DEVELOPMENT-v0.1",
+  "status": "FIXED_BEFORE_FIRST_TRAINING",
+  "scope": "SINGLE_CLASS_DEVELOPMENT_VERTICAL_SLICE",
+  "runtime_requirements": {
+    "platform": "Linux",
+    "prelaunch_environment": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    }
+  },
+  "problem": {
+    "equation": "rho_t + f(rho)_x = 0",
+    "flux": "min(v*rho, w*(rho_j-rho))",
+    "domain_length": 1.0,
+    "final_time": 0.24,
+    "fundamental_diagram": {
+      "free_flow_speed": 1.0,
+      "congestion_wave_speed": 0.5,
+      "jam_density": 1.0
+    },
+    "boundary_condition": "FIXED_EXACT_RIEMANN_TRACES_WITH_GODUNOV_REFERENCE_FLUX"
+  },
+  "methods": [
+    {
+      "method_id": "STANDARD_STRONG_FORM_PINN",
+      "physics_loss": "POINTWISE_AUTODIFF_LWR_RESIDUAL"
+    },
+    {
+      "method_id": "WEAK_CV_ENTROPY_CANDIDATE",
+      "physics_loss": "RECTANGULAR_CONTROL_VOLUME_BALANCE_PLUS_EXACT_DISCRETE_KRUZKOV_SUPREMUM"
+    }
+  ],
+  "shared_model": {
+    "hidden_width": 64,
+    "hidden_layers": 4,
+    "activation": "TANH",
+    "output_transform": "JAM_DENSITY_TIMES_SIGMOID",
+    "initialization": "XAVIER_UNIFORM_ZERO_BIAS"
+  },
+  "shared_optimization": {
+    "optimizer": "ADAM",
+    "learning_rate": 0.001,
+    "optimizer_steps": 4096,
+    "early_stopping": false,
+    "mixed_precision": false,
+    "dtype": "FLOAT64"
+  },
+  "shared_sampling": {
+    "fixed_for_all_optimizer_steps": true,
+    "initial_condition_cells": 128,
+    "initial_condition_quadrature_order": 4,
+    "boundary_time_points_per_side": 128,
+    "strong_form_interior_points": 1024,
+    "weak_control_volumes": 64,
+    "weak_face_quadrature_order": 4,
+    "weak_space_half_width": 0.025,
+    "weak_time_half_width": 0.006,
+    "equal_physics_network_evaluations_per_step": true
+  },
+  "loss_weights": {
+    "initial_condition": 10.0,
+    "boundary_trace": 10.0,
+    "physics": 1.0,
+    "entropy": 1.0
+  },
+  "strong_form_definition": {
+    "residual": "AUTODIFF_RHO_T_PLUS_PIECEWISE_TRIANGULAR_FLUX_SLOPE_TIMES_RHO_X",
+    "normalization": "JAM_DENSITY_OVER_FINAL_TIME_PLUS_CAPACITY_OVER_LENGTH"
+  },
+  "weak_entropy_definition": {
+    "entropy_family": "KRUZKOV_ABSOLUTE_VALUE",
+    "entropy_flux": "G(max(a,k),max(b,k))-G(min(a,k),min(b,k))",
+    "k_supremum_breakpoints": "ZERO_CRITICAL_JAM_AND_STOP_GRADIENT_FACE_DENSITIES",
+    "positive_defect_penalty": "MEAN_SQUARED_RELU_OF_CELLWISE_SUPREMUM",
+    "normalization": "JAM_DENSITY_TIMES_CONTROL_VOLUME_WIDTH"
+  },
+  "reference": {
+    "analytical_solution": "RANKINE_HUGONIOT_MOVING_SHOCK_CELL_AVERAGES",
+    "finite_volume_solver": "GODUNOV_CTM",
+    "godunov_cells": 400,
+    "godunov_cfl": 0.8
+  },
+  "evaluation": {
+    "times": [0.06, 0.12, 0.18, 0.24],
+    "spatial_cells": 400,
+    "cell_average_quadrature_order": 4,
+    "boundary_time_quadrature_order": 64,
+    "entropy_control_volume_x_cells": 16,
+    "entropy_control_volume_t_cells": 8,
+    "entropy_face_quadrature_order": 4,
+    "entropy_violation_tolerance": 1e-08,
+    "shock_position_definition": "UNIQUE_INCREASING_MID_DENSITY_CROSSING",
+    "shock_minimum_resolved_jump_fraction": 0.5
+  },
+  "scenarios": [
+    {"scenario_id": "MS01", "left_density": 0.20, "right_density": 0.80, "discontinuity": 0.60, "seed": 26091401},
+    {"scenario_id": "MS02", "left_density": 0.10, "right_density": 0.50, "discontinuity": 0.38, "seed": 26091402},
+    {"scenario_id": "MS03", "left_density": 0.05, "right_density": 0.40, "discontinuity": 0.30, "seed": 26091403},
+    {"scenario_id": "MS04", "left_density": 0.15, "right_density": 0.60, "discontinuity": 0.45, "seed": 26091404},
+    {"scenario_id": "MS05", "left_density": 0.25, "right_density": 0.70, "discontinuity": 0.62, "seed": 26091405},
+    {"scenario_id": "MS06", "left_density": 0.30, "right_density": 0.90, "discontinuity": 0.70, "seed": 26091406},
+    {"scenario_id": "MS07", "left_density": 0.12, "right_density": 0.75, "discontinuity": 0.50, "seed": 26091407},
+    {"scenario_id": "MS08", "left_density": 0.28, "right_density": 0.55, "discontinuity": 0.58, "seed": 26091408}
+  ],
+  "cost_accounting": {
+    "record_optimizer_steps": true,
+    "record_backward_passes": true,
+    "record_network_point_evaluations": true,
+    "record_parameter_count": true,
+    "record_wall_seconds": true,
+    "record_peak_accelerator_memory_bytes": true
+  },
+  "output_policy": {
+    "allowed_files": ["run-summary.json", "run.log"],
+    "save_checkpoints": false,
+    "save_field_trajectories": false,
+    "save_training_history": false
+  },
+  "claim_boundary": {
+    "highest_permitted_result_status": "DEVELOPMENT_COMPLETED",
+    "gp1_decision_authorized": false,
+    "fifteen_percent_threshold_applies": false,
+    "publication_claim_authorized": false,
+    "note": "One moving-shock development class only; not the four-class 200-scenario GP1 pilot."
+  }
+}
