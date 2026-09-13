@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-14 — SUMO PRIMARY service characterization result
+
+- Completed all 51 fixed GPU2 capacity points and 331,500 SUMO steps; every
+  point met saturated-supply and technical-validity conditions.
+- Observed a stepped discharge curve. The 200-vehicle nominal baseline maps to
+  202.5 vehicles under the nearest admissible eight-cycle programme, exceeding
+  the fixed two-vehicle tolerance; a second 100-vehicle target is also unavailable.
+- Closed the exact-service SUMO transfer route without relaxing tolerances and
+  did not run direct compound sequences or the continuous-route propagation matrix.
+
 ## 2026-09-13 — SUMO PRIMARY service characterization preparation
 
 - Fixed a 51-point, all-PRIMARY saturated discharge experiment for SUMO 1.25,

@@ -26,10 +26,10 @@ RSU 或公开 MAP-message 数据集，NYC EVENT 也不提供精确供给损失�
 消散裕度，本矩阵不评价恢复能力。SUMO 传播条件仍须等待独立绿时—实现服务映射成立后才能
 执行。详见[事件传播易感性结果](docs/audits/m_core_event_propagation_susceptibility_result_2026-09-13.md)。
 
-SUMO 迁移前的 PRIMARY 饱和放行表征已固定为单进口车道上的 51 个绿时点：10 s 周期内
-PRIMARY 绿时从 0 至 10 s 按 0.2 s 递增，每点在 100 s 排队形成后观测 120 个周期。
-服务器结果尚未生成；该试验只测量信号控制服务率并选择候选平台—恢复序列。候选复合序列仍须在服务器直接
-执行，当前不授权连续路由传播矩阵。详见[SUMO 服务映射设计](docs/audits/m_core_event_propagation_sumo_service_mapping_design_2026-09-13.md)。
+SUMO 迁移前的 51 点 PRIMARY 饱和放行表征已在 GPU2 完成，331,500 个仿真步和 51/51
+个容量点均技术有效。实测容量呈离散台阶；`phi=0, delta=0.4` 的 200 辆/1200 s 基准目标
+最近可构造为 202.5 辆，超过既定 2 辆容差，另一项 100 辆目标也不可用。因此关闭精确服务
+匹配路线，不执行复合序列和连续路由传播矩阵。详见[SUMO 服务映射结果](docs/audits/m_core_event_propagation_sumo_service_mapping_result_2026-09-14.md)。
 
 现实数据候选复核把 Melbourne 列为最低成本的下一项联结性探针，但动态事件 API 需要
 `KeyId`，公开 15 min SCATS 流量也不足以独立裁决 5 min 持续阻塞和 20 min 传播顺序。
