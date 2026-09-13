@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-09-13 — Closed-network identity-matched metering design
+
+- Fixed an eight-case closed-return SUMO comparison of no event, event without
+  metering, return-targeted metering and equal-action source metering across two
+  lane-use geometries, using independent full-horizon reruns and direct 600 s
+  microscopic-state equality checks.
+- Placed both meters in every network with matched 80 m holding and 20 m release
+  distances, and fixed a storage-scaled 30% program with 700 red simulation
+  steps while preserving the existing C service-loss event.
+- Separated implementation invalidity from retained policy harms and fixed the
+  finite-horizon traffic-time, cascade and strict targeting-support rules before
+  implementation or trajectory generation.
+
 ## 2026-09-13 — SUMO control-state replay result
 
 - Completed four no-event cases and two geometry-specific replay schedules,
