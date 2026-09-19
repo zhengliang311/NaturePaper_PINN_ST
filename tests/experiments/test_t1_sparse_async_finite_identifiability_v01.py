@@ -81,6 +81,15 @@ def test_contract_fixes_candidate_library_information_design_and_true_budget() -
     assert "PINN_performance_or_necessity" in config["claim_boundary"]["does_not_establish"]
 
 
+def test_runner_loads_only_the_standalone_independent_ltm_file() -> None:
+    assert runner.INDEPENDENT_LTM_PATH == (
+        ROOT / "src" / "cascade_pinn" / "reference" / "independent_merge_diverge_ltm.py"
+    )
+    assert runner.run_empty_merge_diverge_ltm.__module__ == (
+        "_t1_independent_merge_diverge_ltm"
+    )
+
+
 def test_server_guard_precedes_any_forward_traffic_call(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

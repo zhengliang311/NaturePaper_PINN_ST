@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-20 — T1 finite-identifiability server import correction
+
+- Preserved the GPU1 preflight failure before any output directory or traffic
+  evolution: an unrelated eager SciPy import lacked a compiled component.
+- Loaded the same standalone independent LTM file directly, avoiding the unused
+  package initializer without changing the solver or scientific contract.
+
 ## 2026-09-20 — T1 sparse-asynchronous finite-library identifiability design
 
 - Fixed a 27-member supply-loss/recovery candidate library on the completed T1

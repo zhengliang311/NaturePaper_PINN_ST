@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import platform
 import socket
@@ -27,12 +28,27 @@ from cascade_pinn.observations.missingness import (  # noqa: E402
     SparseAsyncMask,
     generate_sparse_async_mask,
 )
-from cascade_pinn.reference.independent_merge_diverge_ltm import (  # noqa: E402
-    LINK_IDS,
-    EmptyMergeDivergeLTMResult,
-    run_empty_merge_diverge_ltm,
-    triangular_capacity,
-)
+
+
+INDEPENDENT_LTM_PATH = SRC / "cascade_pinn" / "reference" / "independent_merge_diverge_ltm.py"
+
+
+def _load_independent_ltm_module() -> Any:
+    module_name = "_t1_independent_merge_diverge_ltm"
+    specification = importlib.util.spec_from_file_location(module_name, INDEPENDENT_LTM_PATH)
+    if specification is None or specification.loader is None:
+        raise ImportError("cannot load the fixed independent merge-diverge LTM")
+    module = importlib.util.module_from_spec(specification)
+    sys.modules[module_name] = module
+    specification.loader.exec_module(module)
+    return module
+
+
+_INDEPENDENT_LTM = _load_independent_ltm_module()
+LINK_IDS = _INDEPENDENT_LTM.LINK_IDS
+EmptyMergeDivergeLTMResult = _INDEPENDENT_LTM.EmptyMergeDivergeLTMResult
+run_empty_merge_diverge_ltm = _INDEPENDENT_LTM.run_empty_merge_diverge_ltm
+triangular_capacity = _INDEPENDENT_LTM.triangular_capacity
 
 
 DEFAULT_CONFIG = (
