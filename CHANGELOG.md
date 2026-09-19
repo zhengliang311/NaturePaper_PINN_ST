@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-20 — T1 CTM-to-LTM cross-generator finite-identifiability design
+
+- Fixed one 25 m Godunov-CTM reference outside the unchanged 27-member
+  independent-LTM candidate tensor while preserving the five minute-count
+  channels, delayed sparse mask, issue times and half-vehicle envelope.
+- Defined mutually exclusive empty, parameter-compensation, non-unique and
+  target-singleton outcomes; minimax residuals remain explanatory only.
+- Direct-loaded the same independent LTM file in the reused physical runner to
+  avoid an unused package initializer; no traffic mathematics or budget changed.
+
 ## 2026-09-20 — NDW full-candidate structured-linkability design
 
 - Fixed a new current snapshot that maps every eligible v3 measurement site to

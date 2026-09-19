@@ -32,6 +32,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t1_physical_merge_diverge_ltm_ctm_result_2026-09-19.md`：六次服务器求解、节点传播时序与曲线网格一致性，以及源边界辅助预期反证的局部激波解释。
 - `t1_sparse_async_finite_identifiability_design_2026-09-20.md`：在固定 T1 独立 LTM 上用 27 个供给—恢复候选、五通道分钟计数和单一稀疏异步掩码检验有限兼容集合收缩的结果前设计。
 - `t1_sparse_async_finite_identifiability_result_2026-09-20.md`：27 个独立 LTM 候选的完整服务器结果；固定稀疏兼容集合按 `9/6/1/1` 收缩并在 2700 s 成为真值单例，解释限于同模型有限候选库。
+- `t1_ctm25_ltm_cross_generator_identifiability_design_2026-09-20.md`：以一次 25 m Godunov-CTM 外部参考检验原 27 个独立 LTM 候选的跨数值生成器有限集合稳健性；服务器交通演化尚未开始。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。

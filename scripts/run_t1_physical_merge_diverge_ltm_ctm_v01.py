@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import platform
 import sys
 import time
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 import numpy as np
@@ -24,12 +26,31 @@ from cascade_pinn.physics import (  # noqa: E402
     SynchronousNetworkCTM,
     TriangularFundamentalDiagram,
 )
-from cascade_pinn.reference.independent_merge_diverge_ltm import (  # noqa: E402
-    LINK_IDS,
-    EmptyMergeDivergeLTMResult,
-    run_empty_merge_diverge_ltm,
-    triangular_capacity,
+
+
+INDEPENDENT_LTM_PATH = (
+    SRC / "cascade_pinn" / "reference" / "independent_merge_diverge_ltm.py"
 )
+
+
+def _load_independent_ltm_module() -> ModuleType:
+    module_name = "_t1_physical_independent_merge_diverge_ltm"
+    specification = importlib.util.spec_from_file_location(
+        module_name, INDEPENDENT_LTM_PATH
+    )
+    if specification is None or specification.loader is None:
+        raise ImportError("cannot load the fixed independent merge-diverge LTM")
+    module = importlib.util.module_from_spec(specification)
+    sys.modules[module_name] = module
+    specification.loader.exec_module(module)
+    return module
+
+
+_INDEPENDENT_LTM = _load_independent_ltm_module()
+LINK_IDS = _INDEPENDENT_LTM.LINK_IDS
+EmptyMergeDivergeLTMResult = _INDEPENDENT_LTM.EmptyMergeDivergeLTMResult
+run_empty_merge_diverge_ltm = _INDEPENDENT_LTM.run_empty_merge_diverge_ltm
+triangular_capacity = _INDEPENDENT_LTM.triangular_capacity
 
 
 SOURCE_IDS = ("SOURCE_A", "SOURCE_B")
