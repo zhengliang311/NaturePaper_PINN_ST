@@ -228,6 +228,12 @@ Rankine--Hugoniot 构造错误。因此停止当前弱控制体候选的第三�
 [有限体积算术—相位证书结果](docs/audits/pinn_moving_shock_fv_arithmetic_phase_certificate_result_2026-09-20.md)与
 [相位配对比较器设计](docs/audits/pinn_moving_shock_phase_matched_fv_continuum_comparator_design_2026-09-20.md)、
 [相位配对比较器结果](docs/audits/pinn_moving_shock_phase_matched_fv_continuum_comparator_result_2026-09-20.md)。
+三份既有摘要随后通过零求解综合：原生有限体积 48 个网格、4 个阳性控制体中的 29 个候选，
+以及连续比较器的 768 个相位终端记录均被逐项覆盖。当前固定实现和 MS01--MS16 范围内的
+表示特异诊断套件因此可用于后续前瞻性方法评价；旧 PINN 输出不可重评，既有阴性结论不变，
+GP1、继续训练和论文主张仍未授权。详见
+[诊断证据综合设计](docs/audits/pinn_moving_shock_diagnostic_evidence_synthesis_design_2026-09-20.md)与
+[诊断证据综合结果](docs/audits/pinn_moving_shock_diagnostic_evidence_synthesis_result_2026-09-20.md)。
 
 ## v2.2 的核心收窄
 

@@ -1,0 +1,105 @@
+{
+  "schema_version": "PINN-MOVING-SHOCK-DIAGNOSTIC-EVIDENCE-SYNTHESIS-v0.1",
+  "experiment_id": "PINN-MOVING-SHOCK-DIAGNOSTIC-EVIDENCE-SYNTHESIS-v0.1",
+  "status": "FIXED_ZERO_SOLVER_SYNTHESIS",
+  "scope": {
+    "purpose": "QUALIFY_THE_REPRESENTATION_SPECIFIC_DIAGNOSTIC_SUITE_FOR_PROSPECTIVE_METHOD_EVALUATION_ONLY",
+    "scenario_ids": [
+      "MS01", "MS02", "MS03", "MS04", "MS05", "MS06", "MS07", "MS08",
+      "MS09", "MS10", "MS11", "MS12", "MS13", "MS14", "MS15", "MS16"
+    ],
+    "finite_volume_cell_counts": [400, 800, 1600],
+    "finite_volume_interpretation": "FIXED_GODUNOV_IMPLEMENTATION_AND_RECORDED_NUMERICAL_ENVIRONMENT_ONLY",
+    "prior_pinn_model_fields_available_for_reevaluation": false
+  },
+  "expected_inputs": {
+    "qualification": {
+      "schema_version": "PINN-MOVING-SHOCK-DIAGNOSTIC-QUALIFICATION-v0.2",
+      "experiment_id": "PINN-MOVING-SHOCK-DIAGNOSTIC-QUALIFICATION-v0.2",
+      "source_revision": "1eeb427cff5f9908682d626c68cfe33006a4d310",
+      "status": "PAUSE_FINITE_VOLUME_ROUTE_REJECTED",
+      "decision_flags": {
+        "gp1_decision_authorized": false,
+        "pinn_training_authorized": false,
+        "publication_claim_authorized": false
+      }
+    },
+    "arithmetic_certificate": {
+      "schema_version": "PINN-MOVING-SHOCK-FV-ARITHMETIC-PHASE-CERTIFICATE-v0.1",
+      "experiment_id": "PINN-MOVING-SHOCK-FV-ARITHMETIC-PHASE-CERTIFICATE-v0.1",
+      "source_revision": "19c01e32d10fb29ab1fe133b2ed8df57d8867477",
+      "status": "DIAGNOSTIC_COMPLETED",
+      "decision_flags": {
+        "gp1_decision_authorized": false,
+        "pinn_training_authorized": false,
+        "publication_claim_authorized": false,
+        "qualification_status_changed": false
+      }
+    },
+    "continuum_comparator": {
+      "schema_version": "PINN-MOVING-SHOCK-PHASE-MATCHED-FV-CONTINUUM-COMPARATOR-v0.1",
+      "experiment_id": "PINN-MOVING-SHOCK-PHASE-MATCHED-FV-CONTINUUM-COMPARATOR-v0.1",
+      "source_revision": "8b4b487ef1f44b4a6cdaf2572bdb7d23f6a730b4",
+      "status": "CONTINUUM_COMPARATOR_QUALIFIED",
+      "decision_flags": {
+        "combined_gp1_qualification_evaluated": false,
+        "continuum_comparator_qualified": true,
+        "gp1_decision_authorized": false,
+        "pinn_training_authorized": false,
+        "publication_claim_authorized": false,
+        "qualification_status_changed": false
+      }
+    }
+  },
+  "coverage_contract": {
+    "analytic_route_status": "QUALIFIED",
+    "smooth_route_status": "QUALIFIED",
+    "finite_volume_native_failure_keys": ["MS06:1600", "MS15:1600", "MS16:1600"],
+    "finite_volume_native_positive_control_volume_counts": {
+      "MS06:1600": 1,
+      "MS15:1600": 2,
+      "MS16:1600": 1
+    },
+    "finite_volume_legacy_positive_candidate_counts": {
+      "MS06:1600": 7,
+      "MS15:1600": 19,
+      "MS16:1600": 3
+    },
+    "finite_volume_mesh_indeterminate_scenarios": ["MS07", "MS11", "MS12", "MS13", "MS14"],
+    "certificate_classification": "ALL_LEGACY_POSITIVES_ENCLOSED",
+    "continuum_phase_count_per_grid": 16,
+    "continuum_order_minimum": 0.5
+  },
+  "decision": {
+    "qualified_status": "REPRESENTATION_SPECIFIC_DIAGNOSTIC_SUITE_QUALIFIED",
+    "unresolved_status": "REPRESENTATION_SPECIFIC_DIAGNOSTIC_SUITE_UNRESOLVED",
+    "qualified_flags": {
+      "prospective_diagnostic_use_authorized": true,
+      "existing_pinn_output_reevaluation_authorized": false,
+      "prior_qualification_records_mutated": false,
+      "prior_pinn_conclusion_changed": false,
+      "gp1_decision_authorized": false,
+      "pinn_training_authorized": false,
+      "publication_claim_authorized": false
+    },
+    "unresolved_flags": {
+      "prospective_diagnostic_use_authorized": false,
+      "existing_pinn_output_reevaluation_authorized": false,
+      "prior_qualification_records_mutated": false,
+      "prior_pinn_conclusion_changed": false,
+      "gp1_decision_authorized": false,
+      "pinn_training_authorized": false,
+      "publication_claim_authorized": false
+    }
+  },
+  "execution_policy": {
+    "allowed_operations": ["READ_THREE_JSON_SUMMARIES", "WRITE_ONE_JSON_SYNTHESIS"],
+    "solver_calls": 0,
+    "training_runs": 0,
+    "optimizer_steps": 0,
+    "backward_passes": 0,
+    "remote_computation": false,
+    "rewrite_input_summaries": false,
+    "create_hashes": false
+  }
+}

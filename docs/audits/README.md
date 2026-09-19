@@ -63,6 +63,8 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_moving_shock_fv_arithmetic_phase_certificate_result_2026-09-20.md`：29 个 legacy-positive 候选均与累计 binary64 更新残差相容，且旧三级 L1 判据的误差尖峰与网格—激波相位重合；原资格拒绝保持。
 - `pinn_moving_shock_phase_matched_fv_continuum_comparator_design_2026-09-20.md`：统一 MS01--MS16 的 16 相位、三网格比较，以 400--1600 网格相位平均观测阶替代固定时刻逐段单调性；只判连续比较器资格。
 - `pinn_moving_shock_phase_matched_fv_continuum_comparator_result_2026-09-20.md`：16 个场景的相位平均观测阶均为 `0.976902--1.000000`，有限体积连续比较器取得资格；GP1、继续训练和论文主张仍待独立证据综合。
+- `pinn_moving_shock_diagnostic_evidence_synthesis_design_2026-09-20.md`：零求解读取三份既有摘要，逐项约束原生有限体积异常、嵌套算术包络和三网格十六相位覆盖；成功也只授权后续前瞻性方法评价。
+- `pinn_moving_shock_diagnostic_evidence_synthesis_result_2026-09-20.md`：两轮独立反例审查修复 fail-open 后，固定实现与 MS01--MS16 范围内的表示特异诊断套件取得前瞻评价资格；旧 PINN 结论、GP1、训练与论文状态不变。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。

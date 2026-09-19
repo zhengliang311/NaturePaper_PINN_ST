@@ -41,6 +41,10 @@
 - Added a server-only SUMO physical correction and recalibration study with a
   two-second yellow transition, equal-visibility zipper merge, 21 new service
   points and four no-event arms; old no-yellow calibration values are excluded.
+- Qualified the fixed MS01--MS16 representation-specific diagnostic suite for
+  prospective method evaluation through a zero-solver synthesis of 48 native
+  finite-volume grids, 29 enclosed entropy candidates and 768 phase records;
+  prior PINN conclusions, GP1, training and publication remain unchanged.
 
 ## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
 
