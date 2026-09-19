@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-19 — Moving-shock PINN fixed-coverage revision design
+
+- Fixed a new eight-scenario cohort balanced across shock direction, speed
+  magnitude and density jump, with no scenario or seed reused from the first slice.
+- Increased fixed weak control volumes from 64 to 256 and matched the strong-form
+  physics budget at 4,096 points per step; model, optimizer, losses, control-volume
+  dimensions and evaluation definitions remain unchanged.
+- Declared 318,767,104 training network-point evaluations and retained development-
+  only interpretation without a GP1 or publication decision.
+
 ## 2026-09-19 — Physical CTM refinement result
 
 - Completed the fixed 12.5 m, 0.5 s event-arm run with the exact declared
