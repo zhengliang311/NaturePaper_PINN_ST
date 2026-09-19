@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-20 — T1 CTM-to-LTM cross-generator finite-identifiability result
+
+- Completed the fixed one-CTM plus 27-LTM run with the exact 100,800-step
+  budget, zero hard violations and numerical-precision vehicle ledgers.
+- Both sparse and full compatible sets contracted from 9 to 6 to 1 to 1 and
+  retained the on-grid target across the independent numerical generators.
+- Recorded the narrow 0.01923-vehicle terminal margin to the fixed envelope and
+  directed the next falsification to unknown-demand confounding, not PINN training.
+
 ## 2026-09-20 — T1 CTM-to-LTM cross-generator finite-identifiability design
 
 - Fixed one 25 m Godunov-CTM reference outside the unchanged 27-member
