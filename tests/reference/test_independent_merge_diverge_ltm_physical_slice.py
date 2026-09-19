@@ -200,3 +200,24 @@ def test_restriction_summary_uses_active_constraint_and_interval_clock() -> None
     assert row["clearance_seconds"] == 4.0
     assert row["continuous_until_pre_recovery_end"] is True
     assert row["duration_before_pre_recovery_end_seconds"] == 2.0
+
+
+def test_compact_summary_writer_serializes_numpy_scalar_results() -> None:
+    output = ROOT / "artifacts" / "runs" / "_t1_numpy_scalar_writer_test.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        runner._write_json(
+            output,
+            {
+                "check": np.bool_(True),
+                "count": np.int64(3),
+                "value": np.float64(0.5),
+            },
+        )
+        assert json.loads(output.read_text(encoding="utf-8")) == {
+            "check": True,
+            "count": 3,
+            "value": 0.5,
+        }
+    finally:
+        output.unlink(missing_ok=True)

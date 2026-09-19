@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-19 — Physical T1 compact-summary serialization fix
+
+- Preserved the completed but unserialized first full traffic evolution attempt
+  and fixed compact JSON writing for NumPy scalar booleans and numbers.
+- Added a focused regression check; the physical configuration, numerical
+  methods, budgets and acceptance criteria remain unchanged.
+
 ## 2026-09-19 — Physical T1 merge--diverge CTM--LTM design
 
 - Fixed a five-link, physically dimensioned equal-priority merge and full-FIFO

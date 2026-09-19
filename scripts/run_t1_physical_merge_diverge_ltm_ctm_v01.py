@@ -39,8 +39,19 @@ DIVERGE_ID = "DIVERGE"
 
 
 def _write_json(path: Path, value: Any) -> None:
+    def numpy_scalar(item: Any) -> Any:
+        if isinstance(item, np.generic):
+            return item.item()
+        raise TypeError(f"unsupported JSON value: {type(item).__name__}")
+
     path.write_text(
-        json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":"))
+        json.dumps(
+            value,
+            allow_nan=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            default=numpy_scalar,
+        )
         + "\n",
         encoding="utf-8",
     )
