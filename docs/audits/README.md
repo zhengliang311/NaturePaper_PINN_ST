@@ -23,6 +23,8 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t0_rarefaction_development_result_2026-09-14.md`：三角 LWR 跨临界稀疏波解析熵解、三网格 CPU1 开发运行和当前证据边界。
 - `t0_physical_ltm_ctm_vertical_slice_design_2026-09-14.md`：物理量纲三路段 CTM--独立累计曲线 LTM 的固定 90 min 双臂开发设计、真实预算与证据边界。
 - `t0_physical_ltm_ctm_vertical_slice_result_2026-09-19.md`：六次服务器求解、粗网格时序容限失败、解析激波时序及近一阶网格收敛解释。
+- `t0_physical_ctm_refinement_design_2026-09-19.md`：不重跑冻结旧结果的 12.5 m CTM 单事件臂网格加密设计与解析时序判据。
+- `t0_physical_ctm_refinement_result_2026-09-19.md`：12.5 m 服务器运行、固定预算与连续三级近一阶激波到达收敛结果。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。

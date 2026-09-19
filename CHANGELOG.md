@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-19 — Physical CTM refinement result
+
+- Completed the fixed 12.5 m, 0.5 s event-arm run with the exact declared
+  10,800-step and 1,296,000-cell-update budget.
+- Reduced analytical source-restriction-onset error from the frozen 25 m value
+  of 8.714 s to 4.214 s, with zero hard violations and numerical-precision mass
+  balance; all six fixed development checks passed.
+- Preserved the prior coarse-grid `DEVELOPMENT_HOLD`; the three-grid sequence
+  supports near-first-order convergence for this scenario but does not pass G3.
+
 ## 2026-09-19 — Physical CTM--LTM development result
 
 - Completed the fixed six-run, 90-minute comparison on one GPU1 CPU process;

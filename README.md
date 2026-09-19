@@ -51,8 +51,11 @@ T0 的跨临界三角 LWR 稀疏波已在 CPU1 完成一次固定开发运行：
 25 m Godunov-CTM 的 90 min 比较。质量守恒、硬约束、公共累计曲线、恢复尾段
 和细网格逐指标不劣均成立；但 50 m CTM 的源端受限开始时刻相对 LTM 早 17 s，
 超过固定的 12 s 容限，结果保留为开发 HOLD。解析激波时序及近一阶网格收敛
-支持粗网格欠分辨解释，不支持放宽本次容限或升级 G3。
+支持粗网格欠分辨解释。后续单独运行的 12.5 m、0.5 s 事件臂把解析时序误差从
+25 m 的 8.714 s 降至 4.214 s，连续两级加密的观测阶约为 1.02 和 1.05；旧 HOLD
+保持不变，该新结果也不支持放宽旧容限或升级 G3。
 详见[T0 物理量纲 CTM--LTM 结果](docs/audits/t0_physical_ltm_ctm_vertical_slice_result_2026-09-19.md)。
+网格加密结果见[12.5 m CTM 开发结果](docs/audits/t0_physical_ctm_refinement_result_2026-09-19.md)。
 
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
