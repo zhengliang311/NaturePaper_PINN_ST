@@ -1191,7 +1191,10 @@ def run_finite_volume_route(spec: FrozenQualification) -> dict[str, Any]:
                 native_failures.append(f"{scenario.scenario_id}:{grid['cells']}")
         errors = [float(grid["mean_l1_error"]) for grid in grids]
         tolerance = 64.0 * np.finfo(np.float64).eps * max(1.0, *errors)
-        mesh_converged = errors[1] <= errors[0] + tolerance and errors[2] <= errors[1] + tolerance
+        mesh_converged = bool(
+            errors[1] <= errors[0] + tolerance
+            and errors[2] <= errors[1] + tolerance
+        )
         if not mesh_converged:
             mesh_indeterminate.append(scenario.scenario_id)
         rows.append(

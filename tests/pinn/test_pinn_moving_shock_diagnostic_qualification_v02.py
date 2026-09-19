@@ -207,7 +207,7 @@ def test_native_finite_volume_diagnostic_uses_saved_flux_without_solver() -> Non
     assert diagnostic["resolved_positive_entropy_control_volumes"] == 0
 
 
-def test_finite_volume_route_classifies_mocked_native_and_mesh_results() -> None:
+def test_finite_volume_route_classifies_and_serializes_real_rows() -> None:
     spec = qualification.load_frozen_qualification(CONFIG)
 
     def fake_case(
@@ -238,10 +238,19 @@ def test_finite_volume_route_classifies_mocked_native_and_mesh_results() -> None
     assert route["status"] == "QUALIFIED"
     assert route["native_failures"] == []
     assert route["mesh_indeterminate_scenarios"] == []
+    assert type(route["rows"][0]["mesh_converged"]) is bool
     grids = [grid for row in route["rows"] for grid in row["grids"]]
     assert sum(grid["cell_updates"] for grid in grids) == qualification.EXPECTED_BUDGET[
         "godunov_cell_updates"
     ]
+    output = ROOT / "artifacts" / "runs" / "_test_gp1_finite_volume_route_v02.json"
+    assert not output.exists()
+    try:
+        qualification._write_json(output, {"finite_volume": route})
+        written = json.loads(output.read_text(encoding="utf-8"))
+        assert written["finite_volume"]["rows"][0]["mesh_converged"] is True
+    finally:
+        output.unlink(missing_ok=True)
 
 
 @pytest.mark.parametrize(
