@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-20 — NDW current event-report linkability probe design
+
+- Fixed one result-neutral current event-report selection before inspecting site
+  coverage or traffic values, with no event replacement after a negative match.
+- Limited candidate linkage to two 3 km, direction-compatible sites with explicit
+  60 s `anyVehicle` flow and speed mappings and source-error handling.
+- Restricted all official-feed acquisition and raw XML processing to a server
+  temporary directory; only a short log and compact summary may be retained.
+
 ## 2026-09-19 — Physical T1 merge--diverge CTM--LTM result
 
 - Completed the fixed six-run comparison with the exact 32,400-step and
