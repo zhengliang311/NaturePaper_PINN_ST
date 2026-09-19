@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-20 — T1 sparse-asynchronous finite-library identifiability result
+
+- Completed all 27 fixed independent-LTM candidates with the exact 97,200-step
+  budget, zero hard violations and maximum relative ledger error below 2.45e-14.
+- The fixed sparse compatible set contracted from 9 to 6 to 1 to 1 candidates;
+  remaining supply was unique at 1500 s and the joint truth at 2700 s.
+- Retained the result as one same-model finite-library development finding, not
+  continuous, off-grid, empirical-missingness or PINN evidence.
+
 ## 2026-09-20 — T1 finite-identifiability server import correction
 
 - Preserved the GPU1 preflight failure before any output directory or traffic
