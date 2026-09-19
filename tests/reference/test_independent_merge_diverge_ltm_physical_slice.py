@@ -219,5 +219,8 @@ def test_compact_summary_writer_serializes_numpy_scalar_results() -> None:
             "count": 3,
             "value": 0.5,
         }
+        assert json.loads(runner._compact_json({"check": np.bool_(True)})) == {
+            "check": True
+        }
     finally:
         output.unlink(missing_ok=True)

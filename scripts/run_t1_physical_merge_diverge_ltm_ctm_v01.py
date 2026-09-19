@@ -38,23 +38,23 @@ MERGE_ID = "MERGE"
 DIVERGE_ID = "DIVERGE"
 
 
-def _write_json(path: Path, value: Any) -> None:
+def _compact_json(value: Any) -> str:
     def numpy_scalar(item: Any) -> Any:
         if isinstance(item, np.generic):
             return item.item()
         raise TypeError(f"unsupported JSON value: {type(item).__name__}")
 
-    path.write_text(
-        json.dumps(
-            value,
-            allow_nan=False,
-            sort_keys=True,
-            separators=(",", ":"),
-            default=numpy_scalar,
-        )
-        + "\n",
-        encoding="utf-8",
+    return json.dumps(
+        value,
+        allow_nan=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        default=numpy_scalar,
     )
+
+
+def _write_json(path: Path, value: Any) -> None:
+    path.write_text(_compact_json(value) + "\n", encoding="utf-8")
 
 
 def _require_server_execution(
@@ -983,7 +983,7 @@ def run(
     }
     _write_json(output_dir / "run-summary.json", summary)
     (output_dir / "run.log").write_text(
-        f"status={status} checks={json.dumps(checks, sort_keys=True)}\n",
+        f"status={status} checks={_compact_json(checks)}\n",
         encoding="utf-8",
     )
     return 0 if status == "DEVELOPMENT_COMPLETED" else 2

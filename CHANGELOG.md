@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-09-19 — Physical T1 merge--diverge CTM--LTM result
+
+- Completed the fixed six-run comparison with the exact 32,400-step and
+  1,620,000-cell-update budget; all 14 predeclared checks passed.
+- Observed smaller timing and curve errors on the 25 m than the 50 m CTM grid,
+  with zero hard violations and numerical-precision vehicle ledgers.
+- Retained the cross-solver falsification of the auxiliary source-boundary
+  non-arrival expectation and replaced its invalid aggregate-storage argument
+  with the local shock and recovery-wave timing explanation.
+
+## 2026-09-19 — Physical T1 completion-log serialization fix
+
+- Reused the compact NumPy-scalar serializer for the one-line completion log
+  after the full r4 summary had already been written successfully.
+- Kept the complete r4 summary as the scientific result and avoided repeating
+  six settled traffic evolutions solely to regenerate a derivative log line.
+
 ## 2026-09-19 — Physical T1 compact-summary serialization fix
 
 - Preserved the completed but unserialized first full traffic evolution attempt
