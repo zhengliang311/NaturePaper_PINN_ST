@@ -56,6 +56,12 @@ SUMO 迁移前的 51 点 PRIMARY 饱和放行表征已在 GPU2 完成，331,500 
 `measurementSide` 不提供沿路里程，因此不定义上下游。当前只有 9 项本地合同测试，尚未运行
 服务器快照。详见[NDW 全候选结构化联结设计](docs/audits/ndw_current_structured_linkability_probe_2026-09-20.md)。
 
+该新快照已完成：20,531 个当前候选全部 exact-ID 命中且坐标一致，16,161 个具有可用结构化
+方向。固定事件 3 km 内有 45 个可用映射站点，其中 3 个方向相容，但没有两个共享完全相同的
+`(specificLocation, measurementSide)`，故交通值未读取。下一步不是重复快照碰运气，而是先引入
+官方 VILD/OpenLR 有向连接，在结果前定义不同拓扑位置和站点顺序。详见
+[NDW 全候选结构化联结结果](docs/audits/ndw_current_structured_linkability_result_2026-09-20.md)。
+
 计算环境被视为数值测量条件而非科学样本。CPU/GPU、操作系统、SUMO/TraCI、
 Python/科学库和确定性策略的差异必须通过预先定义的成对机器敏感性设计、等价性区间
 与单元级异质性检查；机器、设备和随机种子都不增加科学样本量。在正式机器证据与

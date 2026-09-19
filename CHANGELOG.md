@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-20 — NDW full-candidate structured-linkability result
+
+- Mapped all 20,531 current flow-and-speed candidates by exact ID before dynamic
+  access; 16,161 retained a supported structured direction and road reference.
+- The fixed event had 45 mapped sites within 3 km and three direction-compatible
+  sites, but no two shared one `(specificLocation, measurementSide)` key.
+- Preserved the scientific negative without reading traffic values or changing
+  the event, radius or direction threshold; the next step requires official topology.
+
 ## 2026-09-20 — T1 CTM-to-LTM cross-generator finite-identifiability result
 
 - Completed the fixed one-CTM plus 27-LTM run with the exact 100,800-step
