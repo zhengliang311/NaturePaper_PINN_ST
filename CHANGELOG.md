@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-20 — NDW legacy direction-mapping metadata result
+
+- Completed the corrected server probe on the 9,810,861-byte official legacy
+  site table; all three fixed exact IDs matched uniquely at zero coordinate
+  separation.
+- Recovered structured west/east/east directions and VILD location references
+  for 3/3 targets, establishing metadata-schema feasibility only.
+- Kept the completed current-event snapshot unchanged and required a new,
+  result-blind full-candidate mapping before any directional linkage claim.
+
 ## 2026-09-20 — NDW legacy source-envelope parser correction
 
 - Retained the first completed download as a technical failure because the
