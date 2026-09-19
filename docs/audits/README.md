@@ -25,6 +25,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `ndw_current_structured_linkability_probe_2026-09-20.md`：新 NDW 当前快照的全候选 exact-ID 方向映射、结构化道路方向配对、结果中立获取顺序与单快照解释边界；服务器运行尚未开始。
 - `ndw_current_structured_linkability_result_2026-09-20.md`：20,531 个当前候选的完整 exact-ID 映射与新快照结果；固定事件附近有方向相容站点但无共享结构化道路方向键的站点对，交通值未读取。
 - `ndw_metadata_directed_linkability_sequence_design_2026-09-20.md`：六个前瞻快照上的 VILD/Alert-C metadata-only 有向联结设计；先完成服务器 DBF schema 预检，正式序列全程禁止读取交通值。
+- `ndw_vild_dbf_content_preflight_result_2026-09-20.md`：VILD 6.13.A 主 DBF 的真实内容预检、23 类正式链点与两类浮动点冻结、9,768 节点闭合图验证；未读取动态交通值。
 - `t0_rarefaction_development_result_2026-09-14.md`：三角 LWR 跨临界稀疏波解析熵解、三网格 CPU1 开发运行和当前证据边界。
 - `t0_physical_ltm_ctm_vertical_slice_design_2026-09-14.md`：物理量纲三路段 CTM--独立累计曲线 LTM 的固定 90 min 双臂开发设计、真实预算与证据边界。
 - `t0_physical_ltm_ctm_vertical_slice_result_2026-09-19.md`：六次服务器求解、粗网格时序容限失败、解析激波时序及近一阶网格收敛解释。

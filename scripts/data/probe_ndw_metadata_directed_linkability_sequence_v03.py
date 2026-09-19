@@ -12,9 +12,7 @@ downloaded.
 from __future__ import annotations
 
 import argparse
-import csv
 import gzip
-import io
 import json
 import math
 import platform
@@ -459,107 +457,9 @@ def _build_full_candidate_mapping(
     }
 
 
-def inspect_vild_archive_schema(path: Path) -> dict[str, Any]:
-    """Return a compact schema-only inventory without extracting the archive."""
-
-    with zipfile.ZipFile(path) as archive:
-        members: list[dict[str, Any]] = []
-        for info in archive.infolist():
-            if info.is_dir():
-                continue
-            with archive.open(info) as handle:
-                prefix = handle.read(65536)
-            storage = "UNKNOWN"
-            header_candidates: list[str] = []
-            dbf_header: dict[str, Any] | None = None
-            if prefix.startswith(b"PK\x03\x04"):
-                storage = "NESTED_ZIP"
-            elif info.filename.lower().endswith(".dbf") and len(prefix) >= 32:
-                storage = "DBF"
-                header_length = int.from_bytes(prefix[8:10], "little")
-                fields: list[dict[str, Any]] = []
-                cursor = 32
-                while cursor + 32 <= min(header_length, len(prefix)):
-                    descriptor = prefix[cursor : cursor + 32]
-                    if descriptor[0] == 0x0D:
-                        break
-                    name = descriptor[:11].split(b"\x00", 1)[0].decode(
-                        "ascii", errors="replace"
-                    )
-                    fields.append(
-                        {
-                            "name": name,
-                            "type": chr(descriptor[11]),
-                            "width": descriptor[16],
-                            "decimal_count": descriptor[17],
-                        }
-                    )
-                    cursor += 32
-                dbf_header = {
-                    "version_byte": prefix[0],
-                    "record_count": int.from_bytes(prefix[4:8], "little"),
-                    "header_length": header_length,
-                    "record_length": int.from_bytes(prefix[10:12], "little"),
-                    "language_driver_byte": prefix[29],
-                    "fields": fields,
-                }
-            else:
-                for encoding in ("utf-8-sig", "cp1252"):
-                    try:
-                        decoded = prefix.decode(encoding)
-                    except UnicodeDecodeError:
-                        continue
-                    storage = f"TEXT:{encoding}"
-                    header_candidates = decoded.splitlines()[:3]
-                    break
-            members.append(
-                {
-                    "member_name": info.filename,
-                    "compressed_bytes": info.compress_size,
-                    "uncompressed_bytes": info.file_size,
-                    "storage_observation": storage,
-                    "first_text_lines": header_candidates,
-                    "dbf_header": dbf_header,
-                }
-            )
-    return {"archive_format": "ZIP", "members": members}
-
-
-def _frozen_vild_contract(feed: dict[str, Any]) -> dict[str, Any]:
-    contract = feed["schema_contract"]
-    status = contract.get("status")
-    if status not in {"FROZEN_DELIMITED_TEXT_v0.1", "FROZEN_DBASE4_v0.1"}:
-        raise VildSchemaPreflightRequired(
-            contract.get("required_preflight_observations", [])
-        )
-    required = [
-        "point_location_member_name",
-        "text_encoding",
-        "location_number_field",
-        "positive_successor_field",
-        "negative_successor_field",
-        "linear_reference_field",
-        "null_successor_values",
-        "table_identity_source",
-        "observed_table_identity",
-    ]
-    if status == "FROZEN_DELIMITED_TEXT_v0.1":
-        required.append("delimiter")
-    missing = [field for field in required if field not in contract]
-    if missing:
-        raise ValueError("frozen VILD contract is incomplete: " + ", ".join(missing))
-    observed_identity = contract["observed_table_identity"]
-    expected_identity = _expected_table_identity(feed)
-    if (
-        str(observed_identity.get("country_code")),
-        str(observed_identity.get("table_number")),
-        str(observed_identity.get("table_version")),
-    ) != expected_identity:
-        raise ValueError("frozen VILD archive identity differs from the configured table")
-    return contract
-
-
-def _read_dbf_rows(handle: Any, encoding: str) -> Iterator[dict[str, str]]:
+def _read_dbf_table(
+    handle: Any, encoding: str
+) -> tuple[dict[str, Any], list[dict[str, str]]]:
     fixed = handle.read(32)
     if len(fixed) != 32:
         raise ValueError("VILD DBF header is truncated")
@@ -571,7 +471,7 @@ def _read_dbf_rows(handle: Any, encoding: str) -> Iterator[dict[str, str]]:
     remaining_header = handle.read(header_length - 32)
     if len(remaining_header) != header_length - 32:
         raise ValueError("VILD DBF field descriptors are truncated")
-    descriptors: list[tuple[str, int]] = []
+    descriptors: list[dict[str, Any]] = []
     cursor = 0
     while cursor + 32 <= len(remaining_header):
         descriptor = remaining_header[cursor : cursor + 32]
@@ -580,26 +480,371 @@ def _read_dbf_rows(handle: Any, encoding: str) -> Iterator[dict[str, str]]:
         name = descriptor[:11].split(b"\x00", 1)[0].decode(
             "ascii", errors="strict"
         )
-        descriptors.append((name, descriptor[16]))
+        descriptors.append(
+            {
+                "name": name,
+                "type": chr(descriptor[11]),
+                "width": descriptor[16],
+                "decimal_count": descriptor[17],
+            }
+        )
         cursor += 32
-    if not descriptors or 1 + sum(width for _, width in descriptors) != record_length:
+    if not descriptors or 1 + sum(item["width"] for item in descriptors) != record_length:
         raise ValueError("VILD DBF field widths do not match the record length")
+    rows: list[dict[str, str]] = []
+    deleted_record_count = 0
     for _ in range(record_count):
         raw = handle.read(record_length)
         if len(raw) != record_length:
             raise ValueError("VILD DBF record data are truncated")
         if raw[:1] == b"*":
+            deleted_record_count += 1
             continue
         if raw[:1] != b" ":
             raise ValueError("VILD DBF record has an invalid deletion marker")
         row: dict[str, str] = {}
         offset = 1
-        for name, width in descriptors:
-            row[name] = raw[offset : offset + width].decode(
+        for descriptor in descriptors:
+            width = descriptor["width"]
+            row[descriptor["name"]] = raw[offset : offset + width].decode(
                 encoding, errors="strict"
             ).strip()
             offset += width
-        yield row
+        rows.append(row)
+    return (
+        {
+            "version_byte": fixed[0],
+            "language_driver_byte": fixed[29],
+            "header_record_count": record_count,
+            "active_record_count": len(rows),
+            "deleted_record_count": deleted_record_count,
+            "header_length": header_length,
+            "record_length": record_length,
+            "fields": descriptors,
+        },
+        rows,
+    )
+
+
+def _read_dbf_rows(handle: Any, encoding: str) -> Iterator[dict[str, str]]:
+    _, rows = _read_dbf_table(handle, encoding)
+    yield from rows
+
+
+def _vild_dbf_profile(feed: dict[str, Any]) -> dict[str, Any]:
+    contract = feed["schema_contract"]
+    required = (
+        "archive_member_count",
+        "main_database_member_name",
+        "main_database_uncompressed_bytes",
+        "main_database_record_count",
+        "storage_format",
+        "dbf_version_byte",
+        "dbf_language_driver_byte",
+        "text_encoding",
+        "required_field_descriptors",
+        "location_number_field",
+        "location_type_field",
+        "version_record_first_name_field",
+        "expected_version_record",
+        "positive_successor_field",
+        "negative_successor_field",
+        "linear_reference_field",
+        "table_identity_source",
+        "observed_table_identity",
+    )
+    missing = [field for field in required if field not in contract]
+    if missing:
+        raise ValueError("VILD DBF profile is incomplete: " + ", ".join(missing))
+    if contract["storage_format"] != "DBF":
+        raise ValueError("VILD main database storage profile is not DBF")
+    observed_identity = contract["observed_table_identity"]
+    if (
+        str(observed_identity.get("country_code")),
+        str(observed_identity.get("table_number")),
+        str(observed_identity.get("table_version")),
+    ) != _expected_table_identity(feed):
+        raise ValueError("frozen VILD archive identity differs from the configured table")
+    return contract
+
+
+def _validate_main_dbf_header(
+    info: zipfile.ZipInfo, header: dict[str, Any], contract: dict[str, Any]
+) -> None:
+    if info.file_size != int(contract["main_database_uncompressed_bytes"]):
+        raise ValueError("VILD main DBF uncompressed byte count changed")
+    if header["version_byte"] != int(contract["dbf_version_byte"]):
+        raise ValueError("VILD main DBF version byte changed")
+    if header["language_driver_byte"] != int(contract["dbf_language_driver_byte"]):
+        raise ValueError("VILD main DBF language-driver byte changed")
+    if header["header_record_count"] != int(contract["main_database_record_count"]):
+        raise ValueError("VILD main DBF record count changed")
+    observed = {item["name"]: item for item in header["fields"]}
+    for name, expected in contract["required_field_descriptors"].items():
+        if name not in observed:
+            raise ValueError(f"VILD main DBF lacks required field: {name}")
+        actual = observed[name]
+        if any(
+            actual[key] != expected[key]
+            for key in ("type", "width", "decimal_count")
+        ):
+            raise ValueError(f"VILD main DBF field descriptor changed: {name}")
+
+
+def _rows_by_location_type(
+    rows: Iterable[dict[str, str]], location_type_field: str
+) -> dict[str, list[dict[str, str]]]:
+    grouped: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in rows:
+        grouped[row[location_type_field] or "<EMPTY>"].append(row)
+    return grouped
+
+
+def _validate_vild_version_record(
+    rows: Sequence[dict[str, str]], contract: dict[str, Any]
+) -> dict[str, str]:
+    location_field = contract["location_number_field"]
+    location_type_field = contract["location_type_field"]
+    first_name_field = contract["version_record_first_name_field"]
+    expected = contract["expected_version_record"]
+    required_fields = {
+        location_field,
+        location_type_field,
+        first_name_field,
+        *expected["required_zero_fields"],
+    }
+    matches: list[dict[str, str]] = []
+    for row in rows:
+        missing = sorted(required_fields.difference(row))
+        if missing:
+            raise ValueError(
+                "VILD version-record check lacks fields: " + ", ".join(missing)
+            )
+        if row[location_field] == expected["location_number"]:
+            matches.append(row)
+    if len(matches) != 1:
+        raise ValueError("VILD main DBF does not contain one unique version record")
+    record = matches[0]
+    if record[location_type_field] != expected["location_type"]:
+        raise ValueError("VILD version record has an unexpected location type")
+    if record[first_name_field] != expected["first_name"]:
+        raise ValueError("VILD version record differs from the configured table identity")
+    if any(record[field] != "0" for field in expected["required_zero_fields"]):
+        raise ValueError("VILD version record has a nonzero reference field")
+    return {
+        "location_number": record[location_field],
+        "location_type": record[location_type_field],
+        "first_name": record[first_name_field],
+    }
+
+
+def _compact_counter(counter: Counter[str], sample_limit: int = 25) -> dict[str, Any]:
+    ordered = sorted(counter.items())
+    return {
+        "count": sum(counter.values()),
+        "distinct_value_count": len(counter),
+        "sample": dict(ordered[:sample_limit]),
+        "sample_truncated": len(ordered) > sample_limit,
+    }
+
+
+def _summarize_vild_content(
+    rows: Sequence[dict[str, str]], contract: dict[str, Any]
+) -> dict[str, Any]:
+    location_field = contract["location_number_field"]
+    location_type_field = contract["location_type_field"]
+    positive_field = contract["positive_successor_field"]
+    negative_field = contract["negative_successor_field"]
+    linear_field = contract["linear_reference_field"]
+    required_fields = {
+        location_field,
+        location_type_field,
+        positive_field,
+        negative_field,
+        linear_field,
+    }
+    for row in rows:
+        missing = sorted(required_fields.difference(row))
+        if missing:
+            raise ValueError("VILD main DBF row lacks fields: " + ", ".join(missing))
+
+    version_record = _validate_vild_version_record(rows, contract)
+    grouped = _rows_by_location_type(rows, location_type_field)
+    location_counts = Counter(row[location_field] for row in rows if row[location_field])
+    duplicate_locations = sorted(
+        location for location, count in location_counts.items() if count > 1
+    )
+    location_types_by_number: dict[str, set[str]] = defaultdict(set)
+    for row in rows:
+        if row[location_field]:
+            location_types_by_number[row[location_field]].add(
+                row[location_type_field] or "<EMPTY>"
+            )
+
+    successor_summary: dict[str, Any] = {}
+    for direction, field in (("positive", positive_field), ("negative", negative_field)):
+        by_type: dict[str, Any] = {}
+        for location_type, type_rows in sorted(grouped.items()):
+            values = [row[field] for row in type_rows]
+            target_types: Counter[str] = Counter()
+            unresolved = Counter(
+                value
+                for value in values
+                if value not in {"", "0"} and value not in location_types_by_number
+            )
+            for value in values:
+                if value in {"", "0"}:
+                    continue
+                for target_type in location_types_by_number.get(value, set()):
+                    target_types[target_type] += 1
+            by_type[location_type] = {
+                "row_count": len(type_rows),
+                "blank_count": values.count(""),
+                "zero_count": values.count("0"),
+                "resolves_to_any_location_count": sum(
+                    value not in {"", "0"} and value in location_types_by_number
+                    for value in values
+                ),
+                "target_location_type_counts": dict(sorted(target_types.items())),
+                "unresolved_nonblank_nonzero": _compact_counter(unresolved),
+            }
+        successor_summary[direction] = {"field": field, "by_location_type": by_type}
+
+    linear_summary: dict[str, Any] = {}
+    for location_type, type_rows in sorted(grouped.items()):
+        values = [row[linear_field] for row in type_rows]
+        target_types: Counter[str] = Counter()
+        unresolved = Counter()
+        for value in values:
+            if value in {"", "0"}:
+                continue
+            if value in location_types_by_number:
+                for target_type in location_types_by_number[value]:
+                    target_types[target_type] += 1
+            else:
+                unresolved[value] += 1
+        linear_summary[location_type] = {
+            "row_count": len(type_rows),
+            "blank_count": values.count(""),
+            "zero_count": values.count("0"),
+            "resolves_to_any_location_count": sum(
+                value not in {"", "0"} and value in location_types_by_number
+                for value in values
+            ),
+            "target_location_type_counts": dict(sorted(target_types.items())),
+            "unresolved": _compact_counter(unresolved),
+        }
+
+    return {
+        "active_row_count": len(rows),
+        "version_record": version_record,
+        "loc_type_distribution": {
+            location_type: len(type_rows)
+            for location_type, type_rows in sorted(grouped.items())
+        },
+        "location_numbers": {
+            "blank_count": sum(not row[location_field] for row in rows),
+            "unique_nonblank_count": len(location_counts),
+            "duplicate_value_count": len(duplicate_locations),
+            "duplicate_value_sample": duplicate_locations[:25],
+            "duplicate_value_sample_truncated": len(duplicate_locations) > 25,
+            "zero_is_a_location_number": "0" in location_counts,
+        },
+        "successors": successor_summary,
+        "linear_reference": {"field": linear_field, "by_location_type": linear_summary},
+        "point_row_selection_status": "REQUIRES_REVIEW_OF_LOC_TYPE_SEMANTICS",
+    }
+
+
+def inspect_vild_archive_schema(
+    path: Path, feed: dict[str, Any]
+) -> dict[str, Any]:
+    """Fully inspect the frozen main DBF without reading dynamic products."""
+
+    contract = _vild_dbf_profile(feed)
+    member_name = contract["main_database_member_name"]
+    with zipfile.ZipFile(path) as archive:
+        infos = [info for info in archive.infolist() if not info.is_dir()]
+        if len(infos) != int(contract["archive_member_count"]):
+            raise ValueError("VILD ZIP member count changed")
+        matches = [info for info in infos if info.filename == member_name]
+        if len(matches) != 1:
+            raise ValueError("VILD main database member is not unique")
+        main_info = matches[0]
+        with archive.open(main_info) as handle:
+            header, rows = _read_dbf_table(handle, contract["text_encoding"])
+        _validate_main_dbf_header(main_info, header, contract)
+
+        auxiliary: list[dict[str, Any]] = []
+        for info in infos:
+            if Path(info.filename).name.casefold() != "vild_point.dbf":
+                continue
+            with archive.open(info) as handle:
+                auxiliary_header, _ = _read_dbf_table(
+                    handle, contract["text_encoding"]
+                )
+            auxiliary.append(
+                {
+                    "member_name": info.filename,
+                    "record_count": auxiliary_header["header_record_count"],
+                    "field_names": [
+                        item["name"] for item in auxiliary_header["fields"]
+                    ],
+                    "role": contract["auxiliary_vild_point_dbf_role"],
+                }
+            )
+    return {
+        "status": "VILD_DBF_CONTENT_PREFLIGHT_COMPLETE",
+        "archive_format": "ZIP",
+        "archive_member_count": len(infos),
+        "main_database": {
+            "member_name": main_info.filename,
+            "uncompressed_bytes": main_info.file_size,
+            "header": header,
+            "table_identity": contract["observed_table_identity"],
+        },
+        "content": _summarize_vild_content(rows, contract),
+        "auxiliary_vild_point_databases": auxiliary,
+        "traffic_values_read": False,
+    }
+
+
+def _frozen_vild_contract(feed: dict[str, Any]) -> dict[str, Any]:
+    contract = _vild_dbf_profile(feed)
+    if contract.get("status") != "FROZEN_DBF_v0.3":
+        raise VildSchemaPreflightRequired(
+            contract.get("required_preflight_observations", [])
+        )
+    required = (
+        "selected_location_types",
+        "excluded_floating_point_location_types",
+        "null_successor_values",
+        "require_nonempty_linear_reference_for_selected_rows",
+        "invalid_linear_reference_values_for_selected_rows",
+        "required_linear_reference_target_type_prefix",
+    )
+    missing = [field for field in required if field not in contract]
+    if missing:
+        raise ValueError("frozen VILD content contract is incomplete: " + ", ".join(missing))
+    if not contract["selected_location_types"]:
+        raise ValueError("frozen VILD contract selects no location type")
+    selected = set(contract["selected_location_types"])
+    excluded = set(contract["excluded_floating_point_location_types"])
+    if selected.intersection(excluded):
+        raise ValueError("frozen VILD selected and excluded point types overlap")
+    return contract
+
+
+def _validate_vild_point_type_contract(
+    rows: Sequence[dict[str, str]], contract: dict[str, Any]
+) -> None:
+    field = contract["location_type_field"]
+    observed = {row[field] for row in rows if row[field].startswith("P")}
+    expected = set(contract["selected_location_types"]).union(
+        contract["excluded_floating_point_location_types"]
+    )
+    if observed != expected:
+        raise ValueError("VILD point-location types differ from the reviewed table")
 
 
 def _normalize_successor(value: str, null_values: set[str]) -> str | None:
@@ -611,39 +856,71 @@ def _build_vild_graph(
     rows: Iterable[dict[str, str]],
     *,
     location_field: str,
+    location_type_field: str,
+    selected_location_types: Iterable[str],
     positive_field: str,
     negative_field: str,
     linear_reference_field: str,
     null_successor_values: Iterable[str],
+    require_nonempty_linear_reference: bool,
+    invalid_linear_reference_values: Iterable[str],
+    required_linear_reference_target_type_prefix: str,
     table_identity: tuple[str, str, str],
 ) -> dict[str, Any]:
     nulls = {str(value) for value in null_successor_values}
+    invalid_linear_references = {
+        str(value) for value in invalid_linear_reference_values
+    }
+    selected_types = {str(value) for value in selected_location_types}
+    row_list = list(rows)
     nodes: dict[str, dict[str, Any]] = {}
     required_fields = {
         location_field,
+        location_type_field,
         positive_field,
         negative_field,
         linear_reference_field,
     }
-    for row in rows:
+    locations: dict[str, str] = {}
+    for row in row_list:
         missing_fields = sorted(required_fields.difference(row))
         if missing_fields:
             raise ValueError(
-                "VILD point-location row lacks frozen fields: "
+                "VILD main DBF row lacks frozen fields: "
                 + ", ".join(missing_fields)
             )
         location = row[location_field].strip()
         if not location:
             raise ValueError("VILD row has no location number")
-        if location in nodes:
+        if location in locations:
             raise ValueError(f"VILD location number is not unique: {location}")
+        locations[location] = row[location_type_field].strip()
+
+    for row in row_list:
+        if row[location_type_field] not in selected_types:
+            continue
+        location = row[location_field].strip()
         linear_reference = row[linear_reference_field].strip()
-        if not linear_reference:
+        if (
+            require_nonempty_linear_reference
+            and linear_reference in invalid_linear_references
+        ):
             raise ValueError(f"VILD location {location} has no linear reference")
+        if linear_reference not in invalid_linear_references:
+            target_type = locations.get(linear_reference)
+            if target_type is None:
+                raise ValueError(
+                    f"VILD location {location} has an unresolved linear reference"
+                )
+            if not target_type.startswith(required_linear_reference_target_type_prefix):
+                raise ValueError(
+                    f"VILD location {location} linear reference does not target a line"
+                )
         nodes[location] = {
             "positive": _normalize_successor(row[positive_field], nulls),
             "negative": _normalize_successor(row[negative_field], nulls),
-            "linear_reference": linear_reference,
+            "linear_reference": linear_reference or None,
+            "location_type": row[location_type_field],
         }
     for location, node in nodes.items():
         for direction in ("positive", "negative"):
@@ -655,44 +932,46 @@ def _build_vild_graph(
     return {
         "table_identity": table_identity,
         "location_count": len(nodes),
+        "selected_location_types": sorted(selected_types),
         "_nodes": nodes,
     }
 
 
 def _parse_vild_archive(path: Path, feed: dict[str, Any]) -> dict[str, Any]:
     contract = _frozen_vild_contract(feed)
-    member_name = contract["point_location_member_name"]
+    member_name = contract["main_database_member_name"]
     with zipfile.ZipFile(path) as archive:
-        names = [info.filename for info in archive.infolist() if not info.is_dir()]
-        if names.count(member_name) != 1:
-            raise ValueError("frozen VILD point-location member is not unique")
-        with archive.open(member_name) as raw:
-            if contract["status"] == "FROZEN_DBASE4_v0.1":
-                rows: Iterable[dict[str, str]] = _read_dbf_rows(
-                    raw, contract["text_encoding"]
-                )
-                graph = _build_vild_graph(
-                    rows,
-                    location_field=contract["location_number_field"],
-                    positive_field=contract["positive_successor_field"],
-                    negative_field=contract["negative_successor_field"],
-                    linear_reference_field=contract["linear_reference_field"],
-                    null_successor_values=contract["null_successor_values"],
-                    table_identity=_expected_table_identity(feed),
-                )
-            else:
-                text = io.TextIOWrapper(
-                    raw, encoding=contract["text_encoding"], newline=""
-                )
-                graph = _build_vild_graph(
-                    csv.DictReader(text, delimiter=contract["delimiter"]),
-                    location_field=contract["location_number_field"],
-                    positive_field=contract["positive_successor_field"],
-                    negative_field=contract["negative_successor_field"],
-                    linear_reference_field=contract["linear_reference_field"],
-                    null_successor_values=contract["null_successor_values"],
-                    table_identity=_expected_table_identity(feed),
-                )
+        infos = [info for info in archive.infolist() if not info.is_dir()]
+        if len(infos) != int(contract["archive_member_count"]):
+            raise ValueError("VILD ZIP member count changed")
+        matches = [info for info in infos if info.filename == member_name]
+        if len(matches) != 1:
+            raise ValueError("frozen VILD main database member is not unique")
+        with archive.open(matches[0]) as raw:
+            header, rows = _read_dbf_table(raw, contract["text_encoding"])
+        _validate_main_dbf_header(matches[0], header, contract)
+        _validate_vild_version_record(rows, contract)
+        _validate_vild_point_type_contract(rows, contract)
+        graph = _build_vild_graph(
+            rows,
+            location_field=contract["location_number_field"],
+            location_type_field=contract["location_type_field"],
+            selected_location_types=contract["selected_location_types"],
+            positive_field=contract["positive_successor_field"],
+            negative_field=contract["negative_successor_field"],
+            linear_reference_field=contract["linear_reference_field"],
+            null_successor_values=contract["null_successor_values"],
+            require_nonempty_linear_reference=bool(
+                contract["require_nonempty_linear_reference_for_selected_rows"]
+            ),
+            invalid_linear_reference_values=contract[
+                "invalid_linear_reference_values_for_selected_rows"
+            ],
+            required_linear_reference_target_type_prefix=contract[
+                "required_linear_reference_target_type_prefix"
+            ],
+            table_identity=_expected_table_identity(feed),
+        )
     graph["archive_member_name"] = member_name
     graph["schema_status"] = contract["status"]
     return graph
@@ -1167,6 +1446,25 @@ def _validate_sequence_config(config: dict[str, Any]) -> list[dict[str, Any]]:
     )
     if any(sequence.get(field) is not True for field in required_true):
         raise ValueError("snapshot sequence weakens a frozen prospective rule")
+    maximum_attempts = sequence.get("maximum_technical_attempts_per_slot")
+    if (
+        isinstance(maximum_attempts, bool)
+        or not isinstance(maximum_attempts, int)
+        or maximum_attempts < 1
+    ):
+        raise ValueError("snapshot sequence has an invalid technical-attempt limit")
+    retry_interval = float(sequence.get("technical_retry_interval_seconds", 0))
+    maximum_lateness = float(sequence["maximum_slot_start_lateness_seconds"])
+    if retry_interval <= 0 or retry_interval > maximum_lateness:
+        raise ValueError("snapshot sequence has an invalid technical-retry interval")
+    retryable_statuses = sequence.get("retryable_technical_statuses")
+    technical_statuses = set(config["decision_rule"]["technical_statuses"])
+    if (
+        not isinstance(retryable_statuses, list)
+        or not retryable_statuses
+        or not set(retryable_statuses).issubset(technical_statuses)
+    ):
+        raise ValueError("snapshot sequence has invalid retryable technical statuses")
     if config["execution_policy"]["traffic_value_access"] != "FORBIDDEN_IN_V0.3":
         raise ValueError("v0.3 must forbid traffic-value access")
     if config["directed_linkage"]["traffic_value_reader_is_absent_from_v0.3"] is not True:
@@ -1496,7 +1794,13 @@ def main(argv: list[str] | None = None) -> int:
         except RuntimeError as exc:
             print(v02._compact_json({"status": "TECHNICAL_FAILURE", "error": str(exc)}))
             return 2
-        print(v02._compact_json(inspect_vild_archive_schema(args.preflight_vild_archive)))
+        print(
+            v02._compact_json(
+                inspect_vild_archive_schema(
+                    args.preflight_vild_archive, config["feeds"]["vild_topology"]
+                )
+            )
+        )
         return 0
     required = {
         "--output-dir": args.output_dir,

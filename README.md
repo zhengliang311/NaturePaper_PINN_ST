@@ -66,9 +66,12 @@ SUMO 迁移前的 51 点 PRIMARY 饱和放行表征已在 GPU2 完成，331,500 
 事件再按 episode 去重，不换次名事件，也不因首个阳性提前停止。站点与事件必须同属正式有效的
 VILD `8/6.13/A`，只沿 `POS_OFF/NEG_OFF` successor 放置为不同拓扑位置；道路名称、编号和
 坐标投影均不作替代。`affectedDirection=opposite/both` 在缺少官方反向位置转换时保留为明确
-非联结结果。当前 19 项聚焦测试和 57 项 NDW 回归通过，但正式序列仍被一次服务器端 VILD
-DBF schema 预检阻断，且 v0.3 完全没有交通值读取入口。详见
-[NDW 有向拓扑序列设计](docs/audits/ndw_metadata_directed_linkability_sequence_design_2026-09-20.md)。
+非联结结果。服务器端 VILD DBF 内容预检已确认 11,939 个唯一位置号，并依据官方手册从实际
+25 种 P 类型中冻结 23 种链点、排除 `P3.7/P3.8` 浮动点位；正式解析得到 9,768 节点的闭合
+有向图。单时点、调度器及既有 NDW 回归共 70 项通过，v0.3 完全没有交通值读取入口。正式六
+时点序列尚未开始。详见
+[NDW 有向拓扑序列设计](docs/audits/ndw_metadata_directed_linkability_sequence_design_2026-09-20.md)与
+[VILD DBF 内容预检结果](docs/audits/ndw_vild_dbf_content_preflight_result_2026-09-20.md)。
 
 计算环境被视为数值测量条件而非科学样本。CPU/GPU、操作系统、SUMO/TraCI、
 Python/科学库和确定性策略的差异必须通过预先定义的成对机器敏感性设计、等价性区间

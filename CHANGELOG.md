@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-20 — NDW VILD content profile and sequence scheduler
+
+- Read the official main DBF on GPU1 without dynamic products or traffic values;
+  froze 23 reviewed point types and excluded the two documented floating types.
+- Corrected zero-sentinel handling, verified the internal 6.13.A version record,
+  and constructed a closed 9,768-node directed successor graph.
+- Added a six-slot UTC scheduler that validates the server before waiting,
+  preserves ordered prior summaries, retries only the same slot within its
+  fixed window, and does not replace missed slots.
+
 ## 2026-09-20 — NDW directed-topology metadata sequence design
 
 - Fixed six prospective snapshots and event-episode deduplication before any

@@ -5,6 +5,7 @@ import io
 import json
 import shutil
 import uuid
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -47,6 +48,40 @@ def _config() -> dict:
 def _write_gzip(path: Path, text: str) -> None:
     with gzip.open(path, "wt", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
+
+
+def _dbf_bytes(
+    fields: list[tuple[str, str, int, int]],
+    rows: list[dict[str, str]],
+    *,
+    version_byte: int = 3,
+    language_driver_byte: int = 87,
+) -> bytes:
+    header_length = 32 + 32 * len(fields) + 1
+    record_length = 1 + sum(width for _, _, width, _ in fields)
+    fixed = bytearray(32)
+    fixed[0] = version_byte
+    fixed[4:8] = len(rows).to_bytes(4, "little")
+    fixed[8:10] = header_length.to_bytes(2, "little")
+    fixed[10:12] = record_length.to_bytes(2, "little")
+    fixed[29] = language_driver_byte
+    descriptors = bytearray()
+    for name, field_type, width, decimal_count in fields:
+        descriptor = bytearray(32)
+        encoded = name.encode("ascii")
+        descriptor[: len(encoded)] = encoded
+        descriptor[11] = ord(field_type)
+        descriptor[16] = width
+        descriptor[17] = decimal_count
+        descriptors.extend(descriptor)
+    encoded_rows = bytearray()
+    for row in rows:
+        encoded_rows.extend(b" ")
+        for name, field_type, width, _ in fields:
+            value = row.get(name, "")
+            encoded = value.rjust(width) if field_type == "N" else value.ljust(width)
+            encoded_rows.extend(encoded.encode("cp1252"))
+    return bytes(fixed) + bytes(descriptors) + b"\r" + bytes(encoded_rows)
 
 
 def _alertc_point(
@@ -150,18 +185,26 @@ def _location_group(alertc: str, *, latitude: float = 52.0, longitude: float = 5
 
 def _graph() -> dict:
     rows = [
-        {"LOC": "A", "POS": "B", "NEG": "0", "LIN": "L1"},
-        {"LOC": "B", "POS": "C", "NEG": "A", "LIN": "L2"},
-        {"LOC": "C", "POS": "D", "NEG": "B", "LIN": "L2"},
-        {"LOC": "D", "POS": "0", "NEG": "C", "LIN": "L3"},
+        {"LOC": "A", "TYPE": "POINT", "POS": "B", "NEG": "0", "LIN": "L1"},
+        {"LOC": "B", "TYPE": "POINT", "POS": "C", "NEG": "A", "LIN": "L2"},
+        {"LOC": "C", "TYPE": "POINT", "POS": "D", "NEG": "B", "LIN": "L2"},
+        {"LOC": "D", "TYPE": "POINT", "POS": "0", "NEG": "C", "LIN": "L3"},
+        {"LOC": "L1", "TYPE": "LINE", "POS": "0", "NEG": "0", "LIN": "0"},
+        {"LOC": "L2", "TYPE": "LINE", "POS": "0", "NEG": "0", "LIN": "0"},
+        {"LOC": "L3", "TYPE": "LINE", "POS": "0", "NEG": "0", "LIN": "0"},
     ]
     return probe._build_vild_graph(
         rows,
         location_field="LOC",
+        location_type_field="TYPE",
+        selected_location_types=["POINT"],
         positive_field="POS",
         negative_field="NEG",
         linear_reference_field="LIN",
         null_successor_values=["0", ""],
+        require_nonempty_linear_reference=True,
+        invalid_linear_reference_values=["", "0"],
+        required_linear_reference_target_type_prefix="L",
         table_identity=("8", "6.13", "A"),
     )
 
@@ -212,6 +255,12 @@ def test_config_freezes_six_slots_identity_and_metadata_only_boundary() -> None:
     assert sequence["stop_only_after_all_planned_slots_are_resolved"] is True
     assert sequence["select_event_before_episode_deduplication"] is True
     assert sequence["duplicate_selected_event_does_not_trigger_runner_up_selection"] is True
+    assert sequence["maximum_technical_attempts_per_slot"] == 3
+    assert sequence["technical_retry_interval_seconds"] == 30
+    assert sequence["retryable_technical_statuses"] == [
+        "TECHNICAL_FAILURE",
+        "TEMPORAL_ALIGNMENT_FAILURE",
+    ]
     vild = config["feeds"]["vild_topology"]
     assert (
         vild["expected_country_code"],
@@ -223,7 +272,22 @@ def test_config_freezes_six_slots_identity_and_metadata_only_boundary() -> None:
         vild["official_active_through_date"],
     ) == ("2025-10-22", "2026-11-03")
     probe._validate_sequence_config(config)
-    assert vild["schema_contract"]["status"] == "SERVER_SCHEMA_PREFLIGHT_REQUIRED"
+    schema = vild["schema_contract"]
+    assert schema["status"] == "FROZEN_DBF_v0.3"
+    assert schema["storage_format"] == "DBF"
+    assert schema["main_database_member_name"] == "VILD6.13.A.dbf"
+    assert schema["main_database_record_count"] == 11939
+    assert schema["dbf_version_byte"] == 3
+    assert schema["dbf_language_driver_byte"] == 87
+    assert schema["text_encoding"] == "cp1252"
+    assert schema["required_field_descriptors"]["LOC_TYPE"] == {
+        "type": "C",
+        "width": 10,
+        "decimal_count": 0,
+    }
+    assert len(schema["selected_location_types"]) == 23
+    assert schema["excluded_floating_point_location_types"] == ["P3.7", "P3.8"]
+    assert schema["null_successor_values"] == ["0"]
     assert config["execution_policy"]["traffic_value_access"] == "FORBIDDEN_IN_V0.3"
     assert config["directed_linkage"]["traffic_value_reader_is_absent_from_v0.3"] is True
     assert config["openlr_handling"]["decoded_openlr_topology_support"] == "ABSENT_IN_V0.3"
@@ -443,25 +507,20 @@ def test_reverse_affected_direction_is_not_fabricated_from_coded_offset(
     }
 
 
-def test_frozen_dbase_reader_exposes_vild_successor_fields() -> None:
-    fields = [("LOC_NR", 5), ("POS_OFF", 5), ("NEG_OFF", 5), ("LIN_REF", 5)]
-    header_length = 32 + 32 * len(fields) + 1
-    record_length = 1 + sum(width for _, width in fields)
-    fixed = bytearray(32)
-    fixed[0] = 0x03
-    fixed[4:8] = (2).to_bytes(4, "little")
-    fixed[8:10] = header_length.to_bytes(2, "little")
-    fixed[10:12] = record_length.to_bytes(2, "little")
-    descriptors = bytearray()
-    for name, width in fields:
-        descriptor = bytearray(32)
-        encoded = name.encode("ascii")
-        descriptor[: len(encoded)] = encoded
-        descriptor[11] = ord("C")
-        descriptor[16] = width
-        descriptors.extend(descriptor)
-    records = b" A    B    0    L1   " + b" B    0    A    L2   "
-    payload = bytes(fixed) + bytes(descriptors) + b"\r" + records
+def test_frozen_dbf_reader_exposes_vild_successor_fields() -> None:
+    fields = [
+        ("LOC_NR", "C", 5, 0),
+        ("POS_OFF", "C", 5, 0),
+        ("NEG_OFF", "C", 5, 0),
+        ("LIN_REF", "C", 5, 0),
+    ]
+    payload = _dbf_bytes(
+        fields,
+        [
+            {"LOC_NR": "A", "POS_OFF": "B", "NEG_OFF": "0", "LIN_REF": "L1"},
+            {"LOC_NR": "B", "POS_OFF": "0", "NEG_OFF": "A", "LIN_REF": "L2"},
+        ],
+    )
     rows = list(probe._read_dbf_rows(io.BytesIO(payload), "cp1252"))
     assert rows == [
         {"LOC_NR": "A", "POS_OFF": "B", "NEG_OFF": "0", "LIN_REF": "L1"},
@@ -469,45 +528,196 @@ def test_frozen_dbase_reader_exposes_vild_successor_fields() -> None:
     ]
 
 
+def test_schema_preflight_reads_only_main_dbf_for_mixed_location_semantics(
+    work_dir: Path,
+) -> None:
+    fields = [
+        ("LOC_NR", "N", 6, 0),
+        ("LOC_TYPE", "C", 10, 0),
+        ("FIRST_NAME", "C", 39, 0),
+        ("LIN_REF", "N", 6, 0),
+        ("POS_OFF", "N", 6, 0),
+        ("NEG_OFF", "N", 6, 0),
+    ]
+    mixed_rows = [
+        {"LOC_NR": "0", "LOC_TYPE": "V1.0", "FIRST_NAME": "6.13.A", "LIN_REF": "0", "POS_OFF": "0", "NEG_OFF": "0"},
+        {"LOC_NR": "1", "LOC_TYPE": "POINT", "LIN_REF": "10", "POS_OFF": "2", "NEG_OFF": "0"},
+        {"LOC_NR": "2", "LOC_TYPE": "POINT", "LIN_REF": "10", "POS_OFF": "0", "NEG_OFF": "1"},
+        {"LOC_NR": "10", "LOC_TYPE": "LINE", "LIN_REF": "", "POS_OFF": "", "NEG_OFF": ""},
+        {"LOC_NR": "20", "LOC_TYPE": "AREA", "LIN_REF": "", "POS_OFF": "", "NEG_OFF": ""},
+    ]
+    main = _dbf_bytes(fields, mixed_rows)
+    auxiliary = _dbf_bytes(
+        [("LOC_NR", "N", 6, 0)],
+        [{"LOC_NR": "1"}, {"LOC_NR": "2"}],
+    )
+    archive_path = work_dir / "synthetic_vild.zip"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr("VILD6.13.A.dbf", main)
+        archive.writestr("WGS84/vild_point.dbf", auxiliary)
+        archive.writestr("RD/vild_point.dbf", auxiliary)
+        for index in range(35):
+            archive.writestr(f"other/member_{index:02d}.txt", b"")
+    feed = json.loads(json.dumps(_config()["feeds"]["vild_topology"]))
+    feed["schema_contract"]["main_database_uncompressed_bytes"] = len(main)
+    feed["schema_contract"]["main_database_record_count"] = 5
+    observed = probe.inspect_vild_archive_schema(archive_path, feed)
+    assert observed["status"] == "VILD_DBF_CONTENT_PREFLIGHT_COMPLETE"
+    assert observed["archive_member_count"] == 38
+    assert observed["content"]["loc_type_distribution"] == {
+        "AREA": 1,
+        "LINE": 1,
+        "POINT": 2,
+        "V1.0": 1,
+    }
+    assert observed["content"]["version_record"] == {
+        "location_number": "0",
+        "location_type": "V1.0",
+        "first_name": "6.13.A",
+    }
+    assert observed["content"]["location_numbers"]["duplicate_value_count"] == 0
+    positive_points = observed["content"]["successors"]["positive"]["by_location_type"]["POINT"]
+    assert positive_points["zero_count"] == 1
+    assert positive_points["resolves_to_any_location_count"] == 1
+    assert positive_points["target_location_type_counts"] == {"POINT": 1}
+    assert positive_points["unresolved_nonblank_nonzero"]["count"] == 0
+    point_linear = observed["content"]["linear_reference"]["by_location_type"]["POINT"]
+    assert point_linear["blank_count"] == 0
+    assert point_linear["target_location_type_counts"] == {"LINE": 2}
+    version_positive = observed["content"]["successors"]["positive"]["by_location_type"]["V1.0"]
+    assert version_positive["zero_count"] == 1
+    assert version_positive["resolves_to_any_location_count"] == 0
+    assert version_positive["target_location_type_counts"] == {}
+    version_linear = observed["content"]["linear_reference"]["by_location_type"]["V1.0"]
+    assert version_linear["zero_count"] == 1
+    assert version_linear["resolves_to_any_location_count"] == 0
+    assert version_linear["target_location_type_counts"] == {}
+    assert [item["field_names"] for item in observed["auxiliary_vild_point_databases"]] == [
+        ["LOC_NR"],
+        ["LOC_NR"],
+    ]
+    assert all(
+        item["role"] == "GEOMETRY_ATTRIBUTE_ONLY_NOT_MAIN_TOPOLOGY"
+        for item in observed["auxiliary_vild_point_databases"]
+    )
+    graph = probe._build_vild_graph(
+        mixed_rows,
+        location_field="LOC_NR",
+        location_type_field="LOC_TYPE",
+        selected_location_types=["POINT"],
+        positive_field="POS_OFF",
+        negative_field="NEG_OFF",
+        linear_reference_field="LIN_REF",
+        null_successor_values=["0", ""],
+        require_nonempty_linear_reference=True,
+        invalid_linear_reference_values=["", "0"],
+        required_linear_reference_target_type_prefix="L",
+        table_identity=("8", "6.13", "A"),
+    )
+    assert graph["location_count"] == 2
+    assert graph["selected_location_types"] == ["POINT"]
+
+
 def test_vild_graph_rejects_a_missing_successor_column() -> None:
     with pytest.raises(ValueError, match="lacks frozen fields: POS"):
         probe._build_vild_graph(
-            [{"LOC": "A", "NEG": "0", "LIN": "L1"}],
+            [{"LOC": "A", "TYPE": "POINT", "NEG": "0", "LIN": "L1"}],
             location_field="LOC",
+            location_type_field="TYPE",
+            selected_location_types=["POINT"],
             positive_field="POS",
             negative_field="NEG",
             linear_reference_field="LIN",
             null_successor_values=["0", ""],
+            require_nonempty_linear_reference=True,
+            invalid_linear_reference_values=["", "0"],
+            required_linear_reference_target_type_prefix="L",
+            table_identity=("8", "6.13", "A"),
+        )
+
+
+@pytest.mark.parametrize(
+    ("rows", "message"),
+    [
+        (
+            [{"LOC": "A", "TYPE": "POINT", "POS": "0", "NEG": "0", "LIN": "0"}],
+            "has no linear reference",
+        ),
+        (
+            [{"LOC": "A", "TYPE": "POINT", "POS": "0", "NEG": "0", "LIN": "L1"}],
+            "has an unresolved linear reference",
+        ),
+        (
+            [
+                {"LOC": "A", "TYPE": "POINT", "POS": "0", "NEG": "0", "LIN": "10"},
+                {"LOC": "10", "TYPE": "AREA", "POS": "0", "NEG": "0", "LIN": "0"},
+            ],
+            "does not target a line",
+        ),
+    ],
+)
+def test_vild_graph_rejects_invalid_selected_point_linear_reference(
+    rows: list[dict[str, str]], message: str
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        probe._build_vild_graph(
+            rows,
+            location_field="LOC",
+            location_type_field="TYPE",
+            selected_location_types=["POINT"],
+            positive_field="POS",
+            negative_field="NEG",
+            linear_reference_field="LIN",
+            null_successor_values=["0"],
+            require_nonempty_linear_reference=True,
+            invalid_linear_reference_values=["", "0"],
+            required_linear_reference_target_type_prefix="L",
             table_identity=("8", "6.13", "A"),
         )
 
 
 def test_frozen_vild_contract_rejects_another_table_identity() -> None:
     feed = json.loads(json.dumps(_config()["feeds"]["vild_topology"]))
-    feed["schema_contract"] = {
-        "status": "FROZEN_DBASE4_v0.1",
-        "point_location_member_name": "POINT.DBF",
-        "text_encoding": "cp1252",
-        "location_number_field": "LOC_NR",
-        "positive_successor_field": "POS_OFF",
-        "negative_successor_field": "NEG_OFF",
-        "linear_reference_field": "LIN_REF",
-        "null_successor_values": ["0", ""],
-        "table_identity_source": "archive_metadata",
-        "observed_table_identity": {
-            "country_code": "8",
-            "table_number": "6.14",
-            "table_version": "A",
-        },
-    }
+    feed["schema_contract"].update(
+        {
+            "status": "FROZEN_DBF_v0.3",
+            "selected_location_types": ["POINT"],
+            "null_successor_values": ["0", ""],
+            "require_nonempty_linear_reference_for_selected_rows": True,
+            "observed_table_identity": {
+                "country_code": "8",
+                "table_number": "6.14",
+                "table_version": "A",
+            },
+        }
+    )
     with pytest.raises(ValueError, match="identity differs"):
         probe._frozen_vild_contract(feed)
+
+
+def test_frozen_point_type_contract_rejects_an_unreviewed_point_type() -> None:
+    contract = json.loads(
+        json.dumps(_config()["feeds"]["vild_topology"]["schema_contract"])
+    )
+    rows = [
+        {"LOC_TYPE": location_type}
+        for location_type in (
+            contract["selected_location_types"]
+            + contract["excluded_floating_point_location_types"]
+            + ["P9.9"]
+        )
+    ]
+    with pytest.raises(ValueError, match="differ from the reviewed table"):
+        probe._validate_vild_point_type_contract(rows, contract)
 
 
 def test_unresolved_vild_schema_stops_before_any_download(
     work_dir: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     config = _config()
+    config["feeds"]["vild_topology"]["schema_contract"]["status"] = (
+        "DBF_CONTENT_PREFLIGHT_REQUIRED"
+    )
     monkeypatch.setattr(probe.v02.platform, "system", lambda: "Linux")
 
     def forbidden_fetch(*args: object, **kwargs: object) -> None:

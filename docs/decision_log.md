@@ -380,4 +380,11 @@
 - 日期：2026-09-20；在任何新动态产品获取前记录。v0.2 已证明 exact-ID 结构化方向大规模可用，但相同 `specificLocation` 不能定义不同拓扑位置。新序列固定 2026-09-22 00:00 UTC 至 2026-09-23 06:00 UTC 的六个 6 h 快照，每次最多迟到 300 s；漏失时点不补做，首个成功不停止，不增加额外时点。
 - 每个时点先按未变规则选择第一名事件，再以 `(situation_id, situation_record_id, record_creation_time_utc)` 去重；重复时不改选次名。3 km 半径、45° 方位差、事件资格和排序保持不变，交通流量与速度在 v0.3 中禁止读取。
 - 官方 VILD 6.13.A 的 DATEX 身份固定为 country `8`、table number `6.13`、table version `A`；六个时点必须位于其官方 2025-10-22 至 2026-11-03 的有效日期内。站点和事件只沿对应 `POS_OFF/NEG_OFF` successor 建立唯一有向路径，必须位于不同拓扑位置并形成上游—事件—下游次序；道路名、road number、坐标投影和未解码 OpenLR 不作后备。
-- `alertCAffectedDirection=opposite/both` 不能把同一 primary/offset 直接放到反向 successor 链，缺少官方反向位置转换时返回固定科学非联结状态。公开说明未给当前 ZIP 中主 DBF 精确 member 与字段布局，因此先做一次服务器 schema-only 预检；预检只允许补齐 dBase member/字段/编码/空值和引用完整性合同，不得改变六时点、事件、空间阈值、去重或停止规则。
+- `alertCAffectedDirection=opposite/both` 不能把同一 primary/offset 直接放到反向 successor 链，缺少官方反向位置转换时返回固定科学非联结状态。公开说明未给当前 ZIP 中主 DBF 精确 member 与字段布局，因此先做一次服务器 schema-only 预检；预检只允许补齐 DBF member/字段/编码/空值和引用完整性合同，不得改变六时点、事件、空间阈值、去重或停止规则。
+
+## DEC-056：冻结 VILD 6.13.A 的 23 类正式链点并部署六时点调度
+
+- 日期：2026-09-20。GPU1 schema-only 预检完整读取官方主库但未获取任何动态产品或交通值。ZIP 含 38 个文件；主库 `VILD6.13.A.dbf` 有 11,939 条唯一位置记录，内部版本行为 `LOC_NR=0, LOC_TYPE=V1.0, FIRST_NAME=6.13.A`，与配置身份一致。
+- 实际出现的 25 种 P 类型与官方手册一致。决定只把手册定义的 23 种正式点类型纳入 successor 图，排除 76 条 `P3.7/P3.8` 浮动点位。正式节点共 9,768 个；正负方向各 1,435 个零后继，空白、悬空和指向非链类型的非零后继均为 0；所有正式节点的 `LIN_REF` 均解析到 L 类型。
+- 预检修正了三个实际问题：DBF version byte 3 不再误写为 dBase IV；successor 的 `0` 不再误解析为版本记录；非零 successor 必须指向冻结 P 类型而非任意位置。未审查的新 P 类型会停止解析，不自动按前缀纳入。
+- 六时点调度器在等待前验证 Linux、服务器确认串、冻结 VILD 合同和 runner 路径，按 UTC 顺序调用单时点 runner，逐次传递既有摘要，漏失时点不替换。技术状态只在同一 300 s 窗口内最多尝试 3 次、间隔 30 s；仍未解决则停止，不跨时点。正式序列保持值盲；预检成功不改变 P0/DRAFT 状态，也不支持现实传播、恢复、交通信控韧性、PINN 或投稿成熟度主张。
