@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-14 — Moving-shock PINN development result
+
+- Completed all 16 paired method--scenario runs on one GPU1 device with equal
+  optimizer steps, network-point budgets and initial parameters.
+- Found no consistent advantage for the weak control-volume plus entropy
+  candidate: it won four of eight scenarios but had 13.27% higher mean L1 error,
+  34.54% higher mean global mass residual and 60.32% greater optimizer time.
+- Retained the mixed/negative outcome as development evidence; no GP1 threshold,
+  inferential interval or publication claim was applied.
+
 ## 2026-09-14 — T0 triangular-LWR rarefaction development result
 
 - Added the exact cell-average entropy solution for a cross-critical triangular
