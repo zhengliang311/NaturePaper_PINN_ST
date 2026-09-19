@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-20 — NDW legacy direction-mapping metadata probe design
+
+- Fixed the three nearest exact site IDs retained by the completed current-event
+  probe and one anonymous official legacy measurement-site table.
+- Limited eligibility to structured `measurementSide`, a structured road
+  reference and a coordinate match; free-text names and traffic values are not
+  used.
+- Restricted raw acquisition to a server temporary directory and kept any
+  successful mapping from retrospectively changing the completed snapshot.
+
 ## 2026-09-20 — NDW current event-report linkability probe result
 
 - Completed the single fixed server snapshot with 3.40 MB of temporary official

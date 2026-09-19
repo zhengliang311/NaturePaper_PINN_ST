@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1.0",
+  "probe_id": "NDW_LEGACY_DIRECTION_MAPPING_v0.1",
+  "purpose": "Test whether the official legacy NDW measurement-site table supplies an exact-ID, structured road-direction mapping for the three nearest sites retained by the completed current-event probe.",
+  "execution_policy": {
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_NDW_LEGACY_DIRECTION_MAPPING_V01",
+    "official_feed_acquisition": "SERVER_ONLY",
+    "allowed_output_files": [
+      "run-summary.json",
+      "run.log"
+    ]
+  },
+  "feed": {
+    "role": "legacy_measurement_site_table",
+    "url": "https://opendata.ndw.nu/measurement_current.xml.gz",
+    "temporary_filename": "measurement_current.xml.gz",
+    "maximum_compressed_bytes": 15000000
+  },
+  "download": {
+    "curl_timeout_seconds": 1200,
+    "tls_verification": "SYSTEM_DEFAULT_REQUIRED",
+    "raw_feed_retention": "TEMPORARY_DIRECTORY_ONLY"
+  },
+  "fixed_targets": [
+    {
+      "measurement_site_id": "RWS01_MONIBAS_0201hrl0420ra",
+      "current_site_version": "1733",
+      "current_latitude": 51.97599,
+      "current_longitude": 4.61014,
+      "current_distance_to_selected_event_metres": 97.21251895324086
+    },
+    {
+      "measurement_site_id": "RWS01_MONIBAS_0201hrr0420ra",
+      "current_site_version": "1733",
+      "current_latitude": 51.97584,
+      "current_longitude": 4.61028,
+      "current_distance_to_selected_event_metres": 98.215880452626
+    },
+    {
+      "measurement_site_id": "RWS01_MONIBAS_0201hrr0423ra",
+      "current_site_version": "1733",
+      "current_latitude": 51.97768,
+      "current_longitude": 4.61404,
+      "current_distance_to_selected_event_metres": 230.70115082952924
+    }
+  ],
+  "mapping_semantics": {
+    "join_key": "exact_measurement_site_id_only",
+    "maximum_coordinate_separation_metres": 50.0,
+    "required_legacy_coordinate_container": "locationForDisplay",
+    "accepted_cardinal_measurement_sides": {
+      "northBound": 0.0,
+      "northEastBound": 45.0,
+      "eastBound": 90.0,
+      "southEastBound": 135.0,
+      "southBound": 180.0,
+      "southWestBound": 225.0,
+      "westBound": 270.0,
+      "northWestBound": 315.0
+    },
+    "noncardinal_measurement_sides_recorded_but_not_direction_resolved": [
+      "clockwise",
+      "anticlockwise"
+    ],
+    "structured_road_reference_fields": [
+      "roadNumber",
+      "specificLocation"
+    ],
+    "minimum_usable_target_count": 2,
+    "measurement_site_name_is_not_a_location_or_direction_source": true,
+    "provider_device_id_decoding_forbidden": true,
+    "traffic_values_forbidden": true
+  },
+  "decision_rule": {
+    "usable_status": "EXACT_ID_STRUCTURED_ROAD_DIRECTION_MAPPING_AVAILABLE",
+    "negative_statuses": [
+      "NO_EXACT_TARGET_ID_MATCH",
+      "INSUFFICIENT_EXACT_TARGET_ID_MATCHES",
+      "AMBIGUOUS_EXACT_TARGET_ID_MATCH",
+      "EXACT_ID_WITHOUT_USABLE_STRUCTURED_DIRECTION",
+      "EXACT_ID_WITHOUT_STRUCTURED_ROAD_REFERENCE",
+      "EXACT_ID_LOCATION_INCONSISTENT"
+    ],
+    "technical_failure_is_not_a_scientific_negative": true
+  },
+  "claim_boundary": {
+    "maximum_interpretation": "legacy_metadata_mapping_schema_feasibility_for_three_fixed_sites",
+    "does_not_reclassify_the_completed_current_event_probe": true,
+    "requires_a_new_result_blind_full_candidate_mapping_before_event_linkage": true,
+    "does_not_establish": [
+      "same_directed_road_corridor",
+      "upstream_downstream_order",
+      "traffic_state_trajectory",
+      "event_causal_effect",
+      "physical_recovery",
+      "urban_traffic_signal_control_resilience",
+      "PINN_performance",
+      "publication_readiness"
+    ]
+  }
+}
