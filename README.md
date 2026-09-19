@@ -80,6 +80,12 @@ T0 的跨临界三角 LWR 稀疏波已在 CPU1 完成一次固定开发运行：
 详见[T1 合流—分流设计](docs/audits/t1_physical_merge_diverge_ltm_ctm_design_2026-09-19.md)与
 [T1 合流—分流结果](docs/audits/t1_physical_merge_diverge_ltm_ctm_result_2026-09-19.md)。
 
+基于该独立 LTM，下一项合成工作已固定为训练逆模型前的有限候选集合可辨识性反证：27 个
+供给损失—恢复剖面、五个分钟质量流通道、一个固定 20% 稀疏异步掩码和全观测信息上界。
+它只检验同模型离散候选库能否随可用信息收缩，不构成连续参数、现实缺失机制或 PINN 性能
+证据；目前仅有七项本地合同测试，尚无交通演化结果。详见
+[T1 稀疏异步有限集合设计](docs/audits/t1_sparse_async_finite_identifiability_design_2026-09-20.md)。
+
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
 误差高 13.27%、全局质量残差高 34.54%，训练时间高 60.32%，没有形成一致优势。

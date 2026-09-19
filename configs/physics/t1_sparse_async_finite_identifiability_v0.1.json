@@ -1,0 +1,218 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "T1-SPARSE-ASYNC-FINITE-IDENTIFIABILITY-v0.1",
+  "status": "RESULT_BLIND_DEVELOPMENT_DESIGN",
+  "scientific_role": "FINITE_CANDIDATE_SET_IDENTIFIABILITY_DEVELOPMENT",
+  "base_physics": {
+    "config_path": "configs/physics/t1_physical_merge_diverge_ltm_ctm_v0.1.json",
+    "solver": "independent_empty_initial_condition_merge_diverge_ltm",
+    "network_and_fundamental_diagram_are_fixed": true,
+    "source_demand_is_fixed": true,
+    "event_location_is_known": "downstream_external_boundary_of_PRIMARY_EXIT",
+    "event_onset_seconds_is_known": 1200
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_SPARSE_ASYNC_FINITE_IDENTIFIABILITY_V01",
+    "local_checks": [
+      "configuration",
+      "candidate_enumeration",
+      "event_supply_profile_formula",
+      "minute_aggregation_formula",
+      "sparse_mask_and_availability_clock",
+      "finite_compatible_set_logic"
+    ],
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json"
+    ]
+  },
+  "simulation": {
+    "duration_seconds": 3600,
+    "time_step_seconds": 1.0,
+    "observation_start_seconds": 1200,
+    "observation_end_seconds": 3600,
+    "observation_interval_seconds": 60,
+    "observation_interval_semantics": "left_closed_right_open_count_with_measurement_time_at_interval_end"
+  },
+  "finite_candidate_space": {
+    "parameter_order": [
+      "plateau_supply_fraction_of_capacity",
+      "recovery_start_seconds",
+      "recovery_duration_seconds"
+    ],
+    "plateau_supply_fraction_of_capacity": [
+      0.15,
+      0.25,
+      0.35
+    ],
+    "recovery_start_seconds": [
+      1800,
+      2100,
+      2400
+    ],
+    "recovery_duration_seconds": [
+      300,
+      600,
+      900
+    ],
+    "candidate_count": 27,
+    "recovered_supply_fraction_of_capacity": 1.0,
+    "recovery_profile": "plateau_then_linear_recovery_using_exact_interval_mean",
+    "true_parameter": {
+      "plateau_supply_fraction_of_capacity": 0.25,
+      "recovery_start_seconds": 2100,
+      "recovery_duration_seconds": 600
+    },
+    "continuous_parameter_identifiability_claimed": false,
+    "off_grid_identifiability_claimed": false
+  },
+  "observation_operator": {
+    "vehicle_count_interval_seconds": 60,
+    "expected_time_bin_count": 40,
+    "sensor_count": 5,
+    "expected_slot_count": 200,
+    "sensor_order": [
+      "PRIMARY_SINK_DISCHARGE",
+      "BYPASS_SINK_DISCHARGE",
+      "DIVERGE_PRIMARY_MOVEMENT",
+      "MERGE_TOTAL_INFLOW",
+      "SOURCE_TOTAL_ADMISSION"
+    ],
+    "sensor_sources": {
+      "PRIMARY_SINK_DISCHARGE": "sink_discharge_mass_column_0",
+      "BYPASS_SINK_DISCHARGE": "sink_discharge_mass_column_1",
+      "DIVERGE_PRIMARY_MOVEMENT": "diverge_outgoing_mass_column_0",
+      "MERGE_TOTAL_INFLOW": "sum_merge_incoming_mass_columns",
+      "SOURCE_TOTAL_ADMISSION": "sum_source_admission_mass_columns"
+    },
+    "event_preceding_common_history_is_excluded_from_mask": true,
+    "reason": "all_candidates_share_the_fixed_pre_event_history"
+  },
+  "information_designs": {
+    "sparse_async": {
+      "mechanism": "mcar",
+      "empirical_missingness_mechanism_claimed": false,
+      "observed_fraction": 0.2,
+      "seed": 20260920,
+      "delay_steps": [
+        0,
+        1,
+        2
+      ],
+      "delay_step_seconds": 60,
+      "expected_observed_slot_count": 40,
+      "expected_observed_slot_count_by_sensor": [
+        8,
+        9,
+        10,
+        5,
+        8
+      ],
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 5,
+        "2100": 15,
+        "2700": 24,
+        "3600": 39
+      }
+    },
+    "full_zero_delay_reference": {
+      "role": "information_upper_bound_not_a_scientific_comparator",
+      "observed_fraction": 1.0,
+      "delay_steps": [
+        0
+      ],
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 25,
+        "2100": 75,
+        "2700": 125,
+        "3600": 200
+      }
+    }
+  },
+  "issue_times_seconds": [
+    1500,
+    2100,
+    2700,
+    3600
+  ],
+  "issue_step_indices_relative_to_first_measurement_end": {
+    "1500": 4,
+    "2100": 14,
+    "2700": 24,
+    "3600": 39
+  },
+  "compatibility": {
+    "rule": "componentwise_absolute_vehicle_count_difference_at_every_available_slot",
+    "absolute_tolerance_vehicles": 0.5,
+    "set_type": "deterministic_finite_candidate_compatibility_set_not_a_confidence_set",
+    "report_joint_members": true,
+    "report_parameter_projections": true
+  },
+  "physical_validity": {
+    "maximum_open_boundary_relative_ledger_error": 0.001,
+    "hard_violation_count_max": 0,
+    "numerical_tolerance": 1e-10
+  },
+  "predeclared_checks": {
+    "truth_is_in_every_compatible_set": true,
+    "sets_are_nested_as_information_accumulates": true,
+    "all_nine_true_severity_recovery_combinations_remain_compatible_at_1500_in_full_information": true,
+    "full_information_at_3600_is_singleton_is_required_before_inverse_method_development": true,
+    "sparse_severity_projection_at_1500_is_singleton_is_a_falsifiable_development_question": true,
+    "sparse_joint_set_at_3600_is_singleton_is_the_primary_falsifiable_development_question": true
+  },
+  "execution_budget": {
+    "candidate_run_count": 27,
+    "solver_steps_per_run": 3600,
+    "total_solver_steps": 97200,
+    "link_count": 5,
+    "total_link_steps": 486000,
+    "sending_and_receiving_evaluations": 972000,
+    "internal_node_count": 2,
+    "total_internal_node_steps": 194400,
+    "external_boundary_count": 4,
+    "total_external_boundary_steps": 388800,
+    "generated_minute_candidate_cells": 5400,
+    "full_information_candidate_cell_checks": 11475,
+    "sparse_async_candidate_cell_checks": 2241,
+    "total_candidate_cell_checks": 13716,
+    "traffic_random_seed_count": 0,
+    "mask_seed_count": 1
+  },
+  "result_statuses": [
+    "TECHNICAL_INVALID",
+    "FUTURE_INFORMATION_LEAKAGE",
+    "FINITE_LIBRARY_NOT_SEPARABLE_WITH_FULL_COUNTS",
+    "SPARSE_ASYNC_PARTIALLY_IDENTIFIED",
+    "SPARSE_ASYNC_FINITE_LIBRARY_SINGLETON"
+  ],
+  "stop_rules": [
+    "stop_if_server_guard_is_not_satisfied_before_any_traffic_evolution",
+    "stop_if_any_candidate_has_nonfinite_negative_out_of_storage_or_mass_ledger_invalid_values",
+    "stop_if_realized_budget_differs_from_the_fixed_budget",
+    "stop_if_the_true_candidate_is_absent_from_any_compatible_set",
+    "stop_if_a_compatible_set_expands_when_only_more_observations_become_available",
+    "stop_as_future_information_leakage_if_1500_full_information_separates_recovery_profiles_that_begin_no_earlier_than_1800",
+    "do_not_change_candidate_grid_mask_seed_sensors_tolerance_issue_times_or_coverage_after_results",
+    "do_not_add_masks_or_seeds_to_rescue_a_non_singleton_result",
+    "do_not_start_inverse_model_training_if_full_information_at_3600_is_not_singleton"
+  ],
+  "claim_boundary": {
+    "maximum_interpretation": "finite_candidate_compatibility_set_under_one_same_model_synthetic_information_design",
+    "development_only": true,
+    "does_not_establish": [
+      "continuous_parameter_identifiability",
+      "off_grid_parameter_identifiability",
+      "identifiability_under_unknown_demand_or_fundamental_diagram",
+      "empirical_missingness_mechanism",
+      "statistical_confidence_set",
+      "independent_generator_validation",
+      "real_city_measurement_performance",
+      "PINN_performance_or_necessity",
+      "GP3_or_GP3P_passage",
+      "publication_readiness"
+    ]
+  }
+}

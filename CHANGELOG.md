@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-20 — T1 sparse-asynchronous finite-library identifiability design
+
+- Fixed a 27-member supply-loss/recovery candidate library on the completed T1
+  independent LTM, with five minute-count channels and one 20% delayed mask.
+- Defined componentwise half-vehicle compatibility sets at four issue times and
+  a full-count information upper bound before any inverse-model development.
+- Fixed the 97,200-step server budget, future-information falsification,
+  physical validity checks and development-only interpretation; no traffic
+  evolution has yet been run.
+
 ## 2026-09-20 — NDW legacy direction-mapping metadata result
 
 - Completed the corrected server probe on the 9,810,861-byte official legacy
