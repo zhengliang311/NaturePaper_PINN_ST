@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-20 — T1 supply-loss versus demand-contraction design
+
+- Replaced a generic demand-multiplier grid with a 54-member, two-mechanism
+  library whose demand-contraction branch matches the supply-loss branch's
+  quasi-steady downstream throughput.
+- Added a zero-traffic analytic identity/rank screen and an internal LTM
+  structure stage that must pass before either 25 m CTM reference can run.
+- Preserved the five count channels, delayed sparse mask, issue times and
+  half-vehicle envelope; the fixed maximum budget is 56 solver runs.
+
 ## 2026-09-20 — NDW full-candidate structured-linkability result
 
 - Mapped all 20,531 current flow-and-speed candidates by exact ID before dynamic
