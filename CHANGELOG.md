@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-20 — NDW current event-report linkability probe result
+
+- Completed the single fixed server snapshot with 3.40 MB of temporary official
+  feed payloads and valid 60 s measurement/product-time alignment.
+- The selected accident report had 69 target measurement sites within 3 km, but
+  none exposed direction through the fixed strict site-name rule.
+- Retained the directional-linkage negative without reading traffic outcomes,
+  replacing the event, enlarging the radius or decoding opaque equipment names.
+
 ## 2026-09-20 — NDW current event-report linkability probe design
 
 - Fixed one result-neutral current event-report selection before inspecting site
