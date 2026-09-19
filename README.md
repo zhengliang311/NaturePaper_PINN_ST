@@ -60,8 +60,12 @@ T0 的跨临界三角 LWR 稀疏波已在 CPU1 完成一次固定开发运行：
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
 误差高 13.27%、全局质量残差高 34.54%，训练时间高 60.32%，没有形成一致优势。
-该混合/阴性结果不构成 GP1 判定；后续结构修订只能使用新的开发场景。
-详见[PINN 开发结果](docs/audits/pinn_moving_shock_vertical_slice_result_2026-09-14.md)。
+随后唯一一次固定覆盖结构修订在新的 MS09--MS16 上把弱控制体增至 256，并等量增加
+强形式物理求值；弱候选仅在 1/8 场景取得更低 L1、也仅在 1/8 场景取得更低的离网格
+控制体质量残差，两项均值分别高 48.55% 和 32.68%。因此结束覆盖修复路线，不再追加
+控制体、换种子、调权重或筛场景。两个阴性结果均不构成 GP1 判定。
+详见[首轮 PINN 开发结果](docs/audits/pinn_moving_shock_vertical_slice_result_2026-09-14.md)与
+[固定覆盖修订结果](docs/audits/pinn_moving_shock_coverage_revision_result_2026-09-19.md)。
 
 ## v2.2 的核心收窄
 

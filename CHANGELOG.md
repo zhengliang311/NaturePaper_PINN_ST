@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-09-19 — Moving-shock PINN fixed-coverage revision result
+
+- Completed all 16 fixed MS09--MS16 method--scenario runs with the exact declared
+  318,767,104 training network-point evaluations and no non-finite or density-
+  domain violations.
+- The weak candidate was lower in only 1/8 scenarios for both predeclared
+  metrics; its mean L1 and control-volume mass residual were respectively
+  48.55% and 32.68% higher than the strong-form baseline.
+- Closed the coverage-only revision route without adding control volumes,
+  changing seeds or weights, appending scenarios, or selecting favourable cases.
+
 ## 2026-09-19 — Moving-shock PINN fixed-coverage revision design
 
 - Fixed a new eight-scenario cohort balanced across shock direction, speed

@@ -28,6 +28,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。
+- `pinn_moving_shock_coverage_revision_result_2026-09-19.md`：MS09--MS16 的完整服务器运行、预设双指标规则失败及覆盖修复路线终止决定。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。
