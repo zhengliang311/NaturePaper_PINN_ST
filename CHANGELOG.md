@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-20 — NDW directed-topology metadata sequence design
+
+- Fixed six prospective snapshots and event-episode deduplication before any
+  spatial outcome, with no runner-up event and no first-success stopping.
+- Bound current references to the officially active VILD 6.13.A table and
+  required distinct ordered sites on one directed successor path.
+- Kept traffic values inaccessible; unresolved DBF member and field layout now
+  stops before any dynamic product download pending a server schema preflight.
+
 ## 2026-09-20 — T1 supply-loss versus demand-contraction result
 
 - Completed the fixed 54-LTM plus two-CTM run with the exact 201,600-step
