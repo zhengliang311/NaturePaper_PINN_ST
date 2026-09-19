@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-19 — Physical T1 merge--diverge CTM--LTM design
+
+- Fixed a five-link, physically dimensioned equal-priority merge and full-FIFO
+  diverge problem with the event applied only at the downstream PRIMARY sink.
+- Added an independent cumulative-curve LTM node implementation and a paired
+  six-run comparison against 50 m and 25 m Godunov CTM grids.
+- Fixed analytical backspill times, named boundary/link/movement curves, timing
+  and curve tolerances, the exact 32,400-step budget, and development-only scope
+  before any 90-minute traffic evolution.
+
 ## 2026-09-19 — Moving-shock PINN fixed-coverage revision result
 
 - Completed all 16 fixed MS09--MS16 method--scenario runs with the exact declared

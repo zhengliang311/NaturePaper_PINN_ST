@@ -57,6 +57,13 @@ T0 的跨临界三角 LWR 稀疏波已在 CPU1 完成一次固定开发运行：
 详见[T0 物理量纲 CTM--LTM 结果](docs/audits/t0_physical_ltm_ctm_vertical_slice_result_2026-09-19.md)。
 网格加密结果见[12.5 m CTM 开发结果](docs/audits/t0_physical_ctm_refinement_result_2026-09-19.md)。
 
+下一项物理参考已固定为五路段 T1 合流—分流切片：两个外部源经等优先合流进入干线，
+再按 `0.75/0.25` 完全 FIFO 分流至 PRIMARY 与 BYPASS 出口；事件只作用于 PRIMARY
+出口路段的下游外部供给。独立累计曲线 LTM 自行实现合流与分流，不调用生产 CTM 节点
+求解器；比较对象为独立 LTM、50 m CTM 和 25 m CTM 的无事件/事件双臂。该设计尚未
+运行，最高仅能形成同一 LWR 假设下的物理量纲合成开发证据。
+详见[T1 合流—分流设计](docs/audits/t1_physical_merge_diverge_ltm_ctm_design_2026-09-19.md)。
+
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
 误差高 13.27%、全局质量残差高 34.54%，训练时间高 60.32%，没有形成一致优势。
