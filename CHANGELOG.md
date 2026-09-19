@@ -20,6 +20,18 @@
 - Added an 18-run finite-volume arithmetic and shock-phase certificate that
   replays every legacy-positive entropy candidate, freezes the prior positive
   control-volume counts, and cannot change the original qualification status.
+- Completed the two-arm service-margin run with reproducible K0 classifications,
+  but downgraded its physical interpretation after persisted stderr exposed
+  analysis-window emergency stops and an actually used missing-green connection.
+- Completed the exact-LTM inversion with 47/64 passing rows and no CTM runs;
+  thirteen rows were search-induced false empty sets, while four exact feasible
+  alternatives established tolerance-dependent, set-valued parameter recovery.
+- Enclosed all 29 legacy-positive finite-volume entropy candidates within the
+  measured binary64 update residual and recorded phase-aligned error patterns;
+  the original finite-volume rejection and all training/publication holds remain.
+- Added a 768-run phase-matched continuum comparator across all MS01--MS16 and
+  fixed direct-script import plus runtime-environment reporting for the
+  arithmetic certificate.
 
 ## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
 

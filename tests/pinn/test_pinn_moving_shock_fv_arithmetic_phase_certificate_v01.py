@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -18,6 +19,27 @@ CONFIG = (
     / "physics"
     / "pinn_moving_shock_fv_arithmetic_phase_certificate_v0.1.json"
 )
+
+
+def test_direct_script_entry_reaches_help_without_package_import_failure() -> None:
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(
+                ROOT
+                / "scripts"
+                / "run_pinn_moving_shock_fv_arithmetic_phase_certificate_v01.py"
+            ),
+            "--help",
+        ],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    assert "--server-execution-ack" in completed.stdout
 
 
 @pytest.fixture(autouse=True)
@@ -420,6 +442,8 @@ def test_orchestration_budget_outputs_and_result_neutral_status(
         assert summary["decision"]["publication_claim_authorized"] is False
         assert summary["decision"]["qualification_status_changed"] is False
         assert summary["phase_automatic_decision_change"] is False
+        assert summary["environment"]["python_version"]
+        assert summary["environment"]["numpy_version"] == np.__version__
         assert {item.name for item in output.iterdir()} == {
             "run.log",
             "run-summary.json",

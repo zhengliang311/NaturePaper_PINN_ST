@@ -37,10 +37,13 @@ SUMO 迁移前的 51 点 PRIMARY 饱和放行表征已在 GPU2 完成，331,500 
 机制主张。GPU2 正式运行中四条饱和程序全部通过；`phi=0` 无事件臂为 K0，但 `phi=0.5`
 无事件臂在分析窗出现六段持续 B 约束并成为 K1，故按规则停止且四条事件臂未运行。实际
 执行 36,000 个 SUMO 步。该结果表明精确平均服务、零容量余量的离散脉冲基线本身不满足
-无事件物理有效性，原 CTM 传播对照没有获得 SUMO 支持。下一项仅用容量台阶唯一给出的逐周期
-最小上包络运行两个无事件服务余量诊断，不搜索周期排列、阈值或需求；即使恢复 K0，也不能
-直接恢复原迁移主张。详见[SUMO 服务包络迁移结果](docs/audits/m_core_event_propagation_sumo_service_envelope_result_2026-09-20.md)与
-[无事件服务余量设计](docs/audits/m_core_event_propagation_sumo_baseline_service_margin_design_2026-09-20.md)。
+无事件物理有效性，原 CTM 传播对照没有获得 SUMO 支持。随后两个逐周期最小上包络无事件臂
+都恢复为 K0，但同源日志恢复显示分析窗内仍有红灯急停/急减速，且静态信号程序漏掉实际使用
+连接的绿灯；回流入口也未实现冻结配置要求的等优先合流。因此 K0 只保留为可重复诊断，状态
+为微观物理有效性未解决，CTM 迁移仍不授权。下一步必须引入物理黄灯和 zipper 等优先合流，
+并在修复网络上重新标定饱和服务；旧无黄灯容量台阶不得复用。详见
+[SUMO 服务包络迁移结果](docs/audits/m_core_event_propagation_sumo_service_envelope_result_2026-09-20.md)与
+[无事件服务余量结果](docs/audits/m_core_event_propagation_sumo_baseline_service_margin_result_2026-09-20.md)。
 
 现实数据访问复核显示 Melbourne 和 TfNSW 的动态事件接口仍需要凭据，而 NDW 当前事件报告、
 测点配置与分钟速度—流量提供匿名官方直链。因此下一项现实数据工作已收窄为一次 NDW 单快照、
@@ -171,10 +174,14 @@ issue time 都分别检查插值最优点与异参数单元竞争点；1500 s �
 精确—代理残差差最大为 3.56 veh。固定三线性张量因此终止作为科学判定器，CTM 运行数为零。
 后续保持八个真值、观测和 0.5 veh 包络不变，只允许真值坐标不可知的确定性全局探索与精确
 LTM 局部细化。新设计以每机制 256 个固定 Halton 点、两个主起点、两个空间分离竞争起点和
-三层坐标 pattern refinement 构成有限预算搜索；全部兼容性与排序只读取 exact LTM，Stage A
-未全通过仍不得运行 CTM。最大预算为 18,952 次 LTM 与 8 次 CTM，不声称连续域全局唯一性。
-详见[T1 离格响应张量挑战结果](docs/audits/t1_downstream_offgrid_tensor_trilinear_challenge_result_2026-09-20.md)与
-[T1 exact-LTM 离格反演设计](docs/audits/t1_downstream_exact_ltm_offgrid_inversion_design_2026-09-20.md)。
+三层坐标 pattern refinement 构成有限预算搜索；全部兼容性与排序只读取 exact LTM。node001
+正式运行的 64 行有 47 行通过、17 行失败，13 行把必然存在的同生成器真值误判为空集，另有
+4 个需求收缩行找到相距较远但 residual 不超过 0.5 veh 的同机制替代解。错误机制搜索的最小
+residual 为 2.043 veh，但正确机制假空集意味着当前算法尚不能部署。CTM 运行数为零。点真值
+恢复主张因此终止；下一步改为机制族有限可行性与兼容参数集合跨度，并用不依赖 OG 坐标的新
+holdout profiles 一次性验证。详见
+[T1 离格响应张量挑战结果](docs/audits/t1_downstream_offgrid_tensor_trilinear_challenge_result_2026-09-20.md)与
+[T1 exact-LTM 离格反演结果](docs/audits/t1_downstream_exact_ltm_offgrid_inversion_result_2026-09-20.md)。
 
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
@@ -201,14 +208,16 @@ Rankine--Hugoniot 构造错误。因此停止当前弱控制体候选的第三�
 解析面段、380,928 次光滑场值计算和 16,128,000 个有限体积 cell update。修复一次摘要
 序列化技术失败后，GPU1 有效运行显示解析间断与光滑场路线均通过，但有限体积路线因三个
 最细网格的 `10^-16` 量级熵超界和五个激波相位相关的三级 L1 非单调而拒绝。现有证据指向
-舍入界漏项与网格对齐判据缺陷，但在算术—相位证书完成前保持暂停，GP1、继续训练和论文
-主张均不授权。详见
+舍入界漏项与网格对齐判据缺陷；GP1、继续训练和论文主张均不授权。详见
 [moving-shock 表示特异诊断结果](docs/audits/pinn_moving_shock_diagnostic_qualification_result_2026-09-20.md)。
-后续算术—相位证书只重算三个熵标记场景的 1600-cell 运行和五个相位标记场景的三级网格，
-用 exact binary64 Fraction 复算、逐步守恒更新残差包络及显式 fractional cell phase 区分
-算术误差与网格对齐；总预算 18 次 Godunov 求解和 7,344,000 个单元更新。它无论结果如何
-都不改变原资格状态，也不授权训练。详见
-[有限体积算术—相位证书设计](docs/audits/pinn_moving_shock_fv_arithmetic_phase_certificate_design_2026-09-20.md)。
+算术—相位证书的 18 次 Godunov 运行复现了全部 1/2/1 个 legacy-positive 控制体积，29 个
+正候选都被逐步 binary64 更新残差包络覆盖；五个场景的误差尖峰又与 fractional cell phase
+成对重合。因此旧正熵信号不能解释为已证实物理违例，固定四时刻的三级 mean-L1 非增也不再
+作为有限体积拒绝判据。新的相位配对连续比较器统一覆盖 MS01--MS16、三网格和 16 个终端相位，
+以 400--1600 网格的相位平均观测阶是否达到 0.5 为唯一主判据；预算为 768 次 Godunov 和
+258,048,000 个单元更新。它仍只判比较器资格，不直接通过 GP1 或授权训练。详见
+[有限体积算术—相位证书结果](docs/audits/pinn_moving_shock_fv_arithmetic_phase_certificate_result_2026-09-20.md)与
+[相位配对比较器设计](docs/audits/pinn_moving_shock_phase_matched_fv_continuum_comparator_design_2026-09-20.md)。
 
 ## v2.2 的核心收窄
 

@@ -1,0 +1,70 @@
+{
+  "schema_version": "PINN-MOVING-SHOCK-PHASE-MATCHED-FV-CONTINUUM-COMPARATOR-v0.1",
+  "experiment_id": "PINN-MOVING-SHOCK-PHASE-MATCHED-FV-CONTINUUM-COMPARATOR-v0.1",
+  "status": "FIXED_BEFORE_FIRST_EXECUTION",
+  "scope": "FINITE_VOLUME_CONTINUUM_COMPARATOR_ONLY",
+  "base_qualification_config": "configs/physics/pinn_moving_shock_diagnostic_qualification_v0.2.json",
+  "runtime_requirements": {
+    "platform": "Linux",
+    "server_execution_ack": "GP1_PHASE_MATCHED_FV_CONTINUUM_COMPARATOR_ON_SERVER"
+  },
+  "design": {
+    "scenario_ids": [
+      "MS01", "MS02", "MS03", "MS04", "MS05", "MS06", "MS07", "MS08",
+      "MS09", "MS10", "MS11", "MS12", "MS13", "MS14", "MS15", "MS16"
+    ],
+    "ordered_cell_counts": [400, 800, 1600],
+    "terminal_phase_midpoints": [
+      0.03125, 0.09375, 0.15625, 0.21875,
+      0.28125, 0.34375, 0.40625, 0.46875,
+      0.53125, 0.59375, 0.65625, 0.71875,
+      0.78125, 0.84375, 0.90625, 0.96875
+    ],
+    "phase_matching_rule": "m=floor((x0+s*T)/h-theta+1/2); shifted_x0=(m+theta)*h-s*T",
+    "maximum_initial_shift_cells": 0.5,
+    "initialization": "EXACT_CELL_AVERAGES_OF_THE_SHIFTED_RIEMANN_SHOCK",
+    "boundary_condition": "CONSTANT_LEFT_AND_RIGHT_RESERVOIR_DENSITIES",
+    "evaluation_time": 0.24,
+    "cfl": 0.8
+  },
+  "metric": {
+    "per_run_error": "e=h*sum_i(abs(rho_i(T)-rho_exact_cell_average_i(T)))",
+    "density_jump": "delta_rho=rho_right-rho_left",
+    "phase_mean_error": "E_N=mean_theta(e_N_theta/delta_rho)",
+    "qualification_order": "p=log(E_400/E_1600)/log(4)",
+    "qualification_order_minimum": 0.5,
+    "reported_only": [
+      "E_800",
+      "log(E_400/E_800)/log(2)",
+      "log(E_800/E_1600)/log(2)"
+    ],
+    "qualification_rule": "EVERY_SCENARIO_HAS_P_NOT_LESS_THAN_0.5"
+  },
+  "budget": {
+    "training_runs": 0,
+    "optimizer_steps": 0,
+    "backward_passes": 0,
+    "godunov_runs": 768,
+    "godunov_total_time_steps": 215040,
+    "godunov_cell_updates": 258048000,
+    "terminal_error_evaluations": 768
+  },
+  "decision": {
+    "ordered_statuses": [
+      "CONTINUUM_COMPARATOR_REJECTED",
+      "CONTINUUM_COMPARATOR_QUALIFIED"
+    ],
+    "requires_combination_with": [
+      "PINN-MOVING-SHOCK-DIAGNOSTIC-QUALIFICATION-v0.2_ANALYTIC_AND_SMOOTH_ROUTES",
+      "PINN-MOVING-SHOCK-FV-ARITHMETIC-PHASE-CERTIFICATE-v0.1"
+    ],
+    "gp1_decision_authorized": false,
+    "pinn_training_authorized": false,
+    "publication_claim_authorized": false
+  },
+  "output_policy": {
+    "allowed_files": ["run-summary.json", "run.log"],
+    "save_trajectories": false,
+    "save_checkpoints": false
+  }
+}

@@ -10,7 +10,10 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import platform
+import socket
+import sys
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal, localcontext
@@ -21,10 +24,13 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 import scripts.run_pinn_moving_shock_diagnostic_qualification_v02 as base
 
 
-ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_VERSION = "PINN-MOVING-SHOCK-FV-ARITHMETIC-PHASE-CERTIFICATE-v0.1"
 SERVER_ACK = "GP1_FV_ARITHMETIC_PHASE_CERTIFICATE_ON_SERVER"
 STATUS_COMPLETED = "DIAGNOSTIC_COMPLETED"
@@ -78,6 +84,20 @@ class HistoryCase:
 
 def _utc_now() -> str:
     return datetime.now(UTC).isoformat()
+
+
+def _runtime_environment() -> dict[str, str]:
+    return {
+        "hostname": socket.gethostname(),
+        "operating_system": platform.system(),
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "processor": platform.processor(),
+        "python_version": platform.python_version(),
+        "numpy_version": np.__version__,
+        "omp_num_threads": os.environ.get("OMP_NUM_THREADS", "UNSET"),
+        "mkl_num_threads": os.environ.get("MKL_NUM_THREADS", "UNSET"),
+    }
 
 
 def _require_exact(value: object, expected: object, *, name: str) -> None:
@@ -827,6 +847,7 @@ def run_certificate(
             "source_revision": source_revision,
             "completed_at_utc": _utc_now(),
             "status": status,
+            "environment": _runtime_environment(),
             "decision": {
                 "status": status,
                 "gp1_decision_authorized": False,

@@ -22,6 +22,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `m_core_event_propagation_sumo_service_envelope_design_2026-09-20.md`：以既有 51 点实测容量台阶构造逐周期上下服务包络，先做四条饱和复合序列验证，再检验唯一 CTM K2/K1 对照能否迁移到六个 SUMO 路网条件。
 - `m_core_event_propagation_sumo_service_envelope_result_2026-09-20.md`：四条饱和复合程序全部通过，但 `phi=0.5` 无事件基线形成周期性 K1，故在 36,000 步后停止且未启动事件臂；原 CTM 对照未获得 SUMO 迁移支持。
 - `m_core_event_propagation_sumo_baseline_service_margin_design_2026-09-20.md`：只用冻结容量台阶的逐周期最小上包络运行两个无事件条件，检验零服务余量是否导致微观基线失败；任何结果均不直接恢复 CTM 迁移。
+- `m_core_event_propagation_sumo_baseline_service_margin_result_2026-09-20.md`：两个无事件臂均恢复 K0，但持久化 stderr 复现分析窗急制动/红灯急停和实际使用连接漏绿，故微观物理有效性未解决且 CTM 迁移仍不授权。
 - `real_data_candidate_linkability_recheck_2026-09-13.md`：Melbourne、Amsterdam 与 Sydney 的事件—路网—信号—交通状态可联结性复核及单事件最小探针决定。
 - `ndw_current_event_linkability_probe_2026-09-20.md`：NDW 当前事件报告、测点配置与分钟速度—流量的单快照、单事件结果；固定事件 3 km 内有 69 个目标测点，但 0 个具有可解析的方向语义，故候选有向走廊联结未建立。
 - `ndw_legacy_direction_mapping_probe_2026-09-20.md`：旧版 NDW 官方测点表对三个固定 ID 的正式映射结果；3/3 唯一命中且坐标一致，并取得结构化方向与 VILD 位置码，但不回溯升级旧快照。
@@ -47,6 +48,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t1_downstream_offgrid_tensor_trilinear_challenge_design_2026-09-20.md`：用 250 条公共 LTM 响应张量、八个预声明离格参考和逐 issue-time 精确提案检查，检验下游双机制恢复是否超出在格有限库。
 - `t1_downstream_offgrid_tensor_trilinear_challenge_result_2026-09-20.md`：Stage A 的 64 行中 38 行失败，三线性代理出现系统性假接受和排序翻转，故停止其科学判定角色且未运行 CTM。
 - `t1_downstream_exact_ltm_offgrid_inversion_design_2026-09-20.md`：在原八个真值和观测合同上，用 truth-不可知 Halton 全局点、空间分离多起点和 exact-LTM pattern refinement 替代三线性判定；解释严格限于冻结有限搜索预算。
+- `t1_downstream_exact_ltm_offgrid_inversion_result_2026-09-20.md`：64 行有 47 行通过；13 个正确机制假空集暴露有限搜索可达性不足，4 个 exact-LTM 分离可行替代解证明声明容差下的集合值参数恢复，CTM 未运行。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。
@@ -56,6 +58,8 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_moving_shock_diagnostic_qualification_design_2026-09-20.md`：以解析界面精确分段、光滑场固定复合求积和有限体积原生离散熵三条表示特异路线，重新检验 moving-shock 质量与熵诊断的使用资格。
 - `pinn_moving_shock_diagnostic_qualification_result_2026-09-20.md`：解析与光滑路线通过，有限体积路线因舍入界未闭合及带容差 L1 非增判据的激波相位敏感性保持拒绝；训练与论文主张仍暂停。
 - `pinn_moving_shock_fv_arithmetic_phase_certificate_design_2026-09-20.md`：对全部既有 legacy-positive 熵候选做 exact binary64 Fraction 复算和逐步守恒更新残差包络，并显式记录五个网格判据反例的激波相位；不改变原资格状态。
+- `pinn_moving_shock_fv_arithmetic_phase_certificate_result_2026-09-20.md`：29 个 legacy-positive 候选均与累计 binary64 更新残差相容，且旧三级 L1 判据的误差尖峰与网格—激波相位重合；原资格拒绝保持。
+- `pinn_moving_shock_phase_matched_fv_continuum_comparator_design_2026-09-20.md`：统一 MS01--MS16 的 16 相位、三网格比较，以 400--1600 网格相位平均观测阶替代固定时刻逐段单调性；只判连续比较器资格。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。
