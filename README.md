@@ -181,7 +181,8 @@ residual 为 2.043 veh，但正确机制假空集意味着当前算法尚不能�
 恢复主张因此终止；下一步改为机制族有限可行性与兼容参数集合跨度，并用不依赖 OG 坐标的新
 holdout profiles 一次性验证。详见
 [T1 离格响应张量挑战结果](docs/audits/t1_downstream_offgrid_tensor_trilinear_challenge_result_2026-09-20.md)与
-[T1 exact-LTM 离格反演结果](docs/audits/t1_downstream_exact_ltm_offgrid_inversion_result_2026-09-20.md)。
+[T1 exact-LTM 离格反演结果](docs/audits/t1_downstream_exact_ltm_offgrid_inversion_result_2026-09-20.md)，以及
+[机制族可行性与参数集合设计](docs/audits/t1_downstream_mechanism_family_feasibility_extent_design_2026-09-20.md)。
 
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1

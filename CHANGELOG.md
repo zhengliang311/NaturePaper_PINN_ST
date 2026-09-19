@@ -32,6 +32,9 @@
 - Added a 768-run phase-matched continuum comparator across all MS01--MS16 and
   fixed direct-script import plus runtime-environment reporting for the
   arithmetic certificate.
+- Replaced T1 point recovery with a finite mechanism-family feasibility and
+  parameter-set extent design, separating four development profiles from eight
+  deterministic Latin-hypercube holdouts and prohibiting CTM in this round.
 
 ## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
 
