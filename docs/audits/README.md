@@ -36,6 +36,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t1_ctm25_ltm_cross_generator_identifiability_design_2026-09-20.md`：以一次 25 m Godunov-CTM 外部参考检验原 27 个独立 LTM 候选的跨数值生成器有限集合稳健性；服务器交通演化尚未开始。
 - `t1_ctm25_ltm_cross_generator_identifiability_result_2026-09-20.md`：一次 25 m CTM 与 27 个独立 LTM 候选的完整服务器结果；稀疏与全观测集合均成为在格真值单例，但终点到固定兼容包络的裕度很窄。
 - `t1_supply_demand_mechanism_confusion_design_2026-09-20.md`：供给损失与流量等价需求收缩的 54 候选双机制反证；解析筛查和 LTM 内部结构诊断先于两个外部 25 m CTM 参考。
+- `t1_supply_demand_mechanism_confusion_result_2026-09-20.md`：54 个 LTM 与两个外部 25 m CTM 的完整结果；两个机制均在固定稀疏设计下成为各自目标单例，同时保留供给臂狭窄数值裕度。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-20 — T1 supply-loss versus demand-contraction result
+
+- Completed the fixed 54-LTM plus two-CTM run with the exact 201,600-step
+  budget and zero hard physical violations.
+- Both external references retained only their correct mechanism branch from
+  1500 s and contracted to their target profiles by 2700 s.
+- Preserved the supply arm's narrow 0.01923-vehicle terminal envelope margin
+  and limited the finding to the fixed network, mechanism family and sensors.
+
 ## 2026-09-20 — T1 supply-loss versus demand-contraction design
 
 - Replaced a generic demand-multiplier grid with a 54-member, two-mechanism
