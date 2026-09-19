@@ -1,0 +1,96 @@
+{
+  "schema_version": "PINN-MOVING-SHOCK-EXACT-LOSS-ORACLE-v0.1",
+  "experiment_id": "PINN-MOVING-SHOCK-EXACT-LOSS-ORACLE-v0.1",
+  "status": "FIXED_BEFORE_FIRST_EXECUTION",
+  "scope": "STATIC_DIAGNOSTIC_FALSIFICATION",
+  "source_vertical_slices": [
+    {
+      "experiment_id": "PINN-MOVING-SHOCK-DEVELOPMENT-v0.1",
+      "scenario_ids": ["MS01", "MS02", "MS03", "MS04", "MS05", "MS06", "MS07", "MS08"]
+    },
+    {
+      "experiment_id": "PINN-MOVING-SHOCK-COVERAGE-REVISION-v0.2",
+      "scenario_ids": ["MS09", "MS10", "MS11", "MS12", "MS13", "MS14", "MS15", "MS16"]
+    }
+  ],
+  "problem": {
+    "equation": "rho_t + f(rho)_x = 0",
+    "flux": "min(v*rho, w*(rho_j-rho))",
+    "domain_length": 1.0,
+    "final_time": 0.24,
+    "fundamental_diagram": {
+      "free_flow_speed": 1.0,
+      "congestion_wave_speed": 0.5,
+      "jam_density": 1.0
+    }
+  },
+  "diagnostic": {
+    "evaluator_id": "CURRENT_FOUR_POINT_GAUSS_CV_MASS_KRUZKOV_V01",
+    "control_volume_x_cells": 16,
+    "control_volume_t_cells": 8,
+    "face_quadrature_order": 4,
+    "mass_residual_function": "control_volume_mass_residuals_from_faces",
+    "entropy_function": "kruzkov_entropy_supremum_from_faces",
+    "normalization": "JAM_DENSITY_TIMES_CONTROL_VOLUME_WIDTH",
+    "entropy_positive_tolerance": 1e-08,
+    "physical_mass_normalized_absolute_max": 0.001,
+    "anti_entropy_positive_control_volumes_min_per_scenario": 1
+  },
+  "comparators": {
+    "ordered_arms": [
+      "ANALYTIC_ENTROPY_SHOCK",
+      "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY",
+      "GODUNOV_400_CELL"
+    ],
+    "anti_entropy_construction": "SWAP_LEFT_AND_RIGHT_STATES_AND_USE_THEIR_RANKINE_HUGONIOT_SPEED",
+    "godunov_cells": 400,
+    "godunov_cfl": 0.8,
+    "godunov_reconstruction": "CELL_AVERAGE_PIECEWISE_CONSTANT_ON_EACH_SPACE_TIME_SLAB"
+  },
+  "scenarios": [
+    {"scenario_id": "MS01", "left_density": 0.20, "right_density": 0.80, "discontinuity": 0.60},
+    {"scenario_id": "MS02", "left_density": 0.10, "right_density": 0.50, "discontinuity": 0.38},
+    {"scenario_id": "MS03", "left_density": 0.05, "right_density": 0.40, "discontinuity": 0.30},
+    {"scenario_id": "MS04", "left_density": 0.15, "right_density": 0.60, "discontinuity": 0.45},
+    {"scenario_id": "MS05", "left_density": 0.25, "right_density": 0.70, "discontinuity": 0.62},
+    {"scenario_id": "MS06", "left_density": 0.30, "right_density": 0.90, "discontinuity": 0.70},
+    {"scenario_id": "MS07", "left_density": 0.12, "right_density": 0.75, "discontinuity": 0.50},
+    {"scenario_id": "MS08", "left_density": 0.28, "right_density": 0.55, "discontinuity": 0.58},
+    {"scenario_id": "MS09", "left_density": 0.165333333333, "right_density": 0.445333333333, "discontinuity": 0.21},
+    {"scenario_id": "MS10", "left_density": 0.045333333333, "right_density": 0.525333333333, "discontinuity": 0.71},
+    {"scenario_id": "MS11", "left_density": 0.225066666667, "right_density": 0.505066666667, "discontinuity": 0.37},
+    {"scenario_id": "MS12", "left_density": 0.147733333333, "right_density": 0.627733333333, "discontinuity": 0.79},
+    {"scenario_id": "MS13", "left_density": 0.254933333333, "right_density": 0.534933333333, "discontinuity": 0.27},
+    {"scenario_id": "MS14", "left_density": 0.198933333333, "right_density": 0.678933333333, "discontinuity": 0.63},
+    {"scenario_id": "MS15", "left_density": 0.314666666667, "right_density": 0.594666666667, "discontinuity": 0.43},
+    {"scenario_id": "MS16", "left_density": 0.301333333333, "right_density": 0.781333333333, "discontinuity": 0.83}
+  ],
+  "budget": {
+    "training_runs": 0,
+    "optimizer_steps": 0,
+    "backward_passes": 0,
+    "analytic_arms": 2,
+    "analytic_face_sample_values": 65536,
+    "godunov_scenario_runs": 16,
+    "godunov_steps_per_scenario": 120,
+    "godunov_total_time_steps": 1920,
+    "godunov_cell_updates": 768000,
+    "godunov_face_sample_values": 32768
+  },
+  "decision": {
+    "ordered_fail_closed_statuses": [
+      "PAUSE_COMPARATOR_EVALUATOR_MISMATCH",
+      "PAUSE_PHYSICAL_ORACLE_REJECTED",
+      "PAUSE_ANTI_ENTROPY_NOT_DETECTED",
+      "EXACT_LOSS_ORACLE_PASSED"
+    ],
+    "success_interpretation": "CURRENT_WEAK_CV_CANDIDATE_REMAINS_NEGATIVE_AFTER_TWO_COHORTS_AND_THE_DIAGNOSTIC_IS_NOT_FALSIFIED_BY_THIS_ORACLE",
+    "gp1_decision_authorized": false,
+    "publication_claim_authorized": false
+  },
+  "output_policy": {
+    "allowed_files": ["run-summary.json", "run.log"],
+    "save_trajectories": false,
+    "save_checkpoints": false
+  }
+}

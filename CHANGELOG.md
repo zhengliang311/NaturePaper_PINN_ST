@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-09-20 — Downstream-only T1 counterexample and moving-shock diagnostic oracle
+
+- Restricted the fixed T1 supply-versus-demand comparison to three downstream
+  count channels by slicing the original delayed sparse-mask realization;
+  Stage A now stops before CTM whenever either full-information target is not a
+  singleton.
+- Added a zero-training oracle that applies the unchanged four-point
+  control-volume mass and Kruzkov diagnostics to exact entropy shocks,
+  anti-entropy Rankine--Hugoniot discontinuities and the Godunov comparator.
+- Fixed compact server budgets of at most 54 LTM plus 2 CTM runs for T1 and
+  768,000 Godunov cell updates for the diagnostic oracle; local tests execute no
+  traffic evolution.
+
 ## 2026-09-20 — NDW VILD content profile and sequence scheduler
 
 - Read the official main DBF on GPU1 without dynamic products or traffic values;

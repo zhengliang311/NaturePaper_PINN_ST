@@ -143,6 +143,13 @@ T0 的跨临界三角 LWR 稀疏波已在 CPU1 完成一次固定开发运行：
 观测下的双向区分，不能外推到任意需求或仅有下游检测器的城市路网。详见
 [T1 供给—需求机制混淆结果](docs/audits/t1_supply_demand_mechanism_confusion_result_2026-09-20.md)。
 
+为直接检验这一结论对上游观测的依赖，新的结果前反证只保留 PRIMARY/BYPASS 出口和分流
+PRIMARY movement 三个下游分钟计数，并精确切取原 seed `20260920` 掩码的对应三列，不重新
+采样。全部 54 个 LTM 候选先检验两个目标行的下游信息结构；任一全观测终点不是各自目标
+单例即停止且不运行 CTM，只有双目标单例才允许两个外部 25 m CTM 参考。最大预算仍为 56
+次求解。当前 8 项本地测试只验证合同与编排，尚未执行服务器交通演化。详见
+[T1 下游观测反证设计](docs/audits/t1_downstream_only_upstream_observation_necessity_counterexample_design_2026-09-20.md)。
+
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
 误差高 13.27%、全局质量残差高 34.54%，训练时间高 60.32%，没有形成一致优势。
@@ -152,6 +159,13 @@ T0 的跨临界三角 LWR 稀疏波已在 CPU1 完成一次固定开发运行：
 控制体、换种子、调权重或筛场景。两个阴性结果均不构成 GP1 判定。
 详见[首轮 PINN 开发结果](docs/audits/pinn_moving_shock_vertical_slice_result_2026-09-14.md)与
 [固定覆盖修订结果](docs/audits/pinn_moving_shock_coverage_revision_result_2026-09-19.md)。
+
+在测试新的 Pure-PINN 方法前，现有四点 Gauss 控制体评价量先接受一次零训练解析反证：
+MS01--MS16 的正确熵激波、交换左右态的反熵 Rankine--Hugoniot 间断和 400-cell Godunov
+参考全部经过与既有训练结果相同的质量与 Kruzkov 熵诊断。若正确解析熵解被拒绝，后续训练
+立即暂停并先修正评价定义；即使通过，也只说明诊断未被本反证推翻，不改变两个阴性 PINN
+结果或 GP1 状态。当前 6 项本地测试不运行交通演化，正式服务器 oracle 尚未执行。详见
+[moving-shock 评价量解析反证设计](docs/audits/pinn_moving_shock_exact_loss_oracle_design_2026-09-20.md)。
 
 ## v2.2 的核心收窄
 
