@@ -64,3 +64,13 @@ This deterministic single-road experiment is not a literature reproduction,
 statistical replication, network-junction result, GP1 decision, field-data
 result or publication-level claim. It does not impede the hybrid and reference
 physics routes.
+
+## Subsequent diagnostic qualification (2026-09-20)
+
+The exact-loss oracle later established that the unchanged four-point face
+quadrature falsely rejects exact moving entropy shocks. The control-volume mass
+and Kruzkov-entropy comparisons in this report therefore remain computational
+descriptions but cannot support conservation or entropy-admissibility claims.
+The L1, shock-location, global-mass, density-domain and cost results are not
+affected, and the fixed coverage-only revision still fails its L1 criterion;
+the oracle does not rescue the current weak candidate.

@@ -40,11 +40,13 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t1_supply_demand_mechanism_confusion_design_2026-09-20.md`：供给损失与流量等价需求收缩的 54 候选双机制反证；解析筛查和 LTM 内部结构诊断先于两个外部 25 m CTM 参考。
 - `t1_supply_demand_mechanism_confusion_result_2026-09-20.md`：54 个 LTM 与两个外部 25 m CTM 的完整结果；两个机制均在固定稀疏设计下成为各自目标单例，同时保留供给臂狭窄数值裕度。
 - `t1_downstream_only_upstream_observation_necessity_counterexample_design_2026-09-20.md`：只保留下游三个计数通道并精确切取原稀疏掩码，检验双机制可分性是否依赖上游观测；54 个 LTM 的内部结构判定先于任何 CTM 运行。
+- `t1_downstream_only_upstream_observation_necessity_counterexample_result_2026-09-20.md`：下游三通道的 LTM 内部目标与外部 CTM 参考均按 `9/6/1/1` 收缩；该固定有限问题中的上游观测必要性被反证。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。
 - `pinn_moving_shock_coverage_revision_result_2026-09-19.md`：MS09--MS16 的完整服务器运行、预设双指标规则失败及覆盖修复路线终止决定。
 - `pinn_moving_shock_exact_loss_oracle_design_2026-09-20.md`：用 MS01--MS16 的解析熵激波、反熵 Rankine--Hugoniot 间断与 400-cell Godunov 参考检验现有四点控制体质量/熵评价量本身的判别有效性。
+- `pinn_moving_shock_exact_loss_oracle_result_2026-09-20.md`：16/16 个正确解析熵激波被现有四点面求积误拒；反熵解仍被检出，故 Pure-PINN 后续训练暂停并先修正评价定义。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。

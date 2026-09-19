@@ -44,3 +44,14 @@ methods. They do not establish performance on rarefactions, stationary shocks,
 network junctions, urban traffic data or traffic-signal control. Any structural
 revision must retain this result, use a new non-overlapping development cohort
 and be fixed before training.
+
+## Subsequent diagnostic qualification (2026-09-20)
+
+The exact-loss oracle later showed that the fixed four-point face quadrature
+rejects all 16 known physical moving shocks because it aliases a discontinuity
+crossing a control-volume face. Consequently, the control-volume mass and
+Kruzkov-entropy rows above, including the `128/128` positive-defect observation,
+are not scientifically interpretable as conservation or entropy evidence. The
+L1, shock-position, global-mass, density-domain and computational-cost records
+remain valid descriptive outputs; the overall absence of a consistent weak-
+candidate advantage is not converted into a positive result.

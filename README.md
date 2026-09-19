@@ -147,8 +147,10 @@ T0 的跨临界三角 LWR 稀疏波已在 CPU1 完成一次固定开发运行：
 PRIMARY movement 三个下游分钟计数，并精确切取原 seed `20260920` 掩码的对应三列，不重新
 采样。全部 54 个 LTM 候选先检验两个目标行的下游信息结构；任一全观测终点不是各自目标
 单例即停止且不运行 CTM，只有双目标单例才允许两个外部 25 m CTM 参考。最大预算仍为 56
-次求解。当前 8 项本地测试只验证合同与编排，尚未执行服务器交通演化。详见
-[T1 下游观测反证设计](docs/audits/t1_downstream_only_upstream_observation_necessity_counterexample_design_2026-09-20.md)。
+次求解。正式运行中两个内部目标与两个外部 CTM 参考的稀疏/全观测集合仍全部按
+`9/6/1/1` 收缩，最早时点即只保留正确机制，2700 s 起为目标剖面单例。因此该固定有限
+问题不支持“必须有上游观测”的假设；这一结果不能外推到未知事件、连续参数或现实城市。
+详见[T1 下游观测反证结果](docs/audits/t1_downstream_only_upstream_observation_necessity_counterexample_result_2026-09-20.md)。
 
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
@@ -163,9 +165,11 @@ PRIMARY movement 三个下游分钟计数，并精确切取原 seed `20260920` �
 在测试新的 Pure-PINN 方法前，现有四点 Gauss 控制体评价量先接受一次零训练解析反证：
 MS01--MS16 的正确熵激波、交换左右态的反熵 Rankine--Hugoniot 间断和 400-cell Godunov
 参考全部经过与既有训练结果相同的质量与 Kruzkov 熵诊断。若正确解析熵解被拒绝，后续训练
-立即暂停并先修正评价定义；即使通过，也只说明诊断未被本反证推翻，不改变两个阴性 PINN
-结果或 GP1 状态。当前 6 项本地测试不运行交通演化，正式服务器 oracle 尚未执行。详见
-[moving-shock 评价量解析反证设计](docs/audits/pinn_moving_shock_exact_loss_oracle_design_2026-09-20.md)。
+立即暂停并先修正评价定义。正式服务器 oracle 显示 16/16 个正确解析熵激波都被现有四点
+面求积误拒，而反熵间断均被检出；分段精确积分进一步确认这是移动间断的求积混叠，不是
+Rankine--Hugoniot 构造错误。因此停止当前弱控制体候选的第三轮训练，既有四点控制体质量与
+熵指标不得进入论文主张；L1、冲击位置、全局质量和成本记录仍保留。详见
+[moving-shock 评价量解析反证结果](docs/audits/pinn_moving_shock_exact_loss_oracle_result_2026-09-20.md)。
 
 ## v2.2 的核心收窄
 

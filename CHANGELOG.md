@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-09-20 — Downstream-only T1 and diagnostic-oracle results
+
+- Completed 54 LTM and two 25 m CTM runs with the exact 201,600-step budget;
+  downstream-only sparse and full compatible sets remained `9/6/1/1` for both
+  mechanisms, falsifying upstream-channel necessity in this fixed finite case.
+- Completed the zero-training moving-shock oracle with 768,000 Godunov cell
+  updates; the unchanged four-point face diagnostic falsely rejected all 16
+  exact entropy shocks while detecting all 16 anti-entropy discontinuities.
+- Paused further training of the current weak control-volume PINN candidate and
+  qualified earlier control-volume mass/entropy summaries as invalid for
+  moving-discontinuity claims; L1 and other unaffected records remain retained.
+
 ## 2026-09-20 — Downstream-only T1 counterexample and moving-shock diagnostic oracle
 
 - Restricted the fixed T1 supply-versus-demand comparison to three downstream
