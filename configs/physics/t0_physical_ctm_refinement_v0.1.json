@@ -1,0 +1,80 @@
+{
+  "design_id": "T0-PHYSICAL-CTM-REFINEMENT-v0.1",
+  "status": "PRIOR_RESULT_INFORMED_DEVELOPMENT_DESIGN",
+  "scientific_role": "PHYSICALLY_DIMENSIONED_SYNTHETIC_NUMERICAL_DEVELOPMENT",
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T0_PHYSICAL_CTM_REFINEMENT_V01",
+    "local_checks": "configuration_sampling_and_formula_only"
+  },
+  "units": {
+    "distance": "m",
+    "time": "s",
+    "density": "vehicles_per_m_per_lane",
+    "flow": "vehicles_per_s_per_lane",
+    "mass": "vehicles_per_lane"
+  },
+  "fundamental_diagram": {
+    "type": "triangular",
+    "free_flow_speed_mps": 13.88888888888889,
+    "congestion_wave_speed_mps": 4.166666666666667,
+    "jam_density_vehicles_per_m": 0.15,
+    "derived_capacity_vehicles_per_s": 0.4807692307692308
+  },
+  "network": {
+    "topology": "external_source_to_three_serial_single_lane_links_to_external_sink",
+    "link_lengths_m": [500.0, 500.0, 500.0],
+    "initial_condition": "empty_links",
+    "source_demand_fraction_of_capacity": 0.85,
+    "sink_supply_fraction_of_capacity": 1.0,
+    "event_node_index_zero_based": 1
+  },
+  "simulation": {
+    "duration_seconds": 5400,
+    "duration_minutes": 90,
+    "time_step_seconds": 0.5,
+    "common_output_interval_seconds": 10,
+    "interval_semantics": "left_closed_right_open",
+    "capacity_factor_semantics": "factor_at_interval_left_endpoint_is_constant_over_that_step",
+    "ctm_cell_width_m": 12.5
+  },
+  "execution_budget": {
+    "run_count": 1,
+    "total_solver_steps": 10800,
+    "ctm_cell_updates": 1296000
+  },
+  "arm": {
+    "arm_id": "EVENT_RECOVERY",
+    "event_capacity_profile": "plateau_then_linear_recovery",
+    "onset_seconds": 1200,
+    "plateau_end_seconds": 2100,
+    "recovery_end_seconds": 2700,
+    "reduced_capacity_factor": 0.5
+  },
+  "reference": {
+    "type": "rankine_hugoniot_upstream_shock_arrival",
+    "propagation_distance_m": 1000.0,
+    "arrival_time_seconds": 1573.714285714,
+    "frozen_25m_observed_arrival_time_seconds": 1565.0,
+    "frozen_25m_absolute_error_seconds": 8.714285714
+  },
+  "criteria": {
+    "source_restriction_onset_absolute_error_seconds_max": 5.0,
+    "open_boundary_relative_ledger_error_max": 0.001,
+    "hard_violation_count_max": 0,
+    "tail_start_seconds": 4800,
+    "tail_end_seconds": 5400
+  },
+  "claim_boundary": {
+    "maximum_status": "DEVELOPMENT_COMPLETED",
+    "does_not_establish": [
+      "physical_calibration",
+      "real_city_validation",
+      "independent_human_replication",
+      "GP2_or_G3_passage",
+      "empirical_cascade_or_control_effect",
+      "publication_readiness"
+    ]
+  }
+}

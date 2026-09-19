@@ -94,17 +94,22 @@ def _common_summary(
     ledger_residual: np.ndarray,
     hard_violation_count: int,
     source_request_mass_per_step: float,
-    output_interval_seconds: int,
+    output_interval_seconds: float,
     tail_start_seconds: int,
     tail_end_seconds: int,
 ) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
     cumulative_source = np.concatenate(([0.0], np.cumsum(source_mass)))
     cumulative_sink = np.concatenate(([0.0], np.cumsum(sink_mass)))
-    sample_indices = np.arange(0, times.size, output_interval_seconds, dtype=np.int64)
+    dt_seconds = float(times[1] - times[0])
+    output_stride = output_interval_seconds / dt_seconds
+    rounded_stride = int(round(output_stride))
+    if not np.isclose(output_stride, rounded_stride, rtol=0.0, atol=1e-12):
+        raise ValueError("output interval must be an integer multiple of the time step")
+    sample_indices = np.arange(0, times.size, rounded_stride, dtype=np.int64)
     onset, clearance = _restriction_times(
         source_mass,
         requested_mass_per_step=source_request_mass_per_step,
-        dt_seconds=float(times[1] - times[0]),
+        dt_seconds=dt_seconds,
     )
     scale = max(
         1.0,
@@ -186,7 +191,7 @@ def _run_ltm_arm(
         source_request_mass_per_step=(
             float(network["source_demand_fraction_of_capacity"]) * capacity * dt
         ),
-        output_interval_seconds=int(simulation["common_output_interval_seconds"]),
+        output_interval_seconds=float(simulation["common_output_interval_seconds"]),
         tail_start_seconds=int(config["criteria"]["tail_start_seconds"]),
         tail_end_seconds=int(config["criteria"]["tail_end_seconds"]),
     )
@@ -284,7 +289,7 @@ def _run_ctm_arm(
             * fd.capacity
             * dt
         ),
-        output_interval_seconds=int(simulation["common_output_interval_seconds"]),
+        output_interval_seconds=float(simulation["common_output_interval_seconds"]),
         tail_start_seconds=int(config["criteria"]["tail_start_seconds"]),
         tail_end_seconds=int(config["criteria"]["tail_end_seconds"]),
     )
