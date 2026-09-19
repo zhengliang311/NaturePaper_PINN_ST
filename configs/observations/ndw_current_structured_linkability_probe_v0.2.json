@@ -1,0 +1,194 @@
+{
+  "schema_version": "0.2.0",
+  "probe_id": "NDW_CURRENT_STRUCTURED_LINKABILITY_v0.2",
+  "purpose": "Test whether one result-neutrally selected current abrupt-event report can be linked to a pair of current minute-resolution traffic measurement sites that were mapped, before dynamic products were accessed, to the same official structured legacy road reference and travel direction.",
+  "execution_policy": {
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_NDW_CURRENT_STRUCTURED_LINKABILITY_V02",
+    "official_feed_acquisition": "SERVER_ONLY",
+    "allowed_output_files": [
+      "run-summary.json",
+      "run.log"
+    ]
+  },
+  "metadata_feeds": [
+    {
+      "role": "current_measurement_sites",
+      "url": "https://opendata.ndw.nu/snelheden_en_intensiteiten_configuratie_meetlocaties.xml.gz",
+      "temporary_filename": "current_measurement_sites.xml.gz",
+      "maximum_compressed_bytes": 5000000,
+      "schema_contract": {
+        "root_qname": "{http://datex2.eu/schema/3/messageContainer}messageContainer",
+        "root_model_base_version": "3",
+        "direct_payload_qname": "{http://datex2.eu/schema/3/messageContainer}payload",
+        "payload_model_base_version": "3",
+        "payload_xsi_type_qname": "{http://datex2.eu/schema/3/roadTrafficData}MeasurementSiteTablePublication"
+      }
+    },
+    {
+      "role": "legacy_measurement_site_table",
+      "url": "https://opendata.ndw.nu/measurement_current.xml.gz",
+      "temporary_filename": "legacy_measurement_sites.xml.gz",
+      "maximum_compressed_bytes": 15000000
+    }
+  ],
+  "dynamic_feeds": [
+    {
+      "role": "current_measurements",
+      "url": "https://opendata.ndw.nu/snelheden_en_intensiteiten_meetgegevens.xml.gz",
+      "temporary_filename": "current_measurements.xml.gz",
+      "maximum_compressed_bytes": 4000000,
+      "schema_contract": {
+        "root_qname": "{http://datex2.eu/schema/3/messageContainer}messageContainer",
+        "root_model_base_version": "3",
+        "direct_payload_qname": "{http://datex2.eu/schema/3/messageContainer}payload",
+        "payload_model_base_version": "3",
+        "payload_xsi_type_qname": "{http://datex2.eu/schema/3/roadTrafficData}MeasuredDataPublication"
+      }
+    },
+    {
+      "role": "current_events",
+      "url": "https://opendata.ndw.nu/actueel_beeld.xml.gz",
+      "temporary_filename": "current_events.xml.gz",
+      "maximum_compressed_bytes": 2000000,
+      "schema_contract": {
+        "root_qname": "{http://datex2.eu/schema/3/messageContainer}messageContainer",
+        "root_model_base_version": "3",
+        "direct_payload_qname": "{http://datex2.eu/schema/3/messageContainer}payload",
+        "payload_model_base_version": "3",
+        "payload_xsi_type_qname": "{http://datex2.eu/schema/3/situation}SituationPublication"
+      }
+    }
+  ],
+  "download": {
+    "curl_timeout_seconds": 1200,
+    "tls_verification": "SYSTEM_DEFAULT_REQUIRED",
+    "raw_feed_retention": "TEMPORARY_DIRECTORY_ONLY"
+  },
+  "current_candidate_semantics": {
+    "vehicle_type": "anyVehicle",
+    "flow_value_type": "trafficFlow",
+    "speed_value_type": "trafficSpeed",
+    "required_period_seconds": 60.0,
+    "require_unique_current_measurement_site_id": true
+  },
+  "legacy_mapping": {
+    "join_key": "exact_measurement_site_id_only",
+    "must_traverse_and_freeze_all_current_candidates_before_any_dynamic_feed": true,
+    "early_stop_after_minimum_usable_candidates_is_forbidden": true,
+    "maximum_coordinate_separation_metres": 50.0,
+    "required_legacy_coordinate_container": "locationForDisplay",
+    "require_exactly_one_coordinate_pair": true,
+    "accepted_measurement_sides_degrees": {
+      "northBound": 0.0,
+      "northEastBound": 45.0,
+      "eastBound": 90.0,
+      "southEastBound": 135.0,
+      "southBound": 180.0,
+      "southWestBound": 225.0,
+      "westBound": 270.0,
+      "northWestBound": 315.0
+    },
+    "require_exactly_one_measurement_side": true,
+    "require_exactly_one_specific_location": true,
+    "road_direction_key": [
+      "specificLocation",
+      "measurementSide"
+    ],
+    "minimum_usable_candidate_count_before_dynamic_products": 2,
+    "measurement_site_name_is_forbidden": true,
+    "provider_device_id_decoding_is_forbidden": true,
+    "road_number_is_not_a_join_or_fallback_key": true
+  },
+  "event_selection": {
+    "anchor": "minimum_source_measurement_time_utc",
+    "allowed_record_types": [
+      "Accident",
+      "VehicleObstruction",
+      "GeneralObstruction"
+    ],
+    "required_probability_of_occurrence": "certain",
+    "required_safety_related_message": true,
+    "allowed_validity_statuses": [
+      "definedByValidityTimeSpec"
+    ],
+    "maximum_age_at_anchor_seconds": 10800,
+    "require_creation_not_after_anchor": true,
+    "require_start_not_after_anchor": true,
+    "require_no_end_before_maximum_source_measurement_time": true,
+    "require_exactly_one_latitude_and_longitude": true,
+    "require_bearing_degrees": true,
+    "selection_order": [
+      "situation_record_creation_time_descending",
+      "situation_record_id_ascending"
+    ],
+    "do_not_replace_an_unlinkable_selected_event": true
+  },
+  "site_linkage": {
+    "maximum_event_site_distance_metres": 3000.0,
+    "maximum_circular_event_direction_difference_degrees": 45.0,
+    "required_site_count": 2,
+    "require_exact_road_direction_key_equality": true,
+    "pair_selection_order": [
+      "maximum_event_site_distance_ascending",
+      "sum_event_site_distances_ascending",
+      "lower_measurement_site_id_ascending",
+      "upper_measurement_site_id_ascending"
+    ],
+    "do_not_replace_selected_pair_after_values_are_read": true,
+    "upstream_downstream_order_is_not_defined": true
+  },
+  "measurement_semantics": {
+    "reject_data_error_true": true,
+    "require_nonnegative_finite_values": true,
+    "speed_input_count_rule": "IF_REPORTED_MUST_BE_POSITIVE_MISSING_IS_RECORDED",
+    "do_not_sum_vehicle_class_values": true,
+    "do_not_aggregate_selected_lane_values": true
+  },
+  "temporal_alignment": {
+    "maximum_measurement_product_clock_spread_seconds": 60.0,
+    "maximum_selected_site_clock_spread_seconds": 60.0,
+    "maximum_current_site_product_distance_from_measurement_window_seconds": 300.0,
+    "maximum_measurement_publication_lag_after_measurement_seconds": 300.0,
+    "maximum_event_publication_lag_after_measurement_seconds": 300.0,
+    "event_product_must_be_published_at_or_after_maximum_measurement_time": true,
+    "legacy_product_and_record_times_must_not_be_after_current_site_product": true,
+    "no_arbitrary_maximum_legacy_metadata_age": true
+  },
+  "decision_rule": {
+    "scientific_negative_is_a_valid_probe_result": true,
+    "technical_failure_is_not_a_scientific_negative": true,
+    "successful_linkage_status": "CURRENT_SNAPSHOT_STRUCTURED_DIRECTED_ROAD_PAIR_LINKABLE",
+    "negative_statuses": [
+      "FULL_CANDIDATE_MAPPING_HAS_FEWER_THAN_TWO_USABLE_SITES",
+      "NO_ELIGIBLE_CURRENT_EVENT",
+      "MEASUREMENT_PRODUCT_NOT_SINGLE_SNAPSHOT",
+      "SELECTED_EVENT_NO_MAPPED_SITE_PAIR_WITHIN_RADIUS",
+      "SELECTED_EVENT_NO_DIRECTION_COMPATIBLE_MAPPED_SITE_PAIR",
+      "SELECTED_EVENT_NO_SHARED_STRUCTURED_ROAD_DIRECTION_PAIR",
+      "SELECTED_EVENT_SITE_PAIR_NOT_SINGLE_SNAPSHOT",
+      "SELECTED_EVENT_SITE_PAIR_NO_VALID_CURRENT_VALUES"
+    ]
+  },
+  "claim_boundary": {
+    "maximum_interpretation": "single_snapshot_candidate_linkability_to_a_pair_sharing_one_structured_legacy_road_direction_reference",
+    "completed_v0_1_result_is_not_reclassified": true,
+    "legacy_metadata_is_not_a_contemporaneous_independent_endpoint": true,
+    "different_ndw_products_are_not_institutionally_independent_endpoints": true,
+    "does_not_establish": [
+      "exact_event_to_road_identity",
+      "upstream_downstream_order",
+      "independently_verified_event_occurrence",
+      "supplier_report_accuracy",
+      "event_induced_capacity_loss",
+      "event_causal_effect",
+      "pre_event_baseline",
+      "traffic_state_propagation",
+      "physical_recovery",
+      "urban_traffic_signal_control_resilience",
+      "PINN_performance",
+      "independent_institution_validation",
+      "publication_readiness"
+    ]
+  }
+}

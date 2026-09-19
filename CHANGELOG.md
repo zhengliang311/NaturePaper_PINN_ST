@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-09-20 — NDW full-candidate structured-linkability design
+
+- Fixed a new current snapshot that maps every eligible v3 measurement site to
+  exact-ID legacy direction metadata before either dynamic product is acquired.
+- Required an identical `(specificLocation, measurementSide)` key, circular
+  event-direction agreement and a value-blind, non-replaceable site-pair order.
+- Kept raw feeds in a server temporary directory and limited the interpretation
+  to one current structured road-direction pair; no server snapshot has run yet.
+
 ## 2026-09-20 — T1 sparse-asynchronous finite-library identifiability result
 
 - Completed all 27 fixed independent-LTM candidates with the exact 97,200-step

@@ -22,6 +22,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `real_data_candidate_linkability_recheck_2026-09-13.md`：Melbourne、Amsterdam 与 Sydney 的事件—路网—信号—交通状态可联结性复核及单事件最小探针决定。
 - `ndw_current_event_linkability_probe_2026-09-20.md`：NDW 当前事件报告、测点配置与分钟速度—流量的单快照、单事件结果；固定事件 3 km 内有 69 个目标测点，但 0 个具有可解析的方向语义，故候选有向走廊联结未建立。
 - `ndw_legacy_direction_mapping_probe_2026-09-20.md`：旧版 NDW 官方测点表对三个固定 ID 的正式映射结果；3/3 唯一命中且坐标一致，并取得结构化方向与 VILD 位置码，但不回溯升级旧快照。
+- `ndw_current_structured_linkability_probe_2026-09-20.md`：新 NDW 当前快照的全候选 exact-ID 方向映射、结构化道路方向配对、结果中立获取顺序与单快照解释边界；服务器运行尚未开始。
 - `t0_rarefaction_development_result_2026-09-14.md`：三角 LWR 跨临界稀疏波解析熵解、三网格 CPU1 开发运行和当前证据边界。
 - `t0_physical_ltm_ctm_vertical_slice_design_2026-09-14.md`：物理量纲三路段 CTM--独立累计曲线 LTM 的固定 90 min 双臂开发设计、真实预算与证据边界。
 - `t0_physical_ltm_ctm_vertical_slice_result_2026-09-19.md`：六次服务器求解、粗网格时序容限失败、解析激波时序及近一阶网格收敛解释。
