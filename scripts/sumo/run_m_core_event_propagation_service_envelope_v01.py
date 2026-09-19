@@ -14,7 +14,7 @@ import tempfile
 import time
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
-from typing import Any, Mapping, TextIO
+from typing import Any, Callable, Mapping, TextIO
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -599,6 +599,9 @@ def _execute_network_case(
     assets_directory: Path,
     *,
     sumo_binary: str,
+    green_seconds_function: Callable[[design.NetworkCase, int], float] = (
+        design.green_seconds_for_network_cycle
+    ),
 ) -> dict[str, Any]:
     import traci  # type: ignore[import-not-found]
 
@@ -646,7 +649,7 @@ def _execute_network_case(
             cycle_index = int(
                 math.floor((before + 1e-9) / design.SERVICE_CYCLE_SECONDS)
             )
-            green = design.green_seconds_for_network_cycle(case, cycle_index)
+            green = green_seconds_function(case, cycle_index)
             state = design.signal_state(before, green)
             connection.trafficlight.setRedYellowGreenState(design.TLS_ID, state)
             if connection.trafficlight.getRedYellowGreenState(design.TLS_ID) != state:

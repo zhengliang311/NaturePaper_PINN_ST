@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-09-20 — Off-grid, diagnostic and SUMO-envelope results
+
+- Stopped the trilinear off-grid challenge in Stage A after 38/64 assessment
+  rows failed exact-LTM checks; no CTM references were run, and the fixed
+  response tensor is no longer allowed to decide compatibility or ranking.
+- Completed the moving-shock diagnostic qualification after a minimal JSON
+  scalar fix: analytic and smooth routes qualified, while finite-volume
+  arithmetic and shock-phase findings kept training and GP1 claims paused.
+- Passed all four saturated SUMO service-envelope validations, then stopped
+  before event arms because the `phi=0.5` no-event baseline was K1 rather than
+  K0 after 907.8 s.
+- Added a two-arm, 12,000-step no-event service-margin diagnostic using only
+  the frozen capacity staircase's per-cycle minimum upper service actions;
+  every outcome leaves the original CTM-to-SUMO transfer unauthorized.
+- Added a truth-blind exact-LTM off-grid inversion with a fixed Halton bank,
+  separated primary and competitor starts, and deterministic pattern
+  refinement; the finite search does not claim continuous-domain uniqueness.
+- Added an 18-run finite-volume arithmetic and shock-phase certificate that
+  replays every legacy-positive entropy candidate, freezes the prior positive
+  control-volume counts, and cannot change the original qualification status.
+
 ## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
 
 - Added an eight-reference downstream-only off-grid challenge using a common
