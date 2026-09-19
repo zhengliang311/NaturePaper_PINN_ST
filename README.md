@@ -44,6 +44,11 @@ SUMO 迁移前的 51 点 PRIMARY 饱和放行表征已在 GPU2 完成，331,500 
 并在修复网络上重新标定饱和服务；旧无黄灯容量台阶不得复用。详见
 [SUMO 服务包络迁移结果](docs/audits/m_core_event_propagation_sumo_service_envelope_result_2026-09-20.md)与
 [无事件服务余量结果](docs/audits/m_core_event_propagation_sumo_baseline_service_margin_result_2026-09-20.md)。
+物理修复与黄灯后服务重标定已经结果前固定：C 使用 `GG→Gy→Gr` 三态和按 0.2 s 步长向上
+取整的 2.0 s 黄灯，A 改为两入口等 50 m 可见距离的 zipper 合流；先做 1,000 步技术见证，
+再独立测量 21 个新服务点，最后运行四个无事件服务包络臂。总预算至多 26 次、161,500 个
+SUMO 步，任一道路交通物理 warning 均停止后续阶段，且本轮不运行事件臂。详见
+[SUMO 物理修复与重标定设计](docs/audits/m_core_event_propagation_sumo_physical_recalibration_design_2026-09-20.md)。
 
 现实数据访问复核显示 Melbourne 和 TfNSW 的动态事件接口仍需要凭据，而 NDW 当前事件报告、
 测点配置与分钟速度—流量提供匿名官方直链。因此下一项现实数据工作已收窄为一次 NDW 单快照、
@@ -216,9 +221,13 @@ Rankine--Hugoniot 构造错误。因此停止当前弱控制体候选的第三�
 成对重合。因此旧正熵信号不能解释为已证实物理违例，固定四时刻的三级 mean-L1 非增也不再
 作为有限体积拒绝判据。新的相位配对连续比较器统一覆盖 MS01--MS16、三网格和 16 个终端相位，
 以 400--1600 网格的相位平均观测阶是否达到 0.5 为唯一主判据；预算为 768 次 Godunov 和
-258,048,000 个单元更新。它仍只判比较器资格，不直接通过 GP1 或授权训练。详见
+258,048,000 个单元更新。GPU1 正式运行的 16 个场景全部通过，观测阶范围为
+`0.976902--1.000000`，计划与实际预算完全一致。该结果仍只判比较器资格，不直接通过 GP1
+或授权训练；是否恢复表示特异诊断套件的后续方法评价用途，须与解析/光滑资格和算术证书
+作一次明确综合。详见
 [有限体积算术—相位证书结果](docs/audits/pinn_moving_shock_fv_arithmetic_phase_certificate_result_2026-09-20.md)与
-[相位配对比较器设计](docs/audits/pinn_moving_shock_phase_matched_fv_continuum_comparator_design_2026-09-20.md)。
+[相位配对比较器设计](docs/audits/pinn_moving_shock_phase_matched_fv_continuum_comparator_design_2026-09-20.md)、
+[相位配对比较器结果](docs/audits/pinn_moving_shock_phase_matched_fv_continuum_comparator_result_2026-09-20.md)。
 
 ## v2.2 的核心收窄
 

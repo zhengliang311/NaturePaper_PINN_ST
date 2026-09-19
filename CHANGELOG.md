@@ -35,6 +35,12 @@
 - Replaced T1 point recovery with a finite mechanism-family feasibility and
   parameter-set extent design, separating four development profiles from eight
   deterministic Latin-hypercube holdouts and prohibiting CTM in this round.
+- Qualified the phase-matched finite-volume continuum comparator in all 16
+  moving-shock scenarios; observed 400--1600-cell orders ranged from 0.976902
+  to 1.000000, while GP1 and further training remained unevaluated.
+- Added a server-only SUMO physical correction and recalibration study with a
+  two-second yellow transition, equal-visibility zipper merge, 21 new service
+  points and four no-event arms; old no-yellow calibration values are excluded.
 
 ## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
 

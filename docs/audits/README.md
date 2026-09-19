@@ -23,6 +23,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `m_core_event_propagation_sumo_service_envelope_result_2026-09-20.md`：四条饱和复合程序全部通过，但 `phi=0.5` 无事件基线形成周期性 K1，故在 36,000 步后停止且未启动事件臂；原 CTM 对照未获得 SUMO 迁移支持。
 - `m_core_event_propagation_sumo_baseline_service_margin_design_2026-09-20.md`：只用冻结容量台阶的逐周期最小上包络运行两个无事件条件，检验零服务余量是否导致微观基线失败；任何结果均不直接恢复 CTM 迁移。
 - `m_core_event_propagation_sumo_baseline_service_margin_result_2026-09-20.md`：两个无事件臂均恢复 K0，但持久化 stderr 复现分析窗急制动/红灯急停和实际使用连接漏绿，故微观物理有效性未解决且 CTM 迁移仍不授权。
+- `m_core_event_propagation_sumo_physical_recalibration_design_2026-09-20.md`：只修复已观测到的黄灯换相与等优先合流失效，随后用 21 个新饱和服务点和四个无事件包络臂重新检验微观基线；服务器运行尚未开始。
 - `real_data_candidate_linkability_recheck_2026-09-13.md`：Melbourne、Amsterdam 与 Sydney 的事件—路网—信号—交通状态可联结性复核及单事件最小探针决定。
 - `ndw_current_event_linkability_probe_2026-09-20.md`：NDW 当前事件报告、测点配置与分钟速度—流量的单快照、单事件结果；固定事件 3 km 内有 69 个目标测点，但 0 个具有可解析的方向语义，故候选有向走廊联结未建立。
 - `ndw_legacy_direction_mapping_probe_2026-09-20.md`：旧版 NDW 官方测点表对三个固定 ID 的正式映射结果；3/3 唯一命中且坐标一致，并取得结构化方向与 VILD 位置码，但不回溯升级旧快照。
@@ -61,6 +62,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_moving_shock_fv_arithmetic_phase_certificate_design_2026-09-20.md`：对全部既有 legacy-positive 熵候选做 exact binary64 Fraction 复算和逐步守恒更新残差包络，并显式记录五个网格判据反例的激波相位；不改变原资格状态。
 - `pinn_moving_shock_fv_arithmetic_phase_certificate_result_2026-09-20.md`：29 个 legacy-positive 候选均与累计 binary64 更新残差相容，且旧三级 L1 判据的误差尖峰与网格—激波相位重合；原资格拒绝保持。
 - `pinn_moving_shock_phase_matched_fv_continuum_comparator_design_2026-09-20.md`：统一 MS01--MS16 的 16 相位、三网格比较，以 400--1600 网格相位平均观测阶替代固定时刻逐段单调性；只判连续比较器资格。
+- `pinn_moving_shock_phase_matched_fv_continuum_comparator_result_2026-09-20.md`：16 个场景的相位平均观测阶均为 `0.976902--1.000000`，有限体积连续比较器取得资格；GP1、继续训练和论文主张仍待独立证据综合。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。

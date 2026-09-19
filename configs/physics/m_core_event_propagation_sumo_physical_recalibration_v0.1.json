@@ -1,0 +1,206 @@
+{
+  "schema_version": "M-CORE-EVENT-PROPAGATION-SUMO-PHYSICAL-RECALIBRATION-v0.1",
+  "design_id": "M_CORE_EVENT_PROPAGATION_PHYSICAL_RECALIBRATION_V01",
+  "status": "DEVELOPMENT_ONLY_PRE_RESULT_SERVER_ONLY",
+  "purpose": "Repair the reachable microscopic merge and signal-transition invalidities, remeasure saturated PRIMARY service after the yellow interval, and test four fixed no-event service brackets.",
+  "execution_policy": {
+    "execution_location": "GPU2_SUMO_1_25_SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "RUN_M_CORE_PHYSICAL_RECALIBRATION_ON_DECLARED_LINUX_SERVER",
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json",
+      "traffic-errors.log"
+    ],
+    "stderr_and_error_log_policy": "traffic-errors.log is created before the first traffic process. A wrapper opens it with append semantics before every SUMO exec, so the native warning/error stderr stream remains persistent between named sub-run boundaries before the next sub-run can start.",
+    "warning_suppression_forbidden": true,
+    "local_traffic_execution_forbidden": true
+  },
+  "signal_correction": {
+    "junction_C": "STATIC_PROGRAM_WITH_RUNTIME_TWO_MOVEMENT_STATE_COMMAND",
+    "controlled_link_order": [
+      "RETURN",
+      "PRIMARY"
+    ],
+    "static_program_states": [
+      "GG",
+      "Gy",
+      "Gr"
+    ],
+    "return_movement_state": "CONTINUOUS_GREEN",
+    "dynamic_primary_state_rule": "For g>0: GG on [0,g), Gy on [g,g+2.0), Gr on [g+2.0,10.0). For g=0: Gr for the complete cycle.",
+    "dynamic_yellow_seconds": 2.0,
+    "yellow_time_derivation": {
+      "reaction_time_seconds": 1.0,
+      "free_flow_speed_mps": 5.0,
+      "design_deceleration_mps2": 3.0,
+      "unrounded_yellow_seconds": 1.8333333333333335,
+      "simulation_step_seconds": 0.2,
+      "rounded_yellow_seconds": 2.0
+    },
+    "derivation_formula": "level-grade y=t+v/(2a)=1+5/(2*3), rounded upward to the 0.2-second simulation step",
+    "post_result_adjustment_forbidden": true
+  },
+  "merge_correction": {
+    "junction_A_type": "zipper",
+    "incoming_connection_visibility_m": {
+      "SOURCE_to_UPSTREAM": 50.0,
+      "RETURN_IN_to_UPSTREAM": 50.0
+    },
+    "both_connections_target": "UPSTREAM_LANE_0",
+    "internal_junction_lanes": false,
+    "unchanged_link_lengths_m": {
+      "SOURCE": 100.0,
+      "UPSTREAM": 100.0,
+      "DOWNSTREAM": 100.0,
+      "RETURN_OUT": 50.0,
+      "RETURN_IN": 50.0,
+      "PRIMARY_EXIT": 100.0
+    }
+  },
+  "unchanged_traffic_contract": {
+    "lane_count_each": 1,
+    "free_flow_speed_mps": 5.0,
+    "vehicle_length_m": 5.0,
+    "minimum_gap_m": 7.0,
+    "tau_seconds": 0.6,
+    "sigma": 0.0,
+    "phi_0_source_headway_seconds": 8.0,
+    "phi_0_source_vehicle_count": 150,
+    "phi_0_planned_return_traversals": 0,
+    "phi_0_5_source_headway_seconds": 16.0,
+    "phi_0_5_source_vehicle_count": 75,
+    "phi_0_5_planned_return_traversals": 75,
+    "phi_0_5_roster": "Existing 64-vehicle two-adic roster followed by frozen indices 6 through 16.",
+    "time_step_seconds": 0.2,
+    "network_run_end_seconds": 1200.0,
+    "classification_windows_seconds": [
+      [
+        400.0,
+        600.0
+      ],
+      [
+        600.0,
+        1200.0
+      ]
+    ],
+    "minimum_persistent_duration_seconds": 5.0
+  },
+  "technical_witness": {
+    "planned_feedback_share": 0.5,
+    "primary_green_seconds": 1.0,
+    "dynamic_yellow_seconds": 2.0,
+    "red_seconds": 7.0,
+    "run_end_seconds": 200.0,
+    "maximum_sumo_steps": 1000,
+    "uses_full_75_vehicle_75_return_roster": true,
+    "required_excitation": [
+      "SOURCE_entry_observed",
+      "RETURN_IN_entry_observed",
+      "simultaneous_SOURCE_and_RETURN_IN_approach_observed",
+      "GG_Gy_Gr_all_commanded"
+    ],
+    "failure_action": "STOP_BEFORE_RECALIBRATION"
+  },
+  "post_yellow_saturation_recalibration": {
+    "reuse_prior_51_point_observations": false,
+    "movement": "PRIMARY_ONLY",
+    "green_seconds": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0,
+      2.2,
+      2.4,
+      2.6,
+      2.8,
+      3.0,
+      3.2,
+      3.4,
+      3.6,
+      3.8,
+      4.0,
+      4.2
+    ],
+    "planned_run_count": 21,
+    "warmup_seconds": 100.0,
+    "observation_cycles": 120,
+    "run_end_seconds": 1300.0,
+    "steps_per_run": 6500,
+    "zero_green_rule": "ANALYTIC_STRICT_ZERO_NO_SUMO_RUN",
+    "zero_green_service_vehicles_per_cycle": 0.0,
+    "target_service_vehicles_per_cycle_by_phi": {
+      "0.0": 1.25,
+      "0.5": 0.625
+    },
+    "lower_selection": "Maximum observed service less than or equal to target; on a tied service plateau choose the largest green duration.",
+    "upper_selection": "Minimum observed service strictly greater than target; on a tied service plateau choose the smallest green duration.",
+    "required_saturated_cycle_starts_per_run": 120,
+    "failure_action": "STOP_IF_ANY_POINT_IS_TECHNICALLY_INVALID_OR_HAS_A_ROAD_TRAFFIC_PHYSICAL_WARNING_OR_IF_A_STRICT_BRACKET_IS_UNAVAILABLE"
+  },
+  "no_event_matrix": {
+    "planned_run_count": 4,
+    "steps_per_run": 6000,
+    "fixed_order": [
+      "PHI000_D030_NO_EVENT_LOWER",
+      "PHI000_D030_NO_EVENT_UPPER",
+      "PHI050_D030_NO_EVENT_LOWER",
+      "PHI050_D030_NO_EVENT_UPPER"
+    ],
+    "service_action": "Use the constant green duration selected from the same post-yellow saturated recalibration for the arm's phi and side.",
+    "required_physical_condition": "K0 in both frozen windows, no persistent due-but-not-inserted source queue, and complete technical validity.",
+    "non_K0_without_warning": "SCIENTIFIC_RESULT_CONTINUE_REMAINING_ARMS",
+    "physical_or_unknown_warning": "STOP_BEFORE_NEXT_ARM"
+  },
+  "warning_classification": {
+    "road_traffic_physical_categories": [
+      "EMERGENCY_BRAKING",
+      "EMERGENCY_STOP",
+      "COLLISION",
+      "TELEPORT",
+      "SIGNAL_PROGRAM",
+      "JUNCTION_OR_PRIORITY",
+      "VEHICLE_ROUTE_OR_LANE",
+      "OTHER_ROAD_TRAFFIC_WARNING"
+    ],
+    "non_traffic_retained_category": "Only the explicit SUMO_HOME-not-set message that disables or skips XML/schema validation; every other XML/schema warning remains fail-closed.",
+    "unknown_warning_action": "CLASSIFY_AS_OTHER_ROAD_TRAFFIC_WARNING_AND_STOP",
+    "error_or_fatal_action": "TECHNICALLY_INVALID_AND_STOP",
+    "threshold_relaxation_allowed": false
+  },
+  "budget": {
+    "technical_witness": {
+      "run_count": 1,
+      "maximum_sumo_steps": 1000
+    },
+    "post_yellow_recalibration": {
+      "run_count": 21,
+      "maximum_sumo_steps": 136500
+    },
+    "no_event_matrix": {
+      "run_count": 4,
+      "maximum_sumo_steps": 24000
+    },
+    "maximum_run_count": 26,
+    "maximum_sumo_steps": 161500,
+    "statistical_replicate_count": 0,
+    "machine_replication_claimed": false
+  },
+  "claim_boundary": {
+    "maximum_supported_outcome": "A corrected canonical microscopic road network is technically admissible under both measured no-event service brackets, or its remaining service-margin sensitivity is identified.",
+    "never_authorized_by_this_run": [
+      "CTM_to_SUMO_event_propagation_transfer",
+      "event_effect",
+      "control_or_resilience_benefit",
+      "real_city_generalization",
+      "PINN_performance",
+      "Nature_publication_readiness"
+    ]
+  }
+}
