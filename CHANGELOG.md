@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
+
+- Added an eight-reference downstream-only off-grid challenge using a common
+  250-trajectory LTM response tensor, issue-specific exact proposal checks and
+  a maximum budget of 770 LTM plus eight CTM solves.
+- Replaced the invalid common moving-discontinuity quadrature with
+  representation-specific analytic, smooth-field and native finite-volume
+  diagnostics; the zero-training server budget contains 16,128,000 cell updates.
+- Added a CTM-to-SUMO K1/K2 transfer falsification using lower and upper
+  realizable signal-service envelopes, four saturated validations and six
+  network conditions within 60,000 SUMO steps.
+- Independent review corrected smooth non-convergence classification, early
+  off-grid severity competitors and accounting of completed invalid solves;
+  32 traffic-mocked local tests pass.
+
 ## 2026-09-20 — Downstream-only T1 and diagnostic-oracle results
 
 - Completed 54 LTM and two 25 m CTM runs with the exact 201,600-step budget;

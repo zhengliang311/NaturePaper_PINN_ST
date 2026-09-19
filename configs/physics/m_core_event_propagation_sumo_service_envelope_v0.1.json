@@ -1,0 +1,316 @@
+{
+  "schema_version": "M-CORE-EVENT-PROPAGATION-SUMO-SERVICE-ENVELOPE-v0.1",
+  "design_id": "M_CORE_EVENT_PROPAGATION_SUMO_SERVICE_ENVELOPE_V01",
+  "status": "DEVELOPMENT_ONLY_PRE_RESULT",
+  "purpose": "Test whether the sole CTM K2/K1 composition contrast survives an independent microscopic generator under both realizable one-sided signal-service envelopes.",
+  "execution_policy": {
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_M_CORE_SUMO_SERVICE_ENVELOPE_V01",
+    "execution_location": "GPU2_SUMO_1_25_SERVER_ONLY",
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json"
+    ],
+    "failure_before_ack": "NO_SUMO_START_NO_OUTPUT_DIRECTORY",
+    "local_traffic_evolution": "FORBIDDEN"
+  },
+  "frozen_ctm_reference": {
+    "config_path": "configs/physics/m_core_event_propagation_susceptibility_v0.1.json",
+    "density_fraction": 0.3,
+    "event_id": "PARTIAL",
+    "remaining_service_ratio": 0.5,
+    "expected_class_by_planned_feedback_share": {
+      "0.0": "K2",
+      "0.5": "K1"
+    },
+    "modification_allowed": false
+  },
+  "measured_capacity_staircase": {
+    "source_design_id": "M_CORE_EVENT_PROPAGATION_SUMO_SERVICE_MAPPING_V01",
+    "sumo_version": "1.25.0",
+    "cycle_seconds": 10.0,
+    "green_step_seconds": 0.2,
+    "measurement_cycles_per_point": 120,
+    "point_count": 51,
+    "primary_crossings_per_120_cycles_by_green_step": [
+      0,
+      9,
+      24,
+      60,
+      60,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      180,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      320,
+      360,
+      360,
+      360,
+      360,
+      360,
+      360,
+      360,
+      360,
+      360,
+      360,
+      360,
+      396,
+      400,
+      400
+    ],
+    "interpolation_allowed": false
+  },
+  "signal_service_envelopes": {
+    "target_definition": "The CTM partial-event PRIMARY service integrated over each 10-second cycle: eight cycles at one-half baseline followed by eight recovery midpoint cycles.",
+    "selection_rule": "For each target cycle, LOWER selects the greatest measured service not above target and the last green on that plateau; UPPER selects the least measured service not below target and the first green on that plateau.",
+    "cumulative_prefix_rule": "Every predicted cumulative LOWER prefix is no greater than its continuous target and every predicted cumulative UPPER prefix is no smaller than its target.",
+    "sequence_ordering_uses_traffic_results": false,
+    "baseline_green_seconds_by_eight_cycle": {
+      "0.0": [
+        4.0,
+        4.2,
+        4.0,
+        4.2,
+        4.0,
+        4.2,
+        4.0,
+        4.2
+      ],
+      "0.5": [
+        0.8,
+        0.8,
+        0.8,
+        1.0,
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ]
+    },
+    "frozen_event_green_seconds_by_cycle": {
+      "0.0": {
+        "LOWER": [
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "UPPER": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          4.2,
+          4.2,
+          4.2
+        ]
+      },
+      "0.5": {
+        "LOWER": [
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.8,
+          0.8,
+          0.8
+        ],
+        "UPPER": [
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "saturated_composite_validation": {
+    "planned_run_count": 4,
+    "validation_ids": [
+      "PHI000_LOWER",
+      "PHI000_UPPER",
+      "PHI050_LOWER",
+      "PHI050_UPPER"
+    ],
+    "warmup_seconds": 100.0,
+    "observation_cycles": 110,
+    "programme_length_cycles": 16,
+    "programme_repetition": "Repeat the frozen 16-cycle programme from the first post-warmup cycle; the last repetition may be partial.",
+    "observed_prefix_integer_tolerance_vehicles": 1.0,
+    "required_saturated_supply_at_every_observed_cycle_start": true,
+    "failure_action": "STOP_BEFORE_FULL_NETWORK_RUNS"
+  },
+  "microscopic_network": {
+    "geometry": "SINGLE_LANE_SOURCE_A_UPSTREAM_B_DOWNSTREAM_C_WITH_100_M_RETURN_LOOP_AND_PRIMARY_EXIT",
+    "junction_A": "UNSIGNALIZED_EQUAL_PRIORITY_SOURCE_RETURN_MERGE",
+    "junction_B": "UNSIGNALIZED_ONE_TO_ONE_CONTINUATION",
+    "junction_C": "TWO_MOVEMENT_TRAFFIC_LIGHT_WITH_RETURN_ALWAYS_GREEN_AND_PRIMARY_PULSE_WIDTH_PROGRAMME",
+    "internal_junction_lanes": false,
+    "link_lengths_m": {
+      "SOURCE": 100.0,
+      "UPSTREAM": 100.0,
+      "DOWNSTREAM": 100.0,
+      "RETURN_OUT": 50.0,
+      "RETURN_IN": 50.0,
+      "PRIMARY_EXIT": 100.0
+    },
+    "lane_count_each": 1,
+    "free_flow_speed_mps": 5.0,
+    "vehicle_length_m": 5.0,
+    "minimum_gap_m": 7.0,
+    "tau_seconds": 0.6,
+    "sigma": 0.0,
+    "source_demand": {
+      "0.0": {
+        "headway_seconds": 8.0,
+        "source_vehicle_count": 150,
+        "planned_return_traversals": 0
+      },
+      "0.5": {
+        "headway_seconds": 16.0,
+        "source_vehicle_count": 75,
+        "planned_return_traversals": 75,
+        "roster_rule": "Existing 64-vehicle two-adic roster followed by its frozen indices 6 through 16; the 11-vehicle tail sums to 11 returns."
+      }
+    }
+  },
+  "full_network_matrix": {
+    "planned_run_count": 6,
+    "fixed_order": [
+      "PHI000_D030_NO_EVENT",
+      "PHI050_D030_NO_EVENT",
+      "PHI000_D030_EVENT_LOWER",
+      "PHI000_D030_EVENT_UPPER",
+      "PHI050_D030_EVENT_LOWER",
+      "PHI050_D030_EVENT_UPPER"
+    ],
+    "no_event_validity": [
+      "technical_integrity",
+      "K0_in_400_to_600_seconds",
+      "K0_in_600_to_1200_seconds",
+      "no_persistent_due_but_not_inserted_source_queue"
+    ],
+    "event_validity": [
+      "technical_integrity",
+      "exact_pre_event_state_match_to_same_phi_no_event_arm",
+      "persistent_local_primary_signal_exposure",
+      "classification_contract"
+    ]
+  },
+  "cascade_classification": {
+    "source": "Existing m_core recirculation SUMO classifier",
+    "minimum_persistent_duration_seconds": 5.0,
+    "K0": "Neither B nor A has a persistent receiving constraint.",
+    "K1": "B has a persistent receiving constraint and A has none.",
+    "K2": "B and A have persistent receiving constraints and the first B start is strictly earlier than the first A start.",
+    "unordered_labels_are_not_K2": true
+  },
+  "budget": {
+    "sumo_steps_per_run": 6000,
+    "stage_A_saturated_composite_validation": {
+      "run_count": 4,
+      "maximum_sumo_steps": 24000
+    },
+    "stage_B_full_network": {
+      "run_count": 6,
+      "maximum_sumo_steps": 36000
+    },
+    "maximum_run_count": 10,
+    "maximum_sumo_steps": 60000,
+    "statistical_replicate_count": 0,
+    "machine_replication_claimed": false
+  },
+  "stop_rules": {
+    "saturated_prefix_failure": "STOP_BEFORE_NETWORK",
+    "no_event_invalidity": "STOP_BEFORE_EVENT_ARMS",
+    "lower_upper_classification_disagreement": "ACTUATION_OR_GENERATOR_SENSITIVE_AND_STOP_CURRENT_TRANSFER_CLAIM",
+    "same_class_but_not_CTM_reference": "CROSS_GENERATOR_CONTRAST_NOT_PRESERVED",
+    "no_post_result_changes": [
+      "demand",
+      "event_programmes",
+      "network",
+      "route_roster",
+      "K_thresholds",
+      "case_order"
+    ]
+  },
+  "claim_boundary": {
+    "success": "In one canonical five-link single-lane road network, the composition-dependent propagation contrast is preserved under two realizable signal-service envelopes and an independent microscopic traffic generator.",
+    "not_supported": [
+      "real_city_incident_inference",
+      "recovery_or_control_benefit",
+      "multi_city_generalization",
+      "PINN_performance",
+      "Nature_publication_readiness"
+    ]
+  }
+}
