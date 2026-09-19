@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-20 — NDW legacy source-envelope parser correction
+
+- Retained the first completed download as a technical failure because the
+  official DATEX II v2 model was wrapped by the live NDW SOAP envelope.
+- Restricted the repair to recognizing and reporting that reachable wrapper;
+  target IDs, metadata fields, tolerances and decision rules were unchanged.
+
 ## 2026-09-20 — NDW legacy direction-mapping metadata probe design
 
 - Fixed the three nearest exact site IDs retained by the completed current-event

@@ -55,11 +55,12 @@ def _site(site_id: str, side: str = "northBound", latitude: float = 51.0) -> str
 
 
 def _document(body: str) -> str:
-    return f"""<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0"
+    return f"""<SOAP:Envelope xmlns:SOAP="http://schemas.xmlsoap.org/soap/envelope/">
+      <SOAP:Body><d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2">
       <payloadPublication xsi:type="MeasurementSiteTablePublication">
       <publicationTime>2026-09-20T00:00:00Z</publicationTime>{body}
-      </payloadPublication></d2LogicalModel>"""
+      </payloadPublication></d2LogicalModel></SOAP:Body></SOAP:Envelope>"""
 
 
 def _config_for_targets(*site_ids: str) -> dict:
@@ -145,10 +146,12 @@ def test_v3_or_redirected_wrong_product_is_rejected(work_dir: Path) -> None:
     source = work_dir / "wrong.xml.gz"
     _write_gzip(
         source,
-        """<d2LogicalModel xmlns="http://datex2.eu/schema/3/common"
+        """<SOAP:Envelope xmlns:SOAP="http://schemas.xmlsoap.org/soap/envelope/">
+        <SOAP:Body><d2LogicalModel xmlns="http://datex2.eu/schema/3/common"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="3">
         <payloadPublication xsi:type="MeasurementSiteTablePublication">
-        <measurementSite id="S1" version="1"/></payloadPublication></d2LogicalModel>""",
+        <measurementSite id="S1" version="1"/></payloadPublication></d2LogicalModel>
+        </SOAP:Body></SOAP:Envelope>""",
     )
     with pytest.raises(ValueError, match="DATEX II v2 namespace"):
         probe._parse_site_table(source, {"S1"})

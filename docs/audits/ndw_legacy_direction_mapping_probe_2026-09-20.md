@@ -22,8 +22,8 @@
 - 目标固定为上一正式摘要中距事件最近的三个 exact ID、v3 版本和坐标；禁止扩大目标、解码
   `hrl/hrr`、用名称中的文字猜方向或读取任何速度、流量和事件效果。旧版与新版 version 值
   只记录而不比较；身份只由 exact ID 与规范显示坐标共同验证。
-- 源产品必须明确报告 DATEX II v2 namespace、`modelBaseVersion=2` 和
-  `MeasurementSiteTablePublication`；重定向到其他 schema 是技术失败。只流式解析旧版
+- 源产品必须具有 NDW 当前实际使用的 SOAP Envelope，并明确报告 DATEX II v2 namespace、
+  `modelBaseVersion=2` 和 `MeasurementSiteTablePublication`；重定向到其他 schema 是技术失败。只流式解析旧版
   `measurementSiteRecord`。每个目标 ID 必须唯一命中；结构化方向只能来自
   `measurementSide`。八个基数/斜向枚举映射到角度；`clockwise/anticlockwise` 只记录而不
   解析成绝对方向。
@@ -43,3 +43,11 @@
 交通信控系统韧性或 PINN 性能，也不改变项目的 `DRAFT / P0` 状态。
 
 当前软件检查为 `8 passed`；尚未进行正式服务器下载或科学判定。
+
+## 技术尝试记录
+
+提交 `93a7b4673f466b34047cca8a8f9712a4bac3f39c` 的第一次服务器尝试下载了 9,810,861 bytes
+官方压缩文件，随后在读取任何目标记录前因冻结代码错误地要求 `d2LogicalModel` 为最外层元素而
+技术失败。小流式头部诊断确认官方产品实际由 SOAP Envelope 包裹，其中仍唯一包含预期的
+DATEX II v2 `d2LogicalModel`。修复只允许这个实际包裹结构，不改变目标 ID、方向枚举、道路引用、
+坐标容限或判定规则；第一次尝试不是科学阴性，原始文件已随临时目录清除。

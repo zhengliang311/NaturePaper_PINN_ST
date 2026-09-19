@@ -26,6 +26,7 @@ DEFAULT_CONFIG = Path(
     "configs/observations/ndw_legacy_direction_mapping_probe_v0.1.json"
 )
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
+SOAP_ENVELOPE_NAMESPACE = "http://schemas.xmlsoap.org/soap/envelope/"
 
 
 def _compact_json(value: Any) -> str:
@@ -145,16 +146,21 @@ def _parse_site_table(path: Path, target_ids: set[str]) -> dict[str, Any]:
     root_namespace = None
     model_base_version = None
     payload_type = None
-    root_seen = False
+    envelope_seen = False
+    d2_model_seen = False
     record_count = 0
     matched: dict[str, list[dict[str, Any]]] = {target: [] for target in target_ids}
     with gzip.open(path, "rb") as handle:
         for event, element in ET.iterparse(handle, events=("start", "end")):
             name = _local_name(element.tag)
-            if event == "start" and not root_seen:
-                root_seen = True
-                if name != "d2LogicalModel":
-                    raise ValueError("wrong source product: root is not d2LogicalModel")
+            if event == "start" and not envelope_seen:
+                envelope_seen = True
+                if name != "Envelope" or _namespace(element.tag) != SOAP_ENVELOPE_NAMESPACE:
+                    raise ValueError("wrong source product: expected the NDW SOAP envelope")
+            elif event == "start" and name == "d2LogicalModel":
+                if d2_model_seen:
+                    raise ValueError("wrong source product: multiple d2LogicalModel elements")
+                d2_model_seen = True
                 root_namespace = _namespace(element.tag)
                 model_base_version = element.attrib.get("modelBaseVersion")
             elif event == "start" and name == "payloadPublication" and payload_type is None:
@@ -176,6 +182,7 @@ def _parse_site_table(path: Path, target_ids: set[str]) -> dict[str, Any]:
     if record_count == 0:
         raise ValueError("legacy source contains no measurement-site records")
     return {
+        "soap_envelope_namespace": SOAP_ENVELOPE_NAMESPACE,
         "datex_namespace": root_namespace,
         "model_base_version": model_base_version,
         "payload_type": payload_type,
@@ -293,6 +300,7 @@ def _evaluate_mapping(config: dict[str, Any], parsed: dict[str, Any]) -> dict[st
     return {
         "status": status,
         "source_product": {
+            "soap_envelope_namespace": parsed["soap_envelope_namespace"],
             "datex_namespace": parsed["datex_namespace"],
             "model_base_version": parsed["model_base_version"],
             "payload_type": parsed["payload_type"],
