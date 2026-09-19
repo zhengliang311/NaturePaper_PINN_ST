@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-19 — Physical CTM--LTM development result
+
+- Completed the fixed six-run, 90-minute comparison on one GPU1 CPU process;
+  realized solver and cell-update counts exactly matched the declared budget.
+- Confirmed mass conservation, invariant-domain compliance, full-tail recovery,
+  curve agreement and per-metric non-worsening from 50 m to 25 m CTM resolution.
+- Retained `DEVELOPMENT_HOLD` because the 50 m source-restriction onset differed
+  from the independent LTM by 17 s, exceeding the fixed 12 s tolerance; analytical
+  shock timing and near-first-order refinement support coarse-grid under-resolution.
+
 ## 2026-09-14 — Moving-shock PINN development result
 
 - Completed all 16 paired method--scenario runs on one GPU1 device with equal
