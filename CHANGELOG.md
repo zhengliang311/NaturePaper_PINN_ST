@@ -52,6 +52,10 @@
   an emergency-braking warning; a read-only 51-snapshot probe then localized the
   event to a free-moving cross-junction leader and a closed zipper connection,
   without authorizing a physical parameter change.
+- Completed the one-run, 1,000-step internal-links witness with zero traffic
+  diagnostics, collisions, teleports, ledger residual or signal-readback error;
+  both A inputs used explicit internal lanes. The network-wide factor only
+  authorizes design of a fresh service calibration and does not isolate A.
 - Fixed a source-faithful homogeneous triangular-LWR adapter contract against
   WE-PINNs commit `f68c6f3`, including six non-overlapping analytic scenarios,
   the paired strong-form comparator, and separately counted neural and Godunov

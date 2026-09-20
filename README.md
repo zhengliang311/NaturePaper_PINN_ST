@@ -254,10 +254,13 @@ GP1、继续训练和论文主张仍未授权。详见
 SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` 紧急制动，因此没有启动
 服务标定或无事件条件。随后一次只读即时背景探针显示，目标车的 leader 已在下游自由行驶，
 而目标车与其实际净距约 0.93 m、zipper 连接同时关闭；结果前规则仍把该混合背景记为未解决。
-下一次见证只启用默认 internal links，以检验简化路口的瞬时跨越是否造成合流间距不足，
-`minGap`、可见距离、需求和警告阈值均不调整。详见
+提交 `68e5f75` 的一次 1,000 步 GPU2 见证随后只恢复全网默认 internal links；道路交通警告、
+错误、碰撞、teleport、车辆账本残差和信号回读不符均为零，A 的 SOURCE 与 RETURN_IN 均实际
+使用内部车道。该结果仅表明冻结见证达到技术可采信状态；全网表示变更不能把原因归于 A，
+并且只允许设计一套全新的服务标定，不执行或复用既有 21 点标定。详见
 [SUMO 物理修正见证结果](docs/audits/m_core_event_propagation_sumo_physical_recalibration_result_2026-09-20.md)与
-[即时背景结果](docs/audits/m_core_event_propagation_sumo_witness_context_probe_result_2026-09-20.md)。
+[即时背景结果](docs/audits/m_core_event_propagation_sumo_witness_context_probe_result_2026-09-20.md)、
+[internal-links 见证结果](docs/audits/m_core_event_propagation_sumo_internal_links_witness_result_2026-09-20.md)。
 
 ## v2.2 的核心收窄
 

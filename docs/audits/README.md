@@ -27,6 +27,8 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `m_core_event_propagation_sumo_physical_recalibration_result_2026-09-20.md`：修正网络的单次技术见证准确执行 1,000 步，但在 164.20 s 复现一条回流入口紧急制动警告，故 21 点服务标定和无事件条件均未启动。
 - `m_core_event_propagation_sumo_witness_context_probe_design_2026-09-20.md`：冻结失败见证的交通演化，只在 158--168 s 记录目标车、邻车、leader gap 与即时 zipper 连接状态，用于选择唯一下一技术调查。
 - `m_core_event_propagation_sumo_witness_context_probe_result_2026-09-20.md`：单次 1,000 步探针显示目标车的 leader 已在自由流下游路段，目标车实际净距约 0.93 m 且 zipper 连接关闭；结果保持未解决并只选择 internal-link 单因素前瞻见证。
+- `m_core_event_propagation_sumo_internal_links_witness_design_2026-09-20.md`：只恢复全网默认 internal links 的一次 1,000 步前瞻见证，其余交通与信号合同保持冻结。
+- `m_core_event_propagation_sumo_internal_links_witness_result_2026-09-20.md`：单次见证无道路交通诊断、碰撞、teleport、账本或回读异常，A 两个入口均使用内部车道；结果只允许设计全新服务标定，不能归因于 A。
 - `real_data_candidate_linkability_recheck_2026-09-13.md`：Melbourne、Amsterdam 与 Sydney 的事件—路网—信号—交通状态可联结性复核及单事件最小探针决定。
 - `ndw_current_event_linkability_probe_2026-09-20.md`：NDW 当前事件报告、测点配置与分钟速度—流量的单快照、单事件结果；固定事件 3 km 内有 69 个目标测点，但 0 个具有可解析的方向语义，故候选有向走廊联结未建立。
 - `ndw_legacy_direction_mapping_probe_2026-09-20.md`：旧版 NDW 官方测点表对三个固定 ID 的正式映射结果；3/3 唯一命中且坐标一致，并取得结构化方向与 VILD 位置码，但不回溯升级旧快照。
