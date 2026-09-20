@@ -148,3 +148,27 @@ def test_wrong_ack_is_rejected_on_linux_before_the_mocked_solver(
         )
     assert solver_called is False
     assert not (tmp_path / "must-not-exist").exists()
+
+
+def test_unsupported_python_is_rejected_before_config_output_or_solver(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    solver_called = False
+
+    def forbidden_solver(*args: object, **kwargs: object) -> None:
+        nonlocal solver_called
+        solver_called = True
+        raise AssertionError("traffic solver must not run under unsupported Python")
+
+    monkeypatch.setattr(runner, "_simulate_run", forbidden_solver)
+    monkeypatch.setattr(runner.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(runner.sys, "version_info", (3, 10, 14))
+    with pytest.raises(RuntimeError, match="Python 3.11--3.13"):
+        runner.run_qualification(
+            tmp_path / "missing-config-must-not-be-read.json",
+            tmp_path / "must-not-exist",
+            "test-revision",
+            runner.SERVER_ACK,
+        )
+    assert solver_called is False
+    assert not (tmp_path / "must-not-exist").exists()

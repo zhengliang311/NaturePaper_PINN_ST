@@ -14,6 +14,9 @@
   negative qualification because only 12/36 dynamic state-time rows met the
   fixed integrated-L1 order. A Python 3.10 HPC run was retained as
   out-of-contract evidence; all non-environment summary fields matched exactly.
+- Made the fixed-interface runner reject Python outside the project's declared
+  3.11--3.13 range before reading its config, creating output or calling the
+  traffic solver.
 - Stopped the trilinear off-grid challenge in Stage A after 38/64 assessment
   rows failed exact-LTM checks; no CTM references were run, and the fixed
   response tensor is no longer allowed to decide compatibility or ranking.

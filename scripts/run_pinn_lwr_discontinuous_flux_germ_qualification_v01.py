@@ -27,6 +27,8 @@ def _parser() -> argparse.ArgumentParser:
 def _require_server_execution(server_execution_ack: str) -> None:
     if platform.system() != "Linux":
         raise RuntimeError("traffic evolution is restricted to a declared Linux server")
+    if not (3, 11) <= tuple(sys.version_info[:2]) < (3, 14):
+        raise RuntimeError("traffic evolution requires the project's Python 3.11--3.13 range")
     if server_execution_ack != SERVER_ACK:
         raise RuntimeError(f"--server-execution-ack must equal {SERVER_ACK!r}")
 
