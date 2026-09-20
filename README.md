@@ -280,6 +280,12 @@ discontinuous-flux PINN 均不启动。固定/时变瓶颈和事故界面不能�
 最强当前 PINN 资格，也不使用未来留出场景；无论结果为何，都不直接授权 GP1、
 城市尺度 Pure-PINN 或论文性能结论。详见
 [项目内强形式比较器选择设计](docs/audits/pinn_lwr_strong_form_comparator_qualification_design_2026-09-20.md)。
+GPU2 上的 48 次训练随后全部技术完成且预算闭合。学习全局人工黏性的方法在 16/16 个
+激波配对和六情景聚合误差上均优于无黏性方法，但因 A01 的质量误差中位数和逐种子稳定性
+失败而不合格；无黏性方法则因 A03 激波定位误差中位数略高于固定上限而不合格。项目因此
+没有选出强形式比较器，不启动 B01--B06 双预算留出，当前同质三角 LWR Pure-PINN 来源
+适配路线停止。详见
+[项目内强形式比较器选择结果](docs/audits/pinn_lwr_strong_form_comparator_qualification_result_2026-09-20.md)。
 
 SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` 紧急制动，因此没有启动
 服务标定或无事件条件。随后一次只读即时背景探针显示，目标车的 leader 已在下游自由行驶，

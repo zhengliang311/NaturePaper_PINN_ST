@@ -33,6 +33,11 @@
   runs, method-specific technical eligibility, positive-time collapse checks,
   per-seed stability, a practical aggregate-improvement requirement, and a
   pre-training Godunov--analytical consistency stop.
+- Completed all 48 comparator runs with exact neural and finite-volume budgets
+  and no technical failures. Global artificial viscosity reduced the aggregate
+  error and won all 16 shock seed pairs, but failed the fixed A01 mass/stability
+  conditions; the inviscid method failed the fixed A03 localization condition.
+  No comparator was selected, so the B01--B06 dual-budget holdout was not run.
 - Stopped the trilinear off-grid challenge in Stage A after 38/64 assessment
   rows failed exact-LTM checks; no CTM references were run, and the fixed
   response tensor is no longer allowed to decide compatibility or ranking.
