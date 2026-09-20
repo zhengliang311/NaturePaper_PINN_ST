@@ -77,6 +77,14 @@
   and 2.4670 times its wall time. The standard A02 run collapsed to zero while
   the Godunov reference had lower relative L1 error in all six scenarios, so the
   result remains development-only pending compute-matched, multi-seed holdouts.
+- Completed the four internal-links no-event boundary conditions after retaining
+  a zero-step short-via accounting failure and applying the minimal observation
+  repair at `e6b97ac`. All four r2 arms were technically valid, but both LOWER
+  boundaries failed while both UPPER boundaries were K0, so the fixed CTM-to-SUMO
+  event-migration route stops as service-boundary-sensitive without event runs.
+- Added the A02 two-arm, eight-seed collapse diagnostic comparing the original
+  hard-clamped strong-form PINN with an otherwise matched differentiable bounded
+  output, including terminal-versus-best-state diagnostics and explicit budgets.
 
 ## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
 

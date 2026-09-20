@@ -247,12 +247,17 @@ GP1、继续训练和论文主张仍未授权。详见
 后续 Pure-PINN 开发不再沿用旧项目的 256 控制体实现，而把官方 WE-PINN 源码固定到
 `f68c6f3`，只将标量通量、Kružkov 熵通量和密度值域替换为同质三角 LWR。六个新解析场景
 覆盖移动激波、静止激波和跨临界稀疏波；WE-PINN、官方风格强形式 PINN 与 800-cell Godunov
-参考采用分开的真实预算。固定官方 checkout 与模块来源已在 GPU2 通过有界运行时预检：A01
-上的 WE-PINN 与强形式 PINN 各完成一次更新，共 126,440 个网络点评估，未调用验证、有限体积
-或 L-BFGS。该结果只确认来源集成可运行；六场景开发训练、精度和方法比较均尚未执行。固定/
-时变瓶颈和事故界面须先建立不连续通量界面条件，不能把同质 Kružkov 损失直接外推。详见
+参考采用分开的真实预算。固定官方 checkout 与模块来源先在 GPU2 通过有界运行时预检；随后六个
+开发情景完成 12 次神经训练。WE-PINN 的解析解相对 L1 在六个开发情景均低于本次标准 PINN 配置，
+但使用 27.8985 倍网络点评估和 2.4670 倍墙钟时间，A02 标准 PINN 塌缩为零场；800-cell Godunov
+的解析解相对 L1 在 6/6 情景低于 WE-PINN。因此结果只保留为源适配器开发证据，下一步先诊断
+基线塌缩和评价状态来源，再做等计算量、
+多种子、独立留出比较。固定/时变瓶颈和事故界面须先建立不连续通量界面条件，不能把同质
+Kružkov 损失直接外推。详见
 [三角 LWR 的 WE-PINN 来源适配设计](docs/audits/pinn_lwr_wepinn_source_adapter_design_2026-09-20.md)与
-[来源一致性预检结果](docs/audits/pinn_lwr_wepinn_source_parity_preflight_result_2026-09-20.md)。
+[来源一致性预检结果](docs/audits/pinn_lwr_wepinn_source_parity_preflight_result_2026-09-20.md)、
+[Stage-A 开发结果](docs/audits/pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md)和
+[A02 零场塌缩诊断设计](docs/audits/pinn_lwr_wepinn_a02_d0_d1_development_design_2026-09-20.md)。
 
 SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` 紧急制动，因此没有启动
 服务标定或无事件条件。随后一次只读即时背景探针显示，目标车的 leader 已在下游自由行驶，
@@ -269,6 +274,11 @@ SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` �
 严格上下包络，且诊断、碰撞、teleport、账本与回读问题均为零。该结果只允许设计
 内部连接条件下的无事件工况，不支持事件效应、控制或韧性、PINN 及投稿结论。详见
 [内部连接服务标定结果](docs/audits/m_core_event_propagation_sumo_internal_links_service_calibration_result_2026-09-20.md)。
+四个默认内部连接无事件条件随后在 GPU2 完成。两条 UPPER 均为无持续源端队列的 K0；
+`phi=0` LOWER 虽为 K0，却形成延续至分析窗右端的源端插入队列，`phi=0.5` LOWER 则形成
+15 段持续 B 约束并成为 K1。四臂技术账本均闭合，但无事件响应对离散服务边界敏感，因此不启动
+事件臂，也不直接挑选 UPPER 恢复既有 CTM 分类迁移。详见
+[内部连接无事件结果](docs/audits/m_core_event_propagation_sumo_internal_links_no_event_result_2026-09-20.md)。
 
 ## v2.2 的核心收窄
 

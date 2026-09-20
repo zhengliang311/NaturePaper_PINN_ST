@@ -31,6 +31,8 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `m_core_event_propagation_sumo_internal_links_witness_result_2026-09-20.md`：单次见证无道路交通诊断、碰撞、teleport、账本或回读异常，A 两个入口均使用内部车道；结果只允许设计全新服务标定，不能归因于 A。
 - `m_core_event_propagation_sumo_internal_links_service_calibration_design_2026-09-20.md`：启用默认内部连接后的 21 点全 PRIMARY 饱和服务标定、内部车道通过计数与结果前停止规则。
 - `m_core_event_propagation_sumo_internal_links_service_calibration_result_2026-09-20.md`：一次 GPU2 执行完成 137,550 步和非递减服务台阶，两个预定目标均取得严格包络；只授权设计内部连接条件下的无事件工况。
+- `m_core_event_propagation_sumo_internal_links_no_event_design_2026-09-20.md`：在四个实测服务上下边界检验默认内部连接路网的无事件基线，并对短 via 使用唯一编译外部车道对的原子 passage 观测。
+- `m_core_event_propagation_sumo_internal_links_no_event_result_2026-09-20.md`：四臂均技术有效，但两个 LOWER 分别产生持续源端队列和 K1，而两个 UPPER 为 K0；无事件响应具有服务边界敏感性，当前固定 CTM--SUMO 事件迁移路线停止。
 - `real_data_candidate_linkability_recheck_2026-09-13.md`：Melbourne、Amsterdam 与 Sydney 的事件—路网—信号—交通状态可联结性复核及单事件最小探针决定。
 - `ndw_current_event_linkability_probe_2026-09-20.md`：NDW 当前事件报告、测点配置与分钟速度—流量的单快照、单事件结果；固定事件 3 km 内有 69 个目标测点，但 0 个具有可解析的方向语义，故候选有向走廊联结未建立。
 - `ndw_legacy_direction_mapping_probe_2026-09-20.md`：旧版 NDW 官方测点表对三个固定 ID 的正式映射结果；3/3 唯一命中且坐标一致，并取得结构化方向与 VILD 位置码，但不回溯升级旧快照。
@@ -76,7 +78,8 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_lwr_wepinn_source_adapter_design_2026-09-20.md`：把官方 WE-PINN 固定源码适配到同质三角 LWR 的六场景开发设计；来源提交、网络/损失/优化配置、Godunov 参考及独立计算预算均在训练前固定，尚无训练结果。
 - `pinn_lwr_wepinn_source_parity_preflight_design_2026-09-20.md`：在任何六场景开发训练前，以 A01 和每种方法一次更新核验固定官方源码、模块来源、三角 LWR 适配及精确网络点评估预算。
 - `pinn_lwr_wepinn_source_parity_preflight_result_2026-09-20.md`：GPU2 有界预检通过；两种方法共两次更新、126,440 个网络点评估，未运行验证、有限体积或 L-BFGS，仅支持继续设计前瞻六场景开发运行。
-- `pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md`：六个齐次三角 LWR 开发情景的单次 GPU2 结果；WE-PINN 在当前标准 PINN 配置下误差较低，但使用 27.8985 倍网络点评估，Godunov 在 6/6 情景误差更低，故只保留开发性实现证据。
+- `pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md`：六个齐次三角 LWR 开发情景的单次 GPU2 结果；WE-PINN 的解析解相对 L1 在 6/6 情景低于当前标准 PINN 配置，但使用 27.8985 倍网络点评估，Godunov 的解析解相对 L1 在 6/6 情景又低于 WE-PINN，故只保留开发性实现证据。
+- `pinn_lwr_wepinn_a02_d0_d1_development_design_2026-09-20.md`：在已消耗的 A02 开发情景上，以八个配对算法种子比较原硬截断与匹配的可微有界强形式 PINN，并区分终端状态、完整最佳状态、分量梯度和激活分布；不作为独立留出或方法优越性证据。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。

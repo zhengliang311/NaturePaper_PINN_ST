@@ -1,0 +1,149 @@
+{
+  "schema_version": "PINN-LWR-WEPINN-A02-D0-D1-DEVELOPMENT-v0.1",
+  "experiment_id": "PINN-LWR-WEPINN-A02-D0-D1-DEVELOPMENT-v0.1",
+  "status": "PROSPECTIVE_NOT_EXECUTED",
+  "scope": "A02_CONSUMED_DEVELOPMENT_COLLAPSE_DIAGNOSTIC_ONLY",
+  "source_adapter_schema": "PINN-LWR-WEPINN-SOURCE-ADAPTER-v0.1",
+  "stage_a_experiment_schema": "PINN-LWR-WEPINN-STAGE-A-DEVELOPMENT-v0.1",
+  "runner_revision": "PINN-LWR-WEPINN-A02-D0-D1-RUNNER-v0.1",
+  "scenario": {
+    "scenario_id": "LWR-SF-A02",
+    "already_consumed_development_scenario": true,
+    "future_confirmation_eligible": false
+  },
+  "method_order": [
+    "STANDARD_PINN_ORIGINAL_HARD_CLAMP",
+    "STANDARD_PINN_DIFFERENTIABLE_SIGMOID_BOUND"
+  ],
+  "fixed_seeds": [
+    26200102,
+    26210102,
+    26220102,
+    26230102,
+    26240102,
+    26250102,
+    26260102,
+    26270102
+  ],
+  "training": {
+    "adam_step_ceiling_per_method_seed": 2000,
+    "cosine_scheduler_steps_with_optimizer": true,
+    "gradient_clip_norm": 1.0,
+    "lbfgs_enabled": false,
+    "early_stopping_enabled": true,
+    "early_stopping_patience": 8,
+    "validation_every_steps": 200,
+    "reset_same_seed_immediately_before_each_method": true,
+    "same_architecture_optimizer_and_sampling_profile": true,
+    "fixed_method_order": true
+  },
+  "output_maps": {
+    "STANDARD_PINN_ORIGINAL_HARD_CLAMP": "clamp(raw,0,rho_j)",
+    "STANDARD_PINN_DIFFERENTIABLE_SIGMOID_BOUND": "rho_j*sigmoid(raw)"
+  },
+  "diagnostics": {
+    "evaluation_state_order": [
+      "TERMINAL_OPTIMIZER_STATE",
+      "FULL_BEST_VALIDATION_STATE"
+    ],
+    "snapshot_times": [0.0, 0.12, 0.24],
+    "pointwise_grid_size": 500,
+    "positive_time_error_is_primary": true,
+    "t0_error_reported_separately": true,
+    "activation_records": [
+      "RAW_BELOW_ZERO_FRACTION",
+      "RAW_AT_ZERO_FRACTION",
+      "RAW_BETWEEN_ZERO_AND_JAM_FRACTION",
+      "RAW_AT_JAM_FRACTION",
+      "RAW_ABOVE_JAM_FRACTION",
+      "OUTPUT_AT_ZERO_FRACTION",
+      "OUTPUT_STRICTLY_INSIDE_DOMAIN_FRACTION",
+      "OUTPUT_AT_JAM_FRACTION"
+    ],
+    "activation_probe_domains": [
+      "FIXED_COMPONENT_DIAGNOSTIC_POINTS",
+      "FIXED_ANALYTIC_METRIC_GRID"
+    ],
+    "raw_activation_interpretation": "PRE_BOUND_TRANSFORM_NUMERICAL_COORDINATE_NOT_PHYSICAL_DENSITY",
+    "component_gradient_records": [
+      "PDE_LOSS_GRADIENT",
+      "INITIAL_LOSS_GRADIENT",
+      "BOUNDARY_LOSS_GRADIENT"
+    ],
+    "zero_field_collapse_definition": "maximum_density_on_fixed_analytic_metric_grid_le_1e-7",
+    "shock_non_detection_rule": "RECORD_NULL_AND_DETECTION_FALSE_WITHOUT_IMPUTATION"
+  },
+  "d1_result_contract": {
+    "terminal_evaluation_precedes_any_restore": true,
+    "best_state_restore_includes_model_state_dict": true,
+    "best_state_restore_includes_method_auxiliary_state": true,
+    "we_auxiliary_state_if_present": ["temperature"],
+    "required_provenance_fields": [
+      "project_revision",
+      "runner_revision",
+      "source_adapter_revision",
+      "stage_a_experiment_revision",
+      "upstream_head",
+      "upstream_module_origins"
+    ],
+    "required_finite_volume_log_events": [
+      "FINITE_VOLUME_CALL_STARTED",
+      "FINITE_VOLUME_CALL_COMPLETED_OR_FAILED",
+      "FINITE_VOLUME_REFERENCE_COMPLETED_OR_FAILED"
+    ],
+    "we_training_in_d0": false
+  },
+  "budget": {
+    "seed_count": 8,
+    "method_count": 2,
+    "neural_training_count": 16,
+    "optimizer_step_ceiling": 32000,
+    "scheduler_step_ceiling": 32000,
+    "validation_call_ceiling": 176,
+    "training_network_point_ceiling": 144640000,
+    "validation_network_point_ceiling": 795520,
+    "state_diagnostic_network_point_ceiling": 144640,
+    "state_metric_network_point_ceiling": 48000,
+    "all_neural_network_point_ceiling": 145628160,
+    "state_evaluation_count": 32,
+    "component_gradient_backward_call_ceiling": 96,
+    "analytic_truth_point_evaluations": 1500,
+    "finite_volume_space_cells": 800,
+    "finite_volume_cfl": 0.9,
+    "finite_volume_solver_call_ceiling": 2,
+    "finite_volume_time_step_ceiling": 321,
+    "finite_volume_cell_update_ceiling": 256800,
+    "lbfgs_step_ceiling": 0,
+    "equal_optimizer_step_ceiling_across_methods": true,
+    "equal_network_point_ceiling_across_methods": true
+  },
+  "prospective_outcomes": {
+    "paired_zero_field_state": "FULL_BEST_VALIDATION_STATE",
+    "per_seed_exhaustive_pairing": [
+      "HARD_ONLY_ZERO_FIELD",
+      "DIFFERENTIABLE_ONLY_ZERO_FIELD",
+      "BOTH_ZERO_FIELD",
+      "NEITHER_ZERO_FIELD"
+    ],
+    "aggregate_rule": "REPORT_EXACT_COUNTS_FOR_ALL_FOUR_PAIRED_OUTCOMES",
+    "seeds_are_algorithmic_stability_not_scientific_sample_size": true,
+    "activation_and_component_gradients_are_diagnostic_not_causal_proof": true,
+    "no_seed_replacement_or_outcome_dependent_rerun": true
+  },
+  "outputs": {
+    "allowed_files": ["run.log", "run-summary.json"],
+    "save_checkpoints": false,
+    "save_field_trajectories": false,
+    "log_training_progress_every_steps": 200
+  },
+  "claim_boundary": {
+    "highest_permitted_success_status": "A02_D0_COLLAPSE_DIAGNOSTIC_COMPLETED",
+    "development_only": true,
+    "gp1_decision_authorized": false,
+    "holdout_claim_authorized": false,
+    "method_superiority_claim_authorized": false,
+    "city_scale_pinn_authorized": false,
+    "discontinuous_flux_claim_authorized": false,
+    "publication_claim_authorized": false
+  }
+}
