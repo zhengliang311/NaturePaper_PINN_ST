@@ -1,0 +1,93 @@
+{
+  "schema_version": "PINN-LWR-WEPINN-STAGE-A-DEVELOPMENT-v0.1",
+  "experiment_id": "PINN-LWR-WEPINN-STAGE-A-DEVELOPMENT-v0.1",
+  "status": "PROSPECTIVE_NOT_EXECUTED",
+  "scope": "HOMOGENEOUS_TRIANGULAR_LWR_SIX_SCENARIO_DEVELOPMENT_ONLY",
+  "source_adapter_schema": "PINN-LWR-WEPINN-SOURCE-ADAPTER-v0.1",
+  "required_preflight": {
+    "schema_version": "PINN-LWR-WEPINN-SOURCE-PARITY-PREFLIGHT-v0.1",
+    "status": "SOURCE_PARITY_PREFLIGHT_PASSED",
+    "scenario_id": "LWR-SF-A01",
+    "optimizer_steps": 2,
+    "network_point_evaluations": 126440
+  },
+  "method_order": [
+    "WE_PINN_LWR_SOURCE_ADAPTER",
+    "STANDARD_PINN_LWR_SOURCE_ADAPTER"
+  ],
+  "training": {
+    "adam_step_ceiling_per_method_scenario": 2000,
+    "cosine_scheduler_steps_with_optimizer": true,
+    "gradient_clip_norm": 1.0,
+    "lbfgs_enabled": false,
+    "early_stopping_enabled": true,
+    "early_stopping_patience": 8,
+    "validation_every_steps": 200,
+    "best_weight_restoration": true,
+    "seed_policy": "RESET_ONCE_PER_SCENARIO_THEN_RUN_FIXED_METHOD_ORDER"
+  },
+  "evaluation": {
+    "snapshot_times": [0.0, 0.12, 0.24],
+    "pointwise_grid_size": 500,
+    "finite_volume_snapshot_alignment": "SEPARATE_UPSTREAM_RUN_PER_POSITIVE_SNAPSHOT_AS_FINAL_TIME",
+    "relative_l1_denominator_floor": 1e-14,
+    "shock_minimum_resolved_jump_fraction": 0.5,
+    "neural_metrics": [
+      "RELATIVE_L1_VS_ANALYTIC_RIEMANN",
+      "ABSOLUTE_L1_VS_ANALYTIC_RIEMANN",
+      "ABSOLUTE_DOMAIN_MASS_ERROR",
+      "SHOCK_LOCALIZATION_ABSOLUTE_ERROR_WHERE_DEFINED"
+    ],
+    "finite_volume_metrics": [
+      "RELATIVE_L1_OF_CELL_AVERAGES_VS_ANALYTIC_RIEMANN",
+      "ABSOLUTE_DOMAIN_MASS_ERROR",
+      "SHOCK_LOCALIZATION_ABSOLUTE_ERROR_WHERE_DEFINED"
+    ],
+    "source_faithful_diagnostics": {
+      "WE_PINN_LWR_SOURCE_ADAPTER": [
+        "HELD_OUT_STRUCTURED_GRID_WEAK_CONSERVATION_LOSS",
+        "HELD_OUT_STRUCTURED_GRID_KRUZKOV_ENTROPY_LOSS",
+        "SHARED_BOUNDARY_QUADRATURE_LOSS",
+        "HARD_INITIAL_CONDITION_STRUCTURAL_ZERO_LOSS"
+      ],
+      "STANDARD_PINN_LWR_SOURCE_ADAPTER": [
+        "HELD_OUT_FIXED_INTERIOR_STRONG_PDE_RESIDUAL_LOSS",
+        "HELD_OUT_FIXED_INITIAL_SAMPLE_LOSS",
+        "SHARED_BOUNDARY_QUADRATURE_LOSS"
+      ]
+    }
+  },
+  "budget": {
+    "preflight_optimizer_steps_excluded_from_development": 2,
+    "development_optimizer_step_ceiling": 24000,
+    "equal_optimizer_step_ceiling_across_neural_methods": true,
+    "equal_network_point_evaluations_across_neural_methods": false,
+    "we_training_network_point_ceiling": 1463040000,
+    "standard_training_network_point_ceiling": 54240000,
+    "we_validation_network_point_ceiling": 8046720,
+    "standard_validation_network_point_ceiling": 298320,
+    "metric_network_point_evaluations": 18000,
+    "all_development_neural_point_ceiling": 1525643040,
+    "finite_volume_space_cells": 800,
+    "finite_volume_cfl": 0.9,
+    "finite_volume_solver_call_ceiling": 12,
+    "finite_volume_time_step_ceiling": 1926,
+    "finite_volume_cell_update_ceiling": 1540800,
+    "analytic_truth_point_evaluations": 9000
+  },
+  "outputs": {
+    "allowed_files": ["run.log", "run-summary.json"],
+    "save_checkpoints": false,
+    "save_field_trajectories": false,
+    "log_training_progress_every_steps": 200
+  },
+  "claim_boundary": {
+    "highest_permitted_success_status": "SOURCE_ADAPTER_DEVELOPMENT_COMPLETED",
+    "development_only": true,
+    "gp1_decision_authorized": false,
+    "holdout_claim_authorized": false,
+    "city_scale_pinn_authorized": false,
+    "discontinuous_flux_claim_authorized": false,
+    "publication_claim_authorized": false
+  }
+}
