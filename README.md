@@ -250,14 +250,19 @@ GP1、继续训练和论文主张仍未授权。详见
 参考采用分开的真实预算。固定官方 checkout 与模块来源先在 GPU2 通过有界运行时预检；随后六个
 开发情景完成 12 次神经训练。WE-PINN 的解析解相对 L1 在六个开发情景均低于本次标准 PINN 配置，
 但使用 27.8985 倍网络点评估和 2.4670 倍墙钟时间，A02 标准 PINN 塌缩为零场；800-cell Godunov
-的解析解相对 L1 在 6/6 情景低于 WE-PINN。因此结果只保留为源适配器开发证据，下一步先诊断
-基线塌缩和评价状态来源，再做等计算量、
-多种子、独立留出比较。固定/时变瓶颈和事故界面须先建立不连续通量界面条件，不能把同质
-Kružkov 损失直接外推。详见
+的解析解相对 L1 在 6/6 情景低于 WE-PINN。因此结果只保留为源适配器开发证据。A02 的
+八种子诊断发现两次硬截断零场和全零分量梯度；同初始化 sigmoid 输出避免 8/8 零场，
+却在 8/8 最佳状态均未检出激波，且在六个非塌缩配对中相对 L1 全部更高。sigmoid
+只保留为未来独立设计中的有界强形式诊断比较器，不构成方法优越性、等计算量或 GP1
+证据。固定事故界面另以 15 个非退化 Riemann 初态和三个网格检验唯一外向熵 trace、
+守恒、界面通量与收敛；服务器运行尚未开始。固定/时变瓶颈和事故界面不能把同质 Kružkov
+损失直接外推。详见
 [三角 LWR 的 WE-PINN 来源适配设计](docs/audits/pinn_lwr_wepinn_source_adapter_design_2026-09-20.md)与
 [来源一致性预检结果](docs/audits/pinn_lwr_wepinn_source_parity_preflight_result_2026-09-20.md)、
-[Stage-A 开发结果](docs/audits/pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md)和
-[A02 零场塌缩诊断设计](docs/audits/pinn_lwr_wepinn_a02_d0_d1_development_design_2026-09-20.md)。
+[Stage-A 开发结果](docs/audits/pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md)、
+[A02 零场塌缩诊断设计](docs/audits/pinn_lwr_wepinn_a02_d0_d1_development_design_2026-09-20.md)、
+[A02 诊断结果](docs/audits/pinn_lwr_wepinn_a02_d0_d1_development_result_2026-09-20.md)与
+[固定事故界面资格设计](docs/audits/pinn_lwr_discontinuous_flux_germ_qualification_design_2026-09-20.md)。
 
 SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` 紧急制动，因此没有启动
 服务标定或无事件条件。随后一次只读即时背景探针显示，目标车的 leader 已在下游自由行驶，

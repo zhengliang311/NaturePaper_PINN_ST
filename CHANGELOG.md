@@ -2,6 +2,13 @@
 
 ## 2026-09-20 — Off-grid, diagnostic and SUMO-envelope results
 
+- Completed the eight-seed A02 collapse diagnostic: hard clipping produced two
+  zero fields with zero component gradients, whereas the matched sigmoid map
+  prevented collapse but detected no shock in any best state and did not
+  establish a competitive or equal-compute strong-form baseline.
+- Added a prospective fixed-incident discontinuous-flux entropy-germ
+  qualification with 15 non-degenerate Riemann states, three fixed grids and a
+  server-only budget of 45 runs, 2,205 steps and 264,600 cell updates.
 - Stopped the trilinear off-grid challenge in Stage A after 38/64 assessment
   rows failed exact-LTM checks; no CTM references were run, and the fixed
   response tensor is no longer allowed to decide compatibility or ranking.

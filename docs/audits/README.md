@@ -80,6 +80,8 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_lwr_wepinn_source_parity_preflight_result_2026-09-20.md`：GPU2 有界预检通过；两种方法共两次更新、126,440 个网络点评估，未运行验证、有限体积或 L-BFGS，仅支持继续设计前瞻六场景开发运行。
 - `pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md`：六个齐次三角 LWR 开发情景的单次 GPU2 结果；WE-PINN 的解析解相对 L1 在 6/6 情景低于当前标准 PINN 配置，但使用 27.8985 倍网络点评估，Godunov 的解析解相对 L1 在 6/6 情景又低于 WE-PINN，故只保留开发性实现证据。
 - `pinn_lwr_wepinn_a02_d0_d1_development_design_2026-09-20.md`：在已消耗的 A02 开发情景上，以八个配对算法种子比较原硬截断与匹配的可微有界强形式 PINN，并区分终端状态、完整最佳状态、分量梯度和激活分布；不作为独立留出或方法优越性证据。
+- `pinn_lwr_wepinn_a02_d0_d1_development_result_2026-09-20.md`：八种子中硬截断两次陷入零场与全零分量梯度；sigmoid 映射避免 8/8 零场却未在任一最佳状态检出激波，只可作为未来独立设计的诊断比较器。
+- `pinn_lwr_discontinuous_flux_germ_qualification_design_2026-09-20.md`：用 15 个非退化固定事故界面 Riemann 初态和三个网格检验唯一外向熵 trace pair、守恒、界面通量与收敛；45 条服务器轨迹尚未执行。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。

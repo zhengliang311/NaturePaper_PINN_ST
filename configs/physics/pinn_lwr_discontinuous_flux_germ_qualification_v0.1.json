@@ -1,0 +1,126 @@
+{
+  "schema_version": "PINN-LWR-DISCONTINUOUS-FLUX-GERM-QUALIFICATION-v0.1",
+  "experiment_id": "PINN-LWR-FIXED-INCIDENT-INTERFACE-GERM-QUALIFICATION-v0.1",
+  "status": "FIXED_BEFORE_FIRST_TRAFFIC_EVOLUTION",
+  "scope": "PHYSICALLY_DIMENSIONED_FIXED_DISCONTINUOUS_FLUX_INTERFACE_QUALIFICATION",
+  "execution_policy": {
+    "traffic_evolution": "LINUX_SERVER_ONLY",
+    "required_server_acknowledgement": "ACK_LINUX_SERVER_ONLY_PINN_LWR_DISCONTINUOUS_FLUX_GERM_V01",
+    "local_checks": "CONFIGURATION_FORMULA_BUDGET_AND_MOCKED_NO_SOLVER_ONLY"
+  },
+  "units": {
+    "distance": "m",
+    "time": "s",
+    "density": "vehicles_per_m_effective_cross_section",
+    "flow": "vehicles_per_s_effective_cross_section",
+    "mass": "vehicles"
+  },
+  "road_domain": {
+    "left_boundary_m": -1000.0,
+    "fixed_interface_m": 0.0,
+    "right_boundary_m": 1000.0,
+    "initial_condition": "RIEMANN_STATE_CONSTANT_ON_EACH_SIDE",
+    "boundary_condition": "FIXED_INITIAL_RIEMANN_RESERVOIRS"
+  },
+  "upstream_fundamental_diagram": {
+    "type": "triangular",
+    "free_flow_speed_mps": 13.88888888888889,
+    "congestion_wave_speed_mps": 4.166666666666667,
+    "jam_density_vehicles_per_m": 0.15,
+    "derived_critical_density_vehicles_per_m": 0.03461538461538462,
+    "derived_capacity_vehicles_per_s": 0.4807692307692308
+  },
+  "downstream_incident_scaling": {
+    "remaining_capacity_fractions": [0.25, 0.5, 0.75],
+    "critical_density_rule": "alpha_times_upstream_critical_density",
+    "jam_density_rule": "alpha_times_upstream_jam_density",
+    "capacity_rule": "alpha_times_upstream_capacity",
+    "free_flow_speed_rule": "unchanged",
+    "congestion_wave_speed_rule": "unchanged"
+  },
+  "interface_solver": {
+    "flux_rule": "q_star_equals_minimum_of_upstream_demand_and_downstream_supply",
+    "left_trace_rule": "unique_equal_flux_trace_with_no_wave_or_strictly_negative_entropy_wave",
+    "right_trace_rule": "unique_equal_flux_trace_with_no_wave_or_strictly_positive_entropy_wave",
+    "stationary_same_road_trace_jump_admissible": false,
+    "germ_rule": "conservative_maximal_throughput_pair_with_strictly_outgoing_nonstationary_waves",
+    "uniqueness_tolerance": 1e-12
+  },
+  "state_classes": [
+    {
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "left_density_rule": "0.5_times_Q_R_over_v",
+      "right_density_rule": "0.5_times_Q_R_over_v",
+      "expected_flux_rule": "0.5_times_Q_R"
+    },
+    {
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "left_density_rule": "0.9_times_Q_over_v",
+      "right_density_rule": "0.5_times_Q_R_over_v",
+      "expected_flux_rule": "Q_R"
+    },
+    {
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "left_density_rule": "0.9_times_Q_over_v",
+      "right_density_rule": "k_j_R_minus_0.5_times_Q_R_over_w",
+      "expected_flux_rule": "0.5_times_Q_R"
+    },
+    {
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "left_density_rule": "k_j_minus_0.5_times_Q_over_w",
+      "right_density_rule": "0.5_times_Q_R_over_v",
+      "expected_flux_rule": "Q_R"
+    },
+    {
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "left_density_rule": "k_j_minus_0.5_times_Q_over_w",
+      "right_density_rule": "k_j_R_minus_0.5_times_Q_R_over_w",
+      "expected_flux_rule": "0.5_times_Q_R"
+    }
+  ],
+  "finite_volume_reference": {
+    "solver": "FIRST_ORDER_GODUNOV_DEMAND_SUPPLY_WITH_FIXED_DISCONTINUOUS_INTERFACE",
+    "cell_widths_m": [50.0, 25.0, 12.5],
+    "maximum_cfl": 0.8,
+    "final_time_seconds": 60.0,
+    "evaluation_times_seconds": [20.0, 40.0, 60.0],
+    "time_step_rule": "final_time_divided_by_ceiling_of_max_speed_times_final_time_over_maximum_cfl_times_dx",
+    "analytic_riemann_interface_flux_constant": true,
+    "numerical_interface_flux_recomputed_from_adjacent_cell_states_each_step": true
+  },
+  "execution_budget": {
+    "scenario_count": 15,
+    "run_count": 45,
+    "total_solver_steps": 2205,
+    "finite_volume_cell_updates": 264600
+  },
+  "qualification_criteria": {
+    "unique_admissible_trace_pairs_required": 15,
+    "technical_runs_required": 45,
+    "density_domain_hard_violation_count_max": 0,
+    "mass_ledger_hard_failure_count_max": 0,
+    "open_boundary_relative_mass_error_max": 0.001,
+    "steady_state_maximum_absolute_density_error": 1e-12,
+    "interface_cumulative_flow_error_rule": "at_most_q_star_times_finest_time_step",
+    "nonzero_integrated_l1_error_floor": 1e-14,
+    "observed_order_50m_to_12_5m_min": 0.5,
+    "shock_position_absolute_error_m_max": 12.5
+  },
+  "stopping_rules": {
+    "nonunique_admissible_trace_pair": "STOP_BEFORE_TRAFFIC_EVOLUTION_AS_THEORY_FAILURE",
+    "steady_flux_mass_or_density_failure": "QUALIFICATION_BLOCKED",
+    "convergence_failure": "RETAIN_NEGATIVE_RESULT_WITHOUT_GRID_OR_TOLERANCE_CHANGE",
+    "adaptive_grid_or_tolerance_after_result": false
+  },
+  "output_policy": {
+    "allowed_files": ["run-summary.json", "run.log"],
+    "save_cell_trajectories": false,
+    "save_checkpoints": false
+  },
+  "claim_boundary": {
+    "pass_authorizes": "PROSPECTIVE_TIME_VARYING_DISCONTINUOUS_INTERFACE_DESIGN_ONLY",
+    "sumo_execution_authorized": false,
+    "gp1_execution_authorized": false,
+    "publication_claim_authorized": false
+  }
+}
