@@ -35,6 +35,9 @@
 - Replaced T1 point recovery with a finite mechanism-family feasibility and
   parameter-set extent design, separating four development profiles from eight
   deterministic Latin-hypercube holdouts and prohibiting CTM in this round.
+- Completed that T1 study with 32/32 separated development rows followed by
+  64/64 separated one-shot holdout rows; 48--983 correct-family candidates per
+  holdout row preserve set-valued parameter recovery, and no CTM was run.
 - Qualified the phase-matched finite-volume continuum comparator in all 16
   moving-shock scenarios; observed 400--1600-cell orders ranged from 0.976902
   to 1.000000, while GP1 and further training remained unevaluated.

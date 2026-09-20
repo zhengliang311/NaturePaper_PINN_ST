@@ -189,6 +189,15 @@ holdout profiles 一次性验证。详见
 [T1 exact-LTM 离格反演结果](docs/audits/t1_downstream_exact_ltm_offgrid_inversion_result_2026-09-20.md)，以及
 [机制族可行性与参数集合设计](docs/audits/t1_downstream_mechanism_family_feasibility_extent_design_2026-09-20.md)。
 
+机制族可行性实验随后在 node001 完成。32/32 个开发行全部只保留生成机制后，八个新剖面
+组成的一次性留出集才被执行；64/64 个留出行同样只保留生成机制。留出集中错误机制有限搜索
+的最小 residual 为 `2.043269 veh`，正确机制各行的最小 residual 最大为 `0.452667 veh`。
+然而每行仍保留 48--983 个正确机制可行候选：1500 s 的归一化直径下界均为 1.0，3600 s
+在 sparse/full 观测下的中位数分别为 `0.331720/0.096933`。实际完成 37,101 条唯一 LTM
+轨迹，CTM 为零。结果因此只支持冻结有限搜索中的机制族分离和连续可行参数集合范围下界，
+不支持连续域排除、参数唯一性、噪声或真实城市稳健性，也不构成 PINN 证据。详见
+[机制族可行性与参数集合结果](docs/audits/t1_downstream_mechanism_family_feasibility_extent_result_2026-09-20.md)。
+
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
 误差高 13.27%、全局质量残差高 34.54%，训练时间高 60.32%，没有形成一致优势。

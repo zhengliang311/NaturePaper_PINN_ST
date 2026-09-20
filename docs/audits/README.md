@@ -54,6 +54,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t1_downstream_exact_ltm_offgrid_inversion_design_2026-09-20.md`：在原八个真值和观测合同上，用 truth-不可知 Halton 全局点、空间分离多起点和 exact-LTM pattern refinement 替代三线性判定；解释严格限于冻结有限搜索预算。
 - `t1_downstream_exact_ltm_offgrid_inversion_result_2026-09-20.md`：64 行有 47 行通过；13 个正确机制假空集暴露有限搜索可达性不足，4 个 exact-LTM 分离可行替代解证明声明容差下的集合值参数恢复，CTM 未运行。
 - `t1_downstream_mechanism_family_feasibility_extent_design_2026-09-20.md`：以共享 shifted-Halton exact-LTM 候选、有限机制可行集和参数跨度替代点真值恢复；OG01--OG04 只开发算法，八个确定性 Latin-hypercube 新剖面只作一次 holdout 验证。
+- `t1_downstream_mechanism_family_feasibility_extent_result_2026-09-20.md`：32/32 开发行通过后的一次性 holdout 为 64/64 有限机制族分离；正确机制仍保留集合值参数范围，CTM 未运行，机器不作为科学重复。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。
