@@ -1,0 +1,130 @@
+{
+  "schema_version": "M-CORE-EVENT-PROPAGATION-SUMO-WITNESS-CONTEXT-PROBE-v0.1",
+  "design_id": "M_CORE_EVENT_PROPAGATION_WITNESS_CONTEXT_PROBE_V01",
+  "status": "RESULT_INFORMED_TECHNICAL_DIAGNOSTIC_SERVER_ONLY",
+  "purpose": "Observe the already known 164.2 s emergency-braking context without changing the r3 witness traffic evolution, then route the next physical investigation to RETURN_IN storage/geometry, junction-A zipper semantics, a mixed-mechanism discriminator, or no change.",
+  "execution_policy": {
+    "execution_location": "GPU2_SUMO_1_25_SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "RUN_M_CORE_WITNESS_CONTEXT_PROBE_ON_DECLARED_LINUX_SERVER",
+    "required_sumo_home": "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo",
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json",
+      "traffic-errors.log"
+    ],
+    "local_traffic_execution_forbidden": true,
+    "warning_suppression_forbidden": true,
+    "existing_output_reuse_forbidden": true
+  },
+  "unchanged_r3_witness_contract": {
+    "planned_feedback_share": 0.5,
+    "primary_green_seconds": 1.0,
+    "dynamic_yellow_seconds": 2.0,
+    "red_seconds": 7.0,
+    "run_end_seconds": 200.0,
+    "maximum_sumo_steps": 1000,
+    "time_step_seconds": 0.2,
+    "static_program_states": [
+      "GG",
+      "Gy",
+      "Gr"
+    ],
+    "expected_commanded_state_step_counts": {
+      "GG": 100,
+      "Gy": 200,
+      "Gr": 700
+    },
+    "junction_A_type": "zipper",
+    "incoming_connection_visibility_m": {
+      "SOURCE_to_UPSTREAM": 50.0,
+      "RETURN_IN_to_UPSTREAM": 50.0
+    },
+    "internal_junction_lanes": false,
+    "vehicle_and_demand_source": "event_propagation_physical_recalibration_v01.network_plain_xml_assets(0.5) and build_vehicle_plans(0.5)",
+    "source_vehicle_count": 75,
+    "planned_return_traversal_count": 75,
+    "traffic_state_mutation": "Only the same per-step C signal state command and readback used by the r3 witness; all added TraCI calls are read-only."
+  },
+  "diagnostic_window": {
+    "start_seconds_inclusive": 158.0,
+    "end_seconds_inclusive": 168.0,
+    "post_step_sample_count": 51,
+    "target_vehicle_id": "source_0006",
+    "observed_lane_ids": [
+      "SOURCE_0",
+      "RETURN_IN_0",
+      "UPSTREAM_0"
+    ],
+    "near_A_distance_m": 50.0,
+    "leader_lookahead_m": 100.0,
+    "maximum_next_links_per_vehicle": 1,
+    "relevance_rule": "Always retain source_0006 while active. Also retain vehicles within the last 50 m of SOURCE or RETURN_IN and the first 50 m of UPSTREAM.",
+    "fields_per_vehicle": [
+      "vehicle_id",
+      "road_id",
+      "lane_id",
+      "lane_position_m",
+      "lane_length_m",
+      "signed_distance_to_A_m",
+      "speed_mps",
+      "acceleration_mps2",
+      "leader.vehicle_id",
+      "leader.gap_m",
+      "leader.lane_id",
+      "leader.speed_mps",
+      "next_A_link.approached_lane_id",
+      "next_A_link.has_priority",
+      "next_A_link.is_open",
+      "next_A_link.has_approaching_foe",
+      "next_A_link.via_lane_id",
+      "next_A_link.state",
+      "next_A_link.direction",
+      "next_A_link.length_m"
+    ]
+  },
+  "known_event": {
+    "vehicle_id": "source_0006",
+    "lane_id": "RETURN_IN_0",
+    "time_seconds": 164.2,
+    "expected_diagnostic_category": "EMERGENCY_BRAKING",
+    "event_time_or_threshold_tuning_allowed": false
+  },
+  "interpretation": {
+    "junction_foes_interpretable": false,
+    "junction_foes_note": "SUMO 1.25 getJunctionFoes enumerates conflicts through upcoming internal lanes. This witness compiles with --no-internal-links, so that API is not queried and an empty result is never interpreted as absence of conflict.",
+    "same_lane_rule": "At 164.2 s, source_0006 is on RETURN_IN_0, its reported leader is also on RETURN_IN_0, and the reported gap is finite. A negative TraCI gap remains valid evidence of sub-minimum spacing.",
+    "zipper_response_rule": "At 164.2 s, source_0006's immediate next link has state Z, has_foe=true, and is_open=false.",
+    "mixed_rule": "Both the same-lane and zipper-response rules hold.",
+    "cross_A_leader_rule": "A finite-gap leader on UPSTREAM_0 is retained as a competing downstream-storage context; it forbids a pure zipper-context route and remains unresolved in this probe.",
+    "unresolved_rule": "The known warning, exact event sample, target snapshot, or either direct rule is absent.",
+    "next_investigation_by_context": {
+      "RETURN_IN_CAR_FOLLOWING_OR_QUEUE": "RETURN_IN_STORAGE_AND_ENTRY_GEOMETRY",
+      "A_ZIPPER_CONFLICT_CONTEXT": "A_MERGE_SEMANTICS",
+      "MIXED_FOLLOWING_AND_ZIPPER_CONTEXT": "DISCRIMINATE_QUEUE_PROPAGATION_FROM_ZIPPER_RESPONSE",
+      "UNRESOLVED": "NO_PHYSICAL_CHANGE_AUTHORIZED"
+    }
+  },
+  "diagnostic_policy": {
+    "expected_warning_remains_a_road_traffic_physical_warning": true,
+    "unexpected_warning_or_any_error_or_fatal_action": "TECHNICAL_DIAGNOSTIC_FAILED",
+    "expected_warning_not_reproduced_action": "CONTEXT_UNRESOLVED",
+    "warning_or_threshold_relaxation_allowed": false
+  },
+  "budget": {
+    "maximum_run_count": 1,
+    "maximum_sumo_steps": 1000,
+    "statistical_replicate_count": 0
+  },
+  "claim_boundary": {
+    "maximum_supported_outcome": "Immediate microscopic context at the previously observed emergency-braking event and the corresponding next technical investigation.",
+    "never_authorized_by_this_probe": [
+      "microscopic_physical_validity",
+      "causal_root_cause",
+      "event_propagation_effect",
+      "control_or_resilience_benefit",
+      "PINN_performance",
+      "Nature_publication_readiness"
+    ]
+  }
+}
