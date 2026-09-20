@@ -74,6 +74,11 @@
 - Completed that T1 study with 32/32 separated development rows followed by
   64/64 separated one-shot holdout rows; 48--983 correct-family candidates per
   holdout row preserve set-valued parameter recovery, and no CTM was run.
+- Added a prospective cross-generator set-valued T1 qualification with sixteen
+  new 25 m CTM references and a shared fixed 4,096-point exact-LTM bank per
+  mechanism. Integer-second Latin-hypercube times keep CTM and LTM coordinates
+  identical; complete-matrix, nested-set, exact-budget and orthogonal failure-
+  reason checks fail closed before a scientific status can be emitted.
 - Qualified the phase-matched finite-volume continuum comparator in all 16
   moving-shock scenarios; observed 400--1600-cell orders ranged from 0.976902
   to 1.000000, while GP1 and further training remained unevaluated.

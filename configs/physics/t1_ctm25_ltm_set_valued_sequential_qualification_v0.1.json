@@ -1,0 +1,221 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "T1-CTM25-LTM-SET-VALUED-SEQUENTIAL-QUALIFICATION-v0.1",
+  "status": "RESULT_BLIND_CROSS_GENERATOR_DEVELOPMENT_QUALIFICATION",
+  "scientific_role": "T1_REFERENCE_CROSS_GENERATOR_SET_VALUED_SEQUENTIAL_ASSIMILATION_QUALIFICATION",
+  "reuse_contract": {
+    "set_valued_config_path": "configs/physics/t1_downstream_mechanism_family_feasibility_extent_v0.1.json",
+    "set_valued_experiment_id": "T1-DOWNSTREAM-MECHANISM-FAMILY-FEASIBILITY-EXTENT-v0.1",
+    "set_valued_schema_version": "0.1.0",
+    "mechanism_order": [
+      "SUPPLY_LOSS",
+      "FLOW_EQUIVALENT_DEMAND_CONTRACTION"
+    ],
+    "issue_times_seconds": [1500, 3600],
+    "issue_step_indices_relative_to_first_measurement_end": {
+      "1500": 4,
+      "3600": 39
+    },
+    "absolute_tolerance_vehicles": 0.5,
+    "physical_validity": {
+      "maximum_open_boundary_relative_ledger_error": 0.001,
+      "hard_violation_count_max": 0,
+      "numerical_tolerance": 1e-10
+    }
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_CTM25_LTM_SET_VALUED_SEQUENTIAL_QUALIFICATION_V01",
+    "supported_python": ">=3.11,<3.14",
+    "candidate_and_reference_must_share_one_numerical_environment": true,
+    "machines_are_not_scientific_replicates": true,
+    "allowed_output_files": ["run.log", "run-summary.json"]
+  },
+  "reference_generator": {
+    "method": "GODUNOV_CTM",
+    "cell_width_m": 25.0,
+    "link_count": 5,
+    "cells_per_link": 20,
+    "reference_run_count": 16,
+    "reference_must_be_outside_the_ltm_candidate_bank": true
+  },
+  "observation_operator": {
+    "expected_time_bin_count": 40,
+    "sensor_count": 3,
+    "expected_slot_count": 120,
+    "sensor_order": [
+      "PRIMARY_SINK_DISCHARGE",
+      "BYPASS_SINK_DISCHARGE",
+      "DIVERGE_PRIMARY_MOVEMENT"
+    ],
+    "source_column_indices": [0, 1, 2],
+    "event_preceding_common_history_is_excluded_from_mask": true
+  },
+  "information_designs": {
+    "sparse_async": {
+      "source_seed": 20260920,
+      "resampling_allowed": false,
+      "expected_observed_slot_count": 27,
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 2,
+        "3600": 26
+      }
+    },
+    "full_zero_delay_reference": {
+      "role": "DOWNSTREAM_INFORMATION_UPPER_BOUND_NOT_A_SCIENTIFIC_COMPARATOR",
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 15,
+        "3600": 120
+      }
+    }
+  },
+  "prospective_profiles": [
+    {
+      "profile_id": "XG01",
+      "normalized_coordinates": [0.0625, 0.31166666666666665, 0.18666666666666668],
+      "plateau_supply_fraction_descriptor": 0.1625,
+      "recovery_start_seconds": 1987,
+      "recovery_duration_seconds": 412
+    },
+    {
+      "profile_id": "XG02",
+      "normalized_coordinates": [0.1875, 0.9366666666666666, 0.5616666666666666],
+      "plateau_supply_fraction_descriptor": 0.1875,
+      "recovery_start_seconds": 2362,
+      "recovery_duration_seconds": 637
+    },
+    {
+      "profile_id": "XG03",
+      "normalized_coordinates": [0.3125, 0.5616666666666666, 0.9366666666666666],
+      "plateau_supply_fraction_descriptor": 0.2125,
+      "recovery_start_seconds": 2137,
+      "recovery_duration_seconds": 862
+    },
+    {
+      "profile_id": "XG04",
+      "normalized_coordinates": [0.4375, 0.18666666666666668, 0.31166666666666665],
+      "plateau_supply_fraction_descriptor": 0.2375,
+      "recovery_start_seconds": 1912,
+      "recovery_duration_seconds": 487
+    },
+    {
+      "profile_id": "XG05",
+      "normalized_coordinates": [0.5625, 0.8116666666666666, 0.6866666666666666],
+      "plateau_supply_fraction_descriptor": 0.2625,
+      "recovery_start_seconds": 2287,
+      "recovery_duration_seconds": 712
+    },
+    {
+      "profile_id": "XG06",
+      "normalized_coordinates": [0.6875, 0.43666666666666665, 0.06166666666666667],
+      "plateau_supply_fraction_descriptor": 0.2875,
+      "recovery_start_seconds": 2062,
+      "recovery_duration_seconds": 337
+    },
+    {
+      "profile_id": "XG07",
+      "normalized_coordinates": [0.8125, 0.06166666666666667, 0.43666666666666665],
+      "plateau_supply_fraction_descriptor": 0.3125,
+      "recovery_start_seconds": 1837,
+      "recovery_duration_seconds": 562
+    },
+    {
+      "profile_id": "XG08",
+      "normalized_coordinates": [0.9375, 0.6866666666666666, 0.8116666666666666],
+      "plateau_supply_fraction_descriptor": 0.3375,
+      "recovery_start_seconds": 2212,
+      "recovery_duration_seconds": 787
+    }
+  ],
+  "search_contract": {
+    "candidate_generator": "EXACT_INDEPENDENT_CUMULATIVE_CURVE_LTM",
+    "global_sequence_reused_without_change": true,
+    "global_candidate_count_per_mechanism": 4096,
+    "global_sequence": {
+      "type": "ADDITIVELY_SHIFTED_UNSCRAMBLED_HALTON",
+      "bases": [2, 3, 5],
+      "additive_shift": ["sqrt(2)-1", "sqrt(3)-1", "sqrt(5)-2"],
+      "index_start": 1,
+      "candidate_count_per_mechanism": 4096,
+      "shared_across_cohorts_references_designs_and_issue_times": true,
+      "truth_coordinates_are_not_inputs": true,
+      "truth_coordinates_must_not_appear_in_sequence": true
+    },
+    "truth_coordinates_are_not_search_inputs": true,
+    "truth_coordinates_must_not_appear_in_global_sequence": true,
+    "observation_adaptive_local_search_run_count": 0,
+    "boundary_expansion_run_count": 0,
+    "fixed_candidate_universe_reason": "A common truth-blind candidate universe is required for finite feasible sets to be nested as observations accumulate.",
+    "post_search_exact_ltm_truth_diagnostic": true,
+    "post_search_truth_is_not_available_to_candidate_generation_or_search": true
+  },
+  "qualification_rule": {
+    "row_count": 64,
+    "reference_count": 16,
+    "rows_per_reference": 4,
+    "required_row_status": "FINITE_MECHANISM_SEPARATED",
+    "technical_invariants": [
+      "LATER_ISSUE_TIME_FINITE_SET_IS_A_SUBSET_OF_EARLIER_ISSUE_TIME_FINITE_SET_WITHIN_INFORMATION_DESIGN",
+      "FULL_INFORMATION_FINITE_SET_IS_A_SUBSET_OF_SPARSE_FINITE_SET_AT_THE_SAME_ISSUE_TIME"
+    ],
+    "scientific_negative_status": "CROSS_GENERATOR_SET_VALUED_SEQUENTIAL_NOT_QUALIFIED",
+    "failure_reason_order": [
+      "MECHANISM_MISCLASSIFICATION",
+      "MECHANISM_AMBIGUITY",
+      "FIXED_FINITE_SEARCH_INADEQUATE",
+      "NOMINAL_TRUTH_CROSS_GENERATOR_INCOMPATIBLE",
+      "PARAMETER_COMPENSATION_ONLY"
+    ],
+    "success_status": "CROSS_GENERATOR_SET_VALUED_SEQUENTIAL_QUALIFIED",
+    "no_strict_contraction_threshold": true,
+    "extent_interpretation": "Counts, coordinate spans and diameters describe the same fixed finite candidate universe and therefore must be nonincreasing only under set inclusion; no continuous-domain width claim is made."
+  },
+  "row_status": {
+    "both_mechanisms_empty": "SEARCH_FAILURE",
+    "both_mechanisms_nonempty": "MECHANISM_AMBIGUITY",
+    "only_correct_mechanism_nonempty": "FINITE_MECHANISM_SEPARATED",
+    "only_incorrect_mechanism_nonempty": "MECHANISM_MISCLASSIFICATION"
+  },
+  "technical_failure_status": "TECHNICAL_INVALIDITY",
+  "physical_failure_status": "PHYSICAL_INVALIDITY",
+  "execution_budget": {
+    "maximum_ltm_run_count": 8208,
+    "maximum_ctm_run_count": 16,
+    "maximum_total_run_count": 8224,
+    "solver_steps_per_run": 3600,
+    "maximum_ltm_solver_steps": 29548800,
+    "maximum_ctm_solver_steps": 57600,
+    "maximum_total_solver_steps": 29606400,
+    "ltm_link_count": 5,
+    "maximum_ltm_link_steps": 147744000,
+    "ctm_cell_count": 100,
+    "maximum_ctm_cell_updates": 5760000,
+    "global_candidate_ltm_request_count": 8192,
+    "post_search_truth_ltm_request_count": 16,
+    "search_count": 128,
+    "maximum_local_neighbor_ltm_requests_without_deduplication": 0,
+    "boundary_neighbor_ltm_request_count": 0,
+    "global_exact_objective_evaluations": 524288,
+    "maximum_local_exact_objective_evaluations": 0,
+    "boundary_exact_objective_evaluations": 0,
+    "maximum_exact_search_objective_evaluations": 524288,
+    "post_search_truth_residual_evaluations": 64,
+    "maximum_assumes_no_cache_deduplication": true
+  },
+  "claim_boundary": {
+    "maximum_interpretation": "DEVELOPMENT_QUALIFICATION_OF_A_FIXED_FINITE_EXACT_LTM_MECHANISM_FAMILY_ASSIMILATOR_AGAINST_SIXTEEN_PROSPECTIVE_25M_CTM_REFERENCES_UNDER_TWO_INFORMATION_DESIGNS_AND_TWO_ISSUE_TIMES",
+    "success_only_authorizes": "A_SEPARATE_PROSPECTIVE_PROBABILISTIC_R_PLUS_ASSIMILATION_DESIGN",
+    "does_not_establish": [
+      "CONTINUOUS_PARAMETER_DOMAIN_EXHAUSTION",
+      "UNIQUE_PARAMETER_RECOVERY",
+      "NOISY_FIELD_MEASUREMENT_PERFORMANCE",
+      "UNKNOWN_EVENT_LOCATION_OR_ONSET_PERFORMANCE",
+      "STRUCTURAL_MODEL_FORM_ROBUSTNESS_BEYOND_SHARED_FIRST_ORDER_LWR",
+      "HYBRID_MODEL_PERFORMANCE",
+      "GP3_OR_GP3P",
+      "REAL_CITY_PERFORMANCE",
+      "PUBLICATION_READINESS"
+    ]
+  }
+}

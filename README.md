@@ -198,6 +198,13 @@ holdout profiles 一次性验证。详见
 不支持连续域排除、参数唯一性、噪声或真实城市稳健性，也不构成 PINN 证据。详见
 [机制族可行性与参数集合结果](docs/audits/t1_downstream_mechanism_family_feasibility_extent_result_2026-09-20.md)。
 
+下一项结果前研究把同一固定有限集合估计器置于 16 条全新的 25 m Godunov-CTM 参考上，
+比较 1500/3600 s 与 sparse/full 两种信息设计。八个 Latin-hypercube 剖面的恢复时刻和持续
+时间已与 1 s CTM 网格严格对齐；两个机制各自只使用同一组 4,096 个 truth-blind Halton
+候选，不做观测自适应局部搜索。完整运行必须闭合 16 条参考、64 个评估行、16 个事后同坐标
+诊断和 128 条有限集合包含关系，并同时记录所有并存科学失败原因。设计尚未产生交通演化结果。
+详见[T1 CTM--LTM 集合值序贯资格设计](docs/audits/t1_ctm25_ltm_set_valued_sequential_qualification_design_2026-09-20.md)。
+
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
 误差高 13.27%、全局质量残差高 34.54%，训练时间高 60.32%，没有形成一致优势。
