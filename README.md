@@ -254,15 +254,18 @@ GP1、继续训练和论文主张仍未授权。详见
 八种子诊断发现两次硬截断零场和全零分量梯度；同初始化 sigmoid 输出避免 8/8 零场，
 却在 8/8 最佳状态均未检出激波，且在六个非塌缩配对中相对 L1 全部更高。sigmoid
 只保留为未来独立设计中的有界强形式诊断比较器，不构成方法优越性、等计算量或 GP1
-证据。固定事故界面另以 15 个非退化 Riemann 初态和三个网格检验唯一外向熵 trace、
-守恒、界面通量与收敛；服务器运行尚未开始。固定/时变瓶颈和事故界面不能把同质 Kružkov
-损失直接外推。详见
+证据。固定事故界面的 15 个非退化 Riemann 初态在三网格上完成 45 次服务器
+运行；唯一外向熵 trace、守恒、界面通量、稳态和激波位置检查通过，但非稳态的
+36 个加密行仅 12 个达到事前固定的观测阶。因此资格结果为阴性，时变界面和
+discontinuous-flux PINN 均不启动。固定/时变瓶颈和事故界面不能把同质 Kružkov 损失
+直接外推。详见
 [三角 LWR 的 WE-PINN 来源适配设计](docs/audits/pinn_lwr_wepinn_source_adapter_design_2026-09-20.md)与
 [来源一致性预检结果](docs/audits/pinn_lwr_wepinn_source_parity_preflight_result_2026-09-20.md)、
 [Stage-A 开发结果](docs/audits/pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md)、
 [A02 零场塌缩诊断设计](docs/audits/pinn_lwr_wepinn_a02_d0_d1_development_design_2026-09-20.md)、
 [A02 诊断结果](docs/audits/pinn_lwr_wepinn_a02_d0_d1_development_result_2026-09-20.md)与
-[固定事故界面资格设计](docs/audits/pinn_lwr_discontinuous_flux_germ_qualification_design_2026-09-20.md)。
+[固定事故界面资格设计](docs/audits/pinn_lwr_discontinuous_flux_germ_qualification_design_2026-09-20.md)与
+[固定事故界面资格结果](docs/audits/pinn_lwr_discontinuous_flux_germ_qualification_result_2026-09-20.md)。
 
 SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` 紧急制动，因此没有启动
 服务标定或无事件条件。随后一次只读即时背景探针显示，目标车的 leader 已在下游自由行驶，

@@ -9,6 +9,11 @@
 - Added a prospective fixed-incident discontinuous-flux entropy-germ
   qualification with 15 non-degenerate Riemann states, three fixed grids and a
   server-only budget of 45 runs, 2,205 steps and 264,600 cell updates.
+- Completed all 45 interface runs in a supported Python 3.11 environment with
+  exact budget closure and all non-refinement checks passing, but retained a
+  negative qualification because only 12/36 dynamic state-time rows met the
+  fixed integrated-L1 order. A Python 3.10 HPC run was retained as
+  out-of-contract evidence; all non-environment summary fields matched exactly.
 - Stopped the trilinear off-grid challenge in Stage A after 38/64 assessment
   rows failed exact-LTM checks; no CTM references were run, and the fixed
   response tensor is no longer allowed to decide compatibility or ranking.
