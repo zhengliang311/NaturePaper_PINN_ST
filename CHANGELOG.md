@@ -17,6 +17,10 @@
 - Made the fixed-interface runner reject Python outside the project's declared
   3.11--3.13 range before reading its config, creating output or calling the
   traffic solver.
+- Added a separate prospective contact-phase oracle for two homogeneous
+  triangular-LWR contacts on five nested grids. The fixed design compares the
+  Godunov solution with both exact continuum cell averages and an independent
+  binomial linear-upwind solution; no traffic evolution has yet been run.
 - Stopped the trilinear off-grid challenge in Stage A after 38/64 assessment
   rows failed exact-LTM checks; no CTM references were run, and the fixed
   response tensor is no longer allowed to decide compatibility or ranking.
