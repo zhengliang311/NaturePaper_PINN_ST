@@ -1,0 +1,190 @@
+{
+  "schema_version": "PINN-LWR-STRONG-FORM-COMPARATOR-QUALIFICATION-v0.1",
+  "experiment_id": "PINN-LWR-STRONG-FORM-COMPARATOR-QUALIFICATION-v0.1",
+  "status": "PROSPECTIVE_NOT_EXECUTED",
+  "scope": "CONSUMED_A01_A06_PROJECT_NATIVE_STRONG_FORM_COMPARATOR_QUALIFICATION_ONLY",
+  "runner_revision": "PINN-LWR-STRONG-FORM-COMPARATOR-QUALIFICATION-RUNNER-v0.1",
+  "source_adapter_schema": "PINN-LWR-WEPINN-SOURCE-ADAPTER-v0.1",
+  "project_native_profile_source": {
+    "path": "configs/physics/pinn_moving_shock_vertical_slice_v0.2.json",
+    "schema_version": "PINN-MOVING-SHOCK-VERTICAL-SLICE-v0.1",
+    "experiment_id": "PINN-MOVING-SHOCK-COVERAGE-REVISION-v0.2"
+  },
+  "cohort": {
+    "scenario_ids": [
+      "LWR-SF-A01",
+      "LWR-SF-A02",
+      "LWR-SF-A03",
+      "LWR-SF-A04",
+      "LWR-SF-A05",
+      "LWR-SF-A06"
+    ],
+    "already_consumed_development_scenarios": true,
+    "future_confirmation_eligible": false,
+    "algorithmic_seed_offsets": [0, 10000, 20000, 30000],
+    "seeds_are_algorithmic_stability_not_scientific_replicates": true
+  },
+  "method_order": [
+    "PROJECT_NATIVE_SIGMOID_INVISCID",
+    "PROJECT_NATIVE_SIGMOID_LEARNABLE_GLOBAL_AV"
+  ],
+  "shared_model": {
+    "input_coordinates": ["x", "t"],
+    "coordinate_normalization": "AFFINE_TO_MINUS_ONE_PLUS_ONE",
+    "hidden_layers": 4,
+    "hidden_width": 64,
+    "activation": "TANH",
+    "output_transform": "JAM_DENSITY_TIMES_SIGMOID",
+    "initialization": "XAVIER_UNIFORM_ZERO_BIAS",
+    "dtype": "FLOAT64"
+  },
+  "shared_training": {
+    "optimizer": "ADAM",
+    "learning_rate": 0.001,
+    "optimizer_steps": 4096,
+    "early_stopping": false,
+    "initial_condition_cells": 128,
+    "initial_condition_quadrature_order": 4,
+    "boundary_time_points_per_side": 128,
+    "interior_points": 4096,
+    "fixed_training_points_for_all_steps": true,
+    "reset_same_seed_before_each_method": true,
+    "loss_weights": {
+      "initial_condition": 10.0,
+      "boundary_trace": 10.0,
+      "physics": 1.0
+    },
+    "strong_residual_normalization": "RHO_J_OVER_FINAL_TIME_PLUS_CAPACITY_OVER_ROAD_LENGTH"
+  },
+  "validation": {
+    "fixed_independent_points": true,
+    "validation_every_steps": 256,
+    "include_step_zero": true,
+    "include_terminal_step": true,
+    "initial_condition_cells": 128,
+    "initial_condition_quadrature_order": 4,
+    "initial_cell_partition": "INDEPENDENT_JITTERED_STRATIFIED_PARTITION",
+    "boundary_time_points_per_side": 128,
+    "boundary_times": "INDEPENDENT_FIXED_UNIFORM_RANDOM",
+    "interior_points": 4096,
+    "best_state_tie_rule": "FIRST_STRICT_MINIMUM",
+    "terminal_evaluation_before_best_state_restore": true,
+    "best_state_restore_includes_exact_model_and_global_viscosity_state": true
+  },
+  "methods": {
+    "PROJECT_NATIVE_SIGMOID_INVISCID": {
+      "residual": "rho_t + d_x f(rho)",
+      "artificial_viscosity": false
+    },
+    "PROJECT_NATIVE_SIGMOID_LEARNABLE_GLOBAL_AV": {
+      "residual": "rho_t + d_x f(rho) - nu*rho_xx",
+      "nu_parameterization": "softplus(eta)",
+      "initial_nu": 0.0025,
+      "viscosity_penalty": "nu^2",
+      "viscosity_penalty_weight": 1.0,
+      "localized_viscosity": false
+    }
+  },
+  "theoretical_method_basis": {
+    "citation": "Coutinho et al., Physics-Informed Neural Networks with Adaptive Localized Artificial Viscosity, arXiv:2203.08802",
+    "url": "https://arxiv.org/abs/2203.08802",
+    "used_component": "LEARNABLE_GLOBAL_ARTIFICIAL_VISCOSITY_MOTIVATION",
+    "reproduction_claimed": false,
+    "localized_viscosity_implemented": false
+  },
+  "evaluation": {
+    "state_order": ["TERMINAL_OPTIMIZER_STATE", "BEST_VALIDATION_STATE"],
+    "snapshot_times": [0.0, 0.12, 0.24],
+    "positive_time_error_is_primary": true,
+    "t0_error_reported_separately": true,
+    "spatial_cells": 400,
+    "cell_average_quadrature_order": 4,
+    "relative_error_denominator_floor": 1e-14,
+    "shock_minimum_resolved_jump_fraction": 0.5,
+    "shock_non_detection_rule": "NULL_POSITION_NULL_ERROR_AND_DETECTION_FALSE_WITHOUT_IMPUTATION",
+    "zero_field_collapse_definition": "ANY_SNAPSHOT_MAXIMUM_DENSITY_LE_1E-7",
+    "density_domain_tolerance": 1e-12
+  },
+  "finite_volume_reference": {
+    "method": "PROJECT_NATIVE_GODUNOV_CTM",
+    "space_cells": 800,
+    "cfl": 0.9,
+    "maximum_relative_l1_error": 0.015,
+    "run_policy": "ONE_FRESH_RUN_PER_POSITIVE_TIME_AND_SCENARIO",
+    "required_log_events": [
+      "FINITE_VOLUME_CALL_STARTED",
+      "FINITE_VOLUME_CALL_COMPLETED_OR_FAILED",
+      "FINITE_VOLUME_REFERENCE_COMPLETED_OR_FAILED"
+    ]
+  },
+  "qualification": {
+    "all_training_runs_must_be_technical": true,
+    "all_evaluated_states_must_have_no_nonfinite_values": true,
+    "all_evaluated_states_must_remain_in_density_domain": true,
+    "all_evaluated_states_must_not_be_zero_fields": true,
+    "shock_scenario_ids": ["LWR-SF-A01", "LWR-SF-A02", "LWR-SF-A03", "LWR-SF-A04"],
+    "rarefaction_scenario_ids": ["LWR-SF-A05", "LWR-SF-A06"],
+    "minimum_full_two_time_shock_detection_seeds_per_method_scenario": 3,
+    "maximum_median_detected_shock_localization_error": 0.02,
+    "maximum_four_seed_median_best_positive_time_relative_l1_shock": 0.15,
+    "maximum_four_seed_median_best_positive_time_relative_l1_rarefaction": 0.10,
+    "maximum_four_seed_median_best_positive_time_relative_mass_error": 0.02,
+    "minimum_individual_threshold_passing_seeds_per_method_scenario": 3,
+    "global_av_selection": {
+      "must_be_eligible": true,
+      "must_have_strictly_lower_equal_scenario_aggregate_median_error_than_inviscid": true,
+      "minimum_absolute_equal_scenario_aggregate_median_improvement": 0.005,
+      "shock_seed_pair_win_definition": "GLOBAL_AV_BEST_POSITIVE_TIME_RELATIVE_L1_STRICTLY_LOWER_THAN_INVISCID",
+      "minimum_shock_seed_pair_wins": 12,
+      "shock_seed_pair_count": 16,
+      "maximum_each_rarefaction_scenario_median_degradation_fraction": 0.05
+    },
+    "selection_order": [
+      "SELECT_GLOBAL_AV_ONLY_IF_ALL_GLOBAL_AV_SELECTION_CONDITIONS_HOLD",
+      "OTHERWISE_SELECT_INVISCID_IF_ELIGIBLE",
+      "OTHERWISE_NEGATIVE_NO_ELIGIBLE_COMPARATOR"
+    ]
+  },
+  "budget": {
+    "scenario_count": 6,
+    "method_count": 2,
+    "algorithmic_seeds_per_scenario": 4,
+    "training_run_count": 48,
+    "optimizer_steps": 196608,
+    "backward_passes": 196608,
+    "training_network_point_evaluations": 956301312,
+    "validation_calls": 816,
+    "validation_network_point_evaluations": 3969024,
+    "state_evaluation_count": 96,
+    "state_metric_network_point_evaluations": 460800,
+    "all_neural_network_point_evaluations": 960731136,
+    "finite_volume_solver_calls": 12,
+    "finite_volume_time_step_ceiling": 1926,
+    "finite_volume_cell_update_ceiling": 1540800,
+    "lbfgs_steps": 0
+  },
+  "runtime": {
+    "server_only": true,
+    "platform": "Linux",
+    "python": ">=3.11,<3.14",
+    "numpy": ">=2,<3",
+    "torch": ">=2.6,<3",
+    "cuda_required": true,
+    "required_prelaunch_environment": {"CUBLAS_WORKSPACE_CONFIG": ":4096:8"}
+  },
+  "outputs": {
+    "allowed_files": ["run.log", "run-summary.json"],
+    "save_checkpoints": false,
+    "save_field_trajectories": false,
+    "save_training_history": false
+  },
+  "claim_boundary": {
+    "highest_permitted_positive_status": "PROJECT_NATIVE_STRONG_FORM_COMPARATOR_QUALIFIED",
+    "gp1_decision_authorized": false,
+    "holdout_claim_authorized": false,
+    "we_pinn_claim_authorized": false,
+    "discontinuous_flux_claim_authorized": false,
+    "city_scale_claim_authorized": false,
+    "publication_claim_authorized": false
+  }
+}

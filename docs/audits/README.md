@@ -81,6 +81,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md`：六个齐次三角 LWR 开发情景的单次 GPU2 结果；WE-PINN 的解析解相对 L1 在 6/6 情景低于当前标准 PINN 配置，但使用 27.8985 倍网络点评估，Godunov 的解析解相对 L1 在 6/6 情景又低于 WE-PINN，故只保留开发性实现证据。
 - `pinn_lwr_wepinn_a02_d0_d1_development_design_2026-09-20.md`：在已消耗的 A02 开发情景上，以八个配对算法种子比较原硬截断与匹配的可微有界强形式 PINN，并区分终端状态、完整最佳状态、分量梯度和激活分布；不作为独立留出或方法优越性证据。
 - `pinn_lwr_wepinn_a02_d0_d1_development_result_2026-09-20.md`：八种子中硬截断两次陷入零场与全零分量梯度；sigmoid 映射避免 8/8 零场却未在任一最佳状态检出激波，只可作为未来独立设计的诊断比较器。
+- `pinn_lwr_strong_form_comparator_qualification_design_2026-09-20.md`：在已消耗的 A01--A06 开发场景上，以四个配对算法种子比较项目内 sigmoid 强形式 PINN 及其可学习全局人工黏性扩展；固定逐方法技术资格、正时刻误差、激波检出、质量误差、实际改善和数值参考一致性条件，不作为最强当前 PINN、独立留出或 GP1 证据。
 - `pinn_lwr_discontinuous_flux_germ_qualification_design_2026-09-20.md`：用 15 个非退化固定事故界面 Riemann 初态和三个网格检验唯一外向熵 trace pair、守恒、界面通量与收敛；45 条服务器轨迹尚未执行。
 - `pinn_lwr_discontinuous_flux_germ_qualification_result_2026-09-20.md`：45/45 条轨迹技术完成且唯一 trace、守恒、值域、界面通量、稳态和激波位置检查通过，但 36 个动态加密行仅 12 个通过，故总体资格为阴性且不启动时变界面或 PINN。
 - `pinn_lwr_contact_phase_oracle_design_2026-09-20.md`：以两个同质三角 LWR 线性接触波、五级嵌套网格和完整相位周期比较 Godunov、二项闭式离散解与连续单元平均；仅诊断有限网格相位和一阶表示机制。

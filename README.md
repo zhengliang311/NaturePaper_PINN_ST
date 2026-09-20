@@ -273,6 +273,14 @@ discontinuous-flux PINN 均不启动。固定/时变瓶颈和事故界面不能�
 [接触波相位诊断设计](docs/audits/pinn_lwr_contact_phase_oracle_design_2026-09-20.md)与
 [接触波相位诊断结果](docs/audits/pinn_lwr_contact_phase_oracle_result_2026-09-20.md)。
 
+下一步只在已消耗的 A01--A06 开发场景上选择项目内强形式比较器：比较既有
+4×64 sigmoid 强形式 PINN 与仅增加一个可学习全局人工黏性系数的匹配方法，
+每个场景采用四个配对算法种子。48 次训练、正时刻误差、逐种子稳定性、激波检出、
+质量误差和 800-cell Godunov--解析解一致性条件均在运行前固定。该实验不称为
+最强当前 PINN 资格，也不使用未来留出场景；无论结果为何，都不直接授权 GP1、
+城市尺度 Pure-PINN 或论文性能结论。详见
+[项目内强形式比较器选择设计](docs/audits/pinn_lwr_strong_form_comparator_qualification_design_2026-09-20.md)。
+
 SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` 紧急制动，因此没有启动
 服务标定或无事件条件。随后一次只读即时背景探针显示，目标车的 leader 已在下游自由行驶，
 而目标车与其实际净距约 0.93 m、zipper 连接同时关闭；结果前规则仍把该混合背景记为未解决。

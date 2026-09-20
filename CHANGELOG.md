@@ -26,6 +26,13 @@
   two finest-four slopes were 0.445386 and 0.442850, below the fixed 0.45 lower
   bound. The first attempt's adjacent-grid `zip(strict=True)` error was fixed
   without changing any scientific setting or criterion.
+- Added a prospective two-arm project-native strong-form comparator selection
+  on the consumed A01--A06 development scenarios. The matched sigmoid methods
+  isolate one learnable global artificial-viscosity coefficient across four
+  paired algorithmic seeds per scenario; the fixed design includes 48 neural
+  runs, method-specific technical eligibility, positive-time collapse checks,
+  per-seed stability, a practical aggregate-improvement requirement, and a
+  pre-training Godunov--analytical consistency stop.
 - Stopped the trilinear off-grid challenge in Stage A after 38/64 assessment
   rows failed exact-LTM checks; no CTM references were run, and the fixed
   response tensor is no longer allowed to decide compatibility or ranking.
