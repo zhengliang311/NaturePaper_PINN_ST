@@ -1,0 +1,171 @@
+{
+  "schema_version": "M-CORE-EVENT-PROPAGATION-SUMO-INTERNAL-LINKS-SERVICE-CALIBRATION-v0.1",
+  "design_id": "M_CORE_EVENT_PROPAGATION_INTERNAL_LINKS_SERVICE_CALIBRATION_V01",
+  "status": "DEVELOPMENT_ONLY_PRE_RESULT_SERVER_ONLY",
+  "purpose": "Freshly measure saturated PRIMARY stop-line service after restoring SUMO default internal links, then select strict observed brackets for 0.625 and 1.25 vehicles per cycle.",
+  "prerequisite": {
+    "evidence_path": "artifacts/remote_evidence/sumo_internal_links_68e5f75_gpu2_r1/run-summary.json",
+    "required_status": "INTERNAL_LINKS_WITNESS_TECHNICALLY_ADMISSIBLE",
+    "fresh_service_calibration_design_authorized": true,
+    "prior_21_point_observations_reusable": false
+  },
+  "execution_policy": {
+    "execution_location": "GPU2_SUMO_1_25_SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "RUN_M_CORE_INTERNAL_LINKS_SERVICE_CALIBRATION_ON_DECLARED_LINUX_SERVER",
+    "required_sumo_home": "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo",
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json",
+      "traffic-errors.log"
+    ],
+    "local_traffic_execution_forbidden": true,
+    "warning_suppression_forbidden": true,
+    "machine_role": "NUMERICAL_EXECUTION_ENVIRONMENT_NOT_STATISTICAL_REPLICATE"
+  },
+  "calibration_estimand": {
+    "movement": "PRIMARY_ONLY",
+    "network": "UNCHANGED_ISOLATED_ALL_PRIMARY_SATURATION_NETWORK",
+    "reason_for_isolation": "The estimand is signal-controlled PRIMARY saturation service at junction C. Recirculation, junction A and planned feedback share belong to later continuous-route conditions and would confound this movement-capacity measurement.",
+    "passage_measure": "APPROACH_TO_PRIMARY_INTERNAL_LANE",
+    "representation_note": "With internal links enabled, entry from APPROACH_0 onto the PRIMARY via lane is the stop-line service event. Entry onto PRIMARY_EXIT_0 is retained as completion evidence rather than used as a delayed boundary-window estimator.",
+    "passage_identity": "VEHICLE_ID_PLUS_WITHIN_VEHICLE_PASSAGE_ORDINAL",
+    "distinct_vehicle_count_is_not_the_service_measure": true,
+    "single_pass_route_contract": "Each of the 6400 planned vehicles follows APPROACH PRIMARY_EXIT exactly once; ordinal accounting prevents accidental collapse if a vehicle identity is ever observed twice.",
+    "planned_feedback_share_application": "Not applied inside the saturation stream; phi enters only the later target lookup."
+  },
+  "internal_links_contract": {
+    "netconvert_setting": "OMIT_NO_INTERNAL_LINKS_OPTION_USE_DEFAULT_FALSE",
+    "scope": "ALL_JUNCTIONS_IN_THE_CALIBRATION_NETWORK",
+    "compiled_checks": [
+      "junction_C_has_internal_lanes",
+      "RETURN_and_PRIMARY_connections_name_C_internal_via_lanes",
+      "via_lanes_belong_to_internal_edges_and_C_intLanes",
+      "controlled_link_indices_are_RETURN_0_PRIMARY_1"
+    ],
+    "runtime_checks": [
+      "compiled_internal_lanes_exist",
+      "runtime_lane_to_internal_edge_mapping_matches",
+      "both_APPROACH_links_name_the_compiled_via_lanes",
+      "PRIMARY_via_lane_length_exceeds_one_step_free_flow_distance",
+      "RETURN_PRIMARY_controlled_link_order_is_exact",
+      "GG_Gy_Gr_static_states_are_available"
+    ],
+    "required_dynamic_use": "Every measured PRIMARY service event must be an observed APPROACH_0 to PRIMARY internal-lane transition and must complete onto PRIMARY_EXIT_0 during the same run."
+  },
+  "unchanged_vehicle_demand_and_signal": {
+    "source_vehicle_count": 6400,
+    "source_headway_seconds": 0.2,
+    "source_departure_end_seconds_exclusive": 1280.0,
+    "approach_lanes": 1,
+    "approach_length_m": 400.0,
+    "outgoing_length_m": 100.0,
+    "free_flow_speed_mps": 5.0,
+    "vehicle_length_m": 5.0,
+    "minimum_gap_m": 7.0,
+    "tau_seconds": 0.6,
+    "sigma": 0.0,
+    "acceleration_mps2": 2.0,
+    "deceleration_mps2": 4.5,
+    "emergency_deceleration_mps2": 9.0,
+    "cycle_seconds": 10.0,
+    "simulation_step_seconds": 0.2,
+    "dynamic_yellow_seconds": 2.0,
+    "static_program_states": [
+      "GG",
+      "Gy",
+      "Gr"
+    ],
+    "return_movement_state": "CONTINUOUS_GREEN",
+    "primary_state_rule": "For g>0 during the observation window: GG on [0,g), Gy on [g,g+2), Gr thereafter in each 10 s cycle. Warmup and clearance tail use Gr.",
+    "random_seed": 20260913
+  },
+  "prospective_grid": {
+    "decision": "RETAIN_21_POINT_GRID",
+    "green_seconds": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0,
+      2.2,
+      2.4,
+      2.6,
+      2.8,
+      3.0,
+      3.2,
+      3.4,
+      3.6,
+      3.8,
+      4.0,
+      4.2
+    ],
+    "rationale": "The 0.2 s increment is the executable signal resolution. The contiguous 0.2 to 4.2 s band remains the smallest previously justified result-blind band intended to provide strict brackets for both targets under the unchanged 2.4 s nominal space headway; absence of a bracket stops the study rather than triggering a post-result extension.",
+    "zero_green_rule": "ANALYTIC_STRICT_ZERO_NO_SUMO_RUN",
+    "post_result_grid_extension_allowed": false,
+    "target_service_vehicles_per_cycle_by_phi": {
+      "0.0": 1.25,
+      "0.5": 0.625
+    },
+    "lower_selection": "Maximum observed service not above target; on a tied service plateau choose the largest green duration.",
+    "upper_selection": "Minimum observed service strictly above target; on a tied service plateau choose the smallest green duration."
+  },
+  "observation": {
+    "warmup_seconds": 100.0,
+    "observation_cycles": 120,
+    "observation_end_seconds": 1300.0,
+    "clearance_tail_seconds": 10.0,
+    "run_end_seconds": 1310.0,
+    "steps_per_run": 6550,
+    "required_saturated_cycle_starts_per_run": 120,
+    "saturated_cycle_definition": "APPROACH_0 occupied and at least one scheduled source vehicle due but not inserted at the cycle start.",
+    "clearance_tail_role": "PRIMARY remains red after the observation window; the tail cannot add a measured entry and only verifies completion of entries already admitted to the internal lane.",
+    "point_failure_action": "STOP_BEFORE_NEXT_POINT",
+    "bracket_failure_action": "STOP_WITHOUT_GRID_EXTENSION"
+  },
+  "technical_validity": {
+    "road_traffic_physical_warning_count": 0,
+    "error_line_count": 0,
+    "fatal_line_count": 0,
+    "collision_vehicle_count": 0,
+    "teleport_vehicle_count": 0,
+    "maximum_vehicle_ledger_residual": 0,
+    "signal_readback_mismatch_count": 0,
+    "return_internal_entry_count": 0,
+    "unpaired_primary_completion_count": 0,
+    "pending_observed_primary_passage_count_at_end": 0,
+    "primary_internal_entries_equal_completed_observed_primary_passages": true,
+    "service_staircase_monotone_in_green": true,
+    "executed_simulation_steps": 6550
+  },
+  "budget": {
+    "sumo_version_probe_invocation_count": 1,
+    "netconvert_version_probe_invocation_count": 1,
+    "network_compilation_invocation_count": 1,
+    "traffic_run_count": 21,
+    "maximum_sumo_steps": 137550,
+    "maximum_signal_commands": 137550,
+    "maximum_signal_readbacks": 137550,
+    "maximum_cycle_start_saturation_samples": 2520,
+    "maximum_planned_vehicle_passage_records": 134400,
+    "maximum_active_vehicle_state_observations_upper_bound": 880320000,
+    "statistical_replicate_count": 0,
+    "machine_replication_claimed": false
+  },
+  "claim_boundary": {
+    "maximum_supported_outcome": "A fresh deterministic saturated PRIMARY service staircase and strict observed brackets under the internal-links SUMO representation.",
+    "never_authorized_by_this_calibration": [
+      "event_propagation_effect",
+      "control_or_resilience_benefit",
+      "causal_root_cause_claim",
+      "real_city_generalization",
+      "PINN_performance",
+      "Nature_publication_readiness"
+    ]
+  }
+}
