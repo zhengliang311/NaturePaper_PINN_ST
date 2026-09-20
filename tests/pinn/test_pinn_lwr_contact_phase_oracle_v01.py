@@ -75,6 +75,11 @@ def test_budget_is_derived_from_grids_steps_and_observations() -> None:
     }
 
 
+def test_five_grid_monotonicity_compares_the_four_adjacent_pairs() -> None:
+    assert runner._strictly_decreases([5.0, 4.0, 3.0, 2.0, 1.0])
+    assert not runner._strictly_decreases([5.0, 4.0, 4.0, 2.0, 1.0])
+
+
 def test_budget_and_regression_thresholds_are_fixed(tmp_path: Path) -> None:
     document = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     document["execution_budget"]["total_solver_steps"] += 1

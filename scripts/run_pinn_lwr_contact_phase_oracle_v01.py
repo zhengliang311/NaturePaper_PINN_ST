@@ -243,6 +243,13 @@ def _regression_slope(cell_widths: list[float], errors: list[float]) -> float:
     return numerator / denominator
 
 
+def _strictly_decreases(values: list[float]) -> bool:
+    return all(
+        left > right
+        for left, right in zip(values[:-1], values[1:], strict=True)
+    )
+
+
 def _qualification_summary(contract: Any, runs: list[dict[str, Any]]) -> dict[str, Any]:
     import numpy as np
 
@@ -310,10 +317,9 @@ def _qualification_summary(contract: Any, runs: list[dict[str, Any]]) -> dict[st
             float(row["binomial_phase_mean_integrated_l1_vehicles"])
             for row in grid_rows
         ]
-        strictly_decreasing = all(
-            left > right for left, right in zip(godunov_means, godunov_means[1:], strict=True)
-        ) and all(
-            left > right for left, right in zip(binomial_means, binomial_means[1:], strict=True)
+        strictly_decreasing = (
+            _strictly_decreases(godunov_means)
+            and _strictly_decreases(binomial_means)
         )
         monotonic_checks.append(strictly_decreasing)
         finest_indices = [contract.cell_widths_m.index(value) for value in finest_four]
