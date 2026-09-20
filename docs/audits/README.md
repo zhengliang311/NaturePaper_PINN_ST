@@ -24,6 +24,9 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `m_core_event_propagation_sumo_baseline_service_margin_design_2026-09-20.md`：只用冻结容量台阶的逐周期最小上包络运行两个无事件条件，检验零服务余量是否导致微观基线失败；任何结果均不直接恢复 CTM 迁移。
 - `m_core_event_propagation_sumo_baseline_service_margin_result_2026-09-20.md`：两个无事件臂均恢复 K0，但持久化 stderr 复现分析窗急制动/红灯急停和实际使用连接漏绿，故微观物理有效性未解决且 CTM 迁移仍不授权。
 - `m_core_event_propagation_sumo_physical_recalibration_design_2026-09-20.md`：只修复已观测到的黄灯换相与等优先合流失效，随后用 21 个新饱和服务点和四个无事件包络臂重新检验微观基线；服务器运行尚未开始。
+- `m_core_event_propagation_sumo_physical_recalibration_result_2026-09-20.md`：修正网络的单次技术见证准确执行 1,000 步，但在 164.20 s 复现一条回流入口紧急制动警告，故 21 点服务标定和无事件条件均未启动。
+- `m_core_event_propagation_sumo_witness_context_probe_design_2026-09-20.md`：冻结失败见证的交通演化，只在 158--168 s 记录目标车、邻车、leader gap 与即时 zipper 连接状态，用于选择唯一下一技术调查。
+- `m_core_event_propagation_sumo_witness_context_probe_result_2026-09-20.md`：单次 1,000 步探针显示目标车的 leader 已在自由流下游路段，目标车实际净距约 0.93 m 且 zipper 连接关闭；结果保持未解决并只选择 internal-link 单因素前瞻见证。
 - `real_data_candidate_linkability_recheck_2026-09-13.md`：Melbourne、Amsterdam 与 Sydney 的事件—路网—信号—交通状态可联结性复核及单事件最小探针决定。
 - `ndw_current_event_linkability_probe_2026-09-20.md`：NDW 当前事件报告、测点配置与分钟速度—流量的单快照、单事件结果；固定事件 3 km 内有 69 个目标测点，但 0 个具有可解析的方向语义，故候选有向走廊联结未建立。
 - `ndw_legacy_direction_mapping_probe_2026-09-20.md`：旧版 NDW 官方测点表对三个固定 ID 的正式映射结果；3/3 唯一命中且坐标一致，并取得结构化方向与 VILD 位置码，但不回溯升级旧快照。
@@ -65,6 +68,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_moving_shock_phase_matched_fv_continuum_comparator_result_2026-09-20.md`：16 个场景的相位平均观测阶均为 `0.976902--1.000000`，有限体积连续比较器取得资格；GP1、继续训练和论文主张仍待独立证据综合。
 - `pinn_moving_shock_diagnostic_evidence_synthesis_design_2026-09-20.md`：零求解读取三份既有摘要，逐项约束原生有限体积异常、嵌套算术包络和三网格十六相位覆盖；成功也只授权后续前瞻性方法评价。
 - `pinn_moving_shock_diagnostic_evidence_synthesis_result_2026-09-20.md`：两轮独立反例审查修复 fail-open 后，固定实现与 MS01--MS16 范围内的表示特异诊断套件取得前瞻评价资格；旧 PINN 结论、GP1、训练与论文状态不变。
+- `pinn_lwr_wepinn_source_adapter_design_2026-09-20.md`：把官方 WE-PINN 固定源码适配到同质三角 LWR 的六场景开发设计；来源提交、网络/损失/优化配置、Godunov 参考及独立计算预算均在训练前固定，尚无训练结果。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。

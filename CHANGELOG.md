@@ -45,6 +45,14 @@
   prospective method evaluation through a zero-solver synthesis of 48 native
   finite-volume grids, 29 enclosed entropy candidates and 768 phase records;
   prior PINN conclusions, GP1, training and publication remain unchanged.
+- Stopped the corrected SUMO network after its one 1,000-step witness reproduced
+  an emergency-braking warning; a read-only 51-snapshot probe then localized the
+  event to a free-moving cross-junction leader and a closed zipper connection,
+  without authorizing a physical parameter change.
+- Fixed a source-faithful homogeneous triangular-LWR adapter contract against
+  WE-PINNs commit `f68c6f3`, including six non-overlapping analytic scenarios,
+  the paired strong-form comparator, and separately counted neural and Godunov
+  development budgets; no training has been run.
 
 ## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
 

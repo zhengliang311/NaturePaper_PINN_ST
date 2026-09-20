@@ -1,0 +1,152 @@
+{
+  "schema_version": "PINN-LWR-WEPINN-SOURCE-ADAPTER-v0.1",
+  "experiment_id": "PINN-LWR-WEPINN-SOURCE-ADAPTER-DEVELOPMENT-v0.1",
+  "status": "FIXED_BEFORE_FIRST_TRAINING",
+  "scope": "HOMOGENEOUS_TRIANGULAR_LWR_SOURCE_ADAPTER_DEVELOPMENT_ONLY",
+  "upstream": {
+    "repository": "https://github.com/oubarka-ismail/WE-PINNs",
+    "commit": "f68c6f3a13465cd29e0b045e61e178e01ae62ec8",
+    "license": "MIT",
+    "paper": "https://arxiv.org/abs/2603.24819",
+    "native_scalar_equations": ["BURGERS", "BUCKLEY_LEVERETT"],
+    "native_triangular_lwr_support": false
+  },
+  "problem": {
+    "equation": "rho_t + f(rho)_x = 0",
+    "flux": "min(v*rho, w*(rho_j-rho))",
+    "domain": {"x_min": 0.0, "x_max": 1.0, "t_min": 0.0, "t_max": 0.24},
+    "fundamental_diagram": {
+      "free_flow_speed": 1.0,
+      "congestion_wave_speed": 0.5,
+      "jam_density": 1.0
+    },
+    "boundary_condition": "ZERO_NORMAL_DERIVATIVE_WITH_WAVES_REMAINING_INTERIOR",
+    "stage_a_discontinuous_flux_interfaces_allowed": false
+  },
+  "methods": [
+    {
+      "method_id": "WE_PINN_LWR_SOURCE_ADAPTER",
+      "role": "SOURCE_FAITHFUL_WEAK_ENTROPY_DEVELOPMENT_CANDIDATE"
+    },
+    {
+      "method_id": "STANDARD_PINN_LWR_SOURCE_ADAPTER",
+      "role": "UPSTREAM_STYLE_STRONG_FORM_COMPARATOR"
+    },
+    {
+      "method_id": "GODUNOV_FV_REFERENCE",
+      "role": "MATURE_NUMERICAL_REFERENCE"
+    }
+  ],
+  "preserved_upstream_profile": {
+    "profile_name": "OFFICIAL_SCALAR_QUICK_COMMAND_WITHOUT_LBFGS",
+    "network": {
+      "hidden_layers": 5,
+      "hidden_width": 50,
+      "activation": "SCALED_TANH_0.8",
+      "experts": 1,
+      "we_hard_initial_condition": true
+    },
+    "control_volumes": {
+      "space_count": 50,
+      "time_count": 50,
+      "placement": "HALTON_STYLE_FIXED_QUASI_RANDOM",
+      "overlap_factor": 2.5,
+      "gauss_legendre_face_order": 12
+    },
+    "sampling_and_validation": {
+      "boundary_interval_count": 80,
+      "we_soft_initial_points": 1000,
+      "standard_initial_points_per_step": 100,
+      "standard_interior_points_per_step": 2500,
+      "standard_resamples_each_step": true,
+      "we_validation_grid": "STRUCTURED_50_BY_50",
+      "standard_validation_points_fixed_before_training": true
+    },
+    "finite_volume_reference": {
+      "space_cells": 800,
+      "cfl": 0.9
+    },
+    "entropy": {
+      "family": "KRUZKOV_ABSOLUTE_VALUE",
+      "k_count": 50,
+      "aggregation": "MEAN_OF_CELLWISE_MEAN_SQUARED_POSITIVE_DEFECTS"
+    },
+    "optimization": {
+      "optimizer": "ADAM",
+      "adam_steps": 2000,
+      "learning_rate": 0.005,
+      "cosine_eta_min": 0.0001,
+      "gradient_clip_norm": 1.0,
+      "lbfgs_enabled": false,
+      "early_stopping": true,
+      "early_stopping_patience": 8,
+      "validation_every_steps": 200,
+      "entropy_warmup_steps": 0,
+      "tensor_dtype": "FLOAT32",
+      "running_normalizer_momentum": 0.99,
+      "dual_update_frequency": 100,
+      "boundary_loss_multiplier": 100.0
+    }
+  },
+  "traffic_specific_adaptations": {
+    "replace_scalar_flux_only": true,
+    "density_output": "SIGMOID_EXPERT_THEN_CLAMP_TO_ZERO_ONE",
+    "entropy_flux": "sign(rho-k)*(f(rho)-f(k))",
+    "reference_solution": "ANALYTICAL_TRIANGULAR_LWR_RIEMANN_PLUS_GODUNOV_FV",
+    "unchanged_components": [
+      "NETWORK_DEPTH_WIDTH_AND_ACTIVATION",
+      "HARD_INITIAL_CONDITION_BLEND",
+      "CONTROL_VOLUME_PLACEMENT",
+      "FACE_QUADRATURE",
+      "AREA_NORMALIZED_WEAK_BALANCE",
+      "KRUZKOV_ENTROPY_AGGREGATION",
+      "RUNNING_NORMALIZER",
+      "DUAL_AUGMENTED_LAGRANGIAN",
+      "ADAM_COSINE_SCHEDULE_AND_GRADIENT_CLIP"
+    ]
+  },
+  "development_scenarios": [
+    {"scenario_id": "LWR-SF-A01", "family": "MOVING_SHOCK", "left_density": 0.08, "right_density": 0.64, "discontinuity": 0.35, "seed": 26200101},
+    {"scenario_id": "LWR-SF-A02", "family": "MOVING_SHOCK", "left_density": 0.22, "right_density": 0.78, "discontinuity": 0.61, "seed": 26200102},
+    {"scenario_id": "LWR-SF-A03", "family": "STATIONARY_SHOCK", "left_density": 0.10, "right_density": 0.80, "discontinuity": 0.41, "seed": 26200103},
+    {"scenario_id": "LWR-SF-A04", "family": "STATIONARY_SHOCK", "left_density": 0.24, "right_density": 0.52, "discontinuity": 0.67, "seed": 26200104},
+    {"scenario_id": "LWR-SF-A05", "family": "RAREFACTION", "left_density": 0.72, "right_density": 0.12, "discontinuity": 0.38, "seed": 26200105},
+    {"scenario_id": "LWR-SF-A06", "family": "RAREFACTION", "left_density": 0.60, "right_density": 0.20, "discontinuity": 0.58, "seed": 26200106}
+  ],
+  "cohort_policy": {
+    "scenario_count": 6,
+    "scenarios_per_family": 2,
+    "excluded_prior_scenario_ids": [
+      "MS01", "MS02", "MS03", "MS04", "MS05", "MS06", "MS07", "MS08",
+      "MS09", "MS10", "MS11", "MS12", "MS13", "MS14", "MS15", "MS16"
+    ],
+    "development_results_cannot_populate_future_gp1_confirmation": true
+  },
+  "execution": {
+    "server_only": true,
+    "paired_candidate_and_comparator_same_device": true,
+    "preflight_optimizer_steps_per_neural_method": 1,
+    "development_optimizer_steps_per_neural_method": 2000,
+    "run_order": [
+      "SOURCE_PARITY_PREFLIGHT",
+      "LWR-SF-A01", "LWR-SF-A02", "LWR-SF-A03",
+      "LWR-SF-A04", "LWR-SF-A05", "LWR-SF-A06"
+    ],
+    "stop_before_development_if_source_parity_fails": true,
+    "allowed_output_files": ["run-summary.json", "run.log"],
+    "save_checkpoints": false,
+    "save_field_trajectories": false
+  },
+  "next_stage_blockers": {
+    "fixed_bottleneck_requires_discontinuous_flux_interface_contract": true,
+    "time_varying_bottleneck_requires_discontinuous_flux_interface_contract": true,
+    "incident_interface_requires_entropy_germ_contract": true,
+    "gp1_200_scenario_pilot_authorized": false
+  },
+  "claim_boundary": {
+    "highest_permitted_result_status": "SOURCE_ADAPTER_DEVELOPMENT_COMPLETED",
+    "gp1_decision_authorized": false,
+    "city_scale_pinn_authorized": false,
+    "publication_claim_authorized": false
+  }
+}
