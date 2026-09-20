@@ -71,6 +71,12 @@
   evaluations respectively and no validation, finite-volume or L-BFGS work.
   The earlier direct SSH execution session ended before output creation or any update;
   the single detached completion supports prospective six-scenario design only.
+- Completed the six-scenario homogeneous triangular-LWR Stage-A development run
+  at project commit `4932f8d`: all 12 neural trainings and exact budgets closed,
+  but WE-PINN used 27.8985 times the standard PINN's network-point evaluations
+  and 2.4670 times its wall time. The standard A02 run collapsed to zero while
+  the Godunov reference had lower relative L1 error in all six scenarios, so the
+  result remains development-only pending compute-matched, multi-seed holdouts.
 
 ## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
 

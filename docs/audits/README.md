@@ -76,6 +76,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_lwr_wepinn_source_adapter_design_2026-09-20.md`：把官方 WE-PINN 固定源码适配到同质三角 LWR 的六场景开发设计；来源提交、网络/损失/优化配置、Godunov 参考及独立计算预算均在训练前固定，尚无训练结果。
 - `pinn_lwr_wepinn_source_parity_preflight_design_2026-09-20.md`：在任何六场景开发训练前，以 A01 和每种方法一次更新核验固定官方源码、模块来源、三角 LWR 适配及精确网络点评估预算。
 - `pinn_lwr_wepinn_source_parity_preflight_result_2026-09-20.md`：GPU2 有界预检通过；两种方法共两次更新、126,440 个网络点评估，未运行验证、有限体积或 L-BFGS，仅支持继续设计前瞻六场景开发运行。
+- `pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md`：六个齐次三角 LWR 开发情景的单次 GPU2 结果；WE-PINN 在当前标准 PINN 配置下误差较低，但使用 27.8985 倍网络点评估，Godunov 在 6/6 情景误差更低，故只保留开发性实现证据。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。
