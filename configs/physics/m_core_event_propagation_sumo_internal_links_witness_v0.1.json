@@ -1,0 +1,148 @@
+{
+  "schema_version": "M-CORE-EVENT-PROPAGATION-SUMO-INTERNAL-LINKS-WITNESS-v0.1",
+  "design_id": "M_CORE_EVENT_PROPAGATION_INTERNAL_LINKS_WITNESS_V01",
+  "status": "PROSPECTIVE_SINGLE_FACTOR_SERVER_ONLY",
+  "purpose": "Test whether explicit within-junction vehicle motion removes the previously observed emergency braking without changing traffic demand, vehicle behaviour, junction-A zipper priority, signal timing, or any acceptance threshold.",
+  "prior_evidence_rationale": {
+    "source_run": "sumo_witness_context_0df0700_gpu2_r2",
+    "event_time_seconds": 164.2,
+    "target_vehicle_id": "source_0006",
+    "target_lane_id": "RETURN_IN_0",
+    "target_distance_before_A_m": 0.8301048400688771,
+    "target_speed_mps": 3.015174733448128,
+    "target_acceleration_mps2": -4.499999999999997,
+    "cross_A_leader_vehicle_id": "source_0010",
+    "cross_A_leader_lane_id": "UPSTREAM_0",
+    "cross_A_leader_speed_mps": 5.0,
+    "cross_A_leader_forward_gap_m": 68.0,
+    "target_to_cross_A_leader_traci_gap_m": -6.069895159931129,
+    "frozen_minimum_gap_m": 7.0,
+    "target_to_cross_A_leader_physical_net_distance_m": 0.930104840068871,
+    "interpretation": "The UPSTREAM leader was moving at free-flow speed with 68 m forward gap, so it did not support a downstream queue. The target-to-leader physical net distance implied by TraCI gap plus the frozen 7 m minimum gap was only about 0.93 m, consistent with insufficient merge spacing after simplified instantaneous junction traversal."
+  },
+  "official_model_basis": {
+    "documentation": "https://eclipse.dev/sumo/docs/Simulation/Intersections.html#internal-links",
+    "documented_no_internal_links_effect": "After passing a stop line, vehicles appear instantly on the other side of the intersection instead of driving on within-junction lanes.",
+    "documented_default": "netconvert --no-internal-links is false by default, so internal junction lanes are generated."
+  },
+  "execution_policy": {
+    "execution_location": "GPU2_SUMO_1_25_SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "RUN_M_CORE_INTERNAL_LINKS_WITNESS_ON_DECLARED_LINUX_SERVER",
+    "required_sumo_home": "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo",
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json",
+      "traffic-errors.log"
+    ],
+    "local_traffic_execution_forbidden": true,
+    "warning_suppression_forbidden": true,
+    "existing_output_reuse_forbidden": true
+  },
+  "single_physical_factor": {
+    "factor": "EXPLICIT_JUNCTION_INTERNAL_LINKS",
+    "scope_note": "This netconvert factor restores internal lanes at every junction in the frozen network, not only at A; therefore an outcome cannot be attributed to A alone.",
+    "prior_netconvert_setting": "--no-internal-links true",
+    "prospective_netconvert_setting": "OMIT_OPTION_USE_DEFAULT_FALSE",
+    "required_A_internal_lane_condition": "At least one internal lane at A exists, both SOURCE and RETURN_IN external connections name an A-internal via lane, and vehicles from both inputs are observed on A-internal lanes.",
+    "all_other_physical_parameters_frozen": true
+  },
+  "unchanged_witness_contract": {
+    "planned_feedback_share": 0.5,
+    "primary_green_seconds": 1.0,
+    "dynamic_yellow_seconds": 2.0,
+    "red_seconds": 7.0,
+    "run_end_seconds": 200.0,
+    "maximum_sumo_steps": 1000,
+    "time_step_seconds": 0.2,
+    "static_program_states": [
+      "GG",
+      "Gy",
+      "Gr"
+    ],
+    "expected_commanded_state_step_counts": {
+      "GG": 100,
+      "Gy": 200,
+      "Gr": 700
+    },
+    "junction_A_type": "zipper",
+    "incoming_connection_visibility_m": {
+      "SOURCE_to_UPSTREAM": 50.0,
+      "RETURN_IN_to_UPSTREAM": 50.0
+    },
+    "source_vehicle_count": 75,
+    "planned_return_traversal_count": 75,
+    "free_flow_speed_mps": 5.0,
+    "vehicle_length_m": 5.0,
+    "minimum_gap_m": 7.0,
+    "tau_seconds": 0.6,
+    "sigma": 0.0,
+    "plain_node_edge_connection_geometry_unchanged": true,
+    "vehicle_parameters_roster_demand_signal_and_thresholds_unchanged": true
+  },
+  "diagnostic_window": {
+    "start_seconds_inclusive": 158.0,
+    "end_seconds_inclusive": 168.0,
+    "post_step_sample_count": 51,
+    "target_vehicle_id": "source_0006",
+    "near_A_distance_m": 50.0,
+    "leader_lookahead_m": 100.0,
+    "relevance_rule": "Retain source_0006 while active, vehicles on A-internal lanes, vehicles within the final 50 m of SOURCE or RETURN_IN, and vehicles within the first 50 m of UPSTREAM.",
+    "compact_fields": [
+      "vehicle_id",
+      "road_id",
+      "lane_id",
+      "lane_position_m",
+      "lane_length_m",
+      "signed_distance_to_A_m",
+      "on_A_internal_lane",
+      "A_internal_entry_source",
+      "speed_mps",
+      "acceleration_mps2",
+      "leader",
+      "next_A_link",
+      "junction_foes"
+    ]
+  },
+  "success_criteria": {
+    "A_internal_lanes_exist_and_are_used_by_both_inputs": true,
+    "road_traffic_physical_warning_count": 0,
+    "error_line_count": 0,
+    "fatal_line_count": 0,
+    "collision_vehicle_count": 0,
+    "teleport_vehicle_count": 0,
+    "maximum_vehicle_ledger_residual": 0,
+    "signal_readback_mismatch_count": 0,
+    "commanded_signal_state_step_counts": {
+      "GG": 100,
+      "Gy": 200,
+      "Gr": 700
+    },
+    "executed_simulation_steps": 1000,
+    "diagnostic_sample_count": 51,
+    "diagnostic_sample_times": "Exactly 158.0 through 168.0 s inclusive at 0.2 s spacing."
+  },
+  "decision": {
+    "success": "AUTHORIZE_DESIGN_OF_A_FRESH_POST_INTERNAL_LINKS_SERVICE_CALIBRATION_ONLY",
+    "success_does_not_execute_21_point_calibration": true,
+    "failure": "STOP_WITHOUT_PARAMETER_CHANGE_OR_RETRY"
+  },
+  "budget": {
+    "maximum_run_count": 1,
+    "maximum_sumo_steps": 1000,
+    "statistical_replicate_count": 0,
+    "parameter_sweep_count": 0
+  },
+  "claim_boundary": {
+    "maximum_supported_outcome": "Technical admissibility of the frozen witness after restoring explicit within-junction motion across the network, sufficient only to design a new service calibration.",
+    "never_authorized_by_this_witness": [
+      "reuse_of_prior_service_calibration",
+      "execution_of_the_21_point_calibration",
+      "causal_root_cause_claim",
+      "event_propagation_effect",
+      "control_or_resilience_benefit",
+      "PINN_performance",
+      "Nature_publication_readiness"
+    ]
+  }
+}
