@@ -56,6 +56,11 @@
   diagnostics, collisions, teleports, ledger residual or signal-readback error;
   both A inputs used explicit internal lanes. The network-wide factor only
   authorizes design of a fresh service calibration and does not isolate A.
+- Completed one GPU2 execution of the fresh 21-point internal-links service
+  calibration at `467a670`: 137,550 SUMO steps produced a nondecreasing service
+  staircase and strict brackets for 0.625 and 1.25 veh/cycle, with zero traffic
+  diagnostics, collisions, teleports, ledger residuals or readback mismatches.
+  This authorizes design of internal-links no-event conditions only.
 - Fixed a source-faithful homogeneous triangular-LWR adapter contract against
   WE-PINNs commit `f68c6f3`, including six non-overlapping analytic scenarios,
   the paired strong-form comparator, and separately counted neural and Godunov

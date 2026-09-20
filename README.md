@@ -264,6 +264,11 @@ SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` �
 [SUMO 物理修正见证结果](docs/audits/m_core_event_propagation_sumo_physical_recalibration_result_2026-09-20.md)与
 [即时背景结果](docs/audits/m_core_event_propagation_sumo_witness_context_probe_result_2026-09-20.md)、
 [internal-links 见证结果](docs/audits/m_core_event_propagation_sumo_internal_links_witness_result_2026-09-20.md)。
+后续的一次 GPU2 执行在提交 `467a670` 上完成 21 个启用 internal links 的饱和服务点，
+共 137,550 个 SUMO 步；非递减服务台阶为 `0.625` 和 `1.25 veh/cycle` 目标提供了
+严格上下包络，且诊断、碰撞、teleport、账本与回读问题均为零。该结果只允许设计
+内部连接条件下的无事件工况，不支持事件效应、控制或韧性、PINN 及投稿结论。详见
+[内部连接服务标定结果](docs/audits/m_core_event_propagation_sumo_internal_links_service_calibration_result_2026-09-20.md)。
 
 ## v2.2 的核心收窄
 
