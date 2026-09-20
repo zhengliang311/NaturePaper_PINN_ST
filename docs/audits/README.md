@@ -83,7 +83,8 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `pinn_lwr_wepinn_a02_d0_d1_development_result_2026-09-20.md`：八种子中硬截断两次陷入零场与全零分量梯度；sigmoid 映射避免 8/8 零场却未在任一最佳状态检出激波，只可作为未来独立设计的诊断比较器。
 - `pinn_lwr_discontinuous_flux_germ_qualification_design_2026-09-20.md`：用 15 个非退化固定事故界面 Riemann 初态和三个网格检验唯一外向熵 trace pair、守恒、界面通量与收敛；45 条服务器轨迹尚未执行。
 - `pinn_lwr_discontinuous_flux_germ_qualification_result_2026-09-20.md`：45/45 条轨迹技术完成且唯一 trace、守恒、值域、界面通量、稳态和激波位置检查通过，但 36 个动态加密行仅 12 个通过，故总体资格为阴性且不启动时变界面或 PINN。
-- `pinn_lwr_contact_phase_oracle_design_2026-09-20.md`：以两个同质三角 LWR 线性接触波、五级嵌套网格和完整相位周期比较 Godunov、二项闭式离散解与连续单元平均；仅诊断有限网格相位和一阶表示机制，尚未运行交通演化。
+- `pinn_lwr_contact_phase_oracle_design_2026-09-20.md`：以两个同质三角 LWR 线性接触波、五级嵌套网格和完整相位周期比较 Godunov、二项闭式离散解与连续单元平均；仅诊断有限网格相位和一阶表示机制。
+- `pinn_lwr_contact_phase_oracle_result_2026-09-20.md`：10/10 条轨迹的预算、守恒、相位覆盖及 Godunov--二项闭式解一致性通过，但两类接触波的最细四级回归阶均低于固定的 0.45 下限，故诊断保持阴性并停止该路线。
 - `v2.2_red_team_audit_2026-08-25.md`：v2.2 的反证、剩余一票否决项和证据升级路线。
 - `m_core_v02_g3_bound_attempt_raw_pairing_2026-09-11.md`：M-Core v0.2 的 G3 同网格参考闭合、两段道路交通仿真绑定、失败保真尝试记录、原始响应配对和同环境约束；正式研究执行仍保持阻断。
 - `m_core_v02_finite_amplitude_input_norms_2026-09-11.md`：M-Core v0.2 容量损失与初始交通状态的结果中立有限幅值输入范数、183,123 槽完整输入证据流、原子会话复用、严格批验证、物理/无量纲视图区分、不可独立识别扰动族和替换攻击复核；正式研究执行仍保持阻断。

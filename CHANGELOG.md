@@ -20,7 +20,12 @@
 - Added a separate prospective contact-phase oracle for two homogeneous
   triangular-LWR contacts on five nested grids. The fixed design compares the
   Godunov solution with both exact continuum cell averages and an independent
-  binomial linear-upwind solution; no traffic evolution has yet been run.
+  binomial linear-upwind solution.
+- Retained the contact-phase result as negative: all 10 runs closed their fixed
+  budget, phase coverage, conservation and Godunov--binomial checks, but the
+  two finest-four slopes were 0.445386 and 0.442850, below the fixed 0.45 lower
+  bound. The first attempt's adjacent-grid `zip(strict=True)` error was fixed
+  without changing any scientific setting or criterion.
 - Stopped the trilinear off-grid challenge in Stage A after 38/64 assessment
   rows failed exact-LTM checks; no CTM references were run, and the fixed
   response tensor is no longer allowed to decide compatibility or ranking.

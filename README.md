@@ -260,7 +260,9 @@ GP1、继续训练和论文主张仍未授权。详见
 discontinuous-flux PINN 均不启动。固定/时变瓶颈和事故界面不能把同质 Kružkov 损失
 直接外推。为独立判断动态失败是否可由线性接触波的网格相位与一阶数值扩散解释，项目另行
 固定了两类同质三角 LWR 接触波、五级嵌套网格、完整相位观测以及 Godunov--二项闭式解--
-连续单元平均三方比较；该诊断尚未运行，其任何结果均不回溯改变上述阴性资格。详见
+连续单元平均三方比较。10 条轨迹的预算、守恒、相位覆盖及 Godunov--二项解舍入级一致性
+均通过，但两类波的最细四级回归阶为 0.445386 和 0.442850，低于事前固定的 0.45 下限；
+诊断因此保持阴性且停止该路线，不回溯改变上述固定界面结果。详见
 [三角 LWR 的 WE-PINN 来源适配设计](docs/audits/pinn_lwr_wepinn_source_adapter_design_2026-09-20.md)与
 [来源一致性预检结果](docs/audits/pinn_lwr_wepinn_source_parity_preflight_result_2026-09-20.md)、
 [Stage-A 开发结果](docs/audits/pinn_lwr_wepinn_stage_a_development_result_2026-09-20.md)、
@@ -268,7 +270,8 @@ discontinuous-flux PINN 均不启动。固定/时变瓶颈和事故界面不能�
 [A02 诊断结果](docs/audits/pinn_lwr_wepinn_a02_d0_d1_development_result_2026-09-20.md)与
 [固定事故界面资格设计](docs/audits/pinn_lwr_discontinuous_flux_germ_qualification_design_2026-09-20.md)与
 [固定事故界面资格结果](docs/audits/pinn_lwr_discontinuous_flux_germ_qualification_result_2026-09-20.md)，以及
-[接触波相位诊断设计](docs/audits/pinn_lwr_contact_phase_oracle_design_2026-09-20.md)。
+[接触波相位诊断设计](docs/audits/pinn_lwr_contact_phase_oracle_design_2026-09-20.md)与
+[接触波相位诊断结果](docs/audits/pinn_lwr_contact_phase_oracle_result_2026-09-20.md)。
 
 SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` 紧急制动，因此没有启动
 服务标定或无事件条件。随后一次只读即时背景探针显示，目标车的 leader 已在下游自由行驶，
