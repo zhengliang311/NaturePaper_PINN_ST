@@ -65,7 +65,7 @@
     "runtime_checks": [
       "all_compiled_via_lanes_exist_and_map_to_compiled_internal_edges",
       "all_six_external_lane_pairs_name_the_compiled_via_lanes",
-      "each_via_lane_exceeds_one_step_free_flow_distance",
+      "short_via_lanes_use_the_unique_compiled_external_lane_pair_for_atomic_passage_observation",
       "RETURN_PRIMARY_controlled_link_order_is_exact",
       "GG_Gy_Gr_static_states_are_available"
     ],
@@ -92,6 +92,7 @@
   "passage_accounting": {
     "scope": "EVERY_COMPILED_EXTERNAL_TO_INTERNAL_TO_EXTERNAL_CONNECTION",
     "identity": "VEHICLE_ID_PLUS_WITHIN_VEHICLE_PASSAGE_ORDINAL",
+    "observation_rule": "STEPWISE_INTERNAL_WHEN_SAMPLED_OR_ATOMIC_UNIQUE_EXTERNAL_PAIR_WHEN_VIA_NOT_LONGER_THAN_ONE_MAXIMUM_SPEED_STEP",
     "junction_A_owner_rule": "PASSAGE_SCOPED_SOURCE_OR_RETURN_IN_RESET_AFTER_INTERNAL_EXIT",
     "closure_target": "ANALYSIS_BOUNDARY_ACTIVE_PASSAGES_ONLY",
     "closure_rule": "Every passage observed through 1200 s must exit to the compiled target external lane. At 1200 s, freeze the active passage set and continue for at most 10 s only to observe those right-censored exits; PRIMARY is held red during this optional tail.",
@@ -100,6 +101,7 @@
       "internal_entry_from_unexpected_external_lane",
       "second_internal_entry_before_prior_passage_closure",
       "internal_exit_to_unexpected_external_lane",
+      "stepwise_observable_internal_via_is_skipped_between_adjacent_observations",
       "vehicle_disappears_during_internal_passage",
       "active_internal_passage_after_maximum_closure_tail"
     ]

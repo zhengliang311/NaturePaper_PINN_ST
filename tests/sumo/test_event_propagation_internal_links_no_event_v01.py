@@ -180,6 +180,75 @@ def test_passage_tracker_rejects_wrong_exit_and_disappearance() -> None:
         tracker.observe({})
 
 
+def test_short_via_direct_external_crossing_is_paired_atomically() -> None:
+    tracker = design.InternalPassageTracker(
+        _via_contract(),
+        (":A_source_0", ":A_return_0"),
+        (":B_0_0",),
+    )
+    tracker.observe({"v": "UPSTREAM_0"})
+    tracker.observe({"v": "DOWNSTREAM_0"})
+    summary = tracker.summary()
+    movement = "UPSTREAM_0->DOWNSTREAM_0"
+    assert summary["passages_started_by_movement"] == {movement: 1}
+    assert summary["passages_completed_by_movement"] == {movement: 1}
+    assert summary[
+        "atomic_external_pair_passages_completed_by_movement"
+    ] == {movement: 1}
+    assert summary["maximum_internal_passage_ordinal_by_vehicle"] == 1
+    assert summary["all_analysis_scoped_passages_closed"] is True
+
+
+def test_atomic_A_crossing_preserves_passage_scoped_owner() -> None:
+    tracker = design.InternalPassageTracker(
+        _via_contract(),
+        (":A_source_0", ":A_return_0"),
+        (":A_source_0",),
+    )
+    tracker.observe({"v": "SOURCE_0"})
+    tracker.observe({"v": "UPSTREAM_0"})
+    summary = tracker.summary()
+    assert summary["A_passages_started_by_owner"] == {
+        "SOURCE": 1,
+        "RETURN_IN": 0,
+    }
+    assert summary["A_passages_completed_by_owner"] == {
+        "SOURCE": 1,
+        "RETURN_IN": 0,
+    }
+    assert "v" not in tracker.a_owner_by_vehicle
+
+
+def test_only_short_unique_via_may_be_crossed_atomically() -> None:
+    tracker = design.InternalPassageTracker(
+        _via_contract(),
+        (":A_source_0", ":A_return_0"),
+        (":B_0_0",),
+    )
+    tracker.observe({"v": "SOURCE_0"})
+    with pytest.raises(
+        design.InternalPassageAccountingError,
+        match="skipped stepwise-observable internal lane",
+    ):
+        tracker.observe({"v": "UPSTREAM_0"})
+
+
+def test_post_analysis_atomic_crossing_is_counted_but_not_enrolled() -> None:
+    tracker = design.InternalPassageTracker(
+        _via_contract(),
+        (":A_source_0", ":A_return_0"),
+        (":B_0_0",),
+    )
+    tracker.observe({"v": "UPSTREAM_0"})
+    tracker.begin_close_existing_only()
+    tracker.observe({"v": "DOWNSTREAM_0"})
+    summary = tracker.summary()
+    assert summary["post_analysis_new_internal_entry_count_ignored"] == 1
+    assert summary["analysis_scoped_internal_passages_started"] == 0
+    assert summary["analysis_scoped_internal_passages_completed"] == 0
+    assert summary["all_analysis_scoped_passages_closed"] is True
+
+
 def test_closure_tail_freezes_boundary_set_and_ignores_new_entries() -> None:
     tracker = design.InternalPassageTracker(
         _via_contract(), (":A_source_0", ":A_return_0")
@@ -327,6 +396,78 @@ def test_compiled_contract_covers_all_six_internal_connections() -> None:
     assert contract["via_lane_by_external_pair"][
         "UPSTREAM_0->DOWNSTREAM_0"
     ] == ":B_0_0"
+
+
+def test_runtime_accepts_short_unique_via_and_marks_atomic_observation() -> None:
+    compiled = runner._inspect_compiled_network(_compiled_xml())
+    via_contract = compiled["via_contract"]
+
+    class Lane:
+        def getIDList(self) -> tuple[str, ...]:
+            return tuple(
+                {
+                    "SOURCE_0",
+                    "UPSTREAM_0",
+                    "DOWNSTREAM_0",
+                    "RETURN_OUT_0",
+                    "RETURN_IN_0",
+                    "PRIMARY_EXIT_0",
+                    *via_contract,
+                }
+            )
+
+        def getEdgeID(self, lane_id: str) -> str:
+            return compiled["internal_lane_to_edge"][lane_id]
+
+        def getLength(self, lane_id: str) -> float:
+            return 0.5 if lane_id == ":B_0_0" else 2.0
+
+        def getLinks(self, from_lane_id: str, *, extended: bool):
+            assert extended is True
+            rows = []
+            for via, row in via_contract.items():
+                if row["from_lane_id"] == from_lane_id:
+                    rows.append(
+                        (
+                            row["to_lane_id"],
+                            True,
+                            True,
+                            False,
+                            via,
+                            "s",
+                            0.0,
+                            0.0,
+                        )
+                    )
+            return tuple(rows)
+
+    class TrafficLight:
+        def getControlledLinks(self, _tls_id: str):
+            return (
+                (("DOWNSTREAM_0", "RETURN_OUT_0", ":C_return_0"),),
+                (("DOWNSTREAM_0", "PRIMARY_EXIT_0", ":C_primary_0"),),
+            )
+
+        def getAllProgramLogics(self, _tls_id: str):
+            return (
+                SimpleNamespace(
+                    phases=tuple(
+                        SimpleNamespace(state=state)
+                        for state in ("GG", "Gy", "Gr")
+                    )
+                ),
+            )
+
+    runtime = runner._validate_runtime(
+        SimpleNamespace(lane=Lane(), trafficlight=TrafficLight()), compiled
+    )
+    assert runtime["atomic_external_pair_via_lane_ids"] == [":B_0_0"]
+    assert runtime["passage_observation_mode_by_via"][":B_0_0"] == (
+        "STEPWISE_INTERNAL_OR_ATOMIC_UNIQUE_EXTERNAL_PAIR"
+    )
+    assert runtime["passage_observation_mode_by_via"][":A_source_0"] == (
+        "STEPWISE_INTERNAL_REQUIRED"
+    )
 
 
 class _FakeLane:

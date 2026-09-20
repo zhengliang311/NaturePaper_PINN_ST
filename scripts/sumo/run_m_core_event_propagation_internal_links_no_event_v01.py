@@ -170,6 +170,11 @@ def _validate_config(config: Mapping[str, Any]) -> None:
         == "ANALYSIS_BOUNDARY_ACTIVE_PASSAGES_ONLY",
         "post_analysis_new_entries": passage.get("post_analysis_new_entry_rule")
         == "COUNT_BUT_DO_NOT_ENROLL_IN_THE_FROZEN_CLOSURE_TARGET",
+        "short_via_observation": passage.get("observation_rule")
+        == (
+            "STEPWISE_INTERNAL_WHEN_SAMPLED_OR_ATOMIC_UNIQUE_EXTERNAL_PAIR_"
+            "WHEN_VIA_NOT_LONGER_THAN_ONE_MAXIMUM_SPEED_STEP"
+        ),
         "budget": budget == design.planned_budget(),
     }
     failed = [name for name, passed in checks.items() if not passed]
@@ -461,14 +466,22 @@ def _validate_runtime(
         )
     edge_by_lane = compiled["internal_lane_to_edge"]
     maximum_step_distance = 5.0 * design.STEP_SECONDS
+    passage_observation_mode_by_via: dict[str, str] = {}
+    atomic_external_pair_vias: set[str] = set()
     for via, row in via_contract.items():
         if str(connection.lane.getEdgeID(via)) != str(edge_by_lane[via]):
             raise InternalLinksNoEventRunError(
                 f"runtime internal edge mismatch for {via}"
             )
-        if float(connection.lane.getLength(via)) <= maximum_step_distance:
-            raise InternalLinksNoEventRunError(
-                f"internal lane is too short for stepwise passage accounting: {via}"
+        length = float(connection.lane.getLength(via))
+        if length <= maximum_step_distance + 1e-12:
+            atomic_external_pair_vias.add(via)
+            passage_observation_mode_by_via[via] = (
+                "STEPWISE_INTERNAL_OR_ATOMIC_UNIQUE_EXTERNAL_PAIR"
+            )
+        else:
+            passage_observation_mode_by_via[via] = (
+                "STEPWISE_INTERNAL_REQUIRED"
             )
         links = connection.lane.getLinks(row["from_lane_id"], extended=True)
         matching = [
@@ -504,6 +517,12 @@ def _validate_runtime(
         "via_contract": via_contract,
         "via_lane_by_external_pair": compiled["via_lane_by_external_pair"],
         "A_internal_lane_ids": compiled["A_internal_lane_ids"],
+        "atomic_external_pair_via_lane_ids": sorted(
+            atomic_external_pair_vias
+        ),
+        "passage_observation_mode_by_via": dict(
+            sorted(passage_observation_mode_by_via.items())
+        ),
     }
 
 
@@ -674,7 +693,9 @@ def _execute_no_event_case(
         connection = traci.getConnection(label)
         runtime = _validate_runtime(connection, compiled_contract)
         tracker = design.InternalPassageTracker(
-            runtime["via_contract"], runtime["A_internal_lane_ids"]
+            runtime["via_contract"],
+            runtime["A_internal_lane_ids"],
+            runtime["atomic_external_pair_via_lane_ids"],
         )
         while True:
             before = float(connection.simulation.getTime())
@@ -862,6 +883,9 @@ def _execute_no_event_case(
         "teleport_vehicle_count": len(teleports),
         "maximum_vehicle_ledger_residual": maximum_ledger_residual,
         "internal_passage_accounting": passage_summary,
+        "internal_passage_observation_mode_by_via": runtime.get(
+            "passage_observation_mode_by_via", {}
+        ),
         "signal_command_count": signal_account["commands"],
         "signal_readback_count": signal_account["readbacks"],
         "signal_readback_mismatch_count": signal_account["mismatches"],

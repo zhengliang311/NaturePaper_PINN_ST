@@ -142,6 +142,7 @@ class InternalPassageTracker:
         self,
         via_contract: Mapping[str, Mapping[str, str]],
         a_internal_lane_ids: Sequence[str],
+        atomic_external_pair_via_lane_ids: Sequence[str] = (),
     ) -> None:
         self._contract = {
             str(via): {
@@ -152,16 +153,32 @@ class InternalPassageTracker:
         }
         self._internal_lanes = set(self._contract)
         self._a_internal_lanes = set(a_internal_lane_ids)
+        self._atomic_external_pair_vias = set(
+            atomic_external_pair_via_lane_ids
+        )
         if not self._a_internal_lanes <= self._internal_lanes:
             raise InternalPassageAccountingError(
                 "A internal lanes are absent from the compiled via contract"
             )
+        if not self._atomic_external_pair_vias <= self._internal_lanes:
+            raise InternalPassageAccountingError(
+                "atomic external-pair vias are absent from the compiled contract"
+            )
+        self._via_by_external_pair: dict[tuple[str, str], str] = {}
+        for via, row in self._contract.items():
+            pair = (row["from_lane_id"], row["to_lane_id"])
+            if pair in self._via_by_external_pair:
+                raise InternalPassageAccountingError(
+                    f"external lane pair maps ambiguously to internal vias: {pair}"
+                )
+            self._via_by_external_pair[pair] = via
         self.previous_lane_by_vehicle: dict[str, str] = {}
         self.a_owner_by_vehicle: dict[str, str] = {}
         self.active_by_vehicle: dict[str, ActiveInternalPassage] = {}
         self.ordinal_by_vehicle: dict[str, int] = {}
         self.started_by_movement: dict[str, int] = {}
         self.completed_by_movement: dict[str, int] = {}
+        self.atomic_completed_by_movement: dict[str, int] = {}
         self.a_started_by_owner = {"SOURCE": 0, "RETURN_IN": 0}
         self.a_completed_by_owner = {"SOURCE": 0, "RETURN_IN": 0}
         self._close_existing_only = False
@@ -235,6 +252,25 @@ class InternalPassageTracker:
             self.a_owner_by_vehicle.pop(vehicle_id, None)
         return passage
 
+    def _observe_atomic_external_crossing(
+        self, vehicle_id: str, previous_lane: str, current_lane: str
+    ) -> bool:
+        """Pair a short via crossed wholly between two 0.2 s observations."""
+
+        via = self._via_by_external_pair.get((previous_lane, current_lane))
+        if via is None:
+            return False
+        if via not in self._atomic_external_pair_vias:
+            raise InternalPassageAccountingError(
+                f"{vehicle_id} skipped stepwise-observable internal lane {via}"
+            )
+        self._start(vehicle_id, previous_lane, via)
+        passage = self._complete(vehicle_id, current_lane)
+        self.atomic_completed_by_movement[passage.movement_id] = (
+            self.atomic_completed_by_movement.get(passage.movement_id, 0) + 1
+        )
+        return True
+
     def begin_close_existing_only(self) -> None:
         """Freeze the active set at the analysis boundary.
 
@@ -299,6 +335,22 @@ class InternalPassageTracker:
                 and previous_lane not in self._internal_lanes
             ):
                 self.post_analysis_new_internal_entries_ignored += 1
+            elif (
+                previous_lane is not None
+                and previous_lane not in self._internal_lanes
+                and current_lane not in self._internal_lanes
+                and previous_lane != current_lane
+            ):
+                via = self._via_by_external_pair.get(
+                    (previous_lane, current_lane)
+                )
+                if via is None:
+                    continue
+                if via not in self._atomic_external_pair_vias:
+                    raise InternalPassageAccountingError(
+                        f"{vehicle_id} skipped stepwise-observable internal lane {via}"
+                    )
+                self.post_analysis_new_internal_entries_ignored += 1
 
         self.previous_lane_by_vehicle = {
             str(vehicle_id): str(lane_id)
@@ -343,6 +395,10 @@ class InternalPassageTracker:
                         f"{vehicle_id} moved from {passage.via_lane_id} to "
                         f"unexpected internal lane {current_lane}"
                     )
+            elif previous_lane is not None and previous_lane != current_lane:
+                self._observe_atomic_external_crossing(
+                    vehicle_id, previous_lane, current_lane
+                )
 
             prior_owner = self.a_owner_by_vehicle.get(vehicle_id)
             owner = witness.current_internal_passage_owner(
@@ -385,6 +441,9 @@ class InternalPassageTracker:
             ),
             "passages_completed_by_movement": dict(
                 sorted(self.completed_by_movement.items())
+            ),
+            "atomic_external_pair_passages_completed_by_movement": dict(
+                sorted(self.atomic_completed_by_movement.items())
             ),
             "A_passages_started_by_owner": dict(self.a_started_by_owner),
             "A_passages_completed_by_owner": dict(self.a_completed_by_owner),
