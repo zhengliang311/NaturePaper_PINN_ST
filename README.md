@@ -247,9 +247,12 @@ GP1、继续训练和论文主张仍未授权。详见
 后续 Pure-PINN 开发不再沿用旧项目的 256 控制体实现，而把官方 WE-PINN 源码固定到
 `f68c6f3`，只将标量通量、Kružkov 熵通量和密度值域替换为同质三角 LWR。六个新解析场景
 覆盖移动激波、静止激波和跨临界稀疏波；WE-PINN、官方风格强形式 PINN 与 800-cell Godunov
-参考采用分开的真实预算。当前只完成来源与运行合同，尚未执行任何训练；固定/时变瓶颈和事故
-界面须先建立不连续通量界面条件，不能把同质 Kružkov 损失直接外推。详见
-[三角 LWR 的 WE-PINN 来源适配设计](docs/audits/pinn_lwr_wepinn_source_adapter_design_2026-09-20.md)。
+参考采用分开的真实预算。固定官方 checkout 与模块来源已在 GPU2 通过有界运行时预检：A01
+上的 WE-PINN 与强形式 PINN 各完成一次更新，共 126,440 个网络点评估，未调用验证、有限体积
+或 L-BFGS。该结果只确认来源集成可运行；六场景开发训练、精度和方法比较均尚未执行。固定/
+时变瓶颈和事故界面须先建立不连续通量界面条件，不能把同质 Kružkov 损失直接外推。详见
+[三角 LWR 的 WE-PINN 来源适配设计](docs/audits/pinn_lwr_wepinn_source_adapter_design_2026-09-20.md)与
+[来源一致性预检结果](docs/audits/pinn_lwr_wepinn_source_parity_preflight_result_2026-09-20.md)。
 
 SUMO 物理修正的首次有效见证在 1,000 步内复现了 `RETURN_IN_0` 紧急制动，因此没有启动
 服务标定或无事件条件。随后一次只读即时背景探针显示，目标车的 leader 已在下游自由行驶，

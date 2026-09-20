@@ -59,7 +59,13 @@
 - Fixed a source-faithful homogeneous triangular-LWR adapter contract against
   WE-PINNs commit `f68c6f3`, including six non-overlapping analytic scenarios,
   the paired strong-form comparator, and separately counted neural and Godunov
-  development budgets; no training has been run.
+  development budgets; no six-scenario development training has been run.
+- Completed the bounded GPU2 source-parity preflight at project commit
+  `eee0e76`: exact clean upstream `f68c6f3`, WE-PINN and strong-form PINN each
+  performed one finite update on A01, with 121,920 and 4,520 network-point
+  evaluations respectively and no validation, finite-volume or L-BFGS work.
+  The earlier direct SSH execution session ended before output creation or any update;
+  the single detached completion supports prospective six-scenario design only.
 
 ## 2026-09-20 — Off-grid, diagnostic-qualification and SUMO-envelope designs
 

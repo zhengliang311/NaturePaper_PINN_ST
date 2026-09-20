@@ -506,3 +506,9 @@
 - 日期：2026-09-20。提交 `68e5f75` 在 GPU2 执行唯一一次、1,000 步见证，状态为 `INTERNAL_LINKS_WITNESS_TECHNICALLY_ADMISSIBLE`。道路交通 warning/error/fatal、碰撞、teleport、车辆账本残差和信号回读不符均为零，`GG/Gy/Gr` 计数为 100/200/700；158--168 s 窗口含 51 个样本。
 - A 的 SOURCE 有 12 辆车、168 vehicle-steps 使用内部车道，RETURN_IN 有 4 辆车、53 vehicle-steps；目标车从 RETURN_IN 进入 A 内部车道并随后驶入 UPSTREAM 的两次转换均被观测。GPU2、Linux、Python 3.12.3 与 SUMO/netconvert 1.25.0 只记录为数值环境，不作为科学重复。
 - 该单因素在冻结路网的全部路口恢复内部连接，故只能说明它在本次固定见证中消除了先前警告，不能把差异因果归于 A。决定仅授权事前设计一套新的 post-internal-links 服务标定；不执行或复用既有 21 点标定，也不支持事件传播、控制韧性、PINN 性能或投稿结论。
+
+## DEC-076：WE-PINN 来源一致性预检只确认有界运行时集成
+
+- 日期：2026-09-20。项目提交 `eee0e764ab309cb96ca371ae542323260be08b77` 的首次直接 SSH 执行会话在输出目录创建前结束，故没有优化更新；随后仅在相同固定源码、上游 checkout 与服务器环境下完成一次 detached 执行。官方 WE-PINNs `HEAD` 为 `f68c6f3a13465cd29e0b045e61e178e01ae62ec8`，tracked worktree 干净，记录的模块均来自该 checkout。
+- A01 上 WE-PINN 与标准强形式 PINN 各完成一次有限 Adam 更新，分别使用 121,920 和 4,520 个网络点评估，总计 2 次更新和 126,440 个点评估。损失、梯度、参数变化与密度范围均通过有限性和值域检查；验证、有限体积时间步和 L-BFGS 更新均为零。
+- 状态 `SOURCE_PARITY_PREFLIGHT_PASSED` 仅确认固定来源与三角 LWR 适配的有界运行时集成。GPU2、`cuda:1` 及其软件栈只是数值环境，不是科学重复。决定只允许继续设计前瞻六场景开发运行，不授权执行完成、GP1、城市尺度外推、方法优越性或投稿主张。
