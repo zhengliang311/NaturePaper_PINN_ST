@@ -39,8 +39,9 @@
     "required_operating_system": "Linux",
     "supported_python": ">=3.11,<3.14",
     "required_numpy_version": "2.4.4",
+    "required_scipy_version": "1.17.1",
     "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_PROBABILISTIC_RPLUS_RG5_RW8_V01",
-    "all_methods_for_a_reference_share_one_host_and_environment": true,
+    "all_references_and_methods_share_one_host_and_environment": true,
     "parallel_unit": "ONE_REFERENCE_WITH_ALL_THREE_METHODS",
     "machines_workers_random_streams_and_noise_draws_are_not_scientific_replicates": true,
     "development_must_complete_before_validation": true,
@@ -93,11 +94,25 @@
       "minimum_available_slots_at_2100": 30,
       "minimum_available_slots_at_2700": 55
     },
-    "development_missingness_seed": 2026092202,
-    "development_poisson_seed": 2026092203,
-    "validation_missingness_seed": 2026092204,
-    "validation_poisson_seed": 2026092205,
-    "reference_ordinal_is_added_to_each_cohort_seed": true,
+    "seed_sequence_contract": {
+      "derivation": "numpy.random.SeedSequence([master_seed, cohort_code, reference_ordinal, process_code])",
+      "master_seed": 2026092201,
+      "cohort_codes": {
+        "DEVELOPMENT": 1,
+        "VALIDATION": 2
+      },
+      "process_codes": {
+        "MISSINGNESS": 1,
+        "POISSON_COUNTS": 2
+      },
+      "reference_ordinal_is_zero_based_within_cohort": true,
+      "reference_ordinal_mapping": "2 * zero_based_profile_index + fixed_mechanism_index",
+      "fixed_mechanism_order": [
+        "SUPPLY_LOSS",
+        "FLOW_EQUIVALENT_DEMAND_CONTRACTION"
+      ],
+      "expected_unique_component_key_count": 52
+    },
     "unavailable_or_future_observations_are_structurally_hidden": true
   },
   "common_prior": {
@@ -121,25 +136,54 @@
       "only_newly_available_observations_are_used_at_2700": true,
       "one_final_full_horizon_prediction_per_member_and_issue_time": true,
       "posterior_draw_count": 512,
-      "random_seed": 2026092211
+      "random_seed_base": 2026092211
     },
     {
       "method_id": "SC_4DVAR_LAPLACE",
       "family": "STRONG_CONSTRAINT_MULTI_START_4DVAR_WITH_TRUNCATED_LAPLACE_ENSEMBLE",
       "multi_start_count": 64,
       "starts_are_fixed_subset_of_common_prior": true,
-      "optimizer": "L_BFGS_B_WITH_FINITE_DIFFERENCE_GRADIENTS",
+      "prior_start_indices": [
+        0, 8, 16, 24, 32, 40, 48, 56,
+        64, 72, 80, 88, 96, 104, 112, 120,
+        128, 136, 144, 152, 160, 168, 176, 184,
+        192, 200, 208, 216, 224, 232, 240, 248,
+        256, 264, 272, 280, 288, 296, 304, 312,
+        320, 328, 336, 344, 352, 360, 368, 376,
+        384, 392, 400, 408, 416, 424, 432, 440,
+        448, 456, 464, 472, 480, 488, 496, 504
+      ],
+      "optimizer": "SCIPY_1.17.1_L_BFGS_B",
+      "jacobian": "2-point",
+      "finite_difference_relative_step": 0.0001,
+      "optimizer_options": {
+        "ftol": 1e-9,
+        "gtol": 1e-5,
+        "maxls": 5,
+        "maxcor": 10
+      },
+      "hard_objective_call_cap_per_start": 23,
+      "hard_cap_is_enforced_by_the_objective_wrapper": true,
+      "hard_cap_termination": "NORMAL_PER_PATH_STOP_USE_DETERMINISTIC_BEST_EVALUATED_POINT",
       "parameter_bounds": "NORMALIZED_UNIT_CUBE",
-      "issue_2700_warm_starts_from_issue_2100_optima": true,
+      "issue_2700_starts": "THE_64_ISSUE_2100_PER_PATH_BEST_POINTS_IN_START_INDEX_ORDER",
       "issue_2100_objective": "COMMON_PRIOR_PLUS_ALL_AVAILABLE_OBSERVATION_LIKELIHOOD_THROUGH_2100",
       "issue_2700_objective": "COMMON_PRIOR_PLUS_ALL_AVAILABLE_OBSERVATION_LIKELIHOOD_THROUGH_2700_WITHOUT_DUPLICATING_ANY_RECORD",
-      "optimization_and_hessian_call_cap_per_issue_time": 1536,
+      "optimizer_objective_call_cap_per_issue_time": 1472,
+      "hessian_step_normalized": 0.01,
+      "hessian_stencil": "FIXED_CENTRAL_19_POINT_THREE_DIMENSIONAL",
+      "hessian_mode_required_in_closed_box": [0.01, 0.99],
+      "hessian_objective_call_count_per_issue_time": 19,
+      "optimization_and_hessian_call_cap_per_issue_time": 1491,
       "posterior_predictive_call_count_per_issue_time": 512,
-      "laplace_covariance": "CENTRAL_FINITE_DIFFERENCE_HESSIAN_AT_BEST_MODE_SEPARATELY_AT_EACH_ISSUE_TIME",
-      "non_positive_definite_or_nonfinite_hessian_is_method_failure": true,
+      "mode_tie_break": "LOWER_OBJECTIVE_THEN_NORMALIZED_LEXICOGRAPHIC_POINT_THEN_LOWER_START_INDEX",
+      "laplace_covariance": "STRICT_INVERSE_OF_THE_ISSUE_SPECIFIC_CENTRAL_FINITE_DIFFERENCE_HESSIAN",
+      "hessian_must_be_finite_symmetric_and_strictly_positive_definite": true,
+      "hessian_regularization_allowed": false,
       "posterior_draw_count": 512,
-      "posterior_draw_boundary_handling": "TRUNCATED_TO_UNIT_CUBE",
-      "random_seed": 2026092212
+      "posterior_draw_boundary_handling": "REJECTION_TRUNCATED_GAUSSIAN_FIRST_512_ACCEPTED_IN_PROPOSAL_ORDER",
+      "posterior_draw_proposal_cap_per_issue_time": 1000000,
+      "random_seed_base": 2026092212
     },
     {
       "method_id": "RESAMPLE_MOVE_SMC",
@@ -150,22 +194,65 @@
       "conditional_ess_formula": "N*(sum_i w_i*exp(delta_beta*ell_i))^2/(sum_i w_i*exp(2*delta_beta*ell_i))",
       "resample_threshold_fraction": 0.50,
       "tempering_move_stages_per_issue_time": 3,
-      "first_two_bridges": "LARGEST_BETA_INCREMENT_WITH_PREDICTED_ESS_AT_LEAST_0P80N",
+      "first_two_bridges": "LARGEST_BETA_INCREMENT_WITH_CONDITIONAL_ESS_AT_LEAST_0P80N",
       "third_bridge": "FORCE_BETA_TO_ONE",
       "move_at_beta_one_if_reached_early": "USE_REMAINING_STAGES_AS_POSTERIOR_REJUVENATION",
       "resampling": "SYSTEMATIC",
       "move_kernel": "REFLECTED_GAUSSIAN_RANDOM_WALK_METROPOLIS",
-      "proposal_scale": "2.38_SQUARED_OVER_DIMENSION_TIMES_WEIGHTED_PARTICLE_COVARIANCE",
+      "proposal_covariance": "DIAGONAL_OF_WEIGHTED_COORDINATE_VARIANCES_TIMES_2.38_SQUARED_OVER_3",
+      "proposal_diagonal_must_be_finite_and_strictly_positive": true,
+      "proposal_boundary_handling": "COORDINATEWISE_TRIANGULAR_REFLECTION",
       "move_sweeps_per_tempering_bridge": 1,
       "proposal_forward_calls_per_sweep": 512,
       "move_forward_call_cap_per_issue_time": 1536,
       "posterior_predictive_call_count_per_issue_time": 512,
-      "issue_2700_uses_incremental_likelihood_ONLY": true,
+      "issue_2700_bridge_weight_increment": "ONLY_THE_NEW_2100_TO_2700_OBSERVATION_LOG_LIKELIHOOD",
+      "issue_2700_move_log_target": "LOG_PRIOR_PLUS_ISSUE_2100_LOG_LIKELIHOOD_PLUS_BETA_TIMES_THE_INCREMENTAL_2700_LOG_LIKELIHOOD",
       "failure_if_beta_one_is_not_reached_by_third_stage": true,
       "posterior_draw_count": 512,
-      "random_seed": 2026092213
+      "reporting_draw_construction": "FINAL_PER_ISSUE_SYSTEMATIC_RESAMPLE_TO_512_EQUAL_WEIGHT_DRAWS",
+      "reporting_resample_changes_sequential_state": false,
+      "random_seed_base": 2026092213
     }
   ],
+  "method_random_stream_contract": {
+    "derivation": "numpy.random.SeedSequence([method_base_seed, cohort_code, reference_ordinal, issue_code, purpose_code, stage_index])",
+    "cohort_codes": {
+      "DEVELOPMENT": 1,
+      "VALIDATION": 2
+    },
+    "issue_codes": {
+      "2100": 2100,
+      "2700": 2700
+    },
+    "purpose_codes": {
+      "ES_MDA_OBSERVATION_PERTURBATION": 11,
+      "FOUR_DVAR_LAPLACE_PROPOSAL": 21,
+      "SMC_SYSTEMATIC_RESAMPLING": 31,
+      "SMC_MOVE_PROPOSAL": 32,
+      "SMC_MOVE_ACCEPTANCE": 33,
+      "SMC_REPORTING_RESAMPLE": 34
+    },
+    "purpose_stage_count_per_issue_by_method": {
+      "ES_MDA": {
+        "ES_MDA_OBSERVATION_PERTURBATION": 3
+      },
+      "SC_4DVAR_LAPLACE": {
+        "FOUR_DVAR_LAPLACE_PROPOSAL": 1
+      },
+      "RESAMPLE_MOVE_SMC": {
+        "SMC_SYSTEMATIC_RESAMPLING": 3,
+        "SMC_MOVE_PROPOSAL": 3,
+        "SMC_MOVE_ACCEPTANCE": 3,
+        "SMC_REPORTING_RESAMPLE": 1
+      }
+    },
+    "reference_ordinal_is_zero_based_within_cohort": true,
+    "reference_ordinal_mapping": "2 * zero_based_profile_index + fixed_mechanism_index",
+    "stage_index_is_zero_based_within_issue_and_purpose": true,
+    "random_streams_are_not_scientific_replicates": true,
+    "expected_unique_component_key_count": 728
+  },
   "resource_contract": {
     "full_horizon_ltm_forward_call_cap_per_method_reference": 4096,
     "posterior_predictive_calls_are_inside_cap": true,
@@ -174,15 +261,15 @@
     "shared_prior_bank_ltm_call_cap": 1024,
     "post_reference_truth_ltm_call_count": 26,
     "complete_method_reference_count": 78,
-    "complete_method_ltm_request_cap": 319488,
-    "complete_ltm_run_cap_without_cache_hits": 320538,
-    "complete_ltm_solver_step_cap": 1153936800,
-    "complete_ltm_link_step_cap": 5769684000,
+    "complete_method_ltm_request_cap": 317148,
+    "complete_ltm_run_cap_without_cache_hits": 318198,
+    "complete_ltm_solver_step_cap": 1145512800,
+    "complete_ltm_link_step_cap": 5727564000,
     "complete_ctm_reference_count": 26,
     "complete_ctm_solver_steps": 374400,
     "complete_ctm_cell_updates": 149760000,
-    "complete_total_run_cap": 320564,
-    "complete_total_solver_step_cap": 1154311200
+    "complete_total_run_cap": 318224,
+    "complete_total_solver_step_cap": 1145887200
   },
   "development_profiles": [
     {
@@ -320,6 +407,23 @@
     ],
     "primary_score": "EQUAL_ONE_THIRD_WEIGHTED_MEAN_OF_COMPONENTWISE_DIMENSIONLESS_EMPIRICAL_CRPS",
     "aggregation": "AVERAGE_WITHIN_COMPONENT_THEN_EQUAL_WEIGHT_COMPONENTS_THEN_EQUAL_WEIGHT_REFERENCES",
+    "scoring_contract": {
+      "future_state_interval_selection": "MEASUREMENT_END_STRICTLY_GREATER_THAN_ISSUE_TIME_AND_AT_MOST_3600_SECONDS",
+      "future_state_normalization_vehicles_per_60_seconds_by_sensor": [
+        28.84615384615385,
+        28.84615384615385,
+        28.84615384615385
+      ],
+      "skill_formula": "1 - method_score / common_prior_score",
+      "quantile_method": "LINEAR",
+      "comparison_absolute_tolerance": 1e-12,
+      "development_selection_tie_break_method_order": [
+        "ES_MDA",
+        "SC_4DVAR_LAPLACE",
+        "RESAMPLE_MOVE_SMC"
+      ],
+      "latency_is_reported_but_never_used_for_selection": true
+    },
     "coverage_levels": [0.80, 0.90],
     "coverage_is_computed_separately_for_each_issue_time_and_semantic_component": true,
     "also_report": [
@@ -342,7 +446,9 @@
     "absolute_coverage_error_maximum_for_each_issue_and_component": 0.15,
     "no_hard_physical_nonfinite_or_budget_violation": true,
     "selection": "LOWEST_ISSUE_2700_PRIMARY_SCORE_AMONG_QUALIFYING_METHODS",
-    "tie_break": "LOWER_P95_WALL_LATENCY_THEN_FIXED_METHOD_ORDER",
+    "tie_break": "WITHIN_1E-12_USE_FIXED_METHOD_ORDER_ONLY",
+    "pass_status": "DEVELOPMENT_CONDITIONAL_SYNTHETIC_RPLUS_QUALIFIED_RW_AUTHORIZED",
+    "negative_status": "DEVELOPMENT_CONDITIONAL_SYNTHETIC_RPLUS_NOT_QUALIFIED_RW_NOT_RUN",
     "if_no_method_qualifies": "STOP_WITHOUT_GENERATING_RW"
   },
   "validation_rule": {
@@ -357,5 +463,13 @@
     "pass_status": "ONE_SHOT_CONDITIONAL_SYNTHETIC_RPLUS_QUALIFIED",
     "negative_status": "ONE_SHOT_CONDITIONAL_SYNTHETIC_RPLUS_NOT_QUALIFIED",
     "pass_only_selects_a_STRONG_RPLUS_BASELINE_FOR_A_FUTURE_INDEPENDENT_STUDY": true
+  },
+  "run_statuses": {
+    "development_pass_validation_authorized": "DEVELOPMENT_CONDITIONAL_SYNTHETIC_RPLUS_QUALIFIED_RW_AUTHORIZED",
+    "development_negative_validation_not_run": "DEVELOPMENT_CONDITIONAL_SYNTHETIC_RPLUS_NOT_QUALIFIED_RW_NOT_RUN",
+    "one_shot_validation_pass": "ONE_SHOT_CONDITIONAL_SYNTHETIC_RPLUS_QUALIFIED",
+    "one_shot_validation_negative": "ONE_SHOT_CONDITIONAL_SYNTHETIC_RPLUS_NOT_QUALIFIED",
+    "technical_invalidity": "TECHNICAL_INVALIDITY",
+    "physical_invalidity": "PHYSICAL_INVALIDITY"
   }
 }

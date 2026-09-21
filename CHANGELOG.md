@@ -35,6 +35,18 @@
   resampling trigger. Three fixed move stages per issue preserve the 4,096-call
   method budget; stages remaining after beta reaches one are posterior
   rejuvenation rather than zero-increment bridges.
+- Closed the remaining pre-orchestration R+ contracts without traffic
+  evolution. SMC now uses a strictly positive diagonal weighted-variance move
+  covariance and a reporting-only systematic resample; observation and method
+  streams use component-keyed SeedSequence construction. The 64-start SciPy
+  1.17.1 4D-Var options, hard call caps, 19-point Hessian, strict Laplace and
+  rejection-truncation rules are explicit. Future-interval normalization,
+  skill, linear quantiles, score tolerance, fixed-order ties, common execution
+  environment and final statuses are also fixed. The complete request and run
+  ceilings were tightened to reflect the 4,006-call 4D-Var schedule rather than
+  padding it to 4,096. Reference ordinals and every legal method-stream stage
+  are now schedule-independent, and a per-start 4D-Var cap retains that path's
+  deterministic best evaluated point; full orchestration remains fail-closed.
 - Completed the consumed-D04 four-start diagnostic. All four independent
   36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
   tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the

@@ -15,6 +15,7 @@ import importlib.util
 import json
 import platform
 import sys
+from importlib.metadata import PackageNotFoundError, version as package_version
 from pathlib import Path
 from types import ModuleType
 from typing import Any, Callable, NamedTuple, Sequence
@@ -53,6 +54,10 @@ class ForwardBudgetExceeded(MethodFailure):
     """A method requested more full-horizon LTM calls than allowed."""
 
 
+class ObjectiveCallCapReached(RuntimeError):
+    """One 4D-Var path reached its prospective objective-call allocation."""
+
+
 class AssimilationPacket(NamedTuple):
     """Only observations visible to one method at one issue time.
 
@@ -73,6 +78,137 @@ class CoverageSummary(NamedTuple):
     covered: np.ndarray
     lower: np.ndarray
     upper: np.ndarray
+
+
+class ReportingDraws(NamedTuple):
+    parameters: np.ndarray
+    equal_weights: np.ndarray
+    ancestor_indices: np.ndarray
+
+
+class TruncatedGaussianDraws(NamedTuple):
+    parameters: np.ndarray
+    proposal_count: int
+
+
+def _seed_sequence(material: int | Sequence[int] | np.random.SeedSequence) -> np.random.SeedSequence:
+    if isinstance(material, np.random.SeedSequence):
+        return material
+    if isinstance(material, (int, np.integer)):
+        return np.random.SeedSequence(int(material))
+    components = tuple(int(value) for value in material)
+    if not components or any(value < 0 for value in components):
+        raise ValueError("SeedSequence components must be nonnegative integers")
+    return np.random.SeedSequence(components)
+
+
+def observation_seed_components(
+    config: dict[str, Any],
+    *,
+    cohort: str,
+    reference_ordinal: int,
+    process: str,
+) -> tuple[int, int, int, int]:
+    contract = config["observation_process"]["seed_sequence_contract"]
+    cohort_name = str(cohort)
+    process_name = str(process)
+    if cohort_name not in contract["cohort_codes"] or process_name not in contract["process_codes"]:
+        raise ValueError("an observation random-stream component code is unknown")
+    ordinal = int(reference_ordinal)
+    reference_counts = {
+        "DEVELOPMENT": int(config["cohort_contract"]["development_reference_count"]),
+        "VALIDATION": int(config["cohort_contract"]["validation_reference_count"]),
+    }
+    if not 0 <= ordinal < reference_counts[cohort_name]:
+        raise ValueError("an observation reference ordinal is outside its cohort")
+    return (
+        int(contract["master_seed"]),
+        int(contract["cohort_codes"][cohort_name]),
+        ordinal,
+        int(contract["process_codes"][process_name]),
+    )
+
+
+def observation_seed_sequence(
+    config: dict[str, Any],
+    *,
+    cohort: str,
+    reference_ordinal: int,
+    process: str,
+) -> np.random.SeedSequence:
+    return _seed_sequence(
+        observation_seed_components(
+            config,
+            cohort=cohort,
+            reference_ordinal=reference_ordinal,
+            process=process,
+        )
+    )
+
+
+def canonical_reference_ordinal(
+    config: dict[str, Any],
+    *,
+    cohort: str,
+    profile_id: str,
+    mechanism: str,
+) -> int:
+    """Map a profile-mechanism reference to its schedule-independent ordinal."""
+
+    cohort_name = str(cohort)
+    profile_key = (
+        "development_profiles" if cohort_name == "DEVELOPMENT" else "validation_profiles"
+    )
+    if cohort_name not in {"DEVELOPMENT", "VALIDATION"} or mechanism not in MECHANISMS:
+        raise ValueError("a reference ordinal cohort or mechanism is unknown")
+    profile_ids = [str(row["profile_id"]) for row in config[profile_key]]
+    if profile_id not in profile_ids:
+        raise ValueError("a reference ordinal profile is unknown")
+    return 2 * profile_ids.index(profile_id) + MECHANISMS.index(mechanism)
+
+
+def method_seed_components(
+    config: dict[str, Any],
+    *,
+    method_id: str,
+    cohort: str,
+    reference_ordinal: int,
+    issue_time_seconds: int,
+    purpose: str,
+    stage_index: int,
+) -> tuple[int, int, int, int, int, int]:
+    methods = {row["method_id"]: row for row in config["methods"]}
+    contract = config["method_random_stream_contract"]
+    if method_id not in methods or cohort not in contract["cohort_codes"]:
+        raise ValueError("a method random-stream method or cohort is unknown")
+    issue_key = str(int(issue_time_seconds))
+    if issue_key not in contract["issue_codes"] or purpose not in contract["purpose_codes"]:
+        raise ValueError("a method random-stream issue or purpose is unknown")
+    ordinal = int(reference_ordinal)
+    maximum = int(
+        config["cohort_contract"][
+            "development_reference_count" if cohort == "DEVELOPMENT" else "validation_reference_count"
+        ]
+    )
+    stage = int(stage_index)
+    schedule = contract["purpose_stage_count_per_issue_by_method"]
+    allowed = schedule.get(method_id, {})
+    if purpose not in allowed or not 0 <= stage < int(allowed[purpose]):
+        raise ValueError("a method random-stream purpose or stage is outside its schedule")
+    if not 0 <= ordinal < maximum:
+        raise ValueError("a method random-stream ordinal or stage is invalid")
+    return (
+        int(methods[method_id]["random_seed_base"]),
+        int(contract["cohort_codes"][cohort]),
+        ordinal,
+        int(contract["issue_codes"][issue_key]),
+        int(contract["purpose_codes"][purpose]),
+        stage,
+    )
+
+
+def method_seed_sequence(config: dict[str, Any], **components: Any) -> np.random.SeedSequence:
+    return _seed_sequence(method_seed_components(config, **components))
 
 
 def anscombe_transform(counts: np.ndarray | Sequence[float] | float) -> np.ndarray:
@@ -142,12 +278,64 @@ def central_interval_coverage(
     )
 
 
+def future_interval_mask(
+    interval_ends_seconds: np.ndarray | Sequence[int],
+    *,
+    issue_time_seconds: int,
+    evaluation_end_seconds: int,
+) -> np.ndarray:
+    """Select exactly the future intervals with end labels after issue time."""
+
+    ends = np.asarray(interval_ends_seconds, dtype=np.int64)
+    if ends.ndim != 1 or ends.size == 0 or np.any(np.diff(ends) <= 0):
+        raise ValueError("future interval ends must be a nonempty increasing vector")
+    issue = int(issue_time_seconds)
+    evaluation_end = int(evaluation_end_seconds)
+    if evaluation_end <= issue:
+        raise ValueError("future evaluation must end after issue time")
+    return np.logical_and(ends > issue, ends <= evaluation_end)
+
+
+def skill_score(method_score: float, common_prior_score: float) -> float:
+    """Return the frozen score skill ``1 - method / common_prior``."""
+
+    method = float(method_score)
+    prior = float(common_prior_score)
+    if not np.isfinite(method) or not np.isfinite(prior) or method < 0.0 or prior <= 0.0:
+        raise ValueError("skill scores require finite nonnegative method and positive prior scores")
+    return float(1.0 - method / prior)
+
+
+def select_development_method(
+    issue_2700_scores: dict[str, float],
+    qualifying_methods: Sequence[str],
+    *,
+    fixed_method_order: Sequence[str],
+    comparison_tolerance: float,
+) -> str:
+    """Select by score, using only fixed method order inside the tolerance."""
+
+    qualifying = tuple(str(value) for value in qualifying_methods)
+    order = tuple(str(value) for value in fixed_method_order)
+    tolerance = float(comparison_tolerance)
+    if not qualifying or tolerance < 0.0 or not np.isfinite(tolerance):
+        raise ValueError("development selection inputs are invalid")
+    if set(qualifying) - set(order) or set(qualifying) - set(issue_2700_scores):
+        raise ValueError("a qualifying method is missing from scores or fixed order")
+    scores = {method: float(issue_2700_scores[method]) for method in qualifying}
+    if any(not np.isfinite(value) for value in scores.values()):
+        raise ValueError("development selection scores must be finite")
+    minimum = min(scores.values())
+    tied = {method for method, value in scores.items() if value <= minimum + tolerance}
+    return next(method for method in order if method in tied)
+
+
 def mcar_retained_mask(
     *,
     total_slots_per_sensor: int,
     sensor_count: int,
     missing_slots_per_sensor: int,
-    seed: int,
+    seed: int | Sequence[int] | np.random.SeedSequence,
 ) -> np.ndarray:
     """Draw a value-blind, within-sensor MCAR mask without replacement."""
 
@@ -157,7 +345,7 @@ def mcar_retained_mask(
     if slot_count <= 0 or sensors <= 0 or not 0 <= missing < slot_count:
         raise ValueError("the MCAR dimensions or missing count are invalid")
     retained = np.ones((slot_count, sensors), dtype=bool)
-    rng = np.random.default_rng(int(seed))
+    rng = np.random.default_rng(_seed_sequence(seed))
     for sensor_index in range(sensors):
         removed = rng.choice(slot_count, size=missing, replace=False)
         retained[removed, sensor_index] = False
@@ -203,7 +391,7 @@ def generate_poisson_count_realisation(
     noiseless_interval_counts: np.ndarray,
     retained: np.ndarray,
     *,
-    seed: int,
+    seed: int | Sequence[int] | np.random.SeedSequence,
 ) -> np.ndarray:
     """Generate counts only for slots retained before any values are drawn."""
 
@@ -214,7 +402,7 @@ def generate_poisson_count_realisation(
     if not np.all(np.isfinite(means)) or np.any(means < 0.0):
         raise ValueError("Poisson means must be finite and nonnegative")
     result = np.full(means.shape, np.nan, dtype=np.float64)
-    rng = np.random.default_rng(int(seed))
+    rng = np.random.default_rng(_seed_sequence(seed))
     result[keep] = rng.poisson(means[keep]).astype(np.float64)
     return result
 
@@ -418,6 +606,47 @@ def ensemble_spread_diagnostics(parameter_ensemble: np.ndarray) -> dict[str, Any
     }
 
 
+class CappedObjective:
+    """Enforce a hard objective-call cap independently for one 4D-Var start."""
+
+    def __init__(self, objective: Callable[[np.ndarray], float], *, call_cap: int) -> None:
+        self._objective = objective
+        self.call_cap = int(call_cap)
+        self.call_count = 0
+        self.best_point: np.ndarray | None = None
+        self.best_value = float("inf")
+        if self.call_cap <= 0:
+            raise ValueError("an objective-call cap must be positive")
+
+    def __call__(self, normalized: np.ndarray | Sequence[float]) -> float:
+        if self.call_count >= self.call_cap:
+            raise ObjectiveCallCapReached(
+                "a 4D-Var path reached its hard objective-call cap"
+            )
+        self.call_count += 1
+        point = np.asarray(normalized, dtype=np.float64)
+        value = float(self._objective(point))
+        if not np.isfinite(value):
+            raise MethodFailure("a 4D-Var objective value is nonfinite")
+        if (
+            self.best_point is None
+            or value < self.best_value
+            or (
+                value == self.best_value
+                and tuple(float(item) for item in point)
+                < tuple(float(item) for item in self.best_point)
+            )
+        ):
+            self.best_value = value
+            self.best_point = point.copy()
+        return value
+
+    def best_evaluated(self) -> tuple[np.ndarray, float]:
+        if self.best_point is None or not np.isfinite(self.best_value):
+            raise MethodFailure("a 4D-Var path has no finite evaluated point")
+        return self.best_point.copy(), float(self.best_value)
+
+
 class ForwardCallBudget:
     """Count method requests while caching identical exact-LTM trajectories."""
 
@@ -509,6 +738,135 @@ def four_dvar_negative_log_likelihood(
     return 0.5 * float(residual @ residual)
 
 
+def select_four_dvar_mode(candidates: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Apply the frozen objective, point, then start-index ordering."""
+
+    rows: list[dict[str, Any]] = []
+    for candidate in candidates:
+        objective = float(candidate["objective"])
+        point = np.asarray(candidate["normalized"], dtype=np.float64)
+        start_index = int(candidate["start_index"])
+        if not np.isfinite(objective) or point.shape != (3,) or not np.all(np.isfinite(point)):
+            raise MethodFailure("a 4D-Var path candidate is invalid")
+        rows.append(
+            {
+                **candidate,
+                "objective": objective,
+                "normalized": [float(value) for value in point],
+                "start_index": start_index,
+            }
+        )
+    if not rows:
+        raise MethodFailure("4D-Var produced no path candidate")
+    return min(
+        rows,
+        key=lambda row: (
+            float(row["objective"]),
+            *tuple(float(value) for value in row["normalized"]),
+            int(row["start_index"]),
+        ),
+    )
+
+
+def central_difference_hessian_3d(
+    objective: Callable[[np.ndarray], float],
+    mode: np.ndarray | Sequence[float],
+    *,
+    step: float,
+) -> np.ndarray:
+    """Evaluate the fixed central 19-point Hessian stencil in three dimensions."""
+
+    point = np.asarray(mode, dtype=np.float64)
+    h = float(step)
+    if point.shape != (3,) or not np.all(np.isfinite(point)) or not np.isfinite(h) or h <= 0.0:
+        raise ValueError("the Hessian mode or step is invalid")
+    if np.any(point < h) or np.any(point > 1.0 - h):
+        raise MethodFailure("the 4D-Var mode is outside the Hessian interior box")
+
+    def evaluate(value: np.ndarray) -> float:
+        result = float(objective(value))
+        if not np.isfinite(result):
+            raise MethodFailure("a Hessian stencil objective is nonfinite")
+        return result
+
+    centre = evaluate(point)
+    hessian = np.zeros((3, 3), dtype=np.float64)
+    basis = np.eye(3, dtype=np.float64)
+    for axis in range(3):
+        plus = evaluate(point + h * basis[axis])
+        minus = evaluate(point - h * basis[axis])
+        hessian[axis, axis] = (plus - 2.0 * centre + minus) / (h * h)
+    for first in range(3):
+        for second in range(first + 1, 3):
+            plus_plus = evaluate(point + h * basis[first] + h * basis[second])
+            plus_minus = evaluate(point + h * basis[first] - h * basis[second])
+            minus_plus = evaluate(point - h * basis[first] + h * basis[second])
+            minus_minus = evaluate(point - h * basis[first] - h * basis[second])
+            value = (plus_plus - plus_minus - minus_plus + minus_minus) / (4.0 * h * h)
+            hessian[first, second] = value
+            hessian[second, first] = value
+    return hessian
+
+
+def strict_laplace_covariance(hessian: np.ndarray) -> np.ndarray:
+    """Invert a finite symmetric strictly-PD Hessian without regularization."""
+
+    matrix = np.asarray(hessian, dtype=np.float64)
+    if matrix.shape != (3, 3) or not np.all(np.isfinite(matrix)):
+        raise MethodFailure("the 4D-Var Hessian is nonfinite or has the wrong shape")
+    if not np.allclose(matrix, matrix.T, rtol=0.0, atol=1e-12):
+        raise MethodFailure("the 4D-Var Hessian is not symmetric")
+    try:
+        np.linalg.cholesky(matrix)
+        covariance = np.linalg.inv(matrix)
+    except np.linalg.LinAlgError as exc:
+        raise MethodFailure("the 4D-Var Hessian is not strictly positive definite") from exc
+    if not np.all(np.isfinite(covariance)):
+        raise MethodFailure("the inverse 4D-Var Hessian is nonfinite")
+    return covariance
+
+
+def rejection_truncated_gaussian(
+    mode: np.ndarray | Sequence[float],
+    covariance: np.ndarray,
+    *,
+    draw_count: int,
+    proposal_cap: int,
+    rng: np.random.Generator,
+) -> TruncatedGaussianDraws:
+    """Retain the first in-cube Gaussian proposals in their generated order."""
+
+    mean = np.asarray(mode, dtype=np.float64)
+    matrix = np.asarray(covariance, dtype=np.float64)
+    requested = int(draw_count)
+    cap = int(proposal_cap)
+    if (
+        mean.shape != (3,)
+        or not np.all(np.isfinite(mean))
+        or np.any(mean < 0.0)
+        or np.any(mean > 1.0)
+        or matrix.shape != (3, 3)
+        or not np.all(np.isfinite(matrix))
+        or requested <= 0
+        or cap < requested
+    ):
+        raise ValueError("the truncated-Gaussian contract is invalid")
+    try:
+        np.linalg.cholesky(matrix)
+    except np.linalg.LinAlgError as exc:
+        raise MethodFailure("the truncated-Gaussian covariance is not strictly positive definite") from exc
+    accepted: list[np.ndarray] = []
+    proposals = 0
+    while proposals < cap and len(accepted) < requested:
+        proposal = rng.multivariate_normal(mean, matrix, check_valid="raise")
+        proposals += 1
+        if np.all((proposal >= 0.0) & (proposal <= 1.0)):
+            accepted.append(np.asarray(proposal, dtype=np.float64))
+    if len(accepted) != requested:
+        raise MethodFailure("the truncated-Gaussian proposal cap was exhausted")
+    return TruncatedGaussianDraws(np.stack(accepted, axis=0), proposals)
+
+
 def normalized_weights_from_log(log_weights: np.ndarray | Sequence[float]) -> np.ndarray:
     """Normalize log weights stably; negative infinity denotes zero weight."""
 
@@ -549,6 +907,34 @@ def systematic_resample(
     cumulative = np.cumsum(values)
     cumulative[-1] = 1.0
     return np.searchsorted(cumulative, positions, side="right").astype(np.int64)
+
+
+def systematic_reporting_draws(
+    particles: np.ndarray,
+    weights: np.ndarray | Sequence[float],
+    *,
+    draw_count: int,
+    rng: np.random.Generator,
+) -> ReportingDraws:
+    """Create equal-weight scoring draws without mutating sequential state."""
+
+    values = np.asarray(particles, dtype=np.float64)
+    probabilities = np.asarray(weights, dtype=np.float64)
+    requested = int(draw_count)
+    if (
+        values.ndim != 2
+        or values.shape[0] != probabilities.size
+        or not np.all(np.isfinite(values))
+        or requested <= 0
+    ):
+        raise ValueError("reporting particles, weights, or draw count are invalid")
+    _ = effective_sample_size(probabilities)
+    if requested != probabilities.size:
+        raise ValueError("the frozen reporting resample requires one draw per particle")
+    ancestors = systematic_resample(probabilities, rng)
+    draws = np.asarray(values[ancestors], dtype=np.float64).copy()
+    equal = np.full(requested, 1.0 / requested, dtype=np.float64)
+    return ReportingDraws(draws, equal, ancestors)
 
 
 def conditional_effective_sample_size(
@@ -657,12 +1043,14 @@ def weighted_particle_covariance(
 def smc_proposal_covariance(
     particles: np.ndarray, weights: np.ndarray | Sequence[float]
 ) -> np.ndarray:
-    """Apply the frozen ``2.38**2 / dimension`` SMC proposal scaling."""
+    """Return the frozen scaled diagonal weighted-variance proposal."""
 
     dimension = 3
-    return (2.38**2 / dimension) * weighted_particle_covariance(
-        particles, weights
-    )
+    covariance = weighted_particle_covariance(particles, weights)
+    diagonal = (2.38**2 / dimension) * np.diag(covariance)
+    if not np.all(np.isfinite(diagonal)) or np.any(diagonal <= 0.0):
+        raise MethodFailure("the SMC proposal diagonal is nonfinite or nonpositive")
+    return np.diag(diagonal)
 
 
 def reflected_random_walk_metropolis(
@@ -671,20 +1059,39 @@ def reflected_random_walk_metropolis(
     log_target: Callable[[np.ndarray], float],
     *,
     covariance: np.ndarray,
-    rng: np.random.Generator,
+    proposal_rng: np.random.Generator,
+    acceptance_rng: np.random.Generator,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Run one reflected Gaussian random-walk Metropolis sweep."""
 
     values = np.asarray(particles, dtype=np.float64)
     current = np.asarray(current_log_target, dtype=np.float64)
     proposal_covariance = np.asarray(covariance, dtype=np.float64)
-    if values.ndim != 2 or values.shape[1] != 3 or current.shape != (values.shape[0],):
+    if (
+        values.ndim != 2
+        or values.shape[1] != 3
+        or not np.all(np.isfinite(values))
+        or np.any(values < 0.0)
+        or np.any(values > 1.0)
+        or current.shape != (values.shape[0],)
+        or np.any(np.isnan(current))
+        or np.any(np.isposinf(current))
+    ):
         raise ValueError("SMC move particles and target values have incompatible shapes")
     if proposal_covariance.shape != (3, 3) or not np.all(np.isfinite(proposal_covariance)):
         raise ValueError("SMC move covariance must be finite and 3 by 3")
+    diagonal = np.diag(proposal_covariance)
+    if (
+        not np.array_equal(proposal_covariance, np.diag(diagonal))
+        or np.any(diagonal <= 0.0)
+    ):
+        raise MethodFailure("the SMC move covariance must have a strictly positive diagonal only")
     try:
         proposals = triangular_reflect(
-            values + rng.multivariate_normal(np.zeros(3), proposal_covariance, size=values.shape[0])
+            values
+            + proposal_rng.multivariate_normal(
+                np.zeros(3), proposal_covariance, size=values.shape[0]
+            )
         )
     except np.linalg.LinAlgError as exc:
         raise MethodFailure("the SMC proposal covariance is not usable") from exc
@@ -693,7 +1100,7 @@ def reflected_random_walk_metropolis(
     )
     if np.any(np.isnan(proposal_target)) or np.any(np.isposinf(proposal_target)):
         raise MethodFailure("an SMC proposal target is invalid")
-    log_uniform = np.log(rng.random(values.shape[0]))
+    log_uniform = np.log(acceptance_rng.random(values.shape[0]))
     accepted = log_uniform < np.minimum(0.0, proposal_target - current)
     moved = values.copy()
     moved[accepted] = proposals[accepted]
@@ -710,7 +1117,10 @@ def _validate_contract(config: dict[str, Any]) -> dict[str, Any]:
     policy = config["execution_policy"]
     if (
         policy["traffic_evolution"] != "SERVER_ONLY"
+        or policy["required_numpy_version"] != "2.4.4"
+        or policy["required_scipy_version"] != "1.17.1"
         or policy["required_server_acknowledgement"] != SERVER_EXECUTION_ACK
+        or policy["all_references_and_methods_share_one_host_and_environment"] is not True
         or policy["allowed_output_files"] != ["run.log", "run-summary.json"]
     ):
         raise ValueError("the R+ server execution policy differs")
@@ -733,6 +1143,18 @@ def _validate_contract(config: dict[str, Any]) -> dict[str, Any]:
         != int(parent_config["reference_generator"]["cell_count"])
         or int(physics["ctm_solver_steps_per_reference"])
         != int(parent_config["reference_generator"]["solver_steps_per_run"])
+        or int(physics["duration_seconds"]) != 3600
+        or int(physics["link_count"])
+        != int(parent_config["reference_generator"]["link_count"])
+        or physics["normalized_parameter_bounds"]
+        != parent_config["search_contract"]["normalized_parameter_bounds"]
+        or float(physics["duration_seconds"]) / float(physics["time_step_seconds"])
+        != int(physics["ctm_solver_steps_per_reference"])
+        or int(physics["ltm_solver_steps_per_forward_call"])
+        != int(physics["duration_seconds"])
+        or int(physics["ltm_link_steps_per_forward_call"])
+        != int(physics["ltm_solver_steps_per_forward_call"])
+        * int(physics["link_count"])
     ):
         raise ValueError("the reused parent traffic physics differs")
     observation = config["observation_process"]
@@ -747,6 +1169,55 @@ def _validate_contract(config: dict[str, Any]) -> dict[str, Any]:
     )
     if ends.size != int(observation["missingness"]["total_slots_per_sensor"]):
         raise ValueError("the R+ observation time-bin count differs")
+    observation_seed = observation["seed_sequence_contract"]
+    reference_ordinals: dict[str, list[int]] = {}
+    for cohort, rows in (
+        ("DEVELOPMENT", config["development_profiles"]),
+        ("VALIDATION", config["validation_profiles"]),
+    ):
+        reference_ordinals[cohort] = [
+            canonical_reference_ordinal(
+                config,
+                cohort=cohort,
+                profile_id=str(row["profile_id"]),
+                mechanism=mechanism,
+            )
+            for row in rows
+            for mechanism in MECHANISMS
+        ]
+    observation_keys = [
+        observation_seed_components(
+            config,
+            cohort=cohort,
+            reference_ordinal=ordinal,
+            process=process,
+        )
+        for cohort, count in (
+            ("DEVELOPMENT", int(config["cohort_contract"]["development_reference_count"])),
+            ("VALIDATION", int(config["cohort_contract"]["validation_reference_count"])),
+        )
+        for ordinal in range(count)
+        for process in ("MISSINGNESS", "POISSON_COUNTS")
+    ]
+    if (
+        observation_seed["derivation"]
+        != "numpy.random.SeedSequence([master_seed, cohort_code, reference_ordinal, process_code])"
+        or int(observation_seed["master_seed"]) != 2026092201
+        or observation_seed["cohort_codes"] != {"DEVELOPMENT": 1, "VALIDATION": 2}
+        or observation_seed["process_codes"] != {"MISSINGNESS": 1, "POISSON_COUNTS": 2}
+        or observation_seed["reference_ordinal_is_zero_based_within_cohort"] is not True
+        or observation_seed["reference_ordinal_mapping"]
+        != "2 * zero_based_profile_index + fixed_mechanism_index"
+        or observation_seed["fixed_mechanism_order"] != list(MECHANISMS)
+        or any(
+            ordinals != list(range(len(ordinals)))
+            for ordinals in reference_ordinals.values()
+        )
+        or len(observation_keys)
+        != int(observation_seed["expected_unique_component_key_count"])
+        or len(set(observation_keys)) != len(observation_keys)
+    ):
+        raise ValueError("the observation SeedSequence contract differs or collides")
     prior = config["common_prior"]
     prior_bank = rank_one_latin_hypercube(
         ensemble_size=prior["ensemble_size_per_mechanism"],
@@ -757,20 +1228,83 @@ def _validate_contract(config: dict[str, Any]) -> dict[str, Any]:
     if tuple(methods) != ("ES_MDA", "SC_4DVAR_LAPLACE", "RESAMPLE_MOVE_SMC"):
         raise ValueError("the frozen R+ method order differs")
     es_mda = methods["ES_MDA"]
-    if not np.isclose(sum(1.0 / float(value) for value in es_mda["issue_2100_inflation_factors"]), 1.0) or not np.isclose(
-        sum(1.0 / float(value) for value in es_mda["issue_2700_inflation_factors"]), 1.0
+    es_mda_per_reference = 2 * (
+        int(es_mda["ensemble_size"])
+        * int(es_mda["issue_2100_assimilations"])
+        + int(es_mda["posterior_draw_count"])
+    )
+    if (
+        int(es_mda["ensemble_size"]) != 512
+        or int(es_mda["issue_2100_assimilations"]) != 3
+        or int(es_mda["issue_2700_incremental_assimilations"]) != 3
+        or int(es_mda["posterior_draw_count"]) != 512
+        or es_mda["only_newly_available_observations_are_used_at_2700"] is not True
+        or not np.isclose(
+            sum(1.0 / float(value) for value in es_mda["issue_2100_inflation_factors"]),
+            1.0,
+        )
+        or not np.isclose(
+            sum(1.0 / float(value) for value in es_mda["issue_2700_inflation_factors"]),
+            1.0,
+        )
     ):
         raise ValueError("the ES-MDA inflation schedule differs")
     four_dvar = methods["SC_4DVAR_LAPLACE"]
     smc = methods["RESAMPLE_MOVE_SMC"]
     total_cap = int(config["resource_contract"]["full_horizon_ltm_forward_call_cap_per_method_reference"])
-    if 2 * (
-        int(four_dvar["optimization_and_hessian_call_cap_per_issue_time"])
-        + int(four_dvar["posterior_predictive_call_count_per_issue_time"])
-    ) != total_cap:
+    expected_starts = list(range(0, 512, 8))
+    four_dvar_per_issue = int(four_dvar["optimization_and_hessian_call_cap_per_issue_time"]) + int(
+        four_dvar["posterior_predictive_call_count_per_issue_time"]
+    )
+    if (
+        four_dvar["prior_start_indices"] != expected_starts
+        or int(four_dvar["multi_start_count"]) != len(expected_starts) != 0
+        or four_dvar["starts_are_fixed_subset_of_common_prior"] is not True
+        or four_dvar["parameter_bounds"] != "NORMALIZED_UNIT_CUBE"
+        or four_dvar["optimizer"] != "SCIPY_1.17.1_L_BFGS_B"
+        or four_dvar["jacobian"] != "2-point"
+        or float(four_dvar["finite_difference_relative_step"]) != 1e-4
+        or four_dvar["optimizer_options"]
+        != {"ftol": 1e-9, "gtol": 1e-5, "maxls": 5, "maxcor": 10}
+        or int(four_dvar["hard_objective_call_cap_per_start"]) != 23
+        or four_dvar["hard_cap_is_enforced_by_the_objective_wrapper"] is not True
+        or four_dvar["hard_cap_termination"]
+        != "NORMAL_PER_PATH_STOP_USE_DETERMINISTIC_BEST_EVALUATED_POINT"
+        or four_dvar["issue_2100_objective"]
+        != "COMMON_PRIOR_PLUS_ALL_AVAILABLE_OBSERVATION_LIKELIHOOD_THROUGH_2100"
+        or four_dvar["issue_2700_objective"]
+        != "COMMON_PRIOR_PLUS_ALL_AVAILABLE_OBSERVATION_LIKELIHOOD_THROUGH_2700_WITHOUT_DUPLICATING_ANY_RECORD"
+        or int(four_dvar["optimizer_objective_call_cap_per_issue_time"])
+        != 64 * 23
+        or float(four_dvar["hessian_step_normalized"]) != 0.01
+        or four_dvar["hessian_stencil"]
+        != "FIXED_CENTRAL_19_POINT_THREE_DIMENSIONAL"
+        or four_dvar["hessian_mode_required_in_closed_box"] != [0.01, 0.99]
+        or int(four_dvar["hessian_objective_call_count_per_issue_time"]) != 19
+        or int(four_dvar["optimization_and_hessian_call_cap_per_issue_time"])
+        != 64 * 23 + 19
+        or int(four_dvar["posterior_predictive_call_count_per_issue_time"]) != 512
+        or int(four_dvar["posterior_draw_count"]) != 512
+        or four_dvar_per_issue != 2003
+        or 2 * four_dvar_per_issue != 4006
+        or 2 * four_dvar_per_issue > total_cap
+        or four_dvar["mode_tie_break"]
+        != "LOWER_OBJECTIVE_THEN_NORMALIZED_LEXICOGRAPHIC_POINT_THEN_LOWER_START_INDEX"
+        or four_dvar["laplace_covariance"]
+        != "STRICT_INVERSE_OF_THE_ISSUE_SPECIFIC_CENTRAL_FINITE_DIFFERENCE_HESSIAN"
+        or four_dvar["hessian_must_be_finite_symmetric_and_strictly_positive_definite"] is not True
+        or four_dvar["hessian_regularization_allowed"] is not False
+        or four_dvar["posterior_draw_boundary_handling"]
+        != "REJECTION_TRUNCATED_GAUSSIAN_FIRST_512_ACCEPTED_IN_PROPOSAL_ORDER"
+        or int(four_dvar["posterior_draw_proposal_cap_per_issue_time"]) != 1_000_000
+        or four_dvar["issue_2700_starts"]
+        != "THE_64_ISSUE_2100_PER_PATH_BEST_POINTS_IN_START_INDEX_ORDER"
+    ):
         raise ValueError("the 4D-Var call schedule does not close")
     if (
         smc["tempering_bridge_target"] != "CONDITIONAL_ESS"
+        or smc["first_two_bridges"]
+        != "LARGEST_BETA_INCREMENT_WITH_CONDITIONAL_ESS_AT_LEAST_0P80N"
         or int(smc["tempering_move_stages_per_issue_time"])
         * int(smc["proposal_forward_calls_per_sweep"])
         * int(smc["move_sweeps_per_tempering_bridge"])
@@ -780,8 +1314,145 @@ def _validate_contract(config: dict[str, Any]) -> dict[str, Any]:
             + int(smc["posterior_predictive_call_count_per_issue_time"])
         )
         != total_cap
+        or smc["proposal_covariance"]
+        != "DIAGONAL_OF_WEIGHTED_COORDINATE_VARIANCES_TIMES_2.38_SQUARED_OVER_3"
+        or smc["proposal_diagonal_must_be_finite_and_strictly_positive"] is not True
+        or smc["proposal_boundary_handling"]
+        != "COORDINATEWISE_TRIANGULAR_REFLECTION"
+        or smc["issue_2700_bridge_weight_increment"]
+        != "ONLY_THE_NEW_2100_TO_2700_OBSERVATION_LOG_LIKELIHOOD"
+        or smc["issue_2700_move_log_target"]
+        != "LOG_PRIOR_PLUS_ISSUE_2100_LOG_LIKELIHOOD_PLUS_BETA_TIMES_THE_INCREMENTAL_2700_LOG_LIKELIHOOD"
+        or smc["reporting_draw_construction"]
+        != "FINAL_PER_ISSUE_SYSTEMATIC_RESAMPLE_TO_512_EQUAL_WEIGHT_DRAWS"
+        or smc["reporting_resample_changes_sequential_state"] is not False
     ):
         raise ValueError("the SMC call schedule does not close")
+    resources = config["resource_contract"]
+    reference_count = int(config["cohort_contract"]["development_reference_count"]) + int(
+        config["cohort_contract"]["validation_reference_count"]
+    )
+    method_reference_count = reference_count * len(methods)
+    four_dvar_per_reference = 2 * four_dvar_per_issue
+    smc_per_reference = 2 * (
+        int(smc["move_forward_call_cap_per_issue_time"])
+        + int(smc["posterior_predictive_call_count_per_issue_time"])
+    )
+    method_requests = reference_count * (
+        es_mda_per_reference + four_dvar_per_reference + smc_per_reference
+    )
+    shared_prior_runs = len(MECHANISMS) * int(prior["ensemble_size_per_mechanism"])
+    truth_runs = reference_count
+    ltm_runs = method_requests + shared_prior_runs + truth_runs
+    ltm_steps = ltm_runs * int(physics["ltm_solver_steps_per_forward_call"])
+    ctm_steps = reference_count * int(physics["ctm_solver_steps_per_reference"])
+    expected_resources = {
+        "full_horizon_ltm_forward_call_cap_per_method_reference": 4096,
+        "posterior_predictive_calls_are_inside_cap": True,
+        "all_512_reported_posterior_draws_require_available_full_horizon_predictions": True,
+        "cache_hits_reduce_actual_solver_runs_but_not_method_requests": True,
+        "shared_prior_bank_ltm_call_cap": shared_prior_runs,
+        "post_reference_truth_ltm_call_count": truth_runs,
+        "complete_method_reference_count": method_reference_count,
+        "complete_method_ltm_request_cap": method_requests,
+        "complete_ltm_run_cap_without_cache_hits": ltm_runs,
+        "complete_ltm_solver_step_cap": ltm_steps,
+        "complete_ltm_link_step_cap": ltm_runs
+        * int(physics["ltm_link_steps_per_forward_call"]),
+        "complete_ctm_reference_count": reference_count,
+        "complete_ctm_solver_steps": ctm_steps,
+        "complete_ctm_cell_updates": ctm_steps * int(physics["ctm_cell_count"]),
+        "complete_total_run_cap": ltm_runs + reference_count,
+        "complete_total_solver_step_cap": ltm_steps + ctm_steps,
+    }
+    if resources != expected_resources:
+        raise ValueError("the complete R+ resource contract differs from its derivation")
+    random_contract = config["method_random_stream_contract"]
+    expected_stream_schedule = {
+        "ES_MDA": {"ES_MDA_OBSERVATION_PERTURBATION": 3},
+        "SC_4DVAR_LAPLACE": {"FOUR_DVAR_LAPLACE_PROPOSAL": 1},
+        "RESAMPLE_MOVE_SMC": {
+            "SMC_SYSTEMATIC_RESAMPLING": 3,
+            "SMC_MOVE_PROPOSAL": 3,
+            "SMC_MOVE_ACCEPTANCE": 3,
+            "SMC_REPORTING_RESAMPLE": 1,
+        },
+    }
+    method_stream_keys = [
+        method_seed_components(
+            config,
+            method_id=method_id,
+            cohort=cohort,
+            reference_ordinal=ordinal,
+            issue_time_seconds=issue_time,
+            purpose=purpose,
+            stage_index=stage,
+        )
+        for method_id, purpose_schedule in expected_stream_schedule.items()
+        for cohort, ordinals in reference_ordinals.items()
+        for ordinal in ordinals
+        for issue_time in (2100, 2700)
+        for purpose, stage_count in purpose_schedule.items()
+        for stage in range(stage_count)
+    ]
+    if (
+        random_contract["derivation"]
+        != "numpy.random.SeedSequence([method_base_seed, cohort_code, reference_ordinal, issue_code, purpose_code, stage_index])"
+        or random_contract["cohort_codes"] != {"DEVELOPMENT": 1, "VALIDATION": 2}
+        or random_contract["issue_codes"] != {"2100": 2100, "2700": 2700}
+        or random_contract["purpose_codes"]
+        != {
+            "ES_MDA_OBSERVATION_PERTURBATION": 11,
+            "FOUR_DVAR_LAPLACE_PROPOSAL": 21,
+            "SMC_SYSTEMATIC_RESAMPLING": 31,
+            "SMC_MOVE_PROPOSAL": 32,
+            "SMC_MOVE_ACCEPTANCE": 33,
+            "SMC_REPORTING_RESAMPLE": 34,
+            }
+        or random_contract["purpose_stage_count_per_issue_by_method"]
+        != expected_stream_schedule
+        or random_contract["reference_ordinal_is_zero_based_within_cohort"] is not True
+        or random_contract["reference_ordinal_mapping"]
+        != "2 * zero_based_profile_index + fixed_mechanism_index"
+        or random_contract["stage_index_is_zero_based_within_issue_and_purpose"] is not True
+        or random_contract["random_streams_are_not_scientific_replicates"] is not True
+        or len(method_stream_keys)
+        != int(random_contract["expected_unique_component_key_count"])
+        or len(set(method_stream_keys)) != len(method_stream_keys)
+        or [int(row["random_seed_base"]) for row in config["methods"]]
+        != [2026092211, 2026092212, 2026092213]
+    ):
+        raise ValueError("the method SeedSequence contract differs")
+    scoring = config["estimands"]["scoring_contract"]
+    if (
+        scoring["future_state_interval_selection"]
+        != "MEASUREMENT_END_STRICTLY_GREATER_THAN_ISSUE_TIME_AND_AT_MOST_3600_SECONDS"
+        or scoring["future_state_normalization_vehicles_per_60_seconds_by_sensor"]
+        != [28.84615384615385] * 3
+        or scoring["skill_formula"] != "1 - method_score / common_prior_score"
+        or scoring["quantile_method"] != "LINEAR"
+        or float(scoring["comparison_absolute_tolerance"]) != 1e-12
+        or scoring["development_selection_tie_break_method_order"]
+        != ["ES_MDA", "SC_4DVAR_LAPLACE", "RESAMPLE_MOVE_SMC"]
+        or scoring["latency_is_reported_but_never_used_for_selection"] is not True
+        or config["development_rule"]["tie_break"]
+        != "WITHIN_1E-12_USE_FIXED_METHOD_ORDER_ONLY"
+    ):
+        raise ValueError("the R+ scoring or selection contract differs")
+    statuses = config["run_statuses"]
+    if (
+        statuses["development_pass_validation_authorized"]
+        != config["development_rule"]["pass_status"]
+        or statuses["development_negative_validation_not_run"]
+        != config["development_rule"]["negative_status"]
+        or statuses["one_shot_validation_pass"]
+        != config["validation_rule"]["pass_status"]
+        or statuses["one_shot_validation_negative"]
+        != config["validation_rule"]["negative_status"]
+        or statuses["technical_invalidity"] != "TECHNICAL_INVALIDITY"
+        or statuses["physical_invalidity"] != "PHYSICAL_INVALIDITY"
+    ):
+        raise ValueError("the explicit R+ run statuses differ")
     profiles: list[dict[str, Any]] = []
     for cohort_name, expected_prefix, expected_count in (
         ("development_profiles", "RG", 5),
@@ -800,17 +1471,83 @@ def _validate_contract(config: dict[str, Any]) -> dict[str, Any]:
             ):
                 raise ValueError(f"a {expected_prefix} normalized-to-physical mapping differs")
             profiles.append(copy.deepcopy(row))
+    base_context = parent_validated["base_context"]
+    new_keys = {
+        BASE._profile_cache_key(mechanism, row)
+        for row in profiles
+        for mechanism in MECHANISMS
+    }
+    if len(new_keys) != len(profiles) * len(MECHANISMS):
+        raise ValueError("an RG/RW truth coordinate is duplicated")
+    old_profiles: list[dict[str, Any]] = [
+        *base_context["config"]["development_truth_profiles"],
+        *base_context["holdout_profiles"],
+        *base_context["public_config"]["development_profiles"],
+        *base_context["public_config"]["validation_profiles"],
+        *parent_config["development_profiles"],
+        *parent_config["validation_profiles"],
+    ]
+    old_profiles.extend(row["profile"] for row in base_context["references"])
+    old_keys = {
+        BASE._profile_cache_key(mechanism, row)
+        for row in old_profiles
+        for mechanism in MECHANISMS
+    }
+    halton_keys = {
+        BASE._profile_cache_key(mechanism, row["profile"])
+        for row in base_context["global_profiles"]
+        for mechanism in MECHANISMS
+    }
+    de_initial_keys = {
+        BASE._profile_cache_key(
+            mechanism,
+            BASE._profile_from_normalized(
+                base_context["config"], tuple(float(value) for value in normalized)
+            ),
+        )
+        for normalized in PARENT._initial_population(parent_config["search_contract"])
+        for mechanism in MECHANISMS
+    }
+    prior_keys = {
+        BASE._profile_cache_key(
+            mechanism,
+            BASE._profile_from_normalized(
+                base_context["config"], tuple(float(value) for value in normalized)
+            ),
+        )
+        for normalized in prior_bank
+        for mechanism in MECHANISMS
+    }
+    if new_keys & (old_keys | halton_keys | de_initial_keys | prior_keys):
+        raise ValueError("an RG/RW truth overlaps an earlier truth or candidate coordinate")
+    development_references = BASE._reference_definitions(
+        config["development_profiles"], "PROBABILISTIC_RPLUS_DEVELOPMENT"
+    )
+    validation_references = BASE._reference_definitions(
+        config["validation_profiles"], "PROBABILISTIC_RPLUS_VALIDATION"
+    )
+    for cohort, references in (
+        ("DEVELOPMENT", development_references),
+        ("VALIDATION", validation_references),
+    ):
+        for reference in references:
+            reference["reference_ordinal"] = canonical_reference_ordinal(
+                config,
+                cohort=cohort,
+                profile_id=str(reference["profile"]["profile_id"]),
+                mechanism=str(reference["truth_mechanism"]),
+            )
+        if [int(row["reference_ordinal"]) for row in references] != list(
+            range(len(references))
+        ):
+            raise ValueError("the reference-definition order differs from the frozen ordinal mapping")
     return {
         "parent_config": parent_config,
         "parent_validated": parent_validated,
         "prior_bank": prior_bank,
         "interval_ends_seconds": ends,
-        "development_references": BASE._reference_definitions(
-            config["development_profiles"], "PROBABILISTIC_RPLUS_DEVELOPMENT"
-        ),
-        "validation_references": BASE._reference_definitions(
-            config["validation_profiles"], "PROBABILISTIC_RPLUS_VALIDATION"
-        ),
+        "development_references": development_references,
+        "validation_references": validation_references,
     }
 
 
@@ -822,6 +1559,12 @@ def _require_server_execution(config: dict[str, Any], acknowledgement: str) -> N
         raise RuntimeError("traffic evolution requires project-supported Python >=3.11,<3.14")
     if np.__version__ != policy["required_numpy_version"]:
         raise RuntimeError("traffic evolution requires the frozen NumPy version")
+    try:
+        scipy_version = package_version("scipy")
+    except PackageNotFoundError as exc:
+        raise RuntimeError("traffic evolution requires the frozen SciPy version") from exc
+    if scipy_version != policy["required_scipy_version"]:
+        raise RuntimeError("traffic evolution requires the frozen SciPy version")
     if acknowledgement != policy["required_server_acknowledgement"]:
         raise RuntimeError("the exact server-only execution acknowledgement is required")
 
