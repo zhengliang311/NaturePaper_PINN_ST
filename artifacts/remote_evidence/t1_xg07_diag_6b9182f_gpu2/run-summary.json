@@ -1,0 +1,1666 @@
+{
+  "cache": {
+    "hits": 0,
+    "misses": 105,
+    "requests": 105
+  },
+  "ctm_physical_diagnostics": {
+    "ctm_cell_width_m": 25.0,
+    "hard_violation_count": 0,
+    "maximum_relative_ledger_error": 4.994304887346786e-14,
+    "nonfinite_value_count": 0
+  },
+  "elapsed_wall_seconds": 45.64765142300166,
+  "error": null,
+  "execution_budget_exact": {
+    "center_ltm_request_count": 1,
+    "ctm_cell_updates": 360000,
+    "ctm_run_count": 1,
+    "ctm_solver_steps": 3600,
+    "exact_residual_evaluation_count": 105,
+    "ltm_link_steps": 1890000,
+    "ltm_run_count": 105,
+    "ltm_solver_steps": 378000,
+    "neighbor_ltm_request_count": 104,
+    "total_run_count": 106,
+    "total_solver_steps": 381600
+  },
+  "experiment_id": "T1-XG07-ENDPOINT-NEIGHBORHOOD-DEVELOPMENT-DIAGNOSTIC-v0.1",
+  "ltm_physical_diagnostics": {
+    "maximum_hard_violation_count": 0,
+    "maximum_relative_ledger_error": 1.6640384543549135e-14,
+    "validated_unique_trajectories": 105
+  },
+  "numpy_version": "2.4.4",
+  "original_qualification_status_unchanged": "CROSS_GENERATOR_SET_VALUED_SEQUENTIAL_NOT_QUALIFIED",
+  "platform": "Linux-6.17.0-40-generic-x86_64-with-glibc2.39",
+  "python_version": "3.11.15",
+  "realized_budget": {
+    "center_ltm_request_count": 1,
+    "ctm_cell_updates": 360000,
+    "ctm_run_count": 1,
+    "ctm_solver_steps": 3600,
+    "exact_residual_evaluation_count": 105,
+    "ltm_link_steps": 1890000,
+    "ltm_run_count": 105,
+    "ltm_solver_steps": 378000,
+    "neighbor_ltm_request_count": 104,
+    "total_run_count": 106,
+    "total_solver_steps": 381600
+  },
+  "row": {
+    "all_evaluated_points_minimum_residual_vehicles": 0.49949609637207004,
+    "available_observation_count": 120,
+    "best_neighbor": {
+      "direction": [
+        -1,
+        -1,
+        0
+      ],
+      "exact_residual_vehicles": 0.49949609637207004,
+      "normalized": [
+        0.829740906123095,
+        0.081557480522695,
+        0.41233297749979
+      ],
+      "normalized_step": 0.0078125,
+      "scale_index": 2
+    },
+    "best_point": {
+      "direction": [
+        -1,
+        -1,
+        0
+      ],
+      "exact_residual_vehicles": 0.49949609637207004,
+      "normalized": [
+        0.829740906123095,
+        0.081557480522695,
+        0.41233297749979
+      ],
+      "scale_index": 2,
+      "source": "neighborhood"
+    },
+    "center_residual_difference_vehicles": 0.0,
+    "consumed_center_normalized": [
+      0.837553406123095,
+      0.089369980522695,
+      0.41233297749979
+    ],
+    "consumed_center_residual_vehicles": 0.724856673300394,
+    "evaluated_neighbors": [
+      {
+        "direction": [
+          -1,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 3.6721160405935116,
+        "normalized": [
+          0.806303406123095,
+          0.058119980522695,
+          0.38108297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 1.827507521320591,
+        "normalized": [
+          0.806303406123095,
+          0.058119980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 0.5313137752723591,
+        "normalized": [
+          0.806303406123095,
+          0.058119980522695,
+          0.44358297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 1.9669230750824802,
+        "normalized": [
+          0.806303406123095,
+          0.089369980522695,
+          0.38108297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "exact_residual_vehicles": 3.221282408208708,
+        "normalized": [
+          0.806303406123095,
+          0.089369980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 4.1758176252278645,
+        "normalized": [
+          0.806303406123095,
+          0.089369980522695,
+          0.44358297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 4.1758176252278645,
+        "normalized": [
+          0.806303406123095,
+          0.120619980522695,
+          0.38108297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 5.16383636440143,
+        "normalized": [
+          0.806303406123095,
+          0.120619980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 5.40855173046922,
+        "normalized": [
+          0.806303406123095,
+          0.120619980522695,
+          0.44358297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 3.7777585650403793,
+        "normalized": [
+          0.837553406123095,
+          0.058119980522695,
+          0.38108297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 3.349067150976339,
+        "normalized": [
+          0.837553406123095,
+          0.058119980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 2.1138146064254038,
+        "normalized": [
+          0.837553406123095,
+          0.058119980522695,
+          0.44358297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 1.5241138691897156,
+        "normalized": [
+          0.837553406123095,
+          0.089369980522695,
+          0.38108297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 1.7848215884610106,
+        "normalized": [
+          0.837553406123095,
+          0.089369980522695,
+          0.44358297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          0,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 3.2075665053730518,
+        "normalized": [
+          0.837553406123095,
+          0.120619980522695,
+          0.38108297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 4.1758176252278645,
+        "normalized": [
+          0.837553406123095,
+          0.120619980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          0,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 4.1758176252278645,
+        "normalized": [
+          0.837553406123095,
+          0.120619980522695,
+          0.44358297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 5.403404352184907,
+        "normalized": [
+          0.868803406123095,
+          0.058119980522695,
+          0.38108297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 4.73502983931553,
+        "normalized": [
+          0.868803406123095,
+          0.058119980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 3.524131924764106,
+        "normalized": [
+          0.868803406123095,
+          0.058119980522695,
+          0.44358297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          1,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 3.3363856612412803,
+        "normalized": [
+          0.868803406123095,
+          0.089369980522695,
+          0.38108297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "exact_residual_vehicles": 2.125495593136929,
+        "normalized": [
+          0.868803406123095,
+          0.089369980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          1,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 1.626298980996637,
+        "normalized": [
+          0.868803406123095,
+          0.089369980522695,
+          0.44358297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          1,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 1.626298980996637,
+        "normalized": [
+          0.868803406123095,
+          0.120619980522695,
+          0.38108297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          1,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 1.734386037030223,
+        "normalized": [
+          0.868803406123095,
+          0.120619980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          1,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 3.5713881050989507,
+        "normalized": [
+          0.868803406123095,
+          0.120619980522695,
+          0.44358297749979
+        ],
+        "normalized_step": 0.03125,
+        "scale_index": 0
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 1.6765489327579672,
+        "normalized": [
+          0.821928406123095,
+          0.073744980522695,
+          0.39670797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 0.7551845569375821,
+        "normalized": [
+          0.821928406123095,
+          0.073744980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 0.548212271189918,
+        "normalized": [
+          0.821928406123095,
+          0.073744980522695,
+          0.42795797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 1.264075952293144,
+        "normalized": [
+          0.821928406123095,
+          0.089369980522695,
+          0.39670797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "exact_residual_vehicles": 1.8878268612493514,
+        "normalized": [
+          0.821928406123095,
+          0.089369980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 2.5062248027566056,
+        "normalized": [
+          0.821928406123095,
+          0.089369980522695,
+          0.42795797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 3.2221881585253414,
+        "normalized": [
+          0.821928406123095,
+          0.104994980522695,
+          0.39670797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 3.845921719683929,
+        "normalized": [
+          0.821928406123095,
+          0.104994980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 4.1758176252278645,
+        "normalized": [
+          0.821928406123095,
+          0.104994980522695,
+          0.42795797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 2.0173758200355323,
+        "normalized": [
+          0.837553406123095,
+          0.073744980522695,
+          0.39670797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 1.3997335792811718,
+        "normalized": [
+          0.837553406123095,
+          0.073744980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 0.7874450178721872,
+        "normalized": [
+          0.837553406123095,
+          0.073744980522695,
+          0.42795797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 0.724856673300394,
+        "normalized": [
+          0.837553406123095,
+          0.089369980522695,
+          0.39670797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 1.1671699530692194,
+        "normalized": [
+          0.837553406123095,
+          0.089369980522695,
+          0.42795797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          0,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 1.8812757880291997,
+        "normalized": [
+          0.837553406123095,
+          0.104994980522695,
+          0.39670797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 2.4935575779611554,
+        "normalized": [
+          0.837553406123095,
+          0.104994980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          0,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 3.11118883610834,
+        "normalized": [
+          0.837553406123095,
+          0.104994980522695,
+          0.42795797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 3.334993192517061,
+        "normalized": [
+          0.853178406123095,
+          0.073744980522695,
+          0.39670797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 2.723438617421742,
+        "normalized": [
+          0.853178406123095,
+          0.073744980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 2.1118877191019116,
+        "normalized": [
+          0.853178406123095,
+          0.073744980522695,
+          0.42795797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          1,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 1.399768399010906,
+        "normalized": [
+          0.853178406123095,
+          0.089369980522695,
+          0.39670797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "exact_residual_vehicles": 1.175577827139989,
+        "normalized": [
+          0.853178406123095,
+          0.089369980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          1,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 1.175577827139989,
+        "normalized": [
+          0.853178406123095,
+          0.089369980522695,
+          0.42795797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          1,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 1.175577827139989,
+        "normalized": [
+          0.853178406123095,
+          0.104994980522695,
+          0.39670797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          1,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 1.175577827139989,
+        "normalized": [
+          0.853178406123095,
+          0.104994980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          1,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 1.758585169748681,
+        "normalized": [
+          0.853178406123095,
+          0.104994980522695,
+          0.42795797749979
+        ],
+        "normalized_step": 0.015625,
+        "scale_index": 1
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 0.6796040179735172,
+        "normalized": [
+          0.829740906123095,
+          0.081557480522695,
+          0.40452047749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 0.49949609637207004,
+        "normalized": [
+          0.829740906123095,
+          0.081557480522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 0.5508161357019148,
+        "normalized": [
+          0.829740906123095,
+          0.081557480522695,
+          0.42014547749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 0.9083302945464915,
+        "normalized": [
+          0.829740906123095,
+          0.089369980522695,
+          0.40452047749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "exact_residual_vehicles": 1.2186730470342475,
+        "normalized": [
+          0.829740906123095,
+          0.089369980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 1.5290154140609076,
+        "normalized": [
+          0.829740906123095,
+          0.089369980522695,
+          0.42014547749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 1.8864804093629175,
+        "normalized": [
+          0.829740906123095,
+          0.097182480522695,
+          0.40452047749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 2.1914671970341715,
+        "normalized": [
+          0.829740906123095,
+          0.097182480522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 2.501805098139812,
+        "normalized": [
+          0.829740906123095,
+          0.097182480522695,
+          0.42014547749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 0.7392446136441322,
+        "normalized": [
+          0.837553406123095,
+          0.081557480522695,
+          0.40452047749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 0.724856673300394,
+        "normalized": [
+          0.837553406123095,
+          0.081557480522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 0.724856673300394,
+        "normalized": [
+          0.837553406123095,
+          0.081557480522695,
+          0.42014547749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 0.724856673300394,
+        "normalized": [
+          0.837553406123095,
+          0.089369980522695,
+          0.40452047749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 0.8583431619385102,
+        "normalized": [
+          0.837553406123095,
+          0.089369980522695,
+          0.42014547749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          0,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 1.2154196176853027,
+        "normalized": [
+          0.837553406123095,
+          0.097182480522695,
+          0.40452047749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 1.5242416179961964,
+        "normalized": [
+          0.837553406123095,
+          0.097182480522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          0,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 1.8330630341736018,
+        "normalized": [
+          0.837553406123095,
+          0.097182480522695,
+          0.42014547749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 1.3978421051922219,
+        "normalized": [
+          0.845365906123095,
+          0.081557480522695,
+          0.40452047749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 1.095891279874877,
+        "normalized": [
+          0.845365906123095,
+          0.081557480522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 0.950217250211665,
+        "normalized": [
+          0.845365906123095,
+          0.081557480522695,
+          0.42014547749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          1,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 0.950217250211665,
+        "normalized": [
+          0.845365906123095,
+          0.089369980522695,
+          0.40452047749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "exact_residual_vehicles": 0.950217250211665,
+        "normalized": [
+          0.845365906123095,
+          0.089369980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          1,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 0.950217250211665,
+        "normalized": [
+          0.845365906123095,
+          0.089369980522695,
+          0.42014547749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          1,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 0.950217250211665,
+        "normalized": [
+          0.845365906123095,
+          0.097182480522695,
+          0.40452047749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          1,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 0.950217250211665,
+        "normalized": [
+          0.845365906123095,
+          0.097182480522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          1,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 1.1590444690350807,
+        "normalized": [
+          0.845365906123095,
+          0.097182480522695,
+          0.42014547749979
+        ],
+        "normalized_step": 0.0078125,
+        "scale_index": 2
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 0.612176384836232,
+        "normalized": [
+          0.833647156123095,
+          0.085463730522695,
+          0.40842672749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 0.612176384836232,
+        "normalized": [
+          0.833647156123095,
+          0.085463730522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          -1,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 0.612176384836232,
+        "normalized": [
+          0.833647156123095,
+          0.085463730522695,
+          0.41623922749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 0.729308251127005,
+        "normalized": [
+          0.833647156123095,
+          0.089369980522695,
+          0.40842672749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "exact_residual_vehicles": 0.8840961399104721,
+        "normalized": [
+          0.833647156123095,
+          0.089369980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          -1,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 1.0388928003802498,
+        "normalized": [
+          0.833647156123095,
+          0.089369980522695,
+          0.41623922749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 1.2174874681102956,
+        "normalized": [
+          0.833647156123095,
+          0.093276230522695,
+          0.40842672749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 1.3723258431183254,
+        "normalized": [
+          0.833647156123095,
+          0.093276230522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          -1,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 1.5270614626822265,
+        "normalized": [
+          0.833647156123095,
+          0.093276230522695,
+          0.41623922749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 0.724856673300394,
+        "normalized": [
+          0.837553406123095,
+          0.085463730522695,
+          0.40842672749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 0.724856673300394,
+        "normalized": [
+          0.837553406123095,
+          0.085463730522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          0,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 0.724856673300394,
+        "normalized": [
+          0.837553406123095,
+          0.085463730522695,
+          0.41623922749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 0.724856673300394,
+        "normalized": [
+          0.837553406123095,
+          0.089369980522695,
+          0.40842672749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 0.724856673300394,
+        "normalized": [
+          0.837553406123095,
+          0.089369980522695,
+          0.41623922749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          0,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 0.8824735501255283,
+        "normalized": [
+          0.837553406123095,
+          0.093276230522695,
+          0.40842672749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 1.0369158400871576,
+        "normalized": [
+          0.837553406123095,
+          0.093276230522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          0,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 1.191298242846898,
+        "normalized": [
+          0.837553406123095,
+          0.093276230522695,
+          0.41623922749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          -1
+        ],
+        "exact_residual_vehicles": 0.837536961764556,
+        "normalized": [
+          0.841459656123095,
+          0.085463730522695,
+          0.40842672749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          0
+        ],
+        "exact_residual_vehicles": 0.837536961764556,
+        "normalized": [
+          0.841459656123095,
+          0.085463730522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          1,
+          -1,
+          1
+        ],
+        "exact_residual_vehicles": 0.837536961764556,
+        "normalized": [
+          0.841459656123095,
+          0.085463730522695,
+          0.41623922749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          1,
+          0,
+          -1
+        ],
+        "exact_residual_vehicles": 0.837536961764556,
+        "normalized": [
+          0.841459656123095,
+          0.089369980522695,
+          0.40842672749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "exact_residual_vehicles": 0.837536961764556,
+        "normalized": [
+          0.841459656123095,
+          0.089369980522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          1,
+          0,
+          1
+        ],
+        "exact_residual_vehicles": 0.837536961764556,
+        "normalized": [
+          0.841459656123095,
+          0.089369980522695,
+          0.41623922749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          1,
+          1,
+          -1
+        ],
+        "exact_residual_vehicles": 0.837536961764556,
+        "normalized": [
+          0.841459656123095,
+          0.093276230522695,
+          0.40842672749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          1,
+          1,
+          0
+        ],
+        "exact_residual_vehicles": 0.837536961764556,
+        "normalized": [
+          0.841459656123095,
+          0.093276230522695,
+          0.41233297749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      },
+      {
+        "direction": [
+          1,
+          1,
+          1
+        ],
+        "exact_residual_vehicles": 0.8555739323119305,
+        "normalized": [
+          0.841459656123095,
+          0.093276230522695,
+          0.41623922749979
+        ],
+        "normalized_step": 0.00390625,
+        "scale_index": 3
+      }
+    ],
+    "feasible_neighbor_count": 1,
+    "information_design": "full_zero_delay_reference",
+    "issue_time_seconds": 3600,
+    "mechanism": "SUPPLY_LOSS",
+    "neighbor_evaluation_count": 104,
+    "neighbor_minimum_residual_vehicles": 0.49949609637207004,
+    "neighborhood_contains_feasible_point": true,
+    "profile_id": "XG07",
+    "recomputed_center_residual_vehicles": 0.724856673300394
+  },
+  "scientific_role": "RETROSPECTIVE_SEARCH_DEVELOPMENT_ONLY",
+  "source_commit": "6b9182fbfdf1cbee74050b6847993ab83db576e4",
+  "status": "RETROSPECTIVE_NEIGHBORHOOD_DIAGNOSTIC_COMPLETED"
+}

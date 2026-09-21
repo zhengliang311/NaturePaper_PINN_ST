@@ -1,0 +1,6 @@
+{"event": "RUN_STARTED", "experiment_id": "T1-XG07-ENDPOINT-NEIGHBORHOOD-DEVELOPMENT-DIAGNOSTIC-v0.1", "source_commit": "6b9182fbfdf1cbee74050b6847993ab83db576e4"}
+{"event": "CTM_STARTED", "profile_id": "XG07"}
+{"event": "CTM_COMPLETED", "profile_id": "XG07", "solver_steps": 3600}
+{"event": "NEIGHBORHOOD_STARTED", "neighbor_count": 104, "profile_id": "XG07"}
+{"event": "NEIGHBORHOOD_COMPLETED", "neighbor_evaluation_count": 104, "neighbor_minimum_residual_vehicles": 0.49949609637207004, "profile_id": "XG07"}
+{"completed_row_count": 1, "event": "RUN_FINISHED", "status": "RETROSPECTIVE_NEIGHBORHOOD_DIAGNOSTIC_COMPLETED"}

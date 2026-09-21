@@ -220,6 +220,10 @@ XG02 对照上完成更细网格诊断。XG01/XG06 的全信息末时点同参�
 找回 `≤0.5 veh` 的可行候选，XG07 仍失败。这是已检视病例的算法开发，不改变原
 跨生成器资格，也不把自适应搜索误作固定库序贯嵌套。见
 [T1 局部搜索遗漏诊断结果](docs/audits/t1_consumed_xg_local_search_recovery_result_2026-09-21.md)。
+随后只在已消耗 XG07 的旧搜索末端，固定四尺度三维邻域 104 点作补充开发诊断；
+恰有一个点以 `0.499496 veh` 的极窄裕度进入 `0.5 veh` 包络。这不是统一方法的
+新队列成功，原阴性资格不变。见
+[T1 XG07 末端邻域结果](docs/audits/t1_xg07_terminal_neighborhood_diagnostic_result_2026-09-21.md)。
 
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1

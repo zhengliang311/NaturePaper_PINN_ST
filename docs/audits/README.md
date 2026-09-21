@@ -68,6 +68,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t1_consumed_xg_local_search_recovery_design_2026-09-21.md`：在五个已消耗的固定库遗漏病例上，用各自旧库最优点和六级轴向局部搜索作小预算开发诊断；不重判原资格。
 - `t1_consumed_xg_local_search_recovery_result_2026-09-21.md`：五例 GPU2 完整运行，单起点局部搜索在 4/5 例补回可行点，XG07 仍失败；185 次 exact-LTM 求解与全部预算、物理诊断闭合。
 - `t1_xg07_terminal_neighborhood_diagnostic_design_2026-09-21.md`：在已消耗 XG07 的单起点搜索末端，固定四尺度、104 个三维方向邻点检验局部联动扰动；不重判原资格。
+- `t1_xg07_terminal_neighborhood_diagnostic_result_2026-09-21.md`：104 点中仅一个以 `0.499496 veh` 的窄裕度可行，计算和物理预算闭合；是已知单例开发阳性，不是独立验证。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。

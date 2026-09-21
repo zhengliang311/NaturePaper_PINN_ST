@@ -2,6 +2,11 @@
 
 ## 2026-09-21 — Cross-generator set-valued T1 result
 
+- Completed a prespecified 104-neighbor, four-scale retrospective XG07
+  endpoint diagnostic. One two-coordinate perturbation had a 0.499496-vehicle
+  residual, only 0.000504 vehicles below the existing tolerance. Exact budget:
+  one CTM and 105 LTM runs; this case-specific finding does not upgrade the
+  negative cross-generator qualification.
 - Ran a bounded retrospective local-search diagnostic on five consumed
   fixed-bank omissions: 5 CTM and 185 exact-LTM trajectories, with 36
   neighbors per case. Four cases gained a feasible same-mechanism candidate;
