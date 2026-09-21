@@ -1,0 +1,513 @@
+{
+  "declared_budget": {
+    "ctm_cell_updates": 21600000,
+    "ctm_run_count": 6,
+    "ctm_solver_steps": 64800,
+    "ltm_link_steps": 54000,
+    "ltm_run_count": 3,
+    "ltm_solver_steps": 10800,
+    "residual_row_count": 24,
+    "total_run_count": 9,
+    "total_solver_steps": 75600
+  },
+  "elapsed_wall_seconds": 669.5201654420234,
+  "error": null,
+  "existing_25m_summary_recomputed": false,
+  "experiment_id": "T1-CTM-GRID-REFINEMENT-DIAGNOSTIC-v0.1",
+  "numpy_version": "2.4.4",
+  "physical_diagnostics": [
+    {
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 4.909460534395055e-15,
+      "method": "EXACT_LTM",
+      "profile_id": "XG01"
+    },
+    {
+      "cell_width_m": 12.5,
+      "cfl": 0.5555555555555556,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 3.718529205453494e-14,
+      "method": "GODUNOV_CTM",
+      "profile_id": "XG01"
+    },
+    {
+      "cell_width_m": 6.25,
+      "cfl": 0.5555555555555556,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 3.1129428358375255e-13,
+      "method": "GODUNOV_CTM",
+      "profile_id": "XG01"
+    },
+    {
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 9.951615322144767e-15,
+      "method": "EXACT_LTM",
+      "profile_id": "XG06"
+    },
+    {
+      "cell_width_m": 12.5,
+      "cfl": 0.5555555555555556,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 7.212614442686266e-14,
+      "method": "GODUNOV_CTM",
+      "profile_id": "XG06"
+    },
+    {
+      "cell_width_m": 6.25,
+      "cfl": 0.5555555555555556,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 2.901795615455577e-13,
+      "method": "GODUNOV_CTM",
+      "profile_id": "XG06"
+    },
+    {
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 2.912838547082987e-14,
+      "method": "EXACT_LTM",
+      "profile_id": "XG02"
+    },
+    {
+      "cell_width_m": 12.5,
+      "cfl": 0.5555555555555556,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 6.462021223819441e-14,
+      "method": "GODUNOV_CTM",
+      "profile_id": "XG02"
+    },
+    {
+      "cell_width_m": 6.25,
+      "cfl": 0.5555555555555556,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 2.609162944269391e-13,
+      "method": "GODUNOV_CTM",
+      "profile_id": "XG02"
+    }
+  ],
+  "platform": "Linux-6.17.0-40-generic-x86_64-with-glibc2.39",
+  "python_version": "3.11.15",
+  "qualification_status_unchanged": "CROSS_GENERATOR_SET_VALUED_SEQUENTIAL_NOT_QUALIFIED",
+  "realized_budget": {
+    "ctm_cell_updates": 21600000,
+    "ctm_run_count": 6,
+    "ctm_solver_steps": 64800,
+    "ltm_link_steps": 54000,
+    "ltm_run_count": 3,
+    "ltm_solver_steps": 10800,
+    "residual_row_count": 24,
+    "total_run_count": 9,
+    "total_solver_steps": 75600
+  },
+  "rows": [
+    {
+      "available_observation_count": 2,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 0.0,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 3,
+        "minute_end_seconds": 1440.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 0.0,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG01"
+    },
+    {
+      "available_observation_count": 26,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.29233560496817645,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 34,
+        "minute_end_seconds": 3300.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 0.013003821034044832,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG01"
+    },
+    {
+      "available_observation_count": 15,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 0.009942359460865191,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 4,
+        "minute_end_seconds": 1500.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 0.0006628239649671741,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG01"
+    },
+    {
+      "available_observation_count": 120,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.2931874898249589,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 35,
+        "minute_end_seconds": 3360.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 0.008756152055161382,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG01"
+    },
+    {
+      "available_observation_count": 2,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 0.0,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 3,
+        "minute_end_seconds": 1440.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 0.0,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG01"
+    },
+    {
+      "available_observation_count": 26,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.1465673751185399,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 34,
+        "minute_end_seconds": 3300.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 0.006577793193702228,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG01"
+    },
+    {
+      "available_observation_count": 15,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 0.00022927567363240087,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 4,
+        "minute_end_seconds": 1500.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 1.5285045818321427e-05,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG01"
+    },
+    {
+      "available_observation_count": 120,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.14656961455784767,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 35,
+        "minute_end_seconds": 3360.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 0.0042985490713129074,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG01"
+    },
+    {
+      "available_observation_count": 2,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 2.092548356813495e-12,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 3,
+        "minute_end_seconds": 1440.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 1.0462741784067475e-12,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG06"
+    },
+    {
+      "available_observation_count": 26,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.2764696313292845,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 34,
+        "minute_end_seconds": 3300.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 0.01729214957562843,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG06"
+    },
+    {
+      "available_observation_count": 15,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 3.410605131648481e-12,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 0,
+        "minute_end_seconds": 1260.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 1.834384496153992e-12,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG06"
+    },
+    {
+      "available_observation_count": 120,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.3049345377174859,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 35,
+        "minute_end_seconds": 3360.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 0.00894338155243748,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG06"
+    },
+    {
+      "available_observation_count": 2,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 2.092548356813495e-12,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 3,
+        "minute_end_seconds": 1440.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 1.0462741784067475e-12,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG06"
+    },
+    {
+      "available_observation_count": 26,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.1503827019583852,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 34,
+        "minute_end_seconds": 3300.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 0.009123229711655757,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG06"
+    },
+    {
+      "available_observation_count": 15,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 3.410605131648481e-12,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 0,
+        "minute_end_seconds": 1260.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 1.834384496153992e-12,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG06"
+    },
+    {
+      "available_observation_count": 120,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.15250011996022295,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 35,
+        "minute_end_seconds": 3360.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 0.0044680862601715,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG06"
+    },
+    {
+      "available_observation_count": 2,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 3.1459279625778436e-12,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 3,
+        "minute_end_seconds": 1440.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 1.5729639812889218e-12,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG02"
+    },
+    {
+      "available_observation_count": 26,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 9.306295396527275e-06,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 23,
+        "minute_end_seconds": 2640.0,
+        "sensor": "BYPASS_SINK_DISCHARGE",
+        "sensor_index_zero_based": 1
+      },
+      "mean_absolute_residual_vehicles": 3.579363828238185e-07,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG02"
+    },
+    {
+      "available_observation_count": 15,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 0.02733505719237428,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 4,
+        "minute_end_seconds": 1500.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 0.0018223371481164226,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG02"
+    },
+    {
+      "available_observation_count": 120,
+      "ctm_cell_width_m": 12.5,
+      "ctm_time_step_seconds": 0.5,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.08902977628002873,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 21,
+        "minute_end_seconds": 2520.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 0.0022705655745279235,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG02"
+    },
+    {
+      "available_observation_count": 2,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 3.1459279625778436e-12,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 3,
+        "minute_end_seconds": 1440.0,
+        "sensor": "PRIMARY_SINK_DISCHARGE",
+        "sensor_index_zero_based": 0
+      },
+      "mean_absolute_residual_vehicles": 1.5729639812889218e-12,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG02"
+    },
+    {
+      "available_observation_count": 26,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "sparse_async",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 2.0737246586577385e-08,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 23,
+        "minute_end_seconds": 2640.0,
+        "sensor": "BYPASS_SINK_DISCHARGE",
+        "sensor_index_zero_based": 1
+      },
+      "mean_absolute_residual_vehicles": 8.018068260622175e-10,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG02"
+    },
+    {
+      "available_observation_count": 15,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 1500,
+      "maximum_absolute_residual_vehicles": 3.410605131648481e-12,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 0,
+        "minute_end_seconds": 1260.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 2.1855110314087747e-12,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG02"
+    },
+    {
+      "available_observation_count": 120,
+      "ctm_cell_width_m": 6.25,
+      "ctm_time_step_seconds": 0.25,
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "maximum_absolute_residual_vehicles": 0.045720250712406596,
+      "maximum_residual_location": {
+        "minute_bin_index_zero_based": 21,
+        "minute_end_seconds": 2520.0,
+        "sensor": "DIVERGE_PRIMARY_MOVEMENT",
+        "sensor_index_zero_based": 2
+      },
+      "mean_absolute_residual_vehicles": 0.0009065541168998381,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG02"
+    }
+  ],
+  "scientific_role": "EXPLORATORY_POST_RESULT_NUMERICAL_DISCRETIZATION_DIAGNOSTIC",
+  "source_commit": "6a5440fa5779cb115165eacc428cc8a243741ec5",
+  "status": "EXPLORATORY_DIAGNOSTIC_COMPLETED"
+}

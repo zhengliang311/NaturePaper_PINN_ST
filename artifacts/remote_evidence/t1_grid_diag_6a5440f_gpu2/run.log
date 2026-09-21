@@ -1,0 +1,20 @@
+{"event": "RUN_STARTED", "experiment_id": "T1-CTM-GRID-REFINEMENT-DIAGNOSTIC-v0.1", "source_commit": "6a5440fa5779cb115165eacc428cc8a243741ec5"}
+{"event": "LTM_STARTED", "profile_id": "XG01"}
+{"event": "LTM_COMPLETED", "profile_id": "XG01", "solver_steps": 3600}
+{"cell_width_m": 12.5, "event": "CTM_STARTED", "profile_id": "XG01"}
+{"cell_width_m": 12.5, "event": "CTM_COMPLETED", "profile_id": "XG01", "solver_steps": 7200}
+{"cell_width_m": 6.25, "event": "CTM_STARTED", "profile_id": "XG01"}
+{"cell_width_m": 6.25, "event": "CTM_COMPLETED", "profile_id": "XG01", "solver_steps": 14400}
+{"event": "LTM_STARTED", "profile_id": "XG06"}
+{"event": "LTM_COMPLETED", "profile_id": "XG06", "solver_steps": 3600}
+{"cell_width_m": 12.5, "event": "CTM_STARTED", "profile_id": "XG06"}
+{"cell_width_m": 12.5, "event": "CTM_COMPLETED", "profile_id": "XG06", "solver_steps": 7200}
+{"cell_width_m": 6.25, "event": "CTM_STARTED", "profile_id": "XG06"}
+{"cell_width_m": 6.25, "event": "CTM_COMPLETED", "profile_id": "XG06", "solver_steps": 14400}
+{"event": "LTM_STARTED", "profile_id": "XG02"}
+{"event": "LTM_COMPLETED", "profile_id": "XG02", "solver_steps": 3600}
+{"cell_width_m": 12.5, "event": "CTM_STARTED", "profile_id": "XG02"}
+{"cell_width_m": 12.5, "event": "CTM_COMPLETED", "profile_id": "XG02", "solver_steps": 7200}
+{"cell_width_m": 6.25, "event": "CTM_STARTED", "profile_id": "XG02"}
+{"cell_width_m": 6.25, "event": "CTM_COMPLETED", "profile_id": "XG02", "solver_steps": 14400}
+{"event": "RUN_FINISHED", "residual_row_count": 24, "status": "EXPLORATORY_DIAGNOSTIC_COMPLETED"}

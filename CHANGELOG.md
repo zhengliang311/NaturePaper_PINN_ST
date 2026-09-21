@@ -2,6 +2,12 @@
 
 ## 2026-09-21 — Cross-generator set-valued T1 result
 
+- Completed the separate GPU2 CTM grid diagnostic on consumed XG01/XG06 and
+  XG02 profiles. Six refined CTM and three same-parameter LTM runs yielded 24
+  observation residual rows with exact budgets and no hard physical violations.
+  XG01/XG06 full-information terminal residuals decreased by roughly half at
+  each grid refinement; this supports a substantial 25 m discretization effect
+  but does not requalify the original fixed-candidate estimator.
 - Completed the prespecified 16-reference CTM-to-LTM qualification with exact
   budgets: 16 CTM and 8,208 LTM runs, 64 evaluation rows, 128 valid finite-set
   inclusions, 524,288 fixed-bank objectives and 64 post-search truth residuals.

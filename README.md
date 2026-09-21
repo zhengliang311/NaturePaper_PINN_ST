@@ -212,8 +212,10 @@ holdout profiles 一次性验证。详见
 跨生成器序贯测量资格，不进入 R+ 或 Hybrid 的确认性比较。详见
 [T1 CTM--LTM 集合值序贯结果](docs/audits/t1_ctm25_ltm_set_valued_sequential_qualification_result_2026-09-21.md)。
 为区分 25 m CTM 离散误差与更持久的跨生成器差异，另在已消耗 XG01/XG06 失败病例及
-XG02 对照上固定更细网格诊断；这只是探索性数值分析，不回写资格。见
-[T1 CTM 网格离散诊断设计](docs/audits/t1_ctm_ltm_grid_refinement_diagnostic_design_2026-09-21.md)。
+XG02 对照上完成更细网格诊断。XG01/XG06 的全信息末时点同参数最大残差由
+`0.586/0.608 veh` 随 25→12.5→6.25 m 网格细化降至 `0.147/0.153 veh`，
+与 25 m CTM 离散误差贡献一致；这一已消耗病例的探索性结果不回写原资格。
+见[T1 CTM 网格离散诊断结果](docs/audits/t1_ctm_ltm_grid_refinement_diagnostic_result_2026-09-21.md)。
 
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1

@@ -64,6 +64,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t1_ctm25_ltm_set_valued_sequential_qualification_design_2026-09-20.md`：以 16 条新 25 m CTM 参考、固定 truth-blind exact-LTM 候选宇宙和两个嵌套信息时点检验跨生成器机制族分离与有限集合序贯包含；完整矩阵、精确预算和并存失败原因均在结果前冻结。
 - `t1_ctm25_ltm_set_valued_sequential_qualification_result_2026-09-21.md`：16 条 CTM 与 8,208 条 LTM 的完整服务器结果；57/64 行正确机制分离、7 行供给损失全信息空集，并区分有限搜索遗漏、同参数跨生成器不相容与参数补偿；当前估计器资格阴性。
 - `t1_ctm_ltm_grid_refinement_diagnostic_design_2026-09-21.md`：在已消耗 XG01/XG06 病例及 XG02 对照上，以固定 Courant 数比较 25/12.5/6.25 m CTM 和同坐标 exact-LTM；只定位数值差异，不重判资格。
+- `t1_ctm_ltm_grid_refinement_diagnostic_result_2026-09-21.md`：GPU2 完成 6 次细网格 CTM、3 次同参数 LTM 与 24 行残差；两个原超包络病例的全信息末时点差异随网格加密约减半，原估计器阴性资格不变。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。
