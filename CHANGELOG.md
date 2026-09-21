@@ -24,6 +24,12 @@
   physical ledgers and the prespecified event order. W is consumed. This
   authorizes only a separately frozen probabilistic-observation R+ study, not
   Hybrid, GP3, real-network resilience or submission claims.
+- Froze the resulting minimal probabilistic-observation study before new
+  traffic evolution. New RG5/RW8 profiles compare ES-MDA, strong-constraint
+  multi-start 4D-Var with a Laplace ensemble, and resample-move smoothing under
+  the same Poisson interval counts, 20% MCAR, asynchronous availability,
+  exact-LTM call cap and 512 reported draws. Mechanism identity remains known;
+  the study is a conditional synthetic R+ qualification, not GP3.
 - Completed the consumed-D04 four-start diagnostic. All four independent
   36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
   tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the

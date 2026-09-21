@@ -75,6 +75,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t1_d04_four_start_search_diagnostic_result_2026-09-21.md`：四条几何分离路径均未达到固定容限，联合最小残差仍为 `0.558183 veh`；预算、物理和后置同参数诊断闭合，故停止在 D04 上增加局部起点并转向全新资料上的连续或全局搜索。
 - `t1_de_global_search_g5_w8_cross_generator_design_2026-09-21.md`：冻结同步固定预算差分进化、五个全新开发剖面和八个全新一次性验证剖面；两个机制逐行获得相同的 4,096 次连续域 exact-LTM 评价，并先以稀疏末时点筛查开发路线。
 - `t1_de_global_search_g5_w8_cross_generator_result_2026-09-21.md`：G 开发 40/40 行与一次性 W 验证 64/64 行均实现有限机制分离，26 条事后同参数诊断、预算和物理统计闭合；只授权另行设计概率观测 R+ 研究。
+- `t1_probabilistic_rplus_rg5_rw8_design_2026-09-21.md`：在机制族已知条件下冻结 Poisson 区间计数、20% MCAR、异步延迟和两个 issue time，等信息/同前向调用上限比较 ES-MDA、4D-Var+Laplace 与 resample-move 粒子平滑器；RG 开发通过后才可消费一次性 RW。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。

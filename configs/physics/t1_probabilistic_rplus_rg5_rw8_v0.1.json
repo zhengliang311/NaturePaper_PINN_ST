@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "T1-PROBABILISTIC-RPLUS-RG5-RW8-v0.1",
+  "scientific_role": "CONDITIONAL_MECHANISM_PROBABILISTIC_ASSIMILATION_DEVELOPMENT_AND_ONE_SHOT_VALIDATION",
+  "parent_evidence": {
+    "design": "docs/audits/t1_de_global_search_g5_w8_cross_generator_design_2026-09-21.md",
+    "result": "docs/audits/t1_de_global_search_g5_w8_cross_generator_result_2026-09-21.md",
+    "formal_summary": "artifacts/remote_evidence/t1_de_g5w8_c8c828f_gpu2/run-summary.json",
+    "formal_log": "artifacts/remote_evidence/t1_de_g5w8_c8c828f_gpu2/run.log",
+    "required_parent_status": "ONE_SHOT_NEW_VALIDATION_QUALIFIED",
+    "required_parent_log_event": "VALIDATION_QUEUE_CONSUMED",
+    "required_parent_log_event_count": 1,
+    "required_consumed_validation_profile_ids": [
+      "W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08"
+    ],
+    "consumed_parent_profiles_must_not_be_reused": ["G01-G05", "W01-W08"]
+  },
+  "scope": {
+    "candidate_mechanisms": [
+      "SUPPLY_LOSS",
+      "FLOW_EQUIVALENT_DEMAND_CONTRACTION"
+    ],
+    "mechanism_identity_is_given_to_each_assimilator": true,
+    "known_event_fields": [
+      "road_location",
+      "event_onset_seconds",
+      "mechanism_family"
+    ],
+    "latent_normalized_parameters": [
+      "plateau_severity",
+      "recovery_start",
+      "recovery_duration"
+    ],
+    "does_not_test_discrete_mechanism_uncertainty": true,
+    "does_not_authorize_hybrid_pinn_gp3_real_network_or_submission_claims": true
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "supported_python": ">=3.11,<3.14",
+    "required_numpy_version": "2.4.4",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_PROBABILISTIC_RPLUS_RG5_RW8_V01",
+    "all_methods_for_a_reference_share_one_host_and_environment": true,
+    "parallel_unit": "ONE_REFERENCE_WITH_ALL_THREE_METHODS",
+    "machines_workers_random_streams_and_noise_draws_are_not_scientific_replicates": true,
+    "development_must_complete_before_validation": true,
+    "validation_is_one_shot": true,
+    "scientific_early_stop_allowed": false,
+    "allowed_output_files": ["run.log", "run-summary.json"]
+  },
+  "physics": {
+    "parent_config_path": "configs/physics/t1_de_global_search_g5_w8_cross_generator_v0.1.json",
+    "parent_experiment_id": "T1-DE-GLOBAL-SEARCH-G5-W8-CROSS-GENERATOR-v0.1",
+    "reuse_parent_ctm_exact_ltm_and_observation_operator": true,
+    "reference_generator": "GODUNOV_CTM",
+    "candidate_generator": "EXACT_INDEPENDENT_CUMULATIVE_CURVE_LTM",
+    "cell_width_m": 6.25,
+    "time_step_seconds": 0.25,
+    "duration_seconds": 3600,
+    "link_count": 5,
+    "ctm_cell_count": 400,
+    "ctm_solver_steps_per_reference": 14400,
+    "ltm_solver_steps_per_forward_call": 3600,
+    "ltm_link_steps_per_forward_call": 18000,
+    "normalized_parameter_bounds": [[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]],
+    "plateau_supply_fraction_mapping": "0.15 + 0.20 * x0",
+    "recovery_start_seconds_mapping": "1800 + 600 * x1",
+    "recovery_duration_seconds_mapping": "300 + 600 * x2"
+  },
+  "observation_process": {
+    "observation_start_seconds": 1200,
+    "observation_end_seconds": 3600,
+    "observation_interval_seconds": 60,
+    "interval_semantics": "LEFT_CLOSED_RIGHT_OPEN_COUNT_LABELLED_BY_INTERVAL_END",
+    "sensor_order": [
+      "PRIMARY_SINK_DISCHARGE",
+      "BYPASS_SINK_DISCHARGE",
+      "DIVERGE_PRIMARY_MOVEMENT"
+    ],
+    "sensor_delay_seconds": [0, 60, 120],
+    "issue_times_seconds": [2100, 2700],
+    "future_evaluation_end_seconds": 3600,
+    "count_generator": "INDEPENDENT_POISSON_CONDITIONAL_ON_EACH_NOISELESS_CTM_60_SECOND_INTERVAL_COUNT",
+    "likelihood_for_all_methods": "ANSCOMBE_TRANSFORMED_UNIT_VARIANCE_GAUSSIAN",
+    "anscombe_transform": "2 * sqrt(count + 3/8)",
+    "missingness": {
+      "mechanism": "MCAR_WITHIN_SENSOR_WITHOUT_REPLACEMENT_BEFORE_VALUES_ARE_GENERATED",
+      "missing_slots_per_sensor": 8,
+      "total_slots_per_sensor": 40,
+      "exact_overall_missing_fraction": 0.20,
+      "same_realisation_for_all_methods_within_reference": true,
+      "nested_availability_across_issue_times": true,
+      "minimum_available_slots_at_2100": 30,
+      "minimum_available_slots_at_2700": 55
+    },
+    "development_missingness_seed": 2026092202,
+    "development_poisson_seed": 2026092203,
+    "validation_missingness_seed": 2026092204,
+    "validation_poisson_seed": 2026092205,
+    "reference_ordinal_is_added_to_each_cohort_seed": true,
+    "unavailable_or_future_observations_are_structurally_hidden": true
+  },
+  "common_prior": {
+    "distribution": "INDEPENDENT_UNIFORM_ON_NORMALIZED_PARAMETER_CUBE",
+    "ensemble_size_per_mechanism": 512,
+    "rank_one_latin_hypercube_multipliers": [1, 173, 311],
+    "stratum_offset": 0.5,
+    "shared_by_all_methods_and_references": true,
+    "candidate_mechanism_is_conditioned_not_sampled": true
+  },
+  "methods": [
+    {
+      "method_id": "ES_MDA",
+      "family": "ITERATIVE_ENSEMBLE_SMOOTHER",
+      "ensemble_size": 512,
+      "parameter_boundary_handling": "TRIANGULAR_REFLECTION",
+      "issue_2100_assimilations": 3,
+      "issue_2100_inflation_factors": [3.0, 3.0, 3.0],
+      "issue_2700_incremental_assimilations": 3,
+      "issue_2700_inflation_factors": [3.0, 3.0, 3.0],
+      "only_newly_available_observations_are_used_at_2700": true,
+      "one_final_full_horizon_prediction_per_member_and_issue_time": true,
+      "posterior_draw_count": 512,
+      "random_seed": 2026092211
+    },
+    {
+      "method_id": "SC_4DVAR_LAPLACE",
+      "family": "STRONG_CONSTRAINT_MULTI_START_4DVAR_WITH_TRUNCATED_LAPLACE_ENSEMBLE",
+      "multi_start_count": 64,
+      "starts_are_fixed_subset_of_common_prior": true,
+      "optimizer": "L_BFGS_B_WITH_FINITE_DIFFERENCE_GRADIENTS",
+      "parameter_bounds": "NORMALIZED_UNIT_CUBE",
+      "issue_2700_warm_starts_from_issue_2100_optima": true,
+      "issue_2100_objective": "COMMON_PRIOR_PLUS_ALL_AVAILABLE_OBSERVATION_LIKELIHOOD_THROUGH_2100",
+      "issue_2700_objective": "COMMON_PRIOR_PLUS_ALL_AVAILABLE_OBSERVATION_LIKELIHOOD_THROUGH_2700_WITHOUT_DUPLICATING_ANY_RECORD",
+      "optimization_and_hessian_call_cap_per_issue_time": 1536,
+      "posterior_predictive_call_count_per_issue_time": 512,
+      "laplace_covariance": "CENTRAL_FINITE_DIFFERENCE_HESSIAN_AT_BEST_MODE_SEPARATELY_AT_EACH_ISSUE_TIME",
+      "non_positive_definite_or_nonfinite_hessian_is_method_failure": true,
+      "posterior_draw_count": 512,
+      "posterior_draw_boundary_handling": "TRUNCATED_TO_UNIT_CUBE",
+      "random_seed": 2026092212
+    },
+    {
+      "method_id": "RESAMPLE_MOVE_SMC",
+      "family": "TEMPERED_RESAMPLE_MOVE_PARTICLE_SMOOTHER",
+      "particle_count": 512,
+      "tempering_ess_target_fraction": 0.80,
+      "resample_threshold_fraction": 0.50,
+      "maximum_tempering_bridges_per_issue_time": 3,
+      "first_two_bridges": "LARGEST_BETA_INCREMENT_WITH_PREDICTED_ESS_AT_LEAST_0P80N",
+      "third_bridge": "FORCE_BETA_TO_ONE",
+      "resampling": "SYSTEMATIC",
+      "move_kernel": "REFLECTED_GAUSSIAN_RANDOM_WALK_METROPOLIS",
+      "proposal_scale": "2.38_SQUARED_OVER_DIMENSION_TIMES_WEIGHTED_PARTICLE_COVARIANCE",
+      "move_sweeps_per_tempering_bridge": 1,
+      "proposal_forward_calls_per_sweep": 512,
+      "move_forward_call_cap_per_issue_time": 1536,
+      "posterior_predictive_call_count_per_issue_time": 512,
+      "issue_2700_uses_incremental_likelihood_ONLY": true,
+      "failure_if_beta_one_is_not_reached_within_three_bridges": true,
+      "posterior_draw_count": 512,
+      "random_seed": 2026092213
+    }
+  ],
+  "resource_contract": {
+    "full_horizon_ltm_forward_call_cap_per_method_reference": 4096,
+    "posterior_predictive_calls_are_inside_cap": true,
+    "all_512_reported_posterior_draws_require_available_full_horizon_predictions": true,
+    "cache_hits_reduce_actual_solver_runs_but_not_method_requests": true,
+    "shared_prior_bank_ltm_call_cap": 1024,
+    "post_reference_truth_ltm_call_count": 26,
+    "complete_method_reference_count": 78,
+    "complete_method_ltm_request_cap": 319488,
+    "complete_ltm_run_cap_without_cache_hits": 320538,
+    "complete_ltm_solver_step_cap": 1153936800,
+    "complete_ltm_link_step_cap": 5769684000,
+    "complete_ctm_reference_count": 26,
+    "complete_ctm_solver_steps": 374400,
+    "complete_ctm_cell_updates": 149760000,
+    "complete_total_run_cap": 320564,
+    "complete_total_solver_step_cap": 1154311200
+  },
+  "development_profiles": [
+    {
+      "profile_id": "RG01",
+      "normalized_coordinates": [0.07, 0.13, 0.17],
+      "plateau_supply_fraction_descriptor": 0.164,
+      "recovery_start_seconds": 1878.0,
+      "recovery_duration_seconds": 402.0
+    },
+    {
+      "profile_id": "RG02",
+      "normalized_coordinates": [0.27, 0.53, 0.77],
+      "plateau_supply_fraction_descriptor": 0.204,
+      "recovery_start_seconds": 2118.0,
+      "recovery_duration_seconds": 762.0
+    },
+    {
+      "profile_id": "RG03",
+      "normalized_coordinates": [0.47, 0.93, 0.37],
+      "plateau_supply_fraction_descriptor": 0.244,
+      "recovery_start_seconds": 2358.0,
+      "recovery_duration_seconds": 522.0
+    },
+    {
+      "profile_id": "RG04",
+      "normalized_coordinates": [0.67, 0.33, 0.97],
+      "plateau_supply_fraction_descriptor": 0.284,
+      "recovery_start_seconds": 1998.0,
+      "recovery_duration_seconds": 882.0
+    },
+    {
+      "profile_id": "RG05",
+      "normalized_coordinates": [0.87, 0.73, 0.57],
+      "plateau_supply_fraction_descriptor": 0.324,
+      "recovery_start_seconds": 2238.0,
+      "recovery_duration_seconds": 642.0
+    }
+  ],
+  "validation_profiles": [
+    {
+      "profile_id": "RW01",
+      "normalized_coordinates": [0.09375, 0.03125, 0.0625],
+      "plateau_supply_fraction_descriptor": 0.16875,
+      "recovery_start_seconds": 1818.75,
+      "recovery_duration_seconds": 337.5
+    },
+    {
+      "profile_id": "RW02",
+      "normalized_coordinates": [0.21875, 0.65625, 0.4375],
+      "plateau_supply_fraction_descriptor": 0.19375,
+      "recovery_start_seconds": 2193.75,
+      "recovery_duration_seconds": 562.5
+    },
+    {
+      "profile_id": "RW03",
+      "normalized_coordinates": [0.34375, 0.28125, 0.8125],
+      "plateau_supply_fraction_descriptor": 0.21875,
+      "recovery_start_seconds": 1968.75,
+      "recovery_duration_seconds": 787.5
+    },
+    {
+      "profile_id": "RW04",
+      "normalized_coordinates": [0.46875, 0.90625, 0.1875],
+      "plateau_supply_fraction_descriptor": 0.24375,
+      "recovery_start_seconds": 2343.75,
+      "recovery_duration_seconds": 412.5
+    },
+    {
+      "profile_id": "RW05",
+      "normalized_coordinates": [0.59375, 0.53125, 0.5625],
+      "plateau_supply_fraction_descriptor": 0.26875,
+      "recovery_start_seconds": 2118.75,
+      "recovery_duration_seconds": 637.5
+    },
+    {
+      "profile_id": "RW06",
+      "normalized_coordinates": [0.71875, 0.15625, 0.9375],
+      "plateau_supply_fraction_descriptor": 0.29375,
+      "recovery_start_seconds": 1893.75,
+      "recovery_duration_seconds": 862.5
+    },
+    {
+      "profile_id": "RW07",
+      "normalized_coordinates": [0.84375, 0.78125, 0.3125],
+      "plateau_supply_fraction_descriptor": 0.31875,
+      "recovery_start_seconds": 2268.75,
+      "recovery_duration_seconds": 487.5
+    },
+    {
+      "profile_id": "RW08",
+      "normalized_coordinates": [0.96875, 0.40625, 0.6875],
+      "plateau_supply_fraction_descriptor": 0.34375,
+      "recovery_start_seconds": 2043.75,
+      "recovery_duration_seconds": 712.5
+    }
+  ],
+  "cohort_contract": {
+    "development_profile_formula": "x=(i+0.35)/5; y=((2*i mod 5)+0.65)/5; z=((3*i mod 5)+0.85)/5",
+    "validation_profile_formula": "x=(i+0.75)/8; y=((5*i mod 8)+0.25)/8; z=((3*i mod 8)+0.50)/8",
+    "each_profile_is_crossed_with_both_mechanisms": true,
+    "development_reference_count": 10,
+    "validation_reference_count": 16,
+    "must_not_overlap_any_og_ho_xg_d_v_g_w_truth_or_prior_bank_coordinate": true,
+    "validation_is_consumed_when_first_validation_ctm_is_generated": true
+  },
+  "estimands": {
+    "scientific_unit": "ONE_PROFILE_BY_TRUTH_MECHANISM_REFERENCE",
+    "issue_time_order": [2100, 2700],
+    "semantic_components": [
+      {
+        "component": "FUTURE_TRAFFIC_STATE",
+        "target": "THREE_SENSOR_NOISELESS_CTM_60_SECOND_COUNTS_AFTER_ISSUE_TIME_THROUGH_3600",
+        "normalization": "SIXTY_SECOND_NOMINAL_LINK_CAPACITY_COUNT"
+      },
+      {
+        "component": "EVENT_SEVERITY",
+        "target": "NORMALIZED_PLATEAU_SEVERITY_COORDINATE",
+        "normalization": "UNIT_INTERVAL"
+      },
+      {
+        "component": "RECOVERY_TRAJECTORY",
+        "target": "MECHANISM_CONDITIONAL_RECOVERY_FACTOR_AT_EACH_ISSUE_TIME_AND_ONLY_ITS_FUTURE_300_SECOND_GRID_POINTS_THROUGH_3600",
+        "target_times_by_issue": {
+          "2100": [2100, 2400, 2700, 3000, 3300, 3600],
+          "2700": [2700, 3000, 3300, 3600]
+        },
+        "mechanism_conditional_definition": {
+          "shared_latent_supply_profile": "s(t)=1 for t<1200; p for 1200<=t<r; p+(1-p)*(t-r)/d for r<=t<r+d; 1 for t>=r+d, where p=0.15+0.20*x0, r=1800+600*x1, d=300+600*x2",
+          "SUPPLY_LOSS": "a(t)=s(t), the dimensionless primary-sink supply-to-capacity factor",
+          "FLOW_EQUIVALENT_DEMAND_CONTRACTION": "a(t)=min(1,(16/9)*s(t)), the dimensionless multiplier applied to both source demands"
+        },
+        "units": "DIMENSIONLESS",
+        "normalization": "UNIT_INTERVAL"
+      }
+    ],
+    "primary_score": "EQUAL_ONE_THIRD_WEIGHTED_MEAN_OF_COMPONENTWISE_DIMENSIONLESS_EMPIRICAL_CRPS",
+    "aggregation": "AVERAGE_WITHIN_COMPONENT_THEN_EQUAL_WEIGHT_COMPONENTS_THEN_EQUAL_WEIGHT_REFERENCES",
+    "coverage_levels": [0.80, 0.90],
+    "coverage_is_computed_separately_for_each_issue_time_and_semantic_component": true,
+    "also_report": [
+      "INTERVAL_SHARPNESS",
+      "METHOD_FAILURE_RATE",
+      "POSTERIOR_PHYSICAL_INVALIDITY_RATE",
+      "P95_WALL_LATENCY",
+      "ES_MDA_ENSEMBLE_COLLAPSE_DIAGNOSTICS",
+      "FOUR_DVAR_HESSIAN_DIAGNOSTICS",
+      "SMC_ESS_RESAMPLING_AND_ACCEPTANCE"
+    ]
+  },
+  "development_rule": {
+    "maximum_algorithm_versions_including_v0_1": 3,
+    "each_revision_must_be_declared_before_rerunning_rg": true,
+    "qualifying_method_requires_all_10_references_evaluable": true,
+    "issue_2700_total_crps_skill_over_prior_minimum": 0.10,
+    "issue_2700_each_component_must_not_be_worse_than_prior": true,
+    "issue_2100_total_crps_must_not_exceed_prior_by_more_than_fraction": 0.05,
+    "absolute_coverage_error_maximum_for_each_issue_and_component": 0.15,
+    "no_hard_physical_nonfinite_or_budget_violation": true,
+    "selection": "LOWEST_ISSUE_2700_PRIMARY_SCORE_AMONG_QUALIFYING_METHODS",
+    "tie_break": "LOWER_P95_WALL_LATENCY_THEN_FIXED_METHOD_ORDER",
+    "if_no_method_qualifies": "STOP_WITHOUT_GENERATING_RW"
+  },
+  "validation_rule": {
+    "all_three_frozen_methods_are_run_but_only_the_development_selected_method_can_QUALIFY": true,
+    "all_16_selected_method_references_must_be_evaluable": true,
+    "issue_2700_total_crps_skill_over_prior_minimum": 0.10,
+    "issue_2700_each_component_must_not_be_worse_than_prior": true,
+    "issue_2100_total_crps_skill_over_prior_minimum": 0.0,
+    "absolute_coverage_error_maximum_for_each_issue_and_component": 0.125,
+    "no_hard_physical_nonfinite_or_budget_violation": true,
+    "scientific_early_stop_allowed": false,
+    "pass_status": "ONE_SHOT_CONDITIONAL_SYNTHETIC_RPLUS_QUALIFIED",
+    "negative_status": "ONE_SHOT_CONDITIONAL_SYNTHETIC_RPLUS_NOT_QUALIFIED",
+    "pass_only_selects_a_STRONG_RPLUS_BASELINE_FOR_A_FUTURE_INDEPENDENT_STUDY": true
+  }
+}
