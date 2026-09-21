@@ -146,10 +146,13 @@
       "family": "TEMPERED_RESAMPLE_MOVE_PARTICLE_SMOOTHER",
       "particle_count": 512,
       "tempering_ess_target_fraction": 0.80,
+      "tempering_bridge_target": "CONDITIONAL_ESS",
+      "conditional_ess_formula": "N*(sum_i w_i*exp(delta_beta*ell_i))^2/(sum_i w_i*exp(2*delta_beta*ell_i))",
       "resample_threshold_fraction": 0.50,
-      "maximum_tempering_bridges_per_issue_time": 3,
+      "tempering_move_stages_per_issue_time": 3,
       "first_two_bridges": "LARGEST_BETA_INCREMENT_WITH_PREDICTED_ESS_AT_LEAST_0P80N",
       "third_bridge": "FORCE_BETA_TO_ONE",
+      "move_at_beta_one_if_reached_early": "USE_REMAINING_STAGES_AS_POSTERIOR_REJUVENATION",
       "resampling": "SYSTEMATIC",
       "move_kernel": "REFLECTED_GAUSSIAN_RANDOM_WALK_METROPOLIS",
       "proposal_scale": "2.38_SQUARED_OVER_DIMENSION_TIMES_WEIGHTED_PARTICLE_COVARIANCE",
@@ -158,7 +161,7 @@
       "move_forward_call_cap_per_issue_time": 1536,
       "posterior_predictive_call_count_per_issue_time": 512,
       "issue_2700_uses_incremental_likelihood_ONLY": true,
-      "failure_if_beta_one_is_not_reached_within_three_bridges": true,
+      "failure_if_beta_one_is_not_reached_by_third_stage": true,
       "posterior_draw_count": 512,
       "random_seed": 2026092213
     }

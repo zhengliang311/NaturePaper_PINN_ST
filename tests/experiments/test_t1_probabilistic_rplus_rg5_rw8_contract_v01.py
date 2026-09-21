@@ -203,7 +203,7 @@ def test_methods_scores_and_complete_budget_are_exact() -> None:
     ) == int(config["resource_contract"]["full_horizon_ltm_forward_call_cap_per_method_reference"])
     smc = methods[2]
     smc_per_issue = (
-        int(smc["maximum_tempering_bridges_per_issue_time"])
+        int(smc["tempering_move_stages_per_issue_time"])
         * int(smc["move_sweeps_per_tempering_bridge"])
         * int(smc["proposal_forward_calls_per_sweep"])
         + int(smc["posterior_predictive_call_count_per_issue_time"])
@@ -212,6 +212,7 @@ def test_methods_scores_and_complete_budget_are_exact() -> None:
     assert 2 * smc_per_issue == int(
         config["resource_contract"]["full_horizon_ltm_forward_call_cap_per_method_reference"]
     )
+    assert smc["tempering_bridge_target"] == "CONDITIONAL_ESS"
 
     budget = config["resource_contract"]
     reference_count = 2 * (
