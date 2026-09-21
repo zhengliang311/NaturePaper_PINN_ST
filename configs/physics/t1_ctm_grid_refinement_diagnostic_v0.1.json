@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "T1-CTM-GRID-REFINEMENT-DIAGNOSTIC-v0.1",
+  "scientific_role": "EXPLORATORY_POST_RESULT_NUMERICAL_DISCRETIZATION_DIAGNOSTIC",
+  "reuse_contract": {
+    "set_valued_config_path": "configs/physics/t1_ctm25_ltm_set_valued_sequential_qualification_v0.1.json",
+    "set_valued_experiment_id": "T1-CTM25-LTM-SET-VALUED-SEQUENTIAL-QUALIFICATION-v0.1",
+    "selected_supply_loss_profiles": ["XG01", "XG06", "XG02"],
+    "selection_explanation": "XG01 and XG06 are post-result failure cases; XG02 is a post-result passing control.",
+    "existing_25m_summary_is_read_only_and_not_recomputed": true,
+    "unchanged_25m_qualification_status": "CROSS_GENERATOR_SET_VALUED_SEQUENTIAL_NOT_QUALIFIED",
+    "issue_times_seconds": [1500, 3600],
+    "information_designs": ["sparse_async", "full_zero_delay_reference"],
+    "absolute_tolerance_vehicles_is_not_changed": 0.5
+  },
+  "grid_refinements": [
+    {"cell_width_m": 12.5, "time_step_seconds": 0.5, "cells_per_link": 40, "solver_steps_per_run": 7200},
+    {"cell_width_m": 6.25, "time_step_seconds": 0.25, "cells_per_link": 80, "solver_steps_per_run": 14400}
+  ],
+  "observation_operator": {
+    "sensor_order": ["PRIMARY_SINK_DISCHARGE", "BYPASS_SINK_DISCHARGE", "DIVERGE_PRIMARY_MOVEMENT"],
+    "expected_time_bin_count": 40,
+    "sensor_count": 3,
+    "observation_start_seconds": 1200,
+    "minute_interval_seconds": 60,
+    "maximum_absolute_residual_units": "vehicles",
+    "mean_absolute_residual_units": "vehicles"
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "supported_python": ">=3.11,<3.14",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_CTM_GRID_REFINEMENT_DIAGNOSTIC_V01",
+    "allowed_output_files": ["run.log", "run-summary.json"]
+  },
+  "execution_budget": {
+    "ctm_run_count": 6,
+    "ltm_run_count": 3,
+    "total_run_count": 9,
+    "ctm_solver_steps": 64800,
+    "ltm_solver_steps": 10800,
+    "total_solver_steps": 75600,
+    "ctm_cell_updates": 21600000,
+    "ltm_link_steps": 54000,
+    "residual_row_count": 24
+  },
+  "interpretation": "Exploratory comparison of same-coordinate exact-LTM and progressively refined CTM count observations for three already inspected supply-loss profiles. No new qualification or altered tolerance is inferred."
+}
