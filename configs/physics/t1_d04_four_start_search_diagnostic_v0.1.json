@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "T1-D04-FOUR-START-SEARCH-DIAGNOSTIC-v0.1",
+  "scientific_role": "RETROSPECTIVE_CONSUMED_D04_SINGLE_ROW_SEARCH_PATH_DIAGNOSTIC",
+  "base_config_relative_path": "configs/physics/t1_complete_search_d4_v8_cross_generator_v0.1.json",
+  "target": {
+    "cohort": "COMPLETE_SEARCH_DEVELOPMENT",
+    "profile_id": "D04",
+    "truth_mechanism": "SUPPLY_LOSS",
+    "information_design": "sparse_async",
+    "issue_time_seconds": 3600,
+    "expected_available_observation_count": 26,
+    "absolute_tolerance_vehicles": 0.5
+  },
+  "start_selection": {
+    "fixed_bank_candidate_count": 4096,
+    "selected_start_count": 4,
+    "ordering": [
+      "MAXIMUM_ABSOLUTE_AVAILABLE_COUNT_RESIDUAL_ASCENDING",
+      "HALTON_SEQUENCE_INDEX_ASCENDING"
+    ],
+    "pairwise_normalized_linf_must_be_strictly_greater_than": 0.0927734375,
+    "radius_derivation": "SUM_OF_AXIS_MAXIMUM_PATH_DISPLACEMENT_63_OVER_1024_AND_ENDPOINT_MAXIMUM_OFFSET_32_OVER_1024",
+    "all_starts_selected_before_any_local_request": true,
+    "truth_profile_or_truth_residual_available_to_selector": false,
+    "full_zero_delay_observations_available_to_selector": false
+  },
+  "local_search_contract": {
+    "axis_normalized_step_sequence": [
+      0.03125,
+      0.015625,
+      0.0078125,
+      0.00390625,
+      0.001953125,
+      0.0009765625
+    ],
+    "axis_request_count_per_start": 36,
+    "endpoint_normalized_step_sequence": [
+      0.03125,
+      0.015625,
+      0.0078125,
+      0.00390625
+    ],
+    "endpoint_direction_count_per_scale": 26,
+    "endpoint_request_count_per_start": 104,
+    "early_stop_allowed": false,
+    "paths_are_independent": true,
+    "one_path_result_may_seed_another_path": false
+  },
+  "reproduction_contract": {
+    "absolute_residual_tolerance_vehicles": 1e-8,
+    "first_start_sequence_index": 3886,
+    "first_start_normalized": [
+      0.871000671748095,
+      0.395669158430026,
+      0.51805197749979
+    ],
+    "first_start_residual_vehicles": 0.6310686794212756,
+    "first_path_best_residual_vehicles": 0.558182933838065
+  },
+  "execution_budget": {
+    "ctm_run_count": 1,
+    "ctm_solver_steps": 14400,
+    "ctm_cell_updates": 5760000,
+    "global_candidate_ltm_request_count": 4096,
+    "axis_ltm_request_count": 144,
+    "endpoint_neighborhood_ltm_request_count": 416,
+    "post_search_truth_ltm_request_count": 1,
+    "maximum_ltm_run_count": 4657,
+    "maximum_ltm_solver_steps": 16765200,
+    "maximum_ltm_link_steps": 83826000,
+    "maximum_total_run_count": 4658,
+    "maximum_total_solver_steps": 16779600,
+    "search_exact_objective_evaluation_count": 4656,
+    "search_available_component_comparison_count": 121056,
+    "post_search_truth_component_comparison_count": 26
+  },
+  "decision_rule": {
+    "positive_status": "FOUR_START_PATH_DIAGNOSTIC_RECOVERED_CONSUMED_D04",
+    "negative_status": "FOUR_START_PATH_DIAGNOSTIC_NOT_RECOVERED_CONSUMED_D04",
+    "positive_if_minimum_supply_loss_residual_at_most_vehicles": 0.5,
+    "technical_failure_status": "TECHNICALLY_INVALID",
+    "physical_failure_status": "PHYSICALLY_INVALID"
+  },
+  "server_execution_policy": {
+    "server_only": true,
+    "required_acknowledgement": "ACK_SERVER_ONLY_T1_D04_FOUR_START_SEARCH_DIAGNOSTIC_V01",
+    "required_operating_system": "Linux",
+    "minimum_python": "3.11",
+    "maximum_python_exclusive": "3.14",
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json"
+    ]
+  },
+  "claim_boundary": {
+    "consumed_development_case_only": true,
+    "not_an_independent_validation": true,
+    "does_not_revise_formal_d4_result": true,
+    "does_not_establish_mechanism_separation": true,
+    "does_not_authorize_original_v8": true,
+    "does_not_authorize_probabilistic_r_plus": true,
+    "does_not_authorize_hybrid_gp3_or_submission_claims": true
+  }
+}
