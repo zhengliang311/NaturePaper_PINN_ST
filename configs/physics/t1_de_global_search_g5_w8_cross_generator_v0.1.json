@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "T1-DE-GLOBAL-SEARCH-G5-W8-CROSS-GENERATOR-v0.1",
+  "scientific_role": "T1_REFERENCE_CONTINUOUS_GLOBAL_SEARCH_DEVELOPMENT_AND_NEW_ONE_SHOT_VALIDATION",
+  "reuse_contract": {
+    "complete_search_config_path": "configs/physics/t1_complete_search_d4_v8_cross_generator_v0.1.json",
+    "complete_search_experiment_id": "T1-COMPLETE-SEARCH-D4-V8-CROSS-GENERATOR-v0.1",
+    "mechanism_order": [
+      "SUPPLY_LOSS",
+      "FLOW_EQUIVALENT_DEMAND_CONTRACTION"
+    ],
+    "information_design_order": [
+      "sparse_async",
+      "full_zero_delay_reference"
+    ],
+    "issue_times_seconds": [1500, 3600],
+    "absolute_tolerance_vehicles": 0.5,
+    "old_truth_cohorts_that_must_not_overlap": ["OG", "HO", "XG", "D", "V"],
+    "old_halton_bank_must_not_overlap": true
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "supported_python": ">=3.11,<3.14",
+    "required_numpy_version": "2.4.4",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_DE_GLOBAL_SEARCH_G5_W8_CROSS_GENERATOR_V01",
+    "development_reference_worker_count": 10,
+    "validation_reference_worker_count": 16,
+    "parallel_unit": "ONE_REFERENCE_WITH_ALL_SEARCHES_IN_ITS_CURRENT_STAGE",
+    "all_workers_must_share_one_host_and_environment": true,
+    "machines_workers_and_random_streams_are_not_scientific_replicates": true,
+    "allowed_output_files": ["run.log", "run-summary.json"]
+  },
+  "reference_generator": {
+    "method": "GODUNOV_CTM",
+    "cell_width_m": 6.25,
+    "time_step_seconds": 0.25,
+    "link_count": 5,
+    "cells_per_link": 80,
+    "cell_count": 400,
+    "solver_steps_per_run": 14400,
+    "development_reference_count": 10,
+    "validation_reference_count": 16
+  },
+  "observation_operator": {
+    "expected_time_bin_count": 40,
+    "sensor_count": 3,
+    "expected_slot_count": 120,
+    "sensor_order": [
+      "PRIMARY_SINK_DISCHARGE",
+      "BYPASS_SINK_DISCHARGE",
+      "DIVERGE_PRIMARY_MOVEMENT"
+    ],
+    "expected_available_slot_count": {
+      "sparse_async": {"1500": 2, "3600": 26},
+      "full_zero_delay_reference": {"1500": 15, "3600": 120}
+    }
+  },
+  "development_profiles": [
+    {
+      "profile_id": "G01",
+      "normalized_coordinates": [0.1, 0.1, 0.1],
+      "plateau_supply_fraction_descriptor": 0.17,
+      "recovery_start_seconds": 1860.0,
+      "recovery_duration_seconds": 360.0
+    },
+    {
+      "profile_id": "G02",
+      "normalized_coordinates": [0.3, 0.5, 0.7],
+      "plateau_supply_fraction_descriptor": 0.21,
+      "recovery_start_seconds": 2100.0,
+      "recovery_duration_seconds": 720.0
+    },
+    {
+      "profile_id": "G03",
+      "normalized_coordinates": [0.5, 0.9, 0.3],
+      "plateau_supply_fraction_descriptor": 0.25,
+      "recovery_start_seconds": 2340.0,
+      "recovery_duration_seconds": 480.0
+    },
+    {
+      "profile_id": "G04",
+      "normalized_coordinates": [0.7, 0.3, 0.9],
+      "plateau_supply_fraction_descriptor": 0.29,
+      "recovery_start_seconds": 1980.0,
+      "recovery_duration_seconds": 840.0
+    },
+    {
+      "profile_id": "G05",
+      "normalized_coordinates": [0.9, 0.7, 0.5],
+      "plateau_supply_fraction_descriptor": 0.33,
+      "recovery_start_seconds": 2220.0,
+      "recovery_duration_seconds": 600.0
+    }
+  ],
+  "validation_profiles": [
+    {
+      "profile_id": "W01",
+      "normalized_coordinates": [0.03125, 0.0625, 0.09375],
+      "plateau_supply_fraction_descriptor": 0.15625,
+      "recovery_start_seconds": 1837.5,
+      "recovery_duration_seconds": 356.25
+    },
+    {
+      "profile_id": "W02",
+      "normalized_coordinates": [0.15625, 0.4375, 0.71875],
+      "plateau_supply_fraction_descriptor": 0.18125,
+      "recovery_start_seconds": 2062.5,
+      "recovery_duration_seconds": 731.25
+    },
+    {
+      "profile_id": "W03",
+      "normalized_coordinates": [0.28125, 0.8125, 0.34375],
+      "plateau_supply_fraction_descriptor": 0.20625,
+      "recovery_start_seconds": 2287.5,
+      "recovery_duration_seconds": 506.25
+    },
+    {
+      "profile_id": "W04",
+      "normalized_coordinates": [0.40625, 0.1875, 0.96875],
+      "plateau_supply_fraction_descriptor": 0.23125,
+      "recovery_start_seconds": 1912.5,
+      "recovery_duration_seconds": 881.25
+    },
+    {
+      "profile_id": "W05",
+      "normalized_coordinates": [0.53125, 0.5625, 0.59375],
+      "plateau_supply_fraction_descriptor": 0.25625,
+      "recovery_start_seconds": 2137.5,
+      "recovery_duration_seconds": 656.25
+    },
+    {
+      "profile_id": "W06",
+      "normalized_coordinates": [0.65625, 0.9375, 0.21875],
+      "plateau_supply_fraction_descriptor": 0.28125,
+      "recovery_start_seconds": 2362.5,
+      "recovery_duration_seconds": 431.25
+    },
+    {
+      "profile_id": "W07",
+      "normalized_coordinates": [0.78125, 0.3125, 0.84375],
+      "plateau_supply_fraction_descriptor": 0.30625,
+      "recovery_start_seconds": 1987.5,
+      "recovery_duration_seconds": 806.25
+    },
+    {
+      "profile_id": "W08",
+      "normalized_coordinates": [0.90625, 0.6875, 0.46875],
+      "plateau_supply_fraction_descriptor": 0.33125,
+      "recovery_start_seconds": 2212.5,
+      "recovery_duration_seconds": 581.25
+    }
+  ],
+  "search_contract": {
+    "candidate_generator": "EXACT_INDEPENDENT_CUMULATIVE_CURVE_LTM",
+    "algorithm": "SYNCHRONOUS_DE_RAND_1_BIN",
+    "normalized_parameter_bounds": [[0.0, 1.0], [0.0, 1.0], [0.0, 1.0]],
+    "population_size": 64,
+    "generation_count_after_initial_population": 63,
+    "exact_objective_evaluations_per_search": 4096,
+    "mutation_factor": 0.8,
+    "crossover_probability": 0.9,
+    "synchronous_population_update": true,
+    "initial_population": {
+      "type": "RANK_ONE_LATIN_HYPERCUBE",
+      "coordinate_multipliers": [1, 21, 43],
+      "stratum_offset": 0.5,
+      "formula": "(((multiplier_j * i) mod 64) + 0.5) / 64 for i=0,...,63"
+    },
+    "random_stream": {
+      "bit_generator": "PCG64",
+      "seed": 2026092101,
+      "same_initial_state_for_every_search": true,
+      "selection": "THREE_ORDERED_DISTINCT_INDICES_UNIFORMLY_WITHOUT_REPLACEMENT_EXCLUDING_TARGET",
+      "forced_crossover_coordinate": true
+    },
+    "boundary_handling": "TRIANGULAR_REFLECTION_WITH_PERIOD_TWO_PER_COORDINATE",
+    "selection_tie_break": "LOWER_RESIDUAL_THEN_NORMALIZED_LEXICOGRAPHIC_ORDER",
+    "all_generations_are_executed": true,
+    "feasibility_early_stop_allowed": false,
+    "truth_coordinates_or_truth_mechanism_available_to_search": false,
+    "unavailable_observations_are_structurally_masked": true,
+    "finite_feasibility_rule": "MAXIMUM_ABSOLUTE_AVAILABLE_VEHICLE_COUNT_RESIDUAL_AT_MOST_0P5",
+    "cache_scope": "WITHIN_ONE_REFERENCE_AND_ONE_EXECUTION_STAGE",
+    "cache_key": "MECHANISM_AND_THREE_PARAMETER_COORDINATES_ROUNDED_AS_EXISTING_RUNNER",
+    "cache_hits_reduce_solver_runs_but_not_REQUESTS_OR_OBJECTIVE_EVALUATIONS": true
+  },
+  "development_stage_rule": {
+    "screen": {
+      "information_design": "sparse_async",
+      "issue_time_seconds": 3600,
+      "reference_count": 10,
+      "row_count": 10,
+      "search_count": 20,
+      "required_row_status": "FINITE_MECHANISM_SEPARATED",
+      "all_rows_must_pass_before_remaining_conditions": true,
+      "negative_status": "DEVELOPMENT_SPARSE_TERMINAL_SCREEN_NOT_QUALIFIED"
+    },
+    "remaining_condition_order": [
+      ["sparse_async", 1500],
+      ["full_zero_delay_reference", 1500],
+      ["full_zero_delay_reference", 3600]
+    ],
+    "complete": {
+      "reference_count": 10,
+      "row_count": 40,
+      "search_count": 80,
+      "required_row_status": "FINITE_MECHANISM_SEPARATED",
+      "truth_must_be_within_tolerance_for_every_row": true,
+      "pass_status": "DEVELOPMENT_QUALIFIED_NEW_VALIDATION_AUTHORIZED",
+      "negative_status": "DEVELOPMENT_NOT_QUALIFIED_NEW_VALIDATION_NOT_RUN"
+    }
+  },
+  "validation_stage_rule": {
+    "reference_count": 16,
+    "row_count": 64,
+    "search_count": 128,
+    "required_row_status": "FINITE_MECHANISM_SEPARATED",
+    "truth_must_be_within_tolerance_for_every_row": true,
+    "one_shot": true,
+    "scientific_early_stop_allowed": false,
+    "pass_status": "ONE_SHOT_NEW_VALIDATION_QUALIFIED",
+    "negative_status": "ONE_SHOT_NEW_VALIDATION_NOT_QUALIFIED",
+    "profiles_are_consumed_after_any_reference_generation": true
+  },
+  "row_status": {
+    "both_mechanisms_empty": "SEARCH_FAILURE",
+    "both_mechanisms_nonempty": "MECHANISM_AMBIGUITY",
+    "only_correct_mechanism_nonempty": "FINITE_MECHANISM_SEPARATED",
+    "only_incorrect_mechanism_nonempty": "MECHANISM_MISCLASSIFICATION"
+  },
+  "execution_budget": {
+    "development_sparse_terminal_screen": {
+      "ctm_run_count": 10,
+      "ctm_solver_steps": 144000,
+      "ctm_cell_updates": 57600000,
+      "search_count": 20,
+      "search_ltm_request_count": 81920,
+      "post_search_truth_ltm_request_count": 10,
+      "maximum_ltm_run_count": 81930,
+      "maximum_total_run_count": 81940,
+      "search_exact_objective_evaluation_count": 81920,
+      "search_available_component_comparison_count": 2129920,
+      "post_search_truth_residual_evaluation_count": 10,
+      "post_search_truth_component_comparison_count": 260,
+      "maximum_ltm_solver_steps": 294948000,
+      "maximum_ltm_link_steps": 1474740000,
+      "maximum_total_solver_steps": 295092000,
+      "maximum_assumes_no_cache_deduplication": true
+    },
+    "complete_development": {
+      "ctm_run_count": 10,
+      "ctm_solver_steps": 144000,
+      "ctm_cell_updates": 57600000,
+      "search_count": 80,
+      "search_ltm_request_count": 327680,
+      "post_search_truth_ltm_request_count": 10,
+      "maximum_ltm_run_count": 327690,
+      "maximum_total_run_count": 327700,
+      "search_exact_objective_evaluation_count": 327680,
+      "search_available_component_comparison_count": 13352960,
+      "post_search_truth_residual_evaluation_count": 40,
+      "post_search_truth_component_comparison_count": 1630,
+      "maximum_ltm_solver_steps": 1179684000,
+      "maximum_ltm_link_steps": 5898420000,
+      "maximum_total_solver_steps": 1179828000,
+      "maximum_assumes_no_cache_deduplication": true
+    },
+    "validation_increment": {
+      "ctm_run_count": 16,
+      "ctm_solver_steps": 230400,
+      "ctm_cell_updates": 92160000,
+      "search_count": 128,
+      "search_ltm_request_count": 524288,
+      "post_search_truth_ltm_request_count": 16,
+      "maximum_ltm_run_count": 524304,
+      "maximum_total_run_count": 524320,
+      "search_exact_objective_evaluation_count": 524288,
+      "search_available_component_comparison_count": 21364736,
+      "post_search_truth_residual_evaluation_count": 64,
+      "post_search_truth_component_comparison_count": 2608,
+      "maximum_ltm_solver_steps": 1887494400,
+      "maximum_ltm_link_steps": 9437472000,
+      "maximum_total_solver_steps": 1887724800,
+      "maximum_assumes_no_cache_deduplication": true
+    },
+    "maximum_complete_run": {
+      "ctm_run_count": 26,
+      "ctm_solver_steps": 374400,
+      "ctm_cell_updates": 149760000,
+      "search_count": 208,
+      "search_ltm_request_count": 851968,
+      "post_search_truth_ltm_request_count": 26,
+      "maximum_ltm_run_count": 851994,
+      "maximum_total_run_count": 852020,
+      "search_exact_objective_evaluation_count": 851968,
+      "search_available_component_comparison_count": 34717696,
+      "post_search_truth_residual_evaluation_count": 104,
+      "post_search_truth_component_comparison_count": 4238,
+      "maximum_ltm_solver_steps": 3067178400,
+      "maximum_ltm_link_steps": 15335892000,
+      "maximum_total_solver_steps": 3067552800,
+      "maximum_assumes_no_cache_deduplication": true
+    }
+  },
+  "technical_failure_status": "TECHNICAL_INVALIDITY",
+  "physical_failure_status": "PHYSICAL_INVALIDITY",
+  "claim_boundary": {
+    "development_references_are_not_validation_evidence": true,
+    "original_v_profiles_are_not_used": true,
+    "new_validation_is_valid_only_for_this_frozen_method": true,
+    "finite_budget_global_heuristic_is_not_continuous_domain_exhaustion": true,
+    "success_only_authorizes": "A_SEPARATE_PROSPECTIVE_PROBABILISTIC_R_PLUS_ASSIMILATION_DESIGN",
+    "does_not_establish": [
+      "GLOBAL_OPTIMALITY_OR_CONTINUOUS_PARAMETER_DOMAIN_EXHAUSTION",
+      "UNIQUE_PARAMETER_RECOVERY",
+      "NOISY_OR_MISSING_FIELD_MEASUREMENT_PERFORMANCE",
+      "UNKNOWN_EVENT_LOCATION_OR_ONSET_PERFORMANCE",
+      "STRUCTURAL_MODEL_FORM_ROBUSTNESS_BEYOND_SHARED_FIRST_ORDER_LWR",
+      "HYBRID_OR_PINN_ADVANTAGE",
+      "GP3_OR_GP3P",
+      "REAL_CITY_TRAFFIC_SIGNAL_CONTROL_RESILIENCE",
+      "PUBLICATION_READINESS"
+    ]
+  }
+}
