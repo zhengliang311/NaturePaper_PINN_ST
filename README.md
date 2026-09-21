@@ -205,6 +205,16 @@ holdout profiles 一次性验证。详见
 诊断和 128 条有限集合包含关系，并同时记录所有并存科学失败原因。设计尚未产生交通演化结果。
 详见[T1 CTM--LTM 集合值序贯资格设计](docs/audits/t1_ctm25_ltm_set_valued_sequential_qualification_design_2026-09-20.md)。
 
+该跨生成器研究已在 GPU2 完成全部 16 条 CTM 参考、8,208 条 exact-LTM 轨迹与 64 个
+评估行，预算和物理条件均闭合。57 行仅保留正确机制，但供给损失的 3600 s 全信息终点有
+7 行固定候选双空；事后同参数诊断将其区分为 5 行有限库遗漏和 2 行 CTM--LTM 同参数
+残差超出固定包络，并发现 1 行稀疏信息的参数补偿。因此当前有限 Reference 估计器未取得
+跨生成器序贯测量资格，不进入 R+ 或 Hybrid 的确认性比较。详见
+[T1 CTM--LTM 集合值序贯结果](docs/audits/t1_ctm25_ltm_set_valued_sequential_qualification_result_2026-09-21.md)。
+为区分 25 m CTM 离散误差与更持久的跨生成器差异，另在已消耗 XG01/XG06 失败病例及
+XG02 对照上固定更细网格诊断；这只是探索性数值分析，不回写资格。见
+[T1 CTM 网格离散诊断设计](docs/audits/t1_ctm_ltm_grid_refinement_diagnostic_design_2026-09-21.md)。
+
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
 误差高 13.27%、全局质量残差高 34.54%，训练时间高 60.32%，没有形成一致优势。

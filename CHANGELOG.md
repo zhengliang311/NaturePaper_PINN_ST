@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-09-21 — Cross-generator set-valued T1 result
+
+- Completed the prespecified 16-reference CTM-to-LTM qualification with exact
+  budgets: 16 CTM and 8,208 LTM runs, 64 evaluation rows, 128 valid finite-set
+  inclusions, 524,288 fixed-bank objectives and 64 post-search truth residuals.
+  Seven supply-loss rows had empty finite sets at the full-information 3600 s
+  endpoint. Five reflected finite-bank omission; two also had nominal-truth
+  CTM--LTM residuals above 0.5 vehicles. The fixed estimator did not qualify;
+  no R+ or Hybrid confirmatory comparison was started.
+- Prespecified a separate exploratory fixed-Courant grid diagnostic on two
+  consumed failure cases and one consumed control; it does not reopen the
+  negative qualification or use an independent holdout.
+
 ## 2026-09-20 — Off-grid, diagnostic and SUMO-envelope results
 
 - Completed the eight-seed A02 collapse diagnostic: hard clipping produced two
