@@ -82,12 +82,12 @@
     "technical_failure_status": "TECHNICALLY_INVALID",
     "physical_failure_status": "PHYSICALLY_INVALID"
   },
-  "server_execution_policy": {
-    "server_only": true,
-    "required_acknowledgement": "ACK_SERVER_ONLY_T1_D04_FOUR_START_SEARCH_DIAGNOSTIC_V01",
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_D04_FOUR_START_SEARCH_DIAGNOSTIC_V01",
     "required_operating_system": "Linux",
-    "minimum_python": "3.11",
-    "maximum_python_exclusive": "3.14",
+    "supported_python": ">=3.11,<3.14",
+    "machines_are_not_scientific_replicates": true,
     "allowed_output_files": [
       "run.log",
       "run-summary.json"
