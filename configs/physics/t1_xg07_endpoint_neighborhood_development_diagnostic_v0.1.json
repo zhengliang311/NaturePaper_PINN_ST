@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "T1-XG07-ENDPOINT-NEIGHBORHOOD-DEVELOPMENT-DIAGNOSTIC-v0.1",
+  "scientific_role": "RETROSPECTIVE_SEARCH_DEVELOPMENT_ONLY",
+  "reuse_contract": {
+    "local_search_config_path": "configs/physics/t1_ctm25_ltm_local_search_development_diagnostic_v0.1.json",
+    "local_search_experiment_id": "T1-CTM25-LTM-LOCAL-SEARCH-DEVELOPMENT-DIAGNOSTIC-v0.1",
+    "local_search_summary_path": "artifacts/remote_evidence/t1_local_diag_e4b4247_gpu2/run-summary.json",
+    "local_search_status": "DEVELOPMENT_DIAGNOSTIC_COMPLETED",
+    "original_qualification_status": "CROSS_GENERATOR_SET_VALUED_SEQUENTIAL_NOT_QUALIFIED",
+    "selected_profile_id": "XG07",
+    "mechanism": "SUPPLY_LOSS",
+    "information_design": "full_zero_delay_reference",
+    "issue_time_seconds": 3600,
+    "center_residual_consistency_absolute_tolerance_vehicles": 1e-8,
+    "truth_coordinates_and_post_search_truth_residuals_are_not_search_inputs": true,
+    "original_qualification_status_is_unchanged": true
+  },
+  "neighborhood": {
+    "normalized_step_sequence": [0.03125, 0.015625, 0.0078125, 0.00390625],
+    "coordinate_directions": [-1, 0, 1],
+    "exclude_zero_direction": true,
+    "direction_order": "lexicographic_cartesian_product",
+    "center_is_fixed_across_all_scales": true,
+    "all_neighbors_are_evaluated": true,
+    "early_stop_allowed": false,
+    "out_of_domain_or_duplicate_neighbor_action": "TECHNICAL_INVALIDITY_NO_CLIPPING",
+    "feasible_when_maximum_absolute_residual_vehicles_at_most": 0.5
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_XG07_ENDPOINT_NEIGHBORHOOD_DEVELOPMENT_V01",
+    "supported_python": ">=3.11,<3.14",
+    "allowed_output_files": ["run.log", "run-summary.json"]
+  },
+  "execution_budget_exact": {
+    "ctm_run_count": 1,
+    "ltm_run_count": 105,
+    "total_run_count": 106,
+    "ctm_solver_steps": 3600,
+    "ltm_solver_steps": 378000,
+    "total_solver_steps": 381600,
+    "ctm_cell_updates": 360000,
+    "ltm_link_steps": 1890000,
+    "center_ltm_request_count": 1,
+    "neighbor_ltm_request_count": 104,
+    "exact_residual_evaluation_count": 105
+  }
+}
