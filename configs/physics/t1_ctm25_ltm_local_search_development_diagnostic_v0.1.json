@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "T1-CTM25-LTM-LOCAL-SEARCH-DEVELOPMENT-DIAGNOSTIC-v0.1",
+  "scientific_role": "RETROSPECTIVE_LOCAL_SEARCH_DEVELOPMENT_ONLY",
+  "reuse_contract": {
+    "qualification_config_path": "configs/physics/t1_ctm25_ltm_set_valued_sequential_qualification_v0.1.json",
+    "qualification_experiment_id": "T1-CTM25-LTM-SET-VALUED-SEQUENTIAL-QUALIFICATION-v0.1",
+    "baseline_summary_path": "artifacts/remote_evidence/t1_crossgen_0706e55_gpu2/run-summary.json",
+    "baseline_status": "CROSS_GENERATOR_SET_VALUED_SEQUENTIAL_NOT_QUALIFIED",
+    "selected_supply_loss_profiles": ["XG03", "XG04", "XG05", "XG07", "XG08"],
+    "information_design": "full_zero_delay_reference",
+    "issue_time_seconds": 3600,
+    "absolute_tolerance_vehicles": 0.5,
+    "baseline_bank_best_is_the_only_start": true,
+    "start_residual_consistency_absolute_tolerance_vehicles": 0.00000001,
+    "truth_coordinates_and_post_search_truth_residuals_are_not_search_inputs": true,
+    "original_qualification_status_is_unchanged": true
+  },
+  "local_search": {
+    "mechanism": "SUPPLY_LOSS",
+    "start_count_per_profile": 1,
+    "normalized_step_sequence": [0.03125, 0.015625, 0.0078125, 0.00390625, 0.001953125, 0.0009765625],
+    "maximum_axis_neighbors_per_level": 6,
+    "all_levels_are_executed": true,
+    "early_convergence_stop_allowed": false,
+    "feasible_when_maximum_absolute_residual_vehicles_at_most": 0.5
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_CTM25_LTM_LOCAL_SEARCH_DEVELOPMENT_DIAGNOSTIC_V01",
+    "supported_python": ">=3.11,<3.14",
+    "allowed_output_files": ["run.log", "run-summary.json"]
+  },
+  "execution_budget_maximum": {
+    "ctm_run_count": 5,
+    "ltm_run_count": 185,
+    "total_run_count": 190,
+    "ctm_solver_steps": 18000,
+    "ltm_solver_steps": 666000,
+    "total_solver_steps": 684000,
+    "ctm_cell_updates": 1800000,
+    "ltm_link_steps": 3330000,
+    "seed_ltm_request_count": 5,
+    "axis_neighbor_ltm_request_count": 180,
+    "exact_residual_evaluation_count": 185
+  }
+}
