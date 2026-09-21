@@ -7,6 +7,11 @@
   budget for each candidate mechanism and information row. Five new development
   profiles and eight new one-shot validation profiles are disjoint from all
   prior cohorts and the old Halton bank; the original V8 remains unused.
+- Implemented the server-only G5/W8 runner with truth-blind search inputs,
+  reference-stage caches, complete-stage barriers and independent post-search
+  truth diagnostics. A reachable fractional-time defect in the reused supply
+  CTM arm was corrected so the 0.25 s-aligned W profiles retain their declared
+  recovery times; existing integer-time profiles are numerically unchanged.
 - Completed the consumed-D04 four-start diagnostic. All four independent
   36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
   tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the

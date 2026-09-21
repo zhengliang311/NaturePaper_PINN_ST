@@ -562,7 +562,7 @@ def _run_ltm_candidate(
 
 
 def _supply_ctm_arm(config: dict[str, Any], profile: dict[str, Any]) -> dict[str, Any]:
-    recovery_start = int(profile["recovery_start_seconds"])
+    recovery_start = float(profile["recovery_start_seconds"])
     return {
         "arm_id": "EVENT_RECOVERY",
         "primary_sink_supply_profile": "plateau_then_linear_recovery_to_full_capacity",
@@ -570,7 +570,7 @@ def _supply_ctm_arm(config: dict[str, Any], profile: dict[str, Any]) -> dict[str
         "onset_seconds": int(config["base_physics"]["event_onset_seconds_is_known"]),
         "plateau_end_seconds": recovery_start,
         "recovery_end_seconds": recovery_start
-        + int(profile["recovery_duration_seconds"]),
+        + float(profile["recovery_duration_seconds"]),
         "plateau_supply_fraction_of_capacity": float(
             profile["plateau_supply_fraction_descriptor"]
         ),
