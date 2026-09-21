@@ -214,10 +214,19 @@ def test_methods_scores_and_complete_budget_are_exact() -> None:
     assert np.isclose(sum(1.0 / value for value in es_mda["issue_2700_inflation_factors"]), 1.0)
     assert len(config["estimands"]["semantic_components"]) == 3
     recovery = config["estimands"]["semantic_components"][2]
-    assert recovery["target_times_by_issue"] == {
-        "2100": [2100, 2400, 2700, 3000, 3300, 3600],
-        "2700": [2700, 3000, 3300, 3600],
+    assert recovery["target_times_by_issue_and_mechanism"] == {
+        "2100": {
+            "SUPPLY_LOSS": [2100, 2400, 2700, 3000],
+            "FLOW_EQUIVALENT_DEMAND_CONTRACTION": [2100, 2400, 2700],
+        },
+        "2700": {
+            "SUPPLY_LOSS": [2700, 3000],
+            "FLOW_EQUIVALENT_DEMAND_CONTRACTION": [2700],
+        },
     }
+    assert config["estimands"]["coverage_aggregation"] == (
+        "AVERAGE_WITHIN_REFERENCE_TARGETS_THEN_EQUAL_WEIGHT_REFERENCES"
+    )
     four_dvar = methods[1]
     assert config["execution_policy"]["required_scipy_version"] == "1.17.1"
     assert four_dvar["prior_start_indices"] == list(range(0, 512, 8))

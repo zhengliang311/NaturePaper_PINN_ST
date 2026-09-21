@@ -47,6 +47,23 @@
   padding it to 4,096. Reference ordinals and every legal method-stream stage
   are now schedule-independent, and a per-start 4D-Var cap retains that path's
   deterministic best evaluated point; full orchestration remains fail-closed.
+- Completed the zero-traffic R+ implementation and orchestration review. The
+  common prior is solved once, adaptive caches remain method-reference private,
+  all three methods run before the same-coordinate truth diagnostic, and the
+  development-selected method cannot be replaced after one-shot validation is
+  consumed. Linux process parallelism is by reference on one software
+  environment; compact outputs are limited to `run.log` and
+  `run-summary.json`. Physical/technical failures retain honest partial resource
+  accounting, including common-prior and completed-development work. Forty-two
+  zero-traffic tests and the contract preflight pass; no RG/RW traffic state has
+  yet been evolved.
+- Removed structurally constant recovery targets before the first RG/RW run.
+  Supply-loss recovery is scored at 2100/2400/2700/3000 s and 2700/3000 s;
+  demand-contraction recovery is scored at 2100/2400/2700 s and 2700 s. Every
+  retained coordinate varies over the frozen common prior, so constant values
+  can no longer dilute CRPS or force coverage toward one. Coverage is now
+  averaged within each profile-mechanism reference and then equally across
+  references; raw pooled-target diagnostics remain report-only.
 - Completed the consumed-D04 four-start diagnostic. All four independent
   36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
   tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the

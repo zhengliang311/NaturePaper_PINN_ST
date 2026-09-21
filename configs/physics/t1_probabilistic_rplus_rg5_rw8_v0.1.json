@@ -43,6 +43,8 @@
     "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_PROBABILISTIC_RPLUS_RG5_RW8_V01",
     "all_references_and_methods_share_one_host_and_environment": true,
     "parallel_unit": "ONE_REFERENCE_WITH_ALL_THREE_METHODS",
+    "development_reference_worker_count": 10,
+    "validation_reference_worker_count": 16,
     "machines_workers_random_streams_and_noise_draws_are_not_scientific_replicates": true,
     "development_must_complete_before_validation": true,
     "validation_is_one_shot": true,
@@ -391,11 +393,19 @@
       },
       {
         "component": "RECOVERY_TRAJECTORY",
-        "target": "MECHANISM_CONDITIONAL_RECOVERY_FACTOR_AT_EACH_ISSUE_TIME_AND_ONLY_ITS_FUTURE_300_SECOND_GRID_POINTS_THROUGH_3600",
-        "target_times_by_issue": {
-          "2100": [2100, 2400, 2700, 3000, 3300, 3600],
-          "2700": [2700, 3000, 3300, 3600]
+        "target": "MECHANISM_CONDITIONAL_RECOVERY_FACTOR_AT_PREDECLARED_NONDEGENERATE_TIMES_ON_THE_NORMALIZED_PRIOR_SUPPORT",
+        "target_times_by_issue_and_mechanism": {
+          "2100": {
+            "SUPPLY_LOSS": [2100, 2400, 2700, 3000],
+            "FLOW_EQUIVALENT_DEMAND_CONTRACTION": [2100, 2400, 2700]
+          },
+          "2700": {
+            "SUPPLY_LOSS": [2700, 3000],
+            "FLOW_EQUIVALENT_DEMAND_CONTRACTION": [2700]
+          }
         },
+        "each_target_time_must_have_positive_range_over_the_common_prior": true,
+        "structurally_constant_times_are_excluded_before_any_rg_rw_traffic_evolution": true,
         "mechanism_conditional_definition": {
           "shared_latent_supply_profile": "s(t)=1 for t<1200; p for 1200<=t<r; p+(1-p)*(t-r)/d for r<=t<r+d; 1 for t>=r+d, where p=0.15+0.20*x0, r=1800+600*x1, d=300+600*x2",
           "SUPPLY_LOSS": "a(t)=s(t), the dimensionless primary-sink supply-to-capacity factor",
@@ -407,6 +417,7 @@
     ],
     "primary_score": "EQUAL_ONE_THIRD_WEIGHTED_MEAN_OF_COMPONENTWISE_DIMENSIONLESS_EMPIRICAL_CRPS",
     "aggregation": "AVERAGE_WITHIN_COMPONENT_THEN_EQUAL_WEIGHT_COMPONENTS_THEN_EQUAL_WEIGHT_REFERENCES",
+    "coverage_aggregation": "AVERAGE_WITHIN_REFERENCE_TARGETS_THEN_EQUAL_WEIGHT_REFERENCES",
     "scoring_contract": {
       "future_state_interval_selection": "MEASUREMENT_END_STRICTLY_GREATER_THAN_ISSUE_TIME_AND_AT_MOST_3600_SECONDS",
       "future_state_normalization_vehicles_per_60_seconds_by_sensor": [
