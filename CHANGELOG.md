@@ -2,6 +2,13 @@
 
 ## 2026-09-21 — Cross-generator set-valued T1 result
 
+- Completed the consumed-D04 four-start diagnostic. All four independent
+  36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
+  tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the
+  post-search same-parameter residual remained 0.035063 vehicles. Exact budgets,
+  cache accounting and physical diagnostics closed. The local-template route is
+  stopped on D04; K=8/K=16 are not attempted, and any replacement must use new
+  development data and a structurally different continuous or global search.
 - Completed the frozen D4 complete-search run: 31/32 rows separated the
   generating mechanism, while one D04 sparse terminal row remained empty at a
   0.558183-vehicle best residual. Its 0.035063-vehicle same-parameter residual

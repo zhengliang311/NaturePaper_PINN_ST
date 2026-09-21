@@ -72,6 +72,7 @@ Gate 只有在机器可读输入、结果、QC、失败记录和独立签字齐�
 - `t1_complete_search_d4_v8_cross_generator_design_2026-09-21.md`：冻结 6.25 m CTM、完整固定库加两级局部搜索、四个新开发剖面与八个一次性验证剖面；D 完整通过才可运行 V，并单独保留固定库的序贯包含分析。
 - `t1_complete_search_d4_v8_cross_generator_result_2026-09-21.md`：D4 的 31/32 行机制分离，唯一 D04 稀疏末时点行因搜索覆盖不足为空；同参数前向诊断、物理与预算均闭合，V8 按规则未运行。
 - `t1_d04_four_start_search_diagnostic_design_2026-09-21.md`：只在已消耗 D04 失败行上，以搜索几何确定的分离半径选择四个低残差固定库起点并完整运行原局部模板；诊断单路径依赖，不作新验证或机制分离。
+- `t1_d04_four_start_search_diagnostic_result_2026-09-21.md`：四条几何分离路径均未达到固定容限，联合最小残差仍为 `0.558183 veh`；预算、物理和后置同参数诊断闭合，故停止在 D04 上增加局部起点并转向全新资料上的连续或全局搜索。
 - `pinn_moving_shock_vertical_slice_design_2026-09-14.md`：标准强形式与弱控制体加 Kružkov 熵候选的单路段 moving-shock 固定开发设计。
 - `pinn_moving_shock_vertical_slice_result_2026-09-14.md`：8 个固定 moving-shock 场景的 GPU1 成对训练结果、真实计算预算与混合/阴性解释。
 - `pinn_moving_shock_coverage_revision_design_2026-09-19.md`：新 8 场景上四倍固定控制体覆盖、方法间等物理求值预算及结果解释规则。

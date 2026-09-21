@@ -1,0 +1,16 @@
+{"event":"RUN_STARTED","experiment_id":"T1-D04-FOUR-START-SEARCH-DIAGNOSTIC-v0.1","source_commit":"a95c20cea6470c8869bbc6b4741a9883c265c653"}
+{"event":"CTM_REFERENCE_STARTED","reference_id":"COMPLETE_SEARCH_DEVELOPMENT::D04::SUPPLY_LOSS"}
+{"event":"CTM_REFERENCE_COMPLETED","reference_id":"COMPLETE_SEARCH_DEVELOPMENT::D04::SUPPLY_LOSS","solver_steps":14400}
+{"candidate_count":4096,"event":"FIXED_SUPPLY_BANK_STARTED"}
+{"event":"FOUR_STARTS_SELECTED","sequence_indices":[3886,2938,238,106]}
+{"event":"PATH_STARTED","path_index":0,"sequence_index":3886}
+{"event":"PATH_COMPLETED","minimum_residual_vehicles":0.558182933838065,"path_index":0}
+{"event":"PATH_STARTED","path_index":1,"sequence_index":2938}
+{"event":"PATH_COMPLETED","minimum_residual_vehicles":0.7893860096092631,"path_index":1}
+{"event":"PATH_STARTED","path_index":2,"sequence_index":238}
+{"event":"PATH_COMPLETED","minimum_residual_vehicles":0.6871162997887836,"path_index":2}
+{"event":"PATH_STARTED","path_index":3,"sequence_index":106}
+{"event":"PATH_COMPLETED","minimum_residual_vehicles":0.7893860096153631,"path_index":3}
+{"event":"POST_SEARCH_TRUTH_DIAGNOSTIC_STARTED"}
+{"event":"POST_SEARCH_TRUTH_DIAGNOSTIC_COMPLETED","exact_residual_vehicles":0.035062880222984205}
+{"event":"FINAL","status":"FOUR_START_PATH_DIAGNOSTIC_NOT_RECOVERED_CONSUMED_D04"}
