@@ -2,6 +2,10 @@
 
 ## 2026-09-21 — Cross-generator set-valued T1 result
 
+- Ran a bounded retrospective local-search diagnostic on five consumed
+  fixed-bank omissions: 5 CTM and 185 exact-LTM trajectories, with 36
+  neighbors per case. Four cases gained a feasible same-mechanism candidate;
+  XG07 remained above 0.5 vehicles. No original qualification was revised.
 - Completed the separate GPU2 CTM grid diagnostic on consumed XG01/XG06 and
   XG02 profiles. Six refined CTM and three same-parameter LTM runs yielded 24
   observation residual rows with exact budgets and no hard physical violations.

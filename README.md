@@ -216,6 +216,10 @@ XG02 对照上完成更细网格诊断。XG01/XG06 的全信息末时点同参�
 `0.586/0.608 veh` 随 25→12.5→6.25 m 网格细化降至 `0.147/0.153 veh`，
 与 25 m CTM 离散误差贡献一致；这一已消耗病例的探索性结果不回写原资格。
 见[T1 CTM 网格离散诊断结果](docs/audits/t1_ctm_ltm_grid_refinement_diagnostic_result_2026-09-21.md)。
+针对另五个已消耗 XG 固定库遗漏病例，单起点六级 exact-LTM 局部搜索在 4/5 例
+找回 `≤0.5 veh` 的可行候选，XG07 仍失败。这是已检视病例的算法开发，不改变原
+跨生成器资格，也不把自适应搜索误作固定库序贯嵌套。见
+[T1 局部搜索遗漏诊断结果](docs/audits/t1_consumed_xg_local_search_recovery_result_2026-09-21.md)。
 
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1

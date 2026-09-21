@@ -1,0 +1,1665 @@
+{
+  "baseline_fixed_bank_was_not_rerun": true,
+  "baseline_qualification_status_unchanged": "CROSS_GENERATOR_SET_VALUED_SEQUENTIAL_NOT_QUALIFIED",
+  "cache": {
+    "hits": 0,
+    "misses": 185,
+    "requests": 185
+  },
+  "ctm_physical_diagnostics": [
+    {
+      "ctm_cell_width_m": 25.0,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 3.612871774843158e-14,
+      "nonfinite_value_count": 0,
+      "profile_id": "XG03"
+    },
+    {
+      "ctm_cell_width_m": 25.0,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 5.0965707649180964e-14,
+      "nonfinite_value_count": 0,
+      "profile_id": "XG04"
+    },
+    {
+      "ctm_cell_width_m": 25.0,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 5.991593401468059e-14,
+      "nonfinite_value_count": 0,
+      "profile_id": "XG05"
+    },
+    {
+      "ctm_cell_width_m": 25.0,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 4.994304887346786e-14,
+      "nonfinite_value_count": 0,
+      "profile_id": "XG07"
+    },
+    {
+      "ctm_cell_width_m": 25.0,
+      "hard_violation_count": 0,
+      "maximum_relative_ledger_error": 6.888470591280712e-14,
+      "nonfinite_value_count": 0,
+      "profile_id": "XG08"
+    }
+  ],
+  "elapsed_wall_seconds": 179.6288631230127,
+  "error": null,
+  "execution_budget_maximum": {
+    "axis_neighbor_ltm_request_count": 180,
+    "ctm_cell_updates": 1800000,
+    "ctm_run_count": 5,
+    "ctm_solver_steps": 18000,
+    "exact_residual_evaluation_count": 185,
+    "ltm_link_steps": 3330000,
+    "ltm_run_count": 185,
+    "ltm_solver_steps": 666000,
+    "seed_ltm_request_count": 5,
+    "total_run_count": 190,
+    "total_solver_steps": 684000
+  },
+  "experiment_id": "T1-CTM25-LTM-LOCAL-SEARCH-DEVELOPMENT-DIAGNOSTIC-v0.1",
+  "ltm_physical_diagnostics": {
+    "maximum_hard_violation_count": 0,
+    "maximum_relative_ledger_error": 3.504085455497316e-14,
+    "validated_unique_trajectories": 185
+  },
+  "numpy_version": "2.4.4",
+  "platform": "Linux-6.17.0-40-generic-x86_64-with-glibc2.39",
+  "python_version": "3.11.15",
+  "realized_budget": {
+    "axis_neighbor_ltm_request_count": 180,
+    "ctm_cell_updates": 1800000,
+    "ctm_run_count": 5,
+    "ctm_solver_steps": 18000,
+    "exact_residual_evaluation_count": 185,
+    "ltm_link_steps": 3330000,
+    "ltm_run_count": 185,
+    "ltm_solver_steps": 666000,
+    "seed_ltm_request_count": 5,
+    "total_run_count": 190,
+    "total_solver_steps": 684000
+  },
+  "rows": [
+    {
+      "all_evaluated_points_minimum_residual_vehicles": 0.09966232977083767,
+      "available_observation_count": 120,
+      "axis_neighbor_evaluation_count": 36,
+      "baseline_bank_start_normalized": [
+        0.27578582799809515,
+        0.5552484908488649,
+        0.95382797749979
+      ],
+      "baseline_bank_start_residual_vehicles": 0.8470612688639676,
+      "endpoint_normalized": [
+        0.316801452998095,
+        0.556225053348865,
+        0.94601547749979
+      ],
+      "endpoint_residual_vehicles": 0.09966232977083767,
+      "evaluated_neighbors": [
+        {
+          "exact_residual_vehicles": 1.568215115020962,
+          "normalized": [
+            0.244535827998095,
+            0.555248490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4631285032565913,
+          "normalized": [
+            0.307035827998095,
+            0.555248490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.6533330755220632,
+          "normalized": [
+            0.275785827998095,
+            0.523998490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.7256249698412134,
+          "normalized": [
+            0.275785827998095,
+            0.586498490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.2989349514483237,
+          "normalized": [
+            0.275785827998095,
+            0.555248490848865,
+            0.92257797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.3739076293245276,
+          "normalized": [
+            0.275785827998095,
+            0.555248490848865,
+            0.98507797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5286972596760791,
+          "normalized": [
+            0.291410827998095,
+            0.555248490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3970421070315595,
+          "normalized": [
+            0.322660827998095,
+            0.555248490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.6571840281470713,
+          "normalized": [
+            0.307035827998095,
+            0.539623490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.5486567138791827,
+          "normalized": [
+            0.307035827998095,
+            0.570873490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.47856790029526763,
+          "normalized": [
+            0.307035827998095,
+            0.555248490848865,
+            0.93820297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.3705579619147272,
+          "normalized": [
+            0.307035827998095,
+            0.555248490848865,
+            0.96945297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4301744102746454,
+          "normalized": [
+            0.314848327998095,
+            0.555248490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.414957961907362,
+          "normalized": [
+            0.330473327998095,
+            0.555248490848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.26035463277967796,
+          "normalized": [
+            0.322660827998095,
+            0.547435990848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.9446819094822168,
+          "normalized": [
+            0.322660827998095,
+            0.563060990848865,
+            0.95382797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.2346695003647028,
+          "normalized": [
+            0.322660827998095,
+            0.555248490848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.8550870128998831,
+          "normalized": [
+            0.322660827998095,
+            0.555248490848865,
+            0.96164047749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1445252695933732,
+          "normalized": [
+            0.318754577998095,
+            0.555248490848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3248137311360324,
+          "normalized": [
+            0.326567077998095,
+            0.555248490848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.351972201987266,
+          "normalized": [
+            0.322660827998095,
+            0.551342240848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.2346695003647028,
+          "normalized": [
+            0.322660827998095,
+            0.559154740848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3071579826051192,
+          "normalized": [
+            0.322660827998095,
+            0.555248490848865,
+            0.94210922749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.2346695003647028,
+          "normalized": [
+            0.322660827998095,
+            0.555248490848865,
+            0.94992172749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.11498699101232557,
+          "normalized": [
+            0.316801452998095,
+            0.555248490848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.189597384979038,
+          "normalized": [
+            0.320707702998095,
+            0.555248490848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.19463060785538389,
+          "normalized": [
+            0.318754577998095,
+            0.553295365848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1445252695933732,
+          "normalized": [
+            0.318754577998095,
+            0.557201615848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1722535687526765,
+          "normalized": [
+            0.318754577998095,
+            0.555248490848865,
+            0.94406235249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1445252695933732,
+          "normalized": [
+            0.318754577998095,
+            0.555248490848865,
+            0.94796860249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.10972215062470791,
+          "normalized": [
+            0.315824890498095,
+            0.555248490848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.121989211907362,
+          "normalized": [
+            0.317778015498095,
+            0.555248490848865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.13031165225381258,
+          "normalized": [
+            0.316801452998095,
+            0.554271928348865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.09966232977083767,
+          "normalized": [
+            0.316801452998095,
+            0.556225053348865,
+            0.94601547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.11599183231091281,
+          "normalized": [
+            0.316801452998095,
+            0.555248490848865,
+            0.94503891499979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.11398350603125795,
+          "normalized": [
+            0.316801452998095,
+            0.555248490848865,
+            0.94699203999979
+          ]
+        }
+      ],
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "locally_feasible": true,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG03",
+      "recomputed_start_residual_vehicles": 0.8470612688639676,
+      "start_residual_difference_vehicles": 0.0
+    },
+    {
+      "all_evaluated_points_minimum_residual_vehicles": 0.38922661956505067,
+      "available_observation_count": 120,
+      "axis_neighbor_evaluation_count": 36,
+      "baseline_bank_start_normalized": [
+        0.40200653112309515,
+        0.17055103619256262,
+        0.3151079774997898
+      ],
+      "baseline_bank_start_residual_vehicles": 1.091591074134982,
+      "endpoint_normalized": [
+        0.422514343623095,
+        0.170551036192563,
+        0.34049860249979
+      ],
+      "endpoint_residual_vehicles": 0.38922661956505067,
+      "evaluated_neighbors": [
+        {
+          "exact_residual_vehicles": 1.5382006934767105,
+          "normalized": [
+            0.370756531123095,
+            0.170551036192563,
+            0.31510797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.1980515341604132,
+          "normalized": [
+            0.433256531123095,
+            0.170551036192563,
+            0.31510797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.7269779571598747,
+          "normalized": [
+            0.402006531123095,
+            0.139301036192563,
+            0.31510797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.1619581474247909,
+          "normalized": [
+            0.402006531123095,
+            0.201801036192563,
+            0.31510797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.0484520612382084,
+          "normalized": [
+            0.402006531123095,
+            0.170551036192563,
+            0.28385797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.8170468473197161,
+          "normalized": [
+            0.402006531123095,
+            0.170551036192563,
+            0.34635797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.177623770391392,
+          "normalized": [
+            0.386381531123095,
+            0.170551036192563,
+            0.34635797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.7555615078393139,
+          "normalized": [
+            0.417631531123095,
+            0.170551036192563,
+            0.34635797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.9466655090665199,
+          "normalized": [
+            0.402006531123095,
+            0.154926036192563,
+            0.34635797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.922767181190995,
+          "normalized": [
+            0.402006531123095,
+            0.186176036192563,
+            0.34635797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.8170468473197161,
+          "normalized": [
+            0.402006531123095,
+            0.170551036192563,
+            0.33073297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.7397630195908498,
+          "normalized": [
+            0.402006531123095,
+            0.170551036192563,
+            0.36198297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.7757337586192925,
+          "normalized": [
+            0.409819031123095,
+            0.170551036192563,
+            0.34635797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.7351528844589375,
+          "normalized": [
+            0.425444031123095,
+            0.170551036192563,
+            0.34635797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.6074202303325364,
+          "normalized": [
+            0.417631531123095,
+            0.162738536192563,
+            0.34635797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.3188909556351973,
+          "normalized": [
+            0.417631531123095,
+            0.178363536192563,
+            0.34635797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4564699242480401,
+          "normalized": [
+            0.417631531123095,
+            0.170551036192563,
+            0.33854547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.2270334925805706,
+          "normalized": [
+            0.417631531123095,
+            0.170551036192563,
+            0.35417047749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5466141550193697,
+          "normalized": [
+            0.413725281123095,
+            0.170551036192563,
+            0.33854547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4387268400587345,
+          "normalized": [
+            0.421537781123095,
+            0.170551036192563,
+            0.33854547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.6292343885731952,
+          "normalized": [
+            0.417631531123095,
+            0.166644786192563,
+            0.33854547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5656900155768518,
+          "normalized": [
+            0.417631531123095,
+            0.174457286192563,
+            0.33854547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5344748750131885,
+          "normalized": [
+            0.417631531123095,
+            0.170551036192563,
+            0.33463922749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5197170428126903,
+          "normalized": [
+            0.417631531123095,
+            0.170551036192563,
+            0.34245172749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4283527148475059,
+          "normalized": [
+            0.419584656123095,
+            0.170551036192563,
+            0.33854547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.44910096526814414,
+          "normalized": [
+            0.423490906123095,
+            0.170551036192563,
+            0.33854547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5443389573576951,
+          "normalized": [
+            0.421537781123095,
+            0.168597911192563,
+            0.33854547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.41479045777029455,
+          "normalized": [
+            0.421537781123095,
+            0.172504161192563,
+            0.33854547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4969003983183029,
+          "normalized": [
+            0.421537781123095,
+            0.170551036192563,
+            0.33659235249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.39174989857471587,
+          "normalized": [
+            0.421537781123095,
+            0.170551036192563,
+            0.34049860249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3942731775842674,
+          "normalized": [
+            0.420561218623095,
+            0.170551036192563,
+            0.34049860249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.38922661956505067,
+          "normalized": [
+            0.422514343623095,
+            0.170551036192563,
+            0.34049860249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.43337197468258637,
+          "normalized": [
+            0.421537781123095,
+            0.169574473692563,
+            0.34049860249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.46224515820458123,
+          "normalized": [
+            0.421537781123095,
+            0.171527598692563,
+            0.34049860249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4096523826308385,
+          "normalized": [
+            0.421537781123095,
+            0.170551036192563,
+            0.33952203999979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.45072773271451183,
+          "normalized": [
+            0.421537781123095,
+            0.170551036192563,
+            0.34147516499979
+          ]
+        }
+      ],
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "locally_feasible": true,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG04",
+      "recomputed_start_residual_vehicles": 1.091591074134982,
+      "start_residual_difference_vehicles": 0.0
+    },
+    {
+      "all_evaluated_points_minimum_residual_vehicles": 0.2590800193263476,
+      "available_observation_count": 120,
+      "axis_neighbor_evaluation_count": 36,
+      "baseline_bank_start_normalized": [
+        0.6053756717480951,
+        0.8277679238621252,
+        0.6684519774997899
+      ],
+      "baseline_bank_start_residual_vehicles": 1.0250856526648704,
+      "endpoint_normalized": [
+        0.571195984248095,
+        0.825814798862125,
+        0.66845197749979
+      ],
+      "endpoint_residual_vehicles": 0.2590800193263476,
+      "evaluated_neighbors": [
+        {
+          "exact_residual_vehicles": 0.303931806507876,
+          "normalized": [
+            0.574125671748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.7462394988082224,
+          "normalized": [
+            0.636625671748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.500766776092231,
+          "normalized": [
+            0.605375671748095,
+            0.796517923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.938495038593011,
+          "normalized": [
+            0.605375671748095,
+            0.859017923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.114359955949549,
+          "normalized": [
+            0.605375671748095,
+            0.827767923862125,
+            0.63720197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.5538408512088928,
+          "normalized": [
+            0.605375671748095,
+            0.827767923862125,
+            0.69970197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3566590101933116,
+          "normalized": [
+            0.558500671748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.664508729579552,
+          "normalized": [
+            0.589750671748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.2511730035233306,
+          "normalized": [
+            0.574125671748095,
+            0.812142923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.9897221928615423,
+          "normalized": [
+            0.574125671748095,
+            0.843392923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.0595808143620005,
+          "normalized": [
+            0.574125671748095,
+            0.827767923862125,
+            0.65282697749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.7983388254019843,
+          "normalized": [
+            0.574125671748095,
+            0.827767923862125,
+            0.68407697749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.31259319434673216,
+          "normalized": [
+            0.566313171748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4842202680368928,
+          "normalized": [
+            0.581938171748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.6877397083971424,
+          "normalized": [
+            0.574125671748095,
+            0.819955423862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4375552726003278,
+          "normalized": [
+            0.574125671748095,
+            0.835580423862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5919642275257431,
+          "normalized": [
+            0.574125671748095,
+            0.827767923862125,
+            0.66063947749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.34181593484196426,
+          "normalized": [
+            0.574125671748095,
+            0.827767923862125,
+            0.67626447749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.29056028642344245,
+          "normalized": [
+            0.570219421748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3940760372792056,
+          "normalized": [
+            0.578031921748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.40607131747263736,
+          "normalized": [
+            0.574125671748095,
+            0.823861673862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.31835303210255006,
+          "normalized": [
+            0.574125671748095,
+            0.831674173862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3581624972027697,
+          "normalized": [
+            0.574125671748095,
+            0.827767923862125,
+            0.66454572749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.303931806507876,
+          "normalized": [
+            0.574125671748095,
+            0.827767923862125,
+            0.67235822749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3015767403849168,
+          "normalized": [
+            0.568266296748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.27954383246185444,
+          "normalized": [
+            0.572172546748095,
+            0.827767923862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.26458135185953324,
+          "normalized": [
+            0.570219421748095,
+            0.825814798862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.31584613192706,
+          "normalized": [
+            0.570219421748095,
+            0.829721048862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.2897666805213248,
+          "normalized": [
+            0.570219421748095,
+            0.827767923862125,
+            0.66649885249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.29135124365029696,
+          "normalized": [
+            0.570219421748095,
+            0.827767923862125,
+            0.67040510249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.270082684393401,
+          "normalized": [
+            0.569242859248095,
+            0.825814798862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.2590800193263476,
+          "normalized": [
+            0.571195984248095,
+            0.825814798862125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.32042955844632104,
+          "normalized": [
+            0.570219421748095,
+            0.824838236362125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.2776574552739248,
+          "normalized": [
+            0.570219421748095,
+            0.826791361362125,
+            0.66845197749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3084756958770498,
+          "normalized": [
+            0.570219421748095,
+            0.825814798862125,
+            0.66747541499979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.2649988551303295,
+          "normalized": [
+            0.570219421748095,
+            0.825814798862125,
+            0.66942853999979
+          ]
+        }
+      ],
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "locally_feasible": true,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG05",
+      "recomputed_start_residual_vehicles": 1.0250856526648704,
+      "start_residual_difference_vehicles": 0.0
+    },
+    {
+      "all_evaluated_points_minimum_residual_vehicles": 0.724856673300394,
+      "available_observation_count": 120,
+      "axis_neighbor_evaluation_count": 36,
+      "baseline_bank_start_normalized": [
+        0.8482955936230951,
+        0.09327623052269529,
+        0.3967079774997898
+      ],
+      "baseline_bank_start_residual_vehicles": 1.034727466568313,
+      "endpoint_normalized": [
+        0.837553406123095,
+        0.089369980522695,
+        0.41233297749979
+      ],
+      "endpoint_residual_vehicles": 0.724856673300394,
+      "evaluated_neighbors": [
+        {
+          "exact_residual_vehicles": 2.1671486733750953,
+          "normalized": [
+            0.817045593623095,
+            0.093276230522695,
+            0.39670797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 3.168007879271947,
+          "normalized": [
+            0.879545593623095,
+            0.093276230522695,
+            0.39670797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 3.3909463376414806,
+          "normalized": [
+            0.848295593623095,
+            0.062026230522695,
+            0.39670797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 3.3751983593053865,
+          "normalized": [
+            0.848295593623095,
+            0.124526230522695,
+            0.39670797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.198923336853486,
+          "normalized": [
+            0.848295593623095,
+            0.093276230522695,
+            0.36545797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.034727466568313,
+          "normalized": [
+            0.848295593623095,
+            0.093276230522695,
+            0.42795797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.0703727776433425,
+          "normalized": [
+            0.832670593623095,
+            0.093276230522695,
+            0.42795797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.485448620407908,
+          "normalized": [
+            0.863920593623095,
+            0.093276230522695,
+            0.42795797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.2168360328705603,
+          "normalized": [
+            0.848295593623095,
+            0.077651230522695,
+            0.42795797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.6623868170490823,
+          "normalized": [
+            0.848295593623095,
+            0.108901230522695,
+            0.42795797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.034727466568313,
+          "normalized": [
+            0.848295593623095,
+            0.093276230522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.6753006128737447,
+          "normalized": [
+            0.848295593623095,
+            0.093276230522695,
+            0.44358297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.809366889639989,
+          "normalized": [
+            0.840483093623095,
+            0.093276230522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.260088043496637,
+          "normalized": [
+            0.856108093623095,
+            0.093276230522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.034727466568313,
+          "normalized": [
+            0.848295593623095,
+            0.085463730522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.0845376994034375,
+          "normalized": [
+            0.848295593623095,
+            0.101088730522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.034727466568313,
+          "normalized": [
+            0.848295593623095,
+            0.093276230522695,
+            0.40452047749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.034727466568313,
+          "normalized": [
+            0.848295593623095,
+            0.093276230522695,
+            0.42014547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.120768340869006,
+          "normalized": [
+            0.836576843623095,
+            0.093276230522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.922047178104151,
+          "normalized": [
+            0.844389343623095,
+            0.093276230522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.809366889639989,
+          "normalized": [
+            0.840483093623095,
+            0.089369980522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.2720593545698087,
+          "normalized": [
+            0.840483093623095,
+            0.097182480522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.809366889639989,
+          "normalized": [
+            0.840483093623095,
+            0.093276230522695,
+            0.40842672749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.9395050099612021,
+          "normalized": [
+            0.840483093623095,
+            0.093276230522695,
+            0.41623922749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.753026745407908,
+          "normalized": [
+            0.838529968623095,
+            0.089369980522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.86570703387207,
+          "normalized": [
+            0.842436218623095,
+            0.089369980522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.809366889639989,
+          "normalized": [
+            0.840483093623095,
+            0.087416855522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.809366889639989,
+          "normalized": [
+            0.840483093623095,
+            0.091323105522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.809366889639989,
+          "normalized": [
+            0.840483093623095,
+            0.089369980522695,
+            0.41037985249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.809366889639989,
+          "normalized": [
+            0.840483093623095,
+            0.089369980522695,
+            0.41428610249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.724856673300394,
+          "normalized": [
+            0.837553406123095,
+            0.089369980522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.781196817532475,
+          "normalized": [
+            0.839506531123095,
+            0.089369980522695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.753026745407908,
+          "normalized": [
+            0.838529968623095,
+            0.088393418022695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.753026745407908,
+          "normalized": [
+            0.838529968623095,
+            0.090346543022695,
+            0.41233297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.753026745407908,
+          "normalized": [
+            0.838529968623095,
+            0.089369980522695,
+            0.41135641499979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.753026745407908,
+          "normalized": [
+            0.838529968623095,
+            0.089369980522695,
+            0.41330953999979
+          ]
+        }
+      ],
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "locally_feasible": false,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG07",
+      "recomputed_start_residual_vehicles": 1.034727466568313,
+      "start_residual_difference_vehicles": 0.0
+    },
+    {
+      "all_evaluated_points_minimum_residual_vehicles": 0.12224766372662543,
+      "available_observation_count": 120,
+      "axis_neighbor_evaluation_count": 36,
+      "baseline_bank_start_normalized": [
+        0.9095748904980951,
+        0.6956234336929437,
+        0.7781479774997898
+      ],
+      "baseline_bank_start_residual_vehicles": 0.903798046385873,
+      "endpoint_normalized": [
+        0.935942077998095,
+        0.691717183692944,
+        0.80939797749979
+      ],
+      "endpoint_residual_vehicles": 0.12224766372662543,
+      "evaluated_neighbors": [
+        {
+          "exact_residual_vehicles": 1.3026039321937333,
+          "normalized": [
+            0.878324890498095,
+            0.695623433692944,
+            0.77814797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.9037980463857593,
+          "normalized": [
+            0.940824890498095,
+            0.695623433692944,
+            0.77814797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 2.0729095784584324,
+          "normalized": [
+            0.909574890498095,
+            0.664373433692944,
+            0.77814797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.9604637934682856,
+          "normalized": [
+            0.909574890498095,
+            0.726873433692944,
+            0.77814797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.6546738324361883,
+          "normalized": [
+            0.909574890498095,
+            0.695623433692944,
+            0.74689797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5654673041687488,
+          "normalized": [
+            0.909574890498095,
+            0.695623433692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.8518827783541383,
+          "normalized": [
+            0.893949890498095,
+            0.695623433692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4695570013254269,
+          "normalized": [
+            0.925199890498095,
+            0.695623433692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5860673063756323,
+          "normalized": [
+            0.909574890498095,
+            0.679998433692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.6361762856928408,
+          "normalized": [
+            0.909574890498095,
+            0.711248433692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.5654673041687488,
+          "normalized": [
+            0.909574890498095,
+            0.695623433692944,
+            0.79377297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.425689113597059,
+          "normalized": [
+            0.909574890498095,
+            0.695623433692944,
+            0.82502297749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.520395188783084,
+          "normalized": [
+            0.917387390498095,
+            0.695623433692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4140308560210464,
+          "normalized": [
+            0.933012390498095,
+            0.695623433692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4695570013254269,
+          "normalized": [
+            0.925199890498095,
+            0.687810933692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 1.0090401917331597,
+          "normalized": [
+            0.925199890498095,
+            0.703435933692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.4695570013254269,
+          "normalized": [
+            0.925199890498095,
+            0.695623433692944,
+            0.80158547749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.9032186016390682,
+          "normalized": [
+            0.925199890498095,
+            0.695623433692944,
+            0.81721047749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.43497438731869664,
+          "normalized": [
+            0.929106140498095,
+            0.695623433692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.3930873247234601,
+          "normalized": [
+            0.936918640498095,
+            0.695623433692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1991243090319017,
+          "normalized": [
+            0.933012390498095,
+            0.691717183692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.6917664212594516,
+          "normalized": [
+            0.933012390498095,
+            0.699529683692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1991243090319017,
+          "normalized": [
+            0.933012390498095,
+            0.695623433692944,
+            0.80549172749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.6387209985668179,
+          "normalized": [
+            0.933012390498095,
+            0.695623433692944,
+            0.81330422749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.2667324821103989,
+          "normalized": [
+            0.931059265498095,
+            0.691717183692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1315161359534045,
+          "normalized": [
+            0.934965515498095,
+            0.691717183692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1991243090319017,
+          "normalized": [
+            0.933012390498095,
+            0.689764058692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.27434480208118117,
+          "normalized": [
+            0.933012390498095,
+            0.693670308692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1991243090319017,
+          "normalized": [
+            0.933012390498095,
+            0.691717183692944,
+            0.80744485249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.24781840160099833,
+          "normalized": [
+            0.933012390498095,
+            0.691717183692944,
+            0.81135110249979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1653202224824213,
+          "normalized": [
+            0.933988952998095,
+            0.691717183692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.12224766372662543,
+          "normalized": [
+            0.935942077998095,
+            0.691717183692944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1315161359534045,
+          "normalized": [
+            0.934965515498095,
+            0.690740621192944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.19379495071028785,
+          "normalized": [
+            0.934965515498095,
+            0.692693746192944,
+            0.80939797749979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1315161359534045,
+          "normalized": [
+            0.934965515498095,
+            0.691717183692944,
+            0.80842141499979
+          ]
+        },
+        {
+          "exact_residual_vehicles": 0.1805261986112363,
+          "normalized": [
+            0.934965515498095,
+            0.691717183692944,
+            0.81037453999979
+          ]
+        }
+      ],
+      "information_design": "full_zero_delay_reference",
+      "issue_time_seconds": 3600,
+      "locally_feasible": true,
+      "mechanism": "SUPPLY_LOSS",
+      "profile_id": "XG08",
+      "recomputed_start_residual_vehicles": 0.903798046385873,
+      "start_residual_difference_vehicles": 0.0
+    }
+  ],
+  "scientific_role": "RETROSPECTIVE_LOCAL_SEARCH_DEVELOPMENT_ONLY",
+  "selected_profiles": [
+    "XG03",
+    "XG04",
+    "XG05",
+    "XG07",
+    "XG08"
+  ],
+  "source_commit": "e4b4247f4db6e99c869a7876523e392aa5bf9a6e",
+  "status": "DEVELOPMENT_DIAGNOSTIC_COMPLETED"
+}

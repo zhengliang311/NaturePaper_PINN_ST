@@ -1,0 +1,32 @@
+{"event": "RUN_STARTED", "experiment_id": "T1-CTM25-LTM-LOCAL-SEARCH-DEVELOPMENT-DIAGNOSTIC-v0.1", "source_commit": "e4b4247f4db6e99c869a7876523e392aa5bf9a6e"}
+{"event": "PROFILE_STARTED", "profile_id": "XG03"}
+{"event": "CTM_STARTED", "profile_id": "XG03"}
+{"event": "CTM_COMPLETED", "profile_id": "XG03", "solver_steps": 3600}
+{"event": "LOCAL_SEARCH_STARTED", "profile_id": "XG03"}
+{"axis_neighbor_evaluation_count": 36, "event": "LOCAL_SEARCH_COMPLETED", "minimum_residual_vehicles": 0.09966232977083767, "profile_id": "XG03", "start_residual_vehicles": 0.8470612688639676}
+{"event": "PROFILE_COMPLETED", "profile_id": "XG03"}
+{"event": "PROFILE_STARTED", "profile_id": "XG04"}
+{"event": "CTM_STARTED", "profile_id": "XG04"}
+{"event": "CTM_COMPLETED", "profile_id": "XG04", "solver_steps": 3600}
+{"event": "LOCAL_SEARCH_STARTED", "profile_id": "XG04"}
+{"axis_neighbor_evaluation_count": 36, "event": "LOCAL_SEARCH_COMPLETED", "minimum_residual_vehicles": 0.38922661956505067, "profile_id": "XG04", "start_residual_vehicles": 1.091591074134982}
+{"event": "PROFILE_COMPLETED", "profile_id": "XG04"}
+{"event": "PROFILE_STARTED", "profile_id": "XG05"}
+{"event": "CTM_STARTED", "profile_id": "XG05"}
+{"event": "CTM_COMPLETED", "profile_id": "XG05", "solver_steps": 3600}
+{"event": "LOCAL_SEARCH_STARTED", "profile_id": "XG05"}
+{"axis_neighbor_evaluation_count": 36, "event": "LOCAL_SEARCH_COMPLETED", "minimum_residual_vehicles": 0.2590800193263476, "profile_id": "XG05", "start_residual_vehicles": 1.0250856526648704}
+{"event": "PROFILE_COMPLETED", "profile_id": "XG05"}
+{"event": "PROFILE_STARTED", "profile_id": "XG07"}
+{"event": "CTM_STARTED", "profile_id": "XG07"}
+{"event": "CTM_COMPLETED", "profile_id": "XG07", "solver_steps": 3600}
+{"event": "LOCAL_SEARCH_STARTED", "profile_id": "XG07"}
+{"axis_neighbor_evaluation_count": 36, "event": "LOCAL_SEARCH_COMPLETED", "minimum_residual_vehicles": 0.724856673300394, "profile_id": "XG07", "start_residual_vehicles": 1.034727466568313}
+{"event": "PROFILE_COMPLETED", "profile_id": "XG07"}
+{"event": "PROFILE_STARTED", "profile_id": "XG08"}
+{"event": "CTM_STARTED", "profile_id": "XG08"}
+{"event": "CTM_COMPLETED", "profile_id": "XG08", "solver_steps": 3600}
+{"event": "LOCAL_SEARCH_STARTED", "profile_id": "XG08"}
+{"axis_neighbor_evaluation_count": 36, "event": "LOCAL_SEARCH_COMPLETED", "minimum_residual_vehicles": 0.12224766372662543, "profile_id": "XG08", "start_residual_vehicles": 0.903798046385873}
+{"event": "PROFILE_COMPLETED", "profile_id": "XG08"}
+{"completed_profile_count": 5, "event": "RUN_FINISHED", "status": "DEVELOPMENT_DIAGNOSTIC_COMPLETED"}
