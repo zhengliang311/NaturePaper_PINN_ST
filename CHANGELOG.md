@@ -2,6 +2,12 @@
 
 ## 2026-09-21 — Cross-generator set-valued T1 result
 
+- Completed the frozen D4 complete-search run: 31/32 rows separated the
+  generating mechanism, while one D04 sparse terminal row remained empty at a
+  0.558183-vehicle best residual. Its 0.035063-vehicle same-parameter residual
+  identifies search coverage, not forward incompatibility, as the failure.
+  V8 reference generation did not start; no R+, Hybrid or GP3 work was
+  authorized.
 - Completed a prespecified 104-neighbor, four-scale retrospective XG07
   endpoint diagnostic. One two-coordinate perturbation had a 0.499496-vehicle
   residual, only 0.000504 vehicles below the existing tolerance. Exact budget:

@@ -224,6 +224,12 @@ XG02 对照上完成更细网格诊断。XG01/XG06 的全信息末时点同参�
 恰有一个点以 `0.499496 veh` 的极窄裕度进入 `0.5 veh` 包络。这不是统一方法的
 新队列成功，原阴性资格不变。见
 [T1 XG07 末端邻域结果](docs/audits/t1_xg07_terminal_neighborhood_diagnostic_result_2026-09-21.md)。
+完整搜索随后在四个新 D4 剖面上完成 8 条 6.25 m CTM 参考、14,524 条唯一 LTM
+轨迹和 32 个评估行。31 行只保留生成机制；D04 供给损失的稀疏异步 3600 s 行最小
+残差为 `0.558183 veh`，但同参数事后残差仅 `0.035063 veh`，所以失败来自冻结搜索
+覆盖不足而非前向不相容。D4 因此为阴性，V8 未生成参考也未运行；当前不进入概率 R+、
+Hybrid 或 GP3。见
+[T1 完整搜索 D4/V8 结果](docs/audits/t1_complete_search_d4_v8_cross_generator_result_2026-09-21.md)。
 
 首个 moving-shock PINN 开发切片已在 GPU1 完成 8 个固定场景的成对训练。弱控制体
 加 Kružkov 熵候选与标准强形式 PINN 各在 4/8 个场景取得较低 L1 误差；其平均 L1
