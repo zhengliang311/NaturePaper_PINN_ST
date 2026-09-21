@@ -12,6 +12,11 @@
   truth diagnostics. A reachable fractional-time defect in the reused supply
   CTM arm was corrected so the 0.25 s-aligned W profiles retain their declared
   recovery times; existing integer-time profiles are numerically unchanged.
+- Preserved and stopped the first GPU2 execution attempt after its 10-worker
+  thread pool used only about one CPU core and completed no reference in the
+  first 24 minutes. The execution layer now uses one process per reference;
+  the frozen search, profiles, random streams, budgets and decision rules are
+  unchanged, and the W cohort was not generated.
 - Completed the consumed-D04 four-start diagnostic. All four independent
   36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
   tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the

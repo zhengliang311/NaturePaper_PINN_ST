@@ -5,7 +5,8 @@ import importlib.util
 import inspect
 import io
 import json
-import threading
+import pickle
+from concurrent.futures import Future
 from pathlib import Path
 
 import numpy as np
@@ -236,25 +237,172 @@ def test_reference_stage_finishes_all_conditions_after_negative_first_row(
     runner._close_stage_cache(state)
 
 
-def test_reference_barrier_runs_all_workers_and_output_order_is_frozen() -> None:
-    states = [runner.ReferenceState({"reference_id": f"R{i:02d}"}) for i in range(10)]
-    barrier = threading.Barrier(10)
-    seen: list[str] = []
-    lock = threading.Lock()
+def test_reference_process_worker_closes_cache_before_return(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = _config()
+    validated = runner._validate_contract(config)
+    state = runner.ReferenceState(validated["development_references"][0])
 
-    def operation(state: runner.ReferenceState) -> None:
-        barrier.wait(timeout=10)
-        with lock:
-            seen.append(state.definition["reference_id"])
+    def fake_stage(
+        _: dict,
+        __: dict,
+        worker_state: runner.ReferenceState,
+        *,
+        stage: str,
+        conditions: tuple[tuple[str, int], ...],
+        log_handle: io.StringIO,
+    ) -> None:
+        assert conditions == (("sparse_async", 3600),)
+        runner._open_stage_cache(worker_state, stage)
+        assert worker_state.active_cache is not None
+        assert worker_state.active_cache_stats is not None
+        worker_state.active_cache[(runner.MECHANISMS[0], 0.1, 0.2, 0.3)] = {
+            "observations": np.zeros((40, 3), dtype=np.float64)
+        }
+        worker_state.active_cache_stats.update({"requests": 1, "hits": 0, "misses": 1})
+        worker_state.rows.append({"reference_id": worker_state.definition["reference_id"]})
+        runner._log(log_handle, "STUB_STAGE_COMPLETED")
+
+    monkeypatch.setattr(runner, "_run_reference_search_stage", fake_stage)
+    task = runner._reference_process_task(
+        operation="SEARCH",
+        config=config,
+        validated=validated,
+        state=state,
+        stage="TEST_PROCESS_SEARCH",
+        conditions=(("sparse_async", 3600),),
+    )
+    transported = pickle.loads(pickle.dumps(task, protocol=5))
+    outcome = runner._run_reference_process_task(transported)
+    returned = runner._reference_state_from_payload(outcome["state"])
+    assert outcome["ok"] is True
+    assert returned.active_cache is None
+    assert returned.cache_summaries == [
+        {
+            "stage": "TEST_PROCESS_SEARCH",
+            "requests": 1,
+            "hits": 0,
+            "misses": 1,
+            "unique_ltm_trajectory_count": 1,
+        }
+    ]
+    assert state.rows == []
+    assert any("STUB_STAGE_COMPLETED" in line for line in outcome["log_lines"])
+
+
+def test_reference_process_worker_preserves_physical_failure_classification(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = _config()
+    validated = runner._validate_contract(config)
+    state = runner.ReferenceState(validated["development_references"][0])
+
+    def fake_failure(
+        _: dict,
+        __: dict,
+        worker_state: runner.ReferenceState,
+        **___: object,
+    ) -> None:
+        runner._open_stage_cache(worker_state, "TEST_PROCESS_FAILURE")
+        assert worker_state.active_cache_stats is not None
+        worker_state.active_cache_stats.update({"requests": 1, "hits": 0, "misses": 1})
+        raise runner.PhysicalInvalidity("stub physical failure")
+
+    monkeypatch.setattr(runner, "_run_reference_search_stage", fake_failure)
+    outcome = runner._run_reference_process_task(
+        runner._reference_process_task(
+            operation="SEARCH",
+            config=config,
+            validated=validated,
+            state=state,
+            stage="TEST_PROCESS_FAILURE",
+            conditions=(("sparse_async", 3600),),
+        )
+    )
+    returned = runner._reference_state_from_payload(outcome["state"])
+    assert outcome["ok"] is False
+    assert outcome["physical"] is True
+    assert outcome["error_type"] == "PhysicalInvalidity"
+    assert outcome["error"] == "stub physical failure"
+    assert returned.cache_summaries[-1] == {
+        "stage": "TEST_PROCESS_FAILURE",
+        "requests": 1,
+        "hits": 0,
+        "misses": 1,
+        "unique_ltm_trajectory_count": 0,
+        "completed": False,
+    }
+
+
+def test_reference_process_barrier_uses_picklable_payload_and_preserves_order(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = _config()
+    validated = runner._validate_contract(config)
+    states = [runner.ReferenceState({"reference_id": f"R{i:02d}"}) for i in range(10)]
+    submitted: list[dict] = []
+
+    class InlineProcessPool:
+        def __init__(self, *, max_workers: int, mp_context: object) -> None:
+            assert max_workers == 10
+            assert mp_context is process_context
+
+        def __enter__(self) -> "InlineProcessPool":
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            return None
+
+        def submit(self, function: object, task: dict) -> Future:
+            assert function is fake_worker
+            transported = pickle.loads(pickle.dumps(task, protocol=5))
+            submitted.append(transported)
+            future: Future = Future()
+            future.set_result(fake_worker(transported))
+            return future
+
+    def fake_worker(task: dict) -> dict:
+        state_payload = task["state"]
+        reference_id = state_payload["definition"]["reference_id"]
+        state_payload["public_reference"] = {"worker_reference_id": reference_id}
+        return {
+            "ok": True,
+            "reference_id": reference_id,
+            "state": state_payload,
+            "log_lines": [],
+        }
+
+    process_context = object()
+    monkeypatch.setattr(runner, "ProcessPoolExecutor", InlineProcessPool)
+    monkeypatch.setattr(runner, "get_context", lambda method: process_context if method == "fork" else None)
+    monkeypatch.setattr(runner, "_run_reference_process_task", fake_worker)
 
     runner._parallel_apply(
         states,
         10,
-        operation,
+        operation="SEARCH",
+        config=config,
+        validated=validated,
         stage="TEST_GLOBAL_BARRIER",
+        conditions=(("sparse_async", 3600),),
         log_handle=runner._LockedWriter(io.StringIO()),
     )
-    assert set(seen) == {f"R{i:02d}" for i in range(10)}
+    assert len(submitted) == 10
+    assert all(set(task["validated"]) == {"reference_context", "search_context", "masks"} for task in submitted)
+    assert all(set(task["validated"]["reference_context"]) == {
+        "public_config",
+        "config",
+        "base_config",
+        "ctm_parent_config",
+        "source_column_indices",
+    } for task in submitted)
+    assert [state.definition["reference_id"] for state in states] == [
+        f"R{i:02d}" for i in range(10)
+    ]
+    assert [state.public_reference["worker_reference_id"] for state in states] == [
+        f"R{i:02d}" for i in range(10)
+    ]
     assert len({id(state.budget) for state in states}) == 10
 
     conditions = (("A", 1), ("B", 2))
@@ -275,6 +423,59 @@ def test_reference_barrier_runs_all_workers_and_output_order_is_frozen() -> None
         ("R01", "A"),
         ("R01", "B"),
     ]
+
+
+def test_reference_process_failure_returns_state_and_original_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = _config()
+    validated = runner._validate_contract(config)
+    states = [runner.ReferenceState({"reference_id": "R00"})]
+
+    class InlineProcessPool:
+        def __init__(self, *, max_workers: int, mp_context: object) -> None:
+            assert max_workers == 1
+
+        def __enter__(self) -> "InlineProcessPool":
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            return None
+
+        def submit(self, _: object, task: dict) -> Future:
+            task["state"]["budget"]["search_count"] = 7
+            future: Future = Future()
+            future.set_result(
+                {
+                    "ok": False,
+                    "reference_id": "R00",
+                    "state": task["state"],
+                    "log_lines": [],
+                    "error_type": "PhysicalInvalidity",
+                    "error": "stub process physics",
+                    "physical": True,
+                }
+            )
+            return future
+
+    monkeypatch.setattr(runner, "ProcessPoolExecutor", InlineProcessPool)
+    monkeypatch.setattr(runner, "get_context", lambda _: object())
+    with pytest.raises(runner.ReferenceProcessFailure) as captured:
+        runner._parallel_apply(
+            states,
+            1,
+            operation="SEARCH",
+            config=config,
+            validated=validated,
+            stage="TEST_PROCESS_FAILURE_RETURN",
+            conditions=(("sparse_async", 3600),),
+            log_handle=runner._LockedWriter(io.StringIO()),
+        )
+    failure = captured.value
+    assert failure.original_type == "PhysicalInvalidity"
+    assert failure.original_message == "stub process physics"
+    assert failure.physical is True
+    assert states[0].budget["search_count"] == 7
 
 
 def test_truth_is_requested_once_from_an_independent_post_search_cache(

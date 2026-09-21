@@ -5,13 +5,15 @@ from __future__ import annotations
 import argparse
 import copy
 import importlib.util
+import io
 import json
 import platform
 import socket
 import sys
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from multiprocessing import get_context
 from pathlib import Path
 from types import ModuleType
 from typing import Any, Callable, NamedTuple, TextIO
@@ -71,6 +73,26 @@ class ReferenceState:
         ) = None
         self.active_cache_stats: dict[str, int] | None = None
         self.cache_summaries: list[dict[str, Any]] = []
+
+
+class ReferenceProcessFailure(RuntimeError):
+    """A reference worker failure reconstructed without losing its classification."""
+
+    def __init__(
+        self,
+        *,
+        reference_id: str,
+        stage: str,
+        original_type: str,
+        original_message: str,
+        physical: bool,
+    ) -> None:
+        super().__init__(original_message)
+        self.reference_id = reference_id
+        self.stage = stage
+        self.original_type = original_type
+        self.original_message = original_message
+        self.physical = physical
 
 
 class _LockedWriter:
@@ -472,8 +494,13 @@ def _validate_contract(config: dict[str, Any]) -> dict[str, Any]:
         "base_config": ltm_base_config,
         "source_column_indices": context["source_column_indices"],
     }
-    reference_context = dict(context)
-    reference_context["public_config"] = config
+    reference_context = {
+        "public_config": config,
+        "config": algorithm_config,
+        "base_config": context["base_config"],
+        "ctm_parent_config": context["ctm_parent_config"],
+        "source_column_indices": context["source_column_indices"],
+    }
     return {
         "base_context": context,
         "reference_context": reference_context,
@@ -757,39 +784,217 @@ def _add_truth_diagnostics(
     )
 
 
+def _reference_state_payload(state: ReferenceState) -> dict[str, Any]:
+    if (
+        state.active_stage is not None
+        or state.active_cache is not None
+        or state.active_cache_stats is not None
+    ):
+        raise ValueError("an active reference cache cannot cross a process boundary")
+    return {
+        "definition": state.definition,
+        "budget": state.budget,
+        "reference_observations": state.reference_observations,
+        "public_reference": state.public_reference,
+        "rows": state.rows,
+        "truth_diagnostics": state.truth_diagnostics,
+        "cache_summaries": state.cache_summaries,
+    }
+
+
+def _reference_state_from_payload(payload: dict[str, Any]) -> ReferenceState:
+    expected = {
+        "definition",
+        "budget",
+        "reference_observations",
+        "public_reference",
+        "rows",
+        "truth_diagnostics",
+        "cache_summaries",
+    }
+    if set(payload) != expected:
+        raise ValueError("a reference process payload has unexpected fields")
+    state = ReferenceState(payload["definition"])
+    state.budget = payload["budget"]
+    state.reference_observations = payload["reference_observations"]
+    state.public_reference = payload["public_reference"]
+    state.rows = payload["rows"]
+    state.truth_diagnostics = payload["truth_diagnostics"]
+    state.cache_summaries = payload["cache_summaries"]
+    return state
+
+
+def _compact_failed_active_cache(state: ReferenceState) -> None:
+    if state.active_cache is None:
+        return
+    if state.active_stage is None or state.active_cache_stats is None:
+        raise ValueError("a failed reference cache is internally inconsistent")
+    state.cache_summaries.append(
+        {
+            "stage": state.active_stage,
+            **{key: int(value) for key, value in state.active_cache_stats.items()},
+            "unique_ltm_trajectory_count": len(state.active_cache),
+            "completed": False,
+        }
+    )
+    state.active_stage = None
+    state.active_cache = None
+    state.active_cache_stats = None
+
+
+def _reference_process_context(validated: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "reference_context": validated["reference_context"],
+        "search_context": validated["search_context"],
+        "masks": validated["masks"],
+    }
+
+
+def _reference_process_task(
+    *,
+    operation: str,
+    config: dict[str, Any],
+    validated: dict[str, Any],
+    state: ReferenceState,
+    stage: str,
+    conditions: tuple[tuple[str, int], ...],
+) -> dict[str, Any]:
+    return {
+        "operation": operation,
+        "config": config,
+        "validated": _reference_process_context(validated),
+        "state": _reference_state_payload(state),
+        "stage": stage,
+        "conditions": tuple((str(design), int(issue_time)) for design, issue_time in conditions),
+    }
+
+
+def _run_reference_process_task(task: dict[str, Any]) -> dict[str, Any]:
+    state = _reference_state_from_payload(task["state"])
+    stage = str(task["stage"])
+    log_buffer = io.StringIO()
+    try:
+        if task["operation"] == "SEARCH":
+            _run_reference_search_stage(
+                task["config"],
+                task["validated"],
+                state,
+                stage=stage,
+                conditions=task["conditions"],
+                log_handle=log_buffer,
+            )
+            _close_stage_cache(state)
+        elif task["operation"] == "TRUTH":
+            _add_truth_diagnostics(
+                task["config"],
+                task["validated"],
+                state,
+                stage=stage,
+                conditions=task["conditions"],
+            )
+        else:
+            raise ValueError("an unknown reference process operation was requested")
+        return {
+            "ok": True,
+            "reference_id": state.definition["reference_id"],
+            "state": _reference_state_payload(state),
+            "log_lines": log_buffer.getvalue().splitlines(),
+        }
+    except Exception as exc:
+        _compact_failed_active_cache(state)
+        return {
+            "ok": False,
+            "reference_id": state.definition["reference_id"],
+            "state": _reference_state_payload(state),
+            "log_lines": log_buffer.getvalue().splitlines(),
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+            "physical": bool(QUAL._is_physical_failure(exc)),
+        }
+
+
 def _parallel_apply(
     states: list[ReferenceState],
     worker_count: int,
-    operation: Callable[[ReferenceState], None],
     *,
+    operation: str,
+    config: dict[str, Any],
+    validated: dict[str, Any],
     stage: str,
+    conditions: tuple[tuple[str, int], ...],
     log_handle: TextIO,
 ) -> None:
-    errors: list[Exception] = []
-    with ThreadPoolExecutor(max_workers=worker_count, thread_name_prefix=stage) as executor:
-        futures = {executor.submit(operation, state): state for state in states}
+    errors: dict[int, Exception] = {}
+    process_context = get_context("fork")
+    with ProcessPoolExecutor(
+        max_workers=worker_count,
+        mp_context=process_context,
+    ) as executor:
+        futures = {}
+        for index, state in enumerate(states):
+            reference_id = state.definition["reference_id"]
+            _log(
+                log_handle,
+                "REFERENCE_STAGE_SUBMITTED",
+                stage=stage,
+                reference_id=reference_id,
+            )
+            task = _reference_process_task(
+                operation=operation,
+                config=config,
+                validated=validated,
+                state=state,
+                stage=stage,
+                conditions=conditions,
+            )
+            futures[executor.submit(_run_reference_process_task, task)] = index
         for future in as_completed(futures):
-            state = futures[future]
+            index = futures[future]
+            reference_id = states[index].definition["reference_id"]
             try:
-                future.result()
+                outcome = future.result()
+                if outcome["reference_id"] != reference_id:
+                    raise RuntimeError("a reference process returned the wrong identity")
+                for line in outcome["log_lines"]:
+                    log_handle.write(line + "\n")
+                log_handle.flush()
+                states[index] = _reference_state_from_payload(outcome["state"])
+                if not outcome["ok"]:
+                    failure = ReferenceProcessFailure(
+                        reference_id=reference_id,
+                        stage=stage,
+                        original_type=outcome["error_type"],
+                        original_message=outcome["error"],
+                        physical=bool(outcome["physical"]),
+                    )
+                    errors[index] = failure
+                    _log(
+                        log_handle,
+                        "REFERENCE_STAGE_FAILED",
+                        stage=stage,
+                        reference_id=reference_id,
+                        error_type=outcome["error_type"],
+                        error=outcome["error"],
+                    )
+                    continue
                 _log(
                     log_handle,
                     "REFERENCE_STAGE_COMPLETED",
                     stage=stage,
-                    reference_id=state.definition["reference_id"],
+                    reference_id=reference_id,
                 )
             except Exception as exc:
-                errors.append(exc)
+                errors[index] = exc
                 _log(
                     log_handle,
                     "REFERENCE_STAGE_FAILED",
                     stage=stage,
-                    reference_id=state.definition["reference_id"],
+                    reference_id=reference_id,
                     error_type=type(exc).__name__,
                     error=str(exc),
                 )
     if errors:
-        raise errors[0]
+        raise errors[min(errors)]
 
 
 def _aggregate_budget(states: list[ReferenceState]) -> dict[str, int]:
@@ -987,22 +1192,16 @@ def run_experiment(
             _parallel_apply(
                 development_states,
                 int(config["execution_policy"]["development_reference_worker_count"]),
-                lambda state: _run_reference_search_stage(
-                    config,
-                    validated,
-                    state,
-                    stage="DEVELOPMENT_SPARSE_TERMINAL_SCREEN",
-                    conditions=screen_conditions,
-                    log_handle=log_handle,
-                ),
+                operation="SEARCH",
+                config=config,
+                validated=validated,
                 stage="DEVELOPMENT_SPARSE_TERMINAL_SCREEN",
+                conditions=screen_conditions,
                 log_handle=log_handle,
             )
             screen_rows = _assert_matrix(
                 development_states, screen_conditions, require_truth=False
             )
-            for state in development_states:
-                _close_stage_cache(state)
             screen_passed = all(
                 row["status"] == screen["required_row_status"] for row in screen_rows
             )
@@ -1010,14 +1209,11 @@ def run_experiment(
                 _parallel_apply(
                     development_states,
                     int(config["execution_policy"]["development_reference_worker_count"]),
-                    lambda state: _add_truth_diagnostics(
-                        config,
-                        validated,
-                        state,
-                        stage="DEVELOPMENT_SCREEN_TRUTH_DIAGNOSTIC",
-                        conditions=screen_conditions,
-                    ),
+                    operation="TRUTH",
+                    config=config,
+                    validated=validated,
                     stage="DEVELOPMENT_SCREEN_TRUTH_DIAGNOSTIC",
+                    conditions=screen_conditions,
                     log_handle=log_handle,
                 )
                 screen_rows = _assert_matrix(
@@ -1049,31 +1245,22 @@ def run_experiment(
                 _parallel_apply(
                     development_states,
                     int(config["execution_policy"]["development_reference_worker_count"]),
-                    lambda state: _run_reference_search_stage(
-                        config,
-                        validated,
-                        state,
-                        stage="DEVELOPMENT_REMAINING_CONDITIONS",
-                        conditions=remaining,
-                        log_handle=log_handle,
-                    ),
+                    operation="SEARCH",
+                    config=config,
+                    validated=validated,
                     stage="DEVELOPMENT_REMAINING_CONDITIONS",
+                    conditions=remaining,
                     log_handle=log_handle,
                 )
-                for state in development_states:
-                    _close_stage_cache(state)
                 all_conditions = _condition_order(config)
                 _parallel_apply(
                     development_states,
                     int(config["execution_policy"]["development_reference_worker_count"]),
-                    lambda state: _add_truth_diagnostics(
-                        config,
-                        validated,
-                        state,
-                        stage="DEVELOPMENT_COMPLETE_TRUTH_DIAGNOSTIC",
-                        conditions=all_conditions,
-                    ),
+                    operation="TRUTH",
+                    config=config,
+                    validated=validated,
                     stage="DEVELOPMENT_COMPLETE_TRUTH_DIAGNOSTIC",
+                    conditions=all_conditions,
                     log_handle=log_handle,
                 )
                 development_rows = _assert_matrix(
@@ -1127,30 +1314,21 @@ def run_experiment(
                     _parallel_apply(
                         validation_states,
                         int(config["execution_policy"]["validation_reference_worker_count"]),
-                        lambda state: _run_reference_search_stage(
-                            config,
-                            validated,
-                            state,
-                            stage="ONE_SHOT_NEW_VALIDATION",
-                            conditions=all_conditions,
-                            log_handle=log_handle,
-                        ),
+                        operation="SEARCH",
+                        config=config,
+                        validated=validated,
                         stage="ONE_SHOT_NEW_VALIDATION",
+                        conditions=all_conditions,
                         log_handle=log_handle,
                     )
-                    for state in validation_states:
-                        _close_stage_cache(state)
                     _parallel_apply(
                         validation_states,
                         int(config["execution_policy"]["validation_reference_worker_count"]),
-                        lambda state: _add_truth_diagnostics(
-                            config,
-                            validated,
-                            state,
-                            stage="ONE_SHOT_NEW_VALIDATION_TRUTH_DIAGNOSTIC",
-                            conditions=all_conditions,
-                        ),
+                        operation="TRUTH",
+                        config=config,
+                        validated=validated,
                         stage="ONE_SHOT_NEW_VALIDATION_TRUTH_DIAGNOSTIC",
+                        conditions=all_conditions,
                         log_handle=log_handle,
                     )
                     validation_rows = _assert_matrix(
@@ -1190,17 +1368,25 @@ def run_experiment(
                         "complete_run_accounting": combined_accounting,
                     }
         except Exception as exc:
+            if isinstance(exc, ReferenceProcessFailure):
+                physical_failure = exc.physical
+                error_type = exc.original_type
+                error_message = exc.original_message
+            else:
+                physical_failure = QUAL._is_physical_failure(exc)
+                error_type = type(exc).__name__
+                error_message = str(exc)
             status = (
                 config["physical_failure_status"]
-                if QUAL._is_physical_failure(exc)
+                if physical_failure
                 else config["technical_failure_status"]
             )
             all_states = [*development_states, *validation_states]
             result = {
                 **common,
                 "status": status,
-                "error_type": type(exc).__name__,
-                "error": str(exc),
+                "error_type": error_type,
+                "error": error_message,
                 "development": {
                     "references": _reference_public(development_states),
                     "rows": [row for state in development_states for row in state.rows],
@@ -1218,8 +1404,8 @@ def run_experiment(
                 log_handle,
                 "RUN_FAILED",
                 status=status,
-                error_type=type(exc).__name__,
-                error=str(exc),
+                error_type=error_type,
+                error=error_message,
             )
         result["elapsed_wall_seconds"] = time.perf_counter() - started
         QUAL._write_json(summary_path, result)
