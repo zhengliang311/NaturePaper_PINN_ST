@@ -17,6 +17,13 @@
   first 24 minutes. The execution layer now uses one process per reference;
   the frozen search, profiles, random streams, budgets and decision rules are
   unchanged, and the W cohort was not generated.
+- Completed the process-based formal run on GPU2. All 40 development rows and
+  all 64 one-shot validation rows retained only the generating mechanism; all
+  26 post-search same-parameter diagnostics were feasible. The run closed
+  851,968 objective evaluations, 784,256 actual LTM trajectories, caches,
+  physical ledgers and the prespecified event order. W is consumed. This
+  authorizes only a separately frozen probabilistic-observation R+ study, not
+  Hybrid, GP3, real-network resilience or submission claims.
 - Completed the consumed-D04 four-start diagnostic. All four independent
   36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
   tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the
