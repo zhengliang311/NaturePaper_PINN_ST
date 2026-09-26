@@ -1,0 +1,16 @@
+{
+  "base_config": "ndw_metadata_directed_linkability_sequence_v0.3.json",
+  "schema_version": "0.4.0",
+  "probe_id": "NDW_METADATA_DIRECTED_LINKABILITY_SEQUENCE_v0.4",
+  "required_server_acknowledgement": "ACK_SERVER_ONLY_NDW_METADATA_DIRECTED_SEQUENCE_V04",
+  "sequence_id": "NDW_V04_20261001_20261002_6H",
+  "slots": [
+    {"slot_id": "S01", "scheduled_at_utc": "2026-10-01T00:00:00Z"},
+    {"slot_id": "S02", "scheduled_at_utc": "2026-10-01T06:00:00Z"},
+    {"slot_id": "S03", "scheduled_at_utc": "2026-10-01T12:00:00Z"},
+    {"slot_id": "S04", "scheduled_at_utc": "2026-10-01T18:00:00Z"},
+    {"slot_id": "S05", "scheduled_at_utc": "2026-10-02T00:00:00Z"},
+    {"slot_id": "S06", "scheduled_at_utc": "2026-10-02T06:00:00Z"}
+  ],
+  "maximum_absolute_dynamic_product_offset_from_slot_seconds": 300.0
+}
