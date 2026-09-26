@@ -1,0 +1,156 @@
+{
+  "design": {
+    "baseline_max_speed_mps": 13.89,
+    "begin_seconds": 1499.5,
+    "design_id": "T2_SPEED_REDUCTION_ROUTE_MICROPROBE_V01",
+    "end_seconds": 1502.0,
+    "event_lane": "u_c_1",
+    "event_max_speed_mps": 6.945,
+    "event_time_seconds": 1500,
+    "evidence_role": "DEVELOPMENT_ONLY",
+    "maximum_steps_per_run": 5,
+    "network_id": "ORIGINAL_TWO_CORRIDOR_2x3_GRID-v1",
+    "route_edges": [
+      "u_w",
+      "u_c",
+      "u_e"
+    ],
+    "run_order": [
+      "NO_EVENT",
+      "EVENT"
+    ],
+    "signal_program": "OFFSET_0",
+    "step_seconds": 0.5,
+    "sumo_version": "1.25.0",
+    "vehicle_depart_seconds": 1501.5,
+    "vehicle_id": "micro_UU_DIRECT_1501_5"
+  },
+  "formal_t2_smoke_or_campaign_status": "UNCHANGED_NOT_RUN",
+  "runs": [
+    {
+      "arm": "NO_EVENT",
+      "departure": {
+        "observed_at_seconds": 1502.0,
+        "route_edges": [
+          "u_w",
+          "u_c",
+          "u_e"
+        ],
+        "scheduled_departure_seconds": 1501.5,
+        "vehicle_id": "micro_UU_DIRECT_1501_5"
+      },
+      "event_lane_readback": {
+        "allowed": [
+          "passenger"
+        ],
+        "disallowed": [
+          "aircraft",
+          "army",
+          "authority",
+          "bicycle",
+          "bus",
+          "cable_car",
+          "coach",
+          "container",
+          "custom1",
+          "custom2",
+          "delivery",
+          "drone",
+          "emergency",
+          "evehicle",
+          "hov",
+          "moped",
+          "motorcycle",
+          "pedestrian",
+          "private",
+          "rail",
+          "rail_electric",
+          "rail_fast",
+          "rail_urban",
+          "scooter",
+          "ship",
+          "subway",
+          "taxi",
+          "trailer",
+          "tram",
+          "truck",
+          "vip",
+          "wheelchair"
+        ],
+        "max_speed_mps": 13.89
+      },
+      "route_at_1502_seconds": [
+        "u_w",
+        "u_c",
+        "u_e"
+      ],
+      "status": "FIVE_STEPS_COMPLETED",
+      "steps": 5
+    },
+    {
+      "arm": "EVENT",
+      "departure": {
+        "observed_at_seconds": 1502.0,
+        "route_edges": [
+          "u_w",
+          "u_c",
+          "u_e"
+        ],
+        "scheduled_departure_seconds": 1501.5,
+        "vehicle_id": "micro_UU_DIRECT_1501_5"
+      },
+      "event_lane_readback": {
+        "allowed": [
+          "passenger"
+        ],
+        "disallowed": [
+          "aircraft",
+          "army",
+          "authority",
+          "bicycle",
+          "bus",
+          "cable_car",
+          "coach",
+          "container",
+          "custom1",
+          "custom2",
+          "delivery",
+          "drone",
+          "emergency",
+          "evehicle",
+          "hov",
+          "moped",
+          "motorcycle",
+          "pedestrian",
+          "private",
+          "rail",
+          "rail_electric",
+          "rail_fast",
+          "rail_urban",
+          "scooter",
+          "ship",
+          "subway",
+          "taxi",
+          "trailer",
+          "tram",
+          "truck",
+          "vip",
+          "wheelchair"
+        ],
+        "max_speed_mps": 6.945
+      },
+      "route_at_1502_seconds": [
+        "u_w",
+        "u_c",
+        "u_e"
+      ],
+      "status": "FIVE_STEPS_COMPLETED",
+      "steps": 5
+    }
+  ],
+  "status": "DEVELOPMENT_MICROPROBE_COMPLETED",
+  "versions": {
+    "netconvert": "Eclipse SUMO netconvert 1.25.0",
+    "sumo": "Eclipse SUMO sumo 1.25.0"
+  }
+}
