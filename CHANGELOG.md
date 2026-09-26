@@ -78,6 +78,13 @@
   interval misses, measures signed generator displacement by sensor and time,
   and evaluates exploratory leave-one-profile-out residual intervals under an
   exact 1,044-run traffic budget. The full future-state estimand is retained.
+- Completed the RG-only diagnostic on GPU2. Same-parameter LTM futures were
+  generally highly covered, while strict CTM coverage was low. Every paired
+  LTM-covered/CTM-missed target lay at most 1.365e-11 vehicles outside its
+  interval; a report-only 1e-10-vehicle endpoint sensitivity reversed the
+  apparent undercoverage. The formal v0.1 negative and untouched RW cohort
+  remain intact; numerical boundary and probability-calibration design now
+  precede another RG qualification attempt.
 - Completed the consumed-D04 four-start diagnostic. All four independent
   36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
   tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the
