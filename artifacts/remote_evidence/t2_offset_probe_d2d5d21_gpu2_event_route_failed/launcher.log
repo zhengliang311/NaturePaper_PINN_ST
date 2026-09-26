@@ -1,0 +1,25 @@
+Error: Vehicle 'veh_U_0300' has no valid route. No connection between edge 'u_w' and edge 'u_c'.
+Quitting (on error).
+ Retrying in 1 seconds
+ Retrying in 1 seconds
+Traceback (most recent call last):
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_d2d5d21_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py", line 521, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_d2d5d21_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py", line 517, in main
+    return run_probe(parser.parse_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_d2d5d21_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py", line 481, in run_probe
+    row = _run_case(
+          ^^^^^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_d2d5d21_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py", line 335, in _run_case
+    connection.simulationStep()
+  File "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/connection.py", line 370, in simulationStep
+    result = self._sendCmd(tc.CMD_SIMSTEP, None, None, "D", step)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/connection.py", line 232, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/connection.py", line 137, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.

@@ -1,0 +1,650 @@
+{
+  "completed_run_summaries": [
+    {
+      "arm": "NO_EVENT",
+      "arrived_vehicle_count": 1500,
+      "boundary_readbacks": [
+        {
+          "arm": "NO_EVENT",
+          "lane_readback": {
+            "u_c_0": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            },
+            "u_c_1": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            }
+          },
+          "second": 1500
+        },
+        {
+          "arm": "NO_EVENT",
+          "lane_readback": {
+            "u_c_0": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            },
+            "u_c_1": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            }
+          },
+          "second": 2400
+        },
+        {
+          "arm": "NO_EVENT",
+          "lane_readback": {
+            "u_c_0": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            },
+            "u_c_1": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            }
+          },
+          "second": 2550
+        },
+        {
+          "arm": "NO_EVENT",
+          "lane_readback": {
+            "u_c_0": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            },
+            "u_c_1": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            }
+          },
+          "second": 2700
+        },
+        {
+          "arm": "NO_EVENT",
+          "lane_readback": {
+            "u_c_0": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            },
+            "u_c_1": {
+              "allowed": [
+                "passenger"
+              ],
+              "disallowed": [
+                "aircraft",
+                "army",
+                "authority",
+                "bicycle",
+                "bus",
+                "cable_car",
+                "coach",
+                "container",
+                "custom1",
+                "custom2",
+                "delivery",
+                "drone",
+                "emergency",
+                "evehicle",
+                "hov",
+                "moped",
+                "motorcycle",
+                "pedestrian",
+                "private",
+                "rail",
+                "rail_electric",
+                "rail_fast",
+                "rail_urban",
+                "scooter",
+                "ship",
+                "subway",
+                "taxi",
+                "trailer",
+                "tram",
+                "truck",
+                "vip",
+                "wheelchair"
+              ],
+              "max_speed_mps": 13.89
+            }
+          },
+          "second": 3000
+        }
+      ],
+      "departed_vehicle_count": 1500,
+      "initial_tls": {
+        "L1": {
+          "next_switch_ms": 28000,
+          "phase_index": 0,
+          "program_id": "OFFSET_0",
+          "state": "GGr",
+          "tls_id": "L1"
+        },
+        "L2": {
+          "next_switch_ms": 28000,
+          "phase_index": 0,
+          "program_id": "OFFSET_0",
+          "state": "GGr",
+          "tls_id": "L2"
+        },
+        "U1": {
+          "next_switch_ms": 28000,
+          "phase_index": 0,
+          "program_id": "OFFSET_0",
+          "state": "GGr",
+          "tls_id": "U1"
+        },
+        "U2": {
+          "next_switch_ms": 28000,
+          "phase_index": 0,
+          "program_id": "OFFSET_0",
+          "state": "GGr",
+          "tls_id": "U2"
+        }
+      },
+      "native_safety": {
+        "collisions": 0,
+        "emergencyBraking": 0,
+        "emergencyStops": 0
+      },
+      "pending_vehicle_count": 0,
+      "planned_demand_finite_horizon_system_time_lower_bound_sum_ms": 247193000,
+      "planned_vehicle_count": 1500,
+      "run_id": "NO_EVENT__OFFSET_0",
+      "signal_plan": "OFFSET_0",
+      "status": "COMPLETED",
+      "steps": 9000,
+      "terminal_lane_readback": {
+        "u_c_0": {
+          "allowed": [
+            "passenger"
+          ],
+          "disallowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "pedestrian",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "bicycle",
+            "evehicle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "rail_fast",
+            "ship",
+            "container",
+            "cable_car",
+            "subway",
+            "aircraft",
+            "wheelchair",
+            "scooter",
+            "drone",
+            "custom1",
+            "custom2"
+          ],
+          "max_speed_mps": 13.89
+        },
+        "u_c_1": {
+          "allowed": [
+            "passenger"
+          ],
+          "disallowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "pedestrian",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "bicycle",
+            "evehicle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "rail_fast",
+            "ship",
+            "container",
+            "cable_car",
+            "subway",
+            "aircraft",
+            "wheelchair",
+            "scooter",
+            "drone",
+            "custom1",
+            "custom2"
+          ],
+          "max_speed_mps": 13.89
+        }
+      },
+      "traci_collision_vehicle_count": 0,
+      "traci_max_emergency_stop_vehicle_count_per_step": 0,
+      "traci_teleport_vehicle_count": 0,
+      "unfinished_active_vehicle_count": 0,
+      "upstream_lane_diagnostics": {
+        "l_w_0": {
+          "halted_vehicle_seconds": 2519.5,
+          "maximum_halting_vehicles": 7,
+          "maximum_occupancy_percent": 0.13
+        },
+        "l_w_1": {
+          "halted_vehicle_seconds": 2957.5,
+          "maximum_halting_vehicles": 7,
+          "maximum_occupancy_percent": 0.13810199999999997
+        },
+        "u_w_0": {
+          "halted_vehicle_seconds": 2676.5,
+          "maximum_halting_vehicles": 7,
+          "maximum_occupancy_percent": 0.13
+        },
+        "u_w_1": {
+          "halted_vehicle_seconds": 2695.5,
+          "maximum_halting_vehicles": 8,
+          "maximum_occupancy_percent": 0.12
+        },
+        "x1_up_0": {
+          "halted_vehicle_seconds": 676.5,
+          "maximum_halting_vehicles": 4,
+          "maximum_occupancy_percent": 0.2
+        }
+      }
+    }
+  ],
+  "design": {
+    "begin_seconds": 0,
+    "behaviour": "B0",
+    "demand_profile": "NOMINAL",
+    "demand_seed": 26082701,
+    "design_id": "T2_FIXED_TIME_OFFSET_PROBE_V01",
+    "end_seconds": 4500,
+    "evidence_role": "DEVELOPMENT_ONLY",
+    "maximum_runs": 4,
+    "maximum_steps_per_run": 9000,
+    "network_id": "ORIGINAL_TWO_CORRIDOR_2x3_GRID-v1",
+    "run_order": [
+      [
+        "NO_EVENT",
+        "OFFSET_0"
+      ],
+      [
+        "EVENT",
+        "OFFSET_0"
+      ],
+      [
+        "NO_EVENT",
+        "OFFSET_STAGGERED"
+      ],
+      [
+        "EVENT",
+        "OFFSET_STAGGERED"
+      ]
+    ],
+    "severity": "PARTIAL_ONE_OF_TWO_LANES",
+    "step_seconds": 0.5,
+    "sumo_version": "1.25.0",
+    "upstream_lanes": [
+      "u_w_0",
+      "u_w_1",
+      "l_w_0",
+      "l_w_1",
+      "x1_up_0"
+    ]
+  },
+  "error": "Traceback (most recent call last):\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_d2d5d21_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py\", line 481, in run_probe\n    row = _run_case(\n          ^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_d2d5d21_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py\", line 335, in _run_case\n    connection.simulationStep()\n  File \"/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/connection.py\", line 370, in simulationStep\n    result = self._sendCmd(tc.CMD_SIMSTEP, None, None, \"D\", step)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/connection.py\", line 232, in _sendCmd\n    return self._sendExact()\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/connection.py\", line 137, in _sendExact\n    raise FatalTraCIError(\"Connection closed by SUMO.\")\ntraci.exceptions.FatalTraCIError: Connection closed by SUMO.\n",
+  "failed_or_stopped_at_run": "EVENT__OFFSET_0",
+  "formal_t2_smoke_or_campaign_status": "UNCHANGED_NOT_RUN",
+  "runtime": {
+    "hostname": "erzhu419-Super-Server",
+    "python_version": "3.12.3",
+    "sumo_home": "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo",
+    "traci_module": "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/__init__.py",
+    "versions": {
+      "netconvert": "Eclipse SUMO netconvert 1.25.0",
+      "sumo": "Eclipse SUMO sumo 1.25.0"
+    }
+  },
+  "status": "STOPPED_RETAINED"
+}

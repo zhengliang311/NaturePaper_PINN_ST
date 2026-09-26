@@ -1,0 +1,95 @@
+{
+  "arrived_vehicle_count_so_far": 517,
+  "boundary_readbacks": [
+    {
+      "arm": "EVENT",
+      "lane_readback": {
+        "u_c_0": {
+          "allowed": [
+            "passenger"
+          ],
+          "disallowed": [
+            "aircraft",
+            "army",
+            "authority",
+            "bicycle",
+            "bus",
+            "cable_car",
+            "coach",
+            "container",
+            "custom1",
+            "custom2",
+            "delivery",
+            "drone",
+            "emergency",
+            "evehicle",
+            "hov",
+            "moped",
+            "motorcycle",
+            "pedestrian",
+            "private",
+            "rail",
+            "rail_electric",
+            "rail_fast",
+            "rail_urban",
+            "scooter",
+            "ship",
+            "subway",
+            "taxi",
+            "trailer",
+            "tram",
+            "truck",
+            "vip",
+            "wheelchair"
+          ],
+          "max_speed_mps": 13.89
+        },
+        "u_c_1": {
+          "allowed": [],
+          "disallowed": [
+            "aircraft",
+            "army",
+            "authority",
+            "bicycle",
+            "bus",
+            "cable_car",
+            "coach",
+            "container",
+            "custom1",
+            "custom2",
+            "delivery",
+            "drone",
+            "emergency",
+            "evehicle",
+            "hov",
+            "moped",
+            "motorcycle",
+            "passenger",
+            "pedestrian",
+            "private",
+            "rail",
+            "rail_electric",
+            "rail_fast",
+            "rail_urban",
+            "scooter",
+            "ship",
+            "subway",
+            "taxi",
+            "trailer",
+            "tram",
+            "truck",
+            "vip",
+            "wheelchair"
+          ],
+          "max_speed_mps": 13.89
+        }
+      },
+      "second": 1500
+    }
+  ],
+  "departed_vehicle_count_so_far": 600,
+  "error": "Traceback (most recent call last):\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_d2d5d21_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py\", line 335, in _run_case\n    connection.simulationStep()\n  File \"/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/connection.py\", line 370, in simulationStep\n    result = self._sendCmd(tc.CMD_SIMSTEP, None, None, \"D\", step)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/connection.py\", line 232, in _sendCmd\n    return self._sendExact()\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/connection.py\", line 137, in _sendExact\n    raise FatalTraCIError(\"Connection closed by SUMO.\")\ntraci.exceptions.FatalTraCIError: Connection closed by SUMO.\n",
+  "run_id": "EVENT__OFFSET_0",
+  "status": "FAILED_RETAINED",
+  "steps": 3003
+}
