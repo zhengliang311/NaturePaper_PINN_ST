@@ -73,6 +73,11 @@
   or Hessian was incompatible with the frozen interior central-Laplace
   construction. The negative result and exact resource accounting are retained
   in the compact formal evidence and result audit.
+- Added a consumed-RG-only diagnostic that pairs each CTM truth with the
+  independent LTM truth at the same parameters. It attributes common-prior
+  interval misses, measures signed generator displacement by sensor and time,
+  and evaluates exploratory leave-one-profile-out residual intervals under an
+  exact 1,044-run traffic budget. The full future-state estimand is retained.
 - Completed the consumed-D04 four-start diagnostic. All four independent
   36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
   tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the

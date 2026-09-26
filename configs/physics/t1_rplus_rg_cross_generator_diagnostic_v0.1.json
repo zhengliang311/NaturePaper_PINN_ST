@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "T1-RPLUS-RG-CROSS-GENERATOR-DIAGNOSTIC-v0.1",
+  "scientific_role": "RESULT_TRIGGERED_RG_ONLY_CROSS_GENERATOR_CALIBRATION_DIAGNOSTIC",
+  "base_config_relative_path": "configs/physics/t1_probabilistic_rplus_rg5_rw8_v0.1.json",
+  "formal_v0_1_evidence": {
+    "summary": "artifacts/remote_evidence/t1_rplus_d7510d8_gpu2_r1/run-summary.json",
+    "log": "artifacts/remote_evidence/t1_rplus_d7510d8_gpu2_r1/run.log",
+    "required_source_commit": "d7510d8",
+    "required_status": "DEVELOPMENT_CONDITIONAL_SYNTHETIC_RPLUS_NOT_QUALIFIED_RW_NOT_RUN",
+    "required_development_reference_count": 10,
+    "validation_must_be_unstarted_and_unconsumed": true
+  },
+  "diagnostic_contract": {
+    "cohort": "DEVELOPMENT_ONLY_RG01_RG05_CROSSED_WITH_BOTH_MECHANISMS",
+    "rerun_assimilation_methods": false,
+    "simulate_or_observe_validation_profiles": false,
+    "issue_times_seconds": [2100, 2700],
+    "coverage_levels": [0.8, 0.9],
+    "prior_bank_numerical_constancy_tolerance_vehicles": 1e-12,
+    "cross_generator_numerical_agreement_tolerance_vehicles": 1e-12,
+    "future_state_coordinates_remain_in_crps_and_estimand": true,
+    "reported_prior_quantiles": [0.05, 0.1, 0.9, 0.95],
+    "diagnostic_question_1": "WHICH_COMMON_PRIOR_MISSES_ARE_ALREADY_PRESENT_FOR_SAME_COORDINATE_LTM_TRUTH",
+    "diagnostic_question_2": "WHICH_ADDITIONAL_MISSES_ARE_INTRODUCED_BY_CTM_MINUS_LTM_GENERATOR_DISCREPANCY",
+    "diagnostic_question_3": "DOES_MECHANISM_SPECIFIC_COORDINATEWISE_LOO_STUDENT_T_PREDICT_HELD_OUT_GENERATOR_DISCREPANCY",
+    "loo_discrepancy_model": {
+      "training_reference_count_per_holdout_and_mechanism": 4,
+      "degrees_of_freedom": 3,
+      "location": "TRAINING_RESIDUAL_MEAN_BY_INTERVAL_AND_SENSOR",
+      "scale": "TRAINING_SAMPLE_STANDARD_DEVIATION_TIMES_SQRT_1_PLUS_1_OVER_4",
+      "zero_sample_standard_deviation_gives_point_INTERVAL_AT_TRAINING_MEAN": true,
+      "fit_and_score_the_same_reference": false
+    }
+  },
+  "execution_budget": {
+    "shared_prior_ltm_run_count": 1024,
+    "same_coordinate_truth_ltm_run_count": 10,
+    "ctm_reference_run_count": 10,
+    "total_ltm_run_count": 1034,
+    "total_traffic_run_count": 1044,
+    "ltm_solver_steps": 3722400,
+    "ltm_link_steps": 18612000,
+    "ctm_solver_steps": 144000,
+    "ctm_cell_updates": 57600000,
+    "total_solver_steps": 3866400
+  },
+  "decision_contract": {
+    "primary_future_state_estimand_keeps_all_coordinates": true,
+    "prior_bank_constant_coordinates_may_be_excluded_only_from_a_named_secondary_active_coordinate_diagnostic": true,
+    "secondary_exclusion_requires_cross_generator_numerical_agreement_for_every_development_reference": true,
+    "generator_discrepancy_revision_requires_evaluation_when_ltm_is_covered_but_ctm_is_not_or_prior_bank_constant_generators_disagree": true,
+    "common_prior_or_parameter_predictive_revision_requires_evaluation_when_same_coordinate_ltm_truth_is_not_covered": true,
+    "both_revisions_may_be_required": true,
+    "loo_student_t_is_exploratory_and_cannot_alone_freeze_v0_2": true,
+    "v0_2_threshold_relaxation_allowed": false,
+    "v0_2_may_consume_rw": false,
+    "maximum_algorithm_versions_including_v0_1_remains": 3
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "supported_python": ">=3.11,<3.14",
+    "required_numpy_version": "2.4.4",
+    "required_scipy_version": "1.17.1",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_RPLUS_RG_CROSS_GENERATOR_DIAGNOSTIC_V01",
+    "all_runs_share_one_host_and_environment": true,
+    "machines_workers_and_diagnostic_coordinates_are_not_scientific_replicates": true,
+    "allowed_output_files": ["run.log", "run-summary.json"]
+  },
+  "claim_boundary": {
+    "consumed_rg_development_only": true,
+    "rw_validation_remains_unseen": true,
+    "not_an_algorithm_qualification": true,
+    "not_an_independent_validation": true,
+    "does_not_authorize_hybrid_pinn_real_network_or_submission_claims": true
+  }
+}
