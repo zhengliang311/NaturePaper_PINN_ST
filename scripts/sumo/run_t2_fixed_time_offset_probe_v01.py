@@ -40,6 +40,7 @@ from cascade_pinn.sumo.tls_sv01 import (  # noqa: E402
     _expected_state,
 )
 from cascade_pinn.sumo.tls_sv01_server_v05 import (  # noqa: E402
+    selected_program_compiled_network_bytes,
     selected_program_tls_input_bytes,
 )
 
@@ -169,6 +170,9 @@ def _prepare_inputs(output: Path, netconvert: Path) -> tuple[Path, dict[str, Pat
         (plan_dir / "netconvert.stderr.log").write_bytes(result.stderr)
         if result.returncode or not network.is_file():
             raise ProbeError(f"netconvert failed for {plan}; logs retained")
+        network.write_bytes(
+            selected_program_compiled_network_bytes(network.read_bytes(), plan)
+        )
         networks[plan] = network
     return route_file, networks, planned
 
@@ -226,7 +230,10 @@ def _assert_tls_initial_state(connection: Any, plan: str) -> dict[str, dict[str,
             "tls_id": tls_id,
         }
         if observed != expected:
-            raise ProbeError(f"initial signal state differs for {plan}/{tls_id}")
+            raise ProbeError(
+                f"initial signal state differs for {plan}/{tls_id}: "
+                f"expected={expected}, observed={observed}"
+            )
         result[tls_id] = observed
     return result
 

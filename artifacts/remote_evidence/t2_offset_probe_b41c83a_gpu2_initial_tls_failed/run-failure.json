@@ -1,0 +1,9 @@
+{
+  "arrived_vehicle_count_so_far": 0,
+  "boundary_readbacks": [],
+  "departed_vehicle_count_so_far": 0,
+  "error": "Traceback (most recent call last):\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_b41c83a_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py\", line 318, in _run_case\n    initial_tls = _assert_tls_initial_state(connection, signal_plan)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_b41c83a_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py\", line 229, in _assert_tls_initial_state\n    raise ProbeError(f\"initial signal state differs for {plan}/{tls_id}\")\nProbeError: initial signal state differs for OFFSET_0/U1\n",
+  "run_id": "NO_EVENT__OFFSET_0",
+  "status": "FAILED_RETAINED",
+  "steps": 0
+}

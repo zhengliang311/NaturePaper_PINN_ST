@@ -1,0 +1,57 @@
+{
+  "completed_run_summaries": [],
+  "design": {
+    "begin_seconds": 0,
+    "behaviour": "B0",
+    "demand_profile": "NOMINAL",
+    "demand_seed": 26082701,
+    "design_id": "T2_FIXED_TIME_OFFSET_PROBE_V01",
+    "end_seconds": 4500,
+    "evidence_role": "DEVELOPMENT_ONLY",
+    "maximum_runs": 4,
+    "maximum_steps_per_run": 9000,
+    "network_id": "ORIGINAL_TWO_CORRIDOR_2x3_GRID-v1",
+    "run_order": [
+      [
+        "NO_EVENT",
+        "OFFSET_0"
+      ],
+      [
+        "EVENT",
+        "OFFSET_0"
+      ],
+      [
+        "NO_EVENT",
+        "OFFSET_STAGGERED"
+      ],
+      [
+        "EVENT",
+        "OFFSET_STAGGERED"
+      ]
+    ],
+    "severity": "PARTIAL_ONE_OF_TWO_LANES",
+    "step_seconds": 0.5,
+    "sumo_version": "1.25.0",
+    "upstream_lanes": [
+      "u_w_0",
+      "u_w_1",
+      "l_w_0",
+      "l_w_1",
+      "x1_up_0"
+    ]
+  },
+  "error": "Traceback (most recent call last):\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_b41c83a_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py\", line 474, in run_probe\n    row = _run_case(\n          ^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_b41c83a_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py\", line 318, in _run_case\n    initial_tls = _assert_tls_initial_state(connection, signal_plan)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_offset_probe_b41c83a_stage/scripts/sumo/run_t2_fixed_time_offset_probe_v01.py\", line 229, in _assert_tls_initial_state\n    raise ProbeError(f\"initial signal state differs for {plan}/{tls_id}\")\nProbeError: initial signal state differs for OFFSET_0/U1\n",
+  "failed_or_stopped_at_run": "NO_EVENT__OFFSET_0",
+  "formal_t2_smoke_or_campaign_status": "UNCHANGED_NOT_RUN",
+  "runtime": {
+    "hostname": "erzhu419-Super-Server",
+    "python_version": "3.12.3",
+    "sumo_home": "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo",
+    "traci_module": "/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools/traci/__init__.py",
+    "versions": {
+      "netconvert": "Eclipse SUMO netconvert 1.25.0",
+      "sumo": "Eclipse SUMO sumo 1.25.0"
+    }
+  },
+  "status": "STOPPED_RETAINED"
+}

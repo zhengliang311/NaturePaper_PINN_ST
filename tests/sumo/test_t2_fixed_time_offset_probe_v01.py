@@ -47,6 +47,29 @@ def test_frozen_nominal_route_and_both_tls_inputs_are_available_without_sumo() -
         )
 
 
+def test_compiled_network_selects_each_plan_after_netconvert(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The compiler may reorder TLS blocks, so its output must be selected again."""
+    selected: list[str] = []
+
+    def fake_netconvert(command: list[str], **_kwargs: object) -> SimpleNamespace:
+        Path(command[command.index("--output-file") + 1]).write_bytes(b"native-network")
+        return SimpleNamespace(returncode=0, stdout=b"", stderr=b"")
+
+    def select_compiled(raw: bytes, plan: str) -> bytes:
+        assert raw == b"native-network"
+        selected.append(plan)
+        return f"selected-{plan}".encode()
+
+    monkeypatch.setattr(probe.subprocess, "run", fake_netconvert)
+    monkeypatch.setattr(probe, "selected_program_compiled_network_bytes", select_compiled)
+    _, networks, _ = probe._prepare_inputs(tmp_path, Path("netconvert"))
+    assert selected == ["OFFSET_0", "OFFSET_STAGGERED"]
+    for plan, network in networks.items():
+        assert network.read_bytes() == f"selected-{plan}".encode()
+
+
 def test_finite_horizon_outcome_includes_pending_and_unfinished() -> None:
     planned = {"arrived": 300_000, "pending": 600_000, "active": 700_000}
     arrivals = {"arrived": 310_000}
