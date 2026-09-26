@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -29,6 +31,113 @@ DEFAULT_CONFIG = slot_runner.DEFAULT_CONFIG
 DEFAULT_SLOT_RUNNER = (
     ROOT / "scripts" / "data" / "probe_ndw_metadata_directed_linkability_sequence_v04.py"
 )
+MAX_STATIC_PREFETCH_RESUMES = 2
+
+
+def _last_http_headers(path: Path) -> tuple[int, str]:
+    blocks = re.split(r"\r?\n\r?\n", path.read_text(encoding="iso-8859-1"))
+    responses = [block for block in blocks if block.startswith("HTTP/")]
+    if not responses:
+        raise OSError("VILD download has no HTTP response headers")
+    block = responses[-1]
+    try:
+        status = int(block.splitlines()[0].split()[1])
+    except (IndexError, ValueError) as exc:
+        raise OSError("VILD download has an invalid HTTP status") from exc
+    return status, block
+
+
+def _prefetch_vild(feed: dict[str, Any], archive_path: Path, timeout: int) -> dict[str, Any]:
+    """Resume only an interrupted static ZIP with the same strong HTTP entity."""
+    started = v02._now_utc()
+    try:
+        return v02._curl_fetch(feed, archive_path, timeout)
+    except OSError as initial_error:
+        header_path = archive_path.with_suffix(archive_path.suffix + ".headers")
+        if not archive_path.is_file() or not header_path.is_file():
+            raise
+        initial_status, initial_headers = _last_http_headers(header_path)
+        etag = v02._header_value(initial_headers, "ETag")
+        length_text = v02._header_value(initial_headers, "Content-Length")
+        try:
+            total = int(length_text) if length_text is not None else 0
+        except ValueError:
+            total = 0
+        first_size = archive_path.stat().st_size
+        if (
+            initial_status != 200
+            or etag is None
+            or re.fullmatch(r'"[^"]+"', etag) is None
+            or not 0 < first_size < total <= int(feed["maximum_compressed_bytes"])
+        ):
+            raise OSError("VILD partial download lacks a resumable strong HTTP entity") from initial_error
+
+        segments = [{"http_status": 200, "bytes_received": first_size}]
+        for resume_number in range(1, MAX_STATIC_PREFETCH_RESUMES + 1):
+            offset = archive_path.stat().st_size
+            resume_headers = archive_path.with_suffix(
+                archive_path.suffix + f".resume-{resume_number}.headers"
+            )
+            command = [
+                "curl", "--fail", "--location", "--silent", "--show-error",
+                "--max-time", str(timeout), "--continue-at", str(offset),
+                "--header", f"If-Range: {etag}",
+                "--dump-header", os.fspath(resume_headers),
+                "--output", os.fspath(archive_path),
+                "--write-out", "%{http_code}\t%{size_download}\t%{content_type}\t%{url_effective}",
+                feed["url"],
+            ]
+            completed = subprocess.run(command, check=False, capture_output=True, text=True)
+            if not resume_headers.is_file():
+                raise OSError("VILD resume has no HTTP response headers")
+            status, headers = _last_http_headers(resume_headers)
+            content_range = v02._header_value(headers, "Content-Range")
+            expected_range = f"bytes {offset}-{total - 1}/{total}"
+            if (
+                status != 206
+                or content_range != expected_range
+                or v02._header_value(headers, "ETag") != etag
+            ):
+                raise OSError("VILD resume did not return the same entity and byte range")
+            actual_size = archive_path.stat().st_size
+            if not offset < actual_size <= total:
+                raise OSError("VILD resumed ZIP byte count is invalid")
+            segments.append(
+                {"http_status": 206, "range_start": offset, "bytes_received": actual_size - offset}
+            )
+            if completed.returncode == 0:
+                fields = completed.stdout.strip().split("\t")
+                if len(fields) != 4:
+                    raise OSError("VILD resume returned an invalid curl receipt")
+                status_code, reported_size, content_type, effective_url = fields
+                try:
+                    downloaded = int(float(reported_size))
+                except ValueError as exc:
+                    raise OSError("VILD resume returned an invalid byte count") from exc
+                if (
+                    status_code != "206"
+                    or actual_size != total
+                    or downloaded != actual_size - offset
+                ):
+                    raise OSError("VILD resumed ZIP is incomplete")
+                return {
+                    "role": feed["role"],
+                    "url": feed["url"],
+                    "effective_url": effective_url,
+                    "http_status": 206,
+                    "compressed_bytes": total,
+                    "content_type": content_type or None,
+                    "last_modified": v02._header_value(headers, "Last-Modified"),
+                    "strong_etag": etag,
+                    "download_started_utc": started,
+                    "download_finished_utc": v02._now_utc(),
+                    "initial_transfer_error": str(initial_error),
+                    "transfer_segments": segments,
+                }
+            if completed.returncode not in (28, 56) or actual_size == total:
+                detail = completed.stderr.strip() or f"curl exit {completed.returncode}"
+                raise OSError(f"VILD resume failed: {detail}")
+        raise OSError("VILD resume attempts exhausted before the ZIP was complete")
 
 
 def run_sequence(
@@ -53,7 +162,7 @@ def run_sequence(
         feed = previous._feed(config, "vild_topology")
         archive_path = temporary_dir / feed["temporary_filename"]
         try:
-            receipt = v02._curl_fetch(
+            receipt = _prefetch_vild(
                 feed, archive_path, int(config["download"]["curl_timeout_seconds"])
             )
             graph = previous._parse_vild_archive(archive_path, feed)

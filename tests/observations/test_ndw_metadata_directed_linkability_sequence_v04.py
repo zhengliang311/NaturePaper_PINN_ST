@@ -287,3 +287,145 @@ def test_prefetch_failure_stops_before_s01(
     assert result["traffic_values_read"] is False
     assert "static VILD download timed out" in result["static_topology_prefetch"]["error"]
     assert json.loads((output / "run-summary.json").read_text(encoding="utf-8")) == result
+
+
+def _interrupted_static_fetch(
+    feed: dict, destination: Path, timeout: int
+) -> dict:
+    destination.write_bytes(b"abc")
+    destination.with_suffix(destination.suffix + ".headers").write_text(
+        'HTTP/2 200\nContent-Length: 6\nETag: "same-entity"\n\n',
+        encoding="iso-8859-1",
+    )
+    raise OSError("vild_topology download failed: curl: (56) connection reset")
+
+
+def test_interrupted_vild_prefetch_resumes_one_strong_entity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Only a matching partial response can complete the static archive."""
+    monkeypatch.setattr(scheduler.v02, "_curl_fetch", _interrupted_static_fetch)
+    commands: list[list[str]] = []
+
+    def resume(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        commands.append(command)
+        assert command[command.index("--continue-at") + 1] == "3"
+        assert command[command.index("--header") + 1] == 'If-Range: "same-entity"'
+        output = Path(command[command.index("--output") + 1])
+        Path(command[command.index("--dump-header") + 1]).write_text(
+            'HTTP/2 206\nContent-Range: bytes 3-5/6\n'
+            'ETag: "same-entity"\nLast-Modified: Mon, 25 Aug 2025 12:40:16 GMT\n\n',
+            encoding="iso-8859-1",
+        )
+        with output.open("ab") as handle:
+            handle.write(b"def")
+        return subprocess.CompletedProcess(
+            command, 0, "206\t3\tapplication/zip\thttps://example.test/VILD.zip", ""
+        )
+
+    monkeypatch.setattr(scheduler.subprocess, "run", resume)
+    feed = {
+        "role": "vild_topology",
+        "url": "https://example.test/VILD.zip",
+        "maximum_compressed_bytes": 10,
+    }
+    archive = tmp_path / "VILD.zip"
+    receipt = scheduler._prefetch_vild(feed, archive, 1200)
+    assert archive.read_bytes() == b"abcdef"
+    assert len(commands) == 1
+    assert receipt["http_status"] == 206
+    assert receipt["compressed_bytes"] == 6
+    assert receipt["strong_etag"] == '"same-entity"'
+    assert receipt["transfer_segments"] == [
+        {"http_status": 200, "bytes_received": 3},
+        {"http_status": 206, "range_start": 3, "bytes_received": 3},
+    ]
+
+
+def test_second_vild_resume_uses_the_new_partial_offset(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(scheduler.v02, "_curl_fetch", _interrupted_static_fetch)
+    offsets: list[int] = []
+
+    def resume(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        offset = int(command[command.index("--continue-at") + 1])
+        offsets.append(offset)
+        Path(command[command.index("--dump-header") + 1]).write_text(
+            f'HTTP/2 206\nContent-Range: bytes {offset}-5/6\n'
+            'ETag: "same-entity"\n\n',
+            encoding="iso-8859-1",
+        )
+        chunk = b"d" if offset == 3 else b"ef"
+        with Path(command[command.index("--output") + 1]).open("ab") as handle:
+            handle.write(chunk)
+        code = 56 if offset == 3 else 0
+        return subprocess.CompletedProcess(
+            command,
+            code,
+            f"206\t{len(chunk)}\tapplication/zip\thttps://example.test/VILD.zip",
+            "curl: (56) connection reset" if code else "",
+        )
+
+    monkeypatch.setattr(scheduler.subprocess, "run", resume)
+    feed = {
+        "role": "vild_topology",
+        "url": "https://example.test/VILD.zip",
+        "maximum_compressed_bytes": 10,
+    }
+    archive = tmp_path / "VILD.zip"
+    receipt = scheduler._prefetch_vild(feed, archive, 1200)
+    assert offsets == [3, 4]
+    assert archive.read_bytes() == b"abcdef"
+    assert receipt["transfer_segments"][-1] == {
+        "http_status": 206,
+        "range_start": 4,
+        "bytes_received": 2,
+    }
+
+
+@pytest.mark.parametrize(
+    ("status", "etag", "content_range"),
+    [
+        (200, '"same-entity"', None),
+        (206, '"changed-entity"', "bytes 3-5/6"),
+        (206, '"same-entity"', "bytes 2-5/6"),
+    ],
+)
+def test_wrong_resume_response_stops_prefetch_before_s01(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    status: int,
+    etag: str,
+    content_range: str | None,
+) -> None:
+    """A complete-looking file is not accepted after a wrong range or entity."""
+    config = probe.load_config(probe.DEFAULT_CONFIG)
+    monkeypatch.setattr(scheduler.v02, "_curl_fetch", _interrupted_static_fetch)
+
+    def wrong_resume(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        header = Path(command[command.index("--dump-header") + 1])
+        lines = [f"HTTP/2 {status}", f"ETag: {etag}"]
+        if content_range is not None:
+            lines.append(f"Content-Range: {content_range}")
+        header.write_text("\n".join(lines) + "\n\n", encoding="iso-8859-1")
+        with Path(command[command.index("--output") + 1]).open("ab") as handle:
+            handle.write(b"def")
+        return subprocess.CompletedProcess(
+            command, 0, f"{status}\t3\tapplication/zip\thttps://example.test/VILD.zip", ""
+        )
+
+    monkeypatch.setattr(scheduler.subprocess, "run", wrong_resume)
+    output = tmp_path / "sequence"
+    result = scheduler.run_sequence(
+        probe.DEFAULT_CONFIG,
+        output,
+        "future-test-source",
+        config["execution_policy"]["required_server_acknowledgement"],
+        clock=lambda: _utc("2026-09-30T23:00:00Z"),
+        launcher=lambda command: pytest.fail(f"S01 launched after bad VILD resume: {command}"),
+    )
+    assert result["status"] == "SEQUENCE_STOPPED_STATIC_TOPOLOGY_PREFETCH_FAILURE"
+    assert result["resolved_slot_count"] == 0
+    assert result["slot_results"] == []
+    assert result["traffic_values_read"] is False
