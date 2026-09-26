@@ -68,3 +68,16 @@ def test_server_run_requires_separate_ack_before_output() -> None:
     with pytest.raises(RuntimeError, match="server acknowledgement"):
         diagnostic.main(["--output", str(output)])
     assert not output.exists()
+
+
+def test_preflight_accepts_the_existing_server_log_path(monkeypatch, capsys) -> None:
+    seen = []
+
+    def fake_preflight(path):
+        seen.append(path)
+        return {"audit": {"status": "ZERO_TRAFFIC_RG_VISIBLE_OBSERVATION_PREFLIGHT_PASSED"}}
+
+    monkeypatch.setattr(diagnostic, "preflight", fake_preflight)
+    assert diagnostic.main(["--preflight", "--replay-log", "/existing-stage/run.log"]) == 0
+    assert seen == [Path("/existing-stage/run.log")]
+    assert "ZERO_TRAFFIC_RG_VISIBLE_OBSERVATION_PREFLIGHT_PASSED" in capsys.readouterr().out

@@ -175,10 +175,11 @@ def diagnose(admitted: dict[str, Any]) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preflight", action="store_true")
+    parser.add_argument("--replay-log", type=Path, default=REPLAY_LOG)
     parser.add_argument("--server-ack", default="")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
-    admitted = preflight()
+    admitted = preflight(args.replay_log)
     if args.preflight:
         print(json.dumps(admitted["audit"], sort_keys=True))
         return 0
