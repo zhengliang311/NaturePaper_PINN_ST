@@ -1,0 +1,31 @@
+{
+  "design_id": "T2_FIXED_TIME_SPEED_REDUCTION_PROBE_V01",
+  "evidence_role": "DEVELOPMENT_ONLY",
+  "network_id": "ORIGINAL_TWO_CORRIDOR_2x3_GRID-v1",
+  "demand_profile": "NOMINAL",
+  "demand_seed": 26082701,
+  "behaviour": "B0",
+  "sumo_version": "1.25.0",
+  "begin_seconds": 0,
+  "end_seconds": 4500,
+  "step_seconds": 0.5,
+  "maximum_runs": 4,
+  "maximum_steps_per_run": 9000,
+  "maximum_total_steps": 36000,
+  "run_order": [
+    ["NO_EVENT", "OFFSET_0"],
+    ["EVENT", "OFFSET_0"],
+    ["NO_EVENT", "OFFSET_STAGGERED"],
+    ["EVENT", "OFFSET_STAGGERED"]
+  ],
+  "event": {
+    "lane_id": "u_c_1",
+    "start_seconds": 1500,
+    "recovery_seconds": 2400,
+    "baseline_max_speed_mps": 13.89,
+    "event_max_speed_mps": 6.945,
+    "passenger_permissions": "UNCHANGED",
+    "u_c_0": "UNCHANGED"
+  },
+  "upstream_lanes": ["u_w_0", "u_w_1", "l_w_0", "l_w_1", "x1_up_0"]
+}
