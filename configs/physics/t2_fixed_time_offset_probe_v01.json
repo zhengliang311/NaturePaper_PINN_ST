@@ -1,0 +1,22 @@
+{
+  "design_id": "T2_FIXED_TIME_OFFSET_PROBE_V01",
+  "evidence_role": "DEVELOPMENT_ONLY",
+  "network_id": "ORIGINAL_TWO_CORRIDOR_2x3_GRID-v1",
+  "demand_profile": "NOMINAL",
+  "demand_seed": 26082701,
+  "behaviour": "B0",
+  "severity": "PARTIAL_ONE_OF_TWO_LANES",
+  "sumo_version": "1.25.0",
+  "begin_seconds": 0,
+  "end_seconds": 4500,
+  "step_seconds": 0.5,
+  "maximum_runs": 4,
+  "maximum_steps_per_run": 9000,
+  "run_order": [
+    ["NO_EVENT", "OFFSET_0"],
+    ["EVENT", "OFFSET_0"],
+    ["NO_EVENT", "OFFSET_STAGGERED"],
+    ["EVENT", "OFFSET_STAGGERED"]
+  ],
+  "upstream_lanes": ["u_w_0", "u_w_1", "l_w_0", "l_w_1", "x1_up_0"]
+}
