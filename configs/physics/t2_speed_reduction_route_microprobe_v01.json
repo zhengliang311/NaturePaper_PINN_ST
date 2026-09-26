@@ -1,0 +1,19 @@
+{
+  "design_id": "T2_SPEED_REDUCTION_ROUTE_MICROPROBE_V01",
+  "evidence_role": "DEVELOPMENT_ONLY",
+  "network_id": "ORIGINAL_TWO_CORRIDOR_2x3_GRID-v1",
+  "sumo_version": "1.25.0",
+  "signal_program": "OFFSET_0",
+  "route_edges": ["u_w", "u_c", "u_e"],
+  "vehicle_id": "micro_UU_DIRECT_1501_5",
+  "vehicle_depart_seconds": 1501.5,
+  "event_lane": "u_c_1",
+  "event_time_seconds": 1500,
+  "baseline_max_speed_mps": 13.89,
+  "event_max_speed_mps": 6.945,
+  "begin_seconds": 1499.5,
+  "end_seconds": 1502.0,
+  "step_seconds": 0.5,
+  "run_order": ["NO_EVENT", "EVENT"],
+  "maximum_steps_per_run": 5
+}
