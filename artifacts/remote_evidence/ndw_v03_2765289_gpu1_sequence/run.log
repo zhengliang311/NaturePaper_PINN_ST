@@ -1,0 +1,6 @@
+{"event":"SEQUENCE_STARTED","planned_slot_count":6,"sequence_id":"NDW_V03_20260922_20260923_6H","time_utc":"2026-09-19T19:32:35.255958+00:00"}
+{"attempt_number":1,"event":"SLOT_ATTEMPT_LAUNCHED","launch_lateness_seconds":0.000142,"prior_summary_count":0,"scheduled_at_utc":"2026-09-22T00:00:00+00:00","slot_id":"S01","time_utc":"2026-09-22T00:00:00.000361+00:00"}
+{"attempt_number":1,"event":"SLOT_ATTEMPT_RESOLVED","runner_return_code":0,"slot_id":"S01","status":"SELECTED_EVENT_NO_UNIQUE_DIRECTED_VILD_PATH","time_utc":"2026-09-22T00:01:04.907419+00:00"}
+{"attempt_number":1,"event":"SLOT_ATTEMPT_LAUNCHED","launch_lateness_seconds":0.000127,"prior_summary_count":1,"scheduled_at_utc":"2026-09-22T06:00:00+00:00","slot_id":"S02","time_utc":"2026-09-22T06:00:00.000317+00:00"}
+{"attempt_number":1,"event":"SLOT_ATTEMPT_UNRESOLVED","runner_return_code":2,"slot_id":"S02","status":"TECHNICAL_FAILURE","time_utc":"2026-09-22T06:27:53.324035+00:00"}
+{"event":"SEQUENCE_STOPPED","reason":"TECHNICAL_RETRY_WINDOW_EXHAUSTED","slot_id":"S02","time_utc":"2026-09-22T06:27:53.332614+00:00"}
