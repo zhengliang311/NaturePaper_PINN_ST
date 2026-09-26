@@ -64,6 +64,15 @@
   can no longer dilute CRPS or force coverage toward one. Coverage is now
   averaged within each profile-mechanism reference and then equally across
   references; raw pooled-target diagnostics remain report-only.
+- Completed the formal R+ v0.1 development run from source `d7510d8` on one
+  exact GPU2 environment. All ten RG references completed without physical,
+  runner, infrastructure or traffic-solver invalidity, but no method qualified and RW01--RW08 had no validation
+  traffic or observations; the validation queue remained unconsumed. ES-MDA and resample-move SMC achieved positive
+  CRPS skill at both issue times yet severely undercovered future traffic
+  states; 4D-Var/Laplace failed on all references because the constrained mode
+  or Hessian was incompatible with the frozen interior central-Laplace
+  construction. The negative result and exact resource accounting are retained
+  in the compact formal evidence and result audit.
 - Completed the consumed-D04 four-start diagnostic. All four independent
   36-axis-plus-104-neighborhood paths remained above the fixed 0.5-vehicle
   tolerance; the joint minimum was unchanged at 0.558183 vehicles, while the
