@@ -12,6 +12,8 @@ import argparse
 import importlib.util
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from multiprocessing import get_context
 from pathlib import Path
 from types import ModuleType
 from typing import Any, Mapping
@@ -163,6 +165,8 @@ def preflight(
             "issue_times_seconds": list(ISSUES),
             "common_prior_ltm_run_cap": PRIOR_RUN_CAP,
             "method_ltm_request_cap": METHOD_REQUEST_CAP,
+            "reference_worker_count": int(config["execution_policy"]["development_reference_worker_count"]),
+            "reference_start_method": "fork",
             "new_ctm_run_count": 0,
             "new_truth_ltm_run_count": 0,
             "rw_run_count": 0,
@@ -248,6 +252,131 @@ def _future_payload(
     return result
 
 
+def _replay_reference_process_task(task: Mapping[str, Any]) -> dict[str, Any]:
+    """Run both original methods for one RG reference in its own fork worker."""
+
+    config = task["config"]
+    reference = task["reference"]
+    ref_id = str(reference["reference_id"])
+    mechanism = str(reference["truth_mechanism"])
+    truths = task["truths"]
+    counts = truths["old_ctm"]
+    prior_bank = task["prior_bank"]
+    prior_parameters = np.asarray(prior_bank["parameters"], dtype=np.float64)
+    records = prior_bank["records_by_mechanism"][mechanism]
+    physics = RPLUS.ServerPhysicsAdapter(
+        config, server_execution_ack=task["server_execution_ack"]
+    )
+    evaluator = physics.conditioned_ltm_evaluator(mechanism)
+    observations = RPLUS.build_observation_bundle(config, reference, counts)
+    ref_output: dict[str, Any] = {
+        "reference_id": ref_id,
+        "profile_id": reference["profile"]["profile_id"],
+        "mechanism": mechanism,
+        "methods": {},
+        "scores": {},
+    }
+    for method in METHODS:
+        runner = RPLUS.run_es_mda_method if method == "ES_MDA" else RPLUS.run_smc_method
+        replay = runner(
+            config, reference, observations, prior_parameters, records, evaluator
+        )
+        requests = int(replay["budget"]["request_count"])
+        if requests != 4096:
+            raise ValueError(f"the {method} request count differs for {ref_id}")
+        scored = {
+            str(issue): RPLUS.score_posterior_issue(
+                config,
+                candidate_mechanism=mechanism,
+                truth_normalized=reference["truth_normalized"],
+                truth_interval_counts=counts,
+                issue_time_seconds=issue,
+                posterior=replay["issues"][str(issue)],
+            )
+            for issue in ISSUES
+        }
+        formal_method = next(
+            row for row in task["formal_ref"]["methods"] if row["method_id"] == method
+        )
+        if not formal_method["valid"]:
+            raise ValueError(f"formal {method} was not evaluable on {ref_id}")
+        _assert_score_parity(scored, formal_method["scores"], f"{method}/{ref_id}")
+        ref_output["scores"][method] = scored
+        ref_output["methods"][method] = {
+            "request_count": requests,
+            "issues": {
+                str(issue): _future_payload(replay["issues"][str(issue)], issue, truths)
+                for issue in ISSUES
+            },
+        }
+    return ref_output
+
+
+def _ordered_reference_results(
+    references: list[dict[str, Any]], completed: Mapping[int, Mapping[str, Any]]
+) -> tuple[list[dict[str, Any]], int]:
+    """Restore fixed RG order and account for every method request once."""
+
+    if set(completed) != set(range(len(references))):
+        raise ValueError("the RG replay process result matrix is incomplete")
+    ordered: list[dict[str, Any]] = []
+    request_count = 0
+    for index, reference in enumerate(references):
+        result = dict(completed[index])
+        if result["reference_id"] != reference["reference_id"]:
+            raise ValueError("an RG replay process result has the wrong reference")
+        if set(result["methods"]) != set(METHODS):
+            raise ValueError("an RG replay process result has an incomplete method pair")
+        for method in METHODS:
+            requests = int(result["methods"][method]["request_count"])
+            if requests != 4096:
+                raise ValueError("an RG replay method-request count differs")
+            request_count += requests
+            if request_count > METHOD_REQUEST_CAP:
+                raise ValueError("the RG replay method-request cap was exceeded")
+        ordered.append(result)
+    if len(ordered) != 10 or request_count != METHOD_REQUEST_CAP:
+        raise ValueError("the completed RG replay accounting differs")
+    return ordered, request_count
+
+
+def _run_reference_batch_processes(
+    config: dict[str, Any],
+    references: list[dict[str, Any]],
+    prior_bank: Mapping[str, Any],
+    truths: Mapping[str, Mapping[str, np.ndarray]],
+    formal: Mapping[str, Any],
+) -> tuple[list[dict[str, Any]], int]:
+    """Fork one reference per worker, as in the formal v0.1 development run."""
+
+    worker_count = int(config["execution_policy"]["development_reference_worker_count"])
+    if worker_count != 10 or len(references) != 10:
+        raise ValueError("the frozen RG fork worker/reference count differs")
+    completed: dict[int, dict[str, Any]] = {}
+    with ProcessPoolExecutor(
+        max_workers=worker_count, mp_context=get_context("fork")
+    ) as executor:
+        futures = {}
+        for index, reference in enumerate(references):
+            task = {
+                "config": config,
+                "reference": reference,
+                "prior_bank": prior_bank,
+                "truths": truths[reference["reference_id"]],
+                "formal_ref": formal["development"]["references"][index],
+                "server_execution_ack": config["execution_policy"]["required_server_acknowledgement"],
+            }
+            futures[executor.submit(_replay_reference_process_task, task)] = index
+        for future in as_completed(futures):
+            index = futures[future]
+            completed[index] = future.result()
+            print(
+                f"REFERENCE_V0_1_PARITY_PASSED {references[index]['reference_id']}",
+                flush=True,
+            )
+    return _ordered_reference_results(references, completed)
+
+
 def run_replay(admitted: Mapping[str, Any], *, server_ack: str) -> dict[str, Any]:
     if server_ack != SERVER_ACK:
         raise RuntimeError("the exact RG replay server acknowledgement is required")
@@ -289,63 +418,13 @@ def run_replay(admitted: Mapping[str, Any], *, server_ack: str) -> dict[str, Any
     )
     print("COMMON_PRIOR_V0_1_PARITY_PASSED", flush=True)
 
-    result_refs: list[dict[str, Any]] = []
+    result_refs, request_count = _run_reference_batch_processes(
+        config, references, prior_bank, admitted["truths"], formal
+    )
     method_scores: dict[str, list[dict[str, Any]]] = {method: [] for method in METHODS}
-    request_count = 0
-    for reference in references:
-        ref_id = reference["reference_id"]
-        mechanism = reference["truth_mechanism"]
-        counts = admitted["truths"][ref_id]["old_ctm"]
-        observations = RPLUS.build_observation_bundle(config, reference, counts)
-        records = prior_bank["records_by_mechanism"][mechanism]
-        evaluator = physics.conditioned_ltm_evaluator(mechanism)
-        ref_output: dict[str, Any] = {
-            "reference_id": ref_id,
-            "profile_id": reference["profile"]["profile_id"],
-            "mechanism": mechanism,
-            "methods": {},
-        }
+    for ref_output in result_refs:
         for method in METHODS:
-            runner = RPLUS.run_es_mda_method if method == "ES_MDA" else RPLUS.run_smc_method
-            replay = runner(
-                config, reference, observations, prior_parameters, records, evaluator
-            )
-            requests = int(replay["budget"]["request_count"])
-            request_count += requests
-            if requests != 4096 or request_count > METHOD_REQUEST_CAP:
-                raise ValueError("the RG replay method-request cap differs")
-            scored = {
-                str(issue): RPLUS.score_posterior_issue(
-                    config,
-                    candidate_mechanism=mechanism,
-                    truth_normalized=reference["truth_normalized"],
-                    truth_interval_counts=counts,
-                    issue_time_seconds=issue,
-                    posterior=replay["issues"][str(issue)],
-                )
-                for issue in ISSUES
-            }
-            formal_ref = formal["development"]["references"][reference["reference_ordinal"]]
-            formal_method = next(row for row in formal_ref["methods"] if row["method_id"] == method)
-            if not formal_method["valid"]:
-                raise ValueError(f"formal {method} was not evaluable on {ref_id}")
-            _assert_score_parity(scored, formal_method["scores"], f"{method}/{ref_id}")
-            method_scores[method].append(scored)
-            print(f"METHOD_V0_1_PARITY_PASSED {ref_id} {method}", flush=True)
-            ref_output["methods"][method] = {
-                "request_count": requests,
-                "issues": {
-                    str(issue): _future_payload(
-                        replay["issues"][str(issue)],
-                        issue,
-                        admitted["truths"][ref_id],
-                    )
-                    for issue in ISSUES
-                },
-            }
-        result_refs.append(ref_output)
-    if request_count != METHOD_REQUEST_CAP:
-        raise ValueError("the completed RG replay method-request total differs")
+            method_scores[method].append(ref_output["scores"][method])
     reproduced: dict[str, Any] = {}
     for method in METHODS:
         aggregate = RPLUS.aggregate_scored_references(method_scores[method])["issues"]
@@ -365,6 +444,8 @@ def run_replay(admitted: Mapping[str, Any], *, server_ack: str) -> dict[str, Any
             }
             for issue in ("2100", "2700")
         }
+    for ref_output in result_refs:
+        del ref_output["scores"]
     return {
         "status": "RG_POSTERIOR_ENDPOINT_REPLAY_PARITY_PASSED",
         "role": "RESULT_AFTER_CONSUMED_RG_DIAGNOSTIC_NOT_FORMAL_V0_1_OR_RW",
@@ -372,6 +453,11 @@ def run_replay(admitted: Mapping[str, Any], *, server_ack: str) -> dict[str, Any
         "reference_count": len(result_refs),
         "common_prior_ltm_run_count": PRIOR_RUN_CAP,
         "method_request_count": request_count,
+        "reference_parallelism": {
+            "start_method": "fork",
+            "worker_count": int(config["execution_policy"]["development_reference_worker_count"]),
+            "parallel_unit": "ONE_RG_REFERENCE_WITH_BOTH_METHODS",
+        },
         "new_ctm_run_count": 0,
         "new_truth_ltm_run_count": 0,
         "rw_run_count": 0,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import importlib.util
+import pickle
 import sys
 from pathlib import Path
 
@@ -31,6 +32,8 @@ def test_preflight_uses_only_archived_rg_counts_and_no_physics(monkeypatch) -> N
     assert audit["reference_count"] == 10
     assert audit["method_ltm_request_cap"] == 81_920
     assert audit["common_prior_ltm_run_cap"] == 1_024
+    assert audit["reference_worker_count"] == 10
+    assert audit["reference_start_method"] == "fork"
     assert audit["new_ctm_run_count"] == audit["rw_run_count"] == 0
     assert audit["traffic_evolution_performed"] is False
     first = admitted["references"][0]
@@ -97,3 +100,74 @@ def test_future_endpoints_mass_and_signed_truth_distance() -> None:
     assert old["inside_strict"][0][0] is False
     assert old["inside_tau_1e-10_vehicles"][0][0] is True
     assert ltm["inside_strict"][0][0] is True
+
+
+def test_fork_task_payload_is_picklable_without_evolving_traffic() -> None:
+    record = replay.RPLUS.TrajectoryRecord(
+        np.zeros((40, 3)), {}, {"solver_steps": 3600, "link_steps": 18000}, True
+    )
+    task = {
+        "prior_bank": {
+            "parameters": np.zeros((1, 3)),
+            "records_by_mechanism": {"SUPPLY_LOSS": [record]},
+        },
+        "reference": {"reference_id": "RG_TEST"},
+    }
+    recovered = pickle.loads(pickle.dumps(task))
+    assert recovered["prior_bank"]["records_by_mechanism"]["SUPPLY_LOSS"][0].observations.shape == (40, 3)
+
+
+def test_fork_batch_restores_rg_order_and_enforces_request_cap(monkeypatch) -> None:
+    references = [{"reference_id": f"RG_TEST_{i}"} for i in range(10)]
+    config = {
+        "execution_policy": {
+            "development_reference_worker_count": 10,
+            "required_server_acknowledgement": "TEST_ACK",
+        }
+    }
+    formal = {"development": {"references": [{} for _ in references]}}
+    truths = {row["reference_id"]: {} for row in references}
+    reference_results = {}
+
+    class FakeFuture:
+        def __init__(self, task):
+            self.task = task
+
+        def result(self):
+            ref_id = self.task["reference"]["reference_id"]
+            return reference_results[ref_id]
+
+    class FakeExecutor:
+        def __init__(self, *, max_workers, mp_context):
+            assert max_workers == 10
+            assert mp_context == "FAKE_FORK"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def submit(self, function, task):
+            assert function is replay._replay_reference_process_task
+            return FakeFuture(task)
+
+    def result_for(ref_id):
+        return {
+            "reference_id": ref_id,
+            "methods": {method: {"request_count": 4096} for method in replay.METHODS},
+            "scores": {},
+        }
+
+    reference_results.update({row["reference_id"]: result_for(row["reference_id"]) for row in references})
+    monkeypatch.setattr(replay, "ProcessPoolExecutor", FakeExecutor)
+    monkeypatch.setattr(replay, "get_context", lambda start_method: "FAKE_FORK" if start_method == "fork" else None)
+    monkeypatch.setattr(replay, "as_completed", lambda futures: reversed(list(futures)))
+    ordered, requests = replay._run_reference_batch_processes(
+        config, references, {}, truths, formal
+    )
+    assert [row["reference_id"] for row in ordered] == [row["reference_id"] for row in references]
+    assert requests == 81_920
+    reference_results[references[0]["reference_id"]]["methods"]["ES_MDA"]["request_count"] = 4095
+    with pytest.raises(ValueError, match="method-request count differs"):
+        replay._run_reference_batch_processes(config, references, {}, truths, formal)
