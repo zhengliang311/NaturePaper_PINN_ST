@@ -1,0 +1,16 @@
+***Starting server on port 37427 ***
+Loading net-file from '/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_r1/inputs/original_two_corridor.net.xml' ... done (2ms).
+Loading route-files from '/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_r1/inputs/single_UU_DIRECT.rou.xml' ... done (1ms).
+Loading done.
+Simulation version 1.25.0 started with time: 1499.50.
+Simulation ended at time: 1501.50.
+Reason: TraCI requested termination.
+Performance:
+ Duration: 0.00s
+ TraCI-Duration: 0.00s
+ Real time factor: 666.667
+ UPS: 0.000000
+Vehicles:
+ Inserted: 0 (Loaded: 1)
+ Running: 0
+ Waiting: 0

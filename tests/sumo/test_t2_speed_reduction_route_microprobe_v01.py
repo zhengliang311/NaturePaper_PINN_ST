@@ -73,10 +73,10 @@ class FakeConnection:
         )
         self.simulation = SimpleNamespace(
             getTime=lambda: self.time,
-            getDepartedIDList=lambda: (probe.VEHICLE,) if self.depart and self.time == 1501.5 else (),
+            getDepartedIDList=lambda: (probe.VEHICLE,) if self.depart and self.time == 1502.0 else (),
         )
         self.vehicle = SimpleNamespace(
-            getIDList=lambda: (probe.VEHICLE,) if self.depart and self.time >= 1501.5 else (),
+            getIDList=lambda: (probe.VEHICLE,) if self.depart and self.time >= 1502.0 else (),
             getRoute=lambda _vehicle: self.route,
         )
 
@@ -100,6 +100,7 @@ def test_event_only_reduces_speed_at_1500_and_keeps_route(tmp_path: Path) -> Non
     for arm in connections:
         result = probe._run_arm(traci, Path("sumo"), Path("network"), Path("route"), tmp_path, arm)
         assert result["departure"]["route_edges"] == list(probe.EDGES)
+        assert result["departure"]["observed_at_seconds"] == 1502.0
         assert result["steps"] == 5
     assert connections["NO_EVENT"].mutations == []
     assert connections["EVENT"].mutations == [(1500.0, "u_c_1", 6.945)]
@@ -111,7 +112,7 @@ def test_missing_or_rerouted_vehicle_stops(tmp_path: Path) -> None:
                                 getConnection=lambda _arm: connection)
         case_dir = tmp_path / f"case_{index}"
         case_dir.mkdir()
-        with pytest.raises(probe.MicroprobeError, match="depart|route"):
+        with pytest.raises(probe.MicroprobeError, match="inserted|route"):
             probe._run_arm(traci, Path("sumo"), Path("network"), Path("route"),
                            case_dir, "EVENT")
 

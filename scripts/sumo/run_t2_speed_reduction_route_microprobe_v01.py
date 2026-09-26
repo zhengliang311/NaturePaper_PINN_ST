@@ -132,13 +132,14 @@ def _lane_readback(connection: Any, expected_speed: float, allowed: tuple[str, .
 
 def _departure_readback(connection: Any) -> dict[str, Any]:
     if tuple(connection.simulation.getDepartedIDList()) != (VEHICLE,):
-        raise MicroprobeError("single vehicle did not depart at 1501.5 s")
+        raise MicroprobeError("single vehicle was not inserted during the 1501.5-1502.0 s step")
     if VEHICLE not in connection.vehicle.getIDList():
         raise MicroprobeError("departed vehicle is not active")
     route = tuple(connection.vehicle.getRoute(VEHICLE))
     if route != EDGES:
         raise MicroprobeError("departed vehicle route differs from UU_DIRECT")
-    return {"departed_at_seconds": 1501.5, "vehicle_id": VEHICLE,
+    return {"scheduled_departure_seconds": 1501.5, "observed_at_seconds": 1502.0,
+            "vehicle_id": VEHICLE,
             "route_edges": list(route)}
 
 
@@ -172,10 +173,10 @@ def _run_arm(traci: Any, sumo: Path, network: Path, route: Path,
             after = before + 0.5
             if not math.isclose(connection.simulation.getTime(), after, abs_tol=1e-9):
                 raise MicroprobeError("SUMO step did not advance by 0.5 s")
-            if after == 1501.5:
+            if after == 1502.0:
                 departure = _departure_readback(connection)
             elif connection.simulation.getDepartedIDList():
-                raise MicroprobeError("unexpected vehicle departure outside 1501.5 s")
+                raise MicroprobeError("unexpected vehicle departure before the 1501.5-1502.0 s step")
         if tuple(connection.vehicle.getRoute(VEHICLE)) != EDGES:
             raise MicroprobeError("vehicle route changed before 1502.0 s")
         if readback is None or departure is None:

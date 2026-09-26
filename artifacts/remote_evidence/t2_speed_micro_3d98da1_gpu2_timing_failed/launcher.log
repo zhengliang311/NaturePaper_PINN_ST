@@ -1,0 +1,17 @@
+ Retrying in 1 seconds
+Traceback (most recent call last):
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_stage/scripts/sumo/run_t2_speed_reduction_route_microprobe_v01.py", line 241, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_stage/scripts/sumo/run_t2_speed_reduction_route_microprobe_v01.py", line 237, in main
+    return run(parser.parse_args())
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_stage/scripts/sumo/run_t2_speed_reduction_route_microprobe_v01.py", line 216, in run
+    completed.append(_run_arm(traci, sumo, network, route, output, arm))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_stage/scripts/sumo/run_t2_speed_reduction_route_microprobe_v01.py", line 176, in _run_arm
+    departure = _departure_readback(connection)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_stage/scripts/sumo/run_t2_speed_reduction_route_microprobe_v01.py", line 135, in _departure_readback
+    raise MicroprobeError("single vehicle did not depart at 1501.5 s")
+MicroprobeError: single vehicle did not depart at 1501.5 s

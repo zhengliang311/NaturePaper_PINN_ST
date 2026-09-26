@@ -1,0 +1,6 @@
+{
+  "completed_runs": [],
+  "error": "Traceback (most recent call last):\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_stage/scripts/sumo/run_t2_speed_reduction_route_microprobe_v01.py\", line 216, in run\n    completed.append(_run_arm(traci, sumo, network, route, output, arm))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_stage/scripts/sumo/run_t2_speed_reduction_route_microprobe_v01.py\", line 176, in _run_arm\n    departure = _departure_readback(connection)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_speed_micro_3d98da1_stage/scripts/sumo/run_t2_speed_reduction_route_microprobe_v01.py\", line 135, in _departure_readback\n    raise MicroprobeError(\"single vehicle did not depart at 1501.5 s\")\nMicroprobeError: single vehicle did not depart at 1501.5 s\n",
+  "formal_t2_smoke_or_campaign_status": "UNCHANGED_NOT_RUN",
+  "status": "STOPPED_RETAINED"
+}
