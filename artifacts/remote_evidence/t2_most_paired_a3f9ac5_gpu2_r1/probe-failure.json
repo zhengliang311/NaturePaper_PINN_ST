@@ -1,0 +1,286 @@
+{
+  "status": "STOPPED_RETAINED",
+  "completed_steps": 57600,
+  "boundary_readbacks": [
+    {
+      "time_seconds": 21600,
+      "before": {
+        "152330#0_1": {
+          "max_speed_mps": 13.89,
+          "allowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "passenger",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "evehicle",
+            "rail_fast",
+            "custom1",
+            "custom2"
+          ],
+          "disallowed": [
+            "pedestrian",
+            "bicycle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "ship"
+          ]
+        },
+        "152330#0_2": {
+          "max_speed_mps": 13.89,
+          "allowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "passenger",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "evehicle",
+            "rail_fast",
+            "custom1",
+            "custom2"
+          ],
+          "disallowed": [
+            "pedestrian",
+            "bicycle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "ship"
+          ]
+        }
+      },
+      "after": {
+        "152330#0_1": {
+          "max_speed_mps": 0.6945,
+          "allowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "passenger",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "evehicle",
+            "rail_fast",
+            "custom1",
+            "custom2"
+          ],
+          "disallowed": [
+            "pedestrian",
+            "bicycle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "ship"
+          ]
+        },
+        "152330#0_2": {
+          "max_speed_mps": 13.89,
+          "allowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "passenger",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "evehicle",
+            "rail_fast",
+            "custom1",
+            "custom2"
+          ],
+          "disallowed": [
+            "pedestrian",
+            "bicycle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "ship"
+          ]
+        }
+      }
+    },
+    {
+      "time_seconds": 22500,
+      "before": {
+        "152330#0_1": {
+          "max_speed_mps": 0.6945,
+          "allowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "passenger",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "evehicle",
+            "rail_fast",
+            "custom1",
+            "custom2"
+          ],
+          "disallowed": [
+            "pedestrian",
+            "bicycle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "ship"
+          ]
+        },
+        "152330#0_2": {
+          "max_speed_mps": 13.89,
+          "allowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "passenger",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "evehicle",
+            "rail_fast",
+            "custom1",
+            "custom2"
+          ],
+          "disallowed": [
+            "pedestrian",
+            "bicycle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "ship"
+          ]
+        }
+      },
+      "after": {
+        "152330#0_1": {
+          "max_speed_mps": 13.89,
+          "allowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "passenger",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "evehicle",
+            "rail_fast",
+            "custom1",
+            "custom2"
+          ],
+          "disallowed": [
+            "pedestrian",
+            "bicycle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "ship"
+          ]
+        },
+        "152330#0_2": {
+          "max_speed_mps": 13.89,
+          "allowed": [
+            "private",
+            "emergency",
+            "authority",
+            "army",
+            "vip",
+            "passenger",
+            "hov",
+            "taxi",
+            "bus",
+            "coach",
+            "delivery",
+            "truck",
+            "trailer",
+            "motorcycle",
+            "moped",
+            "evehicle",
+            "rail_fast",
+            "custom1",
+            "custom2"
+          ],
+          "disallowed": [
+            "pedestrian",
+            "bicycle",
+            "tram",
+            "rail_urban",
+            "rail",
+            "rail_electric",
+            "ship"
+          ]
+        }
+      }
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"/home/erzhu419/NaturePaper_PINN_ST_runs/t2_most_paired_a3f9ac5_stage/run_t2_most_paired_speed_degradation_probe_v01.py\", line 327, in run_probe\n    raise RuntimeError(\"MoST event arm produced collision or emergency-stop observations\")\nRuntimeError: MoST event arm produced collision or emergency-stop observations\n",
+  "formal_t2_status": "UNCHANGED_NOT_RUN"
+}
