@@ -1,0 +1,84 @@
+{
+  "status": "DEVELOPMENT_BASELINE_SAFETY_EVENT_RETAINED",
+  "evidence_role": "DEVELOPMENT_NO_EVENT_ONLY",
+  "source_config": "due.actuated.sumocfg",
+  "sumo_version": "Eclipse SUMO sumo Version 1.18.0",
+  "seed": 42,
+  "simulation_seconds": [
+    0,
+    32400
+  ],
+  "step_seconds": 1,
+  "completed_steps": 32400,
+  "source_plan": {
+    "scheduled_local_vehicles": 215526,
+    "scheduled_chain_vehicles_total": 3000,
+    "scheduled_chain_departures_28800_32400": 668
+  },
+  "signal_program_ids": {
+    "-19544": "0",
+    "-4948": "0"
+  },
+  "active_vehicles_at_end": 9634,
+  "target_distinct_vehicle_ids_28800_32400": 335,
+  "ordered_chain_distinct_vehicle_ids_28800_32400": 142,
+  "total_teleport_starts": 688,
+  "total_collision_observations": 8,
+  "total_emergency_stop_observations": 0,
+  "observation_hour": {
+    "window_seconds": [
+      28800,
+      32400
+    ],
+    "departures": 21665,
+    "arrivals": 18535,
+    "teleport_starts": 601,
+    "collision_observations": 2,
+    "emergency_stop_observations": 0,
+    "ordered_chain_target_entries": 142,
+    "edges": {
+      "--30542#1": {
+        "entries": 401,
+        "halted_vehicle_seconds": 32418,
+        "maximum_halting_vehicles": 15
+      },
+      "--30872#11": {
+        "entries": 344,
+        "halted_vehicle_seconds": 10108,
+        "maximum_halting_vehicles": 21
+      },
+      "--30872#10": {
+        "entries": 335,
+        "halted_vehicle_seconds": 4783,
+        "maximum_halting_vehicles": 14
+      }
+    },
+    "signals": {
+      "-19544": {
+        "1": 176,
+        "0": 1312,
+        "5": 176,
+        "4": 1320,
+        "3": 176,
+        "2": 440
+      },
+      "-4948": {
+        "1": 152,
+        "0": 1140,
+        "7": 148,
+        "5": 148,
+        "6": 370,
+        "4": 1110,
+        "3": 152,
+        "2": 380
+      }
+    }
+  },
+  "error_log": {
+    "warnings": 2652,
+    "errors": 0,
+    "no_connection_lines": 0,
+    "emergency_braking_lines": 1301
+  },
+  "formal_t2_status": "UNCHANGED_NOT_RUN"
+}
