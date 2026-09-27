@@ -147,7 +147,17 @@ def test_safety_log_must_exist_and_local_run_is_rejected(tmp_path: Path) -> None
     with pytest.raises(RuntimeError, match="was not produced"):
         probe._log_counts(tmp_path / "missing.log")
     log = tmp_path / "sumo.error.log"
-    log.write_text("Warning: No connection to next edge.\nError: bad route.\n", encoding="utf-8")
-    assert probe._log_counts(log) == {"warnings": 1, "errors": 1, "no_connection_lines": 1}
+    log.write_text(
+        "Warning: No connection to next edge.\n"
+        "Warning: Vehicle 'v' performs emergency braking.\n"
+        "Error: bad route.\n", encoding="utf-8"
+    )
+    counts = probe._log_counts(log)
+    assert counts == {"warnings": 2, "errors": 1, "no_connection_lines": 1,
+                      "emergency_braking_lines": 1}
+    assert probe._baseline_status(0, counts, 1) == "DEVELOPMENT_BASELINE_NO_CONNECTION_RETAINED"
+    counts["no_connection_lines"] = 0
+    assert probe._baseline_status(0, counts, 1) == "DEVELOPMENT_BASELINE_EMERGENCY_BRAKING_WARNING_RETAINED"
+    assert probe._baseline_status(1, counts, 1) == "DEVELOPMENT_BASELINE_SAFETY_EVENT_RETAINED"
     with pytest.raises(ValueError, match="server-only"):
         probe.run_probe(SimpleNamespace(server_execution_ack=probe.SERVER_ACK))

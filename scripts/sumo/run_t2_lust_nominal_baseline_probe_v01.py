@@ -203,14 +203,28 @@ def _window(minutes: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _log_counts(path: Path) -> dict[str, int]:
-    result = {"warnings": 0, "errors": 0, "no_connection_lines": 0}
+    result = {"warnings": 0, "errors": 0, "no_connection_lines": 0,
+              "emergency_braking_lines": 0}
     if not path.is_file():
         raise RuntimeError("SUMO safety/error log was not produced")
     for line in path.open(encoding="utf-8", errors="replace"):
         result["warnings"] += line.startswith("Warning:")
         result["errors"] += line.startswith("Error:")
         result["no_connection_lines"] += "no connection" in line.lower()
+        result["emergency_braking_lines"] += "performs emergency braking" in line.lower()
     return result
+
+
+def _baseline_status(safety: int, error_log: dict[str, int], ordered_entries: int) -> str:
+    if safety:
+        return "DEVELOPMENT_BASELINE_SAFETY_EVENT_RETAINED"
+    if error_log["no_connection_lines"]:
+        return "DEVELOPMENT_BASELINE_NO_CONNECTION_RETAINED"
+    if error_log["emergency_braking_lines"]:
+        return "DEVELOPMENT_BASELINE_EMERGENCY_BRAKING_WARNING_RETAINED"
+    if not ordered_entries:
+        return "DEVELOPMENT_BASELINE_NO_ORDERED_EXPOSURE_RETAINED"
+    return "DEVELOPMENT_BASELINE_COMPLETED"
 
 
 def _command(binary: Path, config: Path) -> list[str]:
@@ -270,12 +284,7 @@ def run_probe(args: argparse.Namespace) -> int:
         observation = _window(minutes)
         safety = sum(row["collision_observations"] + row["emergency_stop_observations"]
                      for row in minutes)
-        status = (
-            "DEVELOPMENT_BASELINE_SAFETY_EVENT_RETAINED" if safety else
-            "DEVELOPMENT_BASELINE_NO_CONNECTION_RETAINED" if error_log["no_connection_lines"] else
-            "DEVELOPMENT_BASELINE_NO_ORDERED_EXPOSURE_RETAINED" if not ordered_ids else
-            "DEVELOPMENT_BASELINE_COMPLETED"
-        )
+        status = _baseline_status(safety, error_log, len(ordered_ids))
         summary = {
             "status": status, "evidence_role": "DEVELOPMENT_NO_EVENT_ONLY",
             "source_config": SOURCE_FILES[0], "sumo_version": version, "seed": SEED,
