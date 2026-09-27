@@ -1,0 +1,102 @@
+{
+  "status": "DEVELOPMENT_NO_EVENT_BASELINE_COMPLETED",
+  "evidence_role": "EXPLORATORY_EXPOSURE_AND_QUEUE_TELEMETRY_ONLY",
+  "sumo_version": "Eclipse SUMO sumo Version 1.18.0",
+  "original_config": "most.original.sumocfg",
+  "derived_config": "probe.sumocfg",
+  "simulation_start_seconds": 14400,
+  "simulation_end_seconds": 28800.0,
+  "completed_steps": 57600,
+  "step_seconds": 0.25,
+  "traffic_light_program_ids": {
+    "146640": "0",
+    "137525": "0"
+  },
+  "traffic_light_phase_states_by_index": {
+    "146640": {
+      "0": "rrGGGGGgrrrr",
+      "1": "rryyyyyyrrrr",
+      "2": "ggrrrrrrrGGG",
+      "3": "ggrrrrrrrrrr",
+      "4": "yyrrrrrrrrrr",
+      "5": "rrrrrrrrGGGG",
+      "6": "rrrrrrrrrrrr"
+    },
+    "137525": {
+      "0": "rrrgGGgrrrgGGgGrGr",
+      "1": "rrrgGGgrrrgGGgrrrr",
+      "2": "rrryyyyrrryyyyrrrr",
+      "3": "gGgrrrrgGgrrrrrGrG",
+      "4": "gGgrrrrgGgrrrrrrrr",
+      "5": "yyyrrrryyyrrrrrrrr"
+    }
+  },
+  "total_vehicle_departures": 21998,
+  "total_vehicle_arrivals": 12523,
+  "total_person_triggered_vehicle_departures": 18540,
+  "total_person_triggered_passenger_departures": 10782,
+  "departed_but_not_arrived_at_end": 9475,
+  "active_vehicle_count_at_end": 9475,
+  "total_starting_teleport_events": 18,
+  "total_ending_teleport_events": 18,
+  "total_collision_vehicle_observations": 0,
+  "total_emergency_stop_vehicle_observations": 0,
+  "error_log_line_count": 1646,
+  "discovery_hour": {
+    "window_seconds": [
+      21600,
+      25200
+    ],
+    "sampled_minutes": 60,
+    "vehicle_departures": 7644,
+    "person_triggered_vehicle_departures": 6461,
+    "person_triggered_passenger_departures": 3744,
+    "vehicle_arrivals": 4445,
+    "starting_teleport_events": 3,
+    "ending_teleport_events": 3,
+    "edges": {
+      "153338": {
+        "actual_edge_entries": 737,
+        "halted_vehicle_seconds": 1971.75,
+        "maximum_halting_vehicles": 10,
+        "mean_vehicle_lane_occupancy_percent": 0.06660476849438066
+      },
+      "153641": {
+        "actual_edge_entries": 1215,
+        "halted_vehicle_seconds": 7202.25,
+        "maximum_halting_vehicles": 22,
+        "mean_vehicle_lane_occupancy_percent": 0.07038781915264913
+      },
+      "152330#0": {
+        "actual_edge_entries": 1219,
+        "halted_vehicle_seconds": 3068.5,
+        "maximum_halting_vehicles": 18,
+        "mean_vehicle_lane_occupancy_percent": 0.07286159198913625
+      }
+    },
+    "signals": {
+      "146640": {
+        "phase_seconds_by_index": {
+          "5": 411.0,
+          "6": 410.0,
+          "0": 1467.0,
+          "1": 246.0,
+          "2": 410.0,
+          "3": 410.0,
+          "4": 246.0
+        }
+      },
+      "137525": {
+        "phase_seconds_by_index": {
+          "0": 1541.0,
+          "1": 485.0,
+          "2": 291.0,
+          "3": 515.0,
+          "4": 480.0,
+          "5": 288.0
+        }
+      }
+    }
+  },
+  "formal_t2_status": "UNCHANGED_NOT_RUN"
+}
