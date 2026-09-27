@@ -326,7 +326,26 @@ def run_study(admitted: Mapping[str, Any], output_dir: Path) -> dict[str, Any]:
             truth_budget[mechanism] = {"CTM": ctm_summary["budget"], "LTM": ltm.budget}
             log.write(f"TRUTH_COMPLETED {mechanism}\n")
             log.flush()
+        np.savez_compressed(
+            output_dir / "truths.npz",
+            **{
+                f"mechanism_{index}_{generator.lower()}": truths[(index, generator)]
+                for index in range(2) for generator in ("CTM", "LTM")
+            },
+        )
         packets = shared_observation_packets(config, truths)
+        np.savez_compressed(
+            output_dir / "visible-observations.npz",
+            visible_flat_indices=np.asarray(packets[(0, "CTM", 0)].flat_indices),
+            **{
+                f"mechanism_{index}_{generator.lower()}_noise_{realization}":
+                    POISSON.visible_integer_counts(
+                        packets[(index, generator, realization)]
+                    )
+                for index in range(2) for generator in ("CTM", "LTM")
+                for realization in (0, 1)
+            },
+        )
         prior = RPLUS.build_common_prior_bank(admitted["validated"], physics)
         log.write("COMMON_PRIOR_COMPLETED\n")
         log.flush()
@@ -353,6 +372,10 @@ def run_study(admitted: Mapping[str, Any], output_dir: Path) -> dict[str, Any]:
                     es = es_mda_2100(
                         config, packet, prior["parameters"],
                         prior["records_by_mechanism"][mechanism], evaluator,
+                    )
+                    np.savez_compressed(
+                        output_dir / f"es-mda-mechanism-{mechanism_index}-{generator.lower()}-noise-{realization}.npz",
+                        parameters=es["parameters"], interval_counts=es["predictions"],
                     )
                     es_budgets.append(es["budget"])
                     methods = {"ES_MDA": score_posterior(
