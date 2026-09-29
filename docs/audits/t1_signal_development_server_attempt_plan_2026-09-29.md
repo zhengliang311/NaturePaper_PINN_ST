@@ -1,0 +1,18 @@
+# T1 信号参考六格：服务器开发运行前瞻记录
+
+状态：`DESIGN_ONLY / NOT_RUN / DEVELOPMENT_RUNTIME_NOT_ADMITTED`。本记录不批准交通步，不改变 T2 正式运行的 `HOLD`，也不追认任何既有尝试。
+
+科学输入固定在提交 `bb5cb41ee09c141aa2a73cf637492c696000ee32` 的 `scripts/run_t1_physical_signal_merge_diverge_ltm_ctm_v01.py`、其基础 runner、`src/cascade_pinn/physics/` 和两份 `configs/physics/t1_physical_*merge_diverge_ltm_ctm_v0.1.json`。若执行记录器另成后续提交，实际部署提交必须干净、完整记录，且上述科学文件与 `bb5cb41` 相同。六格是无事件/事件 × LTM/50 m CTM/25 m CTM；每格 1 s、5400 s，仅在 Linux 服务器演化交通。
+
+当前缺口是经准入的 **T1 开发专用** 运行时记录，而非 T2/PINN 正式准入。GPU2 曾只读见到可导入的 Python 3.11.15/NumPy 2.4.4，但这既不是当前作业 allocation 的读回，也不是运行时准入。`scripts/remote/read_only_preflight.py` 只给探索性诊断；现有 T1 runner 自报 `run-summary.json` 和 `run.log`，不记录外层实际子进程退出码。因此此时不部署、不运行。
+
+后续一次 GPU2 只读目录核查在 SSH banner 阶段超时；自动审查拒绝重试，未绕行。因此本轮没有确认远端源码目录或交通作业状态；这是传输/权限观察障碍，不是交通结果。
+
+准入后的一次 attempt 只需下列闭环，不复制正式 v0.3 launcher：
+
+1. 在同一服务器 allocation 中，执行前核对干净且完整的部署 commit、上述科学文件及两份不可变配置；给新 attempt 一个唯一 run ID 和仓库外、尚不存在的输出目录。记录配置和环境摘要；合成数据全部来自配置，外部数据记 `NA` 及原因。
+2. 用将执行求解器的同一个 Python 解释器读取 Linux/主机、Python 与 NumPy 实际导入版本、调度 ID 和 CPU affinity；与事先批准的 T1-only 开发运行时记录逐项核对。不一致即在任何交通步前停止。此 CPU NumPy 参考作业不要求 SUMO、PyTorch 或 GPU 计算；GPU UUID 和 checkpoint 按 SOP §9.3 记 `NA` 及原因。
+3. 外层进程启动原 runner，原样传入固定配置、真实部署 commit 和 `ACK_SERVER_ONLY_T1_PHYSICAL_SIGNAL_V01`；分别捕获 stdout/stderr，等待子进程结束后记录其**实际进程退出码**、UTC、资源和同 allocation 的完成读回。记录所有实际输出的 SHA-256；失败/部分输出照实保留，不据 runner 内部的 `DEVELOPMENT_COMPLETED` 文本推断进程成功。
+4. 即使六格开发判据通过，结论也只属于合成 T1 参考物理开发结果，不转为 T2 正式证据或现实交通验证。
+
+下一动作：先对一台服务器（优先 GPU2）确定并批准窄范围 T1-only Python/NumPy 运行时记录，再实现上述最小外层进程记录器。未完成前，SOP §9.3 的“经准入裸机 runtime-lock 与同 allocation host-completion receipt”尚不成立。
