@@ -36,6 +36,7 @@ class EmptyMergeDivergeLTMResult:
     sink_discharge_mass: NDArray[np.float64]
     link_sending_mass: NDArray[np.float64]
     link_receiving_mass: NDArray[np.float64]
+    merge_phase_permitted_mass: NDArray[np.float64]
     merge_incoming_mass: NDArray[np.float64]
     diverge_outgoing_mass: NDArray[np.float64]
     link_vehicle_storage: NDArray[np.float64]
@@ -181,6 +182,7 @@ def run_empty_merge_diverge_ltm(
     steps: int,
     source_demand_rates_vehicles_per_second: ArrayLike,
     sink_supply_rates_vehicles_per_second: ArrayLike,
+    merge_movement_factors_by_step: ArrayLike | None = None,
 ) -> EmptyMergeDivergeLTMResult:
     """Run the fixed empty-initial-condition merge--diverge LTM.
 
@@ -220,6 +222,16 @@ def run_empty_merge_diverge_ltm(
         steps=steps,
         name="sink_supply_rates_vehicles_per_second",
     )
+    if merge_movement_factors_by_step is None:
+        merge_factors = np.ones((steps, 2), dtype=np.float64)
+    else:
+        merge_factors = _stepwise_rates(
+            merge_movement_factors_by_step,
+            steps=steps,
+            name="merge_movement_factors_by_step",
+        )
+        if np.any(merge_factors > 1.0):
+            raise ValueError("merge_movement_factors_by_step must lie in [0, 1]")
 
     free_lags = _integer_lags(
         lengths,
@@ -244,6 +256,7 @@ def run_empty_merge_diverge_ltm(
     sink_discharge = np.zeros((steps, 2), dtype=np.float64)
     sending_history = np.zeros((steps, 5), dtype=np.float64)
     receiving_history = np.zeros((steps, 5), dtype=np.float64)
+    merge_permitted = np.zeros((steps, 2), dtype=np.float64)
     merge_flows = np.zeros((steps, 2), dtype=np.float64)
     diverge_flows = np.zeros((steps, 2), dtype=np.float64)
 
@@ -275,8 +288,11 @@ def run_empty_merge_diverge_ltm(
         )
         source_rejected[step] = request_mass[step] - source_admission[step]
 
+        merge_permitted[step] = np.minimum(
+            sending[:2], merge_factors[step] * step_capacity
+        )
         merge_flows[step] = _equal_priority_merge_mass(
-            sending[:2],
+            merge_permitted[step],
             float(receiving[2]),
         )
         diverge_flows[step] = _full_fifo_diverge_mass(
@@ -317,6 +333,7 @@ def run_empty_merge_diverge_ltm(
         sink_discharge_mass=sink_discharge,
         link_sending_mass=sending_history,
         link_receiving_mass=receiving_history,
+        merge_phase_permitted_mass=merge_permitted,
         merge_incoming_mass=merge_flows,
         diverge_outgoing_mass=diverge_flows,
         link_vehicle_storage=link_vehicles,

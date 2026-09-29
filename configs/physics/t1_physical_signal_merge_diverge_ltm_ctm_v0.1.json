@@ -1,0 +1,49 @@
+{
+  "design_id": "T1-PHYSICAL-SIGNAL-MERGE-DIVERGE-LTM-CTM-v0.1",
+  "status": "RESULT_BLIND_DEVELOPMENT_DESIGN",
+  "scientific_role": "PHYSICALLY_DIMENSIONED_SYNTHETIC_REFERENCE_PHYSICS",
+  "base_config_path": "configs/physics/t1_physical_merge_diverge_ltm_ctm_v0.1.json",
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "local_checks": "static_configuration_and_zero_traffic_single_step_only",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_PHYSICAL_SIGNAL_V01"
+  },
+  "signal_node_id": "MERGE",
+  "signal_movement_order": ["SOURCE_A_TO_TRUNK", "SOURCE_B_TO_TRUNK"],
+  "signal_cycle_seconds": 60,
+  "signal_cycle": [
+    {"segment_id": "A_GREEN", "duration_seconds": 26, "movement_factors": [1.0, 0.0]},
+    {"segment_id": "A_YELLOW", "duration_seconds": 3, "movement_factors": [0.0, 0.0]},
+    {"segment_id": "ALL_RED_AB", "duration_seconds": 1, "movement_factors": [0.0, 0.0]},
+    {"segment_id": "B_GREEN", "duration_seconds": 26, "movement_factors": [0.0, 1.0]},
+    {"segment_id": "B_YELLOW", "duration_seconds": 3, "movement_factors": [0.0, 0.0]},
+    {"segment_id": "ALL_RED_BA", "duration_seconds": 1, "movement_factors": [0.0, 0.0]}
+  ],
+  "comparison": {
+    "arms": ["NO_EVENT", "EVENT_RECOVERY"],
+    "methods": ["LTM", "CTM_50m", "CTM_25m"],
+    "base_demand_event_and_recovery_unchanged": true,
+    "trajectory_seconds": 5400,
+    "reported_outputs": [
+      "per_step_phase_and_movement_factors",
+      "raw_merge_sending_mass",
+      "phase_permitted_merge_demand_mass",
+      "actual_merge_movement_mass",
+      "downstream_receiving_restriction_conditional_on_phase_permission",
+      "five_link_vehicle_storage",
+      "source_boundary_rejected_demand_not_external_queue",
+      "open_boundary_vehicle_ledger",
+      "phase_matched_event_minus_no_event_terminal_storage",
+      "phase_matched_event_minus_no_event_tail_max_absolute_storage"
+    ],
+    "development_acceptance": {
+      "positive_grant_on_both_conflicting_movements_count": 0,
+      "node_or_signal_hard_violation_count": 0,
+      "nonfinite_or_negative_storage_count": 0,
+      "maximum_relative_open_boundary_ledger_error": 1e-6,
+      "no_event_external_rejected_demand_max_vehicles_per_source": 1e-6,
+      "ctm50_vs_ltm_max_abs_common_cumulative_curve_error_vehicles": 15.0,
+      "ctm25_vs_ltm_max_abs_common_cumulative_curve_error_vehicles": 7.5
+    }
+  }
+}
