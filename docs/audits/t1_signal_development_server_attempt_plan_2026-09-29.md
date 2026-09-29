@@ -2,7 +2,7 @@
 
 状态：`DESIGN_ONLY / NOT_RUN / DEVELOPMENT_RUNTIME_NOT_ADMITTED`。本记录不批准交通步，不改变 T2 正式运行的 `HOLD`，也不追认任何既有尝试。
 
-科学输入固定在提交 `bb5cb41ee09c141aa2a73cf637492c696000ee32` 的 `scripts/run_t1_physical_signal_merge_diverge_ltm_ctm_v01.py`、其基础 runner、`src/cascade_pinn/physics/` 和两份 `configs/physics/t1_physical_*merge_diverge_ltm_ctm_v0.1.json`。若执行记录器另成后续提交，实际部署提交必须干净、完整记录，且上述科学文件与 `bb5cb41` 相同。六格是无事件/事件 × LTM/50 m CTM/25 m CTM；每格 1 s、5400 s，仅在 Linux 服务器演化交通。
+科学输入固定在提交 `bb5cb41ee09c141aa2a73cf637492c696000ee32` 的 `scripts/run_t1_physical_signal_merge_diverge_ltm_ctm_v01.py`、其基础 runner、`src/cascade_pinn/physics/`、由基础 runner 直接加载的 `src/cascade_pinn/reference/independent_merge_diverge_ltm.py` 和两份 `configs/physics/t1_physical_*merge_diverge_ltm_ctm_v0.1.json`。若执行记录器另成后续提交，实际部署提交必须干净、完整记录，且上述科学文件与 `bb5cb41` 相同。六格是无事件/事件 × LTM/50 m CTM/25 m CTM；每格 1 s、5400 s，仅在 Linux 服务器演化交通。
 
 当前缺口是经准入的 **T1 开发专用** 运行时记录，而非 T2/PINN 正式准入。GPU2 曾只读见到可导入的 Python 3.11.15/NumPy 2.4.4，但这既不是当前作业 allocation 的读回，也不是运行时准入。`scripts/remote/read_only_preflight.py` 只给探索性诊断；现有 T1 runner 自报 `run-summary.json` 和 `run.log`，不记录外层实际子进程退出码。因此此时不部署、不运行。
 
@@ -15,4 +15,6 @@
 3. 外层进程启动原 runner，原样传入固定配置、真实部署 commit 和 `ACK_SERVER_ONLY_T1_PHYSICAL_SIGNAL_V01`；分别捕获 stdout/stderr，等待子进程结束后记录其**实际进程退出码**、UTC、资源和同 allocation 的完成读回。记录所有实际输出的 SHA-256；失败/部分输出照实保留，不据 runner 内部的 `DEVELOPMENT_COMPLETED` 文本推断进程成功。
 4. 即使六格开发判据通过，结论也只属于合成 T1 参考物理开发结果，不转为 T2 正式证据或现实交通验证。
 
-下一动作：先对一台服务器（优先 GPU2）确定并批准窄范围 T1-only Python/NumPy 运行时记录，再实现上述最小外层进程记录器。未完成前，SOP §9.3 的“经准入裸机 runtime-lock 与同 allocation host-completion receipt”尚不成立。
+外层退出记录可复用 `scripts/run_m_core_host_roster_v01.py` 的 `_process_evidence`：其通用参数支持 T1 命令，保留 stdout/stderr、实际 returncode、UTC 和启动异常；不是运行环境准入工具。已有 `tests/scripts/test_run_m_core_host_roster_v01.py` 覆盖非零退出码 7 的保留，本轮不重复运行该已覆盖情形，也不新增 launcher。
+
+下一动作：先对一台服务器（优先 GPU2）确定并批准窄范围 T1-only Python/NumPy 运行时记录，再用现有记录函数绑定 T1 命令并补同 allocation 环境与完成读回。未完成前，SOP §9.3 的“经准入裸机 runtime-lock 与同 allocation host-completion receipt”尚不成立。
