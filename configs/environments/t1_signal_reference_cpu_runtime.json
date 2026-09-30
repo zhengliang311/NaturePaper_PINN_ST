@@ -1,0 +1,36 @@
+{
+  "scope": "T1_SIGNALIZED_SYNTHETIC_REFERENCE_DEVELOPMENT_ONLY",
+  "status": "PROSPECTIVE_RUNTIME_CONTRACT",
+  "date": "2026-09-30",
+  "authorization_basis": "USER_STANDING_RESEARCH_DELEGATION_AND_SOP_SECTION_0",
+  "admission_condition": "EXACT_SAME_PROCESS_ALLOCATION_PRE_RUN_READBACK_MATCH",
+  "design_path": "configs/physics/t1_physical_signal_merge_diverge_ltm_ctm_v0.1.json",
+  "reference_origin_commit": "bb5cb41ee09c141aa2a73cf637492c696000ee32",
+  "expected_runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.17.0-40-generic",
+    "hostname": "erzhu419-Super-Server",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.4.4",
+    "numpy_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [23],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "inapplicable_fields": {
+    "gpu_uuid": {"value": "NA", "reason": "CPU_NUMPY_REFERENCE_NO_GPU_OPERATIONS"},
+    "scheduler_id": {"value": "NA", "reason": "UNSCHEDULED_SINGLE_HOST_PINNED_PROCESS"},
+    "checkpoint": {"value": "NA", "reason": "REFERENCE_SOLVER_HAS_NO_TRAINING_CHECKPOINT"},
+    "external_data": {"value": "NA", "reason": "ALL_SYNTHETIC_INPUTS_DEFINED_BY_FIXED_CONFIGURATIONS"},
+    "container_digest": {"value": "NA", "reason": "BAREMETAL_RUNTIME_BOUND_BY_THIS_PROFILE_AND_CURRENT_READBACK"},
+    "parent_run": {"value": "NA", "reason": "FIRST_ATTEMPT_FOR_THIS_SIGNALIZED_REFERENCE_DESIGN"}
+  }
+}

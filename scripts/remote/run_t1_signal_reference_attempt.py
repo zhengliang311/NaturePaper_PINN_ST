@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Record one server-only T1 signal reference development attempt."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import resource
+import subprocess
+import sys
+import uuid
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts"))
+from run_m_core_host_roster_v01 import (  # noqa: E402
+    _canonical_bytes, _exclusive_write, _process_evidence, _utc_now,
+)
+
+DESIGN = REPO / "configs/physics/t1_physical_signal_merge_diverge_ltm_ctm_v0.1.json"
+RUNNER = REPO / "scripts/run_t1_physical_signal_merge_diverge_ltm_ctm_v01.py"
+ACK = "ACK_SERVER_ONLY_T1_PHYSICAL_SIGNAL_V01"
+
+
+def runtime(thread_keys: list[str]) -> dict[str, object]:
+    return {
+        "system": platform.system(), "machine": platform.machine(),
+        "kernel": platform.release(), "hostname": platform.node(),
+        "python_executable": sys.executable, "python_version": platform.python_version(),
+        "numpy_version": np.__version__, "numpy_file": np.__file__,
+        "float64_itemsize": np.dtype(np.float64).itemsize,
+        "cpu_affinity": sorted(os.sched_getaffinity(0)),
+        "thread_environment": {key: os.environ.get(key) for key in thread_keys},
+    }
+
+
+def source() -> dict[str, object]:
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    dirty = subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO, text=True)
+    return {"commit": commit, "dirty": bool(dirty), "status_porcelain": dirty}
+
+
+def write(path: Path, value: object) -> None:
+    _exclusive_write(path, _canonical_bytes(value))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runtime-profile", required=True, type=Path)
+    parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--source-commit", required=True)
+    args = parser.parse_args()
+    profile_path = args.runtime_profile.resolve()
+    profile = json.loads(profile_path.read_text(encoding="utf-8"))
+    expected = profile["expected_runtime"]
+    thread_keys = list(expected["thread_environment"])
+    attempt = args.output_dir.resolve()
+    if attempt.is_relative_to(REPO):
+        raise ValueError("attempt output must be outside the source repository")
+    attempt.mkdir(parents=True, exist_ok=False)
+    run_id = "t1-signal-" + uuid.uuid4().hex
+    allocation_id = "pinned-cpu-" + uuid.uuid4().hex
+    os.environ["T1_REFERENCE_ALLOCATION_ID"] = allocation_id
+    started = _utc_now()
+    observed = runtime(thread_keys)
+    source_pre = source()
+    mismatch = {key: {"expected": expected.get(key), "actual": observed.get(key)}
+                for key in set(expected) | set(observed) if expected.get(key) != observed.get(key)}
+    scheduler = {key: os.environ[key] for key in ("SLURM_JOB_ID", "PBS_JOBID") if key in os.environ}
+    not_applicable = {
+        "gpu_uuid": {"value": "NA", "reason": "CPU_ONLY_NUMPY_REFERENCE"},
+        "checkpoint": {"value": "NA", "reason": "NO_TRAINING_OR_CHECKPOINT"},
+        "external_data": {"value": "NA", "reason": "SYNTHETIC_INPUTS_FROM_FIXED_CONFIGURATION"},
+        "container_digest": {"value": "NA", "reason": "DECLARED_BARE_METAL_T1_RUNTIME"},
+        "scheduler_id": scheduler or {"value": "NA", "reason": "UNSCHEDULED_PINNED_CPU_PROCESS"},
+        "parent_run": {"value": "NA", "reason": "NEW_T1_DEVELOPMENT_ATTEMPT"},
+    }
+    admitted = not mismatch and source_pre["commit"] == args.source_commit and not source_pre["dirty"]
+    write(attempt / "preflight.json", {
+        "run_id": run_id, "allocation_id": allocation_id, "parent_pid": os.getpid(),
+        "started_at_utc": started, "runtime": observed, "runtime_mismatch": mismatch,
+        "source": source_pre, "admitted_for_this_t1_attempt": admitted,
+        "runtime_profile": str(profile_path), "not_applicable": not_applicable,
+    })
+    if not admitted:
+        write(attempt / "host-completion.json", {
+            "run_id": run_id, "allocation_id": allocation_id,
+            "parent_pid": os.getpid(), "finished_at_utc": _utc_now(),
+            "status": "PRE_RUN_REFUSED", "runtime": observed, "source": source_pre,
+            "actual_child_exit_code": {"value": "NA", "reason": "TRAFFIC_PROCESS_NOT_STARTED"},
+            "not_applicable": not_applicable,
+        })
+        return 3
+    design = json.loads(DESIGN.read_text(encoding="utf-8"))
+    traffic = attempt / "traffic-results"
+    record = None
+    failure = None
+    before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    try:
+        record = _process_evidence(
+            arguments=[sys.executable, str(RUNNER), "--config", str(DESIGN),
+                       "--output-dir", str(traffic), "--source-commit", args.source_commit,
+                       "--server-execution-ack", ACK],
+            cwd=REPO, environment=dict(os.environ), evidence_root=attempt,
+            stdout_path=attempt / "stdout.log", stderr_path=attempt / "stderr.log",
+            metadata_path=attempt / "process.json", process_role="T1_SIGNAL_REFERENCE_SIX_CELLS",
+            input_paths={"runtime_profile": profile_path, "signal_design": DESIGN,
+                         "base_design": REPO / design["base_config_path"]}, input_root=REPO,
+            output_paths={"summary": traffic / "run-summary.json", "log": traffic / "run.log",
+                          "per_step": traffic / "per-step-evidence.npz"},
+        )
+    except Exception as exc:
+        failure = {"type": type(exc).__name__, "message": str(exc)}
+        raise
+    finally:
+        after = resource.getrusage(resource.RUSAGE_CHILDREN)
+        post = runtime(thread_keys)
+        source_post = source()
+        unchanged = post == observed and source_post == source_pre
+        exit_code = record["exit_code"] if record is not None else None
+        child_runtime_matches = False
+        if (traffic / "run-summary.json").exists():
+            child = json.loads((traffic / "run-summary.json").read_text(encoding="utf-8"))["environment"]
+            child_runtime_matches = all((
+                child["hostname"] == observed["hostname"],
+                child["machine"] == observed["machine"],
+                child["kernel_release"] == observed["kernel"],
+                child["python_executable"] == observed["python_executable"],
+                child["python"].split()[0] == observed["python_version"],
+                child["numpy"] == observed["numpy_version"],
+                child["numpy_module_file"] == observed["numpy_file"],
+                child["cpu_affinity"] == observed["cpu_affinity"],
+                child["thread_environment"] == observed["thread_environment"],
+                child["t1_reference_allocation_id"] == allocation_id,
+                child["ppid"] == os.getpid(),
+            ))
+        write(attempt / "host-completion.json", {
+            "run_id": run_id, "allocation_id": allocation_id,
+            "allocation_id_after": os.environ.get("T1_REFERENCE_ALLOCATION_ID"),
+            "parent_pid": os.getpid(), "started_at_utc": started, "finished_at_utc": _utc_now(),
+            "runtime": post, "source": source_post, "runtime_and_source_unchanged": unchanged,
+            "child_runtime_and_allocation_match": child_runtime_matches,
+            "actual_child_exit_code": exit_code, "process_record_failure": failure,
+            "status": "COMPLETED" if exit_code == 0 and unchanged and child_runtime_matches else "FAILED_OR_INCOMPLETE",
+            "resources": {"child_user_seconds": after.ru_utime - before.ru_utime,
+                          "child_system_seconds": after.ru_stime - before.ru_stime,
+                          "child_max_rss_kib": after.ru_maxrss},
+            "not_applicable": not_applicable,
+            "evidence_scope": "T1_SYNTHETIC_REFERENCE_DEVELOPMENT_ONLY",
+        })
+    if record["exit_code"] != 0:
+        return record["exit_code"] if record["exit_code"] is not None else 4
+    return 0 if unchanged and child_runtime_matches else 5
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

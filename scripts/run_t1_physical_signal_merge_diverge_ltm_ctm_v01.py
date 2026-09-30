@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import sys
 import time
@@ -213,6 +214,21 @@ def _run_ltm(
         "merge_raw": raw,
         "merge_permitted": permitted,
         "merge_actual": actual,
+        "merge_outgoing": np.diff(result.cumulative_entries[:, 2]),
+        "merge_receiving": result.link_receiving_mass[:, 2],
+        "diverge_raw": result.link_sending_mass[:, 2],
+        "diverge_actual": np.sum(result.diverge_outgoing_mass, axis=1),
+        "diverge_outgoing": result.diverge_outgoing_mass,
+        "diverge_receiving": result.link_receiving_mass[:, 3:],
+        "diverge_effective_receiving": result.link_receiving_mass[:, 3:],
+        "source_request": result.source_request_mass,
+        "source_admission": result.source_admission_mass,
+        "sink_supply": sink_rates * dt,
+        "sink_discharge": result.sink_discharge_mass,
+        "cumulative_entries": result.cumulative_entries,
+        "cumulative_exits": result.cumulative_exits,
+        "link_sending": result.link_sending_mass,
+        "link_receiving": result.link_receiving_mass,
         "link_storage": storage,
         "source_rejected": result.source_rejected_mass,
         "ledger_residual": result.ledger_residual,
@@ -269,9 +285,13 @@ def _run_ctm(
     raw = np.empty((steps, 2), dtype=np.float64)
     permitted = np.empty_like(raw)
     actual = np.empty_like(raw)
+    merge_outgoing = np.empty(steps, dtype=np.float64)
+    merge_receiving = np.empty(steps, dtype=np.float64)
     diverge_raw = np.empty(steps, dtype=np.float64)
     diverge_actual = np.empty(steps, dtype=np.float64)
     diverge_outgoing = np.empty((steps, 2), dtype=np.float64)
+    diverge_receiving = np.empty_like(diverge_outgoing)
+    diverge_effective_receiving = np.empty_like(diverge_outgoing)
     node_residual = np.empty((steps, 2), dtype=np.float64)
     factor_mismatch = 0
     for step, records in enumerate(result.node_flow_history):
@@ -280,12 +300,18 @@ def _run_ctm(
         raw[step] = merge_record.raw_incoming_demands * dt
         permitted[step] = merge_record.effective_incoming_demands * dt
         actual[step] = merge_record.result.incoming_flows * dt
+        merge_outgoing[step] = float(merge_record.result.outgoing_flows[0] * dt)
+        merge_receiving[step] = float(merge_record.raw_outgoing_supplies[0] * dt)
         factor_mismatch += int(
             not np.array_equal(merge_record.movement_capacity_factors, factors[step])
         )
         diverge_raw[step] = float(diverge_record.raw_incoming_demands[0] * dt)
         diverge_actual[step] = float(diverge_record.result.incoming_flows[0] * dt)
         diverge_outgoing[step] = diverge_record.result.outgoing_flows * dt
+        diverge_receiving[step] = diverge_record.raw_outgoing_supplies * dt
+        diverge_effective_receiving[step] = (
+            diverge_record.effective_outgoing_supplies * dt
+        )
         node_residual[step] = (
             merge_record.result.conservation_residual * dt,
             diverge_record.result.conservation_residual * dt,
@@ -296,6 +322,11 @@ def _run_ctm(
             for link in links
         ]
     )
+    cell_density = np.stack(
+        [np.asarray(result.link_densities[link.link_id]) for link in links],
+        axis=1,
+    )
+    boundary_cell_density = cell_density[:, :, [0, -1]]
     density_violations = sum(
         int(
             np.count_nonzero(np.asarray(result.link_densities[link.link_id]) < -1e-10)
@@ -346,6 +377,19 @@ def _run_ctm(
         "merge_raw": raw,
         "merge_permitted": permitted,
         "merge_actual": actual,
+        "merge_outgoing": merge_outgoing,
+        "merge_receiving": merge_receiving,
+        "diverge_raw": diverge_raw,
+        "diverge_actual": diverge_actual,
+        "diverge_outgoing": diverge_outgoing,
+        "diverge_receiving": diverge_receiving,
+        "diverge_effective_receiving": diverge_effective_receiving,
+        "source_request": source_request,
+        "source_admission": source_admission,
+        "sink_supply": sink_supply,
+        "sink_discharge": sink_discharge,
+        "cell_density": cell_density,
+        "boundary_cell_density": boundary_cell_density,
         "link_storage": storage,
         "source_rejected": source_rejected,
         "ledger_residual": ledger,
@@ -374,6 +418,8 @@ def run(
     summaries: dict[str, dict[str, Any]] = {}
     samples: dict[str, dict[str, np.ndarray]] = {}
     per_step: dict[str, np.ndarray] = {
+        "time_seconds": np.arange(factors.shape[0] + 1, dtype=np.float64)
+        * float(base["simulation"]["time_step_seconds"]),
         "signal_factors": factors,
         "signal_segment_index": segment_index,
     }
@@ -470,10 +516,40 @@ def run(
         "environment": {
             "hostname": platform.node(),
             "platform": platform.platform(),
+            "machine": platform.machine(),
+            "kernel_release": platform.release(),
             "python": sys.version,
+            "python_executable": sys.executable,
             "numpy": np.__version__,
+            "numpy_module_file": np.__file__,
+            "pid": os.getpid(),
+            "ppid": os.getppid(),
+            "cpu_affinity": sorted(os.sched_getaffinity(0)),
+            "thread_environment": {
+                name: os.environ.get(name)
+                for name in (
+                    "OMP_NUM_THREADS",
+                    "OPENBLAS_NUM_THREADS",
+                    "MKL_NUM_THREADS",
+                    "PYTHONNOUSERSITE",
+                    "PYTHONHASHSEED",
+                )
+            },
+            "t1_reference_allocation_id": os.environ.get(
+                "T1_REFERENCE_ALLOCATION_ID"
+            ),
         },
         "signal_cycle": design["signal_cycle"],
+        "evidence_layout": {
+            "link_order": list(BASE.LINK_IDS),
+            "source_order": list(BASE.SOURCE_IDS),
+            "sink_order": list(BASE.SINK_IDS),
+            "flow_interval": "[time_seconds[k],time_seconds[k+1])",
+            "flow_units": "vehicles_per_interval",
+            "density_units": "vehicles_per_m",
+            "ctm_cell_order": "upstream_to_downstream",
+            "ctm_boundary_cell_order": ["first", "last"],
+        },
         "signal_segment_step_counts": {
             row["segment_id"]: int(np.count_nonzero(segment_index == index))
             for index, row in enumerate(design["signal_cycle"])
