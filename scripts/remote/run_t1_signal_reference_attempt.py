@@ -28,6 +28,7 @@ DESIGN = REPO / "configs/physics/t1_physical_signal_merge_diverge_ltm_ctm_v0.1.j
 RUNNER = REPO / "scripts/run_t1_physical_signal_merge_diverge_ltm_ctm_v01.py"
 ACK = "ACK_SERVER_ONLY_T1_PHYSICAL_SIGNAL_V01"
 REFINEMENT_DESIGN = REPO / "configs/physics/t1_signal_refinement_development_design.json"
+QUARTER_DESIGN = REPO / "configs/physics/t1_signal_quarter_second_development_design.json"
 REFINEMENT_RUNNER = REPO / "scripts/run_t1_signal_refinement_diagnostic.py"
 REFINEMENT_ACK = "ACK_SERVER_ONLY_T1_SIGNAL_REFINEMENT"
 
@@ -76,13 +77,15 @@ def main() -> int:
             "base_design": REPO / design["base_config_path"],
         }
         origin_arguments = []
-    elif config_path == REFINEMENT_DESIGN:
+    elif config_path in (REFINEMENT_DESIGN, QUARTER_DESIGN):
         if origin is None:
             raise ValueError("the registered refinement requires --origin-run-dir")
         runner, ack, process_role = (
             REFINEMENT_RUNNER,
             REFINEMENT_ACK,
-            "T1_SIGNAL_REFINEMENT_SIX_CELLS",
+            "T1_SIGNAL_QUARTER_SECOND_SIX_CELLS"
+            if config_path == QUARTER_DESIGN
+            else "T1_SIGNAL_REFINEMENT_SIX_CELLS",
         )
         scientific_inputs = {
             "refinement_design": config_path,
@@ -92,7 +95,7 @@ def main() -> int:
         }
         origin_arguments = ["--origin-run-dir", str(origin)]
     else:
-        raise ValueError("config must select the original or registered refinement design")
+        raise ValueError("config must select an original or registered refinement design")
     profile_path = args.runtime_profile.resolve()
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
     expected = profile["expected_runtime"]
@@ -122,7 +125,7 @@ def main() -> int:
     }
     parent_run = (
         str(origin)
-        if config_path == REFINEMENT_DESIGN
+        if config_path in (REFINEMENT_DESIGN, QUARTER_DESIGN)
         else {"value": "NA", "reason": "NEW_T1_DEVELOPMENT_ATTEMPT"}
     )
     if config_path == DESIGN:

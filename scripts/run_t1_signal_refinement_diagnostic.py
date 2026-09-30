@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the registered half-second T1 space/time refinement on one server."""
+"""Run the registered half- or quarter-second T1 refinement on one server."""
 
 from __future__ import annotations
 
@@ -23,23 +23,40 @@ import run_t1_physical_signal_merge_diverge_ltm_ctm_v01 as REF  # noqa: E402
 
 SERVER_ACK = "ACK_SERVER_ONLY_T1_SIGNAL_REFINEMENT"
 METHODS = (("LTM_dt0p5", None), ("CTM_25m_dt0p5", 25.0), ("CTM_12p5m_dt0p5", 12.5))
+QUARTER_METHODS = (
+    ("LTM_dt0p25", None),
+    ("CTM_12p5m_dt0p25", 12.5),
+    ("CTM_6p25m_dt0p25", 6.25),
+)
+
+
+def registered_methods(design: dict[str, Any]) -> tuple[tuple[str, float | None], ...]:
+    if design["design_id"] == "T1_SIGNAL_REFERENCE_SPACE_TIME_REFINEMENT_DEVELOPMENT":
+        dt, methods = 0.5, METHODS
+    elif design["design_id"] == "T1_SIGNAL_REFERENCE_QUARTER_SECOND_DEVELOPMENT":
+        dt, methods = 0.25, QUARTER_METHODS
+    else:
+        raise ValueError("this runner supports only the registered half- and quarter-second designs")
+    cohort = design["new_six_cells"]
+    declared = tuple((row["method_id"], row["cell_width_m"]) for row in cohort["methods"])
+    if cohort["time_step_seconds"] != dt or declared != methods:
+        raise ValueError("the registered time step or method cohort differs")
+    return methods
 
 
 def refined_base(design: dict[str, Any], original: dict[str, Any]) -> dict[str, Any]:
     cohort = design["new_six_cells"]
-    declared_methods = tuple((row["method_id"], row["cell_width_m"]) for row in cohort["methods"])
+    methods = registered_methods(design)
     if (
-        cohort["time_step_seconds"] != 0.5
-        or declared_methods != METHODS
-        or cohort["arms"] != ["NO_EVENT", "EVENT_RECOVERY"]
+        cohort["arms"] != ["NO_EVENT", "EVENT_RECOVERY"]
         or original["simulation"]["duration_seconds"] != 5400
         or cohort["common_output_interval_seconds"] != 10.0
     ):
-        raise ValueError("the registered half-second six-cell cohort differs")
+        raise ValueError("the registered refinement six-cell cohort differs")
     base = copy.deepcopy(original)
-    base["simulation"]["time_step_seconds"] = 0.5
+    base["simulation"]["time_step_seconds"] = cohort["time_step_seconds"]
     base["simulation"]["common_output_interval_seconds"] = 10.0
-    base["simulation"]["ctm_cell_widths_m"] = [25.0, 12.5]
+    base["simulation"]["ctm_cell_widths_m"] = [width for _, width in methods if width is not None]
     base["criteria"]["restriction_flow_tolerance_vehicles_per_step"] = float(
         design["readout_fixed_before_new_results"][
             "receiving_restriction_flow_rate_tolerance_vehicles_per_second"
@@ -58,7 +75,8 @@ def build_phase_schedule(
         (row["segment_id"], row["duration_seconds"], tuple(row["movement_factors"]))
         for row in signal["signal_cycle"]
     )
-    if declared != REF._CYCLE or dt != 0.5 or signal["signal_cycle_seconds"] != 60:
+    registered_methods(design)
+    if declared != REF._CYCLE or signal["signal_cycle_seconds"] != 60:
         raise ValueError("the physical signal phase sequence differs from the registered reference")
     durations = [int(row["duration_seconds"] / dt) for row in signal["signal_cycle"]]
     if durations != design["new_six_cells"]["phase_steps_per_cycle"]:
@@ -81,15 +99,18 @@ def build_phase_schedule(
     state = controller.initial_state("A")
     factors = np.empty((steps, 2), dtype=np.float64)
     segment_index = np.empty(steps, dtype=np.int8)
+    half_cycle_steps = int(30.0 / dt)
+    green_steps = int(26.0 / dt)
+    cycle_steps = int(60.0 / dt)
     for step in range(steps):
         request = None
-        if step % 60 == 52:
-            request = "B" if (step // 60) % 2 == 0 else "A"
+        if step % half_cycle_steps == green_steps:
+            request = "B" if (step // half_cycle_steps) % 2 == 0 else "A"
         result = state.step(request)
-        if not np.array_equal(result.movement_factors, expected[step % 120]):
-            raise RuntimeError("the half-second controller differs from the physical phase table")
+        if not np.array_equal(result.movement_factors, expected[step % cycle_steps]):
+            raise RuntimeError("the refinement controller differs from the physical phase table")
         factors[step] = result.movement_factors
-        segment_index[step] = segments[step % 120]
+        segment_index[step] = segments[step % cycle_steps]
         state = result.next_state
     return factors, segment_index
 
@@ -233,6 +254,86 @@ def compare_curves(
     return REF.BASE._curve_differences(candidate, reference, names)
 
 
+def green_window_readout(
+    details: dict[str, np.ndarray],
+    times: np.ndarray,
+    windows: list[list[float]],
+    rate_tolerance: float,
+    capacity: float,
+) -> list[dict[str, Any]]:
+    """Describe fixed windows; interval opportunities are not distinct vehicles."""
+    dt = np.diff(times)
+    permitted = details["merge_permitted"].sum(1)
+    actual = details["merge_actual"].sum(1)
+    shortfall = permitted - actual
+    restricted = (permitted > rate_tolerance * dt) & (shortfall > rate_tolerance * dt)
+    rows = []
+    for start, end in windows:
+        mask = (times[:-1] >= start) & (times[1:] <= end)
+        indices = np.flatnonzero(mask & restricted)
+        first = int(indices[0]) if indices.size else None
+        rows.append(
+            {
+                "interval_seconds": [start, end],
+                "first_registered_restriction_seconds": float(times[first])
+                if first is not None else None,
+                "first_restricted_interval_end_seconds": float(times[first + 1])
+                if first is not None else None,
+                "first_shortfall_vehicles_per_second": float(shortfall[first] / dt[first])
+                if first is not None else None,
+                "active_movement_at_first_restriction": ("A", "B")[
+                    int(np.argmax(details["merge_permitted"][first]))
+                ] if first is not None else None,
+                "restricted_interval_count": int(indices.size),
+                "minimum_receiving_fraction_of_capacity": float(
+                    np.min(details["merge_receiving"][mask] / (capacity * dt[mask]))
+                ),
+                "maximum_shortfall_vehicles_per_second": float(np.max(shortfall[mask] / dt[mask])),
+                "integrated_sending_opportunity_shortfall_vehicles": float(shortfall[mask].sum()),
+            }
+        )
+    return rows
+
+
+def exit_storage_extrema(
+    candidate: dict[str, np.ndarray], reference: dict[str, np.ndarray]
+) -> dict[str, Any]:
+    """Decompose each exit's sampled storage-error extremum into arrival/departure errors."""
+    storage_error = np.column_stack(
+        [candidate[f"{link}_link_storage_vehicles"] - reference[f"{link}_link_storage_vehicles"]
+         for link in ("PRIMARY_EXIT", "BYPASS_EXIT")]
+    )
+    arrivals = np.column_stack(
+        [candidate[f"cumulative_diverge_{sink}_vehicles"]
+         - reference[f"cumulative_diverge_{sink}_vehicles"] for sink in ("PRIMARY", "BYPASS")]
+    )
+    departures = np.column_stack(
+        [candidate[f"cumulative_{sink}_sink_discharge_vehicles"]
+         - reference[f"cumulative_{sink}_sink_discharge_vehicles"]
+         for sink in ("PRIMARY", "BYPASS")]
+    )
+    extrema = []
+    for column, link in enumerate(("PRIMARY_EXIT", "BYPASS_EXIT")):
+        index = int(np.argmax(np.abs(storage_error[:, column])))
+        extrema.append(
+            {
+                "exit": link,
+                "time_seconds": float(candidate["time_seconds"][index]),
+                "signed_storage_error_vehicles": float(storage_error[index, column]),
+                "both_exit_storage_errors_vehicles": storage_error[index].tolist(),
+                "cumulative_arrival_errors_vehicles": arrivals[index].tolist(),
+                "cumulative_departure_errors_vehicles": departures[index].tolist(),
+            }
+        )
+    return {
+        "sampling_interval_seconds": 10.0,
+        "extrema": extrema,
+        "maximum_abs_primary_minus_three_bypass_error_vehicles": float(
+            np.max(np.abs(storage_error[:, 0] - 3.0 * storage_error[:, 1]))
+        ),
+    }
+
+
 def physical_checks(
     summaries: dict[str, Any],
     per_step: dict[str, np.ndarray],
@@ -281,45 +382,72 @@ def run(
     signal = json.loads((ROOT / design["signal_design_path"]).read_text(encoding="utf-8"))
     original_base = json.loads((ROOT / design["base_design_path"]).read_text(encoding="utf-8"))
     base = refined_base(design, original_base)
+    methods = registered_methods(design)
+    quarter_second = float(base["simulation"]["time_step_seconds"]) == 0.25
+    if quarter_second:
+        origin_pairs = design["origin_method_pairs"]
+        if origin_pairs != {
+            "LTM_dt0p25": "LTM_dt0p5", "CTM_12p5m_dt0p25": "CTM_12p5m_dt0p5"
+        }:
+            raise ValueError("the registered quarter-second origin method pairs differ")
+        origin_design_id = "T1_SIGNAL_REFERENCE_SPACE_TIME_REFINEMENT_DEVELOPMENT"
+        if design["origin_result_commit"] != "393e4d32d7d421d1ebe9d16ea2013151d4db5649":
+            raise ValueError("the quarter-second comparison requires its registered half-second source")
+        fixed_readout = design["readout_fixed_before_new_results"]
+        if (
+            fixed_readout["fixed_green_windows_seconds"]
+            != [[1680, 1706], [1710, 1736], [1740, 1766], [1770, 1796]]
+            or fixed_readout["exit_storage_extrema_output_interval_seconds"] != 10.0
+        ):
+            raise ValueError("the prospectively fixed quarter-second diagnostic windows differ")
+    else:
+        origin_pairs = {"LTM_dt0p5": "LTM", "CTM_25m_dt0p5": "CTM_25m"}
+        origin_design_id = signal["design_id"]
     origin_summary = json.loads((origin_run_dir / "run-summary.json").read_text(encoding="utf-8"))
     if (
         origin_summary["source_commit"] != design["origin_result_commit"]
-        or origin_summary["design_id"] != signal["design_id"]
+        or origin_summary["design_id"] != origin_design_id
     ):
-        raise ValueError("the origin results are not the registered original signal reference")
+        raise ValueError("the origin source and design are not the registered comparison")
     curves = list(base["comparison"]["common_curves"])
     rate_tolerance = float(
         design["readout_fixed_before_new_results"][
             "receiving_restriction_flow_rate_tolerance_vehicles_per_second"
         ]
     )
+    if rate_tolerance != 1e-10:
+        raise ValueError("the registered receiving restriction rate tolerance differs")
     event = next(arm for arm in base["arms"] if arm["arm_id"] == "EVENT_RECOVERY")
     recovery_start = float(event["plateau_end_seconds"])
     origin_samples, origin_restrictions = {}, {}
     with np.load(origin_run_dir / "per-step-evidence.npz", allow_pickle=False) as evidence:
         original_times = evidence["time_seconds"]
-        for method in ("LTM", "CTM_25m"):
+        for method in origin_pairs.values():
             for arm in base["arms"]:
                 key = f"{method}_{arm['arm_id']}"
                 origin_samples[key] = {
                     name: evidence[f"{key}__sampled_{name}"] for name in ["time_seconds"] + curves
                 }
-                origin_restrictions[key] = {
-                    "merge": restriction_readout(
-                        evidence[f"{key}__merge_permitted"].sum(1),
-                        evidence[f"{key}__merge_actual"].sum(1),
-                        original_times,
-                        rate_tolerance,
-                        recovery_start,
-                    ),
-                    "diverge": restriction_readout(
-                        evidence[f"{key}__diverge_raw"],
-                        evidence[f"{key}__diverge_actual"],
-                        original_times,
-                        rate_tolerance,
-                        recovery_start,
-                    ),
-                }
+                if quarter_second:
+                    origin_restrictions[key] = {
+                        "merge": origin_summary["runs"][key][
+                            "downstream_receiving_restriction_at_merge"
+                        ],
+                        "diverge": origin_summary["runs"][key]["diverge_restriction"],
+                    }
+                else:
+                    origin_restrictions[key] = {
+                        "merge": restriction_readout(
+                            evidence[f"{key}__merge_permitted"].sum(1),
+                            evidence[f"{key}__merge_actual"].sum(1),
+                            original_times, rate_tolerance, recovery_start,
+                        ),
+                        "diverge": restriction_readout(
+                            evidence[f"{key}__diverge_raw"],
+                            evidence[f"{key}__diverge_actual"],
+                            original_times, rate_tolerance, recovery_start,
+                        ),
+                    }
     factors, segments = build_phase_schedule(design, signal, base)
     dt = float(base["simulation"]["time_step_seconds"])
     times = np.arange(factors.shape[0] + 1, dtype=np.float64) * dt
@@ -329,7 +457,7 @@ def run(
             "forward": float(fd["free_flow_speed_mps"]) * dt / width,
             "backward": float(fd["congestion_wave_speed_mps"]) * dt / width,
         }
-        for method, width in METHODS
+        for method, width in methods
         if width is not None
     }
     if any(max(row.values()) > 1.0 for row in cfl.values()):
@@ -366,7 +494,7 @@ def run(
     original_criteria = signal["comparison"]["development_acceptance"]
     try:
         for arm in base["arms"]:
-            for method, width in METHODS:
+            for method, width in methods:
                 current_key = f"{method}_{arm['arm_id']}"
                 if width is None:
                     summary, sampled, details = REF._run_ltm(base, arm, factors)
@@ -375,6 +503,16 @@ def run(
                 summaries[current_key] = corrected_readout(
                     summary, details, times, rate_tolerance, recovery_start
                 )
+                if quarter_second:
+                    capacity = (
+                        float(fd["free_flow_speed_mps"]) * float(fd["congestion_wave_speed_mps"])
+                        * float(fd["jam_density_vehicles_per_m"])
+                        / (float(fd["free_flow_speed_mps"]) + float(fd["congestion_wave_speed_mps"]))
+                    )
+                    summaries[current_key]["fixed_green_window_diagnostics"] = green_window_readout(
+                        details, times, fixed_readout["fixed_green_windows_seconds"],
+                        rate_tolerance, capacity,
+                    )
                 samples[current_key] = sampled
                 for field, values in details.items():
                     per_step[f"{current_key}__{field}"] = values
@@ -404,7 +542,7 @@ def run(
                     return 2
         current_key = None
         comparisons_to_origin = {}
-        for method, old_method in (("LTM_dt0p5", "LTM"), ("CTM_25m_dt0p5", "CTM_25m")):
+        for method, old_method in origin_pairs.items():
             comparisons_to_origin[method] = {}
             for arm in base["arms"]:
                 key, old_key = f"{method}_{arm['arm_id']}", f"{old_method}_{arm['arm_id']}"
@@ -429,7 +567,7 @@ def run(
                         for node in ("merge", "diverge")
                     },
                 }
-        half_second_comparisons = {
+        same_time_comparisons = {
             f"{candidate}_vs_{reference}": {
                 arm["arm_id"]: compare_curves(
                     samples[f"{candidate}_{arm['arm_id']}"],
@@ -439,9 +577,9 @@ def run(
                 for arm in base["arms"]
             }
             for candidate, reference in (
-                ("CTM_25m_dt0p5", "LTM_dt0p5"),
-                ("CTM_12p5m_dt0p5", "LTM_dt0p5"),
-                ("CTM_12p5m_dt0p5", "CTM_25m_dt0p5"),
+                (methods[1][0], methods[0][0]),
+                (methods[2][0], methods[0][0]),
+                (methods[2][0], methods[1][0]),
             )
         }
         final_checks = physical_checks(summaries, per_step, factors, original_criteria)
@@ -464,7 +602,7 @@ def run(
         storage_fields = [f"{link}_link_storage_vehicles" for link in REF.BASE.LINK_IDS] + [
             "total_internal_storage_vehicles"
         ]
-        for method, _ in METHODS:
+        for method, _ in methods:
             no_event, event_key = f"{method}_NO_EVENT", f"{method}_EVENT_RECOVERY"
             paired_recovery[method] = {
                 "tail_storage": REF.BASE._tail_recovery(
@@ -496,13 +634,35 @@ def run(
                 "physical_checks": final_checks,
                 "execution_budget": realized_budget,
                 "execution_budget_matches_registered": budget_matches,
-                "comparisons_to_original_one_second": comparisons_to_origin,
-                "comparisons_at_half_second": half_second_comparisons,
-                "origin_restrictions_recomputed": origin_restrictions,
+                ("comparisons_to_original_half_second" if quarter_second
+                 else "comparisons_to_original_one_second"): comparisons_to_origin,
+                ("comparisons_at_quarter_second" if quarter_second
+                 else "comparisons_at_half_second"): same_time_comparisons,
+                ("origin_restrictions_from_recorded_summary" if quarter_second
+                 else "origin_restrictions_recomputed"): origin_restrictions,
                 "paired_recovery_diagnostics": paired_recovery,
                 "elapsed_wall_seconds": time.perf_counter() - started,
             }
         )
+        if quarter_second:
+            result["fixed_green_windows_seconds"] = fixed_readout["fixed_green_windows_seconds"]
+            result["exit_storage_extrema_vs_ltm"] = {
+                method: {
+                    arm["arm_id"]: exit_storage_extrema(
+                        samples[f"{method}_{arm['arm_id']}"],
+                        samples[f"{methods[0][0]}_{arm['arm_id']}"],
+                    )
+                    for arm in base["arms"]
+                }
+                for method, width in methods if width is not None
+            }
+            result["same_cfl_joint_refinement_common_curve_errors_vehicles"] = {
+                arm["arm_id"]: compare_curves(
+                    samples[f"CTM_6p25m_dt0p25_{arm['arm_id']}"],
+                    origin_samples[f"CTM_12p5m_dt0p5_{arm['arm_id']}"], curves,
+                )
+                for arm in base["arms"]
+            }
         write_outputs(
             output_dir,
             per_step,

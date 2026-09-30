@@ -1,0 +1,69 @@
+{
+  "design_id": "T1_SIGNAL_REFERENCE_QUARTER_SECOND_DEVELOPMENT",
+  "status": "DESIGN_ONLY_NOT_RUN",
+  "date": "2026-10-01",
+  "scientific_role": "ONE_BOUNDED_SYNTHETIC_REFERENCE_REFINEMENT",
+  "reason": "Existing half-second evidence shows a shrinking short transient in the preceding B-green window, but neither first-restriction time nor every public curve has demonstrated convergence",
+  "origin_result_commit": "393e4d32d7d421d1ebe9d16ea2013151d4db5649",
+  "origin_evidence": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_refinement_393e4d3_r1/traffic-results",
+  "signal_design_path": "configs/physics/t1_physical_signal_merge_diverge_ltm_ctm_v0.1.json",
+  "base_design_path": "configs/physics/t1_physical_merge_diverge_ltm_ctm_v0.1.json",
+  "execution_policy": "SERVER_ONLY_NEW_ISOLATED_ATTEMPT_CURRENT_RUNTIME_ADMISSION_REQUIRED",
+  "physical_quantities_unchanged": [
+    "five_link_lengths_and_triangular_fundamental_diagram",
+    "scheduled_source_demand_and_discarded_unadmitted_demand",
+    "full_FIFO_turning_ratios",
+    "60_second_signal_cycle_yellow_and_all_red",
+    "event_onset_plateau_supply_and_linear_recovery",
+    "initial_empty_state_and_5400_second_duration"
+  ],
+  "new_six_cells": {
+    "arms": ["NO_EVENT", "EVENT_RECOVERY"],
+    "time_step_seconds": 0.25,
+    "methods": [
+      {"method_id": "LTM_dt0p25", "cell_width_m": null},
+      {"method_id": "CTM_12p5m_dt0p25", "cell_width_m": 12.5},
+      {"method_id": "CTM_6p25m_dt0p25", "cell_width_m": 6.25}
+    ],
+    "common_output_interval_seconds": 10.0,
+    "supply_sampling": "exact mean over each actual quarter-second interval; the original continuous supply function is unchanged",
+    "phase_steps_per_cycle": [104, 12, 4, 104, 12, 4],
+    "maximum_traffic_evolutions": 6,
+    "maximum_solver_steps_total": 129600,
+    "maximum_ctm_cell_updates_total": 25920000,
+    "maximum_forward_CFL": 0.5555555555555556,
+    "maximum_backward_CFL": 0.16666666666666666
+  },
+  "origin_method_pairs": {
+    "LTM_dt0p25": "LTM_dt0p5",
+    "CTM_12p5m_dt0p25": "CTM_12p5m_dt0p5"
+  },
+  "readout_fixed_before_new_results": {
+    "receiving_restriction_flow_rate_tolerance_vehicles_per_second": 1e-10,
+    "interval_mass_tolerance": "rate_tolerance * actual_dt = 2.5e-11 vehicles per quarter-second interval; no changed rate tolerance",
+    "time_fields": "actual interval start and end in seconds, not step indices",
+    "fixed_green_windows_seconds": [[1680, 1706], [1710, 1736], [1740, 1766], [1770, 1796]],
+    "exit_storage_extrema_output_interval_seconds": 10.0,
+    "sending_opportunity_integral_semantics": "sum of phase-permitted minus actual interval masses; repeated opportunities, not distinct blocked vehicles",
+    "outputs": [
+      "five_existing_physical_conditions_and_vehicle_ledger",
+      "raw_phase_permitted_actual_merge_flow_and_downstream_receiving",
+      "original_first_last_restricted_intervals_and_first_shortfall_magnitude",
+      "fixed_green_window_sending_opportunity_shortfall_integrals",
+      "common_10_second_curves_for_each_link_and_cumulative_flow",
+      "each_exit_signed_storage_error_extremum_time_and_cumulative_arrival_departure_error_decomposition",
+      "complete_density_evidence_retained_on_server",
+      "unadmitted_demand_and_paired_tail_inventory_and_cumulative_sink_deficit"
+    ],
+    "comparisons": [
+      "LTM_0.25s_vs_existing_LTM_0.5s",
+      "same_12.5m_CTM_0.25s_vs_existing_0.5s",
+      "same_0.25s_CTM6.25m_vs_CTM12.5m",
+      "each_new_CTM_vs_LTM_at_0.25s",
+      "constant_CFL_CTM6.25m_0.25s_vs_existing_CTM12.5m_0.5s"
+    ],
+    "decision": "Descriptive comparison only. Preserve adverse curves and original onset criterion; no threshold search, new convergence pass threshold or retrospective geometric queue-front definition"
+  },
+  "stop_rule": "One new six-cell cohort only. Stop remaining cells on an existing physical-condition violation; retain partial outputs and actual failure. No automatic finer-grid extension or scientific retry",
+  "excluded_actions": ["RW_ACCESS", "CITY_EVENT_ARMS", "RESEEDING", "PHASE_OR_DEMAND_RETUNING", "POST_RESULT_THRESHOLD_CHANGE", "GP2_OR_PINN_EFFECT_OR_REALITY_CLAIMS"]
+}

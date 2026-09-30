@@ -62,6 +62,85 @@ def _restriction(
     }
 
 
+def _green_windows(
+    permitted: np.ndarray,
+    actual: np.ndarray,
+    receiving: np.ndarray,
+    times: np.ndarray,
+    windows: list[list[float]],
+    tolerance: float,
+    capacity: float,
+) -> list[dict[str, Any]]:
+    dt = np.diff(times)
+    requested = permitted.sum(1)
+    shortfall = requested - actual.sum(1)
+    restricted = (requested > tolerance) & (shortfall > tolerance)
+    rows = []
+    for start, end in windows:
+        mask = (times[:-1] >= start) & (times[1:] <= end)
+        indices = np.flatnonzero(mask & restricted)
+        first = int(indices[0]) if indices.size else None
+        rows.append(
+            {
+                "interval_seconds": [start, end],
+                "first_registered_restriction_seconds": float(times[first])
+                if first is not None else None,
+                "first_restricted_interval_end_seconds": float(times[first + 1])
+                if first is not None else None,
+                "first_shortfall_vehicles_per_second": float(shortfall[first] / dt[first])
+                if first is not None else None,
+                "active_movement_at_first_restriction": ("A", "B")[
+                    int(np.argmax(permitted[first]))
+                ] if first is not None else None,
+                "restricted_interval_count": int(indices.size),
+                "minimum_receiving_fraction_of_capacity": float(
+                    np.min(receiving[mask] / (capacity * dt[mask]))
+                ),
+                "maximum_shortfall_vehicles_per_second": float(np.max(shortfall[mask] / dt[mask])),
+                "integrated_sending_opportunity_shortfall_vehicles": float(shortfall[mask].sum()),
+            }
+        )
+    return rows
+
+
+def _exit_extrema(
+    candidate: dict[str, np.ndarray], reference: dict[str, np.ndarray]
+) -> dict[str, Any]:
+    storage = np.column_stack(
+        [candidate[f"{link}_link_storage_vehicles"] - reference[f"{link}_link_storage_vehicles"]
+         for link in ("PRIMARY_EXIT", "BYPASS_EXIT")]
+    )
+    arrivals = np.column_stack(
+        [candidate[f"cumulative_diverge_{sink}_vehicles"]
+         - reference[f"cumulative_diverge_{sink}_vehicles"] for sink in ("PRIMARY", "BYPASS")]
+    )
+    departures = np.column_stack(
+        [candidate[f"cumulative_{sink}_sink_discharge_vehicles"]
+         - reference[f"cumulative_{sink}_sink_discharge_vehicles"]
+         for sink in ("PRIMARY", "BYPASS")]
+    )
+    extrema = []
+    for column, link in enumerate(("PRIMARY_EXIT", "BYPASS_EXIT")):
+        index = int(np.argmax(np.abs(storage[:, column])))
+        extrema.append(
+            {
+                "exit": link,
+                "time_seconds": float(candidate["time_seconds"][index]),
+                "signed_storage_error_vehicles": float(storage[index, column]),
+                "both_exit_storage_errors_vehicles": storage[index].tolist(),
+                "cumulative_arrival_errors_vehicles": arrivals[index].tolist(),
+                "cumulative_departure_errors_vehicles": departures[index].tolist(),
+            }
+        )
+    return {
+        "sampling_interval_seconds": 10.0,
+        "extrema": extrema,
+        "maximum_abs_primary_minus_three_bypass_error_vehicles": float(
+            np.max(np.abs(storage[:, 0] - 3.0 * storage[:, 1]))
+        ),
+    }
+
+
 def analyze(
     run_dir: Path, config_path: Path, output: Path, origin_run_dir: Path | None = None
 ) -> None:
@@ -70,7 +149,11 @@ def analyze(
     if output.exists():
         raise FileExistsError(f"analysis output already exists: {output}")
     design = json.loads(config_path.read_text(encoding="utf-8"))
-    refinement = design["design_id"] == "T1_SIGNAL_REFERENCE_SPACE_TIME_REFINEMENT_DEVELOPMENT"
+    refinement = design["design_id"] in (
+        "T1_SIGNAL_REFERENCE_SPACE_TIME_REFINEMENT_DEVELOPMENT",
+        "T1_SIGNAL_REFERENCE_QUARTER_SECOND_DEVELOPMENT",
+    )
+    quarter_second = design["design_id"] == "T1_SIGNAL_REFERENCE_QUARTER_SECOND_DEVELOPMENT"
     if refinement:
         if origin_run_dir is None:
             raise ValueError("refinement readout requires the original server evidence")
@@ -87,7 +170,27 @@ def analyze(
             for row in cohort["methods"]
             if row["cell_width_m"] is not None
         }
-        ltm_method = "LTM_dt0p5"
+        if quarter_second:
+            expected_methods = ["LTM_dt0p25", "CTM_12p5m_dt0p25", "CTM_6p25m_dt0p25"]
+            if (
+                cohort["time_step_seconds"] != 0.25 or methods != expected_methods
+                or list(ctm_widths.values()) != [12.5, 6.25]
+                or design["origin_result_commit"]
+                != "393e4d32d7d421d1ebe9d16ea2013151d4db5649"
+                or design["origin_method_pairs"]
+                != {"LTM_dt0p25": "LTM_dt0p5", "CTM_12p5m_dt0p25": "CTM_12p5m_dt0p5"}
+            ):
+                raise ValueError("the registered quarter-second methods or origin differ")
+            fixed_readout = design["readout_fixed_before_new_results"]
+            if (
+                fixed_readout["fixed_green_windows_seconds"]
+                != [[1680, 1706], [1710, 1736], [1740, 1766], [1770, 1796]]
+                or fixed_readout["exit_storage_extrema_output_interval_seconds"] != 10.0
+                or fixed_readout["receiving_restriction_flow_rate_tolerance_vehicles_per_second"]
+                != 1e-10
+            ):
+                raise ValueError("the fixed quarter-second readout differs")
+        ltm_method = methods[0]
         base["criteria"]["restriction_flow_tolerance_vehicles_per_step"] = (
             design["readout_fixed_before_new_results"][
                 "receiving_restriction_flow_rate_tolerance_vehicles_per_second"
@@ -446,6 +549,11 @@ def analyze(
                         sending[:, 2], a["diverge_actual"], times, tolerance, recovery_start
                     ),
                 }
+                if quarter_second:
+                    run_metrics[key]["fixed_green_window_diagnostics"] = _green_windows(
+                        expected_permission, merge, receiving[:, 2], times,
+                        fixed_readout["fixed_green_windows_seconds"], tolerance, capacity,
+                    )
                 recorded_samples = {
                     name: evidence[f"{key}__sampled_{name}"]
                     for name in ["time_seconds"] + base["comparison"]["common_curves"]
@@ -556,8 +664,8 @@ def analyze(
             "storage_field_order": storage_fields,
             "terminal_event_minus_no_event_vehicles": paired[-1].tolist(),
             (
-                "full_half_second_tail_max_absolute_vehicles"
-                if refinement
+                "full_quarter_second_tail_max_absolute_vehicles" if quarter_second
+                else "full_half_second_tail_max_absolute_vehicles" if refinement
                 else "full_one_second_tail_max_absolute_vehicles"
             ): [_maximum_absolute(paired[full_tail, i]) for i in range(paired.shape[1])],
             "common_ten_second_tail_max_absolute_vehicles": {
@@ -624,7 +732,12 @@ def analyze(
         )
         if origin_summary["source_commit"] != design["origin_result_commit"]:
             raise ValueError("original source differs from the registered comparison")
-        origin_pairs = {"LTM_dt0p5": "LTM", "CTM_25m_dt0p5": "CTM_25m"}
+        if quarter_second:
+            if origin_summary["design_id"] != "T1_SIGNAL_REFERENCE_SPACE_TIME_REFINEMENT_DEVELOPMENT":
+                raise ValueError("the quarter-second origin is not the registered half-second design")
+            origin_pairs = design["origin_method_pairs"]
+        else:
+            origin_pairs = {"LTM_dt0p5": "LTM", "CTM_25m_dt0p5": "CTM_25m"}
         with np.load(origin_run_dir / "per-step-evidence.npz", allow_pickle=False) as origin:
             temporal_comparisons = {}
             for method, origin_method in origin_pairs.items():
@@ -644,16 +757,51 @@ def analyze(
                         for name in base["comparison"]["common_curves"]
                     }
             result["temporal_refinement_common_curve_errors_vehicles"] = temporal_comparisons
+            if quarter_second:
+                result["same_cfl_joint_refinement_common_curve_errors_vehicles"] = {
+                    arm["arm_id"]: {
+                        name: _maximum_absolute(
+                            samples[f"CTM_6p25m_dt0p25_{arm['arm_id']}"][name]
+                            - origin[f"CTM_12p5m_dt0p5_{arm['arm_id']}__sampled_{name}"]
+                        )
+                        for name in base["comparison"]["common_curves"]
+                    }
+                    for arm in base["arms"]
+                }
+        coarse, fine = list(ctm_widths)
         result["spatial_refinement_common_curve_errors_vehicles"] = {
             arm["arm_id"]: {
                 name: _maximum_absolute(
-                    samples[f"CTM_12p5m_dt0p5_{arm['arm_id']}"][name]
-                    - samples[f"CTM_25m_dt0p5_{arm['arm_id']}"][name]
+                    samples[f"{fine}_{arm['arm_id']}"][name]
+                    - samples[f"{coarse}_{arm['arm_id']}"][name]
                 )
                 for name in base["comparison"]["common_curves"]
             }
             for arm in base["arms"]
         }
+        if quarter_second:
+            result["fixed_green_windows_seconds"] = fixed_readout["fixed_green_windows_seconds"]
+            result["exit_storage_extrema_vs_ltm"] = {
+                method: {
+                    arm["arm_id"]: _exit_extrema(
+                        samples[f"{method}_{arm['arm_id']}"],
+                        samples[f"{ltm_method}_{arm['arm_id']}"],
+                    )
+                    for arm in base["arms"]
+                }
+                for method in ctm_widths
+            }
+            budget = {
+                "traffic_evolutions": len(methods) * len(base["arms"]),
+                "solver_steps_total": steps * len(methods) * len(base["arms"]),
+                "ctm_cell_updates_total": steps * len(base["arms"]) * sum(
+                    int(np.sum(lengths / width)) for width in ctm_widths.values()
+                ),
+            }
+            result["execution_budget_recomputed"] = budget
+            result["execution_budget_matches_registered"] = all(
+                value == cohort[f"maximum_{name}"] for name, value in budget.items()
+            )
     else:
         result["frozen_seven_checks_recomputed"] = checks
         result["frozen_check_agreement_with_recorded"] = {
