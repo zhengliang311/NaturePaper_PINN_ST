@@ -1,6 +1,6 @@
 # T1 信号参考六格：服务器开发运行前瞻记录
 
-状态：`DESIGN_ONLY / NOT_RUN / DEVELOPMENT_RUNTIME_NOT_ADMITTED`。本记录不批准交通步，不改变 T2 正式运行的 `HOLD`，也不追认任何既有尝试。
+当前状态：原六格已于 2026-09-30 完成，结果及后续精度诊断见 [结果记录](t1_signal_reference_six_cell_result_2026-09-30.md)。下文保留历次运行前判断；不追认旧城市运行，不改变 T2 正式 `HOLD`。
 
 科学输入固定在提交 `bb5cb41ee09c141aa2a73cf637492c696000ee32` 的 `scripts/run_t1_physical_signal_merge_diverge_ltm_ctm_v01.py`、其基础 runner、`src/cascade_pinn/physics/`、由基础 runner 直接加载的 `src/cascade_pinn/reference/independent_merge_diverge_ltm.py` 和两份 `configs/physics/t1_physical_*merge_diverge_ltm_ctm_v0.1.json`。若执行记录器另成后续提交，实际部署提交必须干净、完整记录，且上述科学文件与 `bb5cb41` 相同。六格是无事件/事件 × LTM/50 m CTM/25 m CTM；每格 1 s、5400 s，仅在 Linux 服务器演化交通。
 

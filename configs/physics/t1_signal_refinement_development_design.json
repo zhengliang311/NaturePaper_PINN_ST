@@ -1,0 +1,58 @@
+{
+  "design_id": "T1_SIGNAL_REFERENCE_SPACE_TIME_REFINEMENT_DEVELOPMENT",
+  "status": "DESIGN_ONLY_NOT_RUN",
+  "date": "2026-09-30",
+  "reason": "Original seven conditions passed, but CTM25 merge restriction onset is 32 seconds earlier than LTM and curve-wise convergence is not established",
+  "origin_result_commit": "f1a3d76e8898008350f26594d41eb934a6d8a2ea",
+  "signal_design_path": "configs/physics/t1_physical_signal_merge_diverge_ltm_ctm_v0.1.json",
+  "base_design_path": "configs/physics/t1_physical_merge_diverge_ltm_ctm_v0.1.json",
+  "execution_policy": "SERVER_ONLY_NEW_ISOLATED_ATTEMPT_CURRENT_RUNTIME_ADMISSION_REQUIRED",
+  "physical_quantities_unchanged": [
+    "five_link_lengths_and_triangular_fundamental_diagram",
+    "scheduled_source_demand_and_discarded_unadmitted_demand",
+    "full_FIFO_turning_ratios",
+    "60_second_signal_cycle_yellow_and_all_red",
+    "event_onset_plateau_supply_and_linear_recovery",
+    "initial_empty_state_and_5400_second_duration"
+  ],
+  "new_six_cells": {
+    "arms": ["NO_EVENT", "EVENT_RECOVERY"],
+    "time_step_seconds": 0.5,
+    "methods": [
+      {"method_id": "LTM_dt0p5", "cell_width_m": null},
+      {"method_id": "CTM_25m_dt0p5", "cell_width_m": 25.0},
+      {"method_id": "CTM_12p5m_dt0p5", "cell_width_m": 12.5}
+    ],
+    "common_output_interval_seconds": 10.0,
+    "supply_sampling": "exact mean over each actual half-second interval; the continuous plateau and linear recovery are unchanged",
+    "phase_steps_per_cycle": [52, 6, 2, 52, 6, 2],
+    "maximum_traffic_evolutions": 6,
+    "maximum_solver_steps_total": 64800,
+    "maximum_ctm_cell_updates_total": 6480000,
+    "maximum_forward_CFL": 0.5555555555555556,
+    "maximum_backward_CFL": 0.16666666666666666
+  },
+  "readout_fixed_before_new_results": {
+    "receiving_restriction_flow_rate_tolerance_vehicles_per_second": 1e-10,
+    "interval_mass_tolerance": "rate_tolerance * actual_dt; identical rate units to the original 1-second restriction definition",
+    "time_fields": "actual state-time intervals in seconds, not integer step indices",
+    "outputs": [
+      "raw_phase_permitted_and_actual_merge_flow",
+      "raw_and_actual_diverge_flow",
+      "first_and_last_restricted_intervals_and_first_shortfall_magnitude",
+      "per_link_and_open_boundary_vehicle_ledger",
+      "finite_nonnegative_density_and_finite_storage",
+      "common_output_curves_and_source_rejected_demand",
+      "event_minus_no_event_tail_storage_and_cumulative_sink_deficit"
+    ],
+    "comparisons": [
+      "LTM_0.5s_vs_original_LTM_1s",
+      "CTM25_0.5s_vs_original_CTM25_1s",
+      "CTM12.5_vs_CTM25_at_0.5s",
+      "each_new_CTM_vs_LTM_at_0.5s"
+    ],
+    "decision": "Descriptive refinement diagnosis; do not relabel original acceptance, set post-result thresholds, or claim convergence from an improved aggregate alone"
+  },
+  "implementation_not_yet_completed": "Preserve the original runner; the new readout must support actual half-second phase and clearance timestamps before any traffic step",
+  "excluded_actions": ["RW_ACCESS", "CITY_EVENT_ARMS", "RESEEDING", "PHASE_OR_DEMAND_RETUNING", "NATURE_OR_PINN_EFFECT_CLAIMS"]
+}

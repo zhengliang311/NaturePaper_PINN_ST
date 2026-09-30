@@ -1,0 +1,1 @@
+status=DEVELOPMENT_COMPLETED checks={"ctm25_curve_agreement":true,"ctm50_curve_agreement":true,"finite_nonnegative_storage":true,"no_conflicting_positive_grants":true,"no_event_external_admission":true,"no_node_or_signal_hard_violation":true,"vehicle_ledger":true}
