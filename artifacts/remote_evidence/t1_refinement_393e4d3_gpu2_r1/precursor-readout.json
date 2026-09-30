@@ -1,0 +1,834 @@
+{
+  "analysis_source_commit": "d60cba9",
+  "remote_run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_refinement_393e4d3_r1/traffic-results",
+  "analysis_command_exit_code": 0,
+  "analysis_wall_seconds": 4.364794,
+  "scope": "Existing-evidence descriptive postprocessing; no traffic evolution",
+  "source_commit_of_evidence": "393e4d32d7d421d1ebe9d16ea2013151d4db5649",
+  "time_step_seconds": 0.5,
+  "restriction_mass_tolerance_unchanged": 5e-11,
+  "capacity_vehicles_per_second": 0.4807692307692308,
+  "critical_density_vehicles_per_m": 0.03461538461538462,
+  "fixed_green_windows_seconds": [
+    [
+      1680,
+      1706
+    ],
+    [
+      1710,
+      1736
+    ],
+    [
+      1740,
+      1766
+    ],
+    [
+      1770,
+      1796
+    ]
+  ],
+  "merge": {
+    "LTM_dt0p5": {
+      "registered_first_restriction_detail": {
+        "time_seconds": 1754,
+        "active_movement": "A",
+        "receiving_fraction_of_capacity": 0.666666666644196,
+        "permitted_vehicles_per_second": 0.4807692307692307,
+        "actual_vehicles_per_second": 0.32051282050201735,
+        "shortfall_vehicles_per_second": 0.16025641026721338
+      },
+      "first_capacity_receiving_shortfall_in_fixed_window_seconds": 1754,
+      "fixed_points": [
+        {
+          "time_seconds": 1710,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9999999999999999,
+          "permitted_vehicles_per_second": 0.4807692307692307,
+          "actual_vehicles_per_second": 0.4807692307692307,
+          "shortfall_vehicles_per_second": 0
+        },
+        {
+          "time_seconds": 1721.5,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9999999999999999,
+          "permitted_vehicles_per_second": 0.4807692307692307,
+          "actual_vehicles_per_second": 0.4807692307692307,
+          "shortfall_vehicles_per_second": 0
+        },
+        {
+          "time_seconds": 1722.5,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9999999999999999,
+          "permitted_vehicles_per_second": 0.4807692307692307,
+          "actual_vehicles_per_second": 0.4807692307692307,
+          "shortfall_vehicles_per_second": 0
+        },
+        {
+          "time_seconds": 1723,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9999999999999999,
+          "permitted_vehicles_per_second": 0.4807692307692307,
+          "actual_vehicles_per_second": 0.4807692307692307,
+          "shortfall_vehicles_per_second": 0
+        },
+        {
+          "time_seconds": 1730,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9999999999999999,
+          "permitted_vehicles_per_second": 0.42067307692002487,
+          "actual_vehicles_per_second": 0.42067307692002487,
+          "shortfall_vehicles_per_second": 0
+        },
+        {
+          "time_seconds": 1735.5,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9999999999999999,
+          "permitted_vehicles_per_second": 0.1802884615384528,
+          "actual_vehicles_per_second": 0.1802884615384528,
+          "shortfall_vehicles_per_second": 0
+        },
+        {
+          "time_seconds": 1740,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.9999999999999999,
+          "permitted_vehicles_per_second": 0.4807692307692307,
+          "actual_vehicles_per_second": 0.4807692307692307,
+          "shortfall_vehicles_per_second": 0
+        },
+        {
+          "time_seconds": 1753.5,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.9999999999999999,
+          "permitted_vehicles_per_second": 0.4807692307692307,
+          "actual_vehicles_per_second": 0.4807692307692307,
+          "shortfall_vehicles_per_second": 0
+        },
+        {
+          "time_seconds": 1754,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.666666666644196,
+          "permitted_vehicles_per_second": 0.4807692307692307,
+          "actual_vehicles_per_second": 0.32051282050201735,
+          "shortfall_vehicles_per_second": 0.16025641026721338
+        },
+        {
+          "time_seconds": 1760,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.3333333333332121,
+          "permitted_vehicles_per_second": 0.4807692307692307,
+          "actual_vehicles_per_second": 0.16025641025635196,
+          "shortfall_vehicles_per_second": 0.32051282051287877
+        }
+      ],
+      "green_windows": [
+        {
+          "interval_seconds": [
+            1680,
+            1706
+          ],
+          "first_registered_restriction_seconds": null,
+          "restricted_interval_count": 0,
+          "minimum_receiving_fraction_of_capacity": 0.9999999999999999,
+          "maximum_shortfall_vehicles_per_second": 0,
+          "integrated_sending_opportunity_shortfall_vehicles": 0
+        },
+        {
+          "interval_seconds": [
+            1710,
+            1736
+          ],
+          "first_registered_restriction_seconds": null,
+          "restricted_interval_count": 0,
+          "minimum_receiving_fraction_of_capacity": 0.9999999999999999,
+          "maximum_shortfall_vehicles_per_second": 0,
+          "integrated_sending_opportunity_shortfall_vehicles": 0
+        },
+        {
+          "interval_seconds": [
+            1740,
+            1766
+          ],
+          "first_registered_restriction_seconds": 1754,
+          "restricted_interval_count": 24,
+          "minimum_receiving_fraction_of_capacity": 0.3333333333332121,
+          "maximum_shortfall_vehicles_per_second": 0.32051282051287877,
+          "integrated_sending_opportunity_shortfall_vehicles": 3.766025641031713
+        },
+        {
+          "interval_seconds": [
+            1770,
+            1796
+          ],
+          "first_registered_restriction_seconds": 1772,
+          "restricted_interval_count": 48,
+          "minimum_receiving_fraction_of_capacity": 0.3333333333332121,
+          "maximum_shortfall_vehicles_per_second": 0.32051282051287877,
+          "integrated_sending_opportunity_shortfall_vehicles": 7.692307692309518
+        }
+      ]
+    },
+    "CTM_25m_dt0p5": {
+      "registered_first_restriction_detail": {
+        "time_seconds": 1721.5,
+        "active_movement": "B",
+        "receiving_fraction_of_capacity": 0.9991194200066422,
+        "permitted_vehicles_per_second": 0.4807692307692308,
+        "actual_vehicles_per_second": 0.48034587500319337,
+        "shortfall_vehicles_per_second": 0.0004233557660374143,
+        "trunk_upstream_cell_density_minus_critical": 0.00010160538384896417,
+        "trunk_upstream_cell_event_minus_no_event_density": 0.00012044023568184847
+      },
+      "first_capacity_receiving_shortfall_in_fixed_window_seconds": 1721.5,
+      "fixed_points": [
+        {
+          "time_seconds": 1710,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 1,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.4807692307692308,
+          "shortfall_vehicles_per_second": 0,
+          "trunk_upstream_cell_density_minus_critical": -0.03353765609048243,
+          "trunk_upstream_cell_event_minus_no_event_density": 1.1937645691840332e-9
+        },
+        {
+          "time_seconds": 1721.5,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9991194200066422,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.48034587500319337,
+          "shortfall_vehicles_per_second": 0.0004233557660374143,
+          "trunk_upstream_cell_density_minus_critical": 0.00010160538384896417,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.00012044023568184847
+        },
+        {
+          "time_seconds": 1722.5,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9952800218258094,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.47850001049317764,
+          "shortfall_vehicles_per_second": 0.002269220276053141,
+          "trunk_upstream_cell_density_minus_critical": 0.000544612866252743,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.0005544372179803886
+        },
+        {
+          "time_seconds": 1723,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9922490806839152,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.4770428272518823,
+          "shortfall_vehicles_per_second": 0.0037264035173484866,
+          "trunk_upstream_cell_density_minus_critical": 0.0008943368441636373,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.0009014322093002722
+        },
+        {
+          "time_seconds": 1730,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.8843470590110489,
+          "permitted_vehicles_per_second": 0.33494305742403785,
+          "actual_vehicles_per_second": 0.33494305742403785,
+          "shortfall_vehicles_per_second": 0,
+          "trunk_upstream_cell_density_minus_critical": 0.013344570114109743,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.01814803543619401
+        },
+        {
+          "time_seconds": 1735.5,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 1,
+          "permitted_vehicles_per_second": 0.18798549535498044,
+          "actual_vehicles_per_second": 0.18798549535498044,
+          "shortfall_vehicles_per_second": 0,
+          "trunk_upstream_cell_density_minus_critical": -0.004101581497257114,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.015536853674261785
+        },
+        {
+          "time_seconds": 1740,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 1,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.4807692307692308,
+          "shortfall_vehicles_per_second": 0,
+          "trunk_upstream_cell_density_minus_critical": -0.03208241510117466,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.0014552421830723412
+        },
+        {
+          "time_seconds": 1753.5,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.5334892085690687,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.2564851964274369,
+          "shortfall_vehicles_per_second": 0.2242840343417939,
+          "trunk_upstream_cell_density_minus_critical": 0.05382816824203053,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.05383329267240699
+        },
+        {
+          "time_seconds": 1754,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.5215930448491426,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.25076588694670315,
+          "shortfall_vehicles_per_second": 0.23000334382252763,
+          "trunk_upstream_cell_density_minus_critical": 0.055200802517406625,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.055204503494900733
+        },
+        {
+          "time_seconds": 1760,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.4223938472941226,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.20307396504525127,
+          "shortfall_vehicles_per_second": 0.2776952657239795,
+          "trunk_upstream_cell_density_minus_critical": 0.06664686377375507,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.07145032909583934
+        }
+      ],
+      "green_windows": [
+        {
+          "interval_seconds": [
+            1680,
+            1706
+          ],
+          "first_registered_restriction_seconds": null,
+          "restricted_interval_count": 0,
+          "minimum_receiving_fraction_of_capacity": 1,
+          "maximum_shortfall_vehicles_per_second": 0,
+          "integrated_sending_opportunity_shortfall_vehicles": 0
+        },
+        {
+          "interval_seconds": [
+            1710,
+            1736
+          ],
+          "first_registered_restriction_seconds": 1721.5,
+          "restricted_interval_count": 16,
+          "minimum_receiving_fraction_of_capacity": 0.8843470590110489,
+          "maximum_shortfall_vehicles_per_second": 0.04305422869533476,
+          "integrated_sending_opportunity_shortfall_vehicles": 0.1252927054525109
+        },
+        {
+          "interval_seconds": [
+            1740,
+            1766
+          ],
+          "first_registered_restriction_seconds": 1743.5,
+          "restricted_interval_count": 45,
+          "minimum_receiving_fraction_of_capacity": 0.3774855603522788,
+          "maximum_shortfall_vehicles_per_second": 0.29928578829217367,
+          "integrated_sending_opportunity_shortfall_vehicles": 4.685693754441332
+        },
+        {
+          "interval_seconds": [
+            1770,
+            1796
+          ],
+          "first_registered_restriction_seconds": 1770,
+          "restricted_interval_count": 52,
+          "minimum_receiving_fraction_of_capacity": 0.3370951029462144,
+          "maximum_shortfall_vehicles_per_second": 0.31870427742970464,
+          "integrated_sending_opportunity_shortfall_vehicles": 7.544967812480552
+        }
+      ],
+      "trunk_cell_average_density_profiles": [
+        {
+          "time_seconds": 1710,
+          "cell_width_m": 25,
+          "upstream_first_six_cells_minus_critical": [
+            -0.03353765609048243,
+            -0.03002219526396292,
+            -0.024440844279899822,
+            0.02794408864530175,
+            0.0594565313219375,
+            0.0712214415722489
+          ],
+          "downstream_last_six_cells_minus_critical": [
+            0.07692306849290008,
+            0.07692307551561307,
+            0.07692307671607307,
+            0.07692307689701885,
+            0.07692307692036057,
+            0.076923076922847
+          ]
+        },
+        {
+          "time_seconds": 1721.5,
+          "cell_width_m": 25,
+          "upstream_first_six_cells_minus_critical": [
+            0.00010160538384896417,
+            0.002264414332448894,
+            0.01631288598079489,
+            0.04986966076662096,
+            0.0725417546119198,
+            0.07569966454038266
+          ],
+          "downstream_last_six_cells_minus_critical": [
+            0.07692307532242394,
+            0.07692307666646248,
+            0.07692307688692232,
+            0.0769230769187187,
+            0.07692307692263915,
+            0.07692307692303957
+          ]
+        },
+        {
+          "time_seconds": 1740,
+          "cell_width_m": 25,
+          "upstream_first_six_cells_minus_critical": [
+            -0.03208241510117466,
+            0.04366133744986224,
+            0.06955191705238599,
+            0.07490097626527362,
+            0.07649951203689363,
+            0.07681436200970723
+          ],
+          "downstream_last_six_cells_minus_critical": [
+            0.07692307681552214,
+            0.07692307690688761,
+            0.07692307692093926,
+            0.07692307692283382,
+            0.0769230769230522,
+            0.07692307692307312
+          ]
+        },
+        {
+          "time_seconds": 1754,
+          "cell_width_m": 25,
+          "upstream_first_six_cells_minus_critical": [
+            0.055200802517406625,
+            0.07074167238345752,
+            0.07568515101177323,
+            0.07661553967508203,
+            0.07685293600406809,
+            0.0769054793298604
+          ],
+          "downstream_last_six_cells_minus_critical": [
+            0.07692307690942289,
+            0.07692307692111224,
+            0.07692307692282777,
+            0.07692307692304819,
+            0.07692307692307239,
+            0.07692307692307458
+          ]
+        }
+      ]
+    },
+    "CTM_12p5m_dt0p5": {
+      "registered_first_restriction_detail": {
+        "time_seconds": 1722.5,
+        "active_movement": "B",
+        "receiving_fraction_of_capacity": 0.9999998148470702,
+        "permitted_vehicles_per_second": 0.4807692307692308,
+        "actual_vehicles_per_second": 0.4807691417533992,
+        "shortfall_vehicles_per_second": 8.90158315947076e-8,
+        "trunk_upstream_cell_density_minus_critical": 2.1363799569684705e-8,
+        "trunk_upstream_cell_event_minus_no_event_density": 2.1418056737887436e-8
+      },
+      "first_capacity_receiving_shortfall_in_fixed_window_seconds": 1722.5,
+      "fixed_points": [
+        {
+          "time_seconds": 1710,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 1,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.4807692307692308,
+          "shortfall_vehicles_per_second": 0,
+          "trunk_upstream_cell_density_minus_critical": -0.03459553325871541,
+          "trunk_upstream_cell_event_minus_no_event_density": 0
+        },
+        {
+          "time_seconds": 1721.5,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 1,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.4807692307692308,
+          "shortfall_vehicles_per_second": 0,
+          "trunk_upstream_cell_density_minus_critical": -2.7467688540339097e-10,
+          "trunk_upstream_cell_event_minus_no_event_density": 0
+        },
+        {
+          "time_seconds": 1722.5,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9999998148470702,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.4807691417533992,
+          "shortfall_vehicles_per_second": 8.90158315947076e-8,
+          "trunk_upstream_cell_density_minus_critical": 2.1363799569684705e-8,
+          "trunk_upstream_cell_event_minus_no_event_density": 2.1418056737887436e-8
+        },
+        {
+          "time_seconds": 1723,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 0.9999960990826425,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.48076735532819354,
+          "shortfall_vehicles_per_second": 0.0000018754410372467945,
+          "trunk_upstream_cell_density_minus_critical": 4.501058489397858e-7,
+          "trunk_upstream_cell_event_minus_no_event_density": 4.501299632406197e-7
+        },
+        {
+          "time_seconds": 1730,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 1,
+          "permitted_vehicles_per_second": 0.32339518873456713,
+          "actual_vehicles_per_second": 0.32339518873456713,
+          "shortfall_vehicles_per_second": 0,
+          "trunk_upstream_cell_density_minus_critical": -0.0011801572913753694,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.003278088014060619
+        },
+        {
+          "time_seconds": 1735.5,
+          "active_movement": "B",
+          "receiving_fraction_of_capacity": 1,
+          "permitted_vehicles_per_second": 0.18057258936299392,
+          "actual_vehicles_per_second": 0.18057258936299392,
+          "shortfall_vehicles_per_second": 0,
+          "trunk_upstream_cell_density_minus_critical": -0.021527762708772546,
+          "trunk_upstream_cell_event_minus_no_event_density": 9.54315968393002e-7
+        },
+        {
+          "time_seconds": 1740,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 1,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.4807692307692308,
+          "shortfall_vehicles_per_second": 0,
+          "trunk_upstream_cell_density_minus_critical": -0.03459553258470117,
+          "trunk_upstream_cell_event_minus_no_event_density": 6.740142382210493e-10
+        },
+        {
+          "time_seconds": 1753.5,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.5837472514670576,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.28064771705147,
+          "shortfall_vehicles_per_second": 0.20012151371776077,
+          "trunk_upstream_cell_density_minus_critical": 0.048029163292262575,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.048029163302980044
+        },
+        {
+          "time_seconds": 1754,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.5611815482179638,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.26979882125863647,
+          "shortfall_vehicles_per_second": 0.21097040951059431,
+          "trunk_upstream_cell_density_minus_critical": 0.050632898282542624,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.050632898287305945
+        },
+        {
+          "time_seconds": 1760,
+          "active_movement": "A",
+          "receiving_fraction_of_capacity": 0.39612352390189615,
+          "permitted_vehicles_per_second": 0.4807692307692308,
+          "actual_vehicles_per_second": 0.19044400187591162,
+          "shortfall_vehicles_per_second": 0.29032522889331913,
+          "trunk_upstream_cell_density_minus_critical": 0.06967805493439659,
+          "trunk_upstream_cell_event_minus_no_event_density": 0.07413630023983259
+        }
+      ],
+      "green_windows": [
+        {
+          "interval_seconds": [
+            1680,
+            1706
+          ],
+          "first_registered_restriction_seconds": null,
+          "restricted_interval_count": 0,
+          "minimum_receiving_fraction_of_capacity": 1,
+          "maximum_shortfall_vehicles_per_second": 0,
+          "integrated_sending_opportunity_shortfall_vehicles": 0
+        },
+        {
+          "interval_seconds": [
+            1710,
+            1736
+          ],
+          "first_registered_restriction_seconds": 1722.5,
+          "restricted_interval_count": 13,
+          "minimum_receiving_fraction_of_capacity": 0.9853752244766971,
+          "maximum_shortfall_vehicles_per_second": 0.005195380295154817,
+          "integrated_sending_opportunity_shortfall_vehicles": 0.0078306996333449
+        },
+        {
+          "interval_seconds": [
+            1740,
+            1766
+          ],
+          "first_registered_restriction_seconds": 1745,
+          "restricted_interval_count": 42,
+          "minimum_receiving_fraction_of_capacity": 0.34972361520406753,
+          "maximum_shortfall_vehicles_per_second": 0.31263287730573674,
+          "integrated_sending_opportunity_shortfall_vehicles": 4.156284997913567
+        },
+        {
+          "interval_seconds": [
+            1770,
+            1796
+          ],
+          "first_registered_restriction_seconds": 1770,
+          "restricted_interval_count": 52,
+          "minimum_receiving_fraction_of_capacity": 0.3333798973729657,
+          "maximum_shortfall_vehicles_per_second": 0.32049043395530497,
+          "integrated_sending_opportunity_shortfall_vehicles": 7.664083994924768
+        }
+      ],
+      "trunk_cell_average_density_profiles": [
+        {
+          "time_seconds": 1710,
+          "cell_width_m": 12.5,
+          "upstream_first_six_cells_minus_critical": [
+            -0.03459553325871541,
+            -0.03439674029787203,
+            -0.03352462448466274,
+            -0.03133099514248915,
+            -0.02784910763755233,
+            -0.024194177669986126
+          ],
+          "downstream_last_six_cells_minus_critical": [
+            0.07692307692307493,
+            0.07692307692307497,
+            0.07692307692307501,
+            0.07692307692307504,
+            0.07692307692307507,
+            0.07692307692307511
+          ]
+        },
+        {
+          "time_seconds": 1722.5,
+          "cell_width_m": 12.5,
+          "upstream_first_six_cells_minus_critical": [
+            2.1363799569684705e-8,
+            0.0000025938160958180467,
+            0.00005876553946684848,
+            0.0006271085397996923,
+            0.003875713185787319,
+            0.015014840554121896
+          ],
+          "downstream_last_six_cells_minus_critical": [
+            0.07692307692307493,
+            0.07692307692307497,
+            0.07692307692307501,
+            0.07692307692307504,
+            0.07692307692307507,
+            0.07692307692307511
+          ]
+        },
+        {
+          "time_seconds": 1740,
+          "cell_width_m": 12.5,
+          "upstream_first_six_cells_minus_critical": [
+            -0.03459553258470117,
+            -0.0343966395732022,
+            -0.021770581299347447,
+            0.06770038616095514,
+            0.07299508820729446,
+            0.07560574681657883
+          ],
+          "downstream_last_six_cells_minus_critical": [
+            0.07692307692307493,
+            0.07692307692307497,
+            0.07692307692307501,
+            0.07692307692307504,
+            0.07692307692307507,
+            0.07692307692307511
+          ]
+        },
+        {
+          "time_seconds": 1754,
+          "cell_width_m": 12.5,
+          "upstream_first_six_cells_minus_critical": [
+            0.050632898282542624,
+            0.06520309446597382,
+            0.07350524269161227,
+            0.07632205344375066,
+            0.07680874416112272,
+            0.07689399770432137
+          ],
+          "downstream_last_six_cells_minus_critical": [
+            0.07692307692307493,
+            0.07692307692307497,
+            0.07692307692307501,
+            0.07692307692307504,
+            0.07692307692307507,
+            0.07692307692307511
+          ]
+        }
+      ]
+    }
+  },
+  "exit_storage_extrema": {
+    "CTM_25m_dt0p5": {
+      "extrema": [
+        {
+          "exit": "PRIMARY_EXIT",
+          "time_seconds": 4200,
+          "signed_storage_error_vehicles": 1.8086242389568863,
+          "both_exit_storage_errors_vehicles": [
+            1.8086242389568863,
+            0.6028747463177497
+          ],
+          "cumulative_arrival_errors_vehicles": [
+            2.447159526091342,
+            0.8157198420304446
+          ],
+          "cumulative_departure_errors_vehicles": [
+            0.6385352872176597,
+            0.21284509569896903
+          ],
+          "neighbor_common_points": [
+            {
+              "time_seconds": 4190,
+              "both_exit_storage_errors_vehicles": [
+                1.0718822904233551,
+                0.35729409680657254
+              ]
+            },
+            {
+              "time_seconds": 4200,
+              "both_exit_storage_errors_vehicles": [
+                1.8086242389568863,
+                0.6028747463177497
+              ]
+            },
+            {
+              "time_seconds": 4210,
+              "both_exit_storage_errors_vehicles": [
+                1.5308961047590408,
+                0.5102987015852096
+              ]
+            }
+          ]
+        },
+        {
+          "exit": "BYPASS_EXIT",
+          "time_seconds": 4200,
+          "signed_storage_error_vehicles": 0.6028747463177497,
+          "both_exit_storage_errors_vehicles": [
+            1.8086242389568863,
+            0.6028747463177497
+          ],
+          "cumulative_arrival_errors_vehicles": [
+            2.447159526091342,
+            0.8157198420304446
+          ],
+          "cumulative_departure_errors_vehicles": [
+            0.6385352872176597,
+            0.21284509569896903
+          ],
+          "neighbor_common_points": [
+            {
+              "time_seconds": 4190,
+              "both_exit_storage_errors_vehicles": [
+                1.0718822904233551,
+                0.35729409680657254
+              ]
+            },
+            {
+              "time_seconds": 4200,
+              "both_exit_storage_errors_vehicles": [
+                1.8086242389568863,
+                0.6028747463177497
+              ]
+            },
+            {
+              "time_seconds": 4210,
+              "both_exit_storage_errors_vehicles": [
+                1.5308961047590408,
+                0.5102987015852096
+              ]
+            }
+          ]
+        }
+      ],
+      "maximum_abs_primary_minus_three_bypass_error_vehicles": 0.9105975334246823
+    },
+    "CTM_12p5m_dt0p5": {
+      "extrema": [
+        {
+          "exit": "PRIMARY_EXIT",
+          "time_seconds": 4200,
+          "signed_storage_error_vehicles": 1.8426345885920394,
+          "both_exit_storage_errors_vehicles": [
+            1.8426345885920394,
+            0.6142115295294674
+          ],
+          "cumulative_arrival_errors_vehicles": [
+            2.787484985672591,
+            0.9291616618908555
+          ],
+          "cumulative_departure_errors_vehicles": [
+            0.9448503971639065,
+            0.31495013234766317
+          ],
+          "neighbor_common_points": [
+            {
+              "time_seconds": 4190,
+              "both_exit_storage_errors_vehicles": [
+                1.204338648185102,
+                0.40144621606048814
+              ]
+            },
+            {
+              "time_seconds": 4200,
+              "both_exit_storage_errors_vehicles": [
+                1.8426345885920394,
+                0.6142115295294674
+              ]
+            },
+            {
+              "time_seconds": 4210,
+              "both_exit_storage_errors_vehicles": [
+                1.2703164068630173,
+                0.42343880228653585
+              ]
+            }
+          ]
+        },
+        {
+          "exit": "BYPASS_EXIT",
+          "time_seconds": 4200,
+          "signed_storage_error_vehicles": 0.6142115295294674,
+          "both_exit_storage_errors_vehicles": [
+            1.8426345885920394,
+            0.6142115295294674
+          ],
+          "cumulative_arrival_errors_vehicles": [
+            2.787484985672591,
+            0.9291616618908555
+          ],
+          "cumulative_departure_errors_vehicles": [
+            0.9448503971639065,
+            0.31495013234766317
+          ],
+          "neighbor_common_points": [
+            {
+              "time_seconds": 4190,
+              "both_exit_storage_errors_vehicles": [
+                1.204338648185102,
+                0.40144621606048814
+              ]
+            },
+            {
+              "time_seconds": 4200,
+              "both_exit_storage_errors_vehicles": [
+                1.8426345885920394,
+                0.6142115295294674
+              ]
+            },
+            {
+              "time_seconds": 4210,
+              "both_exit_storage_errors_vehicles": [
+                1.2703164068630173,
+                0.42343880228653585
+              ]
+            }
+          ]
+        }
+      ],
+      "maximum_abs_primary_minus_three_bypass_error_vehicles": 0.48932666422134075
+    }
+  },
+  "interpretation_limits": [
+    "Shortfall integral counts repeated sending opportunities, not distinct blocked vehicles",
+    "Cell averages and first receiving restriction do not locate a continuous geometric queue front",
+    "No revised acceptance, convergence, PINN effect or field-validation claim"
+  ]
+}
