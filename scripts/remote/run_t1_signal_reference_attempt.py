@@ -34,6 +34,9 @@ REFINEMENT_ACK = "ACK_SERVER_ONLY_T1_SIGNAL_REFINEMENT"
 CONTINUOUS_DESIGN = REPO / "configs/physics/t1_signalized_link_continuous_reference_development_design.json"
 CONTINUOUS_RUNNER = REPO / "scripts/run_t1_signalized_link_continuous_reference.py"
 CONTINUOUS_ACK = "ACK_SERVER_ONLY_T1_CONTINUOUS_SIGNAL_LINK"
+GEOMETRY_DESIGN = REPO / "configs/physics/t1_continuous_geometry_graph_readout_design.json"
+GEOMETRY_RUNNER = REPO / "scripts/run_t1_continuous_geometry_graph.py"
+GEOMETRY_ACK = "ACK_SERVER_ONLY_T1_CONTINUOUS_GEOMETRY_GRAPH"
 
 
 def runtime(thread_keys: list[str]) -> dict[str, object]:
@@ -103,6 +106,18 @@ def main() -> int:
         )
         scientific_inputs = {"continuous_link_design": config_path}
         origin_arguments = []
+    elif config_path == GEOMETRY_DESIGN:
+        if origin is None:
+            raise ValueError("geometry readout requires the completed boundary directory")
+        runner, ack, process_role = (
+            GEOMETRY_RUNNER, GEOMETRY_ACK, "T1_EXISTING_BOUNDARY_GEOMETRY_READOUT"
+        )
+        scientific_inputs = {
+            "geometry_design": config_path,
+            "base_design": REPO / design["base_design_path"],
+            "origin_summary": origin / "run-summary.json",
+        }
+        origin_arguments = ["--origin-run-dir", str(origin)]
     else:
         raise ValueError("config must select a registered T1 reference design")
     profile_path = args.runtime_profile.resolve()
@@ -134,7 +149,7 @@ def main() -> int:
     }
     parent_run = (
         str(origin)
-        if config_path in (REFINEMENT_DESIGN, QUARTER_DESIGN)
+        if config_path in (REFINEMENT_DESIGN, QUARTER_DESIGN, GEOMETRY_DESIGN)
         else {"value": "NA", "reason": "NEW_T1_DEVELOPMENT_ATTEMPT"}
     )
     if config_path in (DESIGN, CONTINUOUS_DESIGN):
@@ -175,7 +190,7 @@ def main() -> int:
             },
         )
         return 3
-    traffic = attempt / "traffic-results"
+    traffic = attempt / ("analysis-results" if config_path == GEOMETRY_DESIGN else "traffic-results")
     input_paths = {"runtime_profile": profile_path, **scientific_inputs}
     input_root = (
         REPO
@@ -214,6 +229,10 @@ def main() -> int:
                 "log": traffic / "run.log",
                 **({"boundary_polynomials": traffic / "boundary-evidence.json"}
                    if config_path == CONTINUOUS_DESIGN
+                   else {"geometry_graph": traffic / "geometry-graph.json",
+                         "independent_summary": traffic / "independent-summary.json",
+                         "independent_process": traffic / "independent-process.json"}
+                   if config_path == GEOMETRY_DESIGN
                    else {"per_step": traffic / "per-step-evidence.npz"}),
             },
         )

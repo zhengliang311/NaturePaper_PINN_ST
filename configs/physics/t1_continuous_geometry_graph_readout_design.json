@@ -1,0 +1,30 @@
+{
+  "scope": "T1_EXISTING_BOUNDARY_CONTINUOUS_GEOMETRY_DEVELOPMENT_ONLY",
+  "base_design_path": "configs/physics/t1_signalized_link_continuous_reference_development_design.json",
+  "theory_path": "docs/theory/continuous_interface_geometry_readout_design.md",
+  "origin_source_commit": "944a0f4cd590bdd8d80b36c37bf67b3e9da28dd8",
+  "origin_evidence_filename": "boundary-evidence.json",
+  "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_CONTINUOUS_GEOMETRY_GRAPH",
+  "arms": ["NO_EVENT", "EVENT_RECOVERY"],
+  "representation": {
+    "interface": "EXACT_MONOTONE_SEMIALGEBRAIC_PATCH_CHAIN",
+    "endpoint": "EXACT_SOURCE_CONSTRAINTS_WITH_CERTIFIED_RATIONAL_BOXES",
+    "maximum_time_enclosure_width_seconds": "1/1000000000000",
+    "maximum_position_enclosure_width_m": "1/1000000000",
+    "sampled_coordinates_are_complete_geometry": false
+  },
+  "budget": {
+    "maximum_segments_and_root_events_per_arm": 20000,
+    "maximum_wall_seconds_per_arm": 60,
+    "maximum_independent_readout_wall_seconds": 60,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1
+  },
+  "stopping": {
+    "failure_stops_remaining_arms": true,
+    "automatic_retry": false,
+    "traffic_evolution_permitted": false,
+    "original_evidence_modified": false,
+    "complete_equality_graph_is_complete_contact_wave_lineage": false
+  }
+}
