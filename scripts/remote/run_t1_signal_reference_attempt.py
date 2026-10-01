@@ -31,6 +31,9 @@ REFINEMENT_DESIGN = REPO / "configs/physics/t1_signal_refinement_development_des
 QUARTER_DESIGN = REPO / "configs/physics/t1_signal_quarter_second_development_design.json"
 REFINEMENT_RUNNER = REPO / "scripts/run_t1_signal_refinement_diagnostic.py"
 REFINEMENT_ACK = "ACK_SERVER_ONLY_T1_SIGNAL_REFINEMENT"
+CONTINUOUS_DESIGN = REPO / "configs/physics/t1_signalized_link_continuous_reference_development_design.json"
+CONTINUOUS_RUNNER = REPO / "scripts/run_t1_signalized_link_continuous_reference.py"
+CONTINUOUS_ACK = "ACK_SERVER_ONLY_T1_CONTINUOUS_SIGNAL_LINK"
 
 
 def runtime(thread_keys: list[str]) -> dict[str, object]:
@@ -94,8 +97,14 @@ def main() -> int:
             "origin_summary": origin / "run-summary.json",
         }
         origin_arguments = ["--origin-run-dir", str(origin)]
+    elif config_path == CONTINUOUS_DESIGN:
+        runner, ack, process_role = (
+            CONTINUOUS_RUNNER, CONTINUOUS_ACK, "T1_CONTINUOUS_SIGNAL_LINK_TWO_ARMS"
+        )
+        scientific_inputs = {"continuous_link_design": config_path}
+        origin_arguments = []
     else:
-        raise ValueError("config must select an original or registered refinement design")
+        raise ValueError("config must select a registered T1 reference design")
     profile_path = args.runtime_profile.resolve()
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
     expected = profile["expected_runtime"]
@@ -128,7 +137,7 @@ def main() -> int:
         if config_path in (REFINEMENT_DESIGN, QUARTER_DESIGN)
         else {"value": "NA", "reason": "NEW_T1_DEVELOPMENT_ATTEMPT"}
     )
-    if config_path == DESIGN:
+    if config_path in (DESIGN, CONTINUOUS_DESIGN):
         not_applicable["parent_run"] = parent_run
     admitted = (
         not mismatch and source_pre["commit"] == args.source_commit and not source_pre["dirty"]
@@ -203,7 +212,9 @@ def main() -> int:
             output_paths={
                 "summary": traffic / "run-summary.json",
                 "log": traffic / "run.log",
-                "per_step": traffic / "per-step-evidence.npz",
+                **({"boundary_polynomials": traffic / "boundary-evidence.json"}
+                   if config_path == CONTINUOUS_DESIGN
+                   else {"per_step": traffic / "per-step-evidence.npz"}),
             },
         )
     except Exception as exc:
