@@ -1,0 +1,40 @@
+{
+  "scope": "T1_EXISTING_BOUNDARY_GRADIENT_CHARACTERISTIC_BAND_DEVELOPMENT_ONLY",
+  "base_design_path": "configs/physics/t1_signalized_link_continuous_reference_development_design.json",
+  "geometry_design_path": "configs/physics/t1_continuous_geometry_graph_readout_design.json",
+  "jump_design_path": "configs/physics/t1_continuous_jump_contacts_readout_design.json",
+  "theory_path": "docs/theory/continuous_characteristic_band_readout_design.md",
+  "origin_source_commit": "944a0f4cd590bdd8d80b36c37bf67b3e9da28dd8",
+  "origin_geometry_source_commit": "4f254dc425588920a2b2f7610a8d3f29a21e91a7",
+  "origin_jump_source_commit": "6a0ad07aca92156dd9e2c6c9de40239e271b93b2",
+  "origin_evidence_filename": "boundary-evidence.json",
+  "origin_geometry_filename": "geometry-graph.json",
+  "origin_jump_filename": "jump-contact-lineage.json",
+  "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_GRADIENT_CHARACTERISTIC_BANDS",
+  "arms": ["NO_EVENT", "EVENT_RECOVERY"],
+  "representation": {
+    "object": "NONCONSTANT_SOURCE_RATE_CHARACTERISTIC_BANDS",
+    "source_selection": "ORIGINAL_CUMULATIVE_POLYNOMIAL_HAS_NONZERO_QUADRATIC_COEFFICIENT",
+    "domain": "EXACT_SOURCE_INTERVAL_PHYSICAL_CAUSAL_AND_STRICT_ACTIVE_BRANCH_CONSTRAINTS",
+    "maximum_time_enclosure_width_seconds": "1/1000000000000",
+    "maximum_position_enclosure_width_m": "1/1000000000",
+    "gradient_knot_is_density_jump": false,
+    "variable_characteristic_speed": false,
+    "full_source_wave_lineage_closed": false
+  },
+  "budget": {
+    "maximum_segments_and_root_events_per_arm": 20000,
+    "maximum_wall_seconds_per_arm": 60,
+    "maximum_independent_readout_wall_seconds": 60,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1
+  },
+  "stopping": {
+    "failure_stops_remaining_arms": true,
+    "automatic_retry": false,
+    "traffic_evolution_permitted": false,
+    "original_evidence_modified": false,
+    "original_geometry_modified": false,
+    "original_jump_lineage_modified": false
+  }
+}
