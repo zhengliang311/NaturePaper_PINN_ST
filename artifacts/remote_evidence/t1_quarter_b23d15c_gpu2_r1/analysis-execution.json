@@ -1,0 +1,31 @@
+{
+  "role": "independent_readout_of_completed_synthetic_reference",
+  "source_commit": "b23d15c006add8968b46b6e3bb496c29912c7917",
+  "server_run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_quarter_b23d15c_r1",
+  "started_at_utc": "2026-10-01T03:22:46Z",
+  "finished_at_utc": "2026-10-01T03:22:48Z",
+  "analysis_actual_exit_code": 0,
+  "ssh_observer_exit_code": 0,
+  "existing_analysis_output": false,
+  "traffic_evolution_called": false,
+  "cpu_affinity": [23],
+  "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+  "command": "scripts/analyze_t1_signal_reference_evidence.py --run-dir /home/erzhu419/NaturePaper_PINN_ST_runs/t1_quarter_b23d15c_r1/traffic-results --config configs/physics/t1_signal_quarter_second_development_design.json --origin-run-dir /home/erzhu419/NaturePaper_PINN_ST_runs/t1_refinement_393e4d3_r1/traffic-results --output /home/erzhu419/NaturePaper_PINN_ST_runs/t1_quarter_b23d15c_r1/independent-readout.json",
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONHASHSEED": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "raw_step_evidence_location": "server_only",
+  "small_download_bytes": 134875,
+  "small_download_files": [
+    "host-completion.json",
+    "process.json",
+    "run.log",
+    "run-summary.json",
+    "independent-readout.json"
+  ]
+}
