@@ -1,0 +1,53 @@
+{
+  "record_kind": "READ_ONLY_SSH_OBSERVATION_NOT_RAW_COMPLETION_FILE",
+  "server": "GPU2",
+  "source_commit": "d23aec0e4b6ce1d4045cfc4b80661b137a12bb75",
+  "run_directory": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_bands_d23aec0_r1",
+  "run_id": "t1-signal-e077ee7bc3e945b2824bda5db3b568bd",
+  "allocation_id": "pinned-cpu-1b948294e2434b50ac27f0c249fcc1d7",
+  "started_at_utc": "2026-10-01T11:37:07.589220Z",
+  "finished_at_utc": "2026-10-01T11:37:08.436624Z",
+  "parent_pid": 3205944,
+  "actual_parent_process_at_observation": "ABSENT",
+  "preflight_admitted": true,
+  "runtime_mismatch": {},
+  "source_dirty": false,
+  "host_completion_status": "COMPLETED",
+  "actual_child_exit_code": 0,
+  "runtime_and_source_unchanged": true,
+  "child_runtime_and_allocation_match": true,
+  "scientific_status": "GRADIENT_BANDS_COMPLETED_FULL_LINEAGE_PARTIAL",
+  "independent_actual_exit_code": 0,
+  "all_gradient_band_checks_passed": true,
+  "independent_runtime_and_parent_allocation_match": true,
+  "independent_pid": 3205950,
+  "independent_parent_pid": 3205949,
+  "independent_elapsed_seconds": 0.20817571200313978,
+  "maximum_peak_rss_mib": 61.39453125,
+  "cpu_affinity": [23],
+  "traffic_evolution_executed": false,
+  "full_source_wave_lineage_independently_verified": false,
+  "arms": {
+    "NO_EVENT": {"gradient_source_family_count": 0, "analytic_events": 0},
+    "EVENT_RECOVERY": {
+      "gradient_source_family_count": 12,
+      "F_gradient_source_families": 2,
+      "F_gamma_zero_gradient_parts": 2,
+      "G_gradient_source_families": 10,
+      "G_positive_gradient_parts": 20,
+      "interface_limited_clips": 20,
+      "analytic_events": 60
+    }
+  },
+  "margin_partition_count": 22,
+  "band_clip_count": 20,
+  "raw_characteristic_bands_bytes_server_only": 53813,
+  "source_bundle_uploaded_bytes": 39801,
+  "subsequent_small_record_package_transfer": {
+    "status": "SSH_CLOSED_DURING_PACKAGE_PREPARATION_COMMAND",
+    "error_observed": "Connection closed by 198.18.0.22 port 23035",
+    "package_existence_confirmed": false,
+    "raw_records_downloaded": false,
+    "analysis_rerun": false
+  }
+}

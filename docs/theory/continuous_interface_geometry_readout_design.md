@@ -18,4 +18,4 @@ $P'\ge C-d>0$、$Q'\ge0$。因而等值图像中 $\eta$ 严格增加而 $\tau$ �
 
 完整产物需要单调分段链、全部边界生成/消散、具有来源的实际活动接触线、相遇与共边区间及认证端点。仅有完整等值图像不能替代全部来源关系；任何一项未闭合时保留部分几何结论，不据此升级原五路段收敛或整体参照。完整等值链与物理分类已[实际独立核验](../audits/t1_continuous_geometry_graph_result_2026-10-01.md)，完整来源产物仍未闭合。
 
-有限跳变对象只认证真正通行率跳变的活跃特征弧及相邻几何节点，不把通量连续切点或渐变恢复对应的连续特征族当作有限跳变波。其[前瞻范围](../audits/t1_continuous_jump_contacts_pre_run_2026-10-01.md)与[实际完成结果](../audits/t1_continuous_jump_contacts_result_2026-10-01.md)分别保存；当前已独立核验，完整连续特征族与全来源关系仍未完成。
+有限跳变对象只认证真正通行率跳变的活跃特征弧及相邻几何节点，不把通量连续切点或渐变恢复对应的连续特征族当作有限跳变波。其[前瞻范围](../audits/t1_continuous_jump_contacts_pre_run_2026-10-01.md)与[实际完成结果](../audits/t1_continuous_jump_contacts_result_2026-10-01.md)分别保存。新增[渐变源片段特征带](continuous_characteristic_band_readout_design.md)已在服务器实际独立核验；恒定通行率源族及完整来源覆盖尚未合并认证，全来源关系仍为部分结论。
