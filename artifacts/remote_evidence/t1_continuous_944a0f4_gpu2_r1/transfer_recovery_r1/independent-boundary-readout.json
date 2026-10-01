@@ -1,0 +1,139 @@
+{
+  "scope": "INDEPENDENT_CONTINUOUS_BOUNDARY_EVIDENCE_READOUT_NOT_TRAFFIC_EVOLUTION",
+  "input_source": {
+    "evidence_path": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_continuous_944a0f4_r1/traffic-results/boundary-evidence.json",
+    "fixed_pre_run_config_path": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_continuous_944a0f4_stage/source/configs/physics/t1_signalized_link_continuous_reference_development_design.json",
+    "prescribed_arms": [
+      "NO_EVENT",
+      "EVENT_RECOVERY"
+    ],
+    "physical_input_inferred_from_results": false
+  },
+  "all_completed_recorded_boundary_conditions_passed": true,
+  "full_horizon_boundaries_independently_verified": true,
+  "full_spacetime_front_lineage_independently_verified": false,
+  "whole_interval_checks": {
+    "fixed_input_scope": true,
+    "registered_horizon_and_arms": true,
+    "endpoint_root_selection": true,
+    "endpoint_enclosure": true,
+    "recorded_horizon_within_fixed_design": true,
+    "curve_interval_and_continuity": true,
+    "curve_domain_coverage": true,
+    "zero_initial_cumulative_values": true,
+    "all_interval_physical_inequalities": true,
+    "prescribed_signal_and_supply": true,
+    "demand_and_service_accounting": true,
+    "reflection_complementarity": true,
+    "receiving_interval_union": true,
+    "isolated_contact_classification": true,
+    "no_event_hand_example": true,
+    "public_time_coverage": true,
+    "public_cumulative_accounting": true,
+    "sampled_interface_unique": true,
+    "sampled_interface_geometry": true,
+    "sampled_interface_kind": true,
+    "independent_first_contact_hand_example": true
+  },
+  "interval_count": 540,
+  "elapsed_seconds": 0.9485976559808478,
+  "arms": {
+    "NO_EVENT": {
+      "recorded_status": "BOUNDARIES_CLOSED",
+      "full_horizon_boundary_recorded": true,
+      "completed_until_s": {
+        "minimal_polynomial_ascending": [
+          "-5400",
+          "1"
+        ],
+        "root_index": 0,
+        "isolating_interval": [
+          "5400",
+          "5400"
+        ]
+      },
+      "endpoint_vehicles": {
+        "F": "50625/52",
+        "G": "15375/16",
+        "H": "1125",
+        "U": "0",
+        "V": "2625/16",
+        "F_MINUS_G": "2625/208"
+      },
+      "first_receiving_restriction_start_s": null,
+      "first_entrance_zero_margin_s": null,
+      "receiving_interval_count": 0,
+      "public_time_count": 541,
+      "sampled_interface_count": 537,
+      "full_spacetime_front_lineage_independently_verified": false
+    },
+    "EVENT_RECOVERY": {
+      "recorded_status": "BOUNDARIES_CLOSED",
+      "full_horizon_boundary_recorded": true,
+      "completed_until_s": {
+        "minimal_polynomial_ascending": [
+          "-5400",
+          "1"
+        ],
+        "root_index": 0,
+        "isolating_interval": [
+          "5400",
+          "5400"
+        ]
+      },
+      "endpoint_vehicles": {
+        "F": "179973/208",
+        "G": "44337/52",
+        "H": "29915/32",
+        "U": "22527/208",
+        "V": "34199/416",
+        "F_MINUS_G": "2625/208"
+      },
+      "first_receiving_restriction_start_s": {
+        "minimal_polynomial_ascending": [
+          "-1650",
+          "1"
+        ],
+        "root_index": 0,
+        "isolating_interval": [
+          "1650",
+          "1650"
+        ]
+      },
+      "first_entrance_zero_margin_s": {
+        "minimal_polynomial_ascending": [
+          "-1650",
+          "1"
+        ],
+        "root_index": 0,
+        "isolating_interval": [
+          "1650",
+          "1650"
+        ]
+      },
+      "receiving_interval_count": 7,
+      "public_time_count": 541,
+      "sampled_interface_count": 537,
+      "full_spacetime_front_lineage_independently_verified": false
+    }
+  },
+  "failures": [],
+  "error": null,
+  "environment": {
+    "hostname": "erzhu419-Super-Server",
+    "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "machine": "x86_64",
+    "kernel_release": "6.17.0-40-generic",
+    "numpy_used": false,
+    "cpu_affinity": [
+      23
+    ],
+    "allocation_id": "independent-readout-ae9df9adb7bb485b8ea2ee89c9faf4da",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  }
+}

@@ -342,8 +342,12 @@ def analyse_arm(arm_id, arm, config, readout):
                             and polynomial_sign(difference, x) == 0)
             actual_rate = compose(derivative(actual_g), 1 / w, t - tb)
             queue_front = polynomial_sign(minus((capacity, Q(0), Q(0)), actual_rate), x) > 0
-            readout.require("sampled_interface_kind", front["kind"] ==
-                            ("free_congested_queue_front" if queue_front else "free_critical_contact"))
+            location = ("upstream_boundary" if x == q(0) else
+                        "downstream_boundary" if x == q(length) else "interior")
+            expected_kind = (location + "_contact" if location != "interior" else
+                             "free_congested_queue_front" if queue_front else "free_critical_contact")
+            readout.require("sampled_interface_kind", front["kind"] == expected_kind
+                            and front["location_class"] == location)
             interface_count += 1
     end_values = {key: exact_value(curve.at(horizon), horizon) for key, curve in curves.items()}
     end_values["F_MINUS_G"] = exact_value(minus(curves["F"].at(horizon), curves["G"].at(horizon)), horizon)

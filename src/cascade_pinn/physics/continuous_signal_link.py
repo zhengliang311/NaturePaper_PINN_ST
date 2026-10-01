@@ -557,24 +557,41 @@ def read_fronts_at(solution: BoundarySolution, time: Q, space_width: Q) -> list[
         speed_bounds = (min(a / b for a in numerator for b in (jlo, jhi)),
                         max(a / b for a in numerator for b in (jlo, jhi)))
         interaction = any(trace[1:3] != traces[0][1:3] for trace in traces[1:])
+        at_upstream = root == Q(0)
+        at_downstream = root == length
+        at_boundary = at_upstream or at_downstream
+        location_class = ("upstream_boundary" if at_upstream else
+                          "downstream_boundary" if at_downstream else "interior")
+        kind = ("upstream_boundary_contact" if at_upstream else
+                "downstream_boundary_contact" if at_downstream else
+                "free_congested_queue_front" if is_queue else "free_critical_contact")
+        formal_free = (Polynomial(kc) - free_density).sign_at(root) > 0
+        formal_congested = (congested_density - Polynomial(kc)).sign_at(root) > 0
         records.append({
             "position_m": time_record(root, space_width),
-            "kind": "free_congested_queue_front" if is_queue else "free_critical_contact",
+            "location_class": location_class,
+            "kind": kind,
             "upstream_branch_coefficients": fp.record(),
             "downstream_branch_coefficients": gp.record(),
             "branch_equality_polynomial_x": (fp.compose(-1 / v, time)
                 - gp.compose(1 / w, time - length / w)
                 - Polynomial(link.jam_density_vehpm * length, -link.jam_density_vehpm)).record(),
-            "free_density_below_critical": (Polynomial(kc) - free_density).sign_at(root) > 0,
-            "congested_density_above_critical": (congested_density - Polynomial(kc)).sign_at(root) > 0,
+            "free_density_below_critical": None if at_upstream else formal_free,
+            "congested_density_above_critical": None if at_downstream else formal_congested,
+            "formal_free_branch_density_below_critical": formal_free,
+            "formal_congested_branch_density_above_critical": formal_congested,
             "at_retarded_boundary_cut": interaction,
-            "rankine_hugoniot_speed_interval_mps": None if interaction else [str(a) for a in speed_bounds],
-            "spatial_trace_flux_jump_ratio_interval_mps": [str(a) for a in speed_bounds],
+            "rankine_hugoniot_speed_interval_mps": None if interaction or at_boundary else [str(a) for a in speed_bounds],
+            "spatial_trace_flux_jump_ratio_interval_mps": None if at_boundary else [str(a) for a in speed_bounds],
+            "formal_branch_flux_jump_ratio_interval_mps": [str(a) for a in speed_bounds],
             "branch_traces": [{
                 "side": side, "upstream_branch_coefficients": fpoly.record(),
                 "downstream_branch_coefficients": gpoly.record(),
                 "branch_equality_polynomial_x": difference.record(),
-                "congested_density_above_critical": (
+                "congested_density_above_critical": None if at_downstream else (
+                    Polynomial(link.capacity) - gpoly.derivative().compose(1 / w, time - length / w)
+                ).sign_at(root) > 0,
+                "formal_congested_branch_density_above_critical": (
                     Polynomial(link.capacity) - gpoly.derivative().compose(1 / w, time - length / w)
                 ).sign_at(root) > 0,
             } for side, fpoly, gpoly, difference in traces],

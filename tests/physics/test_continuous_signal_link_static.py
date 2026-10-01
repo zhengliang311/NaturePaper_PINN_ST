@@ -222,3 +222,47 @@ def test_event_budget_refuses_unadmitted_events_without_exceeding_the_cap():
     with pytest.raises(core.UnclosedReference, match="budget exhausted"):
         limit.consume()
     assert limit.events == 2
+
+
+def test_unqueued_free_flow_exit_equality_is_only_a_downstream_boundary_contact():
+    # Exact hand-prescribed free-flow cumulative pieces, not solver evolution.
+    geometry = link()
+    demand = geometry.capacity * Q(3, 8)
+    entering = curve((0, 120, P(Q(0), demand)))
+    exiting = curve((0, 36, P()), (36, 120, P(-36 * demand, demand)))
+    solution = core.BoundarySolution(geometry, demand, exiting, entering, exiting,
+                                     "MANUAL_FREE_FLOW_FIXTURE", None, 0, 0, {})
+    assert entering.at(Q(80)).value(Q(44)) - exiting.at(Q(80)).value(Q(80)) == 0
+    contacts = core.read_fronts_at(solution, Q(80), Q(1, 10 ** 9))
+    assert len(contacts) == 1
+    contact = contacts[0]
+    assert contact["position_m"]["isolating_interval"] == ["500", "500"]
+    assert contact["location_class"] == "downstream_boundary"
+    assert contact["kind"] == "downstream_boundary_contact"
+    assert contact["free_density_below_critical"] is True
+    assert contact["congested_density_above_critical"] is None
+    assert contact["formal_congested_branch_density_above_critical"] is True
+    assert contact["rankine_hugoniot_speed_interval_mps"] is None
+    assert contact["spatial_trace_flux_jump_ratio_interval_mps"] is None
+    assert all(trace["congested_density_above_critical"] is None for trace in contact["branch_traces"])
+
+
+def test_entrance_equality_is_only_an_upstream_boundary_contact():
+    # The prescribed red-storage front reaches x=0 at K/d=416 seconds.
+    geometry = link()
+    demand = geometry.capacity * Q(3, 8)
+    entering = curve((0, 416, P(Q(0), demand)))
+    exiting = curve((0, 416, P()))
+    solution = core.BoundarySolution(geometry, demand, exiting, entering, exiting,
+                                     "MANUAL_ENTRANCE_CONTACT_FIXTURE", None, 0, 0, {})
+    contacts = core.read_fronts_at(solution, Q(416), Q(1, 10 ** 9))
+    assert len(contacts) == 1
+    contact = contacts[0]
+    assert contact["position_m"]["isolating_interval"] == ["0", "0"]
+    assert contact["location_class"] == "upstream_boundary"
+    assert contact["kind"] == "upstream_boundary_contact"
+    assert contact["free_density_below_critical"] is None
+    assert contact["congested_density_above_critical"] is True
+    assert contact["formal_free_branch_density_below_critical"] is True
+    assert contact["rankine_hugoniot_speed_interval_mps"] is None
+    assert contact["spatial_trace_flux_jump_ratio_interval_mps"] is None
