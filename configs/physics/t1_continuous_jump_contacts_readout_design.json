@@ -1,0 +1,37 @@
+{
+  "scope": "T1_EXISTING_BOUNDARY_FINITE_JUMP_CONTACT_DEVELOPMENT_ONLY",
+  "base_design_path": "configs/physics/t1_signalized_link_continuous_reference_development_design.json",
+  "geometry_design_path": "configs/physics/t1_continuous_geometry_graph_readout_design.json",
+  "theory_path": "docs/theory/continuous_interface_geometry_readout_design.md",
+  "origin_source_commit": "944a0f4cd590bdd8d80b36c37bf67b3e9da28dd8",
+  "origin_geometry_source_commit": "4f254dc425588920a2b2f7610a8d3f29a21e91a7",
+  "origin_evidence_filename": "boundary-evidence.json",
+  "origin_geometry_filename": "geometry-graph.json",
+  "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_FINITE_JUMP_CONTACTS",
+  "arms": ["NO_EVENT", "EVENT_RECOVERY"],
+  "representation": {
+    "object": "FINITE_FLUX_JUMP_ACTIVE_CHARACTERISTIC_ARCS_AND_BOUNDARY_NODE_ADJACENCY",
+    "endpoint": "EXACT_SOURCE_CONSTRAINTS_WITH_CERTIFIED_RATIONAL_BOXES",
+    "maximum_time_enclosure_width_seconds": "1/1000000000000",
+    "maximum_position_enclosure_width_m": "1/1000000000",
+    "gradient_only_knots_are_density_jump_waves": false,
+    "source_knot_count_is_active_wave_count": false,
+    "zero_length_boundary_candidate_is_internal_wave": false,
+    "require_gamma_zero_at_each_F_flux_jump": true,
+    "continuous_characteristic_families_closed": false,
+    "full_source_wave_lineage_closed": false
+  },
+  "budget": {
+    "maximum_segments_and_root_events_per_arm": 20000,
+    "maximum_wall_seconds_per_arm": 60,
+    "maximum_independent_readout_wall_seconds": 60,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1
+  },
+  "stopping": {
+    "failure_stops_remaining_arms": true,
+    "automatic_retry": false,
+    "traffic_evolution_permitted": false,
+    "original_evidence_modified": false
+  }
+}

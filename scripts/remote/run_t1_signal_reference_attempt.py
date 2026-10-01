@@ -37,6 +37,9 @@ CONTINUOUS_ACK = "ACK_SERVER_ONLY_T1_CONTINUOUS_SIGNAL_LINK"
 GEOMETRY_DESIGN = REPO / "configs/physics/t1_continuous_geometry_graph_readout_design.json"
 GEOMETRY_RUNNER = REPO / "scripts/run_t1_continuous_geometry_graph.py"
 GEOMETRY_ACK = "ACK_SERVER_ONLY_T1_CONTINUOUS_GEOMETRY_GRAPH"
+JUMP_DESIGN = REPO / "configs/physics/t1_continuous_jump_contacts_readout_design.json"
+JUMP_RUNNER = REPO / "scripts/run_t1_continuous_jump_contacts.py"
+JUMP_ACK = "ACK_SERVER_ONLY_T1_FINITE_JUMP_CONTACTS"
 
 
 def runtime(thread_keys: list[str]) -> dict[str, object]:
@@ -70,12 +73,14 @@ def main() -> int:
     parser.add_argument("--runtime-profile", required=True, type=Path)
     parser.add_argument("--config", type=Path, default=DESIGN)
     parser.add_argument("--origin-run-dir", type=Path)
+    parser.add_argument("--geometry-run-dir", type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--source-commit", required=True)
     args = parser.parse_args()
     config_path = args.config.resolve()
     design = json.loads(config_path.read_text(encoding="utf-8"))
     origin = args.origin_run_dir.resolve() if args.origin_run_dir is not None else None
+    geometry = args.geometry_run_dir.resolve() if args.geometry_run_dir is not None else None
     if config_path == DESIGN:
         runner, ack, process_role = RUNNER, ACK, "T1_SIGNAL_REFERENCE_SIX_CELLS"
         scientific_inputs = {
@@ -118,6 +123,19 @@ def main() -> int:
             "origin_summary": origin / "run-summary.json",
         }
         origin_arguments = ["--origin-run-dir", str(origin)]
+    elif config_path == JUMP_DESIGN:
+        if origin is None or geometry is None:
+            raise ValueError("finite contacts require completed boundary and geometry directories")
+        runner, ack, process_role = (
+            JUMP_RUNNER, JUMP_ACK, "T1_EXISTING_BOUNDARY_FINITE_JUMP_CONTACT_READOUT"
+        )
+        scientific_inputs = {
+            "jump_contact_design": config_path,
+            "base_design": REPO / design["base_design_path"],
+            "origin_summary": origin / "run-summary.json",
+            "geometry_summary": geometry / "run-summary.json",
+        }
+        origin_arguments = ["--origin-run-dir", str(origin), "--geometry-run-dir", str(geometry)]
     else:
         raise ValueError("config must select a registered T1 reference design")
     profile_path = args.runtime_profile.resolve()
@@ -149,7 +167,7 @@ def main() -> int:
     }
     parent_run = (
         str(origin)
-        if config_path in (REFINEMENT_DESIGN, QUARTER_DESIGN, GEOMETRY_DESIGN)
+        if config_path in (REFINEMENT_DESIGN, QUARTER_DESIGN, GEOMETRY_DESIGN, JUMP_DESIGN)
         else {"value": "NA", "reason": "NEW_T1_DEVELOPMENT_ATTEMPT"}
     )
     if config_path in (DESIGN, CONTINUOUS_DESIGN):
@@ -190,7 +208,7 @@ def main() -> int:
             },
         )
         return 3
-    traffic = attempt / ("analysis-results" if config_path == GEOMETRY_DESIGN else "traffic-results")
+    traffic = attempt / ("analysis-results" if config_path in (GEOMETRY_DESIGN, JUMP_DESIGN) else "traffic-results")
     input_paths = {"runtime_profile": profile_path, **scientific_inputs}
     input_root = (
         REPO
@@ -233,6 +251,10 @@ def main() -> int:
                          "independent_summary": traffic / "independent-summary.json",
                          "independent_process": traffic / "independent-process.json"}
                    if config_path == GEOMETRY_DESIGN
+                   else {"jump_contacts": traffic / "jump-contact-lineage.json",
+                         "independent_summary": traffic / "independent-summary.json",
+                         "independent_process": traffic / "independent-process.json"}
+                   if config_path == JUMP_DESIGN
                    else {"per_step": traffic / "per-step-evidence.npz"}),
             },
         )
