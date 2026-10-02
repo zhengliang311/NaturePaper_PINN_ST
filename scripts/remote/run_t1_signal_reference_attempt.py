@@ -43,6 +43,9 @@ JUMP_ACK = "ACK_SERVER_ONLY_T1_FINITE_JUMP_CONTACTS"
 CHARACTERISTIC_BANDS_DESIGN = REPO / "configs/physics/t1_continuous_characteristic_bands_readout_design.json"
 CHARACTERISTIC_BANDS_RUNNER = REPO / "scripts/run_t1_continuous_characteristic_bands.py"
 CHARACTERISTIC_BANDS_ACK = "ACK_SERVER_ONLY_T1_GRADIENT_CHARACTERISTIC_BANDS"
+SOURCE_FIELD_DESIGN = REPO / "configs/physics/t1_continuous_source_field_coverage_readout_design.json"
+SOURCE_FIELD_RUNNER = REPO / "scripts/run_t1_continuous_source_field_coverage.py"
+SOURCE_FIELD_ACK = "ACK_SERVER_ONLY_T1_SOURCE_FIELD_COVERAGE"
 
 
 def runtime(thread_keys: list[str]) -> dict[str, object]:
@@ -78,6 +81,7 @@ def main() -> int:
     parser.add_argument("--origin-run-dir", type=Path)
     parser.add_argument("--geometry-run-dir", type=Path)
     parser.add_argument("--jump-run-dir", type=Path)
+    parser.add_argument("--bands-run-dir", type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--source-commit", required=True)
     args = parser.parse_args()
@@ -86,6 +90,7 @@ def main() -> int:
     origin = args.origin_run_dir.resolve() if args.origin_run_dir is not None else None
     geometry = args.geometry_run_dir.resolve() if args.geometry_run_dir is not None else None
     jump = args.jump_run_dir.resolve() if args.jump_run_dir is not None else None
+    bands = args.bands_run_dir.resolve() if args.bands_run_dir is not None else None
     if config_path == DESIGN:
         runner, ack, process_role = RUNNER, ACK, "T1_SIGNAL_REFERENCE_SIX_CELLS"
         scientific_inputs = {
@@ -161,6 +166,24 @@ def main() -> int:
             "--geometry-run-dir", str(geometry),
             "--jump-run-dir", str(jump),
         ]
+    elif config_path == SOURCE_FIELD_DESIGN:
+        if origin is None or geometry is None or jump is None or bands is None:
+            raise ValueError("source-field coverage requires completed boundary, geometry, jump and bands directories")
+        runner, ack, process_role = (
+            SOURCE_FIELD_RUNNER, SOURCE_FIELD_ACK, "T1_EXISTING_SOURCE_FIELD_COVERAGE_READOUT"
+        )
+        scientific_inputs = {
+            "source_field_design": config_path,
+            "base_design": REPO / design["base_design_path"],
+            "origin_summary": origin / "run-summary.json",
+            "geometry_summary": geometry / "run-summary.json",
+            "jump_summary": jump / "run-summary.json",
+            "bands_summary": bands / "run-summary.json",
+        }
+        origin_arguments = [
+            "--origin-run-dir", str(origin), "--geometry-run-dir", str(geometry),
+            "--jump-run-dir", str(jump), "--bands-run-dir", str(bands),
+        ]
     else:
         raise ValueError("config must select a registered T1 reference design")
     profile_path = args.runtime_profile.resolve()
@@ -193,7 +216,7 @@ def main() -> int:
     parent_run = (
         str(origin)
         if config_path in (REFINEMENT_DESIGN, QUARTER_DESIGN, GEOMETRY_DESIGN, JUMP_DESIGN,
-                           CHARACTERISTIC_BANDS_DESIGN)
+                           CHARACTERISTIC_BANDS_DESIGN, SOURCE_FIELD_DESIGN)
         else {"value": "NA", "reason": "NEW_T1_DEVELOPMENT_ATTEMPT"}
     )
     if config_path in (DESIGN, CONTINUOUS_DESIGN):
@@ -235,7 +258,8 @@ def main() -> int:
         )
         return 3
     traffic = attempt / ("analysis-results" if config_path in (GEOMETRY_DESIGN, JUMP_DESIGN,
-                                                             CHARACTERISTIC_BANDS_DESIGN) else "traffic-results")
+                                                             CHARACTERISTIC_BANDS_DESIGN,
+                                                             SOURCE_FIELD_DESIGN) else "traffic-results")
     input_paths = {"runtime_profile": profile_path, **scientific_inputs}
     input_root = (
         REPO
@@ -286,6 +310,10 @@ def main() -> int:
                          "independent_summary": traffic / "independent-summary.json",
                          "independent_process": traffic / "independent-process.json"}
                    if config_path == CHARACTERISTIC_BANDS_DESIGN
+                   else {"source_field_coverage": traffic / "source-field-coverage.json",
+                         "independent_summary": traffic / "independent-summary.json",
+                         "independent_process": traffic / "independent-process.json"}
+                   if config_path == SOURCE_FIELD_DESIGN
                    else {"per_step": traffic / "per-step-evidence.npz"}),
             },
         )
