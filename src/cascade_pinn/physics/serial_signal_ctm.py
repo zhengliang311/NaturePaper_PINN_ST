@@ -63,15 +63,19 @@ def green_duration(start, end, offset):
     return duration
 
 
-def nominal_node_services(start, end, parameters, arm_id):
+def nominal_node_services(start, end, parameters, arm_id, *, point_capacity_stages=None):
     """Interval means; fixed grids align with every phase and loss switch."""
     if end <= start:
         raise ValueError("node-service interval must have positive duration")
-    if arm_id not in ("NO_EVENT", "EVENT_INTERNAL_CLOSURE"):
+    if point_capacity_stages is None and arm_id not in ("NO_EVENT", "EVENT_INTERNAL_CLOSURE"):
         raise ValueError("unknown fixed serial-signal arm")
     interval = end - start
     internal_factor_duration = interval
-    if arm_id == "EVENT_INTERNAL_CLOSURE":
+    if point_capacity_stages is not None:
+        internal_factor_duration = sum(
+            max(0., min(end, b) - max(start, a)) * fraction
+            for a, b, fraction in point_capacity_stages)
+    elif arm_id == "EVENT_INTERNAL_CLOSURE":
         closure = max(0., min(end, 2100.) - max(start, 1200.))
         restricted = max(0., min(end, 2400.) - max(start, 2100.))
         internal_factor_duration -= closure + .75 * restricted
@@ -113,7 +117,8 @@ class SerialGridResult:
     physical_checks: dict
 
 
-def run_grid(parameters, arm_id, dx, dt, horizon, snapshot_times, budget, physical_tolerance):
+def run_grid(parameters, arm_id, dx, dt, horizon, snapshot_times, budget, physical_tolerance,
+             *, point_capacity_stages=None):
     """One grid; one caller-owned budget is shared across the three grids of an arm."""
     counts = np.rint(np.asarray(parameters.segment_lengths_m) / dx).astype(int)
     steps = round(horizon / dt)
@@ -121,8 +126,20 @@ def run_grid(parameters, arm_id, dx, dt, horizon, snapshot_times, budget, physic
             or np.any(np.abs(counts * dx - np.asarray(parameters.segment_lengths_m)) > 1e-12)
             or abs(steps * dt - horizon) > 1e-12 or max(parameters.v, parameters.w) * dt / dx > 1):
         raise ValueError("the four segments and horizon must tile the CFL-compatible grid")
-    # Published grids divide all offsets, phase changes and point-loss switches.
-    if any(abs(round(t / dt) * dt - t) > 1e-12 for t in (18., 26., 44., 60., 1200., 2100., 2400.)):
+    # An explicit new point profile is not inferred from an old arm identity.
+    point_switches = (1200., 2100., 2400.)
+    if point_capacity_stages is not None:
+        point_capacity_stages = tuple(tuple(map(float, stage)) for stage in point_capacity_stages)
+        previous = 0.
+        for start, end, fraction in point_capacity_stages:
+            if start != previous or end <= start or not 0. <= fraction <= 1.:
+                raise ValueError("explicit point-capacity stages must be contiguous capacity fractions")
+            previous = end
+        if previous != horizon:
+            raise ValueError("explicit point-capacity stages must cover the actual grid horizon")
+        point_switches = tuple(stage[0] for stage in point_capacity_stages) + (horizon,)
+    # Published grids divide all offsets, phase changes and prescribed loss switches.
+    if any(abs(round(t / dt) * dt - t) > 1e-12 for t in (18., 26., 44., 60., *point_switches)):
         raise ValueError("a grid interval straddles a fixed node-service switch")
     snapshot_indices = np.rint(np.asarray(snapshot_times) / dt).astype(int)
     if (np.any(np.abs(snapshot_indices * dt - np.asarray(snapshot_times)) > 1e-12)
@@ -152,7 +169,8 @@ def run_grid(parameters, arm_id, dx, dt, horizon, snapshot_times, budget, physic
         budget.check()
         for step in range(steps):
             budget.check()
-            capacity = nominal_node_services(time[step], time[step + 1], parameters, arm_id)
+            capacity = nominal_node_services(time[step], time[step + 1], parameters, arm_id,
+                                             point_capacity_stages=point_capacity_stages)
             result = godunov_step(density, parameters, dx, dt, capacity)
             density = result.densities
             done = step + 1
