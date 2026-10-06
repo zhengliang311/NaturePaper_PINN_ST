@@ -1,0 +1,236 @@
+{
+  "all_requested_checks_passed": true,
+  "observations": [
+    {
+      "design_id": "BOUNDARY_COUNTS",
+      "observation_count": 23,
+      "continuous_observations_exactly_equal": true,
+      "fine_ctm_observations_exactly_equal": true
+    },
+    {
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "observation_count": 37,
+      "continuous_observations_exactly_equal": true,
+      "fine_ctm_observations_exactly_equal": true
+    }
+  ],
+  "continuous_observations_exactly_equal": true,
+  "fine_ctm_observations_exactly_equal": true,
+  "continuous_witness_established": true,
+  "expected_continuous_relations_verified": true,
+  "scientific_status": "CONTINUOUS_CURRENT_WINDOW_NONIDENTIFIABILITY_WITNESS_ESTABLISHED",
+  "witness_scope": "CURRENT_J2_GREEN_WINDOW_BLOCKAGE_NOT_EVER_SPILLBACK",
+  "release_proof": {
+    "release_time_s": "1424",
+    "boundary_prefix_exactly_equal": true,
+    "old_c_up_inventory_veh_at_release": "75/4",
+    "new_c_up_inventory_veh_at_release": "75/4",
+    "jam_storage_veh": "75/4",
+    "full_jam_at_release_supported": true,
+    "new_point_output_equals_capacity_over_required_history": true,
+    "new_point_output_support_window_s": [
+      "1424",
+      "1440"
+    ],
+    "no_entry_before_backward_arrival": true,
+    "jam_density_veh_per_m": "3/20",
+    "critical_density_veh_per_m": "9/260",
+    "release_density_jump_veh_per_m": "3/26",
+    "release_wave_speed_m_per_s": "-25/6",
+    "backward_release_arrival_s": "1454",
+    "backward_release_characteristic_verified": true
+  },
+  "continuous_closed_window": {
+    "window_s": [
+      "1458",
+      "1470"
+    ],
+    "unserved_sending_opportunity_veh": "75/13",
+    "positive_receiving_loss_duration_s": "12",
+    "full_capacity_blockage_throughout_window": true,
+    "capacity_service_without_receiving_loss_throughout_window": false,
+    "opportunity_is_unique_vehicle_count": false
+  },
+  "continuous_released_window": {
+    "window_s": [
+      "1458",
+      "1470"
+    ],
+    "unserved_sending_opportunity_veh": "0",
+    "positive_receiving_loss_duration_s": "0",
+    "full_capacity_blockage_throughout_window": false,
+    "capacity_service_without_receiving_loss_throughout_window": true,
+    "opportunity_is_unique_vehicle_count": false
+  },
+  "fine_ctm_closed_window": {
+    "actual_service_veh": 2.2276740637335499e-13,
+    "unserved_sending_opportunity_veh": 5.769230769230547,
+    "minimum_receiving_gap_veh_per_s": 0.4807692307691157,
+    "maximum_receiving_gap_veh_per_s": 0.4807692307692258,
+    "strictly_positive_gap_steps": 48,
+    "road_inventory_veh_at_issue": [
+      3.9663469912101554,
+      35.474376696485365,
+      18.749999999999922
+    ],
+    "finite_sharp_front_category_certified": false
+  },
+  "fine_ctm_released_window": {
+    "actual_service_veh": 5.769230769230769,
+    "unserved_sending_opportunity_veh": 0.0,
+    "minimum_receiving_gap_veh_per_s": 0.0,
+    "maximum_receiving_gap_veh_per_s": 0.0,
+    "strictly_positive_gap_steps": 0,
+    "road_inventory_veh_at_issue": [
+      3.9663469912101554,
+      29.70514592725484,
+      6.774044992066141
+    ],
+    "finite_sharp_front_category_certified": false
+  },
+  "continuous_physical_road_inventory_veh_at_issue": {
+    "closed": [
+      "825/208",
+      "3675/104",
+      "75/4"
+    ],
+    "released": [
+      "825/208",
+      "3075/104",
+      "175/26"
+    ]
+  },
+  "current_supply_loss_at_issue": {
+    "closed": "1",
+    "released": "0"
+  },
+  "new_continuous_physical_readout": {
+    "all_exact_interval_checks_passed": true,
+    "joint_interval_count": 402,
+    "minimum_delayed_queue_margin_veh": "0",
+    "minimum_delayed_storage_margin_veh": "0",
+    "nodes": {
+      "J1": {
+        "first_positive_loss_interval_s": null,
+        "positive_loss_interval_count": 0,
+        "total_positive_loss_duration_s": 0.0,
+        "total_unserved_sending_opportunity_veh": 0.0,
+        "window_metrics": [
+          {
+            "duration_s": 0.0,
+            "unserved_sending_opportunity_veh": 0.0
+          },
+          {
+            "duration_s": 0.0,
+            "unserved_sending_opportunity_veh": 0.0
+          },
+          {
+            "duration_s": 0.0,
+            "unserved_sending_opportunity_veh": 0.0
+          },
+          {
+            "duration_s": 0.0,
+            "unserved_sending_opportunity_veh": 0.0
+          },
+          {
+            "duration_s": 0.0,
+            "unserved_sending_opportunity_veh": 0.0
+          }
+        ],
+        "opportunity_integral_is_unique_vehicle_count": false
+      },
+      "J2": {
+        "first_positive_loss_interval_s": [
+          "2589/2",
+          "1304"
+        ],
+        "positive_loss_interval_count": 3,
+        "total_positive_loss_duration_s": 61.5,
+        "total_unserved_sending_opportunity_veh": 29.567307692307693,
+        "window_metrics": [
+          {
+            "duration_s": 61.5,
+            "unserved_sending_opportunity_veh": 29.567307692307693
+          },
+          {
+            "duration_s": 0.0,
+            "unserved_sending_opportunity_veh": 0.0
+          },
+          {
+            "duration_s": 0.0,
+            "unserved_sending_opportunity_veh": 0.0
+          },
+          {
+            "duration_s": 0.0,
+            "unserved_sending_opportunity_veh": 0.0
+          },
+          {
+            "duration_s": 0.0,
+            "unserved_sending_opportunity_veh": 0.0
+          }
+        ],
+        "opportunity_integral_is_unique_vehicle_count": false
+      }
+    }
+  },
+  "new_fine_ctm_physical_readout": {
+    "all_new_ctm_physical_checks_passed": true,
+    "step_count": 6000,
+    "cell_count": 120,
+    "maximum_independent_physical_residuals": {
+      "independent_node_sending_veh_per_s": 0.0,
+      "independent_node_receiving_veh_per_s": 0.0,
+      "independent_node_nominal_service_veh_per_s": 0.0,
+      "independent_node_nominal_permitted_sending_veh_per_s": 0.0,
+      "independent_node_flux_veh_per_s": 0.0,
+      "independent_node_receiving_reduction_veh_per_s": 0.0,
+      "every_cell_conservative_update": 0.0,
+      "actual_shared_cumulative_increments": 4.773959005888173e-14,
+      "all_step_segment_inventory": 0.0,
+      "all_step_segment_ledger": 5.631051180898794e-13,
+      "three_physical_road_inventory": 0.0,
+      "attempted_demand_ledger": 0.0,
+      "unadmitted_step_increments": 0.0,
+      "snapshot_matches_saved_step": 0.0,
+      "final_density_matches_last_step": 0.0
+    },
+    "minimum_density_veh_per_m": 0.0,
+    "maximum_density_veh_per_m": 0.1499999999999999,
+    "final_source_admitted_veh": 270.4326923076923,
+    "final_sink_discharged_veh": 237.06684217012236,
+    "final_inventory_veh": 33.36585013756937,
+    "final_unadmitted_veh": 0.0
+  },
+  "old_physical_readout_repeated": false,
+  "fine_ctm_sharp_front_category_certified": false,
+  "source_commit": "042434e3dc24276be1b4576c0ce1092862f9ace1",
+  "input_source_commit": "e743580820edb0c12d6a3b7a648a22d3dbd4be4b",
+  "environment": {
+    "hostname": "erzhu419-Super-Server",
+    "machine": "x86_64",
+    "kernel_release": "6.17.0-40-generic",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+    "numpy": "2.4.4",
+    "numpy_module_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "cpu_affinity": [
+      23
+    ],
+    "pid": 1733090,
+    "ppid": 1733069,
+    "analysis_allocation_id": "pinned-cpu-release-662d35adb05e49729835016ec6b1a29b",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 0.5899630499770865,
+  "peak_rss_mib": 103.19921875,
+  "scope": "T1_CAUSAL_RELEASE_WITNESS_DEVELOPMENT_ONLY",
+  "source_data_path": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_release_042434e_r1/independent-analysis/causal-release-source-data.json",
+  "full_t1_gp2_pinn_or_real_world_validated": false
+}

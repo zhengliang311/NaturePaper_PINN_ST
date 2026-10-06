@@ -1,0 +1,20 @@
+# Target uncertainty under observational equivalence
+
+The completed causal pair shows a non-singleton target image, without supplying a probability distribution over capacity histories. The next mathematical task is to express what this pair implies for measurement uncertainty before constructing a new inverse estimator. No additional traffic solution is required.
+
+For a fixed model and observation scheme, let two admissible histories share the same available vector $y$ and have scalar targets $T_0,T_1$. Any deterministic estimate $\widehat T(y)$ must satisfy
+
+$$
+\max\{|\widehat T(y)-T_0|,|\widehat T(y)-T_1|\}
+\ge \frac{|T_1-T_0|}{2}.
+$$
+
+The midpoint attains this bound on this two-history subset. A range intended to include both admissible targets must have diameter at least $|T_1-T_0|$. These are pairwise deterministic bounds, not a fitted variance, a confidence interval or population calibration.
+
+Apply the relation separately to current capacity loss and each physical-road inventory normalized by its known jam storage. Use the completed continuous pair and the fixed-grid numerical pair separately. Equal first-road targets in the pair do not prove that first-road inventory is identifiable in the full admissible class. Preserve the binary current J2 receiving-blockage distinction only for the continuous model; numerical service-opportunity differences are separate numerical quantities.
+
+Any necessary numerical evaluation reads only the existing small scientific Source Data on the server, with a new prospective bounded readout and actual completion records. It must not reconstruct traffic, repeat the completed physical/equivalence analyses, fit a probability prior to the used cases or enlarge the capacity catalogue to improve scores. Local work remains symbolic preparation and artificial finite examples.
+
+## Limitations
+
+The two histories furnish lower bounds on attainable-set diameter, not its complete extrema or a proof that other targets are identifiable. The relation does not establish neural-network benefits or calibrated uncertainty. Subsequent P/H/R and strong traffic-assimilation comparisons require the same available information, and probability calibration still requires separate development, calibration and retained events. Operational evidence requires lawful same-day incident, executed signal and independent traffic-state records.
