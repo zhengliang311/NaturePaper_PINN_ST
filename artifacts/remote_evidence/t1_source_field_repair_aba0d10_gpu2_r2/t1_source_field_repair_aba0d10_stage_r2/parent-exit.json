@@ -1,0 +1,22 @@
+{
+  "actual_parent_exit_code": 0,
+  "finished_at_utc": "2026-10-06T07:18:43.934801+00:00",
+  "command": [
+    "taskset",
+    "-c",
+    "23",
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "-B",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_stage_r2/source/scripts/remote/run_t1_source_field_independent_repair.py",
+    "--runtime-profile",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_stage_r2/source/configs/environments/t1_continuous_signal_link_cpu_runtime.json",
+    "--config",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_stage_r2/source/configs/physics/t1_continuous_source_field_coverage_readout_design.json",
+    "--source-commit",
+    "aba0d1085ba97c98193f9385902e163d16427ac3",
+    "--constructed-run-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_49bc4ed_r1",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_r2"
+  ]
+}

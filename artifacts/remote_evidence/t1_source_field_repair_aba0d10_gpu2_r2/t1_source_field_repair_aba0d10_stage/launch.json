@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-10-06T07:17:15.082280+00:00",
+  "wrapper_pid": 1650857,
+  "source_commit": "aba0d1085ba97c98193f9385902e163d16427ac3",
+  "source": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_stage/source",
+  "attempt": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_r1",
+  "command": [
+    "taskset",
+    "-c",
+    "23",
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "-B",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_stage/source/scripts/remote/run_t1_source_field_independent_repair.py",
+    "--runtime-profile",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_stage/source/configs/environments/t1_continuous_signal_link_cpu_runtime.json",
+    "--config",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_stage/source/configs/physics/t1_continuous_source_field_coverage_readout_design.json",
+    "--source-commit",
+    "aba0d1085ba97c98193f9385902e163d16427ac3",
+    "--constructed-run-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_49bc4ed_r1",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_repair_aba0d10_r1"
+  ],
+  "status": "LAUNCHED_NOT_YET_VERIFIED",
+  "source_field_construction_executed": false,
+  "traffic_evolution_executed": false
+}
