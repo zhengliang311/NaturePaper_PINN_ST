@@ -1,0 +1,31 @@
+{
+  "table": "Extended Data Table 2",
+  "observation_period_s": [0, 5400],
+  "density_observation_spacing_s": 10,
+  "cumulative_flow_observation_spacing_s": 1,
+  "continuous_reference": {
+    "signals": [
+      {"internal_passage": "unchanged", "signal": "J2", "first_restricted_interval_s": null, "restricted_green_duration_s": 0, "unserved_sending_opportunity_veh": 0},
+      {"internal_passage": "unchanged", "signal": "J1", "first_restricted_interval_s": null, "restricted_green_duration_s": 0, "unserved_sending_opportunity_veh": 0},
+      {"internal_passage": "closed and restored", "signal": "J2", "first_restricted_interval_s": [1294.5, 1304], "restricted_green_duration_s": 432.8333333333333, "unserved_sending_opportunity_veh": 199.27884615384616},
+      {"internal_passage": "closed and restored", "signal": "J1", "first_restricted_interval_s": [1504.5, 1526], "restricted_green_duration_s": 366.5, "unserved_sending_opportunity_veh": 176.20192307692307}
+    ],
+    "final_inventory_both_scenarios_exact_veh": "2025/208",
+    "disturbed_unadmitted_demand_exact_veh": "13525/104",
+    "paired_final_exit_passage_deficit_exact_veh": "13525/104"
+  },
+  "numerical_comparisons": [
+    {"internal_passage": "unchanged", "cell_length_m": 25, "time_step_s": 1, "maximum_projected_density_l1_error_veh": 2.609826390557157, "maximum_exit_count_error_veh": 0.7539534677218853, "final_unadmitted_demand_veh": 0, "first_J2_receiving_rate_diagnostic_s": null, "first_J1_receiving_rate_diagnostic_s": null},
+    {"internal_passage": "unchanged", "cell_length_m": 12.5, "time_step_s": 0.5, "maximum_projected_density_l1_error_veh": 2.3182829085336767, "maximum_exit_count_error_veh": 0.4808889353637369, "final_unadmitted_demand_veh": 0, "first_J2_receiving_rate_diagnostic_s": null, "first_J1_receiving_rate_diagnostic_s": null},
+    {"internal_passage": "unchanged", "cell_length_m": 6.25, "time_step_s": 0.25, "maximum_projected_density_l1_error_veh": 1.7516533763025508, "maximum_exit_count_error_veh": 0.3173585264087251, "final_unadmitted_demand_veh": 0, "first_J2_receiving_rate_diagnostic_s": null, "first_J1_receiving_rate_diagnostic_s": null},
+    {"internal_passage": "closed and restored", "cell_length_m": 25, "time_step_s": 1, "maximum_projected_density_l1_error_veh": 18.64385683069672, "maximum_exit_count_error_veh": 3.979223413268187, "final_unadmitted_demand_veh": 126.43946520444281, "first_J2_receiving_rate_diagnostic_s": 1233, "first_J1_receiving_rate_diagnostic_s": 1450},
+    {"internal_passage": "closed and restored", "cell_length_m": 12.5, "time_step_s": 0.5, "maximum_projected_density_l1_error_veh": 16.52196776605826, "maximum_exit_count_error_veh": 3.0684891526537967, "final_unadmitted_demand_veh": 127.28159892279106, "first_J2_receiving_rate_diagnostic_s": 1233.5, "first_J1_receiving_rate_diagnostic_s": 1450.5},
+    {"internal_passage": "closed and restored", "cell_length_m": 6.25, "time_step_s": 0.25, "maximum_projected_density_l1_error_veh": 13.41100507591381, "maximum_exit_count_error_veh": 2.0397937228501632, "final_unadmitted_demand_veh": 128.23307696610422, "first_J2_receiving_rate_diagnostic_s": 1235, "first_J1_receiving_rate_diagnostic_s": 1450.75}
+  ],
+  "receiving_rate_diagnostic_criterion_veh_per_s": 1e-10,
+  "maximum_segment_vehicle_balance_residual_veh": 3.865352482534945e-12,
+  "density_error_definition": "sum of cell length times absolute numerical-minus-exact-cell-average density across the four homogeneous segments",
+  "receiving_rate_diagnostic_is_finite_amplitude_arrival": false,
+  "opportunity_integral_counts_distinct_vehicles": false,
+  "independent_statistical_replicates": false
+}

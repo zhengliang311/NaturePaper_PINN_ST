@@ -54,6 +54,30 @@ The numerical entrance-restriction diagnostic is the first time at which planned
 
 The first red interval provides an analytical finite-amplitude front with upstream density $27/2080\,\mathrm{veh\,m^{-1}}$, downstream density $3/20\,\mathrm{veh\,m^{-1}}$ and position $x_f(t)=500-(25/19)(t-36)\,\mathrm{m}$ for $36<t<60\,\mathrm{s}$. At 50, 54 and 58 s, numerical position was obtained by linear interpolation at the unique upward crossing of the fixed half-height density $339/4160\,\mathrm{veh\,m^{-1}}$ between actual cell centres. Propagation speed was estimated from positions at 50 and 58 s. The profiles are shown in Extended Data Fig. 1 and the comparisons in Extended Data Table 1. The identical early profiles of the two scenarios represent one common analytical case, not independent wave observations.
 
+### Serial traffic-signal corridor with an internal passage-capacity loss
+
+The corridor comprises three initially empty, 250-m single-lane roads with the same triangular fundamental diagram as equation (S1). An internal capacity-limited passage at 125 m into the third road divides that road into two homogeneous computational segments. The four segment lengths are therefore 250, 250, 125 and 125 m; their free-flow travel times are 18, 18, 9 and 9 s, backward-wave travel times are 60, 60, 30 and 30 s, and storage capacities are 37.5, 37.5, 18.75 and 18.75 vehicles. The internal passage is not an additional traffic signal. Planned source demand is $d=3C/8$, and external exit supply is $C$. Unadmitted demand is removed without subsequent readmission.
+
+Signals J1 and J2 connect the first to the second road and the second to the third road, respectively. Each has the same 60-s phase schedule as the single-road example, but the studied green begins at offsets $\theta_1=0$ and $\theta_2=18\,\mathrm{s}$. Let $p_j(t)=1$ for $0\le(t-\theta_j)\bmod60<26$, and zero otherwise. Their shared node flows are
+
+$$
+q_j(t)=\min\{S_{\mathrm{up}}(t),Cp_j(t),R_{\mathrm{down}}(t)\}.
+$$
+
+The same node flow supplies the downstream segment and discharges the upstream segment. Sending and receiving are obtained from the corresponding segment's cumulative boundary curves and delayed margins, with the empty initial condition applied before the boundary characteristics arrive. At the internal passage, $Cp_j$ is replaced by $Ca(t)$. Undisturbed passage has $a=1$; disturbed passage has $a=0$ during $1200\le t<2100$, $a=1/4$ during $2100\le t<2400$, and $a=1$ thereafter. These changes leave both signals, the fundamental diagrams and source demand unchanged.
+
+For this piecewise-constant capacity and signal schedule, cumulative node flows are piecewise affine. Signal and capacity changes, delayed boundary-rate changes and zeros of positive delayed margins determine the analytical intervals. The independent calculation evaluates the coefficients throughout each interval, including causal sending and receiving, shared node flow, phase permission, finite storage and vehicle conservation. The numerical model uses the same three coordinated grids as the single-road comparison. Full cell states were retained at every numerical step, enabling independent reconstruction of every internal Godunov flow, node flow and conservative update. Cumulative curves were compared at common 1-s times, and exact cell-average density errors at 10-s times over the 5,400-s observation period.
+
+Define permitted sending at the actual upstream traffic state as $\widetilde q_j=\min\{S_{\mathrm{up}},Cp_j\}$. A receiving-limited interval requires a zero downstream delayed receiving margin and $\widetilde q_j>R_{\mathrm{down}}$ over a positive duration. Red intervals and isolated equalities do not satisfy this condition. Its duration and unserved sending opportunity are
+
+$$
+D_j=\int_0^T\mathbf{1}_{\{\gamma_{\mathrm{down}}=0,\,\widetilde q_j>R_{\mathrm{down}}\}}\,dt,
+\qquad
+O_j=\int_0^T[\widetilde q_j(t)-q_j(t)]\,dt.
+$$
+
+$O_j$ integrates unavailable sending opportunities at the evolving traffic state; it is not a count of distinct delayed vehicles. In the disturbed continuous reference, $D_1=366.5\,\mathrm{s}$ and $D_2=432.833\,\mathrm{s}$, with $O_1=176.202$ and $O_2=199.279$ vehicles. At $T$, both scenarios retain $2025/208$ vehicles, while disturbed unadmitted demand and the paired cumulative exit-passage deficit are each $13525/104$ vehicles. Signal-level receiving restriction and the numerical comparisons are reported in Extended Data Table 2.
+
 ## Supplementary Equations
 
 ### Demand admission and unused service
@@ -123,9 +147,11 @@ The entrance-flow precursor also affected demand admission (Extended Data Table 
 
 ## Limitations
 
-The three-grid decrease in maximum first-red position and density errors and in propagation-speed error does not establish an asymptotic convergence order or uniform improvement at every time. Successive position-error orders, calculated as $\log_2(E_{\Delta x}/E_{\Delta x/2})$, were 1.594 and 0.258. At 54 s, position errors were 0.480, 0.527 and 0.497 m. Numerical diffusion also caused discharge before the physical 36-s arrival time: 0.002899, $9.279\times10^{-5}$ and $2.117\times10^{-7}$ vehicles, respectively. Entrance-flow restriction diagnostics occurred at 1639, 1643 and 1645.75 s; these are not physical queue-front arrival times and do not replace the continuous 1650-s result. Interior Godunov flows were not independently recalculated at every numerical step; independent interior density and inventory evaluation covers the retained observation times.
+In the single-road comparison, the three-grid decrease in maximum first-red position and density errors and in propagation-speed error does not establish an asymptotic convergence order or uniform improvement at every time. Successive position-error orders, calculated as $\log_2(E_{\Delta x}/E_{\Delta x/2})$, were 1.594 and 0.258. At 54 s, position errors were 0.480, 0.527 and 0.497 m. Numerical diffusion also caused discharge before the physical 36-s arrival time: 0.002899, $9.279\times10^{-5}$ and $2.117\times10^{-7}$ vehicles, respectively. Entrance-flow restriction diagnostics occurred at 1639, 1643 and 1645.75 s; these are not physical queue-front arrival times and do not replace the continuous 1650-s result. Interior Godunov flows were not independently recalculated at every numerical step in that comparison; independent interior density and inventory evaluation covers its retained observation times.
 
-This reference represents prescribed signal service on one homogeneous road, not an observed incident or an interacting urban road network. It establishes continuous boundary relations and interior source-field coverage, but not a complete birth-to-termination history of every traffic wave. The comparisons do not establish multi-road or full-horizon continuous-field convergence, adaptive signal-control benefits, cross-city generality or the predictive advantage of physics-informed neural networks. Planned demand removal also differs from systems with external queues and subsequent readmission.
+The two-signal corridor additionally covers interacting finite-storage road boundaries and complete stepwise numerical fluxes. Its disturbed numerical receiving-rate diagnostics begin at 1,233, 1,233.5 and 1,235 s at J2 and at 1,450, 1,450.5 and 1,450.75 s at J1. These small-rate precursors do not measure finite-amplitude queue arrival and do not establish the spatial propagation error across signal nodes. Decreasing projected density errors and cumulative-flow errors likewise do not establish full-horizon continuous-field convergence.
+
+These references represent prescribed signal service and an analytical internal passage loss, not observed incidents or a complex urban road network. The single-road reference establishes interior source-field coverage, but a complete birth-to-termination history of every traffic wave is not established. The comparisons do not establish adaptive signal-control benefits, cross-city generality or the predictive advantage of physics-informed neural networks. Planned demand removal also differs from systems with external queues and subsequent readmission.
 
 ## Supplementary Reference
 

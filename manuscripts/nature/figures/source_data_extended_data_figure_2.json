@@ -1,0 +1,19 @@
+{
+  "figure": "Extended Data Fig. 2",
+  "physical_road_lengths_m": [250, 250, 250],
+  "signal_positions_from_corridor_entry_m": [250, 500],
+  "internal_passage_position_from_corridor_entry_m": 625,
+  "internal_passage_position_within_third_road_m": 125,
+  "signal_cycle_s": 60,
+  "permitted_green_duration_s": 26,
+  "signal_offsets_s": [0, 18],
+  "capacity_fraction_unchanged": 1,
+  "disturbed_capacity_intervals": [
+    {"start_s": 0, "end_s": 1200, "capacity_fraction": 1},
+    {"start_s": 1200, "end_s": 2100, "capacity_fraction": 0},
+    {"start_s": 2100, "end_s": 2400, "capacity_fraction": 0.25},
+    {"start_s": 2400, "end_s": 5400, "capacity_fraction": 1}
+  ],
+  "depicts_prescribed_model_inputs": true,
+  "observed_incident_data": false
+}
