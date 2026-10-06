@@ -1,6 +1,22 @@
 """AST and artificial metadata contract; no real candidate solving or evidence I/O."""
 import ast
 from pathlib import Path
+import subprocess
+import sys
+
+
+def test_fresh_process_entrypoint_imports_execution_helpers_without_traffic():
+    root = Path(__file__).resolve().parents[2]
+    path = root / "scripts/remote/run_t1_two_signal_finite_measurement.py"
+    # Windows lacks resource; this unused placeholder is only an import fixture.
+    code = ("import runpy,sys,types; "
+            "sys.modules.setdefault('resource',types.ModuleType('resource')); "
+            f"sys.path.insert(0,{str(path.parent)!r}); "
+            f"sys.argv=[{str(path)!r},'--help']; "
+            f"runpy.run_path({str(path)!r},run_name='__main__')")
+    result = subprocess.run([sys.executable, "-B", "-c", code], cwd=root, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert "--input-run-dir" in result.stdout
 
 
 def test_finite_measurement_parent_uses_one_constructor_one_readout_not_a_score_gate():

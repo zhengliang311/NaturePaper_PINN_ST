@@ -10,8 +10,8 @@ import platform
 import sys
 import uuid
 
-from run_t1_signal_reference_attempt import REPO, _process_evidence, _utc_now, runtime, source, write
 from run_t1_two_signal_supply_loss_reference import child_matches, inputs_unchanged
+from run_t1_signal_reference_attempt import REPO, _process_evidence, _utc_now, runtime, source, write
 
 DESIGN = REPO / "configs/physics/t1_two_signal_finite_measurement_development_design.json"
 PROFILE = REPO / "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json"
