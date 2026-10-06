@@ -1,0 +1,111 @@
+{
+  "scope": "T1_NEW_SYNTHETIC_SUPPLY_PROBABILITY_TECHNICAL_DEVELOPMENT_ONLY",
+  "execution_status": "NOT_RUN",
+  "base_design_path": "configs/physics/t1_two_signal_internal_supply_loss_development_design.json",
+  "population": {
+    "onset_s": "1200",
+    "initial_zero_probability": "1/4",
+    "nonzero_initial_capacity": "UNIFORM_0_1",
+    "first_recovery_delay_s": ["180", "1200"],
+    "intermediate_capacity": "A0_PLUS_1_MINUS_A0_TIMES_UNIFORM_0_1",
+    "second_recovery_delay_s": ["120", "900"],
+    "random_representation": "NUMPY_DEFAULT_RNG_RANDOM_U53_TO_EXACT_FRACTION_THEN_AFFINE",
+    "draw_order": ["initial_atom", "a0_if_not_atom", "delay1", "recovery_fraction", "delay2"],
+    "uniform_law_is_numerical_grid_approximation": true,
+    "fitted_to_previous_events": false
+  },
+  "sampling": {
+    "prior_particle_count": 32,
+    "development_event_count": 4,
+    "prior_seed": 617041,
+    "development_seed": 617101,
+    "observation_seed": 617201,
+    "draw_particles_before_development_events": true,
+    "calibration_events_generated": 0,
+    "held_out_events_generated": 0,
+    "prior_particle_is_true_event": false,
+    "adaptive_particles_or_resampling": false
+  },
+  "synthetic_report": {
+    "observed_at_s": "1200",
+    "available_at_s": "1210",
+    "location": "I_INTERNAL",
+    "event_type": "ABRUPT_LOCALIZED_SUPPLY_LOSS",
+    "severity": "UNKNOWN",
+    "clearance_or_recovery": "UNKNOWN",
+    "is_real_operational_record": false
+  },
+  "issue_times_s": ["1270", "1470", "2170"],
+  "observations": {
+    "start_s": "900",
+    "interval_s": "15",
+    "first_interval_end_s": "915",
+    "temporal_retention_every_n": 5,
+    "retention_index_origin": "FIRST_INTERVAL_END_915_IS_INDEX_ZERO",
+    "counts": [
+      {"id": "COUNT_J1", "node_index": 1, "retain_remainder": 0, "available_delay_s": "5"},
+      {"id": "COUNT_J2", "node_index": 2, "retain_remainder": 1, "available_delay_s": "5"},
+      {"id": "COUNT_SINK", "node_index": 4, "retain_remainder": 2, "available_delay_s": "5"}
+    ],
+    "densities": [
+      {"id": "DENSITY_B", "segment_index": 1, "left_m": "100", "right_m": "125", "retain_remainder": 3, "available_delay_s": "8"},
+      {"id": "DENSITY_C_UP", "segment_index": 2, "left_m": "75", "right_m": "100", "retain_remainder": 4, "available_delay_s": "11"}
+    ],
+    "designs": ["BOUNDARY_COUNTS", "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES"],
+    "phase_history": "EXECUTED_SYNTHETIC_PERMISSION_HISTORY_AVAILABLE_AT_MEASURED_TIME_PLUS_5_SECONDS",
+    "future_signal_context": "ISSUE_TIME_KNOWN_FIXED_TIMING_PLAN_ASSUMED_UNCHANGED_NOT_FUTURE_EXECUTED_SPAT",
+    "single_noisy_stream_per_event_reused_by_all_issues_and_designs": true,
+    "truth_fields_in_input": false
+  },
+  "observation_model": {
+    "counts": "POISSON_INTERVAL_EXPECTED_PASSAGE",
+    "density": "NORMAL_LOCATION_PHYSICAL_DENSITY_TRUNCATED_0_TO_JAM",
+    "density_sigma_veh_per_m": "1/200",
+    "include_density_normalizer": true,
+    "conditionally_independent_records_given_complete_trajectory": true,
+    "real_detector_error_model": false
+  },
+  "posterior": {
+    "method": "FIXED_PRIOR_IMPORTANCE_PARTICLES",
+    "prior_weights": "UNIFORM_32_PARTICLES",
+    "stabilization": "SUBTRACT_MAX_FINITE_LOG_LIKELIHOOD",
+    "zero_finite_support": "ZERO_FINITE_SUPPORT_NO_CONDITIONED_SCORE_NO_RESCUE",
+    "models": ["UNCONDITIONED_NEW_PRIOR", "MODEL_MATCHED_CONDITIONED_PARTICLE_MEASUREMENT"],
+    "strongest_rplus_or_data_only_comparison": false,
+    "population_calibration_claim": false
+  },
+  "targets": {
+    "state": "ISSUE_TIME_THREE_PHYSICAL_ROAD_INVENTORIES_DIVIDED_BY_EACH_JAM_STORAGE_37_5_VEH",
+    "severity": "ONE_MINUS_INTERNAL_POINT_CAPACITY_FRACTION_AT_ISSUE_TIME",
+    "recovery": "ONE_MINUS_INTERNAL_POINT_CAPACITY_FRACTION_AT_FIXED_FUTURE_TIMES",
+    "future_times_s": ["2250", "2450", "2650"],
+    "state_truth_source": "NEW_CONTINUOUS_DEV_EVENT_EVALUATION_ONLY",
+    "supply_truth_source": "NEW_DEV_CAPACITY_TRAJECTORY_EVALUATION_ONLY",
+    "score": "WEIGHTED_ATOM_CDF_MARGINAL_CRPS",
+    "semantic_component_weights": ["1/3", "1/3", "1/3"],
+    "within_component_weights": "EQUAL_PREDECLARED_TARGETS",
+    "marginal_interval": "CENTRAL_WEIGHTED_CDF_95_PERCENT",
+    "missing_component_truth": "NOT_EVALUABLE_NO_REWEIGHTING",
+    "aggregation": "EQUAL_ISSUES_AND_DESIGNS_WITHIN_EVENT_THEN_EQUAL_DEV_EVENTS",
+    "confidence_interval_or_mie": false
+  },
+  "budget": {
+    "threads": 1,
+    "maximum_new_continuous_solutions": 36,
+    "maximum_new_ctm_solutions": 0,
+    "maximum_wall_seconds_per_new_candidate": 15,
+    "maximum_wall_seconds_construction_total": 60,
+    "maximum_segments_and_root_events_per_new_candidate": 20000,
+    "maximum_independent_readout_wall_seconds_total": 60,
+    "maximum_peak_rss_mib": 512
+  },
+  "stopping": {
+    "preserve_partial_output": true,
+    "automatic_retry_or_extra_candidates": false,
+    "posterior_or_score_can_be_unfavorable": true,
+    "no_replay_of_previous_event_solutions": true,
+    "formal_rplus_result_changed": false,
+    "rw2700_enabled": false,
+    "full_t1_gp2_gp3_pinn_or_real_validation": false
+  }
+}
