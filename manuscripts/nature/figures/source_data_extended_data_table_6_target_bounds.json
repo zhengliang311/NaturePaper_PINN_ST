@@ -1,0 +1,122 @@
+{
+  "issue_time_s": "1470",
+  "scalar_targets": [
+    {
+      "model_id": "CONTINUOUS",
+      "target_id": "CURRENT_SUPPLY_LOSS",
+      "closed_target": "1",
+      "released_target": "0",
+      "target_pair_diameter": "1",
+      "worst_case_absolute_error_lower_bound": "1/2",
+      "pair_midpoint": "1/2",
+      "closed_target_decimal": 1,
+      "released_target_decimal": 0,
+      "target_pair_diameter_decimal": 1,
+      "worst_case_absolute_error_lower_bound_decimal": 0.5,
+      "pair_midpoint_decimal": 0.5
+    },
+    {
+      "model_id": "CONTINUOUS",
+      "target_id": "ROAD_A_INVENTORY_FRACTION",
+      "closed_target": "11/104",
+      "released_target": "11/104",
+      "target_pair_diameter": "0",
+      "worst_case_absolute_error_lower_bound": "0",
+      "pair_midpoint": "11/104",
+      "closed_target_decimal": 0.10576923076923077,
+      "released_target_decimal": 0.10576923076923077,
+      "target_pair_diameter_decimal": 0,
+      "worst_case_absolute_error_lower_bound_decimal": 0,
+      "pair_midpoint_decimal": 0.10576923076923077
+    },
+    {
+      "model_id": "CONTINUOUS",
+      "target_id": "ROAD_B_INVENTORY_FRACTION",
+      "closed_target": "49/52",
+      "released_target": "41/52",
+      "target_pair_diameter": "2/13",
+      "worst_case_absolute_error_lower_bound": "1/13",
+      "pair_midpoint": "45/52",
+      "closed_target_decimal": 0.9423076923076923,
+      "released_target_decimal": 0.7884615384615384,
+      "target_pair_diameter_decimal": 0.15384615384615385,
+      "worst_case_absolute_error_lower_bound_decimal": 0.07692307692307693,
+      "pair_midpoint_decimal": 0.8653846153846154
+    },
+    {
+      "model_id": "CONTINUOUS",
+      "target_id": "ROAD_C_INVENTORY_FRACTION",
+      "closed_target": "1/2",
+      "released_target": "7/39",
+      "target_pair_diameter": "25/78",
+      "worst_case_absolute_error_lower_bound": "25/156",
+      "pair_midpoint": "53/156",
+      "closed_target_decimal": 0.5,
+      "released_target_decimal": 0.1794871794871795,
+      "target_pair_diameter_decimal": 0.32051282051282054,
+      "worst_case_absolute_error_lower_bound_decimal": 0.16025641025641027,
+      "pair_midpoint_decimal": 0.33974358974358976
+    },
+    {
+      "model_id": "FINE_CTM",
+      "target_id": "CURRENT_SUPPLY_LOSS",
+      "closed_target": "1",
+      "released_target": "0",
+      "target_pair_diameter": "1",
+      "worst_case_absolute_error_lower_bound": "1/2",
+      "pair_midpoint": "1/2",
+      "closed_target_decimal": 1,
+      "released_target_decimal": 0,
+      "target_pair_diameter_decimal": 1,
+      "worst_case_absolute_error_lower_bound_decimal": 0.5,
+      "pair_midpoint_decimal": 0.5
+    },
+    {
+      "model_id": "FINE_CTM",
+      "target_id": "ROAD_A_INVENTORY_FRACTION",
+      "closed_target": "1116427426977259/10555311626649600",
+      "released_target": "1116427426977259/10555311626649600",
+      "target_pair_diameter": "0",
+      "worst_case_absolute_error_lower_bound": "0",
+      "pair_midpoint": "1116427426977259/10555311626649600",
+      "closed_target_decimal": 0.10576925309893748,
+      "released_target_decimal": 0.10576925309893748,
+      "target_pair_diameter_decimal": 0,
+      "worst_case_absolute_error_lower_bound_decimal": 0,
+      "pair_midpoint_decimal": 0.10576925309893748
+    },
+    {
+      "model_id": "FINE_CTM",
+      "target_id": "ROAD_B_INVENTORY_FRACTION",
+      "closed_target": "312035917327133/329853488332800",
+      "released_target": "4180627629030347/5277655813324800",
+      "target_pair_diameter": "270649016067927/1759218604441600",
+      "worst_case_absolute_error_lower_bound": "270649016067927/3518437208883200",
+      "pair_midpoint": "366928092250579/422212465065984",
+      "closed_target_decimal": 0.945983378572943,
+      "released_target_decimal": 0.7921372247267957,
+      "target_pair_diameter_decimal": 0.15384615384614733,
+      "worst_case_absolute_error_lower_bound_decimal": 0.07692307692307367,
+      "pair_midpoint_decimal": 0.8690603016498694
+    },
+    {
+      "model_id": "FINE_CTM",
+      "target_id": "ROAD_C_INVENTORY_FRACTION",
+      "closed_target": "2638827906662389/5277655813324800",
+      "released_target": "1906724156378753/10555311626649600",
+      "target_pair_diameter": "44945755425947/140737488355328",
+      "worst_case_absolute_error_lower_bound": "44945755425947/281474976710656",
+      "pair_midpoint": "7184379969703531/21110623253299200",
+      "closed_target_decimal": 0.4999999999999979,
+      "released_target_decimal": 0.18064119978843043,
+      "target_pair_diameter_decimal": 0.3193588002115675,
+      "worst_case_absolute_error_lower_bound_decimal": 0.15967940010578374,
+      "pair_midpoint_decimal": 0.34032059989421415
+    }
+  ],
+  "interpretation": "PAIRWISE_DETERMINISTIC_LOWER_BOUNDS",
+  "continuous_current_J2_labels": [
+    "RECEIVING_BLOCKED",
+    "RECEIVING_CLEAR"
+  ]
+}

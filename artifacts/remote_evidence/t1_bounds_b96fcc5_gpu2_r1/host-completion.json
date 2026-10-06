@@ -1,0 +1,57 @@
+{
+  "actual_child_exit_code": 0,
+  "actual_independent_exit_code": 0,
+  "all_requested_checks_passed": true,
+  "allocation_id": "pinned-cpu-bounds-160cebe953f34520a4f1835db2a5f903",
+  "child_inputs_unchanged": [
+    true,
+    true
+  ],
+  "child_runtime_and_allocation_match": [
+    true,
+    true
+  ],
+  "completed_pair_reanalyzed": false,
+  "evidence_scope": "T1_OBSERVATION_EQUIVALENCE_TARGET_BOUNDS_DEVELOPMENT_ONLY",
+  "finished_at_utc": "2026-10-06T12:44:03.453233Z",
+  "new_traffic_solutions": 0,
+  "not_applicable": {
+    "checkpoint": "NO_TRAINING",
+    "gpu": "NOT_USED",
+    "traffic_solver": "NOT_INVOKED"
+  },
+  "parent_pid": 1739847,
+  "process_record_failure": null,
+  "run_id": "t1-target-bounds-06451c80c57c4c628757d317ab27f08f",
+  "runtime": {
+    "cpu_affinity": [
+      23
+    ],
+    "float64_itemsize": 8,
+    "hostname": "erzhu419-Super-Server",
+    "kernel": "6.17.0-40-generic",
+    "machine": "x86_64",
+    "numpy_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "numpy_version": "2.4.4",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python_version": "3.11.15",
+    "system": "Linux",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0",
+      "PYTHONNOUSERSITE": "1"
+    }
+  },
+  "runtime_and_source_unchanged": true,
+  "runtime_profile": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_bounds_b96fcc5_stage/source/configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "scientific_config": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_bounds_b96fcc5_stage/source/configs/physics/t1_observation_target_bounds_development_design.json",
+  "source": {
+    "commit": "b96fcc5fbdd04317941263ae9efad23d07db13d5",
+    "dirty": false,
+    "status_porcelain": ""
+  },
+  "started_at_utc": "2026-10-06T12:44:02.850807Z",
+  "status": "COMPLETED"
+}

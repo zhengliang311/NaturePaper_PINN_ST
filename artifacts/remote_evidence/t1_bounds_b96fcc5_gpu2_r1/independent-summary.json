@@ -1,0 +1,37 @@
+{
+  "all_requested_checks_passed": true,
+  "verified_scalar_target_count": 8,
+  "continuous_current_J2_labels": [
+    "RECEIVING_BLOCKED",
+    "RECEIVING_CLEAR"
+  ],
+  "interpretation": "PAIRWISE_DETERMINISTIC_LOWER_BOUNDS",
+  "scope": "T1_OBSERVATION_EQUIVALENCE_TARGET_BOUNDS_DEVELOPMENT_ONLY",
+  "source_commit": "b96fcc5fbdd04317941263ae9efad23d07db13d5",
+  "input_source_commit": "042434e3dc24276be1b4576c0ce1092862f9ace1",
+  "environment": {
+    "hostname": "erzhu419-Super-Server",
+    "machine": "x86_64",
+    "kernel_release": "6.17.0-40-generic",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+    "numpy": "2.4.4",
+    "numpy_module_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "cpu_affinity": [
+      23
+    ],
+    "pid": 1739869,
+    "ppid": 1739847,
+    "analysis_allocation_id": "pinned-cpu-bounds-160cebe953f34520a4f1835db2a5f903",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 0.001635815016925335,
+  "peak_rss_mib": 34.890625
+}

@@ -1,0 +1,18 @@
+{
+  "scp_actual_exit_code": 1,
+  "scp_message": "Connection to tf290q6n.zjz-service.cn closed by remote host; scp: Connection closed",
+  "remote_package_exists_observed": true,
+  "remote_package_bytes": 4584,
+  "remote_package_record_count": 15,
+  "remote_package_raw_bytes": 18381,
+  "archive_download_confirmed": false,
+  "alternative_channel": "ONE_BOUNDED_SSH_READ_COMMAND",
+  "alternative_actual_exit_code": 0,
+  "saved_json_contents": [
+    "host-completion.json",
+    "independent-summary.json",
+    "algebraic-results/bounds-source-data.json"
+  ],
+  "saved_as": "SEMANTIC_JSON_CONTENT_FROM_SUCCESSFUL_TOOL_OUTPUT_NOT_ARCHIVE_EXTRACTION",
+  "remaining_original_logs": "ON_SERVER_NO_RECOMPUTATION"
+}

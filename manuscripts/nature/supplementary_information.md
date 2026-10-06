@@ -217,6 +217,30 @@ $$
 
 All scored quantities are dimensionless. Equation (S10) is the score of the weighted discrete cumulative distribution, without a finite-ensemble correction. Central 95% marginal intervals use its 0.025 and 0.975 quantiles, with actual target containment evaluated inclusively at the interval endpoints. Effective predictive support is $1/\sum_jw_j^2$.
 
+### Target error under observational equivalence
+
+Consider two admissible supply histories $h_0,h_1$ in the same observation-equivalence class at a fixed prediction time and within one traffic model. For a scalar target, write $T_i=T(h_i)$ and $\Delta_T=|T_1-T_0|$. Every estimate $z=\widehat T(y)$ based on their common observation vector satisfies
+
+$$
+\max\{|z-T_0|,|z-T_1|\}\ge\frac{\Delta_T}{2},
+\qquad
+\operatorname{diam}\{T(h):h\in[h_0]^{M,d}_{\tau}\}\ge\Delta_T.
+\tag{S11}
+$$
+
+The first inequality follows from $\Delta_T\le |z-T_0|+|z-T_1|$. The pair midpoint $(T_0+T_1)/2$ attains the first bound on the two-history subset. Any interval containing both attainable values must have length at least $\Delta_T$. If an estimator adds randomization independent of the supply history, its output $Z$ has the same distribution at the common observation vector. Taking expectations of the triangle inequality gives $\max_i\mathbb E|Z-T_i|\ge\Delta_T/2$, without assigning probabilities to the histories.
+
+Current capacity loss $L(h)=1-a(\tau)$ additionally lies in $[0,1]$ for every admissible history. At the observation vector constructed here, the equivalent pair attains zero and one. The complete marginal target image therefore has minimum zero, maximum one and diameter one, and
+
+$$
+\inf_{z\in\mathbb R}\ \sup_{h\in[h_0]^{M,d}_{\tau}}|z-L(h)|=\frac12.
+\tag{S12}
+$$
+
+The endpoints give the lower bound; $z=1/2$ has error at most $1/2$ for every admissible history. Independent randomization cannot reduce the corresponding minimax expected absolute error. This establishes the extrema and minimum covering interval for current capacity loss, not that every intermediate loss value is attainable. For the continuous current J2 category, the two equivalent histories have opposite labels: a deterministic classifier cannot classify both correctly, and a randomized classifier has worst-case error probability at least $1/2$ over the pair.
+
+Road inventories are normalized by the full physical-road jam storage of $75/2$ vehicles, including both computational halves of the third road. Continuous quantities retain exact rational arithmetic. Numerical bounds use the literal recorded binary64 inventories as separate target values; their rational representation preserves those values without identifying them with exact continuous traffic states.
+
 ## Supplementary Notes
 
 Independent evaluation covered the constant and gradually changing boundary sources, their physically reachable domains, active branches and attachment to the equal-value interface throughout $0<t\le T$ and $0<x<L$. Characteristic propagation occurs at $v$ for entrance sources and $-w$ for downstream sources. Only positive-length active interior contacts represent internal waves; source partitions and zero-length boundary contacts are not additional queues or independent observations.
@@ -255,6 +279,8 @@ At restoration, the upstream half of the third road contained $75/4$ vehicles, e
 
 Continuous road inventories at the prediction time were $(825/208,3675/104,75/4)$ vehicles under continued closure and $(825/208,3075/104,175/26)$ vehicles after restoration. The second- and third-road targets therefore take distinct values in the same observation-equivalence class, as does current supply loss. Fine-grid inventories also differed (Extended Data Table 6). Its J2 discharge over the window was approximately $2.23\times10^{-13}$ vehicles under closure and $75/13$ vehicles after restoration, with respective sending-opportunity losses of approximately $75/13$ and zero. The numerical comparison retains the very small closure discharge; it does not determine a sharp release-front contact time.
 
+Applying equation (S11), the continuous second- and third-road inventory fractions have target separations $2/13$ and $25/78$, and worst-case absolute-error lower bounds $1/13$ and $25/156$, respectively. The fine-grid bounds are approximately 0.0769231 and 0.1596794. Both traffic models give current capacity-loss extrema zero and one and minimax error $1/2$ for either observation scheme. The first-road target has zero separation in this pair (Extended Data Table 6c).
+
 ## Limitations
 
 In the single-road comparison, the three-grid decrease in maximum first-red position and density errors and in propagation-speed error does not establish an asymptotic convergence order or uniform improvement at every time. Successive position-error orders, calculated as $\log_2(E_{\Delta x}/E_{\Delta x/2})$, were 1.594 and 0.258. At 54 s, position errors were 0.480, 0.527 and 0.497 m. Numerical diffusion also caused discharge before the physical 36-s arrival time: 0.002899, $9.279\times10^{-5}$ and $2.117\times10^{-7}$ vehicles, respectively. Entrance-flow restriction diagnostics occurred at 1639, 1643 and 1645.75 s; these are not physical queue-front arrival times and do not replace the continuous 1650-s result. Interior Godunov flows were not independently recalculated at every numerical step in that comparison; independent interior density and inventory evaluation covers its retained observation times.
@@ -265,7 +291,7 @@ These references represent prescribed signal service and an analytical internal 
 
 The probability measurements comprise one synthetic event whose capacity history is included in the prior and one additional history absent from it. Both share known geometry, initial traffic, demand, loss location, onset and signal plans. The eight predictive capacity histories omit the additional event's intermediate fractions and restoration time; its comparison provides a specific counterexample to uniformly beneficial conditioning, rather than performance over a population of unrepresented incidents. The deterministic numerical observations have no added measurement noise, and the working likelihood scales are not estimated instrument errors. Continuous–numerical discrepancy is retained but is not itself represented by the predictive state atoms, allowing narrow marginal intervals to miss numerical state targets even when their absolute errors are small. Replacing the state evaluation target does not remove numerical discrepancy from the observed inputs and likelihood; these comparisons do not isolate its causal contribution to posterior concentration from that of the finite supply catalogue. The primary numerical and secondary continuous state evaluations remain separate; neither is an independently observed operational endpoint. Prediction times, scalar targets and observation schemes are dependent descriptions within each prescribed event, and the two examples do not constitute a sampled incident population. Their interval containment is not population calibration, and marginal CRPS does not identify joint posterior dependence. Predictive performance beyond this trajectory catalogue requires independently observed supply losses, executed signal phases and high-frequency traffic-state measurements.
 
-The observation-equivalence construction concerns one prediction time and a specified current J2 receiving-blockage category. Both capacity histories previously caused spillback; they are not distinguished by whether spillback ever occurred, and this comparison does not establish different historical two-signal cascade categories. Restoration of receiving capacity also leaves substantial upstream road inventory. The equivalent pair establishes a deterministic information limitation, not a population error rate, a calibrated probability distribution or a general assessment of sensor layouts. It is a further prescribed history in the same development corridor, not an independently observed incident.
+The observation-equivalence construction concerns one prediction time and a specified current J2 receiving-blockage category. Both capacity histories previously caused spillback; they are not distinguished by whether spillback ever occurred, and this comparison does not establish different historical two-signal cascade categories. Restoration of receiving capacity also leaves substantial upstream road inventory. The equivalent pair establishes an information limitation, not a population error rate, a calibrated probability distribution or a general assessment of sensor layouts. The inventory separations give lower bounds on full attainable-set diameters, not their complete extrema; equal first-road inventory in the pair does not establish identifiability over the admissible class. Current capacity-loss extrema are determined because the witnessed values attain its physical bounds, but neither its full marginal image nor the joint traffic-state image is enumerated. The pair midpoint is not thereby an optimal inventory estimate over all admissible histories, and the covering intervals are not confidence intervals. The histories belong to the same prescribed development corridor rather than independent observed incidents.
 
 ## Supplementary Reference
 

@@ -1,0 +1,12 @@
+{
+  "record_kind": "SUCCESSFUL_REMOTE_TOOL_OUTPUT_NOT_RAW_STAGE_FILE",
+  "source_commit": "b96fcc5fbdd04317941263ae9efad23d07db13d5",
+  "actual_parent_exit_code": 0,
+  "fresh_entry_exit_code": 0,
+  "constructor_elapsed_seconds": 0.0014324949588626623,
+  "constructor_peak_rss_mib": 41.37890625,
+  "constructor_error": null,
+  "constructor_all_requested_checks_passed": true,
+  "constructor_scalar_target_count": 8,
+  "output_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_bounds_b96fcc5_r1"
+}
