@@ -1,0 +1,33 @@
+{
+  "scope": "BOUNDED_EXISTING_SIGNALIZED_LINK_EVENT_BRIDGE",
+  "purpose": "Read twelve existing density snapshots and their preceding ten-second entrance windows before designing cross-node causal comparisons; no new traffic evolution or convergence verdict.",
+  "comparison_design_path": "configs/physics/t1_signalized_link_ctm_comparison_development_design.json",
+  "origin_source_commit": "944a0f4cd590bdd8d80b36c37bf67b3e9da28dd8",
+  "ctm_independent_source_commit": "4fc0fd932c442ec64226533b206508a45ef5d85b",
+  "reference_independent_source_commit": "aba0d1085ba97c98193f9385902e163d16427ac3",
+  "arm_ids": ["NO_EVENT", "EVENT_RECOVERY"],
+  "grid_ids": ["CTM_25M_1S", "CTM_12_5M_0_5S", "CTM_6_25M_0_25S"],
+  "times_seconds": [1190, 1200, 1210, 1640, 1650, 1660, 2090, 2100, 2110, 2690, 2700, 2710],
+  "preceding_window_seconds": 10,
+  "rate_criterion_veh_per_s": "1/10000000000",
+  "comparison_tolerance_veh": "1/10000000000",
+  "certified_first_receiving_restriction_seconds": 1650,
+  "density_comparison": "EXACT_CELL_MEAN_PROJECTION_AT_FIXED_SNAPSHOTS",
+  "error_sign": "CTM_MINUS_CONTINUOUS_REFERENCE",
+  "deficit_readouts": ["INTEGRAL_OF_DEMAND_MINUS_RECORDED_ENTRANCE_RATE", "INCREMENTS_OF_ENTERED_AND_UNADMITTED_LEDGER"],
+  "independent_density_readout": "SEPARATE_FINITE_SEGMENT_POLYNOMIAL_EVALUATION_AND_CELL_BOUNDARY_FORMULA",
+  "receiving_duration": "FIXED_RATE_CRITERION_APPLIED_TO_ENTRY_RATE_AND_UNADMITTED_LEDGER_INCREMENTS",
+  "interpretation": {
+    "numerical_precursor_is_physical_front": false,
+    "unadmitted_amount_is_independent_vehicle_sample": false,
+    "full_horizon_or_cross_node_convergence_verdict": false,
+    "source_field_or_wave_genealogy_reanalysis": false
+  },
+  "budget": {
+    "maximum_total_readout_wall_seconds": 60,
+    "maximum_peak_rss_mib": 512,
+    "maximum_summary_bytes": 40000,
+    "threads": 1,
+    "automatic_retry": false
+  }
+}
