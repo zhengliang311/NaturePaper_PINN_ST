@@ -1,6 +1,6 @@
 # Independent development of probabilistic supply measurement
 
-Status: preparation only; no new traffic experiment is started. The completed observation-equivalence bounds are not repeated. The next step is a model-matched probability-measurement pilot before learned methods or cross-model discrepancy calibration.
+Status: the bounded allocation below was completed on 2026-10-06; see `docs/audits/t1_independent_supply_probability_result_2026-10-06.md`. This document retains its prospective model-matched probability-measurement specification before learned methods or cross-model discrepancy calibration. The completed observation-equivalence bounds were not repeated.
 
 Use new synthetic capacity histories in the existing two-signal corridor, with the known geometry, demand, initial state, event onset and observation clocks unchanged. The proposed generative law is explicitly mathematical, not estimated from incidents: initial capacity is zero with probability one-quarter and otherwise uniform on [0,1]; the first restoration time is uniform over 180–1200 s after onset; its restored capacity is uniform between the initial fraction and one; full restoration follows 120–900 s later. Draw these quantities independently except for their physical ordering. This is a new assumed event population, not a restriction on the already analyzed observation-equivalence class. Fix the numerical representation and sampling rule before generation; never insert old events or predictive atoms.
 
