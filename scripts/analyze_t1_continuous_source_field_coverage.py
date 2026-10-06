@@ -31,6 +31,32 @@ class CoverageReadout(GeometryReadout):
         self.pair_examinations = 0
 
 
+def check_registered_sources(inputs, config, boundary_summary, evidence_path, verifier):
+    """The original boundary commit belongs to its summary, not its curves."""
+    verifier.need("registered_boundary_summary_commit_and_completion",
+                  boundary_summary["source_commit"] == config["origin_source_commit"]
+                  and boundary_summary["scientific_status"] == "BOUNDARIES_CLOSED_FRONT_LINEAGE_PARTIAL"
+                  and boundary_summary["scope"] == inputs["evidence"]["scope"])
+    verifier.need("boundary_summary_matches_original_arms",
+                  list(boundary_summary["arms"]) == list(inputs["evidence"]["arms"]) == config["arms"])
+    for arm_id in config["arms"]:
+        summary, raw = boundary_summary["arms"][arm_id], inputs["evidence"]["arms"][arm_id]
+        verifier.need("boundary_summary_matches_original_segments",
+                      summary["boundary_segment_counts"] == {
+                          "entering": len(raw["entering_segments"]),
+                          "exiting": len(raw["exiting_segments"])}
+                      and summary["boundary_status"] == "BOUNDARIES_CLOSED")
+    verifier.need("registered_original_sources", all(
+        inputs[key]["source_commit"] == config[field]
+        for key, field in (("graph", "origin_geometry_source_commit"),
+                           ("lineage", "origin_jump_source_commit"),
+                           ("bands", "origin_bands_source_commit"))))
+    verifier.need("registered_boundary_filename", Path(evidence_path).name == config["origin_evidence_filename"])
+    verifier.need("existing_sources_reference_same_boundary", all(
+        Path(inputs[key]["source_evidence"]).resolve() == Path(evidence_path).resolve()
+        for key in ("coverage", "graph", "lineage", "bands")))
+
+
 def physical_pair_reachable(f_interval, g_interval, length, v, w, horizon):
     """Exact nonemptiness of the source rectangle before any D-sign restriction.
 
@@ -314,13 +340,9 @@ def main():
                       and inputs["graph"]["scope"] == prior_designs["geometry"]["scope"]
                       and inputs["lineage"]["scope"] == prior_designs["jump"]["scope"]
                       and inputs["bands"]["scope"] == prior_designs["bands"]["scope"])
-        verifier.need("registered_original_sources", all(
-            inputs[key]["source_commit"] == config[field]
-            for key, field in (("evidence", "origin_source_commit"),
-                               ("graph", "origin_geometry_source_commit"),
-                               ("lineage", "origin_jump_source_commit"),
-                               ("bands", "origin_bands_source_commit"))
-        ))
+        boundary_summary_path = args.evidence.parent / "run-summary.json"
+        boundary_summary = json.loads(boundary_summary_path.read_text(encoding="utf-8"))
+        check_registered_sources(inputs, config, boundary_summary, args.evidence, verifier)
         verifier.need("registered_two_existing_arms", config["arms"] == ["NO_EVENT", "EVENT_RECOVERY"]
                       and all(list(record["arms"]) == config["arms"] for record in inputs.values()))
         verifier.need("no_traffic_evolution_or_wave_lineage_claim", inputs["coverage"][
@@ -378,6 +400,7 @@ def main():
                 "PYTHONNOUSERSITE", "PYTHONHASHSEED")},
         },
     }
+    result["input_source"]["boundary_summary_path"] = str(args.evidence.parent / "run-summary.json")
     write_new(args.output, result)
     summary = {key: result[key] for key in (
         "scope", "all_source_field_coverage_checks_passed", "source_field_coverage_independently_verified",
@@ -393,4 +416,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
