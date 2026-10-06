@@ -1,0 +1,57 @@
+{
+  "scope": "T1_CAUSAL_RELEASE_WITNESS_DEVELOPMENT_ONLY",
+  "execution_status": "NOT_RUN",
+  "base_design_path": "configs/physics/t1_two_signal_internal_supply_loss_development_design.json",
+  "observation_design_path": "configs/physics/t1_two_signal_finite_measurement_development_design.json",
+  "horizon_seconds": "1500",
+  "issue_time_s": "1470",
+  "origin": {
+    "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_two_signal_e743580_r1",
+    "source_commit": "e743580820edb0c12d6a3b7a648a22d3dbd4be4b",
+    "arm_id": "EVENT_INTERNAL_CLOSURE",
+    "grid_id": "CTM_6_25M_0_25S",
+    "resolve_again": false,
+    "repeat_completed_physical_readout": false
+  },
+  "arm": {
+    "arm_id": "CLEAR_AT_1424",
+    "capacity_stages": [
+      {"start_s": "0", "end_s": "1200", "capacity_fraction": "1"},
+      {"start_s": "1200", "end_s": "1424", "capacity_fraction": "0"},
+      {"start_s": "1424", "end_s": "1500", "capacity_fraction": "1"}
+    ]
+  },
+  "grid": {"grid_id": "CTM_FINE", "dx_m": "25/4", "dt_s": "1/4"},
+  "comparison": {
+    "design_ids": ["BOUNDARY_COUNTS", "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES"],
+    "continuous_equality": "EXACT_RATIONAL_OBSERVATION_VALUES",
+    "ctm_equality": "EXACT_EQUAL_VALUES_WITHIN_FIXED_GRID_MODEL",
+    "blocking_window_s": ["1458", "1470"],
+    "continuous_category": "CURRENT_J2_PERMITTED_WINDOW_FINITE_AMPLITUDE_DOWNSTREAM_RECEIVING_BLOCKAGE",
+    "expected_release_arrival_s": "1454",
+    "expected_closed_unserved_sending_opportunity_veh": "75/13",
+    "expected_released_unserved_sending_opportunity_veh": "0",
+    "ctm_sharp_front_category_assumed": false,
+    "current_supply_loss_and_inventory_images": true,
+    "future_recovery_prediction_or_posterior_scoring": false,
+    "clearance_truth_available_in_observations": false,
+    "new_exact_solutions": 1,
+    "new_ctm_solutions": 1,
+    "new_old_baseline_solutions": 0
+  },
+  "budget": {
+    "threads": 1,
+    "maximum_exact_wall_seconds": 15,
+    "maximum_reference_segments_and_root_events": 20000,
+    "maximum_ctm_wall_seconds": 30,
+    "maximum_construction_wall_seconds_total": 60,
+    "maximum_independent_readout_wall_seconds_total": 60,
+    "maximum_peak_rss_mib": 512
+  },
+  "stopping": {
+    "automatic_retries_or_extra_cases": false,
+    "clock_footprint_or_tolerance_changes_after_result": false,
+    "preserve_unresolved_or_negative_witness": true,
+    "full_t1_gp2_pinn_or_real_world_validation": false
+  }
+}
