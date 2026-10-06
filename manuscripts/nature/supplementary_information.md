@@ -90,6 +90,16 @@ The corresponding Rankine–Hugoniot speed is $-C/(k_j-k_c)=-25/6\,\mathrm{m\,s^
 
 Stationary profiles were compared at 1,270 and 1,490 s. Moving profiles used integer times 1,282–1,294 s in the upstream half of the third road and 1,502–1,504 s in the second road. Each time corresponds to an actual saved step on every grid. Numerical position used the unique upward crossing between actual cell centres at the fixed half-height of the analytical side densities: $3/40\,\mathrm{veh\,m^{-1}}$ for stationary fronts and $6/65\,\mathrm{veh\,m^{-1}}$ for moving fronts. A missing or non-unique crossing left the position unavailable. Speeds used only the specified 1,282–1,290-s and 1,502–1,503-s pairs, with both positions required. Full continuous-profile error was integrated against the two analytical side states, splitting any cell crossed by the exact front before taking absolute differences. This differs from the cell-average projection in equation (S8). All fixed comparisons, including unavailable positions and speeds, are included in Extended Data Table 3 and Source Data.
 
+### Finite supply trajectory inference from delayed observations
+
+We used an equally weighted prior over eight distinct internal passage-capacity trajectories on the same signal corridor. Each trajectory retains the initially empty roads, demand, road properties, signal schedules and loss onset at 1,200 s. The capacity fraction during 1,200–2,100 s is either zero or one-quarter. For each initial fraction, the four restoration patterns are: one-quarter capacity during 2,100–2,400 s and full capacity thereafter; the initial reduced capacity until 2,400 s, one-quarter capacity until 2,700 s and full capacity thereafter; full capacity from 2,100 s; or half capacity during 2,100–2,700 s and full capacity thereafter. The evaluation event follows the first pattern with an initially closed passage. Its observations and road-inventory targets come from the 6.25-m/0.25-s cell transmission model; the predictive atoms come from continuous cumulative-flow solutions.
+
+The synthetic initial report gives the loss location and onset, observed at 1,200 s and available at 1,210 s, with severity and restoration unknown. Predictions are issued at 1,270, 1,470 and 2,170 s. Fifteen-second count increments at J1, J2 and the external exit are scheduled from 900 s. Each channel retains one in five records, with its first retained interval ending at 915, 930 or 945 s, respectively; counts become available 5 s after the interval ends. Two additional channels measure spatial mean density in the second road's [100,125)-m zone and the upstream half of the third road's [75,100)-m zone. Their first retained measurements occur at 960 and 975 s, with respective availability delays of 8 and 11 s. These local density averages are obtained by weighting numerical cell densities by their overlap with each fixed physical zone. No observation noise is added.
+
+Only records available by the prediction time enter the likelihood. Executed signal-phase history is available with a 5-s delay; future signal timing is the known fixed plan assumed to remain unchanged. The report supplies no severity or clearance outcome. For candidate $j$, a count prediction is the corresponding cumulative boundary difference over the measured interval. A density prediction over $[a,b)$ is $[N_j(a,t)-N_j(b,t)]/(b-a)$, using the causal cumulative relation in equation (S6) for the relevant homogeneous segment and its empty initial condition. The count and density likelihood scales are fixed at 1 vehicle and $0.01\,\mathrm{veh\,m^{-1}}$, respectively.
+
+The state component comprises the inventories of the three physical roads at the prediction time, each divided by its 37.5-vehicle storage capacity. The two computational halves of the third road are combined. Supply-loss severity is $1-a(t)$, where $a$ is the internal passage-capacity fraction, rather than a signal-red indication or an actual-flow deficit. The recovery component comprises $1-a(t)$ at the common future times 2,250, 2,450 and 2,650 s. The numerical road-inventory targets and prescribed supply-loss targets are used for evaluation, separately from the observed input records. Missing observations are omitted rather than set to zero. If evaluation truth is missing for a component, the combined three-component score is unavailable and the remaining components are not reweighted.
+
 ## Supplementary Equations
 
 ### Demand admission and unused service
@@ -147,6 +157,37 @@ $$
 
 where $z_i,z_{i+1}$ are cell boundaries. This is the error against exact cell averages, not the full continuous-field absolute error. Both density error measures have units of vehicles.
 
+### Finite posterior and marginal probability score
+
+Let $\mathcal O_t$ contain only observations available at prediction time $t$, with observed value $y_r$, candidate mean $\mu_{jr}$ and fixed working scale $\sigma_r$. For prior probabilities $p_j=1/8$, the posterior weights are
+
+$$
+w_j(t)=\frac{p_j\exp\!\left[-\frac12\sum_{r\in\mathcal O_t}
+\left(\frac{y_r-\mu_{jr}}{\sigma_r}\right)^2\right]}
+{\sum_{\ell=1}^{8}p_\ell\exp\!\left[-\frac12\sum_{r\in\mathcal O_t}
+\left(\frac{y_r-\mu_{\ell r}}{\sigma_r}\right)^2\right]}.
+\tag{S9}
+$$
+
+This diagonal Gaussian likelihood is a working observation model. The weights are calculated after subtracting the largest log weight, leaving their normalized values unchanged. Predictive distributions for each scalar state, severity or recovery target use the corresponding eight candidate values with these weights.
+
+For scalar target $z$ and predictive atoms $z_j$, the continuous ranked probability score (CRPS) [2](https://doi.org/10.1198/016214506000001437) and the combined score are
+
+$$
+\begin{aligned}
+\operatorname{CRPS}(z;\mathbf z,\mathbf w)
+&=\sum_{j=1}^{8}w_j|z_j-z|
+-\frac12\sum_{j=1}^{8}\sum_{\ell=1}^{8}w_jw_\ell|z_j-z_\ell|,\\
+\mathcal S
+&=\frac13\sum_{c\in\{\mathrm{state},\mathrm{severity},\mathrm{recovery}\}}
+\frac1{m_c}\sum_{r=1}^{m_c}\operatorname{CRPS}(z_{cr};\mathbf z_{cr},\mathbf w),
+\qquad (m_{\mathrm{state}},m_{\mathrm{severity}},m_{\mathrm{recovery}})=(3,1,3).
+\end{aligned}
+\tag{S10}
+$$
+
+All scored quantities are dimensionless. Equation (S10) is the score of the weighted discrete cumulative distribution, without a finite-ensemble correction. Central 95% marginal intervals use its 0.025 and 0.975 quantiles, with actual target containment evaluated inclusively at the interval endpoints. Effective predictive support is $1/\sum_jw_j^2$.
+
 ## Supplementary Notes
 
 Independent evaluation covered the constant and gradually changing boundary sources, their physically reachable domains, active branches and attachment to the equal-value interface throughout $0<t\le T$ and $0<x<L$. Characteristic propagation occurs at $v$ for entrance sources and $-w$ for downstream sources. Only positive-length active interior contacts represent internal waves; source partitions and zero-length boundary contacts are not additional queues or independent observations.
@@ -157,6 +198,14 @@ Across the coarse, intermediate and fine grids, reduced-service maximum projecte
 
 The entrance-flow precursor also affected demand admission (Extended Data Table 1c). During the 10 s immediately preceding the continuous $1650\,\mathrm{s}$ entrance contact, the coarse, intermediate and fine grids had already removed 0.773, 0.578 and 0.385 vehicles of planned demand, respectively. When potential service returned to its original value at $2700\,\mathrm{s}$, projected density errors were still 16.791, 14.092 and 10.552 vehicles, and inventory exceeded the continuous reference by 2.988, 2.558 and 1.952 vehicles. These spatial and cumulative differences distinguish numerical entrance restriction from physical queue arrival, and restoration of potential service from restoration of the traffic state.
 
+### Probability measurements under sparse delayed observations
+
+At 1,270, 1,470 and 2,170 s, the count-only inputs contained 15, 23 and 51 available records; adding the two density zones gave 24, 37 and 84 records. The prior three-component CRPS values were 0.066370, 0.084176 and 0.094686. Conditioning on counts gave 0.055007, 0.043810 and 0.015318, respectively. Adding density observations gave 0.055007, 0.043811 and 0.015318 (Extended Data Table 4). Thus, the additional local density measurements left the combined score unchanged at two times and slightly worsened it at 1,470 s.
+
+The recovery component was less favourable before restoration began. Its prior CRPS was 0.126302; count-conditioned values were 0.127148 at 1,270 s and 0.130204 at 1,470 s, with 0.130208 after including density at the latter time. Within either initial-capacity group, all four recovery trajectories retained exactly equal conditional weights of one-quarter at both early prediction times. Their observed pasts were identical, so inference from those pasts could not distinguish the future restoration patterns. At 2,170 s, the recovery CRPS was 0.033255 under either observation scheme. Effective predictive support for counts was 7.401, 4.003 and 1.803 atoms; adding density changed the intermediate value to 4.000 but left the other two unchanged.
+
+For both observation schemes, none of the three numerical state targets lay within the central 95% marginal intervals at either early time; two of three were contained at 2,170 s. The severity target and all three recovery targets were contained at all three times. State interval containment remained strict despite small continuous–numerical differences, including differences of approximately $2.2\times10^{-8}$ in normalized first-road inventory at the early times. Lower CRPS therefore coexisted with inadequate state-interval containment in this realization. The largest standardized discrepancy between any candidate and any available observation reached 15 with the density observations; this is a maximum over the entire candidate library, not the discrepancy of the prescribed supply trajectory.
+
 ## Limitations
 
 In the single-road comparison, the three-grid decrease in maximum first-red position and density errors and in propagation-speed error does not establish an asymptotic convergence order or uniform improvement at every time. Successive position-error orders, calculated as $\log_2(E_{\Delta x}/E_{\Delta x/2})$, were 1.594 and 0.258. At 54 s, position errors were 0.480, 0.527 and 0.497 m. Numerical diffusion also caused discharge before the physical 36-s arrival time: 0.002899, $9.279\times10^{-5}$ and $2.117\times10^{-7}$ vehicles, respectively. Entrance-flow restriction diagnostics occurred at 1639, 1643 and 1645.75 s; these are not physical queue-front arrival times and do not replace the continuous 1650-s result. Interior Godunov flows were not independently recalculated at every numerical step in that comparison; independent interior density and inventory evaluation covers its retained observation times.
@@ -165,6 +214,10 @@ The two-signal corridor additionally covers interacting finite-storage road boun
 
 These references represent prescribed signal service and an analytical internal passage loss, not observed incidents or a complex urban road network. The single-road reference establishes interior source-field coverage, but a complete birth-to-termination history of every traffic wave is not established. The comparisons do not establish adaptive signal-control benefits, cross-city generality or the predictive advantage of physics-informed neural networks. Planned demand removal also differs from systems with external queues and subsequent readmission.
 
+The probability measurements concern one previously examined synthetic event under known geometry, initial traffic, demand, loss location, onset and signal plans. The finite prior includes the prescribed supply trajectory and represents uncertainty only within eight capacity histories. The deterministic numerical observations have no added measurement noise, and the working likelihood scales are not estimated instrument errors. Continuous–numerical discrepancy is retained but is not itself represented by the predictive state atoms, allowing narrow marginal intervals to miss numerical state targets even when their absolute errors are small. The three prediction times, seven scalar targets and two observation schemes are dependent descriptions of the same event, not independent incident observations. Their interval containment is not population calibration, and marginal CRPS does not identify joint posterior dependence. Predictive performance beyond this trajectory catalogue requires independently observed supply losses, executed signal phases and high-frequency traffic-state measurements.
+
 ## Supplementary Reference
 
 1. Jin, W.-L. *Continuous formulations and analytical properties of the link transmission model*. arXiv:1405.7080 (2014). https://arxiv.org/abs/1405.7080
+
+2. Gneiting, T. & Raftery, A. E. Strictly proper scoring rules, prediction, and estimation. *J. Am. Stat. Assoc.* **102**, 359–378 (2007). https://doi.org/10.1198/016214506000001437

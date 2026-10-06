@@ -16,6 +16,14 @@ Independent evaluation verified every continuous boundary interval and recalcula
 
 The final upstream approach also contained finite-amplitude critical–congested fronts, with density jump $3/26$ vehicles m$^{-1}$ and analytical speed $-25/6$ m s$^{-1}$. At the specified profiles near J2, the maximum full continuous-density errors across 13 times decreased from 2.115 to 1.591 and 1.170 vehicles. Propagation-speed errors over the fixed 1,282–1,290-s pair were 0.421, 0.286 and 0.179 m s$^{-1}$ (Extended Data Table 3). Across both signal approaches and the stationary profiles, 44 of 54 numerical positions were located, while ten near-boundary profiles had no half-height crossing bracketed by actual cell centres.
 
-## Reference
+## Probabilistic traffic-state and supply-loss estimation
+
+We used the two-signal corridor to examine finite predictive distributions for traffic state, local supply-loss severity and future capacity restoration. Eight prescribed supply histories shared the same road geometry, demand, loss onset and location, and fixed signal plans. A uniform prior was conditioned on temporally thinned 15-s passage counts at J1, J2 and the corridor exit, with a second observation design adding spatial mean densities in two fixed 25-m zones. Only observations available at each prediction time were included. Road inventories were normalized by physical road storage, and severity and future restoration were represented by capacity-loss fractions. The three components received equal weight in the marginal continuous ranked probability score (CRPS; Extended Data Table 4).
+
+With counts alone, the composite CRPS decreased from prior values of 0.0663695, 0.0841758 and 0.0946860 to 0.0550074, 0.0438099 and 0.0153181 at 1,270, 1,470 and 2,170 s, respectively. Adding the density zones left the first and third scores unchanged and slightly increased the second to 0.0438112. Before the supply histories diverged at 2,100 s, all four recovery profiles conditional on the same initial capacity retained equal probability, 1/4. Improved measurement of current state or severity therefore did not identify a future recovery choice that had not yet produced a different traffic response. Early recovery-component scores increased slightly despite the improvement in the composite score; at 2,170 s, the recovery score decreased from 0.126302 to 0.0332547.
+
+Score improvement also did not ensure that state uncertainty contained the numerical reference. The conditioned central 95% intervals contained none of the three road-inventory truths at either early time and two of three at 2,170 s. The discrepancies between the continuous candidate model and cell-transmission observations were retained, including small differences outside point-valued intervals. These results characterize information and model discrepancy within one finite synthetic supply catalogue; they do not estimate predictive calibration over independent road incidents.
+
+## References
 
 1. Jin, W.-L. *Continuous formulations and analytical properties of the link transmission model*. arXiv:1405.7080 (2014). https://arxiv.org/abs/1405.7080
