@@ -1,0 +1,30 @@
+{
+  "scope": "T1_TWO_SIGNAL_THREE_PHYSICAL_LINK_INTERNAL_SUPPLY_LOSS_DEVELOPMENT_ONLY",
+  "status": "PROSPECTIVE_RUNTIME_CONTRACT",
+  "date": "2026-10-06",
+  "design_path": "configs/physics/t1_two_signal_internal_supply_loss_development_design.json",
+  "admission_condition": "CURRENT_SOURCE_CLEAN_AND_SAME_ALLOCATION_PARENT_CHILD_BEFORE_AFTER_READBACK",
+  "expected_runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.17.0-40-generic",
+    "hostname": "erzhu419-Super-Server",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.4.4",
+    "numpy_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [23],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "allocation": "UNSCHEDULED_SINGLE_HOST_CPU23_ONE_THREAD",
+  "gpu": "NOT_USED",
+  "traffic_training_checkpoint": "NOT_APPLICABLE",
+  "environment_reuse_is_independent_scientific_replication": false
+}

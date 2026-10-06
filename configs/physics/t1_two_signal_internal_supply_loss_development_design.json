@@ -1,0 +1,110 @@
+{
+  "scope": "T1_TWO_SIGNAL_THREE_PHYSICAL_LINK_INTERNAL_SUPPLY_LOSS_DEVELOPMENT_ONLY",
+  "execution_status": "NOT_RUN",
+  "theory_path": "docs/theory/two_signal_internal_supply_loss_reference_design.md",
+  "horizon_seconds": "5400",
+  "fundamental_diagram": {
+    "free_flow_speed_m_per_s": "125/9",
+    "backward_wave_speed_m_per_s": "25/6",
+    "jam_density_veh_per_m": "3/20",
+    "capacity_veh_per_s": "25/52"
+  },
+  "physical_links": [
+    {"physical_link_id": "R1", "length_m": "250", "computational_link_ids": ["A"]},
+    {"physical_link_id": "R2", "length_m": "250", "computational_link_ids": ["B"]},
+    {"physical_link_id": "R3", "length_m": "250", "computational_link_ids": ["C_UP", "C_DOWN"]}
+  ],
+  "computational_links": [
+    {"link_id": "A", "physical_link_id": "R1", "length_m": "250", "free_flow_time_s": "18", "backward_time_s": "60", "jam_storage_veh": "75/2"},
+    {"link_id": "B", "physical_link_id": "R2", "length_m": "250", "free_flow_time_s": "18", "backward_time_s": "60", "jam_storage_veh": "75/2"},
+    {"link_id": "C_UP", "physical_link_id": "R3", "length_m": "125", "free_flow_time_s": "9", "backward_time_s": "30", "jam_storage_veh": "75/4"},
+    {"link_id": "C_DOWN", "physical_link_id": "R3", "length_m": "125", "free_flow_time_s": "9", "backward_time_s": "30", "jam_storage_veh": "75/4"}
+  ],
+  "initial_state": "EMPTY_ALL_COMPUTATIONAL_LINKS",
+  "source": {"demand_capacity_fraction": "3/8", "demand_veh_per_s": "75/416", "unadmitted_demand": "DISCARDED_NO_EXTERNAL_QUEUE_OR_READMISSION"},
+  "sink": {"supply_capacity_fraction": "1"},
+  "signals": {
+    "cycle_seconds": "60",
+    "phase_durations_seconds": ["26", "3", "1", "26", "3", "1"],
+    "movement_service_factors": ["1", "0", "0", "0", "0", "0"],
+    "permitted_local_interval_seconds": ["0", "26"],
+    "phase_clock": "(t-offset_seconds) mod cycle_seconds"
+  },
+  "nodes": [
+    {"node_id": "J1", "type": "SIGNAL", "upstream_link": "A", "downstream_link": "B", "offset_seconds": "0", "counts_as_physical_signal_junction": true},
+    {"node_id": "J2", "type": "SIGNAL", "upstream_link": "B", "downstream_link": "C_UP", "offset_seconds": "18", "counts_as_physical_signal_junction": true},
+    {"node_id": "I_INTERNAL", "type": "INTERNAL_POINT_CAPACITY", "upstream_link": "C_UP", "downstream_link": "C_DOWN", "physical_link_id": "R3", "position_from_physical_link_entry_m": "125", "counts_as_physical_signal_junction": false}
+  ],
+  "arms": [
+    {"arm_id": "NO_EVENT", "internal_capacity_fraction": "1"},
+    {"arm_id": "EVENT_INTERNAL_CLOSURE", "event_node_id": "I_INTERNAL", "event_type": "ABRUPT_INTERNAL_POINT_PASSAGE_CAPACITY_LOSS", "signal_fault": false, "whole_road_fundamental_diagram_changed": false,
+      "capacity_stages": [
+        {"start_s": "0", "end_s": "1200", "capacity_fraction": "1"},
+        {"start_s": "1200", "end_s": "2100", "capacity_fraction": "0"},
+        {"start_s": "2100", "end_s": "2400", "capacity_fraction": "1/4"},
+        {"start_s": "2400", "end_s": "5400", "capacity_fraction": "1"}
+      ]}
+  ],
+  "continuous_reference": {
+    "representation": "RATIONAL_PIECEWISE_AFFINE_CUMULATIVE_BOUNDARIES",
+    "shared_node_flux": "MIN_SENDING_PERMITTED_CAPACITY_RECEIVING",
+    "causal_block_upper_bound_seconds": "9",
+    "causal_block_is_integration_step": false,
+    "event_types": ["EXOGENOUS_SIGNAL_CAPACITY_SWITCH", "DELAYED_HISTORY_RATE_SWITCH", "POSITIVE_LAMBDA_OR_GAMMA_ZERO"],
+    "node_same_time_flux_shared_exactly": true,
+    "independent_readout_calls_constructor": false,
+    "full_wave_lineage_enumeration_required": false
+  },
+  "hand_predictions": {
+    "status": "FINITE_ANALYTIC_PREDICTIONS_NOT_SERVER_VALIDATION",
+    "fastest_backward_causal_lower_bound_s": {"J2": "1230", "J1": "1290"},
+    "conditional_first_strict_green_receiving_loss_s": {"J2": "2589/2", "J1": "3009/2"},
+    "conditional_first_strict_loss_interval_s": {"J2": ["2589/2", "1304"], "J1": ["3009/2", "1526"]},
+    "storage_contradiction_deadline_s": {"J2": "1304", "J1": "1526"},
+    "hand_predictions_are_observed_arrivals": false
+  },
+  "grids": [
+    {"grid_id": "CTM_25M_1S", "dx_m": "25", "dt_s": "1"},
+    {"grid_id": "CTM_12_5M_0_5S", "dx_m": "25/2", "dt_s": "1/2"},
+    {"grid_id": "CTM_6_25M_0_25S", "dx_m": "25/4", "dt_s": "1/4"}
+  ],
+  "numerics": {"free_flow_cfl": "5/9", "backward_wave_cfl": "1/6", "capacity_discretization": "EXACT_INTERVAL_MEAN", "physical_tolerance": "1/10000000000", "density_clipping": false},
+  "readout": {
+    "public_output_spacing_seconds": "1",
+    "density_snapshot_spacing_seconds": "10",
+    "step_density_retention": "FULL_STEP_CELL_STATES_ON_SERVER_ONLY",
+    "independent_internal_flux_check": "RECOMPUTE_ALL_INTERNAL_GODUNOV_AND_SHARED_NODE_FLUXES_FROM_RECORDED_STEP_DENSITIES",
+    "fixed_comparison_windows_s": [["1200", "1500"], ["1500", "1800"], ["2100", "2400"], ["2400", "3000"], ["4800", "5400"]],
+    "reference_receiving_loss": "POSITIVE_DURATION_GAMMA_DOWN_ZERO_AND_COUNTERFACTUAL_PERMITTED_SENDING_STRICTLY_GREATER_THAN_RECEIVING",
+    "counterfactual_permitted_sending": "MIN_ACTUAL_STATE_SENDING_AND_SIGNAL_PERMITTED_CAPACITY",
+    "red_phase_or_equal_receiving_is_loss": false,
+    "flow_opportunity_integral_counts_unique_vehicles": false,
+    "ctm_earliest_micro_gap": "DIAGNOSTIC_ONLY_ORIGINAL_1E_MINUS_10_RATE_CRITERION",
+    "finite_front_reconstruction": "ONLY_CERTIFIED_UNIQUE_FINITE_DENSITY_JUMP_WITH_ACTUAL_TWO_SIDE_STATES",
+    "original_single_link_density_threshold_reused": false,
+    "threshold_scan_permitted": false,
+    "cross_node_arrival_error_target": "ONE_FIXED_OUTPUT_INTERVAL_OR_RESPECTIVE_SPATIAL_CELL_PER_SOP_7_2",
+    "unresolved_front_is_success": false,
+    "full_horizon_density_error": "L1_OF_EXACT_CELL_MEAN_DENSITY_AT_FIXED_SNAPSHOT_TIMES",
+    "scientific_sample_unit": "FIXED_ANALYTIC_SCENARIO_NOT_NODE_GRID_OR_MACHINE"
+  },
+  "budget": {
+    "arm_count": 2,
+    "threads": 1,
+    "maximum_wall_seconds_per_arm_reference_and_all_three_ctm_grids_shared": 60,
+    "maximum_reference_segments_and_root_events_per_arm": 20000,
+    "maximum_independent_readout_wall_seconds_total": 60,
+    "maximum_peak_rss_mib": 512,
+    "planned_total_ctm_cell_updates": 6804000
+  },
+  "stopping": {
+    "preserve_partial_output": true,
+    "failure_stops_remaining_arms": true,
+    "automatic_retry": false,
+    "additional_grids_seeds_or_wave_lineage": false,
+    "input_changes_after_results": false,
+    "actual_server_execution_authorized_by_preparation_only": false,
+    "full_t1_or_gp2_completion": false,
+    "pinn_benefit_or_real_world_validation": false
+  }
+}
