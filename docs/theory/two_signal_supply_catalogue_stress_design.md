@@ -1,0 +1,19 @@
+# Supply trajectory catalogue misspecification
+
+The completed finite-candidate study found lower composite scores than the uniform prior, but narrow state intervals missed the numerical truth and extra density observations gave no consistent improvement. The next bounded development study therefore tests one new prescribed supply history without altering the eight-candidate predictive model. This is a test of capacity-trajectory catalogue misspecification, not a new sensor calibration or a population study of distribution shift.
+
+## New physical history and unchanged prediction model
+
+The new internal passage has full capacity before 1200 s, one-eighth capacity from 1200 to 2100 s, three-eighths capacity from 2100 to 2550 s and full capacity thereafter, through 5400 s. Geometry, initial empty traffic, source demand, both signal plans, loss position and onset remain identical to the existing corridor. This history is absent from the fixed eight-trajectory catalogue. Its loss fractions at the three future target times are 5/8, 5/8 and zero, within the catalogue's marginal prior ranges; the case is not chosen to force failure by placing all scalar targets beyond the prior range. It is a deliberately specified development counterexample, not a randomly sampled event.
+
+Generate one new fine CTM trajectory at 6.25 m/0.25 s and one new continuous reference for this history. The continuous reference is evaluation evidence only and is never added to the predictive atoms. Reuse the previously completed eight candidate records without solving or independently evaluating them again. The original measurement schedule, delays, fixed density footprints, initial report, issue times, Gaussian working scales, weights and central CDF intervals remain unchanged. The new severity or restoration history does not enter the initial report or any measured input.
+
+The primary targets are the new fine CTM road inventories and prescribed supply-loss fractions. A secondary score substitutes only the new continuous road inventories, retaining the same severity and recovery truths. Report their inventory discrepancy beside both scores so that catalogue misspecification is not conflated with CTM–continuous differences. This discrepancy is not used to estimate a variance, widen an interval or refit the likelihood. Before 2100 s, conditional recovery odds within either initial-capacity group must still be equal, irrespective of the new observed traffic.
+
+## Calculation and interpretation
+
+The same unconditioned prior and two available-observation posterior designs give three issue-time comparisons. Retain every component score, scalar interval and containment result, effective support, observation discrepancy and candidate weight. A lower score is not required. One capacity history, three times, two observation panels and two state representations do not create independent incident replications or support confidence intervals, minimum-effect decisions or uncertainty calibration.
+
+Only the new continuous and fine CTM physical relations require independent evaluation: signal permission, point capacity, finite storage, sending and receiving, conservative shared node flows and complete stepwise vehicle balances. An invalid new physical trajectory prevents an interpretable measurement result. No additional undisturbed baseline, candidate solution, grid or sensor-noise realization is required.
+
+The exact reference has a 15-s/20000-segment-and-root-event limit, the fine CTM has 30 s, and their construction plus measurement has a shared 60-s limit. Independent evaluation has 60 s; peak RSS is 512 MiB and one CPU thread. A new fixed source and current server environment must precede execution in a fresh directory. Failure and partial outputs remain preserved without extra cases or increased budgets. Current status is preparation only; no new traffic trajectory has been generated.

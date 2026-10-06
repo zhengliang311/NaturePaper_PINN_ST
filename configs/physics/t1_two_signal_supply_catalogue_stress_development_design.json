@@ -1,0 +1,52 @@
+{
+  "scope": "T1_FIXED_SUPPLY_CATALOGUE_MISSPECIFICATION_DEVELOPMENT_ONLY",
+  "execution_status": "NOT_RUN",
+  "frozen_measurement_design": "configs/physics/t1_two_signal_finite_measurement_development_design.json",
+  "frozen_candidate_origin": {
+    "source_commit": "ae2f8a8d3e1690078a2f6347b4d2a68a5c1abdd8",
+    "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_measurement_ae2f8a8_r1",
+    "candidate_ids": ["S0_R0", "S0_R1", "S0_R2", "S0_R3", "S1_R0", "S1_R1", "S1_R2", "S1_R3"],
+    "resolve_candidates_again": false,
+    "recheck_completed_candidate_physics": false
+  },
+  "new_truth": {
+    "case_id": "INTERMEDIATE_LOSS_INTERMEDIATE_RESTORATION",
+    "capacity_fraction_stages": [["0", "1200", "1"], ["1200", "2100", "1/8"], ["2100", "2550", "3/8"], ["2550", "5400", "1"]],
+    "observation_grid": {"cell_length_m": "25/4", "time_step_s": "1/4"},
+    "observation_source": "ONE_NEW_FINE_CTM_TRAJECTORY",
+    "state_truth_primary": "NEW_FINE_CTM_PHYSICAL_ROAD_INVENTORIES",
+    "state_truth_secondary": "ONE_NEW_CONTINUOUS_CUMULATIVE_REFERENCE_EVALUATION_ONLY",
+    "supply_truth": "PRESCRIBED_CAPACITY_FRACTIONS_EVALUATION_ONLY",
+    "add_true_supply_to_candidate_library": false,
+    "add_noise": false,
+    "new_ctm_solutions": 1,
+    "new_exact_truth_solutions": 1,
+    "new_undisturbed_baseline": false
+  },
+  "unchanged": ["road_geometry", "initial_empty_state", "demand", "signal_plans", "report_onset_and_location", "report_clock", "observation_schedule", "availability_delays", "density_zones", "uniform_eight_atom_prior", "working_likelihood_scales", "issue_times", "target_definitions", "future_target_times", "component_weights", "strict_marginal_interval_endpoints"],
+  "comparisons": ["UNCONDITIONED_PRIOR", "BOUNDARY_COUNTS", "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES"],
+  "readout": {
+    "primary": "ORIGINAL_THREE_COMPONENT_CRPS_WITH_NEW_FINE_CTM_STATE_TRUTH",
+    "secondary": "SAME_SCORE_WITH_NEW_CONTINUOUS_STATE_TRUTH",
+    "intervals": "ORIGINAL_CENTRAL_WEIGHTED_CDF_95_PERCENT",
+    "retain": ["all_component_scores", "all_scalar_truth_containment", "posterior_weights", "effective_support", "new_continuous_minus_ctm_state_discrepancy", "candidate_observation_discrepancies", "early_equal_prefix_conditional_recovery_weights"],
+    "claim_scope": "CAPACITY_TRAJECTORY_CATALOGUE_MISSPECIFICATION_NOT_POPULATION_OOD_OR_CALIBRATION"
+  },
+  "budget": {
+    "threads": 1,
+    "maximum_new_cases": 1,
+    "maximum_exact_truth_wall_seconds": 15,
+    "maximum_exact_truth_segments_and_root_events": 20000,
+    "maximum_fine_ctm_wall_seconds": 30,
+    "maximum_construction_wall_seconds_total": 60,
+    "maximum_independent_readout_wall_seconds_total": 60,
+    "maximum_peak_rss_mib": 512
+  },
+  "stopping": {
+    "automatic_retries_or_extra_cases": false,
+    "preserve_failure_and_unfavorable_scores": true,
+    "new_truth_must_pass_independent_physical_evaluation": true,
+    "change_old_library_variance_or_intervals_after_result": false,
+    "formal_gp3_rplus_rw2700_or_real_validation": false
+  }
+}
