@@ -24,6 +24,14 @@ With counts alone, the composite CRPS decreased from prior values of 0.0663695, 
 
 Score improvement also did not ensure that state uncertainty contained the numerical reference. The conditioned central 95% intervals contained none of the three road-inventory truths at either early time and two of three at 2,170 s. The discrepancies between the continuous candidate model and cell-transmission observations were retained, including small differences outside point-valued intervals. These results characterize information and model discrepancy within one finite synthetic supply catalogue; they do not estimate predictive calibration over independent road incidents.
 
+### Supply histories absent from the predictive catalogue
+
+We examined an additional supply history absent from the eight predictive trajectories, retaining the same demand, signal schedules, observation locations, prior and working likelihood scales. The internal passage operated at one-eighth capacity from 1,200 to 2,100 s, at three-eighths capacity until 2,550 s and at full capacity thereafter. Observations and primary state targets came from a new fine cell transmission trajectory; a continuous-time solution for this supply history provided a separate state comparison without contributing any predictive atoms (Extended Data Table 5).
+
+At 1,470 s, conditioning on counts increased the composite CRPS from 0.0907118 to 0.1281704; adding density observations increased it further to 0.1319998. Both observation designs excluded all three numerical road-inventory truths and the true supply-loss fraction of 0.875 from their central 95% intervals. Using the continuous state truth instead gave composite scores of 0.1281177 and 0.1319444, against a prior value of 0.0907118; two of the three continuous state targets were also excluded. The deterioration therefore persisted when numerical state discrepancy was removed from the evaluation target.
+
+At 2,170 s, counts still increased the composite score, whereas the density observations reduced it from 0.0978802 to 0.0903047. Nevertheless, the density-conditioned state score worsened from 0.0488490 to 0.0639242, and only one of the three state targets was contained under either state reference. The predicted capacity-loss interval at 2,450 s was 0–0.5, excluding the true value of 0.625. Thus, an improved combined score could coexist with missed current-state and future-restoration targets when the actual supply trajectory was absent from the predictive catalogue.
+
 ## References
 
 1. Jin, W.-L. *Continuous formulations and analytical properties of the link transmission model*. arXiv:1405.7080 (2014). https://arxiv.org/abs/1405.7080

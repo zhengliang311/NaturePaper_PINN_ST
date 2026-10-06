@@ -1,0 +1,3059 @@
+{
+  "source_commit": "c6edb785985fcdf8e48889bdb6e40381f075fd95",
+  "input_source_commit": "ae2f8a8d3e1690078a2f6347b4d2a68a5c1abdd8",
+  "case_id": "INTERMEDIATE_LOSS_INTERMEDIATE_RESTORATION",
+  "scope": "T1_FIXED_SUPPLY_CATALOGUE_MISSPECIFICATION_DEVELOPMENT_ONLY",
+  "environment": {
+    "hostname": "erzhu419-Super-Server",
+    "machine": "x86_64",
+    "kernel_release": "6.17.0-40-generic",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+    "numpy": "2.4.4",
+    "numpy_module_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "cpu_affinity": [
+      23
+    ],
+    "pid": 1708516,
+    "ppid": 1708485,
+    "analysis_allocation_id": "pinned-measurement-2ff516588c564aecb31c75c4eb247c94",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "error": null,
+  "all_requested_checks_passed": true,
+  "elapsed_seconds": 2.0005322699435055,
+  "peak_rss_mib": 208.21875,
+  "formal_gp3_rplus_rw2700_or_real_validation": false,
+  "measurements": [
+    {
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "observation_count": 15,
+      "posterior_weights": [
+        0.11695487875033715,
+        0.11695487875033715,
+        0.11695487875033715,
+        0.11695487875033715,
+        0.13304512124966283,
+        0.13304512124966283,
+        0.13304512124966283,
+        0.13304512124966283
+      ],
+      "effective_support": 7.966998029527553,
+      "conditional_recovery_weights": {
+        "0": {
+          "candidate_ids": [
+            "S0_R0",
+            "S0_R1",
+            "S0_R2",
+            "S0_R3"
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "1/4": {
+          "candidate_ids": [
+            "S1_R0",
+            "S1_R1",
+            "S1_R2",
+            "S1_R3"
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      "maximum_standardized_observation_discrepancy": 0.6600263839704894,
+      "maximum_raw_discrepancy_by_channel": {
+        "COUNT_J1": 1.9539925233402755e-14,
+        "COUNT_J2": 1.0658141036401503e-14,
+        "COUNT_SINK": 0.6600263839704894
+      },
+      "continuous_minus_ctm_normalized_state": [
+        -2.232360957199475e-08,
+        -0.003675637393764697,
+        0.0031777037137243336
+      ],
+      "continuous_minus_ctm_inventory_veh": [
+        -8.371353589498032e-07,
+        -0.13783640226617613,
+        0.11916388926466251
+      ],
+      "primary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.010306416486988003,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.16987181719540445,
+                "crps": 2.232360957199475e-08,
+                "central_95_interval": [
+                  0.16987179487179488,
+                  0.16987179487179488
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.16987179487179488
+              },
+              {
+                "target_index": 1,
+                "truth": 0.1318807655988929,
+                "crps": 0.003675637393764697,
+                "central_95_interval": [
+                  0.1282051282051282,
+                  0.1282051282051282
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.1282051282051282
+              },
+              {
+                "target_index": 2,
+                "truth": 0.23079665526063464,
+                "crps": 0.027243589743589737,
+                "central_95_interval": [
+                  0.1794871794871795,
+                  0.28846153846153844
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.23397435897435898
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0625,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.875
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.07331394438455155
+      },
+      "primary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.010275860476055413,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.16987181719540445,
+                "crps": 2.232360957199475e-08,
+                "central_95_interval": [
+                  0.16987179487179488,
+                  0.16987179487179488
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.16987179487179488
+              },
+              {
+                "target_index": 1,
+                "truth": 0.1318807655988929,
+                "crps": 0.003675637393764697,
+                "central_95_interval": [
+                  0.1282051282051282,
+                  0.1282051282051282
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.1282051282051282
+              },
+              {
+                "target_index": 2,
+                "truth": 0.23079665526063464,
+                "crps": 0.02715192171079197,
+                "central_95_interval": [
+                  0.1794871794871795,
+                  0.28846153846153844
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.23046751125014692
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0627588959036871,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0627588959036871,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8669548787503372
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.1469732036386255,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09716961091587652,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.5292387196875843
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.07333598667278934
+      },
+      "secondary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.009081196581196578,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.16987179487179488,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.16987179487179488,
+                  0.16987179487179488
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.16987179487179488
+              },
+              {
+                "target_index": 1,
+                "truth": 0.1282051282051282,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.1282051282051282,
+                  0.1282051282051282
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.1282051282051282
+              },
+              {
+                "target_index": 2,
+                "truth": 0.23397435897435898,
+                "crps": 0.027243589743589737,
+                "central_95_interval": [
+                  0.1794871794871795,
+                  0.28846153846153844
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.23397435897435898
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0625,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.875
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.07290553774928775
+      },
+      "secondary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.009118813934723765,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.16987179487179488,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.16987179487179488,
+                  0.16987179487179488
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.16987179487179488
+              },
+              {
+                "target_index": 1,
+                "truth": 0.1282051282051282,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.1282051282051282,
+                  0.1282051282051282
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.1282051282051282
+              },
+              {
+                "target_index": 2,
+                "truth": 0.23397435897435898,
+                "crps": 0.027356441804171298,
+                "central_95_interval": [
+                  0.1794871794871795,
+                  0.28846153846153844
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.23046751125014692
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0627588959036871,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0627588959036871,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8669548787503372
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.1469732036386255,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09716961091587652,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.5292387196875843
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.07295030449234546
+      }
+    },
+    {
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "observation_count": 24,
+      "posterior_weights": [
+        0.11695487875033715,
+        0.11695487875033715,
+        0.11695487875033715,
+        0.11695487875033715,
+        0.13304512124966283,
+        0.13304512124966283,
+        0.13304512124966283,
+        0.13304512124966283
+      ],
+      "effective_support": 7.966998029527553,
+      "conditional_recovery_weights": {
+        "0": {
+          "candidate_ids": [
+            "S0_R0",
+            "S0_R1",
+            "S0_R2",
+            "S0_R3"
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "1/4": {
+          "candidate_ids": [
+            "S1_R0",
+            "S1_R1",
+            "S1_R2",
+            "S1_R3"
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      "maximum_standardized_observation_discrepancy": 0.6600263839704894,
+      "maximum_raw_discrepancy_by_channel": {
+        "COUNT_J1": 1.9539925233402755e-14,
+        "COUNT_J2": 1.0658141036401503e-14,
+        "COUNT_SINK": 0.6600263839704894,
+        "DENSITY_B": 0.004027729387277345,
+        "DENSITY_C_UP": 0.003698322290033456
+      },
+      "continuous_minus_ctm_normalized_state": [
+        -2.232360957199475e-08,
+        -0.003675637393764697,
+        0.0031777037137243336
+      ],
+      "continuous_minus_ctm_inventory_veh": [
+        -8.371353589498032e-07,
+        -0.13783640226617613,
+        0.11916388926466251
+      ],
+      "primary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.010306416486988003,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.16987181719540445,
+                "crps": 2.232360957199475e-08,
+                "central_95_interval": [
+                  0.16987179487179488,
+                  0.16987179487179488
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.16987179487179488
+              },
+              {
+                "target_index": 1,
+                "truth": 0.1318807655988929,
+                "crps": 0.003675637393764697,
+                "central_95_interval": [
+                  0.1282051282051282,
+                  0.1282051282051282
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.1282051282051282
+              },
+              {
+                "target_index": 2,
+                "truth": 0.23079665526063464,
+                "crps": 0.027243589743589737,
+                "central_95_interval": [
+                  0.1794871794871795,
+                  0.28846153846153844
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.23397435897435898
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0625,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.875
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.07331394438455155
+      },
+      "primary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.010275860476055413,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.16987181719540445,
+                "crps": 2.232360957199475e-08,
+                "central_95_interval": [
+                  0.16987179487179488,
+                  0.16987179487179488
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.16987179487179488
+              },
+              {
+                "target_index": 1,
+                "truth": 0.1318807655988929,
+                "crps": 0.003675637393764697,
+                "central_95_interval": [
+                  0.1282051282051282,
+                  0.1282051282051282
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.1282051282051282
+              },
+              {
+                "target_index": 2,
+                "truth": 0.23079665526063464,
+                "crps": 0.02715192171079197,
+                "central_95_interval": [
+                  0.1794871794871795,
+                  0.28846153846153844
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.23046751125014692
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0627588959036871,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0627588959036871,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8669548787503372
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.1469732036386255,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09716961091587652,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.5292387196875843
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.07333598667278934
+      },
+      "secondary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.009081196581196578,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.16987179487179488,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.16987179487179488,
+                  0.16987179487179488
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.16987179487179488
+              },
+              {
+                "target_index": 1,
+                "truth": 0.1282051282051282,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.1282051282051282,
+                  0.1282051282051282
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.1282051282051282
+              },
+              {
+                "target_index": 2,
+                "truth": 0.23397435897435898,
+                "crps": 0.027243589743589737,
+                "central_95_interval": [
+                  0.1794871794871795,
+                  0.28846153846153844
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.23397435897435898
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0625,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.875
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.07290553774928775
+      },
+      "secondary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.009118813934723765,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.16987179487179488,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.16987179487179488,
+                  0.16987179487179488
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.16987179487179488
+              },
+              {
+                "target_index": 1,
+                "truth": 0.1282051282051282,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.1282051282051282,
+                  0.1282051282051282
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.1282051282051282
+              },
+              {
+                "target_index": 2,
+                "truth": 0.23397435897435898,
+                "crps": 0.027356441804171298,
+                "central_95_interval": [
+                  0.1794871794871795,
+                  0.28846153846153844
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.23046751125014692
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0627588959036871,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0627588959036871,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8669548787503372
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.1469732036386255,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09716961091587652,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.5292387196875843
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.07295030449234546
+      }
+    },
+    {
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "observation_count": 23,
+      "posterior_weights": [
+        0.005879894021679911,
+        0.005879894021679911,
+        0.005879894021679911,
+        0.005879894021679911,
+        0.24412010597832007,
+        0.24412010597832007,
+        0.24412010597832007,
+        0.24412010597832007
+      ],
+      "effective_support": 4.192576840695065,
+      "conditional_recovery_weights": {
+        "0": {
+          "candidate_ids": [
+            "S0_R0",
+            "S0_R1",
+            "S0_R2",
+            "S0_R3"
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "1/4": {
+          "candidate_ids": [
+            "S1_R0",
+            "S1_R1",
+            "S1_R2",
+            "S1_R3"
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      "maximum_standardized_observation_discrepancy": 2.689344473455785,
+      "maximum_raw_discrepancy_by_channel": {
+        "COUNT_J1": 1.9539925233402755e-14,
+        "COUNT_J2": 2.689344473455785,
+        "COUNT_SINK": 0.9014423076923208
+      },
+      "continuous_minus_ctm_normalized_state": [
+        -2.232360958587254e-08,
+        -0.0006890905100774836,
+        0.000191156830053274
+      ],
+      "continuous_minus_ctm_inventory_veh": [
+        -8.371353594702202e-07,
+        -0.025840894127905634,
+        0.007168381126997775
+      ],
+      "primary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625000074412032,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.10576925309284035,
+                "crps": 2.232360958587254e-08,
+                "central_95_interval": [
+                  0.10576923076923077,
+                  0.10576923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.10576923076923077
+              },
+              {
+                "target_index": 1,
+                "truth": 0.6016506289716159,
+                "crps": 0.17067307692307693,
+                "central_95_interval": [
+                  0.25961538461538464,
+                  0.9423076923076923
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6009615384615384
+              },
+              {
+                "target_index": 2,
+                "truth": 0.4661549970161006,
+                "crps": 0.016826923076923073,
+                "central_95_interval": [
+                  0.4326923076923077,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.46634615384615385
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0625,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.875
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09071180803595662
+      },
+      "primary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.11941657646830707,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.10576925309284035,
+                "crps": 2.2323609585872536e-08,
+                "central_95_interval": [
+                  0.10576923076923077,
+                  0.10576923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.10576923076923075
+              },
+              {
+                "target_index": 1,
+                "truth": 0.6016506289716159,
+                "crps": 0.326323841665685,
+                "central_95_interval": [
+                  0.25961538461538464,
+                  0.25961538461538464
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.27567201828997207
+              },
+              {
+                "target_index": 2,
+                "truth": 0.4661549970161006,
+                "crps": 0.03192586541562665,
+                "central_95_interval": [
+                  0.4326923076923077,
+                  0.4326923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.43427535608275997
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.11925839859314483,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.11925839859314483,
+                "central_95_interval": [
+                  0.75,
+                  0.75
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.7558798940216799
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.1458362144294755,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09375864328842654,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.50146997350542
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.20312499999999997,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.12817039649697579
+      },
+      "secondary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.10576923076923077,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.10576923076923077,
+                  0.10576923076923077
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.10576923076923077
+              },
+              {
+                "target_index": 1,
+                "truth": 0.6009615384615384,
+                "crps": 0.17067307692307693,
+                "central_95_interval": [
+                  0.25961538461538464,
+                  0.9423076923076923
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6009615384615384
+              },
+              {
+                "target_index": 2,
+                "truth": 0.46634615384615385,
+                "crps": 0.016826923076923073,
+                "central_95_interval": [
+                  0.4326923076923077,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.46634615384615385
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0625,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.875
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09071180555555554
+      },
+      "secondary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.1192583985931448,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.10576923076923077,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.10576923076923077,
+                  0.10576923076923077
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.10576923076923075
+              },
+              {
+                "target_index": 1,
+                "truth": 0.6009615384615384,
+                "crps": 0.32566716538897234,
+                "central_95_interval": [
+                  0.25961538461538464,
+                  0.25961538461538464
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.27567201828997207
+              },
+              {
+                "target_index": 2,
+                "truth": 0.46634615384615385,
+                "crps": 0.03210803039046206,
+                "central_95_interval": [
+                  0.4326923076923077,
+                  0.4326923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.43427535608275997
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.11925839859314483,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.11925839859314483,
+                "central_95_interval": [
+                  0.75,
+                  0.75
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.7558798940216799
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.1458362144294755,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09375864328842654,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.50146997350542
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.20312499999999997,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.12811767053858839
+      }
+    },
+    {
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "observation_count": 37,
+      "posterior_weights": [
+        1.3351748430283657e-34,
+        1.3351748430283657e-34,
+        1.3351748430283657e-34,
+        1.3351748430283657e-34,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "effective_support": 4.0,
+      "conditional_recovery_weights": {
+        "0": {
+          "candidate_ids": [
+            "S0_R0",
+            "S0_R1",
+            "S0_R2",
+            "S0_R3"
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "1/4": {
+          "candidate_ids": [
+            "S1_R0",
+            "S1_R1",
+            "S1_R2",
+            "S1_R3"
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      "maximum_standardized_observation_discrepancy": 13.190634008181956,
+      "maximum_raw_discrepancy_by_channel": {
+        "COUNT_J1": 1.9539925233402755e-14,
+        "COUNT_J2": 2.689344473455785,
+        "COUNT_SINK": 0.9014423076923208,
+        "DENSITY_B": 0.13190634008181956,
+        "DENSITY_C_UP": 0.054807691768774716
+      },
+      "continuous_minus_ctm_normalized_state": [
+        -2.232360958587254e-08,
+        -0.0006890905100774836,
+        0.000191156830053274
+      ],
+      "continuous_minus_ctm_inventory_veh": [
+        -8.371353594702202e-07,
+        -0.025840894127905634,
+        0.007168381126997775
+      ],
+      "primary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625000074412032,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.10576925309284035,
+                "crps": 2.232360958587254e-08,
+                "central_95_interval": [
+                  0.10576923076923077,
+                  0.10576923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.10576923076923077
+              },
+              {
+                "target_index": 1,
+                "truth": 0.6016506289716159,
+                "crps": 0.17067307692307693,
+                "central_95_interval": [
+                  0.25961538461538464,
+                  0.9423076923076923
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6009615384615384
+              },
+              {
+                "target_index": 2,
+                "truth": 0.4661549970161006,
+                "crps": 0.016826923076923073,
+                "central_95_interval": [
+                  0.4326923076923077,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.46634615384615385
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0625,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.875
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09071180803595662
+      },
+      "primary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.12516598533454457,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.10576925309284035,
+                "crps": 2.232360958587254e-08,
+                "central_95_interval": [
+                  0.10576923076923077,
+                  0.10576923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.10576923076923077
+              },
+              {
+                "target_index": 1,
+                "truth": 0.6016506289716159,
+                "crps": 0.3420352443562313,
+                "central_95_interval": [
+                  0.25961538461538464,
+                  0.25961538461538464
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.25961538461538464
+              },
+              {
+                "target_index": 2,
+                "truth": 0.4661549970161006,
+                "crps": 0.03346268932379287,
+                "central_95_interval": [
+                  0.4326923076923077,
+                  0.4326923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.4326923076923077
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.125,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.125,
+                "central_95_interval": [
+                  0.75,
+                  0.75
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.75
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14583333333333334,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09375,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.5
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.13199977288929263
+      },
+      "secondary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.10576923076923077,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.10576923076923077,
+                  0.10576923076923077
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.10576923076923077
+              },
+              {
+                "target_index": 1,
+                "truth": 0.6009615384615384,
+                "crps": 0.17067307692307693,
+                "central_95_interval": [
+                  0.25961538461538464,
+                  0.9423076923076923
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6009615384615384
+              },
+              {
+                "target_index": 2,
+                "truth": 0.46634615384615385,
+                "crps": 0.016826923076923073,
+                "central_95_interval": [
+                  0.4326923076923077,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.46634615384615385
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.0625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.0625,
+                "central_95_interval": [
+                  0.75,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.875
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09071180555555554
+      },
+      "secondary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.12499999999999999,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.10576923076923077,
+                "crps": 0.0,
+                "central_95_interval": [
+                  0.10576923076923077,
+                  0.10576923076923077
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.10576923076923077
+              },
+              {
+                "target_index": 1,
+                "truth": 0.6009615384615384,
+                "crps": 0.3413461538461538,
+                "central_95_interval": [
+                  0.25961538461538464,
+                  0.25961538461538464
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.25961538461538464
+              },
+              {
+                "target_index": 2,
+                "truth": 0.46634615384615385,
+                "crps": 0.033653846153846145,
+                "central_95_interval": [
+                  0.4326923076923077,
+                  0.4326923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.4326923076923077
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.125,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.875,
+                "crps": 0.125,
+                "central_95_interval": [
+                  0.75,
+                  0.75
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.75
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14583333333333334,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09375,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.5
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.13194444444444445
+      }
+    },
+    {
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS",
+      "observation_count": 51,
+      "posterior_weights": [
+        1.2293161074700285e-08,
+        4.76470323102231e-10,
+        7.157814238145321e-13,
+        1.2293161074699849e-08,
+        0.33332685555056624,
+        0.33332685555056624,
+        1.940828480256623e-05,
+        0.33332685555055674
+      ],
+      "effective_support": 3.000116600098448,
+      "conditional_recovery_weights": {
+        "0": {
+          "candidate_ids": [
+            "S0_R0",
+            "S0_R1",
+            "S0_R2",
+            "S0_R3"
+          ],
+          "weights": [
+            0.4904804606822977,
+            0.01901051992701749,
+            2.855870840437533e-05,
+            0.49048046068228035
+          ]
+        },
+        "1/4": {
+          "candidate_ids": [
+            "S1_R0",
+            "S1_R1",
+            "S1_R2",
+            "S1_R3"
+          ],
+          "weights": [
+            0.3333268639049068,
+            0.3333268639049068,
+            1.940828528900595e-05,
+            0.33332686390489735
+          ]
+        }
+      },
+      "maximum_standardized_observation_discrepancy": 5.04807635161877,
+      "maximum_raw_discrepancy_by_channel": {
+        "COUNT_J1": 5.04807635161877,
+        "COUNT_J2": 3.049410900249029,
+        "COUNT_SINK": 4.507211538461556
+      },
+      "continuous_minus_ctm_normalized_state": [
+        0.0016113731706325352,
+        -0.006660803778219093,
+        -0.00019701969729790658
+      ],
+      "continuous_minus_ctm_inventory_veh": [
+        0.06042649389872007,
+        -0.249780141683216,
+        -0.007388238648671497
+      ],
+      "primary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.04884900394733022,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.9022347806755213,
+                "crps": 0.059294871794871806,
+                "central_95_interval": [
+                  0.7628205128205128,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8814102564102564
+              },
+              {
+                "target_index": 1,
+                "truth": 0.865635162752578,
+                "crps": 0.03481824581634964,
+                "central_95_interval": [
+                  0.6730769230769231,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8421474358974359
+              },
+              {
+                "target_index": 2,
+                "truth": 0.27423548123575947,
+                "crps": 0.05243389423076923,
+                "central_95_interval": [
+                  0.0,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.24318910256410256
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.09765625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09788022353799897
+      },
+      "primary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.08137388875545942,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.9022347806755213,
+                "crps": 0.13941426086658737,
+                "central_95_interval": [
+                  0.7628205128205128,
+                  0.7628205128205128
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.7628205187650628
+              },
+              {
+                "target_index": 1,
+                "truth": 0.865635162752578,
+                "crps": 0.06292899399278441,
+                "central_95_interval": [
+                  0.7628205128205128,
+                  0.8076923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.7927327239159876
+              },
+              {
+                "target_index": 2,
+                "truth": 0.27423548123575947,
+                "crps": 0.04177841140700649,
+                "central_95_interval": [
+                  0.1987179487179487,
+                  0.34935897435897434
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.29913949272633933
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.06944336610833897,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.06944336610833897,
+                "central_95_interval": [
+                  0.5,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6666537269440495
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.1481461707520013,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.06944336610833897,
+                "central_95_interval": [
+                  0.5,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6666537269440495
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.1250048541350757,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.41665857594213634
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.2499902920125892,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.41665857594213634
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09965447520526656
+      },
+      "secondary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.04829393696581197,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.9038461538461539,
+                "crps": 0.059294871794871806,
+                "central_95_interval": [
+                  0.7628205128205128,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8814102564102564
+              },
+              {
+                "target_index": 1,
+                "truth": 0.8589743589743589,
+                "crps": 0.033153044871794865,
+                "central_95_interval": [
+                  0.6730769230769231,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8421474358974359
+              },
+              {
+                "target_index": 2,
+                "truth": 0.27403846153846156,
+                "crps": 0.05243389423076923,
+                "central_95_interval": [
+                  0.0,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.24318910256410256
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.09765625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.0976952012108262
+      },
+      "secondary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.07971263468145208,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.9038461538461539,
+                "crps": 0.1410256339564466,
+                "central_95_interval": [
+                  0.7628205128205128,
+                  0.7628205128205128
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.7628205187650628
+              },
+              {
+                "target_index": 1,
+                "truth": 0.8589743589743589,
+                "crps": 0.056268190548441996,
+                "central_95_interval": [
+                  0.7628205128205128,
+                  0.8076923076923077
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.7927327239159876
+              },
+              {
+                "target_index": 2,
+                "truth": 0.27403846153846156,
+                "crps": 0.04184407953946767,
+                "central_95_interval": [
+                  0.1987179487179487,
+                  0.34935897435897434
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.29913949272633933
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.06944336610833897,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.06944336610833897,
+                "central_95_interval": [
+                  0.5,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6666537269440495
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.1481461707520013,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.06944336610833897,
+                "central_95_interval": [
+                  0.5,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6666537269440495
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.1250048541350757,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.41665857594213634
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.2499902920125892,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.41665857594213634
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09910072384726411
+      }
+    },
+    {
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "observation_count": 84,
+      "posterior_weights": [
+        0.49048046068229617,
+        0.019010519927017293,
+        2.8558708404374834e-05,
+        0.49048046068228224,
+        3.045584277074318e-69,
+        3.045584277074318e-69,
+        1.7733214727641463e-73,
+        3.0455842770741444e-69
+      ],
+      "effective_support": 2.0768278202988575,
+      "conditional_recovery_weights": {
+        "0": {
+          "candidate_ids": [
+            "S0_R0",
+            "S0_R1",
+            "S0_R2",
+            "S0_R3"
+          ],
+          "weights": [
+            0.49048046068229617,
+            0.019010519927017293,
+            2.8558708404374834e-05,
+            0.49048046068228224
+          ]
+        },
+        "1/4": {
+          "candidate_ids": [
+            "S1_R0",
+            "S1_R1",
+            "S1_R2",
+            "S1_R3"
+          ],
+          "weights": [
+            0.33332686390490995,
+            0.33332686390490995,
+            1.9408285289006477e-05,
+            0.333326863904891
+          ]
+        }
+      },
+      "maximum_standardized_observation_discrepancy": 13.534214605486905,
+      "maximum_raw_discrepancy_by_channel": {
+        "COUNT_J1": 5.04807635161877,
+        "COUNT_J2": 3.049410900249029,
+        "COUNT_SINK": 4.507211538461556,
+        "DENSITY_B": 0.13534214605486905,
+        "DENSITY_C_UP": 0.054807691768774716
+      },
+      "continuous_minus_ctm_normalized_state": [
+        0.0016113731706325352,
+        -0.006660803778219093,
+        -0.00019701969729790658
+      ],
+      "continuous_minus_ctm_inventory_veh": [
+        0.06042649389872007,
+        -0.249780141683216,
+        -0.007388238648671497
+      ],
+      "primary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.04884900394733022,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.9022347806755213,
+                "crps": 0.059294871794871806,
+                "central_95_interval": [
+                  0.7628205128205128,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8814102564102564
+              },
+              {
+                "target_index": 1,
+                "truth": 0.865635162752578,
+                "crps": 0.03481824581634964,
+                "central_95_interval": [
+                  0.6730769230769231,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8421474358974359
+              },
+              {
+                "target_index": 2,
+                "truth": 0.27423548123575947,
+                "crps": 0.05243389423076923,
+                "central_95_interval": [
+                  0.0,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.24318910256410256
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.09765625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09788022353799897
+      },
+      "primary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.06392417696897017,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.9022347806755213,
+                "crps": 0.09776521932447868,
+                "central_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 1.0
+              },
+              {
+                "target_index": 1,
+                "truth": 0.865635162752578,
+                "crps": 0.05628278363388456,
+                "central_95_interval": [
+                  0.9102564102564102,
+                  0.9551282051282052
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.9339686582169018
+              },
+              {
+                "target_index": 2,
+                "truth": 0.27423548123575947,
+                "crps": 0.037724527948547276,
+                "central_95_interval": [
+                  0.1987179487179487,
+                  0.34935897435897434
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.2783262816836105
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.06261287005300538,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.06261287005300538,
+                "central_95_interval": [
+                  0.5,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6321110957798806
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14437700623937497,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.06261287005300538,
+                "central_95_interval": [
+                  0.5,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6321110957798806
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.24063726903703292,
+                "central_95_interval": [
+                  0.0,
+                  0.5
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.25949812028640407
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.12988087962808664,
+                "central_95_interval": [
+                  0.0,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.25949812028640407
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09030468442045018
+      },
+      "secondary_prior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.04829393696581197,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.9038461538461539,
+                "crps": 0.059294871794871806,
+                "central_95_interval": [
+                  0.7628205128205128,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8814102564102564
+              },
+              {
+                "target_index": 1,
+                "truth": 0.8589743589743589,
+                "crps": 0.033153044871794865,
+                "central_95_interval": [
+                  0.6730769230769231,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.8421474358974359
+              },
+              {
+                "target_index": 2,
+                "truth": 0.27403846153846156,
+                "crps": 0.05243389423076923,
+                "central_95_interval": [
+                  0.0,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.24318910256410256
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.09765625,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14713541666666666,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.09765625,
+                "central_95_interval": [
+                  0.0,
+                  1.0
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.53125
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.203125,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.140625,
+                "central_95_interval": [
+                  0.0,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.3125
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.0976952012108262
+      },
+      "secondary_posterior_score": {
+        "status": "EVALUABLE",
+        "component_scores": {
+          "state": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.06560844029561494,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.9038461538461539,
+                "crps": 0.09615384615384615,
+                "central_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 1.0
+              },
+              {
+                "target_index": 1,
+                "truth": 0.8589743589743589,
+                "crps": 0.06294320696419797,
+                "central_95_interval": [
+                  0.9102564102564102,
+                  0.9551282051282052
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.9339686582169018
+              },
+              {
+                "target_index": 2,
+                "truth": 0.27403846153846156,
+                "crps": 0.03772826776880069,
+                "central_95_interval": [
+                  0.1987179487179487,
+                  0.34935897435897434
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.2783262816836105
+              }
+            ]
+          },
+          "severity": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.06261287005300538,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.06261287005300538,
+                "central_95_interval": [
+                  0.5,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6321110957798806
+              }
+            ]
+          },
+          "recovery": {
+            "status": "EVALUABLE",
+            "mean_crps": 0.14437700623937497,
+            "targets": [
+              {
+                "target_index": 0,
+                "truth": 0.625,
+                "crps": 0.06261287005300538,
+                "central_95_interval": [
+                  0.5,
+                  0.75
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.6321110957798806
+              },
+              {
+                "target_index": 1,
+                "truth": 0.625,
+                "crps": 0.24063726903703292,
+                "central_95_interval": [
+                  0.0,
+                  0.5
+                ],
+                "truth_in_interval": false,
+                "predictive_mean": 0.25949812028640407
+              },
+              {
+                "target_index": 2,
+                "truth": 0.0,
+                "crps": 0.12988087962808664,
+                "central_95_interval": [
+                  0.0,
+                  0.5
+                ],
+                "truth_in_interval": true,
+                "predictive_mean": 0.25949812028640407
+              }
+            ]
+          }
+        },
+        "semantic_component_weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "three_component_crps": 0.09086610552933176
+      }
+    }
+  ],
+  "early_equal_prefix_readout": [
+    {
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "initial_capacity_fraction": "0",
+      "equal_available_prediction_prefix": true,
+      "conditional_recovery_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "initial_capacity_fraction": "1/4",
+      "equal_available_prediction_prefix": true,
+      "conditional_recovery_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "initial_capacity_fraction": "0",
+      "equal_available_prediction_prefix": true,
+      "conditional_recovery_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "initial_capacity_fraction": "1/4",
+      "equal_available_prediction_prefix": true,
+      "conditional_recovery_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "initial_capacity_fraction": "0",
+      "equal_available_prediction_prefix": true,
+      "conditional_recovery_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "initial_capacity_fraction": "1/4",
+      "equal_available_prediction_prefix": true,
+      "conditional_recovery_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "initial_capacity_fraction": "0",
+      "equal_available_prediction_prefix": true,
+      "conditional_recovery_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "initial_capacity_fraction": "1/4",
+      "equal_available_prediction_prefix": true,
+      "conditional_recovery_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  ],
+  "new_continuous_truth_physical_checks_passed": true,
+  "new_fine_ctm_physical_checks_passed": true,
+  "old_candidate_physics_repeated": false,
+  "population_ood_or_calibration_validated": false
+}
