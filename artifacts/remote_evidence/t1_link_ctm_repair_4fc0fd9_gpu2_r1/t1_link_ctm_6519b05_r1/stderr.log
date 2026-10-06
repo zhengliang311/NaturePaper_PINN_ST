@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_link_ctm_6519b05_stage/source/scripts/run_t1_signalized_link_ctm_comparison.py", line 239, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_link_ctm_6519b05_stage/source/scripts/run_t1_signalized_link_ctm_comparison.py", line 234, in main
+    return run(args.config, args.output_dir, args.source_commit, args.server_execution_ack,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_link_ctm_6519b05_stage/source/scripts/run_t1_signalized_link_ctm_comparison.py", line 165, in run
+    write(simulation_summary, summary)
+  File "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_link_ctm_6519b05_stage/source/scripts/run_t1_signalized_link_ctm_comparison.py", line 75, in write
+    json.dump(value, stream, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

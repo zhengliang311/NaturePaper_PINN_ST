@@ -1,0 +1,426 @@
+{
+  "scope": "INDEPENDENT_SINGLE_LINK_CTM_DENSITY_AND_FINITE_SHOCK_COMPARISON",
+  "all_six_cells_analyzed": true,
+  "all_physical_checks_passed": true,
+  "first_red_front_grid_trend_passed": true,
+  "scientific_status": "FIRST_RED_GRID_TREND_SUPPORTED",
+  "arms": {
+    "NO_EVENT": {
+      "grids": [
+        {
+          "grid_id": "CTM_25M_1S",
+          "dx_m": 25.0,
+          "dt_s": 1.0,
+          "physical_checks": {
+            "vehicle_balance": true,
+            "attempted_demand_balance": true,
+            "actual_flux_increments": true,
+            "snapshot_inventory": true,
+            "snapshot_density_invariant_domain": true,
+            "phase_permission": true,
+            "entry_demand_bound": true,
+            "exit_service_and_capacity": true,
+            "interval_mean_service": true,
+            "cumulative_service_increments": true,
+            "unused_service_balance": true
+          },
+          "maximum_vehicle_balance_error_veh": 1.1368683772161603e-13,
+          "maximum_demand_balance_error_veh": 0.0,
+          "maximum_density_inventory_error_veh": 0.0,
+          "maximum_step_flux_increment_error_veh": 1.0580425424677742e-13,
+          "maximum_service_mean_error_veh_per_s": 0.0,
+          "front_times_s": [
+            50.0,
+            54.0,
+            58.0
+          ],
+          "front_positions_m": [
+            479.4729836359575,
+            475.8355063958478,
+            472.2750671735014
+          ],
+          "exact_front_positions_m": [
+            481.57894736842104,
+            476.3157894736842,
+            471.05263157894734
+          ],
+          "maximum_front_position_error_m": 2.105963732463522,
+          "front_speed_m_per_s": -0.8997395578070169,
+          "front_speed_error_m_per_s": 0.41604991587719375,
+          "maximum_first_red_full_profile_l1_error_veh": 1.3309992224947105,
+          "maximum_common_time_projected_density_l1_error_veh": 1.5430822914337279,
+          "maximum_common_time_entered_error_veh": 1.1368683772161603e-13,
+          "maximum_common_time_exited_error_veh": 0.1079338146956843,
+          "first_receiving_restriction_diagnostic_s": null,
+          "pre_free_flow_arrival_discharge_veh": 0.0028992529927097613,
+          "final_unadmitted_veh": 0.0,
+          "final_inventory_veh": 12.623823143639035,
+          "final_offered_service_veh": 1125.0
+        },
+        {
+          "grid_id": "CTM_12_5M_0_5S",
+          "dx_m": 12.5,
+          "dt_s": 0.5,
+          "physical_checks": {
+            "vehicle_balance": true,
+            "attempted_demand_balance": true,
+            "actual_flux_increments": true,
+            "snapshot_inventory": true,
+            "snapshot_density_invariant_domain": true,
+            "phase_permission": true,
+            "entry_demand_bound": true,
+            "exit_service_and_capacity": true,
+            "interval_mean_service": true,
+            "cumulative_service_increments": true,
+            "unused_service_balance": true
+          },
+          "maximum_vehicle_balance_error_veh": 3.410605131648481e-13,
+          "maximum_demand_balance_error_veh": 0.0,
+          "maximum_density_inventory_error_veh": 0.0,
+          "maximum_step_flux_increment_error_veh": 1.0179357357031904e-13,
+          "maximum_service_mean_error_veh_per_s": 0.0,
+          "front_times_s": [
+            50.0,
+            54.0,
+            58.0
+          ],
+          "front_positions_m": [
+            481.4099209712713,
+            475.788307978658,
+            471.75002339750336
+          ],
+          "exact_front_positions_m": [
+            481.57894736842104,
+            476.3157894736842,
+            471.05263157894734
+          ],
+          "maximum_front_position_error_m": 0.6973918185560137,
+          "front_speed_m_per_s": -1.2074871967209901,
+          "front_speed_error_m_per_s": 0.10830227696322048,
+          "maximum_first_red_full_profile_l1_error_veh": 0.8903231327121799,
+          "maximum_common_time_projected_density_l1_error_veh": 1.3978751796527638,
+          "maximum_common_time_entered_error_veh": 1.1368683772161603e-13,
+          "maximum_common_time_exited_error_veh": 0.06494834049931342,
+          "first_receiving_restriction_diagnostic_s": null,
+          "pre_free_flow_arrival_discharge_veh": 9.279293165945603e-05,
+          "final_unadmitted_veh": 0.0,
+          "final_inventory_veh": 12.620343853786531,
+          "final_offered_service_veh": 1125.0
+        },
+        {
+          "grid_id": "CTM_6_25M_0_25S",
+          "dx_m": 6.25,
+          "dt_s": 0.25,
+          "physical_checks": {
+            "vehicle_balance": true,
+            "attempted_demand_balance": true,
+            "actual_flux_increments": true,
+            "snapshot_inventory": true,
+            "snapshot_density_invariant_domain": true,
+            "phase_permission": true,
+            "entry_demand_bound": true,
+            "exit_service_and_capacity": true,
+            "interval_mean_service": true,
+            "cumulative_service_increments": true,
+            "unused_service_balance": true
+          },
+          "maximum_vehicle_balance_error_veh": 1.1368683772161603e-13,
+          "maximum_demand_balance_error_veh": 0.0,
+          "maximum_density_inventory_error_veh": 0.0,
+          "maximum_step_flux_increment_error_veh": 1.1156353618702042e-13,
+          "maximum_service_mean_error_veh_per_s": 0.0,
+          "front_times_s": [
+            50.0,
+            54.0,
+            58.0
+          ],
+          "front_positions_m": [
+            481.43926414960123,
+            475.81848063600904,
+            470.4695865476864
+          ],
+          "exact_front_positions_m": [
+            481.57894736842104,
+            476.3157894736842,
+            471.05263157894734
+          ],
+          "maximum_front_position_error_m": 0.5830450312609514,
+          "front_speed_m_per_s": -1.3712097002393548,
+          "front_speed_error_m_per_s": 0.055420226555144225,
+          "maximum_first_red_full_profile_l1_error_veh": 0.4070328920966492,
+          "maximum_common_time_projected_density_l1_error_veh": 1.121236295865316,
+          "maximum_common_time_entered_error_veh": 1.1368683772161603e-13,
+          "maximum_common_time_exited_error_veh": 0.04034010305906577,
+          "first_receiving_restriction_diagnostic_s": null,
+          "pre_free_flow_arrival_discharge_veh": 2.1166726242997484e-07,
+          "final_unadmitted_veh": 0.0,
+          "final_inventory_veh": 12.620193144827669,
+          "final_offered_service_veh": 1125.0
+        }
+      ],
+      "first_red_trends": {
+        "maximum_front_position_error_m": {
+          "errors": [
+            2.105963732463522,
+            0.6973918185560137,
+            0.5830450312609514
+          ],
+          "strictly_decreasing": true,
+          "observed_orders": [
+            1.5944392470562354,
+            0.2583621255228122
+          ]
+        },
+        "front_speed_error_m_per_s": {
+          "errors": [
+            0.41604991587719375,
+            0.10830227696322048,
+            0.055420226555144225
+          ],
+          "strictly_decreasing": true,
+          "observed_orders": [
+            1.941693052387695,
+            0.9665790610907878
+          ]
+        },
+        "maximum_first_red_full_profile_l1_error_veh": {
+          "errors": [
+            1.3309992224947105,
+            0.8903231327121799,
+            0.4070328920966492
+          ],
+          "strictly_decreasing": true,
+          "observed_orders": [
+            0.5801087824142955,
+            1.1291836584020327
+          ]
+        }
+      },
+      "final_offered_service_identical_within_physical_tolerance": true
+    },
+    "EVENT_RECOVERY": {
+      "grids": [
+        {
+          "grid_id": "CTM_25M_1S",
+          "dx_m": 25.0,
+          "dt_s": 1.0,
+          "physical_checks": {
+            "vehicle_balance": true,
+            "attempted_demand_balance": true,
+            "actual_flux_increments": true,
+            "snapshot_inventory": true,
+            "snapshot_density_invariant_domain": true,
+            "phase_permission": true,
+            "entry_demand_bound": true,
+            "exit_service_and_capacity": true,
+            "interval_mean_service": true,
+            "cumulative_service_increments": true,
+            "unused_service_balance": true
+          },
+          "maximum_vehicle_balance_error_veh": 2.2737367544323206e-13,
+          "maximum_demand_balance_error_veh": 1.1368683772161603e-13,
+          "maximum_density_inventory_error_veh": 0.0,
+          "maximum_step_flux_increment_error_veh": 1.0985656828665924e-13,
+          "maximum_service_mean_error_veh_per_s": 5.551115123125783e-17,
+          "front_times_s": [
+            50.0,
+            54.0,
+            58.0
+          ],
+          "front_positions_m": [
+            479.4729836359575,
+            475.8355063958478,
+            472.2750671735014
+          ],
+          "exact_front_positions_m": [
+            481.57894736842104,
+            476.3157894736842,
+            471.05263157894734
+          ],
+          "maximum_front_position_error_m": 2.105963732463522,
+          "front_speed_m_per_s": -0.8997395578070169,
+          "front_speed_error_m_per_s": 0.41604991587719375,
+          "maximum_first_red_full_profile_l1_error_veh": 1.3309992224947105,
+          "maximum_common_time_projected_density_l1_error_veh": 20.497988246265187,
+          "maximum_common_time_entered_error_veh": 2.9843553977340207,
+          "maximum_common_time_exited_error_veh": 2.9807245617872695,
+          "first_receiving_restriction_diagnostic_s": 1639.0,
+          "pre_free_flow_arrival_discharge_veh": 0.0028992529927097613,
+          "final_unadmitted_veh": 105.3185292176506,
+          "final_inventory_veh": 12.623823143639035,
+          "final_offered_service_veh": 934.84375
+        },
+        {
+          "grid_id": "CTM_12_5M_0_5S",
+          "dx_m": 12.5,
+          "dt_s": 0.5,
+          "physical_checks": {
+            "vehicle_balance": true,
+            "attempted_demand_balance": true,
+            "actual_flux_increments": true,
+            "snapshot_inventory": true,
+            "snapshot_density_invariant_domain": true,
+            "phase_permission": true,
+            "entry_demand_bound": true,
+            "exit_service_and_capacity": true,
+            "interval_mean_service": true,
+            "cumulative_service_increments": true,
+            "unused_service_balance": true
+          },
+          "maximum_vehicle_balance_error_veh": 2.2737367544323206e-13,
+          "maximum_demand_balance_error_veh": 1.1368683772161603e-13,
+          "maximum_density_inventory_error_veh": 0.0,
+          "maximum_step_flux_increment_error_veh": 1.0226541835578473e-13,
+          "maximum_service_mean_error_veh_per_s": 5.551115123125783e-17,
+          "front_times_s": [
+            50.0,
+            54.0,
+            58.0
+          ],
+          "front_positions_m": [
+            481.4099209712713,
+            475.788307978658,
+            471.75002339750336
+          ],
+          "exact_front_positions_m": [
+            481.57894736842104,
+            476.3157894736842,
+            471.05263157894734
+          ],
+          "maximum_front_position_error_m": 0.6973918185560137,
+          "front_speed_m_per_s": -1.2074871967209901,
+          "front_speed_error_m_per_s": 0.10830227696322048,
+          "maximum_first_red_full_profile_l1_error_veh": 0.8903231327121799,
+          "maximum_common_time_projected_density_l1_error_veh": 16.77783910743993,
+          "maximum_common_time_entered_error_veh": 2.5577661893820505,
+          "maximum_common_time_exited_error_veh": 2.557614643287934,
+          "first_receiving_restriction_diagnostic_s": 1643.0,
+          "pre_free_flow_arrival_discharge_veh": 9.279293165945603e-05,
+          "final_unadmitted_veh": 105.74511842600263,
+          "final_inventory_veh": 12.620343853786531,
+          "final_offered_service_veh": 934.84375
+        },
+        {
+          "grid_id": "CTM_6_25M_0_25S",
+          "dx_m": 6.25,
+          "dt_s": 0.25,
+          "physical_checks": {
+            "vehicle_balance": true,
+            "attempted_demand_balance": true,
+            "actual_flux_increments": true,
+            "snapshot_inventory": true,
+            "snapshot_density_invariant_domain": true,
+            "phase_permission": true,
+            "entry_demand_bound": true,
+            "exit_service_and_capacity": true,
+            "interval_mean_service": true,
+            "cumulative_service_increments": true,
+            "unused_service_balance": true
+          },
+          "maximum_vehicle_balance_error_veh": 4.547473508864641e-13,
+          "maximum_demand_balance_error_veh": 1.1368683772161603e-13,
+          "maximum_density_inventory_error_veh": 0.0,
+          "maximum_step_flux_increment_error_veh": 1.099120794378905e-13,
+          "maximum_service_mean_error_veh_per_s": 5.551115123125783e-17,
+          "front_times_s": [
+            50.0,
+            54.0,
+            58.0
+          ],
+          "front_positions_m": [
+            481.43926414960123,
+            475.81848063600904,
+            470.4695865476864
+          ],
+          "exact_front_positions_m": [
+            481.57894736842104,
+            476.3157894736842,
+            471.05263157894734
+          ],
+          "maximum_front_position_error_m": 0.5830450312609514,
+          "front_speed_m_per_s": -1.3712097002393548,
+          "front_speed_error_m_per_s": 0.055420226555144225,
+          "maximum_first_red_full_profile_l1_error_veh": 0.4070328920966492,
+          "maximum_common_time_projected_density_l1_error_veh": 12.523576470437952,
+          "maximum_common_time_entered_error_veh": 1.9524429866756918,
+          "maximum_common_time_exited_error_veh": 1.952442149540616,
+          "first_receiving_restriction_diagnostic_s": 1645.75,
+          "pre_free_flow_arrival_discharge_veh": 2.1166726242997484e-07,
+          "final_unadmitted_veh": 106.350441628709,
+          "final_inventory_veh": 12.620193144827669,
+          "final_offered_service_veh": 934.84375
+        }
+      ],
+      "first_red_trends": {
+        "maximum_front_position_error_m": {
+          "errors": [
+            2.105963732463522,
+            0.6973918185560137,
+            0.5830450312609514
+          ],
+          "strictly_decreasing": true,
+          "observed_orders": [
+            1.5944392470562354,
+            0.2583621255228122
+          ]
+        },
+        "front_speed_error_m_per_s": {
+          "errors": [
+            0.41604991587719375,
+            0.10830227696322048,
+            0.055420226555144225
+          ],
+          "strictly_decreasing": true,
+          "observed_orders": [
+            1.941693052387695,
+            0.9665790610907878
+          ]
+        },
+        "maximum_first_red_full_profile_l1_error_veh": {
+          "errors": [
+            1.3309992224947105,
+            0.8903231327121799,
+            0.4070328920966492
+          ],
+          "strictly_decreasing": true,
+          "observed_orders": [
+            0.5801087824142955,
+            1.1291836584020327
+          ]
+        }
+      },
+      "final_offered_service_identical_within_physical_tolerance": true
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 5.1139585269847885,
+  "five_link_or_full_t1_or_gp2_validated": false,
+  "physical_evidence_scope": {
+    "all_steps": "BOUNDARY_FLUX_AND_VEHICLE_BALANCE",
+    "interior_density": "RECORDED_SNAPSHOTS_ONLY",
+    "all_step_internal_godunov_recomputed": false
+  },
+  "environment": {
+    "hostname": "erzhu419-Super-Server",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "machine": "x86_64",
+    "kernel_release": "6.17.0-40-generic",
+    "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+    "numpy": "2.4.4",
+    "numpy_module_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "cpu_affinity": [
+      23
+    ],
+    "pid": 1663476,
+    "ppid": 1663471,
+    "analysis_allocation_id": "pinned-cpu-c3ab610242a74869826abb21b8a27e12",
+    "maximum_peak_rss_mib": 52.0546875,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "scenarios": [
+    {
+      "downstream_service": "unchanged",
+      "grids": [
+        {
+          "dx_m": 25.0,
+          "dt_s": 1.0,
+          "maximum_front_position_error_m": 2.105963732463522,
+          "front_speed_error_m_per_s": 0.41604991587719375,
+          "maximum_first_red_full_profile_l1_error_veh": 1.3309992224947105,
+          "maximum_common_time_projected_density_l1_error_veh": 1.5430822914337279,
+          "maximum_common_time_entered_error_veh": 1.1368683772161603e-13,
+          "maximum_common_time_exited_error_veh": 0.1079338146956843,
+          "final_unadmitted_veh": 0.0,
+          "first_receiving_restriction_diagnostic_s": null,
+          "pre_free_flow_arrival_discharge_veh": 0.0028992529927097613
+        },
+        {
+          "dx_m": 12.5,
+          "dt_s": 0.5,
+          "maximum_front_position_error_m": 0.6973918185560137,
+          "front_speed_error_m_per_s": 0.10830227696322048,
+          "maximum_first_red_full_profile_l1_error_veh": 0.8903231327121799,
+          "maximum_common_time_projected_density_l1_error_veh": 1.3978751796527638,
+          "maximum_common_time_entered_error_veh": 1.1368683772161603e-13,
+          "maximum_common_time_exited_error_veh": 0.06494834049931342,
+          "final_unadmitted_veh": 0.0,
+          "first_receiving_restriction_diagnostic_s": null,
+          "pre_free_flow_arrival_discharge_veh": 9.279293165945603e-05
+        },
+        {
+          "dx_m": 6.25,
+          "dt_s": 0.25,
+          "maximum_front_position_error_m": 0.5830450312609514,
+          "front_speed_error_m_per_s": 0.055420226555144225,
+          "maximum_first_red_full_profile_l1_error_veh": 0.4070328920966492,
+          "maximum_common_time_projected_density_l1_error_veh": 1.121236295865316,
+          "maximum_common_time_entered_error_veh": 1.1368683772161603e-13,
+          "maximum_common_time_exited_error_veh": 0.04034010305906577,
+          "final_unadmitted_veh": 0.0,
+          "first_receiving_restriction_diagnostic_s": null,
+          "pre_free_flow_arrival_discharge_veh": 2.1166726242997484e-07
+        }
+      ]
+    },
+    {
+      "downstream_service": "reduced and restored",
+      "grids": [
+        {
+          "dx_m": 25.0,
+          "dt_s": 1.0,
+          "maximum_front_position_error_m": 2.105963732463522,
+          "front_speed_error_m_per_s": 0.41604991587719375,
+          "maximum_first_red_full_profile_l1_error_veh": 1.3309992224947105,
+          "maximum_common_time_projected_density_l1_error_veh": 20.497988246265187,
+          "maximum_common_time_entered_error_veh": 2.9843553977340207,
+          "maximum_common_time_exited_error_veh": 2.9807245617872695,
+          "final_unadmitted_veh": 105.3185292176506,
+          "first_receiving_restriction_diagnostic_s": 1639.0,
+          "pre_free_flow_arrival_discharge_veh": 0.0028992529927097613
+        },
+        {
+          "dx_m": 12.5,
+          "dt_s": 0.5,
+          "maximum_front_position_error_m": 0.6973918185560137,
+          "front_speed_error_m_per_s": 0.10830227696322048,
+          "maximum_first_red_full_profile_l1_error_veh": 0.8903231327121799,
+          "maximum_common_time_projected_density_l1_error_veh": 16.77783910743993,
+          "maximum_common_time_entered_error_veh": 2.5577661893820505,
+          "maximum_common_time_exited_error_veh": 2.557614643287934,
+          "final_unadmitted_veh": 105.74511842600263,
+          "first_receiving_restriction_diagnostic_s": 1643.0,
+          "pre_free_flow_arrival_discharge_veh": 9.279293165945603e-05
+        },
+        {
+          "dx_m": 6.25,
+          "dt_s": 0.25,
+          "maximum_front_position_error_m": 0.5830450312609514,
+          "front_speed_error_m_per_s": 0.055420226555144225,
+          "maximum_first_red_full_profile_l1_error_veh": 0.4070328920966492,
+          "maximum_common_time_projected_density_l1_error_veh": 12.523576470437952,
+          "maximum_common_time_entered_error_veh": 1.9524429866756918,
+          "maximum_common_time_exited_error_veh": 1.952442149540616,
+          "final_unadmitted_veh": 106.350441628709,
+          "first_receiving_restriction_diagnostic_s": 1645.75,
+          "pre_free_flow_arrival_discharge_veh": 2.1166726242997484e-07
+        }
+      ]
+    }
+  ]
+}

@@ -46,6 +46,14 @@ $$
 
 The receiving margin is not instantaneous unused storage. Sending flow is zero before $T_f$; subsequently it is $C$ when $\lambda>0$ and $\min\{C,F'(t-T_f)\}$ when $\lambda=0$. Receiving flow is $C$ before $T_b$; subsequently it is $C$ when $\gamma>0$ and $\min\{C,G'(t-T_b)\}$ when $\gamma=0$. Denoting these flows by $S$ and $R$, the boundary conditions are $F'=\min\{d,R\}$ and $G'=\min\{S,h\}$. Cumulative flows are continuous; signal changes retain both one-sided flow limits.
 
+### Cell transmission model and density comparison
+
+Each scenario was simulated on three spatial and temporal grids: 25 m/1 s, 12.5 m/0.5 s and 6.25 m/0.25 s. The corresponding free-flow and backward-wave Courant numbers are identical across grids, $v\Delta t/\Delta x=5/9$ and $w\Delta t/\Delta x=1/6$. Godunov interface flow is the minimum of upstream sending flow and downstream receiving flow. Entrance flow is further limited by $d$, and exit flow by the exact interval mean of $h(t)$. Integrating the restoration ramp preserves the same potential cumulative service across grids. Densities are updated by conservative flux differences without clipping.
+
+The numerical entrance-restriction diagnostic is the first time at which planned demand exceeds numerical entrance flow by more than $10^{-10}\,\mathrm{veh\,s^{-1}}$. Density-front position is evaluated separately.
+
+The first red interval provides an analytical finite-amplitude front with upstream density $27/2080\,\mathrm{veh\,m^{-1}}$, downstream density $3/20\,\mathrm{veh\,m^{-1}}$ and position $x_f(t)=500-(25/19)(t-36)\,\mathrm{m}$ for $36<t<60\,\mathrm{s}$. At 50, 54 and 58 s, numerical position was obtained by linear interpolation at the unique upward crossing of the fixed half-height density $339/4160\,\mathrm{veh\,m^{-1}}$ between actual cell centres. Propagation speed was estimated from positions at 50 and 58 s. The profiles are shown in Extended Data Fig. 1 and the comparisons in Extended Data Table 1. The identical early profiles of the two scenarios represent one common analytical case, not independent wave observations.
+
 ## Supplementary Equations
 
 ### Demand admission and unused service
@@ -89,15 +97,33 @@ $$
 
 This inequality makes the equal-value interface unique at each applicable time. Its two density limits are $F'(\tau)/v$ and $k_j-G'(\eta)/w$. The downstream state is strictly congested only when $G'(\eta)<C$; equality gives the critical state. In smooth portions, interface speed follows $(q_+-q_-)/(k_+-k_-)$, where minus and plus denote the upstream and downstream flow and density traces. Contact at $x=0$ or $x=L$ is distinguished from a strictly interior front.
 
+### Density error measures
+
+For the first-red profiles, integrated absolute error is $E_{\mathrm{full}}(t)=\int_0^L|k_{\Delta x}(x,t)-k_{\mathrm{ref}}(x,t)|\,dx$, where $k_{\Delta x}$ is piecewise constant within each cell. The reference step is integrated separately on both sides of its exact front; averaging the step within a cell before taking the absolute difference would conceal subcell errors. Position and profile errors are maximized over the three specified times.
+
+For the full observation period, the comparison at 10-s intervals instead uses projected reference densities,
+
+$$
+\bar k_i(t)=\frac{N(z_i,t)-N(z_{i+1},t)}{\Delta x},\qquad
+E_{\mathrm{proj}}(t)=\sum_i\Delta x\,|k_i(t)-\bar k_i(t)|,
+\tag{S8}
+$$
+
+where $z_i,z_{i+1}$ are cell boundaries. This is the error against exact cell averages, not the full continuous-field absolute error. Both density error measures have units of vehicles.
+
 ## Supplementary Notes
 
 Independent evaluation covered the constant and gradually changing boundary sources, their physically reachable domains, active branches and attachment to the equal-value interface throughout $0<t\le T$ and $0<x<L$. Characteristic propagation occurs at $v$ for entrance sources and $-w$ for downstream sources. Only positive-length active interior contacts represent internal waves; source partitions and zero-length boundary contacts are not additional queues or independent observations.
 
 Reduced service produced first entrance contact and sustained receiving restriction at exactly $1650\,\mathrm{s}$. There were seven receiving-limited intervals, compared with none under unchanged service. At $T$, $U(T)=22527/208\,\mathrm{veh}$, equal to the cumulative discharge deficit. Both scenarios retained $2625/208\,\mathrm{veh}$ on the road. Receiving restriction is identified by $\gamma=0$ and $R<d$ over a positive-duration interval, not by a red indication alone. Inventory recovery and cumulative service recovery are therefore separate quantities.
 
+Across the coarse, intermediate and fine grids, reduced-service maximum projected density errors were 20.498, 16.778 and 12.524 vehicles. Final unadmitted demand was 105.319, 105.745 and 106.350 vehicles, compared with the continuous value of 108.303 vehicles. All six numerical cases passed independent evaluation of stepwise boundary flows, demand and vehicle balances, phase permission, and the density and inventory at retained observation times. The maximum vehicle-balance residual was $4.55\times10^{-13}\,\mathrm{veh}$.
+
 ## Limitations
 
-This reference represents prescribed signal service on one homogeneous road, not an observed incident or an interacting urban road network. It establishes continuous boundary relations and interior source-field coverage, but not a complete birth-to-termination history of every traffic wave. It does not establish multi-road numerical convergence, adaptive signal-control benefits, cross-city generality or the predictive advantage of physics-informed neural networks. Planned demand removal also differs from systems with external queues and subsequent readmission.
+The three-grid decrease in maximum first-red position and density errors and in propagation-speed error does not establish an asymptotic convergence order or uniform improvement at every time. Successive position-error orders, calculated as $\log_2(E_{\Delta x}/E_{\Delta x/2})$, were 1.594 and 0.258. At 54 s, position errors were 0.480, 0.527 and 0.497 m. Numerical diffusion also caused discharge before the physical 36-s arrival time: 0.002899, $9.279\times10^{-5}$ and $2.117\times10^{-7}$ vehicles, respectively. Entrance-flow restriction diagnostics occurred at 1639, 1643 and 1645.75 s; these are not physical queue-front arrival times and do not replace the continuous 1650-s result. Interior Godunov flows were not independently recalculated at every numerical step; independent interior density and inventory evaluation covers the retained observation times.
+
+This reference represents prescribed signal service on one homogeneous road, not an observed incident or an interacting urban road network. It establishes continuous boundary relations and interior source-field coverage, but not a complete birth-to-termination history of every traffic wave. The comparisons do not establish multi-road or full-horizon continuous-field convergence, adaptive signal-control benefits, cross-city generality or the predictive advantage of physics-informed neural networks. Planned demand removal also differs from systems with external queues and subsequent readmission.
 
 ## Supplementary Reference
 
