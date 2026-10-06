@@ -22,3 +22,13 @@ Position and profile errors are maxima at 50, 54 and 58 s. Speed is estimated be
 | Reduced and restored | 6.25 | 12.52358 | 1.95244 | 1.95244 | 106.35044 | 1,645.75 |
 
 Whole-period maxima use common 10-s observation times from 0 to 5,400 s. Projected-density error compares numerical cell densities with exact cell-average densities; it is not the full continuous-density L¹ error. Admission-rate restriction uses a demand-minus-admission rate exceeding 10⁻¹⁰ vehicles s⁻¹ and is a numerical diagnostic, not a spatial queue-front observation. Continuous-reference receiving restriction begins at 1,650 s, with final unadmitted demand 22527/208 vehicles (108.30288 vehicles). Numerical discharge before the 36-s free-flow arrival is 2.89925 × 10⁻³, 9.27929 × 10⁻⁵ and 2.11667 × 10⁻⁷ vehicles across the three grids, identically for the two scenarios. These deterministic scenarios and grid refinements are not independent statistical replicates.
+
+## c, Entrance contact and service restoration
+
+| Cell length (m) | Unadmitted demand during 1,640–1,650 s (vehicles) | Projected-density L¹ error at 2,700 s (vehicles) | Inventory excess at 2,700 s (vehicles) |
+| ---: | ---: | ---: | ---: |
+| 25 | 0.772871 | 16.7913 | 2.98799 |
+| 12.5 | 0.578039 | 14.0918 | 2.55792 |
+| 6.25 | 0.384516 | 10.5519 | 1.95244 |
+
+The continuous reference admits all planned demand before the 1,650-s entrance contact. Demand deficits are integrals of planned demand minus numerical admission over the preceding 10 s. At 2,700 s, potential downstream service has returned to its original value; density and inventory errors compare the numerical state with the continuous reference at that same instant.

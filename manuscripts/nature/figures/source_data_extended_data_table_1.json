@@ -88,5 +88,25 @@
         }
       ]
     }
+  ],
+  "event_contact_and_service_restoration": [
+    {
+      "dx_m": 25,
+      "unadmitted_demand_1640_to_1650_s_veh": 0.7728705647801245,
+      "projected_density_l1_error_at_2700_s_veh": 16.791312684896102,
+      "inventory_error_at_2700_s_veh": 2.987986233680658
+    },
+    {
+      "dx_m": 12.5,
+      "unadmitted_demand_1640_to_1650_s_veh": 0.578039210678297,
+      "projected_density_l1_error_at_2700_s_veh": 14.091841148074668,
+      "inventory_error_at_2700_s_veh": 2.557917735476302
+    },
+    {
+      "dx_m": 6.25,
+      "unadmitted_demand_1640_to_1650_s_veh": 0.38451578906045664,
+      "projected_density_l1_error_at_2700_s_veh": 10.551946313698021,
+      "inventory_error_at_2700_s_veh": 1.9524438238112012
+    }
   ]
 }
