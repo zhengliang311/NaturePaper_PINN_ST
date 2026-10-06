@@ -46,6 +46,9 @@ CHARACTERISTIC_BANDS_ACK = "ACK_SERVER_ONLY_T1_GRADIENT_CHARACTERISTIC_BANDS"
 SOURCE_FIELD_DESIGN = REPO / "configs/physics/t1_continuous_source_field_coverage_readout_design.json"
 SOURCE_FIELD_RUNNER = REPO / "scripts/run_t1_continuous_source_field_coverage.py"
 SOURCE_FIELD_ACK = "ACK_SERVER_ONLY_T1_SOURCE_FIELD_COVERAGE"
+CTM_COMPARISON_DESIGN = REPO / "configs/physics/t1_signalized_link_ctm_comparison_development_design.json"
+CTM_COMPARISON_RUNNER = REPO / "scripts/run_t1_signalized_link_ctm_comparison.py"
+CTM_COMPARISON_ACK = "ACK_SERVER_ONLY_T1_SIGNALIZED_LINK_CTM_COMPARISON"
 
 
 def runtime(thread_keys: list[str]) -> dict[str, object]:
@@ -82,6 +85,8 @@ def main() -> int:
     parser.add_argument("--geometry-run-dir", type=Path)
     parser.add_argument("--jump-run-dir", type=Path)
     parser.add_argument("--bands-run-dir", type=Path)
+    parser.add_argument("--source-field-run-dir", type=Path)
+    parser.add_argument("--coverage-readout-dir", type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--source-commit", required=True)
     args = parser.parse_args()
@@ -91,6 +96,8 @@ def main() -> int:
     geometry = args.geometry_run_dir.resolve() if args.geometry_run_dir is not None else None
     jump = args.jump_run_dir.resolve() if args.jump_run_dir is not None else None
     bands = args.bands_run_dir.resolve() if args.bands_run_dir is not None else None
+    source_field = args.source_field_run_dir.resolve() if args.source_field_run_dir is not None else None
+    coverage_readout = args.coverage_readout_dir.resolve() if args.coverage_readout_dir is not None else None
     if config_path == DESIGN:
         runner, ack, process_role = RUNNER, ACK, "T1_SIGNAL_REFERENCE_SIX_CELLS"
         scientific_inputs = {
@@ -184,6 +191,44 @@ def main() -> int:
             "--origin-run-dir", str(origin), "--geometry-run-dir", str(geometry),
             "--jump-run-dir", str(jump), "--bands-run-dir", str(bands),
         ]
+    elif config_path == CTM_COMPARISON_DESIGN:
+        if origin is None or geometry is None or source_field is None or coverage_readout is None:
+            raise ValueError("the CTM comparison requires its completed continuous references")
+        proof = json.loads((coverage_readout / "host-completion.json").read_text(encoding="utf-8"))
+        independent = json.loads((coverage_readout / "independent-summary.json").read_text(encoding="utf-8"))
+        boundary = json.loads((origin / "run-summary.json").read_text(encoding="utf-8"))
+        geometry_summary = json.loads((geometry / "run-summary.json").read_text(encoding="utf-8"))
+        construction = json.loads((source_field / "run-summary.json").read_text(encoding="utf-8"))
+        if (proof["source"]["commit"] != design["origin_source_field_independent_commit"]
+                or proof["status"] != "COMPLETED" or proof["actual_child_exit_code"] != 0
+                or proof["source_field_coverage_independently_verified"] is not True
+                or independent["source_field_coverage_independently_verified"] is not True
+                or independent["full_source_wave_lineage_closed"] is not False
+                or boundary["source_commit"] != design["origin_source_commit"]
+                or geometry_summary["source_commit"] != design["origin_geometry_source_commit"]
+                or construction["source_commit"] != design["origin_source_field_construction_commit"]
+                or Path(proof["input_paths"]["boundary_evidence"]).resolve()
+                   != origin / "boundary-evidence.json"
+                or Path(proof["input_paths"]["geometry_graph"]).resolve()
+                   != geometry / "geometry-graph.json"
+                or Path(proof["input_paths"]["constructed_coverage"]).resolve()
+                   != source_field / "source-field-coverage.json"):
+            raise ValueError("the comparison references are not the registered completed source field")
+        runner, ack, process_role = (
+            CTM_COMPARISON_RUNNER, CTM_COMPARISON_ACK, "T1_FIXED_INPUT_SINGLE_LINK_CTM_SIX_CELLS"
+        )
+        scientific_inputs = {
+            "comparison_design": config_path, "base_design": REPO / design["base_design_path"],
+            "origin_summary": origin / "run-summary.json",
+            "boundary_evidence": origin / "boundary-evidence.json",
+            "geometry_summary": geometry / "run-summary.json",
+            "source_field_summary": source_field / "run-summary.json",
+            "coverage_completion": coverage_readout / "host-completion.json",
+            "coverage_independent_summary": coverage_readout / "independent-summary.json",
+        }
+        origin_arguments = ["--origin-run-dir", str(origin), "--geometry-run-dir", str(geometry),
+                            "--source-field-run-dir", str(source_field),
+                            "--coverage-readout-dir", str(coverage_readout)]
     else:
         raise ValueError("config must select a registered T1 reference design")
     profile_path = args.runtime_profile.resolve()
@@ -216,7 +261,7 @@ def main() -> int:
     parent_run = (
         str(origin)
         if config_path in (REFINEMENT_DESIGN, QUARTER_DESIGN, GEOMETRY_DESIGN, JUMP_DESIGN,
-                           CHARACTERISTIC_BANDS_DESIGN, SOURCE_FIELD_DESIGN)
+                           CHARACTERISTIC_BANDS_DESIGN, SOURCE_FIELD_DESIGN, CTM_COMPARISON_DESIGN)
         else {"value": "NA", "reason": "NEW_T1_DEVELOPMENT_ATTEMPT"}
     )
     if config_path in (DESIGN, CONTINUOUS_DESIGN):
@@ -314,6 +359,12 @@ def main() -> int:
                          "independent_summary": traffic / "independent-summary.json",
                          "independent_process": traffic / "independent-process.json"}
                    if config_path == SOURCE_FIELD_DESIGN
+                   else {"independent_summary": traffic / "independent-summary.json",
+                         "independent_process": traffic / "independent-process.json",
+                         **{arm["arm_id"] + "_" + grid["grid_id"]:
+                            traffic / (arm["arm_id"] + "_" + grid["grid_id"] + ".npz")
+                            for arm in design["arms"] for grid in design["grids"]}}
+                   if config_path == CTM_COMPARISON_DESIGN
                    else {"per_step": traffic / "per-step-evidence.npz"}),
             },
         )
