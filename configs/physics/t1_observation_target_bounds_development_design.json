@@ -1,0 +1,25 @@
+{
+  "scope": "T1_OBSERVATION_EQUIVALENCE_TARGET_BOUNDS_DEVELOPMENT_ONLY",
+  "issue_time_s": "1470",
+  "origin": {
+    "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_release_042434e_r1",
+    "source_commit": "042434e3dc24276be1b4576c0ce1092862f9ace1",
+    "source_data_relative_path": "independent-analysis/causal-release-source-data.json",
+    "repeat_physical_or_observation_equivalence_analysis": false
+  },
+  "jam_storage_veh_per_physical_road": ["75/2", "75/2", "75/2"],
+  "models": ["CONTINUOUS", "FINE_CTM"],
+  "scalar_targets": ["CURRENT_SUPPLY_LOSS", "ROAD_A_INVENTORY_FRACTION", "ROAD_B_INVENTORY_FRACTION", "ROAD_C_INVENTORY_FRACTION"],
+  "budget": {
+    "maximum_scalar_targets": 8,
+    "maximum_readout_wall_seconds": 10,
+    "maximum_independent_wall_seconds": 10,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1,
+    "new_traffic_solutions": 0
+  },
+  "comparison": "Same available information within each model; no cross-model observational equality is asserted",
+  "readout": "Pair diameter, half-diameter absolute-error lower bound and pair midpoint; continuous exact rationals and literal CTM binary64 values separately",
+  "failure_rule": "Keep partial records; do not increase budget, alter targets, or rerun the completed physical pair",
+  "interpretation": "The pair does not supply full feasible-set extrema, a probability distribution, calibrated intervals, or neural-network advantages"
+}
