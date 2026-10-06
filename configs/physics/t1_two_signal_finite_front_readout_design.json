@@ -1,0 +1,134 @@
+{
+  "scope": "T1_TWO_SIGNAL_EXISTING_EVENT_FINITE_FRONT_READOUT_ONLY",
+  "execution_status": "NOT_RUN",
+  "theory_path": "docs/theory/two_signal_finite_front_readout_design.md",
+  "base_design_path": "configs/physics/t1_two_signal_internal_supply_loss_development_design.json",
+  "origin": {
+    "source_commit": "e743580820edb0c12d6a3b7a648a22d3dbd4be4b",
+    "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_two_signal_e743580_r1",
+    "traffic_subdir": "traffic-results",
+    "reference_boundaries_filename": "reference-boundaries.json",
+    "independent_summary_relative_path": "independent-analysis/independent-summary.json",
+    "host_completion_relative_path": "host-completion.json",
+    "prior_completion_use": "SOURCE_AND_COMPLETION_BINDING_ONLY_NO_REPEAT_FULL_PHYSICS_ANALYSIS"
+  },
+  "arm_id": "EVENT_INTERNAL_CLOSURE",
+  "fundamental_diagram": {
+    "free_flow_speed_m_per_s": "125/9",
+    "backward_wave_speed_m_per_s": "25/6",
+    "jam_density_veh_per_m": "3/20",
+    "capacity_veh_per_s": "25/52",
+    "critical_density_veh_per_m": "9/260"
+  },
+  "grids": [
+    {"grid_id": "CTM_25M_1S", "dx_m": "25", "dt_s": "1", "npz_filename": "EVENT_INTERNAL_CLOSURE_CTM_25M_1S.npz"},
+    {"grid_id": "CTM_12_5M_0_5S", "dx_m": "25/2", "dt_s": "1/2", "npz_filename": "EVENT_INTERNAL_CLOSURE_CTM_12_5M_0_5S.npz"},
+    {"grid_id": "CTM_6_25M_0_25S", "dx_m": "25/4", "dt_s": "1/4", "npz_filename": "EVENT_INTERNAL_CLOSURE_CTM_6_25M_0_25S.npz"}
+  ],
+  "reference_certification": {
+    "method": "EXACT_EXISTING_AFFINE_F_G_BRANCHES_AND_POSITIVE_D_X_ON_FULL_LOCAL_PROFILE",
+    "difference": "D(t,x)=F(t-x/v)-G(t-(L-x)/w)-kj*(L-x)",
+    "minimum_difference_x_derivative_veh_per_m": "3/26",
+    "delayed_outflow_rate_veh_per_s": "0",
+    "requires_unique_interior_root": true,
+    "requires_whole_profile_two_states": true,
+    "source_slices_are_scientific_replicates": false,
+    "finite_predictions_are_actual_server_readout": false
+  },
+  "front_families": [
+    {
+      "family_id": "C_UP_LAST_FINITE_FRONT",
+      "link_id": "C_UP", "computational_link_index": 2, "length_m": "125", "upstream_boundary_index": 2, "downstream_boundary_index": 3,
+      "stationary": {
+        "position_m": "1375/26", "t_interval_s": ["32443/26", "33327/26"], "tau_interval_s": ["1244", "1278"],
+        "source_gap_minus_constant_exit_veh": "1125/104",
+        "upstream_density_veh_per_m": "0", "downstream_density_veh_per_m": "3/20", "half_height_veh_per_m": "3/40"
+      },
+      "moving": {
+        "position_rule": "x=w*(terminal_time_s-t)", "terminal_time_s": "2589/2", "t_interval_s": ["33327/26", "2589/2"],
+        "tau_interval_s": ["1278", "2589/2"], "eta_s": "2529/2", "speed_m_per_s": "-25/6",
+        "upstream_density_veh_per_m": "9/260", "downstream_density_veh_per_m": "3/20", "half_height_veh_per_m": "6/65"
+      }
+    },
+    {
+      "family_id": "B_LAST_FINITE_FRONT",
+      "link_id": "B", "computational_link_index": 1, "length_m": "250", "upstream_boundary_index": 1, "downstream_boundary_index": 2,
+      "stationary": {
+        "position_m": "375/26", "t_interval_s": ["38143/26", "39027/26"], "tau_interval_s": ["1466", "1500"],
+        "source_gap_minus_constant_exit_veh": "3675/104",
+        "upstream_density_veh_per_m": "0", "downstream_density_veh_per_m": "3/20", "half_height_veh_per_m": "3/40"
+      },
+      "moving": {
+        "position_rule": "x=w*(terminal_time_s-t)", "terminal_time_s": "3009/2", "t_interval_s": ["39027/26", "3009/2"],
+        "tau_interval_s": ["1500", "3009/2"], "eta_s": "2889/2", "speed_m_per_s": "-25/6",
+        "upstream_density_veh_per_m": "9/260", "downstream_density_veh_per_m": "3/20", "half_height_veh_per_m": "6/65"
+      }
+    }
+  ],
+  "profiles": [
+    {"profile_id": "C_UP_STATIONARY_1270", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "stationary", "time_s": "1270"},
+    {"profile_id": "B_STATIONARY_1490", "family_id": "B_LAST_FINITE_FRONT", "link_id": "B", "front_kind": "stationary", "time_s": "1490"},
+    {"profile_id": "C_UP_MOVING_1282", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1282"},
+    {"profile_id": "C_UP_MOVING_1283", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1283"},
+    {"profile_id": "C_UP_MOVING_1284", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1284"},
+    {"profile_id": "C_UP_MOVING_1285", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1285"},
+    {"profile_id": "C_UP_MOVING_1286", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1286"},
+    {"profile_id": "C_UP_MOVING_1287", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1287"},
+    {"profile_id": "C_UP_MOVING_1288", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1288"},
+    {"profile_id": "C_UP_MOVING_1289", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1289"},
+    {"profile_id": "C_UP_MOVING_1290", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1290"},
+    {"profile_id": "C_UP_MOVING_1291", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1291"},
+    {"profile_id": "C_UP_MOVING_1292", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1292"},
+    {"profile_id": "C_UP_MOVING_1293", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1293"},
+    {"profile_id": "C_UP_MOVING_1294", "family_id": "C_UP_LAST_FINITE_FRONT", "link_id": "C_UP", "front_kind": "moving", "time_s": "1294"},
+    {"profile_id": "B_MOVING_1502", "family_id": "B_LAST_FINITE_FRONT", "link_id": "B", "front_kind": "moving", "time_s": "1502"},
+    {"profile_id": "B_MOVING_1503", "family_id": "B_LAST_FINITE_FRONT", "link_id": "B", "front_kind": "moving", "time_s": "1503"},
+    {"profile_id": "B_MOVING_1504", "family_id": "B_LAST_FINITE_FRONT", "link_id": "B", "front_kind": "moving", "time_s": "1504"}
+  ],
+  "speed_pairs": [
+    {"link_id": "C_UP", "profile_ids": ["C_UP_MOVING_1282", "C_UP_MOVING_1290"], "reference_speed_m_per_s": "-25/6"},
+    {"link_id": "B", "profile_ids": ["B_MOVING_1502", "B_MOVING_1503"], "reference_speed_m_per_s": "-25/6"}
+  ],
+  "readout": {
+    "saved_density_field": "step_density_veh_per_m",
+    "saved_times_field": "time_s",
+    "local_coordinate_field": "cell_center_m",
+    "segment_offsets_field": "segment_cell_offsets",
+    "all_profile_times_are_exact_saved_step_times": true,
+    "threshold": "FIXED_HALF_OF_CERTIFIED_ACTUAL_LEFT_AND_RIGHT_TRACE_DENSITIES",
+    "position": "UNIQUE_GENUINE_UPCROSS_IN_ACTUAL_CELL_CENTRE_PROFILE_WITH_LINEAR_INTERPOLATION",
+    "missing_bracket_or_multiple_upcrosses": "UNRESOLVED_WITH_NO_SELECTED_POSITION",
+    "boundary_padding_nearest_cross_or_extrapolation": false,
+    "threshold_scan_or_profile_time_replacement": false,
+    "position_error_unit": "m",
+    "speed_error_unit": "m_per_s",
+    "speed_requires_both_fixed_profile_positions": true,
+    "absolute_profile_l1": "EXACT_INTEGRAL_OF_ABS_PIECEWISE_CONSTANT_CTM_CELL_DENSITY_MINUS_FULL_TWO_STATE_CONTINUOUS_REFERENCE",
+    "profile_l1_unit": "veh",
+    "cell_mean_projection_is_profile_l1": false,
+    "strict_three_grid_comparison_requires_all_corresponding_readouts_resolved": true,
+    "unresolved_rows_retained_in_fixed_denominator": true,
+    "position_extrapolation_certifies_cross_node_arrival": false,
+    "nodes_grids_times_or_source_pieces_are_scientific_repeats": false,
+    "expected_profile_count": 18,
+    "expected_profile_grid_row_count": 54,
+    "expected_speed_grid_row_count": 6
+  },
+  "known_resolution_limit": {
+    "link_id": "B", "grid_id": "CTM_25M_1S", "times_s": ["1502", "1503", "1504"],
+    "reference_positions_m": ["125/12", "25/4", "25/12"], "first_actual_cell_centre_m": "25/2",
+    "true_two_state_profile_has_no_cell_centre_bracket": true,
+    "actual_unbracketed_position_is_unresolved_not_zero_error": true,
+    "extra_time_grid_or_boundary_sample_to_rescue_readout": false
+  },
+  "budget": {"threads": 1, "maximum_wall_seconds_total": 60, "maximum_peak_rss_mib": 512, "new_traffic_cell_updates": 0},
+  "stopping": {
+    "new_solver_or_old_full_analysis_call": false,
+    "new_wave_lineage_enumeration": false,
+    "new_traffic_or_grid_execution": false,
+    "automatic_retry_or_budget_extension": false,
+    "preserve_partial_and_unresolved_rows": true,
+    "full_t1_or_gp2_completion": false,
+    "pinn_benefit_or_real_world_validation": false
+  }
+}
