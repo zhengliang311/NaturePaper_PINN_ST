@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 import time
 from pathlib import Path
@@ -75,6 +76,21 @@ def test_two_artificial_steps_save_real_densities_and_conservation():
     assert result.arrays["unadmitted_veh"][-1] == 0.0
     assert result.arrays["exited_veh"][-1] == 0.0
     assert result.status == "EVOLUTION_COMPLETED_PENDING_INDEPENDENT_READOUT"
+
+
+def test_artificial_single_step_summary_is_json_serializable():
+    parameters = CTMParameters(1.4, 1.0, 1.0, 1.0, 0.5, 0.2)
+    result = run_grid(parameters, "NO_EVENT", 0.7, 0.3, 0.3,
+                      np.array([0.0, 0.3]), budget(), 1e-10)
+    assert result.complete
+    # Non-binary cell widths expose the scalar type of the floating mass residual.
+    assert result.diagnostics["maximum_conservation_error_veh"] > 0.0
+    assert all(type(value) in (float, int, bool) for value in result.diagnostics.values())
+    assert all(type(value) is bool for value in result.physical_checks.values())
+    metadata = {"complete": result.complete, "status": result.status,
+                "error": result.error, "diagnostics": result.diagnostics,
+                "physical_checks": result.physical_checks}
+    assert json.loads(json.dumps(metadata, allow_nan=False)) == metadata
 
 
 def test_same_arm_budget_is_not_reset_by_grid():

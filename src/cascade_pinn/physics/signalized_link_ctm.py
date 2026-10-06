@@ -166,7 +166,7 @@ def run_grid(parameters: CTMParameters, arm_id: str, dx: float, dt: float,
                 snapshots.append(density.copy())
                 captured.append(times[done])
                 raise StoppedCTM("nonfinite cell density or interface flux")
-            residual = abs(inventory - (cumulative["entered_veh"][done] - cumulative["exited_veh"][done]))
+            residual = float(abs(inventory - (cumulative["entered_veh"][done] - cumulative["exited_veh"][done])))
             diagnostics["maximum_conservation_error_veh"] = max(diagnostics["maximum_conservation_error_veh"], residual)
             diagnostics["minimum_density_veh_per_m"] = min(diagnostics["minimum_density_veh_per_m"], float(np.min(density)))
             diagnostics["maximum_density_veh_per_m"] = max(diagnostics["maximum_density_veh_per_m"], float(np.max(density)))
@@ -191,13 +191,13 @@ def run_grid(parameters: CTMParameters, arm_id: str, dx: float, dt: float,
         snapshots.append(density.copy())
         captured.append(times[done])
     physical_checks = {
-        "finite_cell_states_and_fluxes": not diagnostics["nonfinite_state_seen"],
-        "vehicle_conservation": diagnostics["maximum_conservation_error_veh"] <= physical_tolerance,
-        "nonnegative_density": diagnostics["minimum_density_veh_per_m"] >= -physical_tolerance,
-        "jam_density_bound": diagnostics["maximum_density_veh_per_m"] <= parameters.jam_density + physical_tolerance,
-        "interface_capacity_bound": diagnostics["maximum_flux_veh_per_s"] <= parameters.capacity + physical_tolerance,
-        "signal_permission": diagnostics["red_interval_exit_count"] == 0,
-        "signal_service_bound": diagnostics["maximum_exit_service_excess_veh_per_s"] <= physical_tolerance,
+        "finite_cell_states_and_fluxes": bool(not diagnostics["nonfinite_state_seen"]),
+        "vehicle_conservation": bool(diagnostics["maximum_conservation_error_veh"] <= physical_tolerance),
+        "nonnegative_density": bool(diagnostics["minimum_density_veh_per_m"] >= -physical_tolerance),
+        "jam_density_bound": bool(diagnostics["maximum_density_veh_per_m"] <= parameters.jam_density + physical_tolerance),
+        "interface_capacity_bound": bool(diagnostics["maximum_flux_veh_per_s"] <= parameters.capacity + physical_tolerance),
+        "signal_permission": bool(diagnostics["red_interval_exit_count"] == 0),
+        "signal_service_bound": bool(diagnostics["maximum_exit_service_excess_veh_per_s"] <= physical_tolerance),
     }
     arrays = {"time_s": times[:done + 1],
               "step_time_start_s": times[:done], "step_time_end_s": times[1:done + 1],

@@ -86,6 +86,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("run-dir", "config", "origin-run-dir", "coverage-readout-dir"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--simulation-summary", type=Path)
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     if platform.system() != "Linux":
         raise RuntimeError("actual CTM traffic evidence is read only on a server")
@@ -106,7 +108,7 @@ def main():
     signal.setitimer(signal.ITIMER_REAL, .25, .25)
     try:
         config = json.loads(args.config.read_text(encoding="utf-8"))
-        simulation = json.loads((args.run_dir / "simulation-summary.json").read_text(encoding="utf-8"))
+        simulation = json.loads((args.simulation_summary or args.run_dir / "simulation-summary.json").read_text(encoding="utf-8"))
         origin = json.loads((args.origin_run_dir / "run-summary.json").read_text(encoding="utf-8"))
         coverage = json.loads((args.coverage_readout_dir / "independent-summary.json").read_text(encoding="utf-8"))
         proof = json.loads((args.coverage_readout_dir / "host-completion.json").read_text(encoding="utf-8"))
@@ -273,7 +275,8 @@ def main():
             "thread_environment": {key: os.environ.get(key) for key in (
                 "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "PYTHONNOUSERSITE", "PYTHONHASHSEED")}},
     }
-    write_new(args.run_dir / "independent-readout.json", result)
+    output = args.output_dir or args.run_dir
+    write_new(output / "independent-readout.json", result)
     summary = dict(result)
     summary["arms"] = {key: {"grids": [{k: v for k, v in row.items() if not k.startswith("display_")}
                                         for row in arm["grids"]],
@@ -281,7 +284,7 @@ def main():
                              "final_offered_service_identical_within_physical_tolerance":
                              arm["final_offered_service_identical_within_physical_tolerance"]}
                        for key, arm in arms.items()}
-    write_new(args.run_dir / "independent-summary.json", summary)
+    write_new(output / "independent-summary.json", summary)
     print(json.dumps({key: summary[key] for key in ("scientific_status", "error", "elapsed_seconds")}))
     return 0 if error is None else 2
 
