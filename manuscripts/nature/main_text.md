@@ -14,6 +14,8 @@ We next considered three 250-m roads connected by two traffic signals, with a lo
 
 Independent evaluation verified every continuous boundary interval and recalculated all internal Godunov flows, shared node flows and conservative cell updates for the six numerical cases. The largest vehicle-balance residual was $3.87\times10^{-12}$ vehicles. Across the coarse, intermediate and fine grids, disturbed-scenario maximum projected density errors decreased from 18.644 to 16.522 and 13.411 vehicles, while final unadmitted demand increased from 126.439 to 127.282 and 128.233 vehicles towards the continuous value of 130.048 vehicles (Extended Data Table 2). At 5,400 s, the two continuous scenarios had identical inventory, 9.736 vehicles, but the disturbed scenario retained a cumulative exit-passage deficit of 130.048 vehicles. The distinction between restored inventory and accumulated service loss therefore also held across the interacting signal boundaries.
 
+The final upstream approach also contained finite-amplitude critical–congested fronts, with density jump $3/26$ vehicles m$^{-1}$ and analytical speed $-25/6$ m s$^{-1}$. At the specified profiles near J2, the maximum full continuous-density errors across 13 times decreased from 2.115 to 1.591 and 1.170 vehicles. Propagation-speed errors over the fixed 1,282–1,290-s pair were 0.421, 0.286 and 0.179 m s$^{-1}$ (Extended Data Table 3). Across both signal approaches and the stationary profiles, 44 of 54 numerical positions were located, while ten near-boundary profiles had no half-height crossing bracketed by actual cell centres.
+
 ## Reference
 
 1. Jin, W.-L. *Continuous formulations and analytical properties of the link transmission model*. arXiv:1405.7080 (2014). https://arxiv.org/abs/1405.7080
