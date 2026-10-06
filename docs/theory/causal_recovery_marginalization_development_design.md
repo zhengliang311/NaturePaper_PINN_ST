@@ -1,6 +1,6 @@
 # Causal marginalization of future traffic supply recovery
 
-Status: mathematical preparation only, **NOT_RUN**. No traffic calculation or probability readout is authorized by this design; its computational allocation remains unspecified.
+Status: implementation preparation, **NOT_RUN**. The bounded comparison is specified in `configs/physics/t1_recovery_marginalization_development_design.json`; no new traffic calculation is included.
 
 The objective is to integrate unobserved restoration parameters before assessing a stronger conservation-based probability estimator. This is a new algorithmic comparison, not a modification of the completed 32-particle results.
 
@@ -79,8 +79,12 @@ Use the ideal continuous restoration law as an explicitly labelled analytic benc
 In a separately specified development allocation, compare direct restoration sampling with conditional marginalization using identical issue-visible panels, initial-capacity proposals and component weights. Prespecify generator representation, independent events, integration accuracy and computational budgets before execution.
 State and current severity measurements remain unchanged by integrating future restoration variables. Report recovery scores, marginal containment, initial-capacity effective support and actual computational work without selecting favourable events.
 
+The allocated comparison uses the completed four development histories, their original 32 initial-capacity proposals, and the original prior/posterior weights at 1270 s. Only the two existing observation schemes are included, giving eight dependent panels; no new observations, event generation, traffic evolution or old independent physical analysis is performed. The completed sampled recovery scores and current components are copied unchanged. New ideal-law marginal scores and central 95% intervals are computed with finite affine-CDF integrals, compared separately for the prior and conditioned weights, and folded first within each event. This is an algorithmic development comparison on used histories, not confirmation.
+
+Construction and independent readout each have a fixed 60 s/512 MiB allocation on the same single-thread CPU23 server environment. Input JSON is bounded at 128 MiB; the combined local transfer is bounded at 256 KiB. The independent reader uses clipped-rectangle areas for restoration probabilities and exact quadratic integration from interval endpoint values, not the construction functions. Its fixed absolute comparison tolerance is 1e-11. A failed or unfavorable comparison is retained without changing its inputs or budget.
+
 ## Limitations
 
 The existing sampler uses U53 numerical-grid uniforms converted to exact fractions. The formulas above concern ideal continuous uniforms and are not exact probabilities of that finite numerical law; any comparison with its samples is an explicitly numerical approximation, not an identical-law identity.
-The four already used development histories cannot become a confirmation set. No new event allocation, holdout or experiment is supplied here.
+The four already used development histories cannot become a confirmation set. No new event allocation or holdout is supplied here.
 This preparation neither establishes a strong baseline by itself nor supports calibration, operational generalization, formal GP3 or PINN benefit. It does not repair the completed finite-particle forecasts or justify marginalizing restoration variables at later issues.
