@@ -1,8 +1,9 @@
 {
   "scope": "T1_SAME_INFORMATION_H_DATA_DEVELOPMENT_ONLY",
   "execution_status": "NOT_RUN",
-  "next_required": "SERVER_ADAPTER_AND_INDEPENDENT_READOUT",
+  "next_required": "FIXED_SOURCE_SERVER_ADMISSION_AND_EXECUTION",
   "dataset_run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_train_tune_6a18a97_r1",
+  "dataset_source_commit": "6a18a97b8e36789346d57c7cce95609b973998fe",
   "population_design_path": "configs/physics/t1_independent_supply_probability_development_design.json",
   "runtime_profile_path": "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
   "information": {
