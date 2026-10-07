@@ -118,6 +118,14 @@ The predictive distribution is a fixed importance approximation with uniform pri
 
 At the 1,270-s prediction time, all available traffic observations precede the earliest possible first restoration, 1,380 s. Under the ideal continuous restoration distribution, their likelihood depends on initial capacity $A_0$ but not on $(D_1,D_2,U)$ conditional on $A_0$. Hence $p(D_1,D_2,U\mid A_0,\mathcal O_{1270})=p(D_1,D_2,U)$. We retained the same 32 initial-loss values $q_i=1-A_{0i}$ and their unconditioned or observation-conditioned weights, replacing sampled future recoveries with the conditional marginal distribution in equation (S14). Current-state and severity distributions remained unchanged. The same four development events and both observation designs provided the comparison, averaged within each event; only the early future-loss marginals were replaced.
 
+### Learned traffic-state and supply-loss estimation
+
+The hybrid and data-only estimators receive identical available passage counts, optional density observations, incident reports and executed signal-phase histories at 1,270, 1,470 and 2,170 s. Their representation retains values, missing-record indicators and observation, availability and revision times. Counts are divided by nominal interval passage capacity, densities by jam density and times by 2,170 s. The known fixed signal plan is represented separately from delayed executed phases. Eight training supply-loss events provide 48 observation panels, and four distinct tuning events provide 24 panels. Training supervision comprises the seven normalized targets and the supply-history parameters, shared by both estimators. The unused initial-capacity coordinate under initial closure is omitted from supervision. Event identifiers and tuning targets are absent from prediction features.
+
+The hybrid estimator fits centred ridge regressions to the initial-closure indicator and four transformed supply coordinates, with an unpenalized intercept and ridge coefficient one. Closure probability is bounded to [0.05,0.95]. The physically active coordinates have independent logistic-normal proposal distributions with predicted logit means bounded to [-6,6] and logit standard deviation 1.5. Training coordinates are bounded to [0.0001,0.9999] only for their logit transformation. The learned proposal is mixed with ten percent of the assumed supply prior and corrected as in equation (S15). Each of 32 proposed histories is decoded into nondecreasing passage capacity and propagated using the conservative cumulative-flow model, shared node flows, finite road storage and prescribed signals. The full available-data likelihood retains the truncated-density normalizer in equation (S13). Weighted decoded targets define the inventory, current-loss and future-loss marginals.
+
+The data-only estimator fits seven centred ridge regressions using the same representation and coefficient one. Separate auxiliary regressions receive the shared supply supervision. Every panel of a training event is excluded together when calculating its residuals. Adding the complete 48-residual pool to a new linear prediction and restricting target values to [0,1] gives the empirical marginal distribution in equation (S16). Equal panel counts give equal residual mass to each training event. Both estimators retain the same seven targets and three equally weighted semantic score components. All predictions precede use of tuning targets; scores are averaged over prediction times and observation designs within each event, then equally over the four events. A hybrid sample with zero finite likelihood support has no conditioned distribution or score and is not omitted from the comparison.
+
 ### Observation equivalence during supply restoration
 
 Let $\mathcal H$ be a set of capacity histories sharing the known road geometry, initially empty traffic state, demand, event onset, initial report and signal plans. For traffic model $M$ and observation scheme $d$, define the information available at prediction time $\tau$ by
@@ -305,6 +313,30 @@ $$
 
 For $q=0$, the distribution is a single atom at zero. Between the distinct breakpoints $0,q_i,1$, the mixture CDF is affine and its jumps retain the point masses. Inserting $r$ among the breakpoints gives a finite analytical score calculation: if the CDF minus the observed step on an interval of width $h$ is $\alpha+\beta u$, its squared integral is $\alpha^2h+\alpha\beta h^2+\beta^2h^3/3$. Marginal quantiles are $\inf\{z:H_\delta(z)\ge p\}$, retaining atoms when their jumps cross the specified probability. Each of the three future marginals is scored separately before averaging; this does not impose independence on the common recovery history.
 
+### Conditional supply proposal and direct target marginals
+
+For input representation $x$ and supply parameters $\theta$, let $q_{\mathrm L}(\theta\mid x)$ denote the learned proposal and $p(\theta)$ the assumed supply prior. The mixture proposal and normalized importance weights are
+
+$$
+q_x(\theta)=0.9q_{\mathrm L}(\theta\mid x)+0.1p(\theta),\qquad
+\widetilde w_j=\frac{p(\theta_j)\mathcal L(\mathcal O_\tau\mid\theta_j)}{q_x(\theta_j)},\qquad
+w_j=\frac{\widetilde w_j}{\sum_{\ell=1}^{32}\widetilde w_\ell}.
+\tag{S15}
+$$
+
+The prior assigns probability $1/4$ to initial closure and $3/4$ to nonzero initial capacity. Conditional unit coordinates are independent uniforms. Probability densities are taken relative to the three-dimensional coordinate measure on the closure branch and the four-dimensional measure on the nonzero branch, together with counting measure on the branch indicator. The absent initial-capacity coordinate contributes neither a density nor a label under closure. The full mixture mass-density, including branch probability and logistic-normal Jacobians, appears in the denominator. Numerical sampling approximates the stated continuous laws.
+
+For scalar target $k$, let $e_i$ be the event containing training panel $i$, $\widehat f_k$ the full-training ridge prediction and $\widehat f_k^{(-e_i)}$ its fit without any panel from event $e_i$. The data-only marginal distribution is
+
+$$
+r_{ik}=y_{ik}-\widehat f_k^{(-e_i)}(x_i),\qquad
+F_k(z\mid x)=\frac1{48}\sum_{i=1}^{48}
+\mathbf 1\!\left\{\operatorname{clip}_{[0,1]}[\widehat f_k(x)+r_{ik}]\le z\right\}.
+\tag{S16}
+$$
+
+Equation (S10) scores each marginal before within-component and between-component averaging. Effective hybrid support is $1/\sum_jw_j^2$; it describes weight concentration, not the number of independent events or accuracy of posterior coverage.
+
 ## Supplementary Notes
 
 Independent evaluation covered the constant and gradually changing boundary sources, their physically reachable domains, active branches and attachment to the equal-value interface throughout $0<t\le T$ and $0<x<L$. Characteristic propagation occurs at $v$ for entrance sources and $-w$ for downstream sources. Only positive-length active interior contacts represent internal waves; source partitions and zero-length boundary contacts are not additional queues or independent observations.
@@ -370,6 +402,8 @@ The finite-catalogue probability measurements comprise one synthetic event whose
 The newly drawn probability measurements comprise four development events from an assumed mathematical supply distribution, not an empirically estimated incident population. Three draws, Cases 1, 3 and 4, have zero capacity immediately after loss onset, although the assumed probability of initial closure is $1/4$; this small sample composition does not represent the population severity distribution. Their repeated prediction times and observation designs are dependent within-event comparisons. The prescribed Poisson counts, truncated-normal density errors and conditional independence are synthetic assumptions rather than measured detector characteristics. Using the same continuous traffic model for truth and prediction excludes continuous–numerical discrepancy from this comparison but does not establish robustness to misspecified traffic physics or observation errors. The 32 fixed predictive histories provide a finite importance approximation, not an established strong traffic-assimilation baseline. Improved event-averaged CRPS, small effective support and the observed marginal interval containment do not establish predictive calibration, joint posterior accuracy or population coverage. The four events were used for development rather than independent calibration or final performance evaluation; they do not demonstrate operational generalization or a learned-method advantage. Early recovery integration uses ideal continuous uniforms, whereas the original histories use numerical-grid uniforms; the two distributions are not exactly identical. The initial-capacity approximation remains finite, and the same used events provide the integration comparison rather than new confirmation. The 24 future targets across eight dependent observation panels are not 24 independent calibration samples. The early likelihood factorization is not valid at 1,470 or 2,170 s, when restoration can already affect available traffic measurements.
 
 The observation-equivalence construction concerns one prediction time and a specified current J2 receiving-blockage category. Both capacity histories previously caused spillback; they are not distinguished by whether spillback ever occurred, and this comparison does not establish different historical two-signal cascade categories. Restoration of receiving capacity also leaves substantial upstream road inventory. The equivalent pair establishes an information limitation, not a population error rate, a calibrated probability distribution or a general assessment of sensor layouts. The inventory separations give lower bounds on full attainable-set diameters, not their complete extrema; equal first-road inventory in the pair does not establish identifiability over the admissible class. Current capacity-loss extrema are determined because the witnessed values attain its physical bounds, but neither its full marginal image nor the joint traffic-state image is enumerated. The pair midpoint is not thereby an optimal inventory estimate over all admissible histories, and the covering intervals are not confidence intervals. The histories belong to the same prescribed development corridor rather than independent observed incidents.
+
+The learned estimators use eight training events and four tuning events from the same assumed supply distribution. The residual pool defines seven separate marginals rather than an established calibrated joint predictive distribution. This small, used tuning set does not establish population coverage, predictive superiority over sufficiently developed traffic-assimilation methods, or a physics-informed neural-network advantage. No independent calibration or final evaluation sample enters this comparison.
 
 ## Supplementary Reference
 
