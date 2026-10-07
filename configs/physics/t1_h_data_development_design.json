@@ -1,0 +1,90 @@
+{
+  "scope": "T1_SAME_INFORMATION_H_DATA_DEVELOPMENT_ONLY",
+  "execution_status": "NOT_RUN",
+  "next_required": "SERVER_ADAPTER_AND_INDEPENDENT_READOUT",
+  "dataset_run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_train_tune_6a18a97_r1",
+  "population_design_path": "configs/physics/t1_independent_supply_probability_development_design.json",
+  "runtime_profile_path": "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "information": {
+    "input_path": "dataset-results/inference-inputs.json",
+    "train_target_path": "dataset-results/train-supervision.json",
+    "tune_target_path": "dataset-results/tune-evaluation.json",
+    "training_supply_source": "dataset-results/dataset-readout.json:events:role=train:parameters",
+    "training_supply_output": "train-supply-supervision.json",
+    "training_supply_shared_by_h_and_data": true,
+    "unused_a0_zero_branch_masked": true,
+    "record_value_mask_and_all_clocks_retained": true,
+    "fit_roles": ["train"],
+    "evaluation_roles": ["tune"],
+    "train_event_count": 8,
+    "tune_event_count": 4,
+    "issue_times_s": ["1270", "1470", "2170"],
+    "observation_designs": ["BOUNDARY_COUNTS", "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES"],
+    "event_id_or_role_as_prediction_feature": false,
+    "truth_or_future_supply_as_prediction_feature": false,
+    "future_signal_context": "KNOWN_FIXED_PLAN_NOT_FUTURE_EXECUTED_SPAT"
+  },
+  "models": {
+    "common_ridge": 1.0,
+    "parameter_search_count": 0,
+    "h": {
+      "name": "CONSERVATIVE_REFERENCE_LEARNED_SUPPLY_IMPORTANCE_PROPOSAL",
+      "learned_proposal": "RIDGE_ZERO_ATOM_AND_FOUR_INDEPENDENT_LOGIT_NORMAL_COORDINATES",
+      "logit_training_clip": 0.0001,
+      "logit_mean_bound": 6.0,
+      "gate_probability_bounds": [0.05, 0.95],
+      "logit_standard_deviation": 1.5,
+      "prior_mixture_probability": 0.1,
+      "proposals_per_panel": 32,
+      "proposal_seed_entropy": 620401,
+      "proposal_seed_indices": ["tune_event_index", "issue_index", "design_index"],
+      "weight": "FULL_VISIBLE_LIKELIHOOD_TIMES_PRIOR_MASS_DENSITY_OVER_MIXTURE_PROPOSAL_MASS_DENSITY",
+      "decoder": "CONTINUOUS_CONSERVATIVE_SERIAL_LTM_REFERENCE",
+      "zero_support": "NO_SCORE_NO_RESCUE",
+      "prior_law": "NUMERICAL_APPROXIMATION_TO_IDEAL_BERNOULLI_ATOM_AND_UNIT_UNIFORMS",
+      "existing_finite_supply_catalogue_reused": false
+    },
+    "data": {
+      "name": "DIRECT_RIDGE_EMPIRICAL_MARGINALS",
+      "targets": ["STATE_A", "STATE_B", "STATE_C", "CURRENT_LOSS", "LOSS_2250", "LOSS_2450", "LOSS_2650"],
+      "cdf_atoms": "CLIP_LINEAR_MEAN_PLUS_COMPLETE_LEAVE_ONE_TRAIN_EVENT_OUT_RESIDUAL_TO_0_1",
+      "atom_weights": "UNIFORM_BALANCED_TRAIN_PANELS",
+      "auxiliary_heads": ["INITIAL_ZERO_ATOM", "A0_NONZERO_ONLY", "D1", "U", "D2"],
+      "auxiliary_heads_are_separate_linear_heads": true,
+      "residual_pool_is_not_calibration": true,
+      "joint_law_claimed": false,
+      "traffic_solver_calls": 0
+    }
+  },
+  "comparison": {
+    "target_and_noise_definitions_unchanged": true,
+    "semantic_weights": ["1/3", "1/3", "1/3"],
+    "event_folding": "EQUAL_ISSUES_AND_DESIGNS_THEN_EQUAL_FOUR_TUNE_EVENTS",
+    "ess_ancestors_and_unique_supply_parameters_reported": true,
+    "partial_smc_is_adequate_primary_comparator": false,
+    "strong_r_cost_and_adequacy_still_unresolved": true,
+    "pinn_or_population_calibration_claim": false
+  },
+  "budget": {
+    "threads": 1,
+    "maximum_training_events": 8,
+    "maximum_tuning_panels": 24,
+    "maximum_new_continuous_solutions": 768,
+    "maximum_new_ctm_solutions": 0,
+    "maximum_construction_wall_seconds": 1800,
+    "maximum_independent_wall_seconds": 1800,
+    "maximum_wall_seconds_per_forward": 15,
+    "maximum_segments_and_root_events_per_forward": 20000,
+    "maximum_peak_rss_mib": 512,
+    "maximum_small_record_transfer_bytes": 262144
+  },
+  "stopping": {
+    "preserve_partial_and_adverse_results": true,
+    "budget_extension_or_automatic_retry": false,
+    "recompute_completed_dataset_or_smc": false,
+    "new_calibration_or_locked_events": false,
+    "formal_rplus_result_changed": false,
+    "rw2700_enabled": false,
+    "full_t1_gp2_gp3_or_real_validation": false
+  }
+}
