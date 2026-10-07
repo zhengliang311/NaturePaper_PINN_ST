@@ -42,3 +42,15 @@ def test_population_observation_and_target_contract_not_redefined():
     assert len(population["observations"]["designs"]) == 2
     assert cfg["same_information"]["truth_or_future_supply_in_inference"] is False
     assert cfg["same_information"]["formal_split_contract_replaced"] is False
+
+
+def test_next_smc_budget_counts_every_possible_panel_callback():
+    cfg = json.loads((ROOT / "configs/physics/t1_tempered_supply_smc_development_design.json").read_text())
+    cap = sum(cfg["particle_counts"]) * (1 + cfg["method"]["maximum_tempering_bridges"]) \
+        * len(cfg["issue_times_s"]) * len(cfg["observation_designs"])
+    assert cap == cfg["budget"]["maximum_likelihood_callback_evaluations"] == 9792
+    assert cfg["event_id"] == "TUNE_00" and cfg["execution_status"] == "NOT_RUN"
+    assert cfg["method"]["each_panel_starts_from_prior"] is True
+    assert cfg["method"]["early_restoration_factorization_used_at_later_issue"] is False
+    assert cfg["likelihood_has_no_evaluation_targets"] is True
+    assert cfg["stopping"]["automatic_retry_or_budget_extension"] is False
