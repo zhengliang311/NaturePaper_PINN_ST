@@ -1,0 +1,46 @@
+{
+  "new_forward_record_count": 1652,
+  "completed_physical_readout_count": 1652,
+  "unresolved_forward_record_count": 0,
+  "verified_partial": true,
+  "constructor_error": {
+    "type": "UnresolvedSerialReference",
+    "message": "UnresolvedSerialReference: SMC construction exceeded 2700 s or 512 MiB"
+  },
+  "constructor_forward_attempt_count": 2591,
+  "source_commit": "eaeb35eab2bac178f1a8b7bb7270d303851879cb",
+  "environment": {
+    "hostname": "erzhu419-Super-Server",
+    "machine": "x86_64",
+    "kernel_release": "6.17.0-40-generic",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+    "numpy": "2.4.4",
+    "numpy_module_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "cpu_affinity": [
+      23
+    ],
+    "pid": 1958463,
+    "ppid": 1940870,
+    "analysis_allocation_id": "pinned-cpu-supply-smc-e5349d117e4743f0ab8e8b338c06540c",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "scope": "T1_SAME_INFORMATION_R_NUMERICAL_PROTOTYPE_ONLY",
+  "error": {
+    "type": "RuntimeError",
+    "message": "independent SMC 2700 s/512 MiB budget"
+  },
+  "all_requested_checks_passed": false,
+  "elapsed_seconds": 2700.0110355259385,
+  "peak_rss_mib": 66.62109375,
+  "formal_rplus_result_changed": false,
+  "rw2700_enabled": false,
+  "strong_r_calibration_pinn_or_real_validation": false,
+  "scientific_status": "PARTIAL"
+}
