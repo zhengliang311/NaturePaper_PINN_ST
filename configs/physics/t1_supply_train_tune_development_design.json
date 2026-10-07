@@ -1,0 +1,45 @@
+{
+  "scope": "T1_SAME_INFORMATION_TRAIN_TUNE_PREPARATION_ONLY",
+  "execution_status": "NOT_RUN",
+  "population_design_path": "configs/physics/t1_independent_supply_probability_development_design.json",
+  "allocations": [
+    {"role": "train", "prefix": "TRAIN", "event_count": 8, "event_seed": 618101, "observation_seed": 618201},
+    {"role": "tune", "prefix": "TUNE", "event_count": 4, "event_seed": 618102, "observation_seed": 618202}
+  ],
+  "future_roles": {
+    "calibration": {"generated_count": 0, "provisional_technical_count": 32, "seed": null, "generation_condition": "METHODS_AND_CALIBRATION_RULE_FIXED"},
+    "locked_test": {"generated_count": 0, "provisional_technical_count": 64, "seed": null, "generation_condition": "CALIBRATION_COMPLETE_AND_EVALUATION_RULES_FIXED"},
+    "counts_are_not_confirmatory_power_design": true
+  },
+  "same_information": {
+    "inference_file": "inference-inputs.json",
+    "train_labels_file": "train-supervision.json",
+    "tune_labels_file": "tune-evaluation.json",
+    "all_methods_share_event_observation_stream": true,
+    "train_labels_allowed_for_fitting_only": true,
+    "tune_labels_allowed_for_method_selection_only": true,
+    "truth_or_future_supply_in_inference": false,
+    "original_four_used_events_in_new_allocation": false,
+    "formal_split_contract_replaced": false
+  },
+  "budget": {
+    "threads": 1,
+    "maximum_new_continuous_solutions": 12,
+    "maximum_new_ctm_solutions": 0,
+    "maximum_wall_seconds_per_new_candidate": 15,
+    "maximum_wall_seconds_construction_total": 60,
+    "maximum_segments_and_root_events_per_new_candidate": 20000,
+    "maximum_independent_readout_wall_seconds_total": 60,
+    "maximum_peak_rss_mib": 512,
+    "maximum_small_record_transfer_bytes": 262144
+  },
+  "stopping": {
+    "automatic_retry_or_extra_events": false,
+    "preserve_partial_output": true,
+    "replay_of_previous_event_solutions": false,
+    "pinn_or_reference_performance_claim": false,
+    "formal_rplus_result_changed": false,
+    "rw2700_enabled": false,
+    "full_t1_gp2_gp3_or_real_validation": false
+  }
+}

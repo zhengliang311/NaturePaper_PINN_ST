@@ -1,0 +1,9 @@
+# Same information train and tune preparation
+
+Status: NOT_RUN. New fixed allocation: eight train and four tune events, twelve continuous solutions, no CTM or previously completed trajectory replay. Separate role seeds and one observation stream per event preserve all original issue times, availability clocks, geometry, demand, supply law and three target components. Inference, train supervision and tune evaluation are separate files; calibration/locked-test generation remains zero. Prospective technical counts do not replace the formal DRAFT city/event split or a power design.
+
+29 artificial tests passed in 2.78 s. A reachable fresh-entry import collision was caught before execution and removed from this new parent; bundled Python lacked pytest, so artificial tests used the existing local Python. Neither issue is traffic evidence. Sampler tests use artificial likelihoods only; its real forward calls and complete numerical comparison remain NOT_RUN. No new model score or manuscript performance result is claimed.
+
+GPU2 once-read hostname, registered Python existence and new output-directory nonexistence checks succeeded. Execution requires the new committed source, current SOP §9 admission and actual parent/construction/independent exits in one CPU23/single-thread allocation. Each construction and independent stage is capped at 60 s/512 MiB; each trajectory 15 s/20,000 events. Preserve failures without larger allocations. Small logs/summaries only; no dataset or labels pulled locally.
+
+This action serves v2.2 §7.1 and SOP §4–5: prepare common information for a bounded R numerical prototype, followed by H/data and physically eligible P. The completed early-restoration integral is not extended. Formal R+ negative, RW/2700 unused, T2 HOLD, unfinished T1/GP2 and lawful real-data linkage gaps remain. The twelve synthetic events are development resources, not reality or independent confirmation.
