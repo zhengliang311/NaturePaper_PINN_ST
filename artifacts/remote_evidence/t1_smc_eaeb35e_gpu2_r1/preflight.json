@@ -1,0 +1,54 @@
+{
+  "admitted": true,
+  "allocation_id": "pinned-cpu-supply-smc-e5349d117e4743f0ab8e8b338c06540c",
+  "budget": {
+    "maximum_constructor_wall_seconds": 2700,
+    "maximum_independent_wall_seconds": 2700,
+    "maximum_likelihood_callback_evaluations": 9792,
+    "maximum_new_continuous_solutions": 9792,
+    "maximum_new_ctm_solutions": 0,
+    "maximum_peak_rss_mib": 512,
+    "maximum_segments_and_root_events_per_forward": 20000,
+    "maximum_small_record_transfer_bytes": 262144,
+    "maximum_wall_seconds_per_forward": 15,
+    "threads": 1
+  },
+  "evidence_scope": "T1_SAME_INFORMATION_R_NUMERICAL_PROTOTYPE_ONLY",
+  "full_t1_gp2_gp3_pinn_or_real_validation": false,
+  "not_applicable": {
+    "checkpoint": "NO_TRAINING",
+    "gpu": "NOT_USED"
+  },
+  "parent_pid": 1940870,
+  "run_id": "t1-supply-smc-212bc448b95e4668825f6f79f9b9db23",
+  "runtime": {
+    "cpu_affinity": [
+      23
+    ],
+    "float64_itemsize": 8,
+    "hostname": "erzhu419-Super-Server",
+    "kernel": "6.17.0-40-generic",
+    "machine": "x86_64",
+    "numpy_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "numpy_version": "2.4.4",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python_version": "3.11.15",
+    "system": "Linux",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0",
+      "PYTHONNOUSERSITE": "1"
+    }
+  },
+  "runtime_mismatch": {},
+  "runtime_profile": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/source/configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "scientific_config": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/source/configs/physics/t1_tempered_supply_smc_development_design.json",
+  "source": {
+    "commit": "eaeb35eab2bac178f1a8b7bb7270d303851879cb",
+    "dirty": false,
+    "status_porcelain": ""
+  },
+  "started_at_utc": "2026-10-07T00:34:02.313336Z"
+}

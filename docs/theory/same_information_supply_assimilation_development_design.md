@@ -2,7 +2,7 @@
 
 The next development comparison estimates road inventories, current supply loss and future restoration from the same delayed passage counts, optional density measurements, initial report and executed signal history. It implements the S-Core task in research plan section 7.1, rather than extending the completed early restoration integral. The previous four synthetic events remain used development examples.
 
-The twelve-event input preparation completed on 2026-10-07, with independent physical, observation and role readout. The sampler's traffic-inference comparison remains unrun; its bounded prospective specification is `configs/physics/t1_tempered_supply_smc_development_design.json`.
+The twelve-event input preparation completed on 2026-10-07, with independent physical, observation and role readout. The bounded sampler comparison started on GPU2 at 00:34:02 UTC under `configs/physics/t1_tempered_supply_smc_development_design.json`; no completed numerical readout is yet available. Execution evidence is in `docs/audits/t1_tempered_supply_smc_launch_2026-10-07.md`.
 
 ## Event allocation and information
 

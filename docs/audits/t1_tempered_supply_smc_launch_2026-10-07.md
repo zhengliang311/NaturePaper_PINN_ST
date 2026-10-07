@@ -1,0 +1,7 @@
+# Whole panel traffic supply SMC launch
+
+Fixed experiment source `eaeb35eab2bac178f1a8b7bb7270d303851879cb` is deployed in GPU2 `/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/source`; new output is `/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_r1`. The 46,282-byte incremental source transfer and fresh Linux help exited zero, with clean source and zero traffic in that import check.
+
+The parent actually started at 2026-10-07T00:34:02.313336Z (08:34:02 Beijing), PID 1940870, watcher 1940869, allocation `pinned-cpu-supply-smc-e5349d117e4743f0ab8e8b338c06540c`, run `t1-supply-smc-212bc448b95e4668825f6f79f9b9db23`. Admission is true, runtime mismatch empty, source clean, CPU23 and single-thread environment match the registered current profile. One small read observed constructor PID 1940876 running; no actual child exit, independent result or host completion was yet available. RUNNING is not a validated numerical result.
+
+Five complete small launch/admission/observation records are saved at `artifacts/remote_evidence/t1_smc_eaeb35e_gpu2_r1`. The observation file is a process snapshot, not a completion receipt. No full physical or inference evidence was pulled. No completed dataset or prior study was rechecked. Main/SI remain unchanged. Next read only the small current summaries, actual exit records and process state; do not redeploy or restart this attempt. Read each target's numerical difference only after the fixed independent readout and current completion records support it, preserving any partial, failed or unfavorable result.

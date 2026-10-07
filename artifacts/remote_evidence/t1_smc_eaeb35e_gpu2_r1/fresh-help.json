@@ -1,0 +1,8 @@
+{
+  "commit": "eaeb35eab2bac178f1a8b7bb7270d303851879cb",
+  "dirty": false,
+  "exit_code": 0,
+  "stdout": "usage: run_t1_tempered_supply_smc.py [-h] --config CONFIG --runtime-profile\n                                     RUNTIME_PROFILE --output-dir OUTPUT_DIR\n                                     --source-commit SOURCE_COMMIT\n\nOne admitted server allocation for bounded traffic SMC and independent\nreadout.\n\noptions:\n  -h, --help            show this help message and exit\n  --config CONFIG\n  --runtime-profile RUNTIME_PROFILE\n  --output-dir OUTPUT_DIR\n  --source-commit SOURCE_COMMIT\n",
+  "stderr": "",
+  "traffic_steps": 0
+}

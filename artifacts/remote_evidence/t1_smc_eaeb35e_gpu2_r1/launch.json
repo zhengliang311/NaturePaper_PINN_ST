@@ -1,0 +1,21 @@
+{
+  "pid": 1940870,
+  "started_at_utc": "2026-10-07T00:34:02.157460+00:00",
+  "command": [
+    "taskset",
+    "-c",
+    "23",
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "-B",
+    "scripts/remote/run_t1_tempered_supply_smc.py",
+    "--config",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/source/configs/physics/t1_tempered_supply_smc_development_design.json",
+    "--runtime-profile",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/source/configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+    "--source-commit",
+    "eaeb35eab2bac178f1a8b7bb7270d303851879cb",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_r1"
+  ],
+  "source_commit": "eaeb35eab2bac178f1a8b7bb7270d303851879cb"
+}

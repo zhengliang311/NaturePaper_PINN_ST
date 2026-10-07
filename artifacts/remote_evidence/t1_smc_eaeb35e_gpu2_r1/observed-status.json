@@ -1,0 +1,17 @@
+{
+  "scope": "ONE_READ_AFTER_ACTUAL_LAUNCH_NOT_A_COMPLETION_RECEIPT",
+  "source_commit": "eaeb35eab2bac178f1a8b7bb7270d303851879cb",
+  "parent_pid": 1940870,
+  "constructor_pid": 1940876,
+  "actual_process_observation": "    PID    PPID STAT     ELAPSED COMMAND\n1940870 1940869 S          00:37 /home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python -B scripts/remote/run_t1_tempered_supply_smc.py --config /home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/source/configs/physics/t1_tempered_supply_smc_development_design.json --runtime-profile /home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/source/configs/environments/t1_two_signal_supply_loss_cpu_runtime.json --source-commit eaeb35eab2bac178f1a8b7bb7270d303851879cb --output-dir /home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_r1\n",
+  "actual_child_observation": "    PID    PPID STAT     ELAPSED COMMAND\n1940876 1940870 R          00:37 /home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python -B /home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/source/scripts/run_t1_tempered_supply_smc.py --config /home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/source/configs/physics/t1_tempered_supply_smc_development_design.json --source-commit eaeb35eab2bac178f1a8b7bb7270d303851879cb --allocation-id pinned-cpu-supply-smc-e5349d117e4743f0ab8e8b338c06540c --output-dir /home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_r1/smc-results --server-execution-ack ACK_SERVER_ONLY_T1_TEMPERED_SUPPLY_SMC\n",
+  "process_records": {},
+  "logs": {
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/launch.log": "",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_stage/supervisor.log": "",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_smc_eaeb35e_r1/smc-results/run.log": ""
+  },
+  "completion_record_observed": false,
+  "independent_record_observed": false,
+  "scientific_result_available": false
+}
