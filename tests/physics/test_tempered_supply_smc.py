@@ -1,5 +1,6 @@
 """Artificial cube and likelihood fixtures only: no traffic or real records."""
 from fractions import Fraction as Q
+import json
 import math
 from pathlib import Path
 import sys
@@ -169,3 +170,101 @@ def test_invalid_callback_is_not_clipped_or_substituted():
     )
     assert result["status"] == "UNRESOLVED_LIKELIHOOD" and result["evaluation_count"] == 1
     assert "NaN" in result["error"]
+
+
+def test_trace_does_not_change_result_rng_order_or_evaluation_counts():
+    def run(rng, callback=None):
+        return module.run_tempered_supply_smc(
+            lambda z: -2 * z[0], n_particles=4, rng=rng, evaluation_limit=100,
+            initial_latents=cube([.1, .2, .5, .8]), trace_callback=callback,
+        )
+    plain_rng, traced_rng = np.random.default_rng(41), np.random.default_rng(41)
+    records = []
+    plain, traced = run(plain_rng), run(traced_rng, records.append)
+    assert traced == plain
+    assert plain_rng.bit_generator.state == traced_rng.bit_generator.state
+    assert [r["sequence"] for r in records] == list(range(len(records)))
+    assert records[0]["event"] == "start" and records[-1]["event"] == "finish"
+    assert len([r for r in records if r["event"] == "initial"]) == 4
+    for record in records:
+        json.dumps(record, allow_nan=False)
+        if record["event"] == "move" and record["status"] == "COMPLETE":
+            raw, previous = np.array(record["proposal_raw"]), np.array(record["previous_latent"])
+            if record["kernel"] == "INDEPENDENT_UNIFORM":
+                expected = raw
+            else:
+                folded = np.mod(previous + raw, 2.)
+                expected = np.minimum(folded, 2 - folded)
+            assert np.array(record["proposal_latent"]) == pytest.approx(expected)
+            assert record["evaluation_count_after"] == record["evaluation_count_before"] + 1
+    assert records[-1]["ancestors"] == traced["ancestors"]
+
+
+def test_trace_preserves_hard_support_weighting_and_systematic_resampling_draw():
+    records = []
+    rng = ScriptedRng(uniforms=[.5] + [.9, .5] * 4)
+    result = module.run_tempered_supply_smc(
+        lambda z: 0. if z[0] < .25 else -math.inf, n_particles=4, rng=rng,
+        evaluation_limit=8, initial_latents=cube([.1, .5, .6, .7]),
+        trace_callback=records.append,
+    )
+    support = next(r for r in records if r["event"] == "support_conditioning")
+    assert support["weights_before"] == [.25] * 4 and support["weights_after"] == [1., 0., 0., 0.]
+    assert support["finite_flags"] == [True, False, False, False]
+    resampling = next(r for r in records if r["event"] == "resample")
+    assert resampling["context"] == "SUPPORT_CONDITIONING"
+    assert resampling["uniform"] == .5 and resampling["indices"] == [0] * 4
+    assert resampling["ancestors_before"] == [0, 1, 2, 3]
+    assert resampling["ancestors_after"] == result["ancestors"] == [0] * 4
+    assert resampling["weights_after"] == [.25] * 4 and resampling["post_ess"] == 4
+
+
+def test_trace_records_budget_unattempted_move_without_random_draws():
+    records = []
+    result = module.run_tempered_supply_smc(
+        lambda _: 0., n_particles=2, rng=np.random.default_rng(1),
+        evaluation_limit=3, initial_latents=cube([.1, .8]), trace_callback=records.append,
+    )
+    moves = [r for r in records if r["event"] == "move"]
+    assert [r["status"] for r in moves] == ["COMPLETE", "BUDGET_NOT_ATTEMPTED"]
+    stopped = moves[-1]
+    assert stopped["evaluation_count_before"] == stopped["evaluation_count_after"] == 3
+    assert stopped["mixture_uniform"] is stopped["proposal_raw"] is stopped["accept_uniform"] is None
+    assert stopped["accepted"] is None and stopped["likelihood_status"] == "NOT_EVALUATED"
+    assert records[-1]["status"] == result["status"] == "BUDGET_STOPPED"
+
+
+def test_trace_records_invalid_initial_callback_without_nonfinite_json_number():
+    records = []
+    result = module.run_tempered_supply_smc(
+        lambda _: math.nan, n_particles=2, rng=np.random.default_rng(1),
+        evaluation_limit=4, initial_latents=cube([.1, .8]), trace_callback=records.append,
+    )
+    initial = records[1]
+    assert initial["event"] == "initial" and initial["likelihood_status"] == "INVALID"
+    assert initial["invalid_value"] == "nan" and initial["log_likelihood"] is None
+    assert initial["evaluation_count_after"] == 1 and result["status"] == "UNRESOLVED_LIKELIHOOD"
+    assert records[-1]["evaluated_flags"] == [False, False]
+    for record in records:
+        json.dumps(record, allow_nan=False)
+
+
+def test_trace_retains_failed_proposal_before_acceptance_draw():
+    records, calls = [], []
+    def likelihood(z):
+        calls.append(z.copy())
+        return 0. if len(calls) <= 2 else math.inf
+    result = module.run_tempered_supply_smc(
+        likelihood, n_particles=2, rng=np.random.default_rng(1),
+        evaluation_limit=4, initial_latents=cube([.1, .8]), trace_callback=records.append,
+    )
+    move = next(r for r in records if r["event"] == "move")
+    assert move["status"] == "ERROR" and move["likelihood_status"] == "INVALID"
+    assert move["invalid_value"] == "inf" and move["proposal_latent"] is not None
+    assert move["accept_uniform"] is move["accepted"] is None
+    assert move["log_ratio_kind"] == "UNCOMPUTED"
+    assert move["evaluation_count_before"] == 2 and move["evaluation_count_after"] == 3
+    assert result["moves_attempted"] == 1 and result["evaluation_count"] == len(calls) == 3
+    assert result["status"] == "UNRESOLVED_LIKELIHOOD"
+    for record in records:
+        json.dumps(record, allow_nan=False)

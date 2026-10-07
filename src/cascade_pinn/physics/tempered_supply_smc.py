@@ -90,17 +90,24 @@ def next_tempering_beta(beta, weights, log_likelihood, target_fraction=.8):
 def _systematic_resample(weights, rng):
     cumulative = np.cumsum(weights)
     cumulative[-1] = 1.
-    positions = (np.arange(len(weights)) + float(rng.random())) / len(weights)
-    return np.searchsorted(cumulative, positions, side="right")
+    uniform = float(rng.random())
+    positions = (np.arange(len(weights)) + uniform) / len(weights)
+    return np.searchsorted(cumulative, positions, side="right"), uniform
 
 
 class _EvaluationLimit(Exception):
     pass
 
 
+class _InvalidLikelihood(ValueError):
+    def __init__(self, value):
+        self.invalid_value = str(value)
+        super().__init__("likelihood callback returned NaN or positive infinity")
+
+
 def run_tempered_supply_smc(
     log_likelihood, *, n_particles, rng, evaluation_limit, initial_latents=None,
-    bridge_limit=16, global_mixture_probability=.10,
+    bridge_limit=16, global_mixture_probability=.10, trace_callback=None,
 ):
     """Start at the uniform latent prior and temper a full visible likelihood.
 
@@ -111,6 +118,10 @@ def run_tempered_supply_smc(
     their MH acceptance needs only the tempered likelihood ratio. Caller
     caching may avoid repeated physical solves, but callback calls are counted
     exactly and no automatic budget increase occurs.
+
+    ``trace_callback`` streams transition and random-draw records. It does not
+    change the random calls, numerical policy or evaluation budget. Callback
+    errors and unattempted budget-limited transitions are retained explicitly.
     """
     if (n_particles < 2 or evaluation_limit < 0 or bridge_limit < 1
             or not 0 <= global_mixture_probability <= 1):
@@ -125,6 +136,29 @@ def run_tempered_supply_smc(
     ancestors = np.arange(n_particles)
     beta, evaluations, attempted, accepted = 0., 0, 0, 0
     bridges, support_record = [], None
+    trace_sequence = 0
+
+    def emit(event, **fields):
+        nonlocal trace_sequence
+        if trace_callback is not None:
+            trace_callback({"event": event, "sequence": trace_sequence, **fields})
+            trace_sequence += 1
+
+    def scalar_record(value):
+        return float(value) if math.isfinite(value) else None
+
+    def failure_fields(exc, before):
+        return {"error": f"{type(exc).__name__}: {exc}",
+                "evaluation_count_before": before, "evaluation_count_after": evaluations,
+                "likelihood_status": "NOT_EVALUATED" if before == evaluations else
+                ("INVALID" if isinstance(exc, _InvalidLikelihood) else "ERROR"),
+                "invalid_value": getattr(exc, "invalid_value", None)}
+
+    emit("start", n_particles=n_particles, evaluation_limit=evaluation_limit,
+         bridge_limit=bridge_limit, global_mixture_probability=global_mixture_probability,
+         initial_latents=latents.tolist(), conditional_ess_target_fraction=.8,
+         resampling_ess_fraction=.5, tempering_bisections=40,
+         reflected_gaussian_sigma=.10, moves_per_bridge=1)
 
     def evaluate(latent):
         nonlocal evaluations
@@ -133,7 +167,7 @@ def run_tempered_supply_smc(
         evaluations += 1
         value = float(log_likelihood(np.array(latent, copy=True)))
         if math.isnan(value) or value == math.inf:
-            raise ValueError("likelihood callback returned NaN or positive infinity")
+            raise _InvalidLikelihood(value)
         return value
 
     def diagnostics():
@@ -150,28 +184,51 @@ def run_tempered_supply_smc(
         }
 
     def finish(status, error=None):
-        return {
+        result = {
             "status": status, "latents": latents.tolist(), "weights": weights.tolist(),
             "log_likelihood": [float(v) if math.isfinite(v) else None for v in values],
             "zero_likelihood_flags": np.isneginf(values).tolist(),
             "evaluated_flags": (~np.isnan(values)).tolist(), "beta": beta,
+            "ancestors": ancestors.tolist(),
             "evaluation_count": evaluations, "moves_attempted": attempted,
             "moves_accepted": accepted, "bridges": bridges,
             "support_conditioning": support_record, "error": error, **diagnostics(),
         }
+        emit("finish", **{key: value for key, value in result.items()
+                          if key not in ("bridges", "support_conditioning")})
+        return result
 
-    def resample_if_needed():
+    def resample_if_needed(context, bridge_index=None):
         nonlocal latents, values, weights, ancestors
+        before_weights, before_ancestors = weights.tolist(), ancestors.tolist()
         resampled = effective_sample_size(weights) < .5 * n_particles
+        uniform, indices = None, np.arange(n_particles)
         if resampled:
-            indices = _systematic_resample(weights, rng)
+            indices, uniform = _systematic_resample(weights, rng)
             latents, values, ancestors = latents[indices], values[indices], ancestors[indices]
             weights = np.full(n_particles, 1. / n_particles)
+        emit("resample", context=context, bridge_index=bridge_index, beta=beta,
+             resampled=resampled, uniform=uniform, indices=indices.tolist(),
+             ancestors_before=before_ancestors, ancestors_after=ancestors.tolist(),
+             weights_before=before_weights, weights_after=weights.tolist(),
+             post_ess=effective_sample_size(weights))
         return resampled
 
     try:
         for index in range(n_particles):
-            values[index] = evaluate(latents[index])
+            before = evaluations
+            initial_event = {"index": index, "latent": latents[index].tolist()}
+            try:
+                values[index] = evaluate(latents[index])
+            except Exception as exc:
+                emit("initial", **initial_event, log_likelihood=None, zero_likelihood=False,
+                     **failure_fields(exc, before))
+                raise
+            emit("initial", **initial_event, log_likelihood=scalar_record(values[index]),
+                 zero_likelihood=bool(np.isneginf(values[index])),
+                 likelihood_status="FINITE" if math.isfinite(values[index]) else "ZERO",
+                 error=None, invalid_value=None, evaluation_count_before=before,
+                 evaluation_count_after=evaluations)
         finite = np.isfinite(values)
         if not np.any(finite):
             return finish("NO_SUPPORT", "all initial likelihoods are zero")
@@ -179,10 +236,13 @@ def run_tempered_supply_smc(
         # Condition on its positive support before the continuous CESS path;
         # no epsilon likelihood or new particles are inserted.
         if not np.all(finite):
+            before_weights = weights.tolist()
             weights = finite.astype(float) / int(np.sum(finite))
             support_record = {"pre_ess": float(n_particles), "post_weight_ess":
                               effective_sample_size(weights), "zero_count": int(np.sum(~finite))}
-            support_record["resampled"] = resample_if_needed()
+            emit("support_conditioning", beta=beta, weights_before=before_weights,
+                 weights_after=weights.tolist(), finite_flags=finite.tolist(), **support_record)
+            support_record["resampled"] = resample_if_needed("SUPPORT_CONDITIONING")
             support_record.update({"post_resample_ess": effective_sample_size(weights),
                                    "unique_ancestors": len(np.unique(ancestors))})
         while beta < 1.:
@@ -195,31 +255,68 @@ def run_tempered_supply_smc(
             row = {"beta_before": beta, "beta_after": next_beta,
                    "conditional_ess": conditional_ess(weights, values, delta),
                    "pre_weight_ess": effective_sample_size(weights)}
+            before_weights = weights.tolist()
             with np.errstate(divide="ignore"):
                 weights = normalized_log_weights(np.log(weights) + delta * values)
             beta = next_beta
             row["post_weight_ess"] = effective_sample_size(weights)
-            row["resampled"] = resample_if_needed()
+            bridge_index = len(bridges)
+            emit("bridge", bridge_index=bridge_index, weights_before=before_weights,
+                 weights_after=weights.tolist(), log_likelihood=[scalar_record(v) for v in values],
+                 zero_likelihood_flags=np.isneginf(values).tolist(), **row)
+            row["resampled"] = resample_if_needed("BRIDGE", bridge_index)
             row["post_resample_ess"] = effective_sample_size(weights)
             row.update(moves_attempted=0, moves_accepted=0)
             bridges.append(row)
             for index in range(n_particles):
+                before = evaluations
+                move_event = {"bridge_index": bridge_index, "index": index, "beta": beta,
+                              "previous_latent": latents[index].tolist(),
+                              "previous_log_likelihood": scalar_record(values[index]),
+                              "previous_zero_likelihood": bool(np.isneginf(values[index])),
+                              "ancestor": int(ancestors[index]), "mixture_uniform": None,
+                              "kernel": None, "proposal_raw": None, "proposal_latent": None,
+                              "proposal_log_likelihood": None, "proposal_zero_likelihood": False,
+                              "accept_uniform": None, "log_ratio": None,
+                              "log_ratio_kind": "UNCOMPUTED", "accepted": None}
                 if evaluations >= evaluation_limit:
-                    raise _EvaluationLimit("likelihood callback evaluation limit reached")
-                proposal = (rng.random(5) if float(rng.random()) < global_mixture_probability
-                            else reflect_unit_cube(latents[index] + rng.normal(0., .10, 5)))
+                    exc = _EvaluationLimit("likelihood callback evaluation limit reached")
+                    emit("move", **move_event, status="BUDGET_NOT_ATTEMPTED",
+                         **failure_fields(exc, before))
+                    raise exc
+                mixture_uniform = float(rng.random())
+                is_uniform = mixture_uniform < global_mixture_probability
+                raw = rng.random(5) if is_uniform else rng.normal(0., .10, 5)
+                proposal = raw if is_uniform else reflect_unit_cube(latents[index] + raw)
+                move_event.update(mixture_uniform=mixture_uniform, proposal_raw=raw.tolist(),
+                                  proposal_latent=proposal.tolist(), kernel="INDEPENDENT_UNIFORM"
+                                  if is_uniform else "REFLECTED_GAUSSIAN")
                 attempted += 1
                 row["moves_attempted"] += 1
-                proposed_value = evaluate(proposal)
+                try:
+                    proposed_value = evaluate(proposal)
+                except Exception as exc:
+                    emit("move", **move_event, status="ERROR", **failure_fields(exc, before))
+                    raise
                 log_ratio = beta * (proposed_value - values[index]) if math.isfinite(
                     proposed_value) else -math.inf
                 uniform = float(rng.random())
-                if math.isfinite(proposed_value) and (
+                is_accepted = bool(math.isfinite(proposed_value) and (
                     uniform == 0. or math.log(uniform) <= min(0., log_ratio)
-                ):
+                ))
+                move_event.update(proposal_log_likelihood=scalar_record(proposed_value),
+                                  proposal_zero_likelihood=bool(np.isneginf(proposed_value)),
+                                  accept_uniform=uniform, log_ratio=scalar_record(log_ratio),
+                                  log_ratio_kind="FINITE" if math.isfinite(log_ratio) else
+                                  ("POS_INF" if log_ratio > 0 else "NEG_INF"),
+                                  accepted=is_accepted)
+                if is_accepted:
                     latents[index], values[index] = proposal, proposed_value
                     accepted += 1
                     row["moves_accepted"] += 1
+                emit("move", **move_event, status="COMPLETE", error=None, invalid_value=None,
+                     likelihood_status="FINITE" if math.isfinite(proposed_value) else "ZERO",
+                     evaluation_count_before=before, evaluation_count_after=evaluations)
             row.update(diagnostics())
         return finish("COMPLETE")
     except _EvaluationLimit as exc:
