@@ -33,4 +33,16 @@ Each row uses the same within-history averaging as panel a. Cases 1–4 correspo
 
 The count-only scheme has 51 available records; density augmentation gives 84. Effective support is $1/\sum_i w_i^2$ for the finite posterior particle weights. Containment columns refer to the density-augmented central 95% marginal intervals, with three inventory, one current-loss and three future-loss targets. Future targets are evaluated at 2,250, 2,450 and 2,650 s. Concentration and lower composite CRPS do not imply interval calibration. The four histories provide development evidence under an assumed generator, not held-out evaluation or measurements of real incidents.
 
-Source data: [Marginal scores, intervals and finite predictive support](figures/source_data_extended_data_table_7.json); [Sampled capacity histories](figures/source_data_extended_data_table_7_supply_histories.json).
+## d, Early recovery forecasts after conditional integration
+
+| Supply history | Sampled prior recovery CRPS | Integrated prior recovery CRPS | Sampled conditioned recovery CRPS | Integrated conditioned recovery CRPS |
+| --- | ---: | ---: | ---: | ---: |
+| Case 1 | 0.1664542 | 0.1826789 | 0.1605888 | 0.1488699 |
+| Case 2 | 0.0998582 | 0.0516481 | 0.0353360 | 0.0279575 |
+| Case 3 | 0.1037524 | 0.0488612 | 0.2096809 | 0.0791771 |
+| Case 4 | 0.0838205 | 0.0461116 | 0.1658060 | 0.0671073 |
+| Equal-history mean | 0.1134713 | 0.0823249 | 0.1428529 | 0.0807780 |
+
+This comparison uses only the 1,270 s prediction, before the earliest possible restoration at 1,380 s. The initial-capacity proposals and their weights are unchanged; unobserved restoration variables are integrated under the ideal continuous uniform law. Scores are equally averaged over the two existing observation schemes within each history, then over the four used development histories. Current inventory and capacity-loss components remain unchanged; the early conditioned composite CRPS is 0.0708495 with sampled restoration and 0.0501578 after integration. Case 1's prior recovery score increases despite the lower average. All three integrated future-loss intervals contain the evaluation truth in each early panel, but their dependent containment does not establish population calibration. The ideal-law integration is not an identical-law identity for the U53 numerical-grid sampler. Panels a–c and the original later predictions are unchanged.
+
+Source data: [Marginal scores, intervals and finite predictive support](figures/source_data_extended_data_table_7.json); [Sampled capacity histories](figures/source_data_extended_data_table_7_supply_histories.json); [Early recovery integration](figures/source_data_extended_data_table_7_early_recovery.json).

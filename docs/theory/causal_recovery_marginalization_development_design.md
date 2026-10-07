@@ -1,6 +1,6 @@
 # Causal marginalization of future traffic supply recovery
 
-Status: implementation preparation, **NOT_RUN**. The bounded comparison is specified in `configs/physics/t1_recovery_marginalization_development_design.json`; no new traffic calculation is included.
+Status: the bounded comparison was completed on 2026-10-07; see `docs/audits/t1_recovery_marginalization_result_2026-10-07.md`. Its prospective specification is retained in `configs/physics/t1_recovery_marginalization_development_design.json`; no new traffic calculation was included.
 
 The objective is to integrate unobserved restoration parameters before assessing a stronger conservation-based probability estimator. This is a new algorithmic comparison, not a modification of the completed 32-particle results.
 
