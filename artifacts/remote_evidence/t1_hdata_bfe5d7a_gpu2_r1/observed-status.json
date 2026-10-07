@@ -1,0 +1,22 @@
+{
+  "scope": "SMALL_READONLY_LAUNCH_OBSERVATION_NOT_COMPLETION_RECEIPT",
+  "source_commit": "bfe5d7a310e5bee9559842f6d34931a18e841817",
+  "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_hdata_bfe5d7a_r1",
+  "started_at_utc": "2026-10-07T13:41:06.861035Z",
+  "parent_pid": 2147590,
+  "watcher_pid": 2147589,
+  "run_id": "t1-h-data-6c58aa9035ab478e91ea65dd78a77fb7",
+  "allocation_id": "pinned-cpu-h-data-43d8284cff9f4fc69f9ff9d9f3457409",
+  "admitted": true,
+  "runtime_mismatch": {},
+  "dirty": false,
+  "cpu_affinity": [23],
+  "single_thread": true,
+  "parent_process_present": true,
+  "construction_log_last_observed": "2026-10-07T13:41:07.755409+00:00 TUNE_00:1270:BOUNDARY_COUNTS START",
+  "actual_parent_exit": null,
+  "actual_child_exit": null,
+  "actual_independent_exit": null,
+  "host_completion_observed": false,
+  "scientific_result": "NOT_YET_OBSERVED"
+}
