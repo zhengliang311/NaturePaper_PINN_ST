@@ -1,0 +1,1498 @@
+{
+  "completed_physical_readout_count": 768,
+  "new_forward_record_count": 768,
+  "unresolved_forward_record_count": 0,
+  "verified_panel_count": 24,
+  "panels": [
+    {
+      "panel_id": "TUNE_00:1270:BOUNDARY_COUNTS",
+      "event_id": "TUNE_00",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 18.78404095214536,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.58264691279208,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.05223981736035176,
+          "components": {
+            "state": {
+              "mean_crps": 0.0031420730816533182,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.02179562163672482,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.13178175736267714,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.13114933828941613,
+          "components": {
+            "state": {
+              "mean_crps": 0.0427523345778249,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.1253214830934884,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.2253741971969351,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_00:1270:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_00",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 19.166885273301983,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.5938194636302939,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.06677622670732418,
+          "components": {
+            "state": {
+              "mean_crps": 0.0033229083335242133,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.022908894447405164,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.17409687734104318,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.13115821219479187,
+          "components": {
+            "state": {
+              "mean_crps": 0.04269800130571269,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.12520995326546117,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.22556668201320174,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_00:1470:BOUNDARY_COUNTS",
+      "event_id": "TUNE_00",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 13.097008052089887,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.8259755465099086,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.04931025922439636,
+          "components": {
+            "state": {
+              "mean_crps": 0.00137876468256875,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.0053072324945940665,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.14124478049602626,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.16785957237045027,
+          "components": {
+            "state": {
+              "mean_crps": 0.15562404817916767,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.10939348172294629,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.23856118720923689,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_00:1470:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_00",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 16.72682672271318,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.9051050122146439,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.04318595608667036,
+          "components": {
+            "state": {
+              "mean_crps": 0.0001351848822019883,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.00013518488220198827,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.1292874984956071,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.15520020297574963,
+          "components": {
+            "state": {
+              "mean_crps": 0.09248066897519391,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.08097397967205944,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.29214596027999556,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_00:2170:BOUNDARY_COUNTS",
+      "event_id": "TUNE_00",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 1.1282155225293444,
+      "unique_supply_parameters": 32,
+      "atom_probability": 9.826332981287594e-13,
+      "zero_likelihood_count": 23,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.16180593104603536,
+          "components": {
+            "state": {
+              "mean_crps": 0.015461282367292724,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.02196714617502961,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.44798936459578376,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.17160892095649719,
+          "components": {
+            "state": {
+              "mean_crps": 0.1338838193660664,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.09476747942602412,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.2861754640774011,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_00:2170:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_00",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 1.0,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.0,
+      "zero_likelihood_count": 24,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.09717986516252526,
+          "components": {
+            "state": {
+              "mean_crps": 0.02269503359725128,
+              "interval_contains_truth_count": 0,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.03180022671710658,
+              "interval_contains_truth_count": 0,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.23704433517321796,
+              "interval_contains_truth_count": 0,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.15797213686942102,
+          "components": {
+            "state": {
+              "mean_crps": 0.0821447660733755,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.08180960922999245,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.30996203530489513,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_01:1270:BOUNDARY_COUNTS",
+      "event_id": "TUNE_01",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 21.132089070342722,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.659633567877303,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.0424582938120669,
+          "components": {
+            "state": {
+              "mean_crps": 0.0014347045212607338,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.009892488054833256,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.11604768886010673,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.10686955915924094,
+          "components": {
+            "state": {
+              "mean_crps": 0.05062636662133455,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.0705076424108801,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.19947466844550818,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_01:1270:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_01",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 21.697997774692492,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.5713912744847958,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.05477896463964647,
+          "components": {
+            "state": {
+              "mean_crps": 0.003028951701788313,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.02086735393874275,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.14044058827840836,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.10686619826402984,
+          "components": {
+            "state": {
+              "mean_crps": 0.05030059366254569,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.07108625551797937,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.1992117456115645,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_01:1470:BOUNDARY_COUNTS",
+      "event_id": "TUNE_01",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 15.494900908732543,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.9320866974492565,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.032416690019264977,
+          "components": {
+            "state": {
+              "mean_crps": 0.00020890456248948708,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.00020890457634379503,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.09683226091896165,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.13579220147852714,
+          "components": {
+            "state": {
+              "mean_crps": 0.1271907036378094,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.07478600794716893,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.20539989285060312,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_01:1470:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_01",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 8.153419209151025,
+      "unique_supply_parameters": 32,
+      "atom_probability": 1.0,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.06697365598783235,
+          "components": {
+            "state": {
+              "mean_crps": 0.0,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.0,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.20092096796349704,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.1175774309896978,
+          "components": {
+            "state": {
+              "mean_crps": 0.07131962798933579,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.056423596935330195,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.22498906804442745,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_01:2170:BOUNDARY_COUNTS",
+      "event_id": "TUNE_01",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 1.8741108773442314,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.9999999999463745,
+      "zero_likelihood_count": 22,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.0686192335855911,
+          "components": {
+            "state": {
+              "mean_crps": 0.011100964593624708,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.009063308892558663,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.18569342727058993,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.13177037996509808,
+          "components": {
+            "state": {
+              "mean_crps": 0.08558173103636758,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.09602369404636267,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.21370571481256398,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_01:2170:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_01",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 1.0,
+      "unique_supply_parameters": 32,
+      "atom_probability": 1.0,
+      "zero_likelihood_count": 27,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.2994457927934521,
+          "components": {
+            "state": {
+              "mean_crps": 0.3532562004428906,
+              "interval_contains_truth_count": 0,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.32704870676247944,
+              "interval_contains_truth_count": 0,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.21803247117498628,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.16404575242226896,
+          "components": {
+            "state": {
+              "mean_crps": 0.15225492193899418,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.10908123358859996,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.23080110173921273,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_02:1270:BOUNDARY_COUNTS",
+      "event_id": "TUNE_02",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 6.768950719409169,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.6979502866842304,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.18212944972195644,
+          "components": {
+            "state": {
+              "mean_crps": 0.003315271768011326,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.02281793269601113,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.5202551447018469,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.2581111249423752,
+          "components": {
+            "state": {
+              "mean_crps": 0.03834616781025947,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.22351940145978652,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.5124678055570796,
+              "interval_contains_truth_count": 0,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_02:1270:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_02",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 3.575073600422499,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.6565345672247856,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.16044814982966255,
+          "components": {
+            "state": {
+              "mean_crps": 0.0018177984475427882,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.012640300128201823,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.46688635091324304,
+              "interval_contains_truth_count": 0,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.258949768665446,
+          "components": {
+            "state": {
+              "mean_crps": 0.03856378103436825,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.2251229234941351,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.5131626014678347,
+              "interval_contains_truth_count": 0,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_02:1470:BOUNDARY_COUNTS",
+      "event_id": "TUNE_02",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 2.277300553566008,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.9989210657957952,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.06437885590331331,
+          "components": {
+            "state": {
+              "mean_crps": 1.3217271744948341e-07,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 2.5241230110463457e-07,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.1931361831249214,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.30850429332357243,
+          "components": {
+            "state": {
+              "mean_crps": 0.17709697980415828,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.24511422226462046,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.5033016779019386,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_02:1470:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_02",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 5.278317768135428,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.9178469771986645,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.19115567569350456,
+          "components": {
+            "state": {
+              "mean_crps": 0.0002554245226630536,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.001181245919744943,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.5720303566381056,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.23912164488347723,
+          "components": {
+            "state": {
+              "mean_crps": 0.10927168391761087,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.19443615259510677,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.4136570981377141,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_02:2170:BOUNDARY_COUNTS",
+      "event_id": "TUNE_02",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 1.0000000008144876,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.999999999592762,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.5768971927532043,
+          "components": {
+            "state": {
+              "mean_crps": 0.4425360810431602,
+              "interval_contains_truth_count": 0,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.6118659707950465,
+              "interval_contains_truth_count": 0,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.676289526421406,
+              "interval_contains_truth_count": 0,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.21964432122669356,
+          "components": {
+            "state": {
+              "mean_crps": 0.10920547941294818,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.1829806163794194,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.3667468678877131,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_02:2170:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_02",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 2.2513422841153696,
+      "unique_supply_parameters": 32,
+      "atom_probability": 1.0,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.016786908623994498,
+          "components": {
+            "state": {
+              "mean_crps": 0.0006729625439089735,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.0009429535046389154,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.048744809823435604,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.17704171062985885,
+          "components": {
+            "state": {
+              "mean_crps": 0.05674758650177356,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.14269430684731096,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.331683238540492,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_03:1270:BOUNDARY_COUNTS",
+      "event_id": "TUNE_03",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 4.799852604348576,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.7356399532029524,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.06693061962550349,
+          "components": {
+            "state": {
+              "mean_crps": 0.001488278252199607,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.010252957516461669,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.18905062310784923,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.11688975772976751,
+          "components": {
+            "state": {
+              "mean_crps": 0.044554035601811655,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.21717600186059752,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.08893923572689334,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_03:1270:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_03",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 2.878298235042628,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.3202873192094752,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.11060253708204813,
+          "components": {
+            "state": {
+              "mean_crps": 0.0006844487569728819,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.004733922617812023,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.3263892398713595,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.1166832294768212,
+          "components": {
+            "state": {
+              "mean_crps": 0.04455094835066765,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.21572007836501356,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.08977866171478244,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_03:1470:BOUNDARY_COUNTS",
+      "event_id": "TUNE_03",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 3.2609994539867455,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.9673827505214772,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.06071343534537538,
+          "components": {
+            "state": {
+              "mean_crps": 0.0007039947557374457,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.018710945908532044,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.16272536537185664,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.1598838964092413,
+          "components": {
+            "state": {
+              "mean_crps": 0.17778212302529628,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.20283397211261917,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.09903559408980844,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_03:1470:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_03",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 11.574391682763236,
+      "unique_supply_parameters": 32,
+      "atom_probability": 1.0,
+      "zero_likelihood_count": 0,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.013064772319933651,
+          "components": {
+            "state": {
+              "mean_crps": 0.0006102619845546084,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.00464220871817936,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.033941846257066983,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.14174671787270907,
+          "components": {
+            "state": {
+              "mean_crps": 0.11023429071745838,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.15866081588248354,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.15634504701818522,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_03:2170:BOUNDARY_COUNTS",
+      "event_id": "TUNE_03",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS",
+      "posterior_status": "EVALUABLE",
+      "ess": 1.0046403773962822,
+      "unique_supply_parameters": 32,
+      "atom_probability": 0.9998810855795488,
+      "zero_likelihood_count": 6,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.04925183200047047,
+          "components": {
+            "state": {
+              "mean_crps": 0.14775546205378245,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 2.54887711606414e-08,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 8.458857788760014e-09,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.12140085254985485,
+          "components": {
+            "state": {
+              "mean_crps": 0.09137060412070297,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.16377040536829826,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.1090615481605633,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "panel_id": "TUNE_03:2170:BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "event_id": "TUNE_03",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "posterior_status": "EVALUABLE",
+      "ess": 1.0,
+      "unique_supply_parameters": 32,
+      "atom_probability": 1.0,
+      "zero_likelihood_count": 8,
+      "error": null,
+      "score": {
+        "h": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.24665114582318193,
+          "components": {
+            "state": {
+              "mean_crps": 0.06312191495770995,
+              "interval_contains_truth_count": 1,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.5076236418838769,
+              "interval_contains_truth_count": 0,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.16920788062795897,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            }
+          }
+        },
+        "data": {
+          "status": "EVALUABLE",
+          "three_component_crps": 0.14307766932189805,
+          "components": {
+            "state": {
+              "mean_crps": 0.08684811618311962,
+              "interval_contains_truth_count": 2,
+              "target_count": 3
+            },
+            "severity": {
+              "mean_crps": 0.19869598537331826,
+              "interval_contains_truth_count": 1,
+              "target_count": 1
+            },
+            "recovery": {
+              "mean_crps": 0.14368890640925633,
+              "interval_contains_truth_count": 3,
+              "target_count": 3
+            }
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "h": {
+      "status": "EVALUABLE",
+      "events": [
+        {
+          "event_id": "TUNE_00",
+          "status": "EVALUABLE",
+          "mean_three_component_crps": 0.07841634259788388,
+          "component_mean_crps": {
+            "state": 0.007689207824082046,
+            "severity": 0.017319051058843706,
+            "recovery": 0.21024076891072588
+          }
+        },
+        {
+          "event_id": "TUNE_01",
+          "status": "EVALUABLE",
+          "mean_three_component_crps": 0.09411543847297565,
+          "component_mean_crps": {
+            "state": 0.06150495430367564,
+            "severity": 0.06118012703749298,
+            "recovery": 0.15966123407775834
+          }
+        },
+        {
+          "event_id": "TUNE_02",
+          "status": "EVALUABLE",
+          "mean_three_component_crps": 0.19863270542093928,
+          "component_mean_crps": {
+            "state": 0.07476627841633397,
+            "severity": 0.10824144257599072,
+            "recovery": 0.41289039527049315
+          }
+        },
+        {
+          "event_id": "TUNE_03",
+          "status": "EVALUABLE",
+          "mean_three_component_crps": 0.09120239036608552,
+          "component_mean_crps": {
+            "state": 0.03572739346015949,
+            "severity": 0.09099395035560552,
+            "recovery": 0.14688582728249153
+          }
+        }
+      ],
+      "mean_three_component_crps": 0.11559171921447109,
+      "component_mean_crps": {
+        "state": 0.044921958501062786,
+        "severity": 0.06943364275698323,
+        "recovery": 0.2324195563853672
+      }
+    },
+    "data": {
+      "status": "EVALUABLE",
+      "events": [
+        {
+          "event_id": "TUNE_00",
+          "status": "EVALUABLE",
+          "mean_three_component_crps": 0.15249139727605435,
+          "component_mean_crps": {
+            "state": 0.09159727307955684,
+            "severity": 0.10291266440166197,
+            "recovery": 0.26296425434694426
+          }
+        },
+        {
+          "event_id": "TUNE_01",
+          "status": "EVALUABLE",
+          "mean_three_component_crps": 0.12715358704647714,
+          "component_mean_crps": {
+            "state": 0.08954565748106454,
+            "severity": 0.07965140507438688,
+            "recovery": 0.21226369858397998
+          }
+        },
+        {
+          "event_id": "TUNE_02",
+          "status": "EVALUABLE",
+          "mean_three_component_crps": 0.2435621439452372,
+          "component_mean_crps": {
+            "state": 0.0882052797468531,
+            "severity": 0.2023112705067299,
+            "recovery": 0.44016988158212866
+          }
+        },
+        {
+          "event_id": "TUNE_03",
+          "status": "EVALUABLE",
+          "mean_three_component_crps": 0.133280353893382,
+          "component_mean_crps": {
+            "state": 0.0925566863331761,
+            "severity": 0.19280954316038837,
+            "recovery": 0.11447483218658151
+          }
+        }
+      ],
+      "mean_three_component_crps": 0.16412187054028768,
+      "component_mean_crps": {
+        "state": 0.09047622416016264,
+        "severity": 0.14442122078579178,
+        "recovery": 0.2574681666749086
+      }
+    }
+  },
+  "all_requested_checks_passed": true,
+  "constructor_error": null,
+  "constructor_costs": {
+    "training_seconds": 0.18238646304234862,
+    "inference_seconds": 765.2304249410518,
+    "evaluation_seconds": 0.032544285990297794,
+    "elapsed_seconds": 765.7548371079611,
+    "peak_rss_mib": 135.67578125
+  },
+  "training_model_checks_passed": true,
+  "forward_records_not_retained_count": 0,
+  "source_commit": "bfe5d7a310e5bee9559842f6d34931a18e841817",
+  "scope": "T1_SAME_INFORMATION_H_DATA_DEVELOPMENT_ONLY",
+  "environment": {
+    "hostname": "erzhu419-Super-Server",
+    "machine": "x86_64",
+    "kernel_release": "6.17.0-40-generic",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+    "numpy": "2.4.4",
+    "numpy_module_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "cpu_affinity": [
+      23
+    ],
+    "pid": 2151079,
+    "ppid": 2147590,
+    "analysis_allocation_id": "pinned-cpu-h-data-43d8284cff9f4fc69f9ff9d9f3457409",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "scientific_status": "H_DATA_INDEPENDENT_COMPLETE",
+  "error": null,
+  "elapsed_seconds": 1210.5289834669093,
+  "peak_rss_mib": 126.51953125,
+  "formal_rplus_result_changed": false,
+  "rw2700_enabled": false,
+  "calibration_pinn_or_real_validation": false
+}
