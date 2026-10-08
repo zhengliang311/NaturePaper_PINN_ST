@@ -1,0 +1,50 @@
+{
+  "scope": "T1_H_DATA_RETAINED_FINITE_SUPPORT_DEVELOPMENT_ONLY",
+  "execution_status": "NOT_RUN",
+  "origin_run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_hdata_bfe5d7a_r1",
+  "origin_source_commit": "bfe5d7a310e5bee9559842f6d34931a18e841817",
+  "runtime_profile_path": "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "inputs": {
+    "readout": "h-data-results/h-data-readout.json",
+    "independent_summary": "independent-analysis/independent-summary.json",
+    "host_completion": "host-completion.json"
+  },
+  "panels": {
+    "event_ids": ["TUNE_00", "TUNE_01", "TUNE_02", "TUNE_03"],
+    "issue_time_s": "2170",
+    "design_ids": ["BOUNDARY_COUNTS", "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES"],
+    "proposals_per_panel": 32,
+    "target_lengths": {"state": 3, "severity": 1, "recovery": 3}
+  },
+  "readout": {
+    "all_completed_candidate_ranges": true,
+    "finite_log_weight_candidate_ranges": true,
+    "recorded_positive_weight_ranges": true,
+    "original_truth_and_central_95_intervals": true,
+    "hard_zero_likelihood_distinct_from_underflow": true,
+    "comparison": "EXACT_RECORDED_BINARY64_INCLUSIVE_ENDPOINTS",
+    "recompute_weights_likelihood_physics_or_scores": false,
+    "dataset_evaluation_labels_reopened": false,
+    "full_proposal_or_posterior_support_claim": false
+  },
+  "budget": {
+    "threads": 1,
+    "maximum_panels": 8,
+    "maximum_marginal_rows": 56,
+    "maximum_construction_wall_seconds": 60,
+    "maximum_independent_wall_seconds": 60,
+    "maximum_peak_rss_mib": 512,
+    "maximum_new_continuous_solutions": 0,
+    "maximum_new_ctm_solutions": 0,
+    "maximum_small_record_transfer_bytes": 131072
+  },
+  "stopping": {
+    "preserve_partial_and_adverse_results": true,
+    "budget_extension_or_automatic_retry": false,
+    "proposal_particle_or_seed_changes": false,
+    "new_calibration_or_final_evaluation": false,
+    "formal_rplus_result_changed": false,
+    "rw2700_enabled": false,
+    "full_t1_gp2_gp3_pinn_or_real_validation": false
+  }
+}
