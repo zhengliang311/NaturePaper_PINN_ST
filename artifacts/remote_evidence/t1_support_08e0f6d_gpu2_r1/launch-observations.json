@@ -1,0 +1,28 @@
+{
+  "source_commit": "08e0f6d7140450b4d5dd4416f306f93c4025bc40",
+  "remote_stage": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_support_08e0f6d_stage",
+  "intended_output": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_support_08e0f6d_r1",
+  "source_bundle_bytes": 136702,
+  "uploaded_source_bundle_exit_code": 0,
+  "fixed_source_and_three_linux_help_commands_exit_code": 0,
+  "launch_observations": [
+    {
+      "transport": "inline_quoted_python",
+      "local_ssh_exit_code": 1,
+      "observed_error": "SyntaxError: unexpected character after line continuation character",
+      "interpretation": "LAUNCHER_PARSE_FAILURE_BEFORE_POPEN_OR_INPUT_READ"
+    },
+    {
+      "transport": "readable_launcher_source_encoded_for_quote_safe_transport",
+      "local_ssh_exit_code": 1,
+      "observed_error": "Connection closed by 198.18.0.22 port 23035",
+      "actual_parent_exit_observed": false,
+      "actual_remote_start_or_completion_observed": false
+    }
+  ],
+  "status": "REMOTE_START_OR_COMPLETION_NOT_OBSERVED",
+  "scientific_readout_observed": false,
+  "new_physical_solution_requested": false,
+  "original_h_data_result_changed": false,
+  "next": "ONLY_AFTER_NEW_USABLE_CONNECTION_EVIDENCE_READ_STAGE_PARENT_EXIT_AND_THIS_RUN_SMALL_RECORDS_ONCE_BEFORE_ANY_LAUNCH"
+}
