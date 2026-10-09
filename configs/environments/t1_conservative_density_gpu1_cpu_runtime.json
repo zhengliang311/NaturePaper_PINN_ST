@@ -1,0 +1,29 @@
+{
+  "scope": "T1_CONSERVATIVE_DENSITY_UPDATE_DEVELOPMENT_ONLY",
+  "status": "PROSPECTIVE_RUNTIME_CONTRACT",
+  "date": "2026-10-09",
+  "design_path": "configs/physics/t1_conservative_density_update_development_design.json",
+  "admission_condition": "CURRENT_SOURCE_CLEAN_AND_SAME_ALLOCATION_PARENT_CHILD_BEFORE_AFTER_READBACK",
+  "expected_runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "5.4.0-150-generic",
+    "hostname": "huiwei-Super-Server",
+    "python_executable": "/home/erzhu419/miniconda3/envs/resac-jax/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.2.6",
+    "numpy_file": "/home/erzhu419/miniconda3/envs/resac-jax/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [23],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "allocation": "UNSCHEDULED_GPU1_CPU23_ONE_THREAD",
+  "gpu": "NOT_USED",
+  "environment_reuse_is_independent_scientific_replication": false
+}
