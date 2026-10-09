@@ -1,0 +1,32 @@
+{
+  "title": "Instantaneous traces at an unchanged fundamental diagram with a point capacity constraint",
+  "fundamental_diagram": {
+    "free_flow_speed_m_per_s": 13.88888888888889,
+    "congested_wave_speed_magnitude_m_per_s": 4.166666666666667,
+    "jam_density_veh_per_m": 0.15
+  },
+  "upstream_and_downstream_density_levels_veh_per_m": [
+    0,
+    0.017307692307692305,
+    0.03461538461538461,
+    0.0923076923076923,
+    0.15
+  ],
+  "point_capacity_levels_veh_per_s": [
+    0,
+    0.06009615384615385,
+    0.1201923076923077,
+    0.2403846153846154,
+    0.4807692307692308
+  ],
+  "state_combination_count": 125,
+  "active_point_constraint_count": 60,
+  "interface_jump_counts": {
+    "no_jump": 60,
+    "classical_stationary": 5,
+    "constrained_stationary": 60
+  },
+  "maximum_shared_flow_discrepancy_veh_per_s": 5.551115123125783e-17,
+  "maximum_off_interface_entropy_discrepancy": 1.1102230246251565e-16,
+  "interpretation": "Instantaneous far-field states, not road-traffic event trajectories or independent repetitions."
+}

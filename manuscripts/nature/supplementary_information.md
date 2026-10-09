@@ -78,6 +78,14 @@ $$
 
 $O_j$ integrates unavailable sending opportunities at the evolving traffic state; it is not a count of distinct delayed vehicles. In the disturbed continuous reference, $D_1=366.5\,\mathrm{s}$ and $D_2=432.833\,\mathrm{s}$, with $O_1=176.202$ and $O_2=199.279$ vehicles. At $T$, both scenarios retain $2025/208$ vehicles, while disturbed unadmitted demand and the paired cumulative exit-passage deficit are each $13525/104$ vehicles. Signal-level receiving restriction and the numerical comparisons are reported in Extended Data Table 2.
 
+### One-sided traces at the point-capacity constraint
+
+The internal passage changes admissible flow without changing either fundamental diagram. For upstream and downstream densities $\rho_L$ and $\rho_R$, passage is $q=\min\{D(\rho_L),S(\rho_R),c\}$. The upstream trace retains $\rho_L$ when it is on the free branch and demand equals $q$; otherwise it is $k_j-q/w$. The downstream trace retains $\rho_R$ when it is on the congested branch and receiving supply equals $q$; otherwise it is $q/v$. At full capacity the two flux roots coincide at $k_c$.
+
+Classical waves connecting each external state to its trace propagate away from the interface into the corresponding road half-line. When $q<\min\{D(\rho_L),S(\rho_R)\}$, the stationary congested-to-free interface jump is admitted by the point constraint; the ordinary homogeneous entropy condition applies away from that interface. This is the established constrained conservation-law interpretation, rather than a change to road free-flow or congestion-wave speed.³
+
+The Cartesian combination of five upstream densities, five downstream densities and five point capacities gave 125 instantaneous states, including empty roads, critical and jam density, and complete closure. Independent equations verified shared flow, admissible density, outgoing-wave direction, conservative jumps and entropy away from the constrained interface. The maximum shared-flow discrepancy was $5.55\times10^{-17}\,\mathrm{veh\,s^{-1}}$.
+
 ### Finite-amplitude fronts in the serial corridor
 
 At the specified comparison times, the last stationary queue fronts were at $1375/26\,\mathrm{m}$ in the upstream half of the third road and $375/26\,\mathrm{m}$ in the second road, measured from the respective segment entrances. Their upstream and downstream densities were zero and $k_j$. The subsequent moving fronts had densities $k_c=9/260\,\mathrm{veh\,m^{-1}}$ and $k_j=3/20\,\mathrm{veh\,m^{-1}}$, with positions
@@ -429,10 +437,12 @@ The observation-equivalence construction concerns one prediction time and a spec
 
 The learned estimators use eight training events and four tuning events from the same assumed supply distribution. The residual pool defines seven separate marginals rather than an established calibrated joint predictive distribution. This small, used tuning set does not establish population coverage, predictive superiority over sufficiently developed traffic-assimilation methods, or a physics-informed neural-network advantage. The two observation schemes use separate predefined proposal draws, so their differences are not a paired causal estimate of adding density measurements alone. Concentrated importance weights and omitted truths remain unresolved despite favourable event-averaged scores; 32 distinct proposals are not 32 effective posterior samples or independent events. The finite candidate ranges describe only these proposals: enclosing a truth does not establish a nearby candidate, dense marginal support or joint support across the seven targets, and the range categories do not causally attribute predictive error. The 56 late-time marginal comparisons remain dependent descriptions of four tuning events, not independent calibration samples. No independent calibration or final evaluation sample enters this comparison.
 
-The causal-prefix equality applies to the four specified supply histories and the available observations of one tuning event. It does not establish posterior numerical sufficiency, probability calibration or an advantage of a learned physical model. No additional independent event enters that calculation.
+The causal-prefix equality applies to the four specified supply histories and the available observations of one tuning event. It does not establish posterior numerical sufficiency, probability calibration or an advantage of a learned physical model. No additional independent event enters that calculation. The instantaneous point-capacity comparison establishes neither time-evolution stability nor network convergence or neural-model performance.
 
 ## Supplementary Reference
 
 1. Jin, W.-L. *Continuous formulations and analytical properties of the link transmission model*. arXiv:1405.7080 (2014). https://arxiv.org/abs/1405.7080
 
 2. Gneiting, T. & Raftery, A. E. Strictly proper scoring rules, prediction, and estimation. *J. Am. Stat. Assoc.* **102**, 359–378 (2007). https://doi.org/10.1198/016214506000001437
+
+3. Colombo, R. M., Goatin, P. & Rosini, M. D. Conservation laws with unilateral constraints in traffic modeling. https://www-sop.inria.fr/members/Paola.Goatin/P2.pdf
