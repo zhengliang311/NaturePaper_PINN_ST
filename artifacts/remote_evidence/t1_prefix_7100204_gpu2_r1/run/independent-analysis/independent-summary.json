@@ -1,0 +1,283 @@
+{
+  "panels": [
+    {
+      "supply_id": "PREFIX_SUPPLY_0",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "1260",
+      "observation_count": 15,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_0",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "1260",
+      "observation_count": 24,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_0",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "1455",
+      "observation_count": 23,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_0",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "1455",
+      "observation_count": 37,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_0",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "2160",
+      "observation_count": 51,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": true
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_0",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "2160",
+      "observation_count": 84,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": true
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_1",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "1260",
+      "observation_count": 15,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_1",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "1260",
+      "observation_count": 24,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_1",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "1455",
+      "observation_count": 23,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_1",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "1455",
+      "observation_count": 37,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_1",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "2160",
+      "observation_count": 51,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_1",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "2160",
+      "observation_count": 84,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_2",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "1260",
+      "observation_count": 15,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_2",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "1260",
+      "observation_count": 24,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_2",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "1455",
+      "observation_count": 23,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_2",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "1455",
+      "observation_count": 37,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_2",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "2160",
+      "observation_count": 51,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": true
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_2",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "2160",
+      "observation_count": 84,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": true
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_3",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "1260",
+      "observation_count": 15,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_3",
+      "issue_time_s": "1270",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "1260",
+      "observation_count": 24,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_3",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "1455",
+      "observation_count": 23,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_3",
+      "issue_time_s": "1470",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "1455",
+      "observation_count": 37,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": false
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_3",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS",
+      "prefix_horizon_s": "2160",
+      "observation_count": 51,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": true
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_3",
+      "issue_time_s": "2170",
+      "design_id": "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES",
+      "prefix_horizon_s": "2160",
+      "observation_count": 84,
+      "exact_means_equal": true,
+      "original_likelihood_equal": true,
+      "hard_zero_likelihood": true
+    }
+  ],
+  "exact_boundary_piece_count": 3495,
+  "physical_readout_count": 16,
+  "all_requested_checks_passed": true,
+  "scientific_status": "CAUSAL_PREFIX_INDEPENDENT_COMPLETE",
+  "all_independent_physical_checks_passed": true,
+  "new_ctm_solution_count": 0,
+  "old_physical_readouts_repeated": false,
+  "likelihoods_refitted": false,
+  "scores_computed": false,
+  "source_commit": "71002040842249c0dea0d920be909a652ec3b9b7",
+  "environment": {
+    "hostname": "erzhu419-Super-Server",
+    "machine": "x86_64",
+    "kernel_release": "6.17.0-40-generic",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+    "numpy": "2.4.4",
+    "numpy_module_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "cpu_affinity": [
+      23
+    ],
+    "pid": 2899386,
+    "ppid": 2899309,
+    "analysis_allocation_id": "t1-measurement-prerequisite-8b65afaed92b42b6b3136d867bc63cf6",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "error": null,
+  "elapsed_seconds": 11.362271865014918,
+  "peak_rss_mib": 50.34375,
+  "formal_rplus_result_changed": false,
+  "rw2700_enabled": false,
+  "gp3_pinn_or_real_validation": false,
+  "scope": "T1_CAUSAL_PREFIX_CALLBACK_DEVELOPMENT_ONLY"
+}

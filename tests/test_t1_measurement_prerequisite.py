@@ -15,6 +15,14 @@ def artificial_attempt(monkeypatch, *, prefix=True, exits=(0, 0), failure=None):
     if sys.platform == "win32":
         monkeypatch.setitem(sys.modules, "resource", types.SimpleNamespace(RUSAGE_SELF=0))
     monkeypatch.syspath_prepend(str(PARENT.parent))
+    # The constructor and remote helper have the same basename. Joint tests
+    # already loaded the constructor; explicitly bind the intended CLI helpers
+    # for this fixture and restore the previous module cache on teardown.
+    for name in ("run_t1_signal_reference_attempt", "run_t1_two_signal_supply_loss_reference"):
+        helper_spec = importlib.util.spec_from_file_location(name, PARENT.parent / (name + ".py"))
+        helper = importlib.util.module_from_spec(helper_spec)
+        monkeypatch.setitem(sys.modules, name, helper)
+        helper_spec.loader.exec_module(helper)
     spec = importlib.util.spec_from_file_location("measurement_prerequisite_artificial", PARENT)
     entry = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(entry)

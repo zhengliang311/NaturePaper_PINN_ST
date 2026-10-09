@@ -1,0 +1,281 @@
+{
+  "title": "Exact observation equivalence of continuous traffic solution prefixes",
+  "capacity_histories": [
+    {
+      "history": 1,
+      "supply_loss_onset_s": 1200,
+      "initial_capacity_fraction": "0",
+      "first_restoration_time_s": 1890,
+      "intermediate_capacity_fraction": "1/4",
+      "full_restoration_time_s": 2410
+    },
+    {
+      "history": 2,
+      "supply_loss_onset_s": 1200,
+      "initial_capacity_fraction": "1/4",
+      "first_restoration_time_s": 1440,
+      "intermediate_capacity_fraction": "1/2",
+      "full_restoration_time_s": 1880
+    },
+    {
+      "history": 3,
+      "supply_loss_onset_s": 1200,
+      "initial_capacity_fraction": "3/4",
+      "first_restoration_time_s": 2280,
+      "intermediate_capacity_fraction": "9/10",
+      "full_restoration_time_s": 3140
+    },
+    {
+      "history": 4,
+      "supply_loss_onset_s": 1200,
+      "initial_capacity_fraction": "0",
+      "first_restoration_time_s": 1550,
+      "intermediate_capacity_fraction": "1/4",
+      "full_restoration_time_s": 2270
+    }
+  ],
+  "complete_solution_horizon_s": 5400,
+  "records": [
+    {
+      "history": 1,
+      "prediction_time_s": 1270,
+      "latest_required_measurement_time_s": 1260,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 15,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 1,
+      "prediction_time_s": 1270,
+      "latest_required_measurement_time_s": 1260,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 24,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 1,
+      "prediction_time_s": 1470,
+      "latest_required_measurement_time_s": 1455,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 23,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 1,
+      "prediction_time_s": 1470,
+      "latest_required_measurement_time_s": 1455,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 37,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 1,
+      "prediction_time_s": 2170,
+      "latest_required_measurement_time_s": 2160,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 51,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": true
+    },
+    {
+      "history": 1,
+      "prediction_time_s": 2170,
+      "latest_required_measurement_time_s": 2160,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 84,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": true
+    },
+    {
+      "history": 2,
+      "prediction_time_s": 1270,
+      "latest_required_measurement_time_s": 1260,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 15,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 2,
+      "prediction_time_s": 1270,
+      "latest_required_measurement_time_s": 1260,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 24,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 2,
+      "prediction_time_s": 1470,
+      "latest_required_measurement_time_s": 1455,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 23,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 2,
+      "prediction_time_s": 1470,
+      "latest_required_measurement_time_s": 1455,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 37,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 2,
+      "prediction_time_s": 2170,
+      "latest_required_measurement_time_s": 2160,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 51,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 2,
+      "prediction_time_s": 2170,
+      "latest_required_measurement_time_s": 2160,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 84,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 3,
+      "prediction_time_s": 1270,
+      "latest_required_measurement_time_s": 1260,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 15,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 3,
+      "prediction_time_s": 1270,
+      "latest_required_measurement_time_s": 1260,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 24,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 3,
+      "prediction_time_s": 1470,
+      "latest_required_measurement_time_s": 1455,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 23,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 3,
+      "prediction_time_s": 1470,
+      "latest_required_measurement_time_s": 1455,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 37,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 3,
+      "prediction_time_s": 2170,
+      "latest_required_measurement_time_s": 2160,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 51,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": true
+    },
+    {
+      "history": 3,
+      "prediction_time_s": 2170,
+      "latest_required_measurement_time_s": 2160,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 84,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": true
+    },
+    {
+      "history": 4,
+      "prediction_time_s": 1270,
+      "latest_required_measurement_time_s": 1260,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 15,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 4,
+      "prediction_time_s": 1270,
+      "latest_required_measurement_time_s": 1260,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 24,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 4,
+      "prediction_time_s": 1470,
+      "latest_required_measurement_time_s": 1455,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 23,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 4,
+      "prediction_time_s": 1470,
+      "latest_required_measurement_time_s": 1455,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 37,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": false
+    },
+    {
+      "history": 4,
+      "prediction_time_s": 2170,
+      "latest_required_measurement_time_s": 2160,
+      "observation_scheme": "passage_counts",
+      "available_measurement_count": 51,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": true
+    },
+    {
+      "history": 4,
+      "prediction_time_s": 2170,
+      "latest_required_measurement_time_s": 2160,
+      "observation_scheme": "passage_counts_and_two_density_zones",
+      "available_measurement_count": 84,
+      "exact_means_equal": true,
+      "original_observation_likelihood_equal": true,
+      "zero_observation_likelihood": true
+    }
+  ],
+  "interpretation": "Four prescribed histories and repeated observation schemes within one tuning event; not independent calibration samples or posterior sufficiency."
+}
