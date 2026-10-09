@@ -1,0 +1,25 @@
+{
+  "pid": 2921776,
+  "watcher_pid": 2921774,
+  "started_at_utc": "2026-10-09T12:24:10.565929+00:00",
+  "arguments": [
+    "taskset",
+    "-c",
+    "23",
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "-B",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_stratified_973aa87_stage/source/scripts/remote/run_t1_parallel_measurement_development.py",
+    "--config",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_stratified_973aa87_stage/source/configs/physics/t1_stratified_supply_smc_development_design.json",
+    "--runtime-profile",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_stratified_973aa87_stage/source/configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_stratified_973aa87_r1",
+    "--source-commit",
+    "973aa87062465f75da9f40c0fc714a7a6372fdbd",
+    "--dataset-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_train_tune_6a18a97_r1"
+  ],
+  "source_commit": "973aa87062465f75da9f40c0fc714a7a6372fdbd",
+  "cpu": 23
+}

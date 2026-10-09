@@ -86,6 +86,50 @@ Classical waves connecting each external state to its trace propagate away from 
 
 The Cartesian combination of five upstream densities, five downstream densities and five point capacities gave 125 instantaneous states, including empty roads, critical and jam density, and complete closure. Independent equations verified shared flow, admissible density, outgoing-wave direction, conservative jumps and entropy away from the constrained interface. The maximum shared-flow discrepancy was $5.55\times10^{-17}\,\mathrm{veh\,s^{-1}}$.
 
+### Conservative cell-average updates and residual error
+
+Let $\boldsymbol\rho=(\rho_1,\rho_2,\rho_3,\rho_4)$ be cell-average densities on the four computational segments, with lengths $\boldsymbol{\Delta x}=(250,250,125,125)\,\mathrm{m}$. For the unchanged triangular fundamental diagram, $D(\rho)=\min\{v\rho,C\}$ and $S(\rho)=\min\{w(k_j-\rho),C\}$. Holding both signal permissions $p_1,p_2$ and the internal capacity fraction $a$ fixed within a single update, define
+
+$$
+\begin{aligned}
+q_0&=\min\{d,S(\rho_1)\},\\
+q_i&=\min\{D(\rho_i),S(\rho_{i+1}),Cb_i\},\quad i=1,2,3,\qquad (b_1,b_2,b_3)=(p_1,p_2,a),\\
+q_4&=\min\{D(\rho_4),C\},\\
+T_i(\boldsymbol\rho)&=\rho_i+\frac{\Delta t}{\Delta x_i}(q_{i-1}-q_i).
+\end{aligned}
+$$
+
+Each internal flow is shared by its adjacent segments. Consequently, $\sum_i\Delta x_i[T_i(\boldsymbol\rho)-\rho_i]=\Delta t(q_0-q_4)$: internal passage cancels exactly from the total vehicle balance.
+
+In real arithmetic, the condition $\max(v,w)\Delta t/\Delta x_i\le1$ makes $T$ monotone and preserves $[0,k_j]^4$ without density clipping. Below critical density, a cell's own density changes its outgoing demand but not incoming supply; above critical density, it changes incoming supply but not outgoing demand. The diagonal derivative is therefore at least $1-\max(v,w)\Delta t/\Delta x_i$, and off-diagonal derivatives are nonnegative wherever the map is differentiable. Continuity extends this order relation across branch changes. The images of the all-empty and all-jam states bound the physical interval.
+
+Define $\|\mathbf u\|_{1,\Delta x}=\sum_i\Delta x_i|u_i|$ and $M(\mathbf u)=\sum_i\Delta x_i u_i$. For ordered densities $\mathbf u\le\mathbf z$, the entering flow is nonincreasing and the exiting flow nondecreasing as density increases, giving $M(T\mathbf z-T\mathbf u)\le M(\mathbf z-\mathbf u)$. Applying this relation to componentwise minimum and maximum states, together with monotonicity, yields
+
+$$
+\|T\mathbf u-T\mathbf z\|_{1,\Delta x}\le\|\mathbf u-\mathbf z\|_{1,\Delta x}.
+$$
+
+For candidate means $\mathbf h$ and candidate next-step means $\mathbf y$, let $\mathbf r=\mathbf y-T\mathbf h$. The triangle inequality then gives the discrete residual-error relation
+
+$$
+\|\mathbf y-T\mathbf z\|_{1,\Delta x}
+\le\|\mathbf h-\mathbf z\|_{1,\Delta x}+\|\mathbf r\|_{1,\Delta x}.
+$$
+
+The finite comparison combined six prescribed density pairs, four signal-permission pairs, three internal capacity fractions $(0,1/4,1)$ and two time increments $(4.5,9)\,\mathrm{s}$. The shorter segments attain Courant number one at 9 s. Empty, free, critical, congested and jam states were included. Each of the 144 combinations evaluated both density vectors and their componentwise minimum and maximum, giving 576 map evaluations. Independently evaluated scalar flux equations confirmed admissible densities, monotonicity, vehicle balance, the ordered-mass inequality and the two weighted error inequalities. Classical Jacobians were evaluated at 124 updates away from density and active-flow branch ties; for the remaining 452 updates, the comparison used the order and norm relations without a classical derivative. Floating-point comparisons used the prescribed absolute tolerance of $10^{-10}$ in each physical quantity. For the residual relation, $\mathbf h$ was the first density vector and $\mathbf y=(15/16)T\mathbf h+(1/16)\mathbf z$ for the second vector $\mathbf z$.
+
+**Supplementary Table 1 | One-step conservative density comparison.** Maxima are over the prescribed finite comparisons; map evaluations and branch counts are numerical evaluations, not independent traffic events. Scientific values and comparison conditions are supplied in [Source Data](figures/source_data_supplementary_conservative_density.json).
+
+| Quantity | Result |
+| --- | ---: |
+| Density-pair, permission, capacity and time-step combinations | 144 |
+| Conservative map evaluations | 576 |
+| Updates with a classical Jacobian / updates at branch ties | 124 / 452 |
+| Maximum absolute vehicle-balance residual (veh) | $3.33\times10^{-15}$ |
+| Maximum $\|T\mathbf u-T\mathbf z\|_{1,\Delta x}-\|\mathbf u-\mathbf z\|_{1,\Delta x}$ (veh) | 0 |
+| Maximum $M(T\mathbf z-T\mathbf u)-M(\mathbf z-\mathbf u)$ for ordered states (veh) | 0 |
+| Maximum candidate error minus residual-error bound (veh) | 0 |
+
 ### Finite-amplitude fronts in the serial corridor
 
 At the specified comparison times, the last stationary queue fronts were at $1375/26\,\mathrm{m}$ in the upstream half of the third road and $375/26\,\mathrm{m}$ in the second road, measured from the respective segment entrances. Their upstream and downstream densities were zero and $k_j$. The subsequent moving fronts had densities $k_c=9/260\,\mathrm{veh\,m^{-1}}$ and $k_j=3/20\,\mathrm{veh\,m^{-1}}$, with positions
@@ -438,6 +482,8 @@ The observation-equivalence construction concerns one prediction time and a spec
 The learned estimators use eight training events and four tuning events from the same assumed supply distribution. The residual pool defines seven separate marginals rather than an established calibrated joint predictive distribution. This small, used tuning set does not establish population coverage, predictive superiority over sufficiently developed traffic-assimilation methods, or a physics-informed neural-network advantage. The two observation schemes use separate predefined proposal draws, so their differences are not a paired causal estimate of adding density measurements alone. Concentrated importance weights and omitted truths remain unresolved despite favourable event-averaged scores; 32 distinct proposals are not 32 effective posterior samples or independent events. The finite candidate ranges describe only these proposals: enclosing a truth does not establish a nearby candidate, dense marginal support or joint support across the seven targets, and the range categories do not causally attribute predictive error. The 56 late-time marginal comparisons remain dependent descriptions of four tuning events, not independent calibration samples. No independent calibration or final evaluation sample enters this comparison.
 
 The causal-prefix equality applies to the four specified supply histories and the available observations of one tuning event. It does not establish posterior numerical sufficiency, probability calibration or an advantage of a learned physical model. No additional independent event enters that calculation. The instantaneous point-capacity comparison establishes neither time-evolution stability nor network convergence or neural-model performance.
+
+The conservative density result concerns a one-step cell-average map with identical prescribed demand, exit supply and passage permissions for paired states. Its real-arithmetic monotonicity and weighted $L^1$ relation are distinct from the finite floating-point comparisons. The residual-error bound controls this discrete map, not continuous-field entropy, spatial discretization error or posterior error. No complete traffic trajectory, new reference trajectory or neural training enters this comparison; it therefore supplies a physical discretization prerequisite rather than evidence of a physics-informed neural-network advantage.
 
 ## Supplementary Reference
 

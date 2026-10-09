@@ -1,0 +1,23 @@
+{
+  "pid": 2921775,
+  "watcher_pid": 2921773,
+  "started_at_utc": "2026-10-09T12:24:10.565841+00:00",
+  "arguments": [
+    "taskset",
+    "-c",
+    "22",
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "-B",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_density_973aa87_stage/source/scripts/remote/run_t1_parallel_measurement_development.py",
+    "--config",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_density_973aa87_stage/source/configs/physics/t1_conservative_density_update_development_design.json",
+    "--runtime-profile",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_density_973aa87_stage/source/configs/environments/t1_conservative_density_gpu2_cpu22_runtime.json",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_density_973aa87_r1",
+    "--source-commit",
+    "973aa87062465f75da9f40c0fc714a7a6372fdbd"
+  ],
+  "source_commit": "973aa87062465f75da9f40c0fc714a7a6372fdbd",
+  "cpu": 22
+}
