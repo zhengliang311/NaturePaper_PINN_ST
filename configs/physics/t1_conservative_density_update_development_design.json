@@ -2,7 +2,7 @@
   "scope": "T1_CONSERVATIVE_DENSITY_UPDATE_DEVELOPMENT_ONLY",
   "execution_status": "NOT_RUN",
   "date": "2026-10-09",
-  "runtime_profile_path": "configs/environments/t1_conservative_density_gpu1_cpu_runtime.json",
+  "runtime_profile_path": "configs/environments/t1_conservative_density_gpu2_cpu22_runtime.json",
   "base_config_path": "configs/physics/t1_two_signal_internal_supply_loss_development_design.json",
   "fundamental_diagram": {
     "free_flow_speed": 13.88888888888889,
