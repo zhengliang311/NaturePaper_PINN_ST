@@ -1,0 +1,777 @@
+{
+  "scope": "T1_POINT_CAPACITY_INTERFACE_DEVELOPMENT_ONLY",
+  "date": "2026-10-09",
+  "runtime_profile_path": "configs/environments/t1_point_capacity_node001_cpu_runtime.json",
+  "fundamental_diagram": {
+    "free_flow_speed": 13.88888888888889,
+    "congestion_wave_speed": 4.166666666666667,
+    "jam_density": 0.15
+  },
+  "case_definition": "Cartesian matrix of zero, half-critical, critical, mid-congested and jam density; capacities zero, one-eighth, one-quarter, one-half and full unchanged fundamental-diagram capacity.",
+  "cases": [
+    {
+      "case_id": "L0_R0_C0",
+      "left_density": 0,
+      "right_density": 0,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L0_R0_C1",
+      "left_density": 0,
+      "right_density": 0,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L0_R0_C2",
+      "left_density": 0,
+      "right_density": 0,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L0_R0_C3",
+      "left_density": 0,
+      "right_density": 0,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L0_R0_C4",
+      "left_density": 0,
+      "right_density": 0,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L0_R1_C0",
+      "left_density": 0,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L0_R1_C1",
+      "left_density": 0,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L0_R1_C2",
+      "left_density": 0,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L0_R1_C3",
+      "left_density": 0,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L0_R1_C4",
+      "left_density": 0,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L0_R2_C0",
+      "left_density": 0,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L0_R2_C1",
+      "left_density": 0,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L0_R2_C2",
+      "left_density": 0,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L0_R2_C3",
+      "left_density": 0,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L0_R2_C4",
+      "left_density": 0,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L0_R3_C0",
+      "left_density": 0,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L0_R3_C1",
+      "left_density": 0,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L0_R3_C2",
+      "left_density": 0,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L0_R3_C3",
+      "left_density": 0,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L0_R3_C4",
+      "left_density": 0,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L0_R4_C0",
+      "left_density": 0,
+      "right_density": 0.15,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L0_R4_C1",
+      "left_density": 0,
+      "right_density": 0.15,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L0_R4_C2",
+      "left_density": 0,
+      "right_density": 0.15,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L0_R4_C3",
+      "left_density": 0,
+      "right_density": 0.15,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L0_R4_C4",
+      "left_density": 0,
+      "right_density": 0.15,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L1_R0_C0",
+      "left_density": 0.017307692307692305,
+      "right_density": 0,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L1_R0_C1",
+      "left_density": 0.017307692307692305,
+      "right_density": 0,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L1_R0_C2",
+      "left_density": 0.017307692307692305,
+      "right_density": 0,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L1_R0_C3",
+      "left_density": 0.017307692307692305,
+      "right_density": 0,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L1_R0_C4",
+      "left_density": 0.017307692307692305,
+      "right_density": 0,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L1_R1_C0",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L1_R1_C1",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L1_R1_C2",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L1_R1_C3",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L1_R1_C4",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L1_R2_C0",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L1_R2_C1",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L1_R2_C2",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L1_R2_C3",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L1_R2_C4",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L1_R3_C0",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L1_R3_C1",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L1_R3_C2",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L1_R3_C3",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L1_R3_C4",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L1_R4_C0",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.15,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L1_R4_C1",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.15,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L1_R4_C2",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.15,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L1_R4_C3",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.15,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L1_R4_C4",
+      "left_density": 0.017307692307692305,
+      "right_density": 0.15,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L2_R0_C0",
+      "left_density": 0.03461538461538461,
+      "right_density": 0,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L2_R0_C1",
+      "left_density": 0.03461538461538461,
+      "right_density": 0,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L2_R0_C2",
+      "left_density": 0.03461538461538461,
+      "right_density": 0,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L2_R0_C3",
+      "left_density": 0.03461538461538461,
+      "right_density": 0,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L2_R0_C4",
+      "left_density": 0.03461538461538461,
+      "right_density": 0,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L2_R1_C0",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L2_R1_C1",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L2_R1_C2",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L2_R1_C3",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L2_R1_C4",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L2_R2_C0",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L2_R2_C1",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L2_R2_C2",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L2_R2_C3",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L2_R2_C4",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L2_R3_C0",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L2_R3_C1",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L2_R3_C2",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L2_R3_C3",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L2_R3_C4",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L2_R4_C0",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.15,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L2_R4_C1",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.15,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L2_R4_C2",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.15,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L2_R4_C3",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.15,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L2_R4_C4",
+      "left_density": 0.03461538461538461,
+      "right_density": 0.15,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L3_R0_C0",
+      "left_density": 0.0923076923076923,
+      "right_density": 0,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L3_R0_C1",
+      "left_density": 0.0923076923076923,
+      "right_density": 0,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L3_R0_C2",
+      "left_density": 0.0923076923076923,
+      "right_density": 0,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L3_R0_C3",
+      "left_density": 0.0923076923076923,
+      "right_density": 0,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L3_R0_C4",
+      "left_density": 0.0923076923076923,
+      "right_density": 0,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L3_R1_C0",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L3_R1_C1",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L3_R1_C2",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L3_R1_C3",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L3_R1_C4",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L3_R2_C0",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L3_R2_C1",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L3_R2_C2",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L3_R2_C3",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L3_R2_C4",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L3_R3_C0",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L3_R3_C1",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L3_R3_C2",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L3_R3_C3",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L3_R3_C4",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L3_R4_C0",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.15,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L3_R4_C1",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.15,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L3_R4_C2",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.15,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L3_R4_C3",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.15,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L3_R4_C4",
+      "left_density": 0.0923076923076923,
+      "right_density": 0.15,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L4_R0_C0",
+      "left_density": 0.15,
+      "right_density": 0,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L4_R0_C1",
+      "left_density": 0.15,
+      "right_density": 0,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L4_R0_C2",
+      "left_density": 0.15,
+      "right_density": 0,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L4_R0_C3",
+      "left_density": 0.15,
+      "right_density": 0,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L4_R0_C4",
+      "left_density": 0.15,
+      "right_density": 0,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L4_R1_C0",
+      "left_density": 0.15,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L4_R1_C1",
+      "left_density": 0.15,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L4_R1_C2",
+      "left_density": 0.15,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L4_R1_C3",
+      "left_density": 0.15,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L4_R1_C4",
+      "left_density": 0.15,
+      "right_density": 0.017307692307692305,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L4_R2_C0",
+      "left_density": 0.15,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L4_R2_C1",
+      "left_density": 0.15,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L4_R2_C2",
+      "left_density": 0.15,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L4_R2_C3",
+      "left_density": 0.15,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L4_R2_C4",
+      "left_density": 0.15,
+      "right_density": 0.03461538461538461,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L4_R3_C0",
+      "left_density": 0.15,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L4_R3_C1",
+      "left_density": 0.15,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L4_R3_C2",
+      "left_density": 0.15,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L4_R3_C3",
+      "left_density": 0.15,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L4_R3_C4",
+      "left_density": 0.15,
+      "right_density": 0.0923076923076923,
+      "point_capacity": 0.4807692307692308
+    },
+    {
+      "case_id": "L4_R4_C0",
+      "left_density": 0.15,
+      "right_density": 0.15,
+      "point_capacity": 0
+    },
+    {
+      "case_id": "L4_R4_C1",
+      "left_density": 0.15,
+      "right_density": 0.15,
+      "point_capacity": 0.06009615384615385
+    },
+    {
+      "case_id": "L4_R4_C2",
+      "left_density": 0.15,
+      "right_density": 0.15,
+      "point_capacity": 0.1201923076923077
+    },
+    {
+      "case_id": "L4_R4_C3",
+      "left_density": 0.15,
+      "right_density": 0.15,
+      "point_capacity": 0.2403846153846154
+    },
+    {
+      "case_id": "L4_R4_C4",
+      "left_density": 0.15,
+      "right_density": 0.15,
+      "point_capacity": 0.4807692307692308
+    }
+  ],
+  "comparison": {
+    "absolute_flux_tolerance": 1e-10,
+    "absolute_density_tolerance": 1e-10,
+    "absolute_speed_tolerance": 1e-10
+  },
+  "budget": {
+    "maximum_constructor_wall_seconds": 60,
+    "maximum_independent_wall_seconds": 60,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1,
+    "new_traffic_evolution": 0,
+    "neural_training": 0
+  },
+  "interpretation": "Instantaneous shared flux, admissible one-sided traces, outgoing classical waves and off-interface entropy only; not network stability, traffic evolution or PINN performance."
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "T1_POINT_CAPACITY_INTERFACE_DEVELOPMENT_ONLY",
+  "status": "PROSPECTIVE_RUNTIME_CONTRACT",
+  "date": "2026-10-09",
+  "design_path": "configs/physics/t1_point_capacity_interface_development_design.json",
+  "admission_condition": "CURRENT_SOURCE_CLEAN_AND_SAME_ALLOCATION_PARENT_CHILD_BEFORE_AFTER_READBACK",
+  "expected_runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "3.10.0-1062.12.1.el7.x86_64",
+    "hostname": "node001",
+    "python_executable": "/home/zhengliang01/scheduleurm_work/conda_envs/mcwm-cpu-py310-v1/bin/python",
+    "python_version": "3.10.14",
+    "numpy_version": "2.2.6",
+    "numpy_file": "/home/zhengliang01/scheduleurm_work/conda_envs/mcwm-cpu-py310-v1/lib/python3.10/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [
+      0
+    ],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "allocation": "SLURM_NODE001_ONE_CPU_MAP_CPU_0_SINGLE_THREAD",
+  "gpu": "NOT_USED",
+  "environment_reuse_is_independent_scientific_replication": false
+}

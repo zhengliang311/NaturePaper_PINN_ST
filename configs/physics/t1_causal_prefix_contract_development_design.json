@@ -1,0 +1,76 @@
+{
+  "scope": "T1_CAUSAL_PREFIX_CALLBACK_DEVELOPMENT_ONLY",
+  "date": "2026-10-09",
+  "runtime_profile_path": "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "event_id": "TUNE_00",
+  "issue_times_s": [
+    "1270",
+    "1470",
+    "2170"
+  ],
+  "observation_designs": [
+    "BOUNDARY_COUNTS",
+    "BOUNDARY_COUNTS_AND_TWO_DENSITY_ZONES"
+  ],
+  "dataset_run_id": "t1_train_tune_6a18a97_r1",
+  "input_path": "dataset-results/inference-inputs.json",
+  "population_design_path": "configs/physics/t1_independent_supply_probability_development_design.json",
+  "base_design_path": "configs/physics/t1_two_signal_internal_supply_loss_development_design.json",
+  "supplies": [
+    {
+      "supply_id": "PREFIX_SUPPLY_0",
+      "parameters": {
+        "onset_s": "1200",
+        "a0": "0",
+        "t1_s": "1890",
+        "a1": "1/4",
+        "t2_s": "2410"
+      }
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_1",
+      "parameters": {
+        "onset_s": "1200",
+        "a0": "1/4",
+        "t1_s": "1440",
+        "a1": "1/2",
+        "t2_s": "1880"
+      }
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_2",
+      "parameters": {
+        "onset_s": "1200",
+        "a0": "3/4",
+        "t1_s": "2280",
+        "a1": "9/10",
+        "t2_s": "3140"
+      }
+    },
+    {
+      "supply_id": "PREFIX_SUPPLY_3",
+      "parameters": {
+        "onset_s": "1200",
+        "a0": "0",
+        "t1_s": "1550",
+        "a1": "1/4",
+        "t2_s": "2270"
+      }
+    }
+  ],
+  "budget": {
+    "maximum_new_full_horizon_solutions": 4,
+    "maximum_new_prefix_solutions": 12,
+    "maximum_new_continuous_solutions": 16,
+    "maximum_new_ctm_solutions": 0,
+    "maximum_constructor_wall_seconds": 120,
+    "maximum_independent_wall_seconds": 120,
+    "maximum_wall_seconds_per_forward": 15,
+    "maximum_segments_and_root_events_per_forward": 20000,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1
+  },
+  "selection": "Four predetermined finite supply histories, not sampled or selected using predictive scores. TUNE_00 is the canonical first tune event; labels are never opened.",
+  "comparison": "Exact cumulative passages and density-zone integrals, original visible likelihood, all observation/availability/revision/phase clocks unchanged. Prefix horizon is the latest required observed_at over both schemes. No new fitting, posterior, target or score.",
+  "interpretation": "Only declared callback equivalence and realized cost; not strong R numerical sufficiency or scientific replication."
+}
