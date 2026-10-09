@@ -2,6 +2,20 @@ schema_version: "2.2.1"
 document_id: "COMPUTE-INVENTORY-v2.2.1"
 status: "DIAGNOSTIC_ONLY_NOT_FORMALLY_ADMITTED"
 checked_at: "2026-08-29"
+routing_checked_at_utc: "2026-10-09T09:21:06Z"
+gateway_routing:
+  preference: ["traffic_gpu2", "traffic_gpu1", "traffic_311linux"]
+  selection: "FIRST_AVAILABLE_AUTHENTICATED_ROUTE_NOT_MANDATORY_THREE_HOP_CHAIN"
+  primary_hpc_access: "OBSERVED_VIA_TRAFFIC_GPU2_EXISTING_AUTHENTICATION"
+  gpu1_hpc_segment: "LOCAL_KEY_AUTHENTICATED_USING_THIRD_GATEWAY_AS_CLIENT_TRANSPORT"
+  gpu1_direct_client_latest_observation: "SSH_BANNER_RESET_BEFORE_HPC_AUTHENTICATION"
+  third_gateway_access: "LOCAL_KEY_AUTHENTICATION_AND_HPC_FORWARDING_OBSERVED"
+  gpu2_recovery_transport: "TRAFFIC_GPU1_FORWARDING_TO_SAME_TRAFFIC_GPU2_OBSERVED"
+  persistent_authentication_changes: "USER_EXPLICITLY_APPROVED_LOCAL_PUBLIC_KEY_APPENDED_TO_HPC_AND_THIRD_GATEWAY"
+  public_key_routes_verified_by_utc: "2026-10-09T09:47:16Z"
+  remote_private_keys_copied: false
+  existing_authorizations_preserved: true
+  routing_audit: "docs/audits/server_resource_routing_2026-10-09.md"
 credential_policy: >-
   Credentials, usernames, private keys, tokens, resolvable endpoints, ports,
   private host-key records, and private filesystem paths must never be stored
@@ -183,30 +197,55 @@ resources:
       - "WINDOWS_NUMA_TOPOLOGY_CLOSURE_UNIMPLEMENTED"
       - "COMPLETE_RUNTIME_RECEIPT_UNOBSERVED"
       - "NO_FORMAL_ADMISSION_EVIDENCE"
+  - alias: "traffic_311linux"
+    resource_class: "BACKUP_HPC_JUMP_HOST"
+    collection_status: "LOCAL_KEY_LOGIN_AND_HPC_FORWARDING_OBSERVED"
+    authentication_observed: true
+    formal_admission: false
+    blockers:
+      - "NO_WORKLOAD_RUNTIME_OBSERVATION"
   - alias: "hpc_cpu_nodes_001_006"
     resource_class: "SCHEDULER_MANAGED_CPU_NODES_VIA_PRIVATE_JUMP_HOST"
-    collection_status: "USER_DESCRIBED_NOT_INDEPENDENTLY_OBSERVED"
-    authentication_observed: false
+    collection_status: "SCHEDULER_METADATA_OBSERVED_PHYSICAL_NODE_RUNTIME_NOT_ADMITTED"
+    authentication_observed: true
     formal_admission: false
     hardware_observation:
       user_described_node_count: 6
       user_described_logical_or_physical_core_count_per_node: 192
+    scheduler_observation:
+      observed_at_utc: "2026-10-09T09:21:06Z"
+      node001: {state: "idle", scheduler_cpu_count: 192}
+      node002: {state: "mix", scheduler_cpu_count: 192}
+      node003: {state: "mix", scheduler_cpu_count: 192}
+      node004: {state: "idle", scheduler_cpu_count: 192}
+      node005: {state: "idle", scheduler_cpu_count: 192}
+      node006: {state: "idle", scheduler_cpu_count: 192}
+      user_queue_was_empty: true
+      new_job_submitted: false
+      per_physical_node_workload_admission: false
     blockers:
-      - "SCHEDULER_AND_NODE_IDENTITY_NOT_OBSERVED"
+      - "PHYSICAL_NODE_RUNTIME_AND_ALLOCATION_NOT_OBSERVED"
       - "NO_READ_ONLY_ENVIRONMENT_RECEIPT"
       - "NO_FORMAL_ADMISSION_EVIDENCE"
   - alias: "hpc_gpu_node_007"
     resource_class: "SCHEDULER_MANAGED_GPU_NODE_VIA_PRIVATE_JUMP_HOST"
-    collection_status: "USER_DESCRIBED_NOT_INDEPENDENTLY_OBSERVED"
-    authentication_observed: false
+    collection_status: "SCHEDULER_METADATA_OBSERVED_PHYSICAL_DEVICE_RUNTIME_NOT_ADMITTED"
+    authentication_observed: true
     formal_admission: false
     hardware_observation:
       user_described_gpu_count: 4
       user_described_gpu_memory_gib_per_device: 12
       gpu_model: "UNOBSERVED"
+    scheduler_observation:
+      observed_at_utc: "2026-10-09T09:21:06Z"
+      state: "mix"
+      scheduler_cpu_count: 64
+      scheduler_gpu_count: 4
+      new_job_submitted: false
+      per_gpu_uuid_workload_admission: false
     blockers:
       - "GPU_MODEL_DRIVER_AND_RUNTIME_NOT_OBSERVED"
-      - "SCHEDULER_AND_NODE_IDENTITY_NOT_OBSERVED"
+      - "PHYSICAL_GPU_UUID_AND_ALLOCATION_NOT_OBSERVED"
       - "NO_READ_ONLY_ENVIRONMENT_RECEIPT"
       - "NO_FORMAL_ADMISSION_EVIDENCE"
 required_before_any_formal_result:
