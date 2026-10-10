@@ -69,7 +69,7 @@ def main():
     if platform.system() != "Linux" or config != DESIGN or profile_path != PROFILE or output.is_relative_to(REPO):
         raise ValueError("the neural forward requires its fixed server design/profile and new external directory")
     from run_t1_signal_reference_attempt import _process_evidence, _utc_now, source, write
-    from run_t1_two_signal_supply_loss_reference import inputs_unchanged
+    from remote.run_t1_two_signal_supply_loss_reference import inputs_unchanged
     design = json.loads(config.read_text(encoding="utf-8"))
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
     if REPO / design["runtime_profile_path"] != profile_path or profile["design_path"] != config.relative_to(REPO).as_posix():

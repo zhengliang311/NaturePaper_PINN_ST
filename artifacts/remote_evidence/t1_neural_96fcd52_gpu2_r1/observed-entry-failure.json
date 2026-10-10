@@ -1,0 +1,18 @@
+{
+  "record_kind": "READ_ONLY_OBSERVATION_NOT_RAW_REMOTE_COMPLETION_FILE",
+  "observed_at_utc": "2026-10-10T02:51:03.392423+00:00",
+  "actual_remote_exit": 0,
+  "bytes_observed": 1600,
+  "source_commit": "96fcd52a6edbbb9b8852f7d3164b20dfc6836c0d",
+  "stage": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_neural_96fcd52_stage",
+  "parent_pid": 3168951,
+  "watcher_pid": 3168949,
+  "started_at_utc": "2026-10-10T02:50:00.173421+00:00",
+  "actual_parent_exit_code": 1,
+  "finished_at_utc": "2026-10-10T02:50:00.516213+00:00",
+  "parent_and_watcher_observed_running": false,
+  "preflight_observed": false,
+  "training_child_observed": false,
+  "error": "ImportError: unqualified same-name import resolved scripts/run_t1_two_signal_supply_loss_reference.py instead of scripts/remote/run_t1_two_signal_supply_loss_reference.py",
+  "scientific_result": "NOT_RUN"
+}
