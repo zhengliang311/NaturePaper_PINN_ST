@@ -91,6 +91,8 @@ def test_actual_runtime_import_order_reaches_inputs_without_script_name_collisio
     # The Linux-only resource import is irrelevant to this import-order fixture;
     # stop at its first input read before runtime observation or allocation work.
     monkeypatch.setitem(sys.modules, "resource", SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "remote.run_t1_signal_reference_attempt",
+                        SimpleNamespace(source=lambda: None))
     monkeypatch.setattr(entry.platform, "system", lambda: "Linux")
     monkeypatch.setenv("T1_REFERENCE_ALLOCATION_ID", "ARTIFICIAL_IMPORT_ORDER")
 

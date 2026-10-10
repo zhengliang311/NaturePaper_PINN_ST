@@ -136,11 +136,51 @@ class NeuralMovingFront(nn.Module):
         return torch.where(left_side, left_value, right_value)
 
 
+class NeuralActiveSupplyFront(NeuralMovingFront):
+    """Known active capacity drop: congested left and free right wedge fields.
+
+    This branch restriction uses the known local forward problem, not an
+    inferred capacity or an analytical density decoder. Interior densities
+    and the upstream front speed remain neural unknowns. Initial and
+    far-field values retain the given nonempty free states.
+    """
+
+    def wedge_density(
+        self, side: str, time_s: torch.Tensor | float, r: torch.Tensor | float,
+    ) -> torch.Tensor:
+        """Evaluate the declared branch density at positive times.
+
+        Left is k_c+(k_j-k_c)*sin(raw)^2; right is k_c*sin(raw)^2.
+        At precisely t=0 the collapsed wedge retains its initial state,
+        without a time amplitude ramp or a separately assigned node trace.
+        """
+        self._side(side)
+        time, coordinate = torch.broadcast_tensors(self._time(time_s), self._tensor(r))
+        if (not torch.isfinite(coordinate).all() or torch.any(coordinate < 0.0)
+                or torch.any(coordinate > 1.0)):
+            raise ValueError("wedge coordinate r must lie in [0,1]")
+        raw = self.fields[side](torch.stack((time / self.horizon_s, coordinate), dim=-1)).squeeze(-1)
+        amplitude = torch.sin(raw).square()
+        critical = self.fd.critical_density
+        density = (critical + (self.fd.jam_density - critical) * amplitude
+                   if side == "left" else critical * amplitude)
+        initial = self.left_density if side == "left" else self.right_density
+        return torch.where(time == 0.0, torch.full_like(density, initial), density)
+
+
 def build_model(config):
-    """Construct this representation from its declared physical configuration."""
+    """Construct either declared local neural output, without a fallback."""
     fd = config["fundamental_diagram"]
     number = lambda value: float(Fraction(str(value)))
-    return NeuralMovingFront(
+    output = config["architecture"]["output"]
+    if output == "jam_density*sin(raw)^2":
+        model_type = NeuralMovingFront
+    elif output == ("left:critical_density+(jam_density-critical_density)*sin(raw)^2;"
+                    "right:critical_density*sin(raw)^2"):
+        model_type = NeuralActiveSupplyFront
+    else:
+        raise ValueError("unknown local moving-front architecture output")
+    return model_type(
         fd=TriangularFundamentalDiagram(*(number(fd[key]) for key in (
             "free_flow_speed_m_per_s", "backward_wave_speed_m_per_s", "jam_density_veh_per_m"))),
         horizon_s=config["horizon_s"], left_density=number(config["left_density_veh_per_m"]),

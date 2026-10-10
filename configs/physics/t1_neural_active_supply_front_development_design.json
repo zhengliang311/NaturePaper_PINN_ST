@@ -1,0 +1,100 @@
+{
+  "scope": "KNOWN_ACTIVE_CAPACITY_DROP_BRANCH_CONSTRAINED_NEURAL_FRONT_DEVELOPMENT_ONLY",
+  "runtime_profile_path": "configs/environments/t1_neural_active_supply_front_gpu_runtime.json",
+  "theory_path": "docs/theory/neural_active_supply_front_development_design.md",
+  "horizon_s": 12,
+  "half_length_m": 250,
+  "fundamental_diagram": {
+    "free_flow_speed_m_per_s": "125/9",
+    "backward_wave_speed_m_per_s": "25/6",
+    "jam_density_veh_per_m": "3/20"
+  },
+  "left_density_veh_per_m": "27/2080",
+  "right_density_veh_per_m": "27/2080",
+  "point_capacity_veh_per_s": "75/832",
+  "architecture": {
+    "hidden_layers": [
+      16,
+      16
+    ],
+    "activation": "tanh",
+    "features": [
+      "t/H",
+      "wedge_coordinate"
+    ],
+    "output": "left:critical_density+(jam_density-critical_density)*sin(raw)^2;right:critical_density*sin(raw)^2",
+    "left_speed": "-w*sigmoid(trainable_raw_initialized_zero)",
+    "right_speed": "v_known_free_flow_characteristic",
+    "outside_wedge": "prescribed_initial_far_field",
+    "analytical_density_decoder": false,
+    "branch_information": "KNOWN_STRICTLY_ACTIVE_LOCAL_SUPPLY_DROP_NOT_INFERRED_REGIME"
+  },
+  "training": {
+    "seed": 622101,
+    "steps": 600,
+    "learning_rate": 0.001,
+    "front_learning_rate": 0.01,
+    "batch_per_field": 32,
+    "log_every_steps": 25,
+    "device": "cuda:0",
+    "dtype": "float64",
+    "spatial_cells_per_wedge": 4,
+    "time_slabs": 4,
+    "quadrature_order": 2,
+    "entropy_levels": [
+      "0",
+      "critical_density/2",
+      "critical_density",
+      "(critical_density+jam_density)/2",
+      "jam_density"
+    ],
+    "objective_components": [
+      "mass",
+      "interior_entropy",
+      "front_rh",
+      "front_entropy",
+      "trace_flux",
+      "trace_density"
+    ],
+    "component_weights": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "selection": "FIXED_FINAL_STEP_OR_PRESERVED_PARTIAL"
+  },
+  "independent": {
+    "snapshot_step_s": 1,
+    "cell_width_m": 25,
+    "quadrature_orders": [
+      6,
+      8
+    ],
+    "wall_seconds": 180,
+    "maximum_peak_rss_mib": 2048,
+    "raw_physical_defects_only": true
+  },
+  "budget": {
+    "training_wall_seconds": 600,
+    "independent_wall_seconds": 180,
+    "maximum_peak_rss_mib": 4096,
+    "independent_peak_rss_mib": 2048,
+    "maximum_gpu_memory_mib": 3072,
+    "neural_training_attempts": 1,
+    "threads": 1,
+    "new_ctm_solutions": 0,
+    "new_dataset_or_reference_trajectory": 0
+  },
+  "stopping": {
+    "automatic_retry": false,
+    "increase_budget_or_steps_to_repair_result": false,
+    "change_seed_loss_or_input_after_result": false,
+    "read_train_tune_dataset": false,
+    "calibration_or_final_holdout_generation": false,
+    "full_corridor_or_gp2_claim": false,
+    "pinn_benefit_claim": false
+  }
+}

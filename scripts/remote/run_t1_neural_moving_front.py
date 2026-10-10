@@ -15,6 +15,8 @@ sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 DESIGN = REPO / "configs/physics/t1_neural_moving_front_development_design.json"
 PROFILE = REPO / "configs/environments/t1_neural_moving_front_gpu_runtime.json"
+ACTIVE_DESIGN = REPO / "configs/physics/t1_neural_active_supply_front_development_design.json"
+ACTIVE_PROFILE = REPO / "configs/environments/t1_neural_active_supply_front_gpu_runtime.json"
 
 
 def main():
@@ -24,7 +26,7 @@ def main():
     parser.add_argument("--source-commit", required=True)
     args = parser.parse_args()
     config, profile_path, output = args.config.resolve(), args.runtime_profile.resolve(), args.output_dir.resolve()
-    if (platform.system() != "Linux" or config != DESIGN or profile_path != PROFILE
+    if (platform.system() != "Linux" or (config, profile_path) not in ((DESIGN, PROFILE), (ACTIVE_DESIGN, ACTIVE_PROFILE))
             or output.is_relative_to(REPO)):
         raise ValueError("fixed local-front design/profile and a new external server directory required")
     from remote.run_t1_neural_density_forward import child_current, neural_runtime
