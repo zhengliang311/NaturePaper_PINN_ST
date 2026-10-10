@@ -86,6 +86,29 @@ Classical waves connecting each external state to its trace propagate away from 
 
 The Cartesian combination of five upstream densities, five downstream densities and five point capacities gave 125 instantaneous states, including empty roads, critical and jam density, and complete closure. Independent equations verified shared flow, admissible density, outgoing-wave direction, conservative jumps and entropy away from the constrained interface. The maximum shared-flow discrepancy was $5.55\times10^{-17}\,\mathrm{veh\,s^{-1}}$.
 
+### Neural fields on outgoing wave regions
+
+Consider a local Riemann problem with a known, strictly active passage-capacity reduction and constant free-flow initial states. The upstream shock speed is learned as $s_\theta=-w\operatorname{sigmoid}(a)$, while the downstream contact propagates at the known characteristic speed $v$. At positive time, the outgoing regions are $[s_\theta t,0]$ and $[0,vt]$, with normalized coordinates $r_-=(x-s_\theta t)/(-s_\theta t)$ and $r_+=x/(vt)$. Two independent neural functions define
+
+\[
+\rho_-(t,r_-)=k_c+(k_j-k_c)\sin^2 z_-(t,r_-),\qquad
+\rho_+(t,r_+)=k_c\sin^2 z_+(t,r_+).
+\]
+
+The prescribed far-field densities apply outside these regions, and the initial states are retained exactly at $t=0$. The physical traces at $x=0$ are the spatial limits of these same fields, evaluated at $r_-=1$ and $r_+=0$, rather than separately assigned endpoint values.
+
+For a moving control volume $[\alpha(t),\beta(t)]$, let $M(t)=\int_{\alpha(t)}^{\beta(t)}\rho(t,x)\,dx$. The vehicle-balance residual is
+
+\[
+B=M(t_1)-M(t_0)+\int_{t_0}^{t_1}
+\left\{f(\rho_\beta)-\dot\beta\rho_\beta
+-f(\rho_\alpha)+\dot\alpha\rho_\alpha\right\}\,dt.
+\]
+
+Here $\rho_\alpha$ and $\rho_\beta$ are the interior boundary traces. Across a moving front of speed $s$, the Rankine–Hugoniot relation is $[f]-s[\rho]=0$, and the entropy condition is $s[\eta_k]-[Q_k]\ge0$, where $\eta_k=|\rho-k|$, $Q_k=\operatorname{sign}(\rho-k)\bigl(f(\rho)-f(k)\bigr)$ and brackets denote right minus left limits. Homogeneous entropy conditions apply within each road and across these fronts; the stationary capacity interface instead obeys its constrained germ and shared passage flow.
+
+Mapped quadrature retains the dependence of coordinates and Jacobians $(-s_\theta)t$ and $vt$ on the geometry, so optimization includes front-location derivatives rather than differentiating only density values at fixed samples. The branch restrictions supply known local regime information, not regime identification from observations; unidentified regimes, successive signal changes and interacting network waves require separate treatment.
+
 ### Conservative cell-average updates and residual error
 
 Let $\boldsymbol\rho=(\rho_1,\rho_2,\rho_3,\rho_4)$ be cell-average densities on the four computational segments, with lengths $\boldsymbol{\Delta x}=(250,250,125,125)\,\mathrm{m}$. For the unchanged triangular fundamental diagram, $D(\rho)=\min\{v\rho,C\}$ and $S(\rho)=\min\{w(k_j-\rho),C\}$. Holding both signal permissions $p_1,p_2$ and the internal capacity fraction $a$ fixed within a single update, define
