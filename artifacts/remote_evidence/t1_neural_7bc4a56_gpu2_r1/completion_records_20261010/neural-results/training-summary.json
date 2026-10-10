@@ -1,0 +1,157 @@
+{
+  "completed_steps": 600,
+  "final_metrics": {
+    "total": 0.12480203560697564,
+    "mass": 0.041354986227497594,
+    "entropy": 9.074748124917723e-06,
+    "initial": 0.0044498231585053845,
+    "trace_flux": 0.04496721363620167,
+    "trace_density": 0.03402093783664607
+  },
+  "error": null,
+  "scientific_status": "OPTIMIZATION_COMPLETE",
+  "physical_validation": false,
+  "source_commit": "7bc4a56468348fbb8a7ef4ca6c0f77d53611f68d",
+  "allocation_id": "t1-neural-gpu-efaa09a17a3b4d3aa93bef3353498df8",
+  "pid": 3170312,
+  "ppid": 3170290,
+  "runtime_before": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.17.0-40-generic",
+    "hostname": "erzhu419-Super-Server",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.4.4",
+    "numpy_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [
+      22
+    ],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0",
+      "CUDA_VISIBLE_DEVICES": "0",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    },
+    "torch_version": "2.6.0+cu118",
+    "torch_file": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/lib/python3.11/site-packages/torch/__init__.py",
+    "torch_cuda": "11.8",
+    "cuda_available": true,
+    "visible_devices": "0",
+    "gpu_properties": [
+      {
+        "visible_index": 0,
+        "name": "NVIDIA GeForce RTX 3080 Ti",
+        "uuid": "844c419a-4a57-b9c6-4f8f-aebde336eb88",
+        "compute_capability": [
+          8,
+          6
+        ],
+        "total_memory_bytes": 12627410944,
+        "sm_count": 80
+      }
+    ],
+    "driver_version": "535.309.01",
+    "default_dtype": "torch.float64",
+    "deterministic": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "threads": [
+      1,
+      1
+    ]
+  },
+  "runtime_after": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.17.0-40-generic",
+    "hostname": "erzhu419-Super-Server",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.4.4",
+    "numpy_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [
+      22
+    ],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0",
+      "CUDA_VISIBLE_DEVICES": "0",
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    },
+    "torch_version": "2.6.0+cu118",
+    "torch_file": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/lib/python3.11/site-packages/torch/__init__.py",
+    "torch_cuda": "11.8",
+    "cuda_available": true,
+    "visible_devices": "0",
+    "gpu_properties": [
+      {
+        "visible_index": 0,
+        "name": "NVIDIA GeForce RTX 3080 Ti",
+        "uuid": "844c419a-4a57-b9c6-4f8f-aebde336eb88",
+        "compute_capability": [
+          8,
+          6
+        ],
+        "total_memory_bytes": 12627410944,
+        "sm_count": 80
+      }
+    ],
+    "driver_version": "535.309.01",
+    "default_dtype": "torch.float64",
+    "deterministic": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "threads": [
+      1,
+      1
+    ]
+  },
+  "runtime_capture_error": null,
+  "reference_path": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_train_tune_6a18a97_r1/dataset-results/dataset-readout.json",
+  "reference_event_id": "TRAIN_00",
+  "known_supply_only_training": true,
+  "architecture": {
+    "lengths_m": {
+      "A": 250.0,
+      "B": 250.0,
+      "C_UP": 125.0,
+      "C_DOWN": 125.0
+    },
+    "horizon_s": 5400.0,
+    "jam_density": 0.15,
+    "hidden_layers": [
+      32,
+      32
+    ],
+    "activation": "tanh",
+    "features": [
+      "t/H",
+      "x/L",
+      "sin(2*pi*t/60)",
+      "cos(2*pi*t/60)"
+    ],
+    "output": "jam_density*sigmoid"
+  },
+  "metrics_stage": "before_last_completed_optimizer_step",
+  "elapsed_seconds": 93.95983652898576,
+  "peak_rss_mib": 876.94921875,
+  "peak_gpu_memory_mib": 70.0,
+  "checkpoint": "trained-state.pt",
+  "calibration_events_generated": 0,
+  "locked_test_events_generated": 0,
+  "new_ctm_solutions": 0,
+  "new_continuous_reference_solutions": 0
+}
