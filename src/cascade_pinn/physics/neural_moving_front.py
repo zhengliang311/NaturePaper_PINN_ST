@@ -9,6 +9,7 @@ No corridor, signal schedule or wave interaction is represented here.
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 
 import torch
 from torch import nn
@@ -133,3 +134,16 @@ class NeuralMovingFront(nn.Module):
         right_value = torch.where(right_inside, self.wedge_density("right", time, right_r),
                                   torch.full_like(x, self.right_density))
         return torch.where(left_side, left_value, right_value)
+
+
+def build_model(config):
+    """Construct this representation from its declared physical configuration."""
+    fd = config["fundamental_diagram"]
+    number = lambda value: float(Fraction(str(value)))
+    return NeuralMovingFront(
+        fd=TriangularFundamentalDiagram(*(number(fd[key]) for key in (
+            "free_flow_speed_m_per_s", "backward_wave_speed_m_per_s", "jam_density_veh_per_m"))),
+        horizon_s=config["horizon_s"], left_density=number(config["left_density_veh_per_m"]),
+        right_density=number(config["right_density_veh_per_m"]),
+        point_capacity=number(config["point_capacity_veh_per_s"]),
+    )

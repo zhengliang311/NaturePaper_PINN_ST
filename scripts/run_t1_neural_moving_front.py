@@ -8,7 +8,6 @@ PROCESS_STARTED = monotonic()
 
 import argparse
 from datetime import datetime, timezone
-from fractions import Fraction
 import json
 import os
 from pathlib import Path
@@ -19,20 +18,6 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-
-
-def build_model(config):
-    from cascade_pinn.physics.fundamental_diagram import TriangularFundamentalDiagram
-    from cascade_pinn.physics.neural_moving_front import NeuralMovingFront
-    fd = config["fundamental_diagram"]
-    number = lambda value: float(Fraction(str(value)))
-    return NeuralMovingFront(
-        fd=TriangularFundamentalDiagram(*(number(fd[key]) for key in (
-            "free_flow_speed_m_per_s", "backward_wave_speed_m_per_s", "jam_density_veh_per_m"))),
-        horizon_s=config["horizon_s"], left_density=number(config["left_density_veh_per_m"]),
-        right_density=number(config["right_density_veh_per_m"]),
-        point_capacity=number(config["point_capacity_veh_per_s"]),
-    )
 
 
 def optimize(model, problem, train, log, check):
@@ -73,6 +58,7 @@ def run(args):
     import resource
     import signal
     import torch
+    from cascade_pinn.physics.neural_moving_front import build_model
     from cascade_pinn.physics.neural_moving_front_losses import NeuralMovingFrontProblem
     from remote.run_t1_neural_density_forward import neural_runtime
     from remote.run_t1_signal_reference_attempt import source

@@ -28,11 +28,13 @@ def run(args):
     import torch
     from cascade_pinn.physics.neural_moving_front_readout import analyze
     from remote.run_t1_neural_density_forward import neural_runtime
-    from run_t1_neural_moving_front import build_model
+    from remote.run_t1_signal_reference_attempt import source
+    from cascade_pinn.physics.neural_moving_front import build_model
     config = json.loads(args.config.read_text(encoding="utf-8"))
     args.output_dir.mkdir(parents=True, exist_ok=False)
     allocation = os.environ["T1_REFERENCE_ALLOCATION_ID"]
     observed = neural_runtime()
+    readout_source = source()
     settings = config["independent"]
     peak_host = lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.
     def check(_signum=None, _frame=None):
@@ -47,9 +49,18 @@ def run(args):
         try:
             check()
             training = json.loads((args.training_dir / "training-summary.json").read_text(encoding="utf-8"))
-            if (training.get("allocation_id") != allocation or training.get("runtime_before") != observed
-                    or training.get("runtime_after") != observed
-                    or training.get("scientific_status") not in ("OPTIMIZATION_COMPLETE", "PARTIAL")):
+            origin = getattr(args, "completed_training_run", None)
+            if origin is not None:
+                from remote.run_t1_neural_moving_front_readout import TRAINING_RUN, completed_training
+                if origin.resolve() != TRAINING_RUN or args.training_dir.resolve() != TRAINING_RUN / "neural-results":
+                    raise ValueError("readout must use the preserved registered training state")
+                records = [json.loads((origin / name).read_text(encoding="utf-8")) for name in
+                           ("preflight.json", "host-completion.json", "0-process.json")]
+                if not completed_training([*records, training], observed, config["training"]["steps"]):
+                    raise ValueError("completed original training child is not supported")
+            elif (training.get("allocation_id") != allocation or training.get("runtime_before") != observed
+                  or training.get("runtime_after") != observed
+                  or training.get("scientific_status") not in ("OPTIMIZATION_COMPLETE", "PARTIAL")):
                 raise ValueError("current neural training allocation/environment is incomplete")
             saved = torch.load(args.training_dir / "trained-state.pt", map_location="cpu", weights_only=True)
             if saved["config"] != config or saved["completed_steps"] != training["completed_steps"]:
@@ -85,7 +96,7 @@ def run(args):
         try:
             after = neural_runtime()
             check()
-            if after != observed:
+            if after != observed or source() != readout_source:
                 raise RuntimeError("independent current GPU environment changed")
         except Exception as exc:
             if error is None:
@@ -93,7 +104,10 @@ def run(args):
         complete = error is None and bool(sections)
         summary = {"scientific_status": "LOCAL_FRONT_RAW_READOUT_COMPLETE" if complete else "PARTIAL",
             "readout_complete": complete, "physical_tolerance_certified": False,
-            "allocation_id": allocation, "source_commit": training.get("source_commit"),
+            "allocation_id": allocation, "source_commit": readout_source["commit"],
+            "training_source_commit": training.get("source_commit"),
+            "training_allocation_id": training.get("allocation_id"), "training_dir": str(args.training_dir),
+            "new_training_steps": 0,
             "training_status": training.get("scientific_status"), "training_completed_steps": training.get("completed_steps"),
             "pid": os.getpid(), "ppid": os.getppid(), "runtime_before": observed, "runtime_after": after,
             "elapsed_seconds": monotonic() - PROCESS_STARTED, "peak_rss_mib": peak_host(),
@@ -113,6 +127,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "training-dir", "output-dir"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--completed-training-run", type=Path)
     return run(parser.parse_args())
 
 
