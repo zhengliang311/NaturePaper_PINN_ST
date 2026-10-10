@@ -1,9 +1,10 @@
 """Finite eager neural density candidate, without training or traffic evolution.
 
 The four independent fields use physical seconds and local metres. On the
-declared road/time domains the initial mask enforces zero density at t=0 and
-the interval [0, k_j]. Neither the mask nor this interface establishes vehicle
-conservation, entropy admissibility, physical accuracy or convergence.
+declared road/time domains the sigmoid enforces the interval [0, k_j]. Initial
+empty density is an explicit interior initial-condition loss, not a global
+time mask: the latter excludes the prescribed early entrance trace. This
+interface establishes neither conservation nor physical accuracy.
 """
 from __future__ import annotations
 
@@ -60,4 +61,4 @@ class NeuralDensityField(nn.Module):
             torch.sin(clock), torch.cos(clock),
         ), dim=-1)
         raw = self.fields[field_id](features).squeeze(-1)
-        return self.jam_density * (1.0 - torch.exp(-time_s / 60.0)) * torch.sigmoid(raw)
+        return self.jam_density * torch.sigmoid(raw)

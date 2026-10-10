@@ -1,6 +1,4 @@
 """Artificial network interface fixtures; no traffic case or optimization."""
-import math
-
 import pytest
 
 torch = pytest.importorskip("torch")
@@ -36,7 +34,7 @@ def test_fixed_architecture_and_independent_parameters(field):
 
 
 @pytest.mark.parametrize("field_id", NeuralDensityField.field_ids)
-def test_shape_initial_empty_domain_and_physical_bounds(field, field_id):
+def test_shape_and_physical_bounds_without_restricting_entrance_initial_transient(field, field_id):
     time = torch.tensor([[0.0], [30.0], [5400.0]], dtype=torch.float64)
     position = torch.tensor(
         [[0.0, field.lengths_m[field_id] / 2, field.lengths_m[field_id]]],
@@ -45,13 +43,13 @@ def test_shape_initial_empty_domain_and_physical_bounds(field, field_id):
     density = field(field_id, time, position)
     assert density.shape == (3, 3)
     assert density.dtype == torch.float64
-    assert torch.equal(density[0], torch.zeros(3, dtype=torch.float64))
+    assert torch.all(density[0] > 0.)  # Empty initial state requires its explicit loss.
     assert torch.all(torch.isfinite(density))
     assert torch.all(density >= 0.0)
     assert torch.all(density <= field.jam_density)
 
 
-def test_physical_normalization_clock_and_mask(field):
+def test_physical_normalization_clock_and_bounded_output(field):
     seen = []
     handle = field.fields["C_UP"][0].register_forward_pre_hook(
         lambda _module, args: seen.append(args[0].detach().clone()),
@@ -64,7 +62,7 @@ def test_physical_normalization_clock_and_mask(field):
     torch.testing.assert_close(seen[0], expected, atol=1e-15, rtol=0.0)
     raw = field.fields["C_UP"](expected).squeeze(-1)
     torch.testing.assert_close(
-        density, 0.15 * (1.0 - math.exp(-0.25)) * torch.sigmoid(raw),
+        density, 0.15 * torch.sigmoid(raw),
     )
 
 
