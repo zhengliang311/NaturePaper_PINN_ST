@@ -1,0 +1,27 @@
+# Neural moving-front representation for a local supply loss
+
+This is one new, bounded development problem motivated by the completed neural forward's initial-state and physical-trace defects. It stays within the road supply-loss mechanism and the P representation branch. It neither repeats the completed corridor experiment nor reads its training/tuning dataset. The finite analytical source, signal-opening, signal-closing and empty-red patches have 29 independent hand-integrable interface tests; these are representation fixtures, not learned traffic results.
+
+The input is a local road on −250≤x≤250 m for 0≤t≤12 s, initially at the same free density 27/2080 veh/m on both sides of x=0. The unchanged triangular diagram has v=125/9 m/s, w=25/6 m/s and jam density 3/20 veh/m. At t=0 the point capacity drops to 75/832 veh/s, half the attempted free flow. The time horizon precedes any outgoing wave reaching an external boundary. Unlike the source-front fixture, this local initial condition is deliberately not empty.
+
+## Learned field and physical conditions
+
+Two independent two-layer, 16-unit tanh networks output density as kj sin²(z), with inputs t/H and local wedge coordinate r. This bounded output can attain vacuum and jam density. An unknown upstream front has speed s=−w sigmoid(a), initialized at a=0; the downstream contact has the known free-flow characteristic speed v. Only this strictly active, nonstationary upstream shock and downstream free-contact topology is represented. The open speed interval is appropriate for this upstream shock, not for contacts at −w or v or for stationary fronts. No analytical interior density, reference front speed or reference location enters training.
+
+The neural regions are [st,0] and [0,vt]. Outside them the prescribed initial far fields remain unchanged; at t=0 every interior point has the exact initial state. The actual one-sided signal/constraint traces come from the corresponding region limit. A separate endpoint overwrite is not used. The left region uses x=t(s−sr), the right x=tvr. Thus the regions can carry genuine moving density jumps rather than broadcasting a point-capacity switch across the entire road.
+
+Training integrates each moving rectangle using its coordinate map and Jacobian without detaching the front parameter. For moving boundaries a(t),b(t), the mass condition is
+
+$$M(t_1)-M(t_0)+\int_{t_0}^{t_1}\{f(\rho_b)-b'\rho_b-f(\rho_a)+a'\rho_a\}\,dt=0.$$
+
+The two fronts also have explicit Rankine–Hugoniot residuals s[ρ]−[f] and entropy residuals [Qk]−s[|ρ−k|]≤0. Interior compact-test entropy derivatives include the coordinate-map time derivative. The stationary point constraint instead uses shared demand–supply–capacity flow and canonical one-sided traces; homogeneous entropy is not imposed across that constrained jump.
+
+The fixed objective has six equal components: moving-control-volume mass, negative interior weak entropy, front Rankine–Hugoniot residual, positive front entropy production, physical-side/shared-flow discrepancy and canonical density-trace discrepancy. Mass and weak entropy are normalized by C times the rectangle duration, flux and front residuals by C, and density by kj. Four time slabs and four normalized spatial cells define rectangles; each side samples 32 per step with Gauss order two. Entropy levels are 0, kc/2, kc, (kc+kj)/2 and kj. Adam uses 600 steps and seed 622101, with density-field learning rate 0.001 and front-coordinate learning rate 0.01. The separate scalar step scale is specified before any optimization so that this finite budget can explore materially different admissible front speeds; it is not fitted to observed training performance. There is no best-epoch selection or parameter sweep.
+
+## Independent readout and limits
+
+After optimization, independent NumPy arithmetic uses Gauss orders six and eight, one-second snapshots and fixed 25-m physical cells. Integration splits at the candidate moving fronts in both space and time, so a discontinuity is not silently missed by a smooth-cell quadrature rule. It reports fixed-control-volume and total vehicle balances, actual one-sided/shared flows, front mass and entropy residuals, interior finite entropy tests, initial conditions, density bounds, and integration-rule differences separately.
+
+The analytical local reference is used only in that readout: upstream density 267/2080 veh/m, downstream density 27/4160 veh/m, upstream speed −25/32 m/s and downstream speed 125/9 m/s. Report front-position and density/inventory errors against it. Do not infer an accuracy certificate from the optimization objective or from stable integration. The forward readout is not calibration, an inverse result, a complete two-signal solution or evidence of PINN benefit.
+
+One new isolated GPU2 allocation uses CPU22, one thread and the declared float64 deterministic GPU profile. Training is limited to 600 s, 4 GiB host and 3 GiB allocated/reserved GPU memory; independent readout to 180 s and 2 GiB host. Actual parent/child exits, current source and environment, input preservation and final completion records are required. Failure or partial completion is preserved without extra steps, changed seeds or budget extension. No CTM, new dataset trajectory, calibration set or final holdout is generated. The next structural decision follows the physical defects of this single new local prototype; it does not immediately reopen whole-corridor training.
