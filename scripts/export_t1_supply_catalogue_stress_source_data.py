@@ -43,7 +43,7 @@ def main():
             "maximum_raw_candidate_discrepancy_by_channel": independent["maximum_raw_discrepancy_by_channel"],
         })
     data = {
-        "table": "Extended Data Table 5",
+        "table": "Extended Data Table 3, parts c–d",
         "event_source": "Prescribed road-internal supply history absent from the fixed eight-trajectory catalogue",
         "capacity_fraction_stages": [[0, 1200, 1], [1200, 2100, 0.125], [2100, 2550, 0.375], [2550, 5400, 1]],
         "observation_source": "Cell transmission model with 6.25-m cells and 0.25-s steps",

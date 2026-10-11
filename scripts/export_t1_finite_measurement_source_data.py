@@ -43,7 +43,7 @@ def main():
             "maximum_raw_candidate_discrepancy_by_channel": verified["maximum_raw_discrepancy_by_channel"],
         })
     data = {
-        "table": "Extended Data Table 4",
+        "table": "Extended Data Table 3, parts a–b",
         "event_source": "Prescribed synthetic road-internal supply loss in a two-signal corridor",
         "state_observation_source": "Fine cell transmission model with 6.25-m cells and 0.25-s steps",
         "candidate_source": "Continuous-time cumulative boundary solutions",

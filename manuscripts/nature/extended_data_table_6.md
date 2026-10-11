@@ -1,36 +1,60 @@
-# Extended Data Table 6 | Observational equivalence with different current road-supply and signal receiving states
+# Extended Data Table 6 | Learned traffic-state and supply prediction: scores, intervals and candidate ranges
 
-## a, Available measurements at 1,470 s
+## a, Component scores across four synthetic tuning events
 
-| Traffic model | Observation scheme | Available records | Values equal between continued closure and restoration |
-| --- | --- | ---: | --- |
-| Continuous cumulative-flow model | Boundary counts | 23 | Exact rational equality |
-| Continuous cumulative-flow model | Boundary counts + two density zones | 37 | Exact rational equality |
-| Cell transmission model, 6.25 m/0.25 s | Boundary counts | 23 | Equal recorded values |
-| Cell transmission model, 6.25 m/0.25 s | Boundary counts + two density zones | 37 | Equal recorded values |
+| Dimensionless target component | Direct marginal regression CRPS | Conservative learned-supply CRPS |
+| --- | ---: | ---: |
+| Normalized physical-road inventory | 0.0904762 | 0.0449220 |
+| Current capacity-loss fraction | 0.1444212 | 0.0694336 |
+| Future capacity-loss fractions | 0.2574682 | 0.2324196 |
+| Equal-weight composite | 0.1641219 | 0.1155917 |
 
-Both histories have a closed internal passage from 1,200 to 1,424 s. One restores full capacity at 1,424 s; the other remains closed through the prediction time. Geometry, initial traffic, demand, signal plans, initial incident report, observation locations and availability delays are identical. Equality is evaluated separately within each traffic model; it is not an equality between continuous and numerical observations.
+The three semantic components receive equal weight. Each score first averages the three prediction times and two observation schemes within one event, then equally over four events. Each road inventory is divided by its 37.5-vehicle jam storage. Both estimators use the same available measurements, missingness, clocks and executed signal history, with supervision from the same eight training events.
 
-## b, Traffic states and J2 passage during the current green window
+## b, Event-averaged composite and recovery scores
 
-| Traffic model and supply history | Capacity-loss fraction at 1,470 s | J2 passage, 1,458–1,470 s (veh) | Unserved sending opportunities (veh) | Road A inventory (veh) | Road B inventory (veh) | Road C inventory (veh) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Continuous, continued closure | 1 | 0 | 75/13 | 825/208 | 3675/104 | 75/4 |
-| Continuous, restored capacity | 0 | 75/13 | 0 | 825/208 | 3075/104 | 175/26 |
-| CTM, continued closure | 1 | $2.23\times10^{-13}$ | 5.769231 | 3.966347 | 35.474377 | 18.750000 |
-| CTM, restored capacity | 0 | 5.769231 | 0 | 3.966347 | 29.705146 | 6.774045 |
-
-Inventories are evaluated at 1,470 s; each physical road has jam storage of 37.5 vehicles. Supply loss is one minus the internal passage-capacity fraction. The continuous release wave has a density jump of $3/26\,\mathrm{veh\,m^{-1}}$, upstream speed $25/6\,\mathrm{m\,s^{-1}}$ and J2 contact at 1,454 s. Continued closure leaves J2 fully receiving-blocked throughout the indicated green window, whereas restoration permits capacity discharge. Sending opportunities integrate the difference between permitted upstream sending and actual passage; they are not counts of distinct vehicles. The numerical quantities preserve roundoff-scale closure passage and do not assign a sharp release-front contact time. The two histories describe a deterministic equivalent pair, not independent sampled incidents.
-
-## c, Target separation and unavoidable absolute error
-
-| Dimensionless target | Continuous pair separation | Continuous error lower bound | CTM pair separation | CTM error lower bound |
+| Synthetic tuning event | Direct composite CRPS | Conservative composite CRPS | Direct recovery CRPS | Conservative recovery CRPS |
 | --- | ---: | ---: | ---: | ---: |
-| Current capacity loss | 1 | 1/2 | 1 | 0.5 |
-| Road A inventory fraction | 0 | 0 | 0 | 0 |
-| Road B inventory fraction | 2/13 | 1/13 | 0.1538462 | 0.0769231 |
-| Road C inventory fraction | 25/78 | 25/156 | 0.3193588 | 0.1596794 |
+| Event 1 | 0.1524914 | 0.0784163 | 0.2629643 | 0.2102408 |
+| Event 2 | 0.1271536 | 0.0941154 | 0.2122637 | 0.1596612 |
+| Event 3 | 0.2435621 | 0.1986327 | 0.4401699 | 0.4128904 |
+| Event 4 | 0.1332804 | 0.0912024 | 0.1144748 | 0.1468858 |
 
-Inventory fractions use 37.5 vehicles of jam storage per physical road. The lower bound is half the target separation: an estimate using the common observations incurs at least this absolute error in one of the two histories. For current capacity loss, zero and one attain its physical bounds, so the minimum and maximum over the full observation-equivalence class are determined and its minimax absolute error is exactly 0.5. Inventory extrema over the full class are not determined by the pair, and zero separation for road A does not establish identifiability. Numerical values refer to the recorded fine-grid inventories, separately from the continuous model. The bounds apply to both observation schemes in panel a.
+Events are displayed in generation order. The conservative estimator improves every event's composite score but worsens Event 4's recovery component. Future targets are the local capacity-loss fractions at 2,250, 2,450 and 2,650 s.
 
-Source data: [Measurements and traffic states](figures/source_data_extended_data_table_6.json); [Target separations and error bounds](figures/source_data_extended_data_table_6_target_bounds.json).
+## c, All predictions at 2,170 s
+
+| Event | Observations | Direct composite CRPS | Conservative composite CRPS | Conservative effective sample size | Inventory containment | Current-loss containment | Future-loss containment |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Event 1 | Counts | 0.1716089 | 0.1618059 | 1.128216 | 3/3 | 1/1 | 1/3 |
+| Event 1 | Counts and density | 0.1579721 | 0.0971799 | 1.000000 | 0/3 | 0/1 | 0/3 |
+| Event 2 | Counts | 0.1317704 | 0.0686192 | 1.874111 | 3/3 | 1/1 | 2/3 |
+| Event 2 | Counts and density | 0.1640458 | 0.2994458 | 1.000000 | 0/3 | 0/1 | 1/3 |
+| Event 3 | Counts | 0.2196443 | 0.5768972 | 1.000000 | 0/3 | 0/1 | 0/3 |
+| Event 3 | Counts and density | 0.1770417 | 0.0167869 | 2.251342 | 3/3 | 1/1 | 3/3 |
+| Event 4 | Counts | 0.1214009 | 0.0492518 | 1.004640 | 1/3 | 1/1 | 3/3 |
+| Event 4 | Counts and density | 0.1430777 | 0.2466511 | 1.000000 | 1/3 | 0/1 | 2/3 |
+
+Containment columns refer to the conservative estimator's central 95% marginal intervals, with inclusive endpoints. Effective sample size is $1/\sum_i w_i^2$ for the normalized importance weights. Each panel has 32 distinct proposed supply histories; distinct proposals do not establish sufficient posterior support. Count-only Event 3 and density-augmented Event 1 exclude all seven truths. The proposal draws differ between the observation schemes, so these rows do not isolate the effect of density measurements alone.
+
+The four events were used for method development, not independent calibration or final evaluation. Repeated times, targets and observation schemes do not increase the number of events. Marginal scores and containment do not identify a joint predictive distribution or establish an advantage for physics-informed neural networks.
+
+## d, Finite candidate ranges at 2,170 s
+
+| Synthetic tuning event | Observations | Within original 95% interval | Within $W$, outside interval | Within $L$, outside $W$ | Within $A$, outside $L$ | Outside $A$ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Event 1 | Counts | 5 | 2 | 0 | 0 | 0 |
+| Event 1 | Counts and density | 0 | 0 | 2 | 5 | 0 |
+| Event 2 | Counts | 6 | 1 | 0 | 0 | 0 |
+| Event 2 | Counts and density | 1 | 5 | 0 | 1 | 0 |
+| Event 3 | Counts | 0 | 0 | 0 | 0 | 7 |
+| Event 3 | Counts and density | 7 | 0 | 0 | 0 | 0 |
+| Event 4 | Counts | 5 | 2 | 0 | 0 | 0 |
+| Event 4 | Counts and density | 3 | 4 | 0 | 0 | 0 |
+| All eight predictions | Both schemes | 27 | 14 | 2 | 6 | 7 |
+
+All predictions are at 2,170 s. Each row partitions seven scalar targets: three normalized road inventories, current local capacity loss and capacity loss at 2,250, 2,450 and 2,650 s. Each prediction uses its original 32 proposed supply histories. $A$ denotes all candidates with completed traffic solutions; $L$ denotes candidates with finite log prior density, proposal density and observation likelihood; $W$ denotes candidates with strictly positive normalized numerical weights. Membership in a candidate range means membership in its closed minimum-to-maximum interval, not membership in the candidate set itself. All endpoints are inclusive. The original central 95% marginal interval is unchanged.
+
+The five categories are mutually exclusive. For Event 1 with density observations, 24 proposals had zero likelihood and seven additional finite-log proposals had zero numerical weight after normalization; one proposal retained positive weight. Its two targets within the range of $L$ but outside that of $W$ are future losses at 2,450 and 2,650 s. Proposal counts and scalar-target counts describe different quantities. The total comprises 56 dependent marginal comparisons within four synthetic tuning events.
+
+Source data: [Marginal scores, intervals, effective support and event averages](figures/source_data_extended_data_table_8.json); [Original marginal truths, intervals and finite candidate ranges](figures/source_data_extended_data_table_9.json).

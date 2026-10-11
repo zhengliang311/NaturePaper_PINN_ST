@@ -1,39 +1,48 @@
-# Extended Data Table 5 | Probability forecasts under road-supply trajectory catalogue misspecification
+# Extended Data Table 5 | Probabilistic measurements for sampled road-supply histories
 
-## a, Primary evaluation against fine-grid traffic states
+## a, Component scores across four synthetic supply histories
 
-| Issue time (s) | Observation design | State CRPS | Severity CRPS | Recovery CRPS | Equal-weight overall CRPS | Available observations | Effective atoms |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1,270 | Uniform prior | 0.010306416 | 0.062500000 | 0.147135417 | 0.073313944 | 0 | 8.0000 |
-| 1,270 | Boundary counts | 0.010275860 | 0.062758896 | 0.146973204 | 0.073335987 | 15 | 7.9670 |
-| 1,270 | Boundary counts + two spatial-mean density zones | 0.010275860 | 0.062758896 | 0.146973204 | 0.073335987 | 24 | 7.9670 |
-| 1,470 | Uniform prior | 0.062500007 | 0.062500000 | 0.147135417 | 0.090711808 | 0 | 8.0000 |
-| 1,470 | Boundary counts | 0.119416576 | 0.119258399 | 0.145836214 | 0.128170396 | 23 | 4.1926 |
-| 1,470 | Boundary counts + two spatial-mean density zones | 0.125165985 | 0.125000000 | 0.145833333 | 0.131999773 | 37 | 4.0000 |
-| 2,170 | Uniform prior | 0.048849004 | 0.097656250 | 0.147135417 | 0.097880224 | 0 | 8.0000 |
-| 2,170 | Boundary counts | 0.081373889 | 0.069443366 | 0.148146171 | 0.099654475 | 51 | 3.0001 |
-| 2,170 | Boundary counts + two spatial-mean density zones | 0.063924177 | 0.062612870 | 0.144377006 | 0.090304684 | 84 | 2.0768 |
+| Dimensionless target component | Unconditioned prior CRPS | Conditioned CRPS |
+| --- | ---: | ---: |
+| Normalized physical-road inventory | 0.1167202 | 0.0149635 |
+| Current capacity-loss fraction | 0.2562790 | 0.0478584 |
+| Future capacity-loss fractions | 0.1134713 | 0.1606497 |
+| Equal-weight composite | 0.1621569 | 0.0744905 |
 
-CRPS is the continuous ranked probability score; lower values indicate better marginal predictions. State scores average the inventories of the three physical roads divided by their respective jam storage of 37.5 vehicles. Severity is one minus the internal passage-capacity fraction at the issue time. Recovery scores average the supply-loss fractions at 2,250, 2,450 and 2,650 s. The overall score weights the three components equally; all scores are dimensionless. Effective atoms are $1/\sum_j w_j^2$ for normalized predictive weights $w_j$.
+The three semantic components receive equal weight. Scores are first averaged over the three prediction times and two observation schemes within each complete supply history, then equally over the four histories. Prediction times, scalar targets and observation schemes are not additional sampled events. Each physical-road inventory is divided by its 37.5-vehicle jam storage.
 
-The prescribed internal passage retains full capacity before 1,200 s, one-eighth capacity from 1,200 to 2,100 s, three-eighths capacity from 2,100 to 2,550 s and full capacity thereafter. This supply trajectory is absent from the unchanged eight-trajectory predictive catalogue. Observations and primary road-state truth come from a cell transmission model with 6.25-m cells and 0.25-s steps. Boundary observations are temporally retained 15-s passage counts at signals J1 and J2 and the downstream exit. Density observations are spatial means over the same fixed zones as in Extended Data Table 4. Only measurements available by each issue time are included. No sensor noise is added; working likelihood standard deviations remain 1 vehicle for counts and 0.01 vehicles m⁻¹ for spatial-mean density.
+## b, Composite scores for individual supply histories
 
-## b, Continuous-state evaluation and marginal interval containment
+| Supply history | Unconditioned prior CRPS | Conditioned CRPS |
+| --- | ---: | ---: |
+| Case 1 | 0.1819648 | 0.0691325 |
+| Case 2 | 0.1714075 | 0.0394065 |
+| Case 3 | 0.1273715 | 0.0826178 |
+| Case 4 | 0.1678836 | 0.1068053 |
 
-| Issue time (s) | Observation design | Continuous-state CRPS | Continuous-state overall CRPS | Primary state contained / 3 | Continuous state contained / 3 | Severity contained / 1 | Recovery contained / 3 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1,270 | Uniform prior | 0.009081197 | 0.072905538 | 1 / 3 | 3 / 3 | 1 / 1 | 3 / 3 |
-| 1,270 | Boundary counts | 0.009118814 | 0.072950304 | 1 / 3 | 3 / 3 | 1 / 1 | 3 / 3 |
-| 1,270 | Boundary counts + two spatial-mean density zones | 0.009118814 | 0.072950304 | 1 / 3 | 3 / 3 | 1 / 1 | 3 / 3 |
-| 1,470 | Uniform prior | 0.062500000 | 0.090711806 | 2 / 3 | 3 / 3 | 1 / 1 | 3 / 3 |
-| 1,470 | Boundary counts | 0.119258399 | 0.128117671 | 0 / 3 | 1 / 3 | 0 / 1 | 3 / 3 |
-| 1,470 | Boundary counts + two spatial-mean density zones | 0.125000000 | 0.131944444 | 0 / 3 | 1 / 3 | 0 / 1 | 3 / 3 |
-| 2,170 | Uniform prior | 0.048293937 | 0.097695201 | 3 / 3 | 3 / 3 | 1 / 1 | 3 / 3 |
-| 2,170 | Boundary counts | 0.079712635 | 0.099100724 | 1 / 3 | 1 / 3 | 1 / 1 | 3 / 3 |
-| 2,170 | Boundary counts + two spatial-mean density zones | 0.065608440 | 0.090866106 | 1 / 3 | 1 / 3 | 1 / 1 | 2 / 3 |
+Each row uses the same within-history averaging as panel a. Cases 1–4 correspond to the four sampled histories in their generation order; cases 1, 3 and 4 begin with zero internal passage capacity. The 32 prior particles were sampled separately from these histories. The histories and all predictive observation means use the same continuous cumulative-flow model. Passage observations follow a Poisson law; spatial mean-density observations follow a normal law with standard deviation 0.005 vehicles m$^{-1}$, truncated to the physical density range. These are prescribed synthetic observation assumptions.
 
-The secondary evaluation replaces only road-state truth with the continuous cumulative-count reference for the new supply trajectory. Predictive distributions, severity truth and recovery truth remain identical to the primary evaluation; severity and recovery containment therefore applies to both evaluations. Intervals use central weighted-CDF 95% quantiles and may be degenerate. Truth containment uses the unrounded interval endpoints without numerical tolerance. State misses under both references persist regardless of which state is selected as the evaluation target; the observed inputs still come from the CTM.
+## c, Prediction and marginal-interval containment at 2,170 s
 
-At 1,270 and 1,470 s, the four restoration profiles conditional on either initial-capacity fraction retain identical available observation prefixes and equal conditional weights of one-quarter. The results describe one prescribed supply-loss history. Times, roads and observation panels are not independent incidents, and marginal containment counts do not estimate population calibration.
+| Supply history | Count-conditioned CRPS | Density-augmented CRPS | Density-augmented effective support | Inventory interval containment | Current-loss interval containment | Future-loss interval containment |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Case 1 | 0.1260380 | 0.0369269 | 1.108213 | 0/3 | 0/1 | 0/3 |
+| Case 2 | 0.0179268 | 0.0134194 | 1.000000 | 3/3 | 0/1 | 0/3 |
+| Case 3 | 0.1451855 | 0.0149573 | 1.000000 | 2/3 | 1/1 | 3/3 |
+| Case 4 | 0.1839673 | 0.1823312 | 3.083704 | 3/3 | 1/1 | 0/3 |
 
-Source data: [Extended Data Table 5 Source Data](figures/source_data_extended_data_table_5.json).
+The count-only scheme has 51 available records; density augmentation gives 84. Effective support is $1/\sum_i w_i^2$ for the finite posterior particle weights. Containment columns refer to the density-augmented central 95% marginal intervals, with three inventory, one current-loss and three future-loss targets. Future targets are evaluated at 2,250, 2,450 and 2,650 s. Concentration and lower composite CRPS do not imply interval calibration. The four histories provide development evidence under an assumed generator, not held-out evaluation or measurements of real incidents.
+
+## d, Early recovery forecasts after conditional integration
+
+| Supply history | Sampled prior recovery CRPS | Integrated prior recovery CRPS | Sampled conditioned recovery CRPS | Integrated conditioned recovery CRPS |
+| --- | ---: | ---: | ---: | ---: |
+| Case 1 | 0.1664542 | 0.1826789 | 0.1605888 | 0.1488699 |
+| Case 2 | 0.0998582 | 0.0516481 | 0.0353360 | 0.0279575 |
+| Case 3 | 0.1037524 | 0.0488612 | 0.2096809 | 0.0791771 |
+| Case 4 | 0.0838205 | 0.0461116 | 0.1658060 | 0.0671073 |
+| Equal-history mean | 0.1134713 | 0.0823249 | 0.1428529 | 0.0807780 |
+
+This comparison uses only the 1,270 s prediction, before the earliest possible restoration at 1,380 s. The initial-capacity proposals and their weights are unchanged; unobserved restoration variables are integrated under the ideal continuous uniform law. Scores are equally averaged over the two existing observation schemes within each history, then over the four used development histories. Current inventory and capacity-loss components remain unchanged; the early conditioned composite CRPS is 0.0708495 with sampled restoration and 0.0501578 after integration. Case 1's prior recovery score increases despite the lower average. All three integrated future-loss intervals contain the evaluation truth in each early panel, but their dependent containment does not establish population calibration. The ideal-law integration is not an identical-law identity for the U53 numerical-grid sampler. Panels a–c and the original later predictions are unchanged.
+
+Source data: [Marginal scores, intervals and finite predictive support](figures/source_data_extended_data_table_7.json); [Sampled capacity histories](figures/source_data_extended_data_table_7_supply_histories.json); [Early recovery integration](figures/source_data_extended_data_table_7_early_recovery.json).
