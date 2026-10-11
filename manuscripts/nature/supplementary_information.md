@@ -78,6 +78,12 @@ $$
 
 $O_j$ integrates unavailable sending opportunities at the evolving traffic state; it is not a count of distinct delayed vehicles. In the disturbed continuous reference, $D_1=366.5\,\mathrm{s}$ and $D_2=432.833\,\mathrm{s}$, with $O_1=176.202$ and $O_2=199.279$ vehicles. At $T$, both scenarios retain $2025/208$ vehicles, while disturbed unadmitted demand and the paired cumulative exit-passage deficit are each $13525/104$ vehicles. Signal-level receiving restriction and the numerical comparisons are reported in Extended Data Table 2.
 
+### Closure duration and upstream propagation
+
+Four closures began at $t_0=1200\,\mathrm{s}$ and lasted $\delta=60,180,300,420\,\mathrm{s}$. The internal passage capacity $c_\delta(t)$ was zero during $[t_0,t_0+\delta)$ and $C$ otherwise. Geometry, empty initial traffic, demand, signal cycles and offsets were unchanged from the serial corridor above; full capacity returned immediately after each closure, and the observation period ended at $5400\,\mathrm{s}$. The undisturbed cumulative-flow reference supplied the common comparison. A continuous link transmission solution determined receiving-restricted intervals by the same delayed-margin and permitted-sending conditions, while a 6.25-m/0.25-s cell transmission solution provided numerical sensitivity for each duration.
+
+We compared the reflected mean-demand queue in equation (S17) with the phase-and-propagation-aware cumulative-flow approximation in equation (S18). Both used the prescribed supply history and undisturbed reference, without disturbed upstream flow as an input or recursive updates to it. Predictions required strictly positive pressure over a positive-length interval during green with positive undisturbed discharge. Occurrence and signal order were compared for all eight signal–duration pairs; first-time errors were evaluated only when both the prediction and continuous reference contained restriction. An absent or false prediction was not assigned a zero time error. The comparison used a 1-s timing precision. Extended Data Table 10 retains every pair and both criteria; Source Data also retain all four continuous and four cell transmission summaries.
+
 ### One-sided traces at the point-capacity constraint
 
 The internal passage changes admissible flow without changing either fundamental diagram. For upstream and downstream densities $\rho_L$ and $\rho_R$, passage is $q=\min\{D(\rho_L),S(\rho_R),c\}$. The upstream trace retains $\rho_L$ when it is on the free branch and demand equals $q$; otherwise it is $k_j-q/w$. The downstream trace retains $\rho_R$ when it is on the congested branch and receiving supply equals $q$; otherwise it is $q/v$. At full capacity the two flux roots coincide at $k_c$.
@@ -438,6 +444,27 @@ For each of the eight conservative-estimator predictions at 2,170 s, we compared
 
 Each truth belongs to one of five mutually exclusive categories: outside the range of $A$; within that range but outside the range of $L$; within the range of $L$ but outside the range of $W$; within the range of $W$ but outside its original central 95% marginal interval; or inside that interval. A zero observation likelihood is distinct from a finite log importance weight that becomes zero after numerical normalization. The latter is numerical underflow rather than zero likelihood. These comparisons leave the original traffic solutions, likelihoods, importance weights, predictions and scores unchanged.
 
+### Storage criteria with and without pulsed flow
+
+At closure onset, the downstream prefixes from J2 and J1 to the internal passage were empty. Their remaining storage capacities were $K_2=75/4$ and $K_1=225/4$ vehicles, with backward travel times $b_2=30$ and $b_1=90\,\mathrm{s}$. With $d=75/416\,\mathrm{veh\,s^{-1}}$, the reflected mean-demand queue and its storage pressure are
+
+$$
+Q_\delta(t)=\max_{t_0\le s\le t}\int_s^t[d-c_\delta(u)]\,du,
+\qquad E^{\mathrm{mean}}_{j,\delta}(t)=Q_\delta(t)-K_j,
+\quad t\ge t_0.
+\tag{S17}
+$$
+
+Let $F_j^0$ be undisturbed cumulative passage through signal $j$ and $A_I^0$ undisturbed cumulative arrival at the internal passage, where the undisturbed solution has no queue at that passage. The infinite-buffer discharge approximation and associated delayed storage pressure are
+
+$$
+D_\delta(t)=\inf_{0\le s\le t}\left\{A_I^0(s)+\int_s^t c_\delta(u)\,du\right\},
+\qquad E^{\mathrm{phase}}_{j,\delta}(t)=F_j^0(t)-D_\delta(t-b_j)-K_j.
+\tag{S18}
+$$
+
+The second criterion preserves pulsed arrivals and backward propagation delays, whereas equation (S17) uses mean demand. Both apply the same green and positive-undisturbed-discharge eligibility condition. Equation (S18) does not recursively resolve the disturbed corridor or give an exact receiving theorem across the intermediate signal.
+
 ## Supplementary Notes
 
 Independent evaluation covered the constant and gradually changing boundary sources, their physically reachable domains, active branches and attachment to the equal-value interface throughout $0<t\le T$ and $0<x<L$. Characteristic propagation occurs at $v$ for entrance sources and $-w$ for downstream sources. Only positive-length active interior contacts represent internal waves; source partitions and zero-length boundary contacts are not additional queues or independent observations.
@@ -447,6 +474,10 @@ Reduced service produced first entrance contact and sustained receiving restrict
 Across the coarse, intermediate and fine grids, reduced-service maximum projected density errors were 20.498, 16.778 and 12.524 vehicles. Final unadmitted demand was 105.319, 105.745 and 106.350 vehicles, compared with the continuous value of 108.303 vehicles. All six numerical cases passed independent evaluation of stepwise boundary flows, demand and vehicle balances, phase permission, and the density and inventory at retained observation times. The maximum vehicle-balance residual was $4.55\times10^{-13}\,\mathrm{veh}$.
 
 The entrance-flow precursor also affected demand admission (Extended Data Table 1c). During the 10 s immediately preceding the continuous $1650\,\mathrm{s}$ entrance contact, the coarse, intermediate and fine grids had already removed 0.773, 0.578 and 0.385 vehicles of planned demand, respectively. When potential service returned to its original value at $2700\,\mathrm{s}$, projected density errors were still 16.791, 14.092 and 10.552 vehicles, and inventory exceeded the continuous reference by 2.988, 2.558 and 1.952 vehicles. These spatial and cumulative differences distinguish numerical entrance restriction from physical queue arrival, and restoration of potential service from restoration of the traffic state.
+
+### Closure duration and delayed receiving restriction
+
+The continuous propagation patterns were none, J2 alone, and J2 before J1 for the 60-, 180-, and both longer closures, respectively. J2's total receiving-restricted green duration was 0, 47.5, 99.5 and 151.5 s; J1's was 0, 0, 51.5 and 103.5 s. All four continuous scenarios retained $2025/208$ vehicles at $5400\,\mathrm{s}$, but their cumulative unadmitted demand and paired exit-passage deficit were respectively $0$, $0$, $125/52$ and $625/26$ vehicles. These cumulative losses persisted despite equal final road inventory. The complete occurrence and timing comparison is in Extended Data Table 10.
 
 ### Probability measurements under sparse delayed observations
 
@@ -501,6 +532,8 @@ Continuous road inventories at the prediction time were $(825/208,3675/104,75/4)
 Applying equation (S11), the continuous second- and third-road inventory fractions have target separations $2/13$ and $25/78$, and worst-case absolute-error lower bounds $1/13$ and $25/156$, respectively. The fine-grid bounds are approximately 0.0769231 and 0.1596794. Both traffic models give current capacity-loss extrema zero and one and minimax error $1/2$ for either observation scheme. The first-road target has zero separation in this pair (Extended Data Table 6c).
 
 ## Limitations
+
+The four closure durations describe one known-supply corridor with identical onset phase and immediate capacity restoration, rather than independent incidents or a precisely identified transition duration. Their integer-cycle spacing does not identify an effect of phase offset, and the two criteria differ jointly in pulsed arrivals and propagation delays. Exact timing agreement in these cases does not establish a general receiving theorem, issue-time prediction with unknown clearance, safe signal intervention or a physics-informed neural-network advantage. The fine-grid model retains small numerical rate precursors, including J2 reduction for the 60-s closure and J1 reduction for 180 s, where the continuous reference has no receiving restriction. Those precursors are not finite-amplitude arrival times or propagation categories. The four fixed-grid comparisons provide numerical sensitivity, not a new grid-convergence result.
 
 In the single-road comparison, the three-grid decrease in maximum first-red position and density errors and in propagation-speed error does not establish an asymptotic convergence order or uniform improvement at every time. Successive position-error orders, calculated as $\log_2(E_{\Delta x}/E_{\Delta x/2})$, were 1.594 and 0.258. At 54 s, position errors were 0.480, 0.527 and 0.497 m. Numerical diffusion also caused discharge before the physical 36-s arrival time: 0.002899, $9.279\times10^{-5}$ and $2.117\times10^{-7}$ vehicles, respectively. Entrance-flow restriction diagnostics occurred at 1639, 1643 and 1645.75 s; these are not physical queue-front arrival times and do not replace the continuous 1650-s result. Interior Godunov flows were not independently recalculated at every numerical step in that comparison; independent interior density and inventory evaluation covers its retained observation times.
 
