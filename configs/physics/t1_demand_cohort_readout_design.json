@@ -1,0 +1,39 @@
+{
+  "scope": "EXISTING_TWO_SIGNAL_COMPLETE_ATTEMPTED_COHORT_ACCOUNTING",
+  "runtime_profile": "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "horizon_s": "5400",
+  "demand_veh_per_s": "75/416",
+  "free_flow_time_s": "54",
+  "origins": {
+    "baseline": {
+      "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_two_signal_e743580_r1",
+      "source_commit": "e743580820edb0c12d6a3b7a648a22d3dbd4be4b",
+      "arms": ["NO_EVENT"]
+    },
+    "duration": {
+      "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_duration_bef2bc2_r1",
+      "source_commit": "bef2bc2fa591d6529da7d1417dc46f9cc277130e",
+      "arms": ["D060", "D180", "D300", "D420"]
+    }
+  },
+  "readout": {
+    "selection": "ALL_FIVE_COMPLETED_CONTINUOUS_ARMS_NO_NEW_TRAFFIC",
+    "attempted_cohort_denominator": "demand_times_common_horizon",
+    "raw_delay_lower_bound": "integral_0_H(A(t-free_flow_time)-E(t))dt",
+    "independent_integration": "exit_and_entry_increment_time_moments",
+    "paired_comparison": "subtract_raw_no_event_endpoint_once",
+    "source_semantics": "DISCARDED_NO_EXTERNAL_QUEUE_OR_READMISSION",
+    "unentered_is_simulated_external_queue": false,
+    "new_control_or_formal_fh3_or_field_claim": false,
+    "recheck_old_overall_physics": false
+  },
+  "budget": {
+    "maximum_seconds_per_child": 20,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1,
+    "new_continuous_solutions": 0,
+    "new_ctm_solutions": 0,
+    "maximum_local_small_records_bytes": 131072,
+    "automatic_retry_or_extension": false
+  }
+}
