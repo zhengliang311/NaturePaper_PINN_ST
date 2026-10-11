@@ -1,0 +1,77 @@
+{
+  "scope": "T1_FIXED_TWO_SIGNAL_CLOSURE_DURATION_DEVELOPMENT_ONLY",
+  "execution_status": "NOT_RUN",
+  "base_design_path": "configs/physics/t1_two_signal_internal_supply_loss_development_design.json",
+  "decision_path": "docs/audits/research_refocus_and_next_step_2026-10-11.md",
+  "runtime_profile": "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "origin": {
+    "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_two_signal_e743580_r1",
+    "source_commit": "e743580820edb0c12d6a3b7a648a22d3dbd4be4b",
+    "arm_id": "NO_EVENT",
+    "boundary_file": "traffic-results/NO_EVENT_reference-boundaries.json",
+    "resolve_again": false,
+    "repeat_completed_physical_readout": false
+  },
+  "event_start_s": "1200",
+  "closure_durations_s": ["60", "180", "300", "420"],
+  "closed_capacity_fraction": "0",
+  "recovered_capacity_fraction": "1",
+  "horizon_s": "5400",
+  "grid": {"grid_id": "CTM_6_25M_0_25S", "dx_m": "25/4", "dt_s": "1/4"},
+  "information": {
+    "regime": "KNOWN_EXOGENOUS_HISTORY_CONDITIONAL_MECHANISM_NOT_ONLINE_PROGNOSIS",
+    "allowed": ["UNCHANGED_BASE_GEOMETRY_DEMAND_SIGNALS_FD", "COMPLETED_NO_EVENT_BOUNDARIES", "PRESCRIBED_CLOSURE_AND_RECOVERY"],
+    "new_event_trajectory_is_predictor_input": false,
+    "new_predictions_written_before_first_new_traffic_solve": true,
+    "recursive_event_specific_upstream_flow_update_in_predictor": false
+  },
+  "prefixes": [
+    {"node_id": "J2", "baseline_boundary_index": 2, "storage_veh": "75/4", "initial_inventory_veh": "0", "backward_time_s": "30", "signal_offset_s": "18"},
+    {"node_id": "J1", "baseline_boundary_index": 1, "storage_veh": "225/4", "initial_inventory_veh": "0", "backward_time_s": "90", "signal_offset_s": "0"}
+  ],
+  "comparators": {
+    "mean_demand_storage": "Q(t)=reflection_from_zero_of_integral(d-c); E_j=Q-(K_j-N_j(t0))",
+    "phase_causal_storage": "D(t)=inf_{0<=s<=t}[A_I^0(s)+integral_s^t(c)]; E_j=F_j^0(t)-D(t-b_j)-K_j",
+    "baseline_point_arrival_boundary_index": 3,
+    "baseline_point_arrival_condition": "NO_EVENT_HAS_FREE_FLOW_THROUGH_INTERNAL_POINT",
+    "shared_prediction_eligibility": "GREEN_AND_POSITIVE_NO_EVENT_BOUNDARY_RATE",
+    "positive_prediction": "STRICT_E_GREATER_THAN_ZERO_ON_POSITIVE_LENGTH_OPEN_INTERVAL",
+    "phase_candidate_is_exact_node_receiving_theorem": false
+  },
+  "readout": {
+    "exact_physical_endpoint": "POSITIVE_DURATION_GAMMA_DOWN_ZERO_AND_PERMITTED_SENDING_GREATER_THAN_RECEIVING",
+    "node_duration_cells": 8,
+    "occurrence_agreement": "ALL_EIGHT_BOOLEAN_PREDICTIONS_MATCH_COMPLETE_REFERENCE",
+    "ordering": "COMPARE_J2_BEFORE_J1_ONLY_WHEN_BOTH_EXIST_KEEP_MISSING_AND_INVERTED",
+    "first_time_absolute_error_tolerance_s": "1",
+    "missing_or_false_prediction_has_zero_time_error": false,
+    "timing_sufficiency_requires_occurrence_and_order_agreement": true,
+    "ctm_first_micro_gap": "DIAGNOSTIC_ONLY_FIXED_1E_MINUS_10_RATE_CRITERION",
+    "continuous_windows_s": [["1200", "1800"], ["1800", "2400"], ["2400", "3000"], ["4800", "5400"]],
+    "other_outputs": ["STRICT_RECEIVING_INTERVALS_AND_DURATIONS", "INVENTORY", "UNADMITTED_DEMAND", "CUMULATIVE_EXIT_DEFICIT", "CTM_PUBLIC_CURVE_ERRORS"],
+    "opportunity_integral_is_unique_vehicle_count": false
+  },
+  "budget": {
+    "threads": 1,
+    "new_continuous_solutions": 4,
+    "new_ctm_solutions": 4,
+    "maximum_seconds_per_arm_reference_and_ctm_shared": 60,
+    "maximum_constructor_seconds_total": 240,
+    "maximum_reference_segments_and_root_events_per_arm": 20000,
+    "maximum_independent_seconds_total": 120,
+    "maximum_peak_rss_mib": 512,
+    "planned_ctm_cell_updates": 10368000,
+    "maximum_local_small_records_bytes": 262144
+  },
+  "stopping": {
+    "failure_stops_remaining_arms": true,
+    "preserve_partial_output": true,
+    "automatic_retry": false,
+    "additional_durations_seeds_grids_or_thresholds": false,
+    "same_phase_and_single_corridor_limit_claims": true,
+    "no_transition_is_a_terminal_result": true,
+    "simple_comparator_sufficient_is_a_terminal_result": true,
+    "formal_fh1_endpoint_or_full_gp2_or_field_validation": false,
+    "preparation_is_execution_admission": false
+  }
+}
