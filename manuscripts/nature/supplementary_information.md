@@ -465,6 +465,50 @@ $$
 
 The second criterion preserves pulsed arrivals and backward propagation delays, whereas equation (S17) uses mean demand. Both apply the same green and positive-undisturbed-discharge eligibility condition. Equation (S18) does not recursively resolve the disturbed corridor or give an exact receiving theorem across the intermediate signal.
 
+### Complete demand accounting and reductions in signal service
+
+Consider an initially empty serial FIFO corridor with common fixed triangular fundamental diagrams, a common external supply-loss history and a fixed cumulative attempted demand $A(t)$, extended by zero to $t<0$. All attempted travellers remain in the population: demand awaiting admission forms an external FIFO queue and may enter later. Let $F_0^\pi(t)$ and $E^\pi(t)$ be cumulative admission and exit under policy $\pi$, and let $T_{\mathrm{ff}}$ be the common unconstrained travel time. External waiting inventory and total unfinished demand are respectively $A-F_0^\pi$ and $A-E^\pi$. A finite-horizon delay measure is
+
+$$
+D_H^\pi=\int_0^H\left[A(t-T_{\mathrm{ff}})-E^\pi(t)\right]\,dt,
+\qquad \overline D_H^\pi=\frac{D_H^\pi}{A(H)},\quad A(H)>0.
+\tag{S19}
+$$
+
+For a traveller attempting entry at $a$ and exiting at $e\ge a+T_{\mathrm{ff}}$, the contribution to $D_H^\pi$ is $[\min(e,H)-a-T_{\mathrm{ff}}]_+$, taking $e=+\infty$ for a journey unfinished at $H$. Thus equation (S19) retains the delay already incurred beyond free-flow completion, including a lower bound on eventual delay for unadmitted and unfinished journeys. Its denominator is common attempted demand, not policy-dependent admissions or completed trips. The endpoint itself contains no subtraction of a comparator.
+
+Suppose the only policy action reduces the prescribed signal-service limit pointwise, $0\le c_i^\pi(t)\le c_i^0(t)$ at every controlled boundary, with all other services unchanged. There is no compensating green at another time, competing movement, diversion or route change. For work-conserving link transmission and cell transmission solutions under these conditions, all boundary cumulative flows satisfy $N_i^\pi(t)\le N_i^0(t)$. In particular,
+
+$$
+E^\pi(t)\le E^0(t),\qquad
+D_H^\pi-D_H^0=\int_0^H[E^0(t)-E^\pi(t)]\,dt\ge0.
+\tag{S20}
+$$
+
+A direct discrete proof uses cumulative flow rather than componentwise density order. For initially empty equal-length cells, $\rho_i^n=(N_{i-1}^n-N_i^n)/\Delta x$. With $\alpha=v\Delta t/\Delta x$, $\beta=w\Delta t/\Delta x$, cell storage $K=k_j\Delta x$ and an interface service limit $c_i^n\le C$, the conservative Godunov update becomes
+
+$$
+N_i^{n+1}=\min\left\{
+(1-\alpha)N_i^n+\alpha N_{i-1}^n,
+(1-\beta)N_i^n+\beta N_{i+1}^n+\beta K,
+N_i^n+\Delta t\,c_i^n
+\right\}.
+\tag{S21}
+$$
+
+The CFL conditions $\alpha,\beta\le1$ make every coefficient non-negative. At an entrance retaining waiting demand, the analogous update is the minimum of $A^{n+1}$, the receiving expression and the entrance service increment; the exit uses the sending expression and common exit service. Every update is therefore nondecreasing in the preceding cumulative flows and service limits. Induction from the common zero state establishes equation (S20) on the grid.
+
+For the continuous model, number links $1,\ldots,m$, with boundary $i$ between links $i$ and $i+1$. The cumulative sending and receiving upper bound at an internal boundary is
+
+$$
+M_i(t)=\min\{N_{i-1}(t-T_{f,i}),\ N_{i+1}(t-T_{b,i+1})+K_{i+1}\},
+\qquad
+N_i(t)=\inf_{0\le s\le t}\left\{M_i(s)+\int_s^t c_i(u)\,du\right\}.
+\tag{S22}
+$$
+
+Here $c_i$ includes the fixed capacities of the adjacent links as well as the prescribed node permission. The entrance upper bound is $\min\{A(t),N_1(t-T_{b,1})+K_1\}$, and the exit upper bound is $N_{m-1}(t-T_{f,m})$; cumulative histories are zero before time zero. These min-plus service expressions are nondecreasing in their cumulative upper bounds and in every service integral. All free-flow and backward-wave travel times are strictly positive. Induction over intervals no longer than their minimum therefore orders every delayed upper bound, and hence every boundary cumulative flow, giving the continuous comparison in equation (S20). The argument is pathwise and also applies to feedback restrictions based only on currently available information, provided their realized service remains pointwise below the reference schedule. A restriction may leave cumulative exit unchanged; strict deterioration is not required.
+
 ## Supplementary Notes
 
 Independent evaluation covered the constant and gradually changing boundary sources, their physically reachable domains, active branches and attachment to the equal-value interface throughout $0<t\le T$ and $0<x<L$. Characteristic propagation occurs at $v$ for entrance sources and $-w$ for downstream sources. Only positive-length active interior contacts represent internal waves; source partitions and zero-length boundary contacts are not additional queues or independent observations.
@@ -532,6 +576,8 @@ Continuous road inventories at the prediction time were $(825/208,3675/104,75/4)
 Applying equation (S11), the continuous second- and third-road inventory fractions have target separations $2/13$ and $25/78$, and worst-case absolute-error lower bounds $1/13$ and $25/156$, respectively. The fine-grid bounds are approximately 0.0769231 and 0.1596794. Both traffic models give current capacity-loss extrema zero and one and minimax error $1/2$ for either observation scheme. The first-road target has zero separation in this pair (Extended Data Table 6c).
 
 ## Limitations
+
+The complete-demand comparison in equations (S19)–(S22) concerns retained external waiting, whereas the prescribed reference experiments remove unadmitted demand without readmission. Their recorded unadmitted counts are not a simulated external queue. The traveller-level interpretation of equation (S19) additionally requires the physical free-flow arrival bound; finite-grid numerical diffusion can violate that bound even though cumulative-flow order and the paired integral identity remain valid. The comparison excludes redistribution of green across time, competing traffic movements, turning flows and route choice, and does not establish operational signal safety. It rules out an aggregate service or delay benefit for pointwise service reductions in the stated serial model, rather than for signal control in general. Receiving-restricted green duration is also action-dependent: suppressing a green interval removes an opportunity to count receiving restriction. A smaller value of that diagnostic alone therefore cannot establish reduced physical queue propagation or reduced harm to the attempted-demand population.
 
 The four closure durations describe one known-supply corridor with identical onset phase and immediate capacity restoration, rather than independent incidents or a precisely identified transition duration. Their integer-cycle spacing does not identify an effect of phase offset, and the two criteria differ jointly in pulsed arrivals and propagation delays. Exact timing agreement in these cases does not establish a general receiving theorem, issue-time prediction with unknown clearance, safe signal intervention or a physics-informed neural-network advantage. The fine-grid model retains small numerical rate precursors, including J2 reduction for the 60-s closure and J1 reduction for 180 s, where the continuous reference has no receiving restriction. Those precursors are not finite-amplitude arrival times or propagation categories. The four fixed-grid comparisons provide numerical sensitivity, not a new grid-convergence result.
 
