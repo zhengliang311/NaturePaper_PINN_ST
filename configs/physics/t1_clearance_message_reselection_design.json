@@ -1,0 +1,73 @@
+{
+  "scope": "Finite post-result clearance-message decision replay on completed competing-service evidence",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED_NOT_RUN",
+  "design_date": "2026-10-13",
+  "origin_config": "configs/physics/t1_competing_service_development_design.json",
+  "origin_source_commit": "2e0ef425b9d8698821d3faf7244d650336564c98",
+  "origin_run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_competing_2e0ef42_r1",
+  "origin_required_files": [
+    "host-completion.json",
+    "independent-analysis/independent-summary.json",
+    "independent-analysis/scientific-source-data.json"
+  ],
+  "runtime_profile": "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "origin_parameters_unchanged": ["geometry", "fundamental_diagram", "demand", "signals", "incident", "intervention_actions", "horizon", "admission_semantics", "endpoints"],
+  "loads": ["LOW", "HIGH"],
+  "finite_clearance_histories_s": ["1500", "2100"],
+  "initial_issue_s": "1470",
+  "revision_deadline_s": "1517",
+  "execution_window_s": ["1518", "1578"],
+  "synthetic_command_lead_s": "1",
+  "regimes": [
+    {"id": "ORIGINAL_COMMIT", "decision_s": "1470", "new_message": "none"},
+    {"id": "CURRENT_STATUS", "decision_s": "1517", "observed_at_s": "1517", "available_at_s": "1517", "new_message": "exact_status"},
+    {"id": "ONE_CYCLE_OLD", "decision_s": "1517", "observed_at_s": "1457", "available_at_s": "1517", "new_message": "exact_status"},
+    {"id": "UNAVAILABLE", "decision_s": "1517", "new_message": "missing"}
+  ],
+  "message": {
+    "fields": ["observed_at", "available_at", "status"],
+    "states": ["CLOSED", "RESTORED"],
+    "visible_if": "available_at <= decision_s and observed_at <= available_at",
+    "status_definition": "Right-continuous internal supply status at observed_at; not current receiving or queue recovery",
+    "missing_or_late": "No new restriction on either finite history",
+    "error_model": "Exact synthetic state; no false report, calibration claim or assumed probability of missingness"
+  },
+  "selector": {
+    "allowed_inputs": ["known_load", "initial_common_history", "visible_message_or_null", "all_candidate_histories", "all_actions_model_conditional_outcome_table"],
+    "forbidden_inputs": ["actual_clearance_time", "actual_future_id", "actual_future_trajectory", "late_message", "evaluation_row_id"],
+    "compatibility": "Candidate supply status at message observed_at equals visible status; no message retains both candidates",
+    "support": "For every compatible history, total delay lower bound strictly improves and every group delay lower bound, not_entered and unfinished count is nonincreasing",
+    "supported_action_order": ["TO_SIDE", "TO_MAIN"],
+    "no_supported_transfer": "KEEP with NO_SUPPORTED_TRANSFER; not a strict benefit",
+    "empty_compatible_set": "KEEP with INCOMPATIBLE; no guarantee",
+    "reference": "KEEP within the same load and external history"
+  },
+  "readout": {
+    "decision_rows": 16,
+    "per_row": ["visible_message", "compatible_histories", "action_support", "selected_action", "reason", "source_row_ids", "three_group_original_ledgers", "original_total_ledger", "original_KEEP_differences", "referenced_peak_inventories"],
+    "fixed_comparators": ["KEEP", "TO_SIDE", "TO_MAIN"],
+    "new_probability_weighting": false,
+    "independent_checks": ["message_cutoff_and_right_continuity", "compatibility_without_constructor", "support_from_original_raw_directional_values", "same_visible_input_same_action", "actual_history_not_excluded", "all_16_rows_and_exact_source_association"],
+    "no_reintegration_or_old_physics_revalidation": true
+  },
+  "budget": {
+    "new_continuous_solutions": 0,
+    "new_ctm_solutions": 0,
+    "new_training_or_posterior_runs": 0,
+    "maximum_constructor_seconds_total": 20,
+    "maximum_independent_seconds_total": 20,
+    "maximum_action_history_checks_per_child": 64,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1,
+    "cpu_affinity": [23],
+    "maximum_local_small_records_bytes": 65536,
+    "automatic_retry_or_extension": false
+  },
+  "scientific_limits": [
+    "Old physical outcomes are already known; this is not independent prospective confirmation",
+    "Only the original two complete histories are treated as the finite model class",
+    "CLOSED at a recent observation does not guarantee continued closure outside that class",
+    "One-second command lead and zero-age messages are synthetic assumptions, not validated real-time capabilities",
+    "No empirical calibration, real-world safety, universal policy advantage or completed first-paper claim"
+  ]
+}
