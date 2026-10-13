@@ -529,6 +529,23 @@ $$
 
 Here $c_i$ includes the fixed capacities of the adjacent links as well as the prescribed node permission. The entrance upper bound is $\min\{A(t),N_1(t-T_{b,1})+K_1\}$, and the exit upper bound is $N_{m-1}(t-T_{f,m})$; cumulative histories are zero before time zero. These min-plus service expressions are nondecreasing in their cumulative upper bounds and in every service integral. All free-flow and backward-wave travel times are strictly positive. Induction over intervals no longer than their minimum therefore orders every delayed upper bound, and hence every boundary cumulative flow, giving the continuous comparison in equation (S20). The argument is pathwise and also applies to feedback restrictions based only on currently available information, provided their realized service remains pointwise below the reference schedule. A restriction may leave cumulative exit unchanged; strict deterioration is not required.
 
+### Observation uncertainty and benefit to competing traffic
+
+At an issue time $\tau$, let $h$ specify the spatial traffic state and the subsequent exogenous supply and attempted-demand histories of all affected movements over a common horizon. Consider a nonempty outer set $\mathcal U_\tau(y)$ containing the true history, given the available observations $y$. Future histories are alternatives for evaluating a decision, not information supplied to the decision rule. An action or nonanticipating programme $u$ and its reference $u_0$ use the same available information and belong to a specified legal signal-action class.
+
+For each affected traffic group $g$, define $\Delta J_g(u,h)=J_g(u,h)-J_g(u_0,h)$ using the same exogenous history, admission convention and full attempted-demand population. Fixed attempted-demand weights define the total. A conservative sufficient condition for a total improvement of at least $\delta>0$ without increasing any group's loss is
+
+$$
+\sup_{h\in\mathcal U_\tau(y)}\Delta J_{\mathrm{total}}(u,h)\le-\delta,
+\qquad
+\sup_{h\in\mathcal U_\tau(y)}\Delta J_g(u,h)\le0\quad\text{for every }g,
+\tag{S23}
+$$
+
+together with all hard signal and safety constraints holding for every history in the set. The conclusion follows by evaluating the inequalities at the true history. Positive group tolerances would instead describe explicitly permitted increases. If $J$ uses equation (S19), the conclusion concerns the finite-horizon delay lower bound, not eventual completed-trip delay.
+
+This condition is sufficient rather than necessary. An empty feasible set indicates model–observation incompatibility; failure to support an action on a nonempty set does not prove that effective intervention is impossible. Finite candidate ranges and separate marginal intervals do not establish a joint-history enclosure. In particular, different receiving states under identical observations need not favour different actions. Retaining the reference schedule also does not establish its safety. The present measurement results do not yet provide the required enclosure or a competing-traffic control comparison.
+
 ## Supplementary Notes
 
 Independent evaluation covered the constant and gradually changing boundary sources, their physically reachable domains, active branches and attachment to the equal-value interface throughout $0<t\le T$ and $0<x<L$. Characteristic propagation occurs at $v$ for entrance sources and $-w$ for downstream sources. Only positive-length active interior contacts represent internal waves; source partitions and zero-length boundary contacts are not additional queues or independent observations.
