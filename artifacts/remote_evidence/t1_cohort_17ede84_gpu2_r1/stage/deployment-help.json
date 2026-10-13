@@ -1,0 +1,41 @@
+{
+  "utc": "2026-10-13T00:37:39.603322+00:00",
+  "source_commit": "17ede84df1b35afd929cb611939fa62bc4e9ff65",
+  "dirty": false,
+  "help": [
+    {
+      "command": [
+        "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+        "-B",
+        "scripts/read_t1_demand_cohort.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: read_t1_demand_cohort.py [-h] --config CONFIG --output-dir OUTPUT_DIR\n                                --source-commit SOURCE_COMMIT\n                                --server-execution-ack SERVER_EXECUTION_ACK\n\nRead complete attempted-demand accounting from existing continuous curves.\n\noptions:\n  -h, --help            show this help message and exit\n  --config CONFIG\n  --output-dir OUTPUT_DIR\n  --source-commit SOURCE_COMMIT\n  --server-execution-ack SERVER_EXECUTION_ACK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+        "-B",
+        "scripts/analyze_t1_demand_cohort.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: analyze_t1_demand_cohort.py [-h] --config CONFIG --input-dir INPUT_DIR\n                                   --output-dir OUTPUT_DIR --source-commit\n                                   SOURCE_COMMIT\n\nIndependent attempted-demand accounting from completed cumulative boundaries.\nNo traffic, control, probability, or former physical checks are rerun. The\nintegrals below use rate-increment time moments, not the constructor's joint\nbreakpoint trapezoids. Actual reference files are read only on the server.\n\noptions:\n  -h, --help            show this help message and exit\n  --config CONFIG\n  --input-dir INPUT_DIR\n  --output-dir OUTPUT_DIR\n  --source-commit SOURCE_COMMIT\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+        "-B",
+        "scripts/remote/run_t1_demand_cohort.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: run_t1_demand_cohort.py [-h] --config CONFIG --runtime-profile\n                               RUNTIME_PROFILE --output-dir OUTPUT_DIR\n                               --source-commit SOURCE_COMMIT\n\nOne admitted CPU allocation for existing-curve accounting and independent\nintegration.\n\noptions:\n  -h, --help            show this help message and exit\n  --config CONFIG\n  --runtime-profile RUNTIME_PROFILE\n  --output-dir OUTPUT_DIR\n  --source-commit SOURCE_COMMIT\n",
+      "stderr": ""
+    }
+  ],
+  "analysis_started": false
+}

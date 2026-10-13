@@ -1,0 +1,19 @@
+{
+  "started_at_utc": "2026-10-13T00:38:17.030538+00:00",
+  "pid": 95801,
+  "watcher_pid": 95800,
+  "command": [
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "-B",
+    "scripts/remote/run_t1_demand_cohort.py",
+    "--config",
+    "configs/physics/t1_demand_cohort_readout_design.json",
+    "--runtime-profile",
+    "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+    "--source-commit",
+    "17ede84df1b35afd929cb611939fa62bc4e9ff65",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_cohort_17ede84_r1"
+  ],
+  "cwd": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_cohort_17ede84_stage/source"
+}
