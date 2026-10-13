@@ -1,0 +1,57 @@
+{
+  "scope": "Finite synthetic competing-movement service redistribution and common-prefix clearance uncertainty",
+  "runtime_profile": "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "horizon_s": "5400",
+  "fundamental_diagram": {"v_mps": "125/9", "w_mps": "25/6", "jam_vehpm": "3/20", "capacity_vehps": "25/52"},
+  "main_lengths_m": ["250", "250", "125", "125"],
+  "side_lengths_m": ["250", "250"],
+  "initial_density": "empty",
+  "source_boundary": "unaccepted_attempts_not_readmitted",
+  "turning_pedestrians_priority_vehicles": "absent_by_model_definition",
+  "signals": {
+    "cycle_s": "60", "offsets_s": {"J1": "0", "J2": "18"},
+    "baseline_main_green_s": "25", "baseline_side_green_s": "25",
+    "yellow_s": "7/2", "all_red_s": "3/2", "startup_no_entry_s": "2",
+    "minimum_displayed_green_s": "15", "maximum_displayed_green_s": "35",
+    "clearance_geometry": {"width_m": "14", "vehicle_length_m": "6", "grade": "0", "reaction_s": "1", "deceleration_mps2": "381/125"},
+    "phase_order": ["MAIN_GREEN", "MAIN_YELLOW", "ALL_RED", "SIDE_GREEN", "SIDE_YELLOW", "ALL_RED"],
+    "yellow_all_red_admission": "zero",
+    "conflict_pairs": [["MAIN_J1", "SIDE_J1"], ["MAIN_J2", "SIDE_J2"]]
+  },
+  "demand": {
+    "basis": "capacity_vehps * (25-2)/60",
+    "main_v_over_baseline_capacity": "17/20",
+    "side_cases": [{"id": "LOW", "v_over_baseline_capacity": "1/2"}, {"id": "HIGH", "v_over_baseline_capacity": "19/20"}],
+    "both_side_approaches_use_same_case": true
+  },
+  "incident": {"node_index": 3, "start_s": "1200", "clearance_times_s": ["1500", "2100"], "closed_fraction": "0", "recovered_fraction": "1"},
+  "information": {"issue_s": "1470", "available": "Exact exogenous and physical history through issue; closure active, future clearance hidden", "uncertain_class": "Only the two declared clearance histories; not an exhaustive or calibrated set"},
+  "intervention": {
+    "junction": "J2", "start_s": "1518", "end_s": "1578",
+    "actions": [{"id": "KEEP", "main_green_s": "25", "side_green_s": "25"}, {"id": "TO_SIDE", "main_green_s": "17", "side_green_s": "33"}, {"id": "TO_MAIN", "main_green_s": "33", "side_green_s": "17"}],
+    "outside_window": "baseline", "J1": "unchanged", "selection": "Actions committed at issue 1470; no reselection using information arriving before execution; all three evaluated for every case"
+  },
+  "endpoints": {
+    "groups": ["MAIN", "SIDE_J1", "SIDE_J2"],
+    "ledger": "all eleven demand_cohort_ledger fields per group and raw-sum total",
+    "conditional_benefit": "total finite_horizon_delay_lower_bound strictly decreases; each group's delay lower bound, not_entered and unfinished counts do not increase",
+    "comparison": "exact rational differences against KEEP within the same external history",
+    "additional_readout": ["maximum link inventory", "positive-length receiving-limited signal intervals", "common prefix through issue", "identical action histories through intervention start", "beneficial-action intersection over the two declared futures"],
+    "no_full_journey_welfare_or_real_safety_claim": true
+  },
+  "budget": {
+    "new_continuous_solutions": 14, "new_ctm_solutions": 0,
+    "main_components": 6, "J2_side_components": 6, "J1_side_components": 2,
+    "maximum_constructor_seconds_total": 240, "maximum_independent_seconds_total": 180,
+    "maximum_seconds_per_component": 60, "maximum_segments_and_root_events_per_component": 20000,
+    "maximum_peak_rss_mib": 512, "threads": 1,
+    "maximum_local_small_records_bytes": 131072, "automatic_retry_or_extension": false
+  },
+  "source_basis": [
+    {"url": "https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter3.htm", "use": "Historical saturation-flow range, effective green, and demand/capacity terminology; not site data"},
+    {"url": "https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter5.htm", "use": "Geometry-dependent yellow/red-clearance formula and driver-expectancy minimum-green ranges; not current legal approval"},
+    {"url": "https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter6.htm", "use": "Cycle, split, offset and competing main/side-street service"},
+    {"url": "https://arxiv.org/abs/1309.6484", "use": "Prior finite-storage blocking/service-allocation problem; no novelty claim for avoiding blocked downstream movements"}
+  ],
+  "parameter_provenance": "All specific topology, demand ratios, timing, clearance geometry, incident futures and actions are prospective synthetic choices within the cited modeling background, not observed public-case measurements"
+}
