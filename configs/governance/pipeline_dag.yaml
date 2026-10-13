@@ -9,7 +9,7 @@ routes:
     execution_status: "NOT_RUN_READY"
     readiness_note: "Stage records are not launch approval; each new experiment needs fixed inputs, comparisons, readout, source, budget, stopping rules, and current SOP9 admission."
     current_gaps: ["propagation-memory increment isolated in four post-hoc histories only; no independent online validation", "uncertainty calibration and adequate R comparison incomplete", "competing movements and legal signal constraints unavailable"]
-    completed_bounded_evidence: ["docs/audits/t1_propagation_memory_result_2026-10-13.md"]
+    completed_bounded_evidence: ["docs/audits/t1_propagation_memory_result_2026-10-13.md", "docs/audits/t1_cumulative_count_envelope_result_2026-10-13.md", "docs/audits/t1_lagged_density_bounds_result_2026-10-13.md"]
     bounded_negative_results_are_answers: true
     method_winner_required: false
     new_names_do_not_reset_revision_or_budget_limits: true

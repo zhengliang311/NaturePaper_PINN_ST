@@ -550,6 +550,25 @@ Each inequality has the form $B_v-B_u\le c_{uv}$. Shortest paths in this finite 
 
 These are outer confidence sets under the prescribed continuous physics and synthetic count-error model. Necessary flow constraints do not enforce every work-conserving relation, so their feasible cumulative values need not form realizable traffic histories. The uninformative ranges therefore combine observation uncertainty and physical relaxation; they are neither full identifiability bounds nor joint histories adequate for competing-traffic intervention. One event's containment is not an empirical calibration assessment, and the Poisson assumption is not a measured real-detector error law.
 
+### Spatial support and age of local density observations
+
+We combined the preceding count intervals with the latest available observation from each of the two 25-m density zones. Selection used measurement and availability times, not density values. At the three prediction times, the B observations were 10, 60 and 10 s old, and the C_UP observations were 70, 45 and 70 s old. Their respective footprints are [100,125] m in the second road and [75,100] m in the third physical road; both roads are 250 m long. A local mean is not a whole-road density.
+
+For a road of length $L$ and jam density $k$, suppose the mean density on $[a,b]$ at time $s$ belongs to $[\ell,u]$. The triangular flux satisfies $0\le q\le v\rho$ and $q\le w(k-\rho)$. Vehicles move downstream, whereas vacancy density $\eta=k-\rho$ obeys $\partial_t\eta-\partial_xq=0$ and moves upstream at speed no greater than $w$. The vehicles initially in the observed zone cannot leave the road before $s+(L-b)/v$, and its vacancies cannot leave before $s+a/w$. Shared flux at the internal capacity-limited point preserves both balances. Let $\mathcal C_{\rm out}(r,t)$ and $\mathcal C_{\rm in}(r,t)$ be the integrals of the known exit and entrance service upper bounds, respectively, with zero integral when $r\ge t$. Conservation of these two initial populations gives
+
+$$
+\max\!\left\{0,(b-a)\ell-\mathcal C_{\rm out}\!\left(s+\frac{L-b}{v},t\right)\right\}
+\le N(t)\le
+\min\!\left\{kL,kL-(b-a)(k-u)+\mathcal C_{\rm in}\!\left(s+\frac{a}{w},t\right)\right\}.
+\tag{S25}
+$$
+
+The synthetic density law is a normal distribution with location equal to the physical spatial mean and $\sigma=0.005\,\mathrm{veh\,m^{-1}}$, truncated to $[0,k]$. Its location is not the mean after truncation. We used $[y-4\sigma-\epsilon,y+4\sigma+\epsilon]\cap[0,k]$, where $\epsilon=2^{-40}\,\mathrm{veh\,m^{-1}}$ includes numerical location conversion. The truncation probability is at least $\Phi(30)-1/2>0.49$, so the Gaussian tail bound limits each density interval's failure probability to $(200/49)e^{-8}$. Combining the six predetermined density records with the 60 count quantities bounds their joint failure probability by $(120+1200/49)e^{-8}<0.05$. This bound does not require independence across the resulting intervals.
+
+At 1,270 and 2,170 s, the B records' vehicles could reach J2 after 9 s, but J2 remained red over the remaining interval; their vacancies required at least 24 s to reach the entrance. Equation (S25) therefore retained both local vehicle and vacancy bounds. Intersecting with the count ranges changed the second-road inventory interval from [0,37.5] to [0,34.25730849] vehicles at 1,270 s and to [3.00565467,37.5] vehicles at 2,170 s, reducing widths by 3.24269151 and 3.00565467 vehicles. The other seven road–time intervals remained [0,37.5]. All six density intervals contained their reference spatial means, and all nine combined inventory intervals contained their reference inventories. Complete paired intervals accompany the Source Data (`source_data_lagged_density_bounds.json`).
+
+These results concern one tuning event under the specified continuous dynamics and synthetic error law. The two reduced marginal ranges do not establish exact identification, empirical calibration, a joint set of realizable histories or an intervention guarantee. Older local observations can lose the restrictions supplied by their spatial support as vehicles and vacancies leave the road. The transport bounds assume the stated homogeneous fundamental diagram and no unmodelled within-road sources or sinks; they provide no additional guarantee for current supply loss or future restoration.
+
 ### Observation uncertainty and benefit to competing traffic
 
 At an issue time $\tau$, let $h$ specify the spatial traffic state and the subsequent exogenous supply and attempted-demand histories of all affected movements over a common horizon. Consider a nonempty outer set $\mathcal U_\tau(y)$ containing the true history, given the available observations $y$. Future histories are alternatives for evaluating a decision, not information supplied to the decision rule. An action or nonanticipating programme $u$ and its reference $u_0$ use the same available information and belong to a specified legal signal-action class.
