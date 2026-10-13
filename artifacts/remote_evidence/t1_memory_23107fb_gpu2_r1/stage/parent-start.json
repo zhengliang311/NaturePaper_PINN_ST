@@ -1,0 +1,20 @@
+{
+  "watcher_pid": 134832,
+  "parent_pid": 134833,
+  "source_commit": "23107fbff2efae76372fc406924937ab98a86b02",
+  "command": [
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "-B",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_memory_23107fb_stage/source/scripts/remote/run_t1_propagation_memory.py",
+    "--config",
+    "configs/physics/t1_propagation_memory_readout_design.json",
+    "--runtime-profile",
+    "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+    "--source-commit",
+    "23107fbff2efae76372fc406924937ab98a86b02",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_memory_23107fb_r1"
+  ],
+  "output_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_memory_23107fb_r1",
+  "started_at_utc": "2026-10-13T03:04:34.592811+00:00"
+}

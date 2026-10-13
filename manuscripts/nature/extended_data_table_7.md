@@ -39,3 +39,18 @@ The 6.25-m/0.25-s cell transmission results are retained separately in [Source D
 | 420 | 24.038462 | 33.774038 | 112,628.181090 | 88,094.871795 | 152.444790 | 137.202716 |
 
 All five continuous scenarios use a 5,400-s horizon, 54-s free-flow travel time and $50625/52\simeq973.5576923$ attempted vehicles in the fluid model. Unfinished demand includes both unentered trips and admitted vehicles still on the roads. With cumulative attempted demand $A$, admission $F_0$ and exit $E$, road vehicle-time is $\int_0^H(F_0-E)\,dt$, and unentered exposure is $\int_0^H(A-F_0)\,dt$. The raw lower bound is $\int_0^H[A(t-54)-E(t)]\,dt/A(H)$, with $A(t)=0$ for $t<0$; the last column subtracts the no-closure value once. Unadmitted demand was removed without readmission: its exposure retains incomplete attempted trips in the accounting but is not simulated external waiting. Values are rounded for display; exact quantities are in the [Source Data](figures/source_data_attempted_demand_time_loss.json).
+
+## d, Signal-service storage pressure with and without propagation memory
+
+| Closure duration (s) | Signal | Continuous first restriction (s) | Mean-demand storage first restriction (s) | Signal-service storage without propagation memory first restriction (s) | Signal-service storage with propagation memory first restriction (s) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 60 | J2 | None | None | None | None |
+| 60 | J1 | None | None | None | None |
+| 180 | J2 | 1,294.5 | 1,338 | 1,294.5 | 1,294.5 |
+| 180 | J1 | None | None | None | None |
+| 300 | J2 | 1,294.5 | 1,338 | 1,294.5 | 1,294.5 |
+| 300 | J1 | 1,504.5 | Not predicted | Not predicted | 1,504.5 |
+| 420 | J2 | 1,294.5 | 1,338 | 1,294.5 | 1,294.5 |
+| 420 | J1 | 1,504.5 | 1,512 | 1,504.5 | 1,504.5 |
+
+The two signal-service criteria retain the same pulsed arrivals and time-varying undisturbed prefix inventory, replacing instantaneous point departures $D_p(t)$ by delayed departures $D_p(t-b_j)$ in the storage pressure. Without propagation memory, seven of eight occurrence decisions match, but J1 restriction after the 300-s closure is missed; with propagation memory, all eight occurrences and five first times match. At 1,504.5 s in that scenario, instantaneous pressure is $-225/104$ vehicles and the departure-memory term is $225/104$ vehicles, bringing delayed pressure to the onset of its positive interval. “None” denotes absence in the reference and criterion; “Not predicted” denotes a missed reference restriction. The mean-demand and delayed-departure values reproduce part b; this is a post-hoc comparison of the same four supply histories. Exact values and the pressure decomposition are in the [Source Data](figures/source_data_propagation_memory.json).
