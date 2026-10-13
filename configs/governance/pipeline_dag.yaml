@@ -1,6 +1,21 @@
 schema_version: "2.2.0"
 document_id: "PIPELINE-DAG-v2.2"
 status: "DRAFT"
+active_route: "first_paper"
+routes:
+  first_paper:
+    stage_ids: ["FP_Q1", "FP_Q2", "FP_INPUTS", "FP_Q3", "FP_PAPER"]
+    scope: "Localized supply loss: propagation, issue-time observability, and legal service redistribution without harm transfer."
+    execution_status: "NOT_RUN_READY"
+    readiness_note: "Stage records are not launch approval; each new experiment needs fixed inputs, comparisons, readout, source, budget, stopping rules, and current SOP9 admission."
+    current_gaps: ["signal-service versus propagation-delay increment not isolated", "uncertainty calibration and adequate R comparison incomplete", "competing movements and legal signal constraints unavailable"]
+    bounded_negative_results_are_answers: true
+    method_winner_required: false
+    new_names_do_not_reset_revision_or_budget_limits: true
+    real_world_claims_require_real_independent_evidence: true
+  legacy_flagship:
+    stage_ids: ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P6B", "P7", "P8", "P9", "P10", "P11", "P12", "P13", "P13B", "P14", "P15", "P16E", "P16N"]
+    scope: "Original v2.2 dependencies and decisions retained; not prerequisites or automatic passes for the first-paper route."
 
 state_model:
   lifecycle_status_enum: ["DRAFT", "READY", "RUNNING", "REVIEW", "CLOSED", "DEPRECATED"]
@@ -26,6 +41,11 @@ global_rules:
   nature_flagship_requires_gp5_g11_g11b_g12_g13: true
 
 stages:
+  - {id: "FP_Q1", name: "Bounded propagation comparison of storage, signal service, and travel delay", depends_on: [], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "FP_Q2", name: "Issue-time observation equivalence and honest uncertainty with sufficient same-information comparators", depends_on: [], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "FP_INPUTS", name: "Evidence-backed competing movements, legal actions, and full-demand harm inputs", depends_on: [], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "FP_Q3", name: "Paired legal service redistribution using issue-time information and full-demand harm accounting", depends_on: ["FP_Q1", "FP_Q2", "FP_INPUTS"], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "FP_PAPER", name: "Connected propagation, information, and intervention evidence with bounded claims", depends_on: ["FP_Q1", "FP_Q2", "FP_Q3"], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
   - {id: "P0", name: "Scope, hypotheses, and GP0 freeze", depends_on: [], required_gates_in: [], gates_out: ["G0", "GP0"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
   - {id: "P1", name: "Cities, licences, reviewer access, planned perturbations", depends_on: ["P0"], required_gates_in: ["G0"], gates_out: ["G1"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
   - {id: "P2", name: "Network, signals, event registry, independent endpoints", depends_on: ["P0", "P1"], required_gates_in: ["G0", "G1"], gates_out: ["G2"], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}

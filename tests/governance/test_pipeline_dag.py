@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 from scripts.validate_pipeline_dag import validate_pipeline_dag
 
@@ -24,6 +25,38 @@ def error_codes(result: dict[str, object]) -> set[str]:
     errors = result["errors"]
     assert isinstance(errors, list)
     return {str(error["code"]) for error in errors}
+
+
+def test_current_first_paper_route_has_no_legacy_prerequisites() -> None:
+    path = ROOT / "configs" / "governance" / "pipeline_dag.yaml"
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    assert validate_pipeline_dag(path)["valid"] is True
+    assert document["active_route"] == "first_paper"
+    current = set(document["routes"]["first_paper"]["stage_ids"])
+    legacy = set(document["routes"]["legacy_flagship"]["stage_ids"])
+    stages = {stage["id"]: stage for stage in document["stages"]}
+    assert current == {"FP_Q1", "FP_Q2", "FP_INPUTS", "FP_Q3", "FP_PAPER"}
+    assert not current & legacy
+    assert current | legacy == set(stages)
+    for stage_id in current:
+        assert set(stages[stage_id]["depends_on"]) <= current
+        assert stages[stage_id]["required_gates_in"] == []
+        assert stages[stage_id]["gates_out"] == []
+
+
+def test_first_paper_intervention_needs_three_inputs_and_records_are_not_ready() -> None:
+    path = ROOT / "configs" / "governance" / "pipeline_dag.yaml"
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    route = document["routes"]["first_paper"]
+    stages = {stage["id"]: stage for stage in document["stages"]}
+    assert set(stages["FP_Q3"]["depends_on"]) == {"FP_Q1", "FP_Q2", "FP_INPUTS"}
+    assert set(stages["FP_PAPER"]["depends_on"]) == {"FP_Q1", "FP_Q2", "FP_Q3"}
+    assert route["execution_status"] == "NOT_RUN_READY"
+    assert document["next_eligible_stages"] == []
+    assert route["method_winner_required"] is False
+    for stage_id in route["stage_ids"]:
+        assert stages[stage_id]["lifecycle_status"] == "DRAFT"
+        assert stages[stage_id]["gate_decision"] == "NOT_ASSESSED"
 
 
 def test_valid_dag_with_transitive_flagship_gates(tmp_path: Path) -> None:

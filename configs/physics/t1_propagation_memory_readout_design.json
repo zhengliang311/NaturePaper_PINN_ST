@@ -1,0 +1,83 @@
+{
+  "scope": "FIRST_PAPER_Q1_POSTHOC_NESTED_PRESSURE_READOUT",
+  "execution_status": "PREPARATION_NOT_RUN",
+  "source_binding": "exact clean Git commit supplied to the parent; recorded by preflight and actual completion",
+  "server_entry_implemented": true,
+  "base_design_path": "configs/physics/t1_closure_duration_development_design.json",
+  "runtime_profile": "configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+  "origins": {
+    "baseline": {
+      "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_two_signal_e743580_r1",
+      "source_commit": "e743580820edb0c12d6a3b7a648a22d3dbd4be4b",
+      "boundary_file": "traffic-results/NO_EVENT_reference-boundaries.json"
+    },
+    "duration": {
+      "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_duration_bef2bc2_r1",
+      "source_commit": "bef2bc2fa591d6529da7d1417dc46f9cc277130e",
+      "allowed_content": "completed independent summary containing eight reference endpoints and sixteen legacy comparison rows"
+    }
+  },
+  "question": "Does retaining propagation memory change the intermediate pressure criterion under the same pulsatile input and moving prefix inventory?",
+  "information": {
+    "regime": "KNOWN_EXOGENOUS_HISTORY_POSTHOC_EXPLANATION",
+    "old_outcomes_already_seen": true,
+    "prospective_confirmation": false,
+    "online_prediction": false,
+    "prediction_inputs": ["completed no-event boundaries", "original prescribed closure/recovery and unchanged geometry/signals/FD"],
+    "event_trajectory_as_prediction_input": false,
+    "event_reference_endpoints": "read existing completed values only after constructing new intermediate predictions",
+    "legacy_predictions": "read existing completed values; never regenerate to revalidate the old comparison"
+  },
+  "closure_durations_s": ["60", "180", "300", "420"],
+  "node_ids": ["J2", "J1"],
+  "new_comparator": {
+    "name": "phase_instant_storage",
+    "formula": "E_p0_j(t) = F_j^0(t) - D_p(t) - K_j",
+    "point_departure": "D_p(t) = inf_(0<=s<=t)[A_I^0(s) + C(t) - C(s)]",
+    "shared_eligibility": "original green window and positive no-event boundary rate",
+    "positive_prediction": "strictly positive pressure on a positive-length open interval",
+    "exact_node_receiving_theorem_claimed": false
+  },
+  "decomposition": {
+    "identity": "E_pb_j - E_m0_j = (Q_p-Q_m) + (N_j^0(t)-N_j^0(t0)) + (D_p(t)-D_p(t-b_j))",
+    "pulse_backlog": "Q_p = A_I^0 - D_p",
+    "mean_backlog": "Q_m from original constant-demand scalar reflection",
+    "prefix_inventory": "N_j^0(t) = F_j^0(t) - A_I^0(t)",
+    "domain": "all union affine pieces in [1200,5400]; preserve original prefix b_j and K_j",
+    "constructor": "existing scalar queue reflection and pressure interval roots",
+    "independent": "direct cumulative-service min-plus running minimum and separate affine pressure roots",
+    "arithmetic": "exact Fraction; check identity at every union endpoint",
+    "compact_probes": "original first physical restriction and new first prediction, where present",
+    "causal_signal_effect_or_percentage_attribution": false,
+    "two_by_two_physical_experiment": false
+  },
+  "readout": {
+    "new_node_duration_comparisons": 8,
+    "compare": ["occurrence", "J2/J1 ordering when both exist", "first restriction time"],
+    "first_time_absolute_error_tolerance_s": "1",
+    "missing_or_false_prediction_has_zero_time_error": false,
+    "all_four_durations_required": true,
+    "scientific_replicates_added": 0,
+    "new_endpoint_adjudication": false,
+    "repeat_completed_physical_readout": false
+  },
+  "budget": {
+    "maximum_seconds_per_child": 20,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1,
+    "maximum_joint_cut_and_root_events_per_child": 20000,
+    "new_continuous_traffic_solutions": 0,
+    "new_ctm_solutions": 0,
+    "new_training": 0,
+    "maximum_local_small_records_bytes": 65536,
+    "automatic_retry_or_extension": false
+  },
+  "stopping": {
+    "missing_original_summary_or_input": "stop and preserve; do not regenerate old endpoints or old predictions",
+    "invalid_identity_or_incompatible_prefix": "stop and preserve",
+    "budget_exhausted": "retain partial evidence and stop",
+    "no_additional_discrimination": "report no extra separation in these four cases and close",
+    "additional_durations_phases_grids_seeds_thresholds": false,
+    "completed_readout_automatically_authorizes_control_or_another_ablation": false
+  }
+}
