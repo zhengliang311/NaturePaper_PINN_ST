@@ -529,6 +529,27 @@ $$
 
 Here $c_i$ includes the fixed capacities of the adjacent links as well as the prescribed node permission. The entrance upper bound is $\min\{A(t),N_1(t-T_{b,1})+K_1\}$, and the exit upper bound is $N_{m-1}(t-T_{f,m})$; cumulative histories are zero before time zero. These min-plus service expressions are nondecreasing in their cumulative upper bounds and in every service integral. All free-flow and backward-wave travel times are strictly positive. Induction over intervals no longer than their minimum therefore orders every delayed upper bound, and hence every boundary cumulative flow, giving the continuous comparison in equation (S20). The argument is pathwise and also applies to feedback restrictions based only on currently available information, provided their realized service remains pointwise below the reference schedule. A restriction may leave cumulative exit unchanged; strict deterioration is not required.
 
+### Cumulative count uncertainty and road inventory
+
+We constructed conservative road-inventory intervals from the count-only observations of the first tuning event at 1,270, 1,470 and 2,170 s. The three panels contained 15, 23 and 51 available 15-s counts, respectively, drawn from one shared stream. The simultaneous family comprised the 51 distinct counts and nine channel-wise sums over non-overlapping measured intervals, one sum per channel and prediction time. Pooling used only measurements already available at the corresponding prediction time.
+
+For a Poisson count $Y=y$ with mean $\lambda$, inversion of the tail bounds $\Pr\{Y-\lambda\ge\sqrt{2\lambda t}+t\}\le e^{-t}$ and $\Pr\{\lambda-Y\ge\sqrt{2\lambda t}\}\le e^{-t}$ gives the conservative limits
+
+$$
+L(y)=\begin{cases}0,&y\le8,\\y-\sqrt{16y-64},&y>8,\end{cases}
+\qquad
+U(y)=\begin{cases}8,&y=0,\\y+8+\sqrt{64+16y},&y>0.\end{cases}
+\tag{S24}
+$$
+
+The zero-count upper limit follows directly from $\Pr_\lambda(Y=0)=e^{-\lambda}$. Taking $t=8$ bounds the probability of any mean falling outside its interval by $120e^{-8}<0.05$ across all 60 quantities, without assuming independence between overlapping sums or prediction times. Poisson additivity within a sum uses the conditional independence of the specified synthetic observation model. Square roots are rounded upwards to multiples of $10^{-6}$ and the interval expanded by $n2^{-40}$ vehicles on each side, where $n$ is its number of counts, to include conversion of the exact passage means to binary64. Negative lower limits are replaced by zero.
+
+Let $B_i(t)$ denote the five cumulative boundary passages, and let $K_i$, $f_i$ and $b_i$ be segment storage, free-flow time and backward-wave time. Both comparisons impose initially zero cumulative flows, non-negative increments bounded by the known demand or signal-service integral, and $0\le B_{i-1}(t)-B_i(t)\le K_i$. An observed interval bounds the corresponding cumulative increment. For a channel-wise sum, its lower limit also bounds the increment from the first measured interval's start to the last interval's end; the upper limit is augmented by permitted service in the unobserved gaps. The second comparison additionally imposes $B_i(t)\le B_{i-1}(t-f_i)$ and $B_{i-1}(t)\le B_i(t-b_i)+K_i$ wherever the required times are represented, with zero pre-initial cumulative history. Both use the same time set: zero, the prediction time, all visible count endpoints and their non-negative single backward shifts by 9, 18, 30 and 60 s. Fixed signal plans are assumed known and unchanged.
+
+Each inequality has the form $B_v-B_u\le c_{uv}$. Shortest paths in this finite difference-constraint graph give inventory bounds $-d(a,b)\le B_a-B_b\le d(b,a)$ for a road's entrance $a$ and exit $b$. Feasible potentials and tight paths independently establish these finite-graph extrema; the two halves of the third road are combined. All six graphs were nonempty. Every individual and pooled mean interval contained its continuous reference mean, and all 18 inventory intervals contained their reference inventory. Nevertheless, every inventory interval was exactly $[0,75/2]$ vehicles. Adding propagation constraints reduced none of the nine paired interval widths. Complete inventory values and intervals are provided in Source Data (`source_data_cumulative_count_envelope.json`).
+
+These are outer confidence sets under the prescribed continuous physics and synthetic count-error model. Necessary flow constraints do not enforce every work-conserving relation, so their feasible cumulative values need not form realizable traffic histories. The uninformative ranges therefore combine observation uncertainty and physical relaxation; they are neither full identifiability bounds nor joint histories adequate for competing-traffic intervention. One event's containment is not an empirical calibration assessment, and the Poisson assumption is not a measured real-detector error law.
+
 ### Observation uncertainty and benefit to competing traffic
 
 At an issue time $\tau$, let $h$ specify the spatial traffic state and the subsequent exogenous supply and attempted-demand histories of all affected movements over a common horizon. Consider a nonempty outer set $\mathcal U_\tau(y)$ containing the true history, given the available observations $y$. Future histories are alternatives for evaluating a decision, not information supplied to the decision rule. An action or nonanticipating programme $u$ and its reference $u_0$ use the same available information and belong to a specified legal signal-action class.
