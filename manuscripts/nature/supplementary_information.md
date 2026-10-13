@@ -2,6 +2,22 @@
 
 ## Supplementary Methods
 
+### Comparison settings and information
+
+The corridor comparisons share three 250-m main roads, an internal passage constraint halfway along the third road, the triangular fundamental diagram in equation (S1), initially empty traffic, and a 60-s signal cycle with J1/J2 offsets of 0/18 s. Unadmitted demand is removed without readmission. In the propagation and measurement comparisons, main-direction attempted demand is $75/416$ veh/s and service is permitted throughout the first 26 s of each cycle; there is no additional start-up exclusion. The competing-movement comparison changes both demand and timing as specified below. It shares the physical model, not every experimental input.
+
+**Supplementary Table 1 | Physical settings, available information and evaluated outcomes.** All cases are synthetic. Available measurements, complete past history and known future supply are distinct information assumptions. The comparisons do not form a single observed-data control experiment.
+
+| Comparison | Supply and traffic conditions | Available information and evaluated outcome |
+|---|---|---|
+| Closure duration and propagation memory | Complete blockage from 1,200 s for 60, 180, 300 or 420 s, then immediate full restoration; horizon 5,400 s. | Complete prescribed supply history and undisturbed cumulative flows. Occurrence, order and onset of upstream receiving restriction, and full attempted-demand time cost; the memory comparison explains the same four histories. |
+| Observation-equivalent receiving states | Full restoration at 1,424 s versus continued closure, with the original demand and signal service. | At 1,470 s, 23 count values or 37 count-plus-density values, available phase history and the initial incident report. Model-specific equality is tested without added measurement noise; outcomes are current receiving restriction, inventories and capacity loss. |
+| Count and lagged-density inventory bounds | First tuning event drawn from the stated supply distribution, with original demand and service. | Poisson counts and the latest available observations from two 25-m density zones under the stated truncated-normal error law, at 1,270, 1,470 and 2,170 s. Outcomes are necessary marginal bounds on current inventory. |
+| Learned supply inference and direct regression | Eight training and four tuning events from the same synthetic supply population; original demand and service. | Shared training supervision and issue-visible observations, clocks and phase history; three prediction times and two observation schemes. Outcomes are seven marginal target scores and intervals, not action outcomes. |
+| Committed competing-service redistribution | Two crossing paths of 250+250 m. Main demand $391/2496$ veh/s; each crossing demand $115/1248$ or $437/2496$ veh/s. Baseline displayed/effective greens are 25/23 s, with yellow/all-red intervals of 3.5/1.5 s. Clearance is at 1,500 or 2,100 s; horizon 5,400 s. | Complete history through commitment at 1,470 s, future clearance hidden. Three J2 schedules over [1,518,1,578) s, without later reselection. Outcomes include full attempted-demand cost and unadmitted/unfinished demand in every direction. |
+
+The inventory-bound comparison uses the same first tuning event and noisy observation stream as one event in the learned comparison. The exact observation-equivalence pair is a different construction. In particular, the competing-movement schedules do not receive either the estimated inventory bounds or learned forecasts as inputs. Their information assumption is stronger about the past, while still leaving future clearance unresolved. Directional benefit in that comparison is conditional on its finite future and action classes, not on a calibrated joint set inferred from the preceding measurements.
+
 ### Signalized road and service reduction
 
 The reference road is homogeneous, initially empty and has one lane of length $L=500\,\mathrm{m}$. The triangular fundamental diagram is
@@ -155,7 +171,7 @@ $$
 
 The finite comparison combined six prescribed density pairs, four signal-permission pairs, three internal capacity fractions $(0,1/4,1)$ and two time increments $(4.5,9)\,\mathrm{s}$. The shorter segments attain Courant number one at 9 s. Empty, free, critical, congested and jam states were included. Each of the 144 combinations evaluated both density vectors and their componentwise minimum and maximum, giving 576 map evaluations. Independently evaluated scalar flux equations confirmed admissible densities, monotonicity, vehicle balance, the ordered-mass inequality and the two weighted error inequalities. Classical Jacobians were evaluated at 124 updates away from density and active-flow branch ties; for the remaining 452 updates, the comparison used the order and norm relations without a classical derivative. Floating-point comparisons used the prescribed absolute tolerance of $10^{-10}$ in each physical quantity. For the residual relation, $\mathbf h$ was the first density vector and $\mathbf y=(15/16)T\mathbf h+(1/16)\mathbf z$ for the second vector $\mathbf z$.
 
-**Supplementary Table 1 | One-step conservative density comparison.** Maxima are over the prescribed finite comparisons; map evaluations and branch counts are numerical evaluations, not independent traffic events. Scientific values and comparison conditions are supplied in [Source Data](figures/source_data_supplementary_conservative_density.json).
+**Supplementary Table 2 | One-step conservative density comparison.** Maxima are over the prescribed finite comparisons; map evaluations and branch counts are numerical evaluations, not independent traffic events. Scientific values and comparison conditions are supplied in [Source Data](figures/source_data_supplementary_conservative_density.json).
 
 | Quantity | Result |
 | --- | ---: |
