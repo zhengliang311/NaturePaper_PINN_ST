@@ -1,0 +1,294 @@
+{
+  "observed_at_utc": "2026-10-15T11:43:37.263975+00:00",
+  "record_kind": "READ_ONLY_OBSERVATION_NOT_ORIGINAL_COMPLETION",
+  "panels": [
+    {
+      "panel_index": 0,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        0
+      ],
+      "allocation_id": "t1-lattice-panel-307c80b1fb1e4feaa6a67fe6c33bf04d",
+      "parent_pid": 1270013,
+      "started_at_utc": "2026-10-15T11:42:25.545678Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:25.988479+00:00 P000 START"
+      ]
+    },
+    {
+      "panel_index": 1,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        1
+      ],
+      "allocation_id": "t1-lattice-panel-7c309f0e452b42178f08fa8c3228a35d",
+      "parent_pid": 1270598,
+      "started_at_utc": "2026-10-15T11:42:27.875684Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:28.302231+00:00 P001 START"
+      ]
+    },
+    {
+      "panel_index": 2,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        2
+      ],
+      "allocation_id": "t1-lattice-panel-ac63335e874b4a1ba9ddc04d4f2570c3",
+      "parent_pid": 1270166,
+      "started_at_utc": "2026-10-15T11:42:25.877511Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:26.302447+00:00 P002 START"
+      ]
+    },
+    {
+      "panel_index": 3,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        3
+      ],
+      "allocation_id": "t1-lattice-panel-9bb294f999114333aae7979d2a3fca46",
+      "parent_pid": 1268915,
+      "started_at_utc": "2026-10-15T11:42:23.075384Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:23.498737+00:00 P003 START"
+      ]
+    },
+    {
+      "panel_index": 4,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        4
+      ],
+      "allocation_id": "t1-lattice-panel-580e752e7d7a4fd28553a51c8ba27386",
+      "parent_pid": 1269064,
+      "started_at_utc": "2026-10-15T11:42:23.191139Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:23.614132+00:00 P004 START"
+      ]
+    },
+    {
+      "panel_index": 5,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        5
+      ],
+      "allocation_id": "t1-lattice-panel-81512267e81240c2add3f954ec1e0934",
+      "parent_pid": 1268939,
+      "started_at_utc": "2026-10-15T11:42:23.089675Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:23.527832+00:00 P005 START"
+      ]
+    },
+    {
+      "panel_index": 6,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        6
+      ],
+      "allocation_id": "t1-lattice-panel-79bfe6ca044f4aada011c4d854b114e3",
+      "parent_pid": 1268697,
+      "started_at_utc": "2026-10-15T11:42:22.527967Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:22.979797+00:00 P006 START"
+      ]
+    },
+    {
+      "panel_index": 7,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        7
+      ],
+      "allocation_id": "t1-lattice-panel-2ae6da754d264a819b24d76ab2ca7b8b",
+      "parent_pid": 1269922,
+      "started_at_utc": "2026-10-15T11:42:25.390210Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:25.811639+00:00 P007 START"
+      ]
+    },
+    {
+      "panel_index": 8,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        8
+      ],
+      "allocation_id": "t1-lattice-panel-966f114397824bbdb9f4685272ff6df9",
+      "parent_pid": 1269135,
+      "started_at_utc": "2026-10-15T11:42:23.301201Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:23.749450+00:00 P008 START"
+      ]
+    },
+    {
+      "panel_index": 9,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        9
+      ],
+      "allocation_id": "t1-lattice-panel-58fa9dc621a64deab311f4a2ef763ad7",
+      "parent_pid": 1270314,
+      "started_at_utc": "2026-10-15T11:42:26.432780Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:26.861115+00:00 P009 START"
+      ]
+    },
+    {
+      "panel_index": 10,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        10
+      ],
+      "allocation_id": "t1-lattice-panel-11f75d57d117413c870d859d4213a1d3",
+      "parent_pid": 1269097,
+      "started_at_utc": "2026-10-15T11:42:23.235702Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:23.664833+00:00 P010 START"
+      ]
+    },
+    {
+      "panel_index": 11,
+      "preflight_exists": true,
+      "parent_alive": true,
+      "admitted": true,
+      "runtime_mismatch": {},
+      "source": {
+        "commit": "c27c3cf207b0400fd14be23133616ea8423dc365",
+        "dirty": false,
+        "status_porcelain": ""
+      },
+      "cpu": [
+        11
+      ],
+      "allocation_id": "t1-lattice-panel-1ab2aea173fb4ef1a03b10c99350ffba",
+      "parent_pid": 1270931,
+      "started_at_utc": "2026-10-15T11:42:31.217030Z",
+      "construction": null,
+      "independent": null,
+      "host_completion": null,
+      "run_log_tail": [
+        "2026-10-15T11:42:31.647941+00:00 P011 START"
+      ]
+    }
+  ]
+}
