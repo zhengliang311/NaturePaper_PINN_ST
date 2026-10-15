@@ -8,10 +8,11 @@ routes:
     scope: "Localized supply loss: propagation, issue-time observability, and legal service redistribution without harm transfer."
     execution_status: "NOT_RUN_READY"
     readiness_note: "Stage records are not launch approval; each new experiment needs fixed inputs, comparisons, readout, source, budget, stopping rules, and current SOP9 admission."
-    current_gaps: ["propagation-memory increment isolated in four post-hoc histories only; no independent online validation", "independent inventory outer-set evaluation not run; adequate R and probability calibration retained incomplete outside the narrowed advantage claim", "finite synthetic competing-service comparison completed; joint observation-driven intervention and real movement data/field safety remain unestablished"]
+    current_gaps: ["propagation-memory increment isolated in four post-hoc histories only; no independent online validation", "256-event independent inventory outer-set evaluation completed; full FP_Q2, adequate R and probability calibration remain incomplete", "same-scenario joint history-to-action object and new independent evaluation role must be fixed before execution; real movement data and field safety remain unestablished"]
     scope_decision_20261015: "USER_APPROVED_IDENTIFIABLE_RANGES_ABSTENTION_AND_CONSERVATIVE_DECISIONS_WITHOUT_PROBABILISTIC_METHOD_ADVANTAGE"
-    next_preparation_config: "configs/physics/t1_inventory_outer_evaluation_design.json"
-    completed_bounded_evidence: ["docs/audits/t1_propagation_memory_result_2026-10-13.md", "docs/audits/t1_cumulative_count_envelope_result_2026-10-13.md", "docs/audits/t1_lagged_density_bounds_result_2026-10-13.md", "docs/audits/t1_competing_service_result_2026-10-13.md"]
+    next_preparation_config: null
+    next_preparation_scope: "Evidence-backed same-scenario joint histories, information and legal action rules, with a new independent evaluation role; no automatic dispatch or expansion of completed matrices."
+    completed_bounded_evidence: ["docs/audits/t1_propagation_memory_result_2026-10-13.md", "docs/audits/t1_cumulative_count_envelope_result_2026-10-13.md", "docs/audits/t1_lagged_density_bounds_result_2026-10-13.md", "docs/audits/t1_competing_service_result_2026-10-13.md", "docs/audits/t1_inventory_outer_result_2026-10-15.md"]
     bounded_negative_results_are_answers: true
     method_winner_required: false
     new_names_do_not_reset_revision_or_budget_limits: true
@@ -45,7 +46,7 @@ global_rules:
 
 stages:
   - {id: "FP_Q1", name: "Bounded propagation comparison of storage, signal service, and travel delay", depends_on: [], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
-  - {id: "FP_Q2", name: "Issue-time observation equivalence and honest uncertainty with sufficient same-information comparators", depends_on: [], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
+  - {id: "FP_Q2", name: "Issue-time identifiable ranges, honest abstention, and independent uncertainty evaluation", depends_on: [], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
   - {id: "FP_INPUTS", name: "Evidence-backed competing movements, legal actions, and full-demand harm inputs", depends_on: [], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
   - {id: "FP_Q3", name: "Paired legal service redistribution using issue-time information and full-demand harm accounting", depends_on: ["FP_Q1", "FP_Q2", "FP_INPUTS"], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}
   - {id: "FP_PAPER", name: "Connected propagation, information, and intervention evidence with bounded claims", depends_on: ["FP_Q1", "FP_Q2", "FP_Q3"], required_gates_in: [], gates_out: [], lifecycle_status: "DRAFT", gate_decision: "NOT_ASSESSED"}

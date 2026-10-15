@@ -1,0 +1,6451 @@
+{
+  "title": "Independent evaluation of inventory ranges",
+  "population": "New independent synthetic local supply-loss events drawn from the declared supply distribution and continuous traffic and observation models",
+  "sample_size": 256,
+  "sampling_unit": "Whole supply-loss event",
+  "issue_times_s": [
+    1270,
+    1470,
+    2170
+  ],
+  "roads": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "road_storage_veh": 37.5,
+  "evaluation_inventory_targets_per_event": 9,
+  "primary_outcome": "All nine road-time inventories contained in the same event",
+  "confidence_interval": "Two-sided 95% Clopper-Pearson interval using independent events",
+  "width_definition": "Interval width divided by 37.5 vehicles; means conditional on nonempty ranges with denominators reported",
+  "empty_set_convention": "Noncontainment with undefined width, not zero width",
+  "simultaneous_failure_bound_per_event": "(120 + 1200/49) exp(-8) under the declared observation law",
+  "evaluable_events": 256,
+  "unevaluable_events": 0,
+  "method_aggregates": [
+    {
+      "method": "Physical storage only",
+      "joint_contained_event_count": 256,
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "unevaluable_event_count": 0,
+      "joint_coverage": 1,
+      "joint_coverage_cp95": [
+        0.9856936372709606,
+        1
+      ],
+      "joint_coverage_missingness_range": [
+        1,
+        1
+      ],
+      "empty_event_count": 0,
+      "empty_event_rate_among_evaluable": 0,
+      "evaluable_target_count": 2304,
+      "empty_target_count": 0,
+      "conditional_width_target_count": 2304,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_target_count": 2304
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "joint_contained_event_count": 256,
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "unevaluable_event_count": 0,
+      "joint_coverage": 1,
+      "joint_coverage_cp95": [
+        0.9856936372709606,
+        1
+      ],
+      "joint_coverage_missingness_range": [
+        1,
+        1
+      ],
+      "empty_event_count": 0,
+      "empty_event_rate_among_evaluable": 0,
+      "evaluable_target_count": 2304,
+      "empty_target_count": 0,
+      "conditional_width_target_count": 2304,
+      "conditional_mean_normalized_width": 0.9997966255439822,
+      "full_storage_target_count": 2232
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "joint_contained_event_count": 256,
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "unevaluable_event_count": 0,
+      "joint_coverage": 1,
+      "joint_coverage_cp95": [
+        0.9856936372709606,
+        1
+      ],
+      "joint_coverage_missingness_range": [
+        1,
+        1
+      ],
+      "empty_event_count": 0,
+      "empty_event_rate_among_evaluable": 0,
+      "evaluable_target_count": 2304,
+      "empty_target_count": 0,
+      "conditional_width_target_count": 2304,
+      "conditional_mean_normalized_width": 0.9817603293848491,
+      "full_storage_target_count": 1788
+    }
+  ],
+  "target_aggregates": [
+    {
+      "method": "Physical storage only",
+      "issue_time_s": "1270",
+      "road": "R1",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Physical storage only",
+      "issue_time_s": "1270",
+      "road": "R2",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Physical storage only",
+      "issue_time_s": "1270",
+      "road": "R3",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Physical storage only",
+      "issue_time_s": "1470",
+      "road": "R1",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Physical storage only",
+      "issue_time_s": "1470",
+      "road": "R2",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Physical storage only",
+      "issue_time_s": "1470",
+      "road": "R3",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Physical storage only",
+      "issue_time_s": "2170",
+      "road": "R1",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Physical storage only",
+      "issue_time_s": "2170",
+      "road": "R2",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Physical storage only",
+      "issue_time_s": "2170",
+      "road": "R3",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "issue_time_s": "1270",
+      "road": "R1",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "issue_time_s": "1270",
+      "road": "R2",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 0.9989544828125032,
+      "full_storage_event_count": 222
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "issue_time_s": "1270",
+      "road": "R3",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 0.9999941950000001,
+      "full_storage_event_count": 255
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "issue_time_s": "1470",
+      "road": "R1",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "issue_time_s": "1470",
+      "road": "R2",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "issue_time_s": "1470",
+      "road": "R3",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "issue_time_s": "2170",
+      "road": "R1",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "issue_time_s": "2170",
+      "road": "R2",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 0.9992688489583366,
+      "full_storage_event_count": 222
+    },
+    {
+      "method": "Counts, signal service and propagation",
+      "issue_time_s": "2170",
+      "road": "R3",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 0.9999521031250003,
+      "full_storage_event_count": 253
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "issue_time_s": "1270",
+      "road": "R1",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "issue_time_s": "1270",
+      "road": "R2",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 0.916105405510224,
+      "full_storage_event_count": 0
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "issue_time_s": "1270",
+      "road": "R3",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 0.9999941950000001,
+      "full_storage_event_count": 255
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "issue_time_s": "1470",
+      "road": "R1",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "issue_time_s": "1470",
+      "road": "R2",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "issue_time_s": "1470",
+      "road": "R3",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "issue_time_s": "2170",
+      "road": "R1",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 1,
+      "full_storage_event_count": 256
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "issue_time_s": "2170",
+      "road": "R2",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 0.9197912608284177,
+      "full_storage_event_count": 0
+    },
+    {
+      "method": "Counts plus lagged local density",
+      "issue_time_s": "2170",
+      "road": "R3",
+      "planned_event_count": 256,
+      "evaluable_event_count": 256,
+      "contained_event_count": 256,
+      "empty_event_count": 0,
+      "coverage_missingness_range": [
+        1,
+        1
+      ],
+      "conditional_width_event_count": 256,
+      "conditional_mean_normalized_width": 0.9999521031250003,
+      "full_storage_event_count": 253
+    }
+  ],
+  "paired_width_reductions": [
+    {
+      "reference_method": "Physical storage only",
+      "comparison_method": "Counts, signal service and propagation",
+      "planned_events": 256,
+      "eligible_events": 256,
+      "mean_event_normalized_width_reduction": 0.00020337445601776062
+    },
+    {
+      "reference_method": "Counts, signal service and propagation",
+      "comparison_method": "Counts plus lagged local density",
+      "planned_events": 256,
+      "eligible_events": 256,
+      "mean_event_normalized_width_reduction": 0.01803629615913312
+    },
+    {
+      "reference_method": "Physical storage only",
+      "comparison_method": "Counts plus lagged local density",
+      "planned_events": 256,
+      "eligible_events": 256,
+      "mean_event_normalized_width_reduction": 0.01823967061515088
+    }
+  ],
+  "events": [
+    {
+      "event_number": 1,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822999919335057,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 2,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812555397457959,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 3,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981147749241441,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 4,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823535937539568,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 5,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813442150221566,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 6,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812707328526562,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 7,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9808348604362724,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 8,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813062780462646,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 9,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.982138941246257,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 10,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810834151069963,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 11,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809447622802072,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 12,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812098692222079,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 13,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826227946205949,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 14,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822445837092828,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 15,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822852405026308,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 16,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824401622241521,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 17,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810284861949067,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 18,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822585944696344,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 19,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826429461299043,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 20,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811559532402819,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 21,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824719553276295,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 22,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812458601328516,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 23,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815906358569142,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 24,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814302622168637,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 25,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824838297754767,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 26,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9816935050081548,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 27,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9819453183990297,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 28,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.98148828202138,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 29,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822815237821588,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 30,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811649835064247,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 31,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814380256718738,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 32,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9816278324532188,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 33,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811283152501075,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 34,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814502691918414,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 35,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9829143658433815,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 36,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9817868387825344,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 37,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814135733065137,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 38,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823234229263349,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 39,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.98128572640383,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 40,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811805856352184,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 41,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812000216944787,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 42,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981309717678847,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 43,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.982576812539334,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 44,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814292486734154,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 45,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9958322459259313,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9830344864184569,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 46,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9816505399606463,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 47,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813815486993889,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 48,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822393502558724,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 49,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9825554303022266,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 50,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9829226899258039,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 51,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813107259339116,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 52,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981141210243099,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 53,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822687741694796,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 54,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824393522364246,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 55,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9987644622222249,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9829998382105231,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 56,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9825408977850482,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 57,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.982383510078502,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 58,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814548646958599,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 59,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981064080152758,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 60,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809705214754538,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 61,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824206466770677,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 62,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981036692644743,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 63,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811679722529719,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 64,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823308318230011,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 65,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981446334124423,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 66,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810274284198293,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 67,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9970370370370397,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9829083710588321,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 68,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823553244993737,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 69,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9828805120614867,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 70,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826606889925135,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 71,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813390561948512,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 72,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981240286435494,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 73,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981153866008114,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 74,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9987644622222249,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812275980698298,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 75,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9829632374924232,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 76,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810435145244977,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 77,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9816410337534215,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 78,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.982129813249935,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 79,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810543955894866,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 80,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9821812192450078,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 81,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810836555747868,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 82,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812683137449599,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 83,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9979665451851879,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824649639589136,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 84,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811027638673474,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 85,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813690423498828,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 86,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9992362400000054,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9807169128336214,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 87,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9825061405835704,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 88,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822571213369343,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 89,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9827150952369906,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 90,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809170735823285,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 91,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822377283190185,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 92,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810733479287288,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 93,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822688079526138,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 94,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826737553720049,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 95,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809343556956419,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 96,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810660744995107,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 97,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815253819755253,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 98,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981007053545137,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 99,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813033372601371,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 100,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822953243821013,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 101,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814414014606028,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 102,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9987644622222249,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822345038733619,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 103,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9828078190227809,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 104,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815675590697375,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 105,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826579093709935,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 106,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823149756064772,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 107,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826113849833096,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 108,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814234093266971,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 109,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824492793714154,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 110,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812724163254042,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 111,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9821021739628246,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 112,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9948637037037064,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813694355695906,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 113,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9808447130301812,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 114,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9818853618363721,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 115,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.98229496664008,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 116,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822559554806698,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 117,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813020872497867,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 118,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981433123071207,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 119,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9979665451851879,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.982802343506126,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 120,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810309826122949,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 121,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824386824615199,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 122,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826382160892332,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 123,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812136980808388,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 124,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813630856622265,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 125,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981132237673493,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 126,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823148893585384,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 127,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9808864573546799,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 128,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823245521879153,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 129,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809456437508282,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 130,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813884590645798,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 131,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9829554054330911,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 132,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810158805010344,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 133,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809871283031468,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 134,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9818441832540012,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 135,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9818605908773719,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 136,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810454824964718,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 137,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9979665451851879,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824350652260324,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 138,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812615354893122,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 139,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824794861674466,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 140,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811877066648996,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 141,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812078487154766,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 142,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823454366530582,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 143,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9816047507899552,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 144,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814904099473438,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 145,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823782041433627,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 146,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812395643197737,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 147,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813494256247239,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 148,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811706409454876,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 149,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811702432144629,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 150,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823357600538568,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 151,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812261358840576,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 152,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810937301402681,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 153,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9828368823643253,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 154,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9987644622222249,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813045444389595,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 155,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823177207133917,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 156,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811647732653564,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 157,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809620877444581,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 158,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981708849778028,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 159,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822796651098841,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 160,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812155671109958,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 161,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810384426776272,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 162,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822680181759204,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 163,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814127578461022,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 164,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9817737093111534,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 165,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9825458024466586,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 166,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814423947574159,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 167,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9828647349705701,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 168,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824419316469422,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 169,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814026637869365,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 170,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822642169245329,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 171,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812110445419449,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 172,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826125344495228,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 173,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9808993683782309,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 174,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9990711200000081,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.980571202837265,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 175,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812496580024355,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 176,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813113391164664,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 177,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812139238385915,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 178,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815656277893866,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 179,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822137459234513,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 180,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981762923900445,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 181,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815157636729157,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 182,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823680566802304,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 183,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981196697102627,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 184,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823739111263136,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 185,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815728860907549,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 186,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813793968774666,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 187,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9825815485869835,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 188,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813127744761078,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 189,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811093393473675,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 190,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826073563232667,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 191,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815323894824112,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 192,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9970370370370397,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809531547050327,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 193,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9816198106615274,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 194,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9987644622222249,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810423493252985,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 195,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9987644622222249,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813239591471009,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 196,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9827198343370008,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 197,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811859132589268,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 198,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9820466680506292,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 199,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812957650846053,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 200,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9987644622222249,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9817096732190114,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 201,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981306980396241,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 202,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826106678844516,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 203,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815025763796734,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 204,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9830338872674382,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 205,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9816011565768925,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 206,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9979665451851879,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9829450846340383,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 207,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809708828196071,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 208,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824980627240054,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 209,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9818971094321127,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 210,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810609288421603,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 211,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815703035756668,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 212,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812487152849381,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 213,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9817676808352068,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 214,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811168263539933,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 215,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9826213499057824,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 216,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814199077855209,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 217,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9819786300652411,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 218,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824088115445897,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 219,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814160118563665,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 220,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9823757295706957,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 221,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9819327891969983,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 222,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813587560029855,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 223,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812336462699833,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 224,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815447272613788,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 225,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809122675087913,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 226,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9987644622222249,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815988660764764,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 227,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815453334697352,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 228,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824306904646951,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 229,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9814023981023703,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 230,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.982376806711876,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 231,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9817527213752744,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 232,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9825728385813701,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 233,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822996944366464,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 234,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.981653097488218,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 235,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811556326054465,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 236,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812420155850207,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 237,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9817029247104283,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 238,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.983120963013772,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 239,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9809332148909733,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 240,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9825873840418125,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 241,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9970370370370397,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9813556760889804,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 242,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811263917785297,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 243,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9822934427073193,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 244,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9817612163053326,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 245,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9820462753031338,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 246,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9810941467516225,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 247,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9812969263486774,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 248,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9811406774124248,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 249,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9994013600000027,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9829117332814401,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 250,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9827539143426711,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 251,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9827394269834647,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 252,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9815208854017389,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 253,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9817673205136934,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 254,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.982243590957589,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 255,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9998348800000026,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9824191191986474,
+          "nonempty_target_count": 9
+        }
+      ]
+    },
+    {
+      "event_number": 256,
+      "method_metrics": [
+        {
+          "method": "Physical storage only",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts, signal service and propagation",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 1,
+          "nonempty_target_count": 9
+        },
+        {
+          "method": "Counts plus lagged local density",
+          "all_nine_contained": true,
+          "mean_normalized_width_all_nine": 0.9816472745988257,
+          "nonempty_target_count": 9
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "All methods contained all nine inventories in every event; the full-storage comparator has the same containment.",
+    "Added density narrows ranges principally on the second road at 1270 and 2170 s; most road-time ranges remain equal to full storage.",
+    "No empty sets were observed; this sample does not assess empirical behavior when abstention is triggered by an empty set.",
+    "Independent random draws use the same declared generator; this is not validation against an independent traffic model or observed incidents.",
+    "Width reflects both measurement uncertainty and necessary-constraint relaxation, not exact extrema over all realizable histories.",
+    "Current capacity loss and three future loss fractions remain within the uninformative range [0,1]; inventory containment is not a joint-history or intervention guarantee."
+  ]
+}

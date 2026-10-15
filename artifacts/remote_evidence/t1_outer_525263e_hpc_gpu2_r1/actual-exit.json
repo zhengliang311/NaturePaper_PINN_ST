@@ -1,0 +1,61 @@
+{
+  "before": {
+    "source_commit": "525263e32c4e56293a50ac7f18ddd53301e9e960",
+    "dirty": false,
+    "hostname": "erzhu419-Super-Server",
+    "kernel": "6.17.0-40-generic",
+    "machine": "x86_64",
+    "python": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+    "python_version": "3.11.15",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "cpu_affinity": [
+      23
+    ],
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "started_at": "2026-10-15T14:14:33.494551+00:00",
+  "parent_pid": 1383976,
+  "command": [
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+    "-B",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_outer_525263e_analysis_stage/source/scripts/summarize_t1_inventory_outer_evaluation.py",
+    "--manifest",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_outer_525263e_records_r1/event-manifest.json",
+    "--config",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_outer_525263e_analysis_stage/source/configs/physics/t1_inventory_outer_evaluation_design.json",
+    "--source-commit",
+    "525263e32c4e56293a50ac7f18ddd53301e9e960",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_outer_525263e_aggregate_r1"
+  ],
+  "budget_seconds": 60,
+  "actual_exit_code": 0,
+  "technical_timeout": false,
+  "child_pid": 1383989,
+  "after": {
+    "source_commit": "525263e32c4e56293a50ac7f18ddd53301e9e960",
+    "dirty": false,
+    "hostname": "erzhu419-Super-Server",
+    "kernel": "6.17.0-40-generic",
+    "machine": "x86_64",
+    "python": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+    "python_version": "3.11.15",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "cpu_affinity": [
+      23
+    ],
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "finished_at": "2026-10-15T14:14:34.622755+00:00",
+  "source_environment_unchanged": true
+}
