@@ -1,6 +1,17 @@
 param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$SourceCommit)
 $ErrorActionPreference = 'Stop'
-$scheduler = 'C:/Users/Liang/Documents/Codex/tools/scheduleurm/scheduleurm.cmd'
+# Call the same installed CLI executable directly: cmd.exe's 8191-character
+# limit cannot carry this committed reader. Keep the wrapper's process settings.
+$schedulerRoot = 'C:/Users/Liang/Documents/Codex/tools/scheduleurm'
+$scheduler = "$schedulerRoot/venv/Scripts/scheduleurm.exe"
+$env:SCHEDULEURM_STATE_DIR = "$schedulerRoot/state"
+$env:SCHEDULEURM_NODES_FILE = "$schedulerRoot/state/nodes.json"
+$env:SCHEDULEURM_PROBE_ROUTE_MAX_WORKERS = '1'
+$env:SCHEDULEURM_PROBE_ALL_MAX_WORKERS = '2'
+$env:SCHEDULEURM_RESULT_SYNC_MAX_ATTEMPTS = '0'
+$env:SCHEDULEURM_MIGRATION_MAX_PER_DISPATCH = '0'
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
 $sourcePath = 'scripts/read_t1_initial_support.py'
 & git diff --quiet $SourceCommit -- $sourcePath
 if ($LASTEXITCODE -ne 0) { throw 'Reader differs from the committed source; do not submit' }
