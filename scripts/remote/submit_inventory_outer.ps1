@@ -14,6 +14,7 @@ $stage = "/home/zhengliang01/NaturePaper_PINN_ST_runs/${stem}_stage"
 $source = "$stage/source"
 $manifest = "$stage/event-manifest.json"
 $python = '/home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python'
+$batchPath = '/home/zhengliang01/NaturePaper_PINN_ST_envs/git_2_54_0_20261015_r2/bin:/usr/local/bin:/usr/bin:/bin'
 # This guard prevents a second submission of the same pool, including a queued one.
 $queue = Get-Content "$schedulerRoot/state/queue.json" -Raw | ConvertFrom-Json
 $nodes = @('node004','node005','node006')
@@ -36,6 +37,6 @@ foreach ($node in $nodes) {
         $command = "test -s '$stage/dispatch-ready.json' && '$python' -B '$source/scripts/remote/run_t1_inventory_outer_pool.py' --manifest '$manifest' --node '$node' --source-commit '$SourceCommit'"
         $description = "Fixed independent inventory range evaluation: $cores whole-event shards on $node, paired three methods and automatic independent readout; no retries"
     }
-    & $scheduler submit --project NaturePaper_PINN_ST --description $description --cmd $command --cwd $source --signature "NaturePaper_PINN_ST/inventory-outer-20261015/$SourceCommit/$Phase/$node" --require-node $node --cpu $cores --vram 0 --ram-mb $ram --max-auto-retry 0 --protect-from-auto-eviction --skip-launch-staging --env-spec none --allow-no-ckpt --env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONNOUSERSITE=1 PYTHONHASHSEED=0
+    & $scheduler submit --project NaturePaper_PINN_ST --description $description --cmd $command --cwd $source --signature "NaturePaper_PINN_ST/inventory-outer-20261015/$SourceCommit/$Phase/$node" --require-node $node --cpu $cores --vram 0 --ram-mb $ram --max-auto-retry 0 --protect-from-auto-eviction --skip-launch-staging --env-spec none --allow-no-ckpt --env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONNOUSERSITE=1 PYTHONHASHSEED=0 "PATH=$batchPath"
     if ($LASTEXITCODE -ne 0) { throw "Submission stopped at $node; retain prior task identities, never resubmit the batch blindly" }
 }
