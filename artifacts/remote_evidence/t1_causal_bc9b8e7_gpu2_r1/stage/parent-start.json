@@ -1,0 +1,18 @@
+{
+  "parent_pid": 1490877,
+  "source_commit": "bc9b8e77890c8c5bc554cb1a5caf694db20994d6",
+  "command": [
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+    "-B",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_causal_bc9b8e7_stage/source/scripts/remote/run_t1_causal_service_window.py",
+    "--config",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_causal_bc9b8e7_stage/source/configs/physics/t1_causal_service_window_readout_design.json",
+    "--runtime-profile",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_causal_bc9b8e7_stage/source/configs/environments/t1_causal_service_window_gpu2_runtime.json",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_causal_bc9b8e7_r1",
+    "--source-commit",
+    "bc9b8e77890c8c5bc554cb1a5caf694db20994d6"
+  ],
+  "started_at_utc": "2026-10-15T16:24:43.412046+00:00"
+}

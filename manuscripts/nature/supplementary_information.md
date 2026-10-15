@@ -17,6 +17,8 @@ The corridor comparisons share three 250-m main roads, an internal passage const
 | Learned supply inference and direct regression | Eight training and four tuning events from the same synthetic supply population; original demand and service. | Shared training supervision and issue-visible observations, clocks and phase history; three prediction times and two observation schemes. Outcomes are seven marginal target scores and intervals, not action outcomes. |
 | Committed competing-service redistribution | Two crossing paths of 250+250 m. Main demand $391/2496$ veh/s; each crossing demand $115/1248$ or $437/2496$ veh/s. Baseline displayed/effective greens are 25/23 s, with yellow/all-red intervals of 3.5/1.5 s. Clearance is at 1,500 or 2,100 s; horizon 5,400 s. | Complete history through commitment at 1,470 s, future clearance hidden. Three J2 schedules over [1,518,1,578) s, without later reselection. Outcomes include full attempted-demand cost and unadmitted/unfinished demand in every direction. |
 | Supply-status message and service reselection | The same competing-movement histories, demand, schedules and computed consequences. No additional traffic trajectories. | Original 1,470-s commitment versus one revision at 1,517 s with current, one-cycle-old or missing exact status. The known model-conditional outcome table and message-compatible histories determine the action; the actual future is used only to generate the message and associate its resulting cost. |
+| Causal service window | The longer-closure history through 1,517 s, followed by any capacity fraction in [0,1] with finitely many changes; other competing-movement inputs unchanged. | Exact delayed storage margin and cumulative exit flow over [1,487,1,517] s. A receiving-constrained window preserves main-road flows under paired future continuations; the original two crossing-demand accounts supply the directional cost changes. |
+| Delayed observations and action ambiguity | The original 1,500/2,100-s competing-movement histories and three schedules, with the specified count-and-density measurement law. | At 1,517 s, counts, density footprints, delayed phases and the common initial report, without a current status message or exact past flows. Equality of the joint observation laws links the histories to their different directional action consequences analytically; no new observations or evaluation events are generated. |
 
 The initial inventory-bound comparison uses the same first tuning event and noisy observation stream as one event in the learned comparison; the subsequent 256-event inventory evaluation uses new events without fitting or empirical recalibration. The exact observation-equivalence pair is a different construction. In particular, the competing-movement schedules do not receive either the estimated inventory bounds or learned forecasts as inputs. Their information assumption is stronger about the past, while still leaving future clearance unresolved. Directional benefit in that comparison is conditional on its finite future and action classes, not on a calibrated joint set inferred from the preceding measurements.
 
@@ -650,6 +652,64 @@ The 16 combinations of information, load and actual clearance yielded the choice
 | Missing message | 1,500 and 2,100 s | Reference | 1,500 and 2,100 s | Reference |
 
 Choices were the same at both loads. Independent calculations reconstructed message visibility and compatible histories, evaluated support from the original directional levels, and checked exact association with the original cost and peak-inventory records. This was a retrospective finite-model comparison after the physical outcomes were known. The assumed exhaustive two-history class, exact messages and 1-s command lead do not establish realistic forecast coverage, message reliability, operational latency or safety. In particular, current closure would not imply continued closure over the execution window in a broader history class. The small crossing gains did not reduce main-direction loss or demonstrate spillback relief.
+
+### A service window protected by finite propagation time
+
+Let $F$ and $G$ denote cumulative entrance and exit flow of the 125-m segment between J2 and the capacity-limited passage. Its backward travel time is $b=30\,\mathrm{s}$ and its storage is $K=75/4\,\mathrm{veh}$. Suppose that the exact past at a decision time $s$ satisfies
+
+\[
+G(s-b)+K-F(s)=0,\qquad G(u)=G(s-b)\quad(s-b\le u\le s).
+\]
+
+For $s\le t<s+b$, the finite-storage relation and monotonicity of cumulative entrance flow give
+
+\[
+F(s)\le F(t)\le G(t-b)+K=F(s).
+\]
+
+Consequently, no additional vehicles can enter during this interval, regardless of subsequent passage capacity. This statement applies to every common future capacity fraction in $[0,1]$ with finitely many changes, not only the two clearance histories in the preceding comparison. If a service reduction is confined to this zero-flow interval, the original main-road solution still satisfies the altered minimum-flux node relation. All other main-road equations and exogenous inputs remain unchanged. Causal uniqueness of the deterministic link transmission solution then gives identical main-road cumulative flows for each paired continuation, including after the altered cycle.
+
+The longer-closure history satisfies these conditions at $s=1517\,\mathrm{s}$:
+
+\[
+F(s)=\frac{495277}{2496},\qquad
+G(s-b)=G(s)=\frac{448477}{2496},\qquad
+G(u)=\frac{448477}{2496}\quad(1487\le u\le1517).
+\]
+
+These past-flow quantities were read independently from the saved cumulative-flow segments using exact rational arithmetic. Baseline main-road effective service was $[1520,1543)$ s and the crossing-directed transfer retained $[1520,1535)$ s. The removed interval $[1535,1543)$ lies inside the receiving-constrained interval $[1517,1547)$. Crossing service increased from $[1550,1573)$ to $[1542,1573)$ s. Because that crossing path has no incident-capacity dependence in this model, its previously calculated paired demand costs apply unchanged to every such future. The delay-lower-bound differences were $-37950/1261$ and $-721050/9919$ vehicle-seconds for the low and high loads. Main-road and J1 crossing costs were unchanged, as were all directions' unadmitted and unfinished demand. These are the same crossing benefits reported above, now supported conditionally beyond the two specified clearance times, not additional independent observations. Exact values and directional demand accounts are provided in `figures/source_data_causal_service_window.json`.
+
+The result requires exact joint past information; equality of an inventory upper bound to road storage does not establish the stated condition. It retains the prescribed geometry, fundamental diagram, demands, independent crossing paths and removed-demand boundary treatment. It is a sufficient condition for a particular service change within that model, not evidence that the available noisy measurements identify the condition or that main-road spillback is reduced.
+
+### Delayed traffic observations and directional loss
+
+Consider the same two competing-movement histories, with clearance at 1,500 or 2,100 s, a fixed crossing-demand level and a decision at 1,517 s. Apply the count-and-density observation schedule specified above, with 15-s count intervals, one retained record per five intervals per channel, and the original channel-specific delivery delays. The initial incident report gives the common onset and location but no severity or restoration outcome. No additional current supply-status message is supplied. The latest visible measurements are:
+
+| Measurement | Observation interval or time (s) | Availability time (s) |
+|---|---:|---:|
+| J1 count | [1425,1440] | 1445 |
+| J2 count | [1440,1455] | 1460 |
+| Corridor exit count | [1455,1470] | 1475 |
+| Second-road density, 100–125 m | 1485 | 1493 |
+| Third-road upstream density, 75–100 m | 1500 | 1511 |
+
+All count intervals and second-road density measurements precede the first clearance. The last density on the upstream portion of the third road is measured at that clearance time, but its physical dependencies are earlier. Let $F$ and $G$ be entrance and exit cumulative flows of this 125-m portion, and $N(x,t)$ its cumulative-count field. The continuous triangular-diagram solution gives
+
+\[
+N(75,1500)=\min\{F(1494.6),G(1488)+7.5\},\qquad
+N(100,1500)=\min\{F(1492.8),G(1494)+3.75\}.
+\]
+
+The observed spatial mean is $[N(75,1500)-N(100,1500)]/25$. Every boundary time in these expressions is strictly less than 1,500 s, when the two histories first differ. Their earlier density measurements also share the same causal past. Executed phases available through 1,512 s, the fixed signal plan, known demand and initial incident report are identical. Thus all visible count means and density location parameters coincide between histories. Conditional record independence, identical Poisson count laws and identical truncated-normal density laws imply equality of the full visible observation distributions, denoted $P_{1500}=P_{2100}$.
+
+For any same-information policy with action probabilities $\pi_a(y)$, including independent internal randomization,
+\[
+\Pr_{1500}(A=a)=\int\pi_a(y)\,dP_{1500}(y)
+=\int\pi_a(y)\,dP_{2100}(y)=\Pr_{2100}(A=a).
+\]
+The previously evaluated action consequences then give a finite decision implication. Transfer towards the crossing movement increases main-direction loss under earlier clearance. Transfer towards the main direction increases crossing loss. Among the three schedules, only unchanged service is non-worsening for every direction in both histories; no schedule gives strict total improvement with that property. This reasoning connects the specified measurement schedule to the competing-movement consequences without requiring a fitted estimator or a new traffic realization.
+
+The conclusion is restricted to these histories, information fields and actions. It is an analytical comparison, not an additional independently sampled policy evaluation. It does not transfer inventory-interval coverage guarantees to a new observation time or require a confidence procedure to retain both histories on every realization. Unchanged service has zero paired changes by definition, not strict benefit or an operational safety guarantee. Additional timely supply information can distinguish the histories, as in the preceding message comparison.
 
 ## Supplementary Notes
 
