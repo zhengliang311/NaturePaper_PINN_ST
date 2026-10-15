@@ -1,0 +1,53 @@
+{
+  "scope": "Conditional service transfer from an exact receiving-constrained past and finite backward propagation delay",
+  "design_date": "2026-10-15",
+  "origin_config": "configs/physics/t1_competing_service_development_design.json",
+  "origin_source_commit": "2e0ef425b9d8698821d3faf7244d650336564c98",
+  "origin_run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_competing_2e0ef42_r1",
+  "origin_required_files": ["host-completion.json", "independent-analysis/independent-summary.json", "independent-analysis/scientific-source-data.json"],
+  "prefix_file": "service-results/components/M_2100_KEEP_boundaries.json",
+  "runtime_profile": "configs/environments/t1_causal_service_window_gpu2_runtime.json",
+  "decision_s": "1517",
+  "entry_boundary_index": 2,
+  "exit_boundary_index": 3,
+  "link_index": 2,
+  "loads": ["LOW", "HIGH"],
+  "actions": ["KEEP", "TO_SIDE"],
+  "side_ledger_provenance_clearance_s": "2100",
+  "information": {
+    "regime": "Exact physical past through decision; not noisy marginal inventory intervals or a single CLOSED report",
+    "required": ["Entry count at decision", "Exit count and all exit slopes from decision minus backward delay through decision", "Known geometry, fundamental diagram, demand and phase histories"],
+    "future_class": "All finite piecewise-constant internal supply fractions in [0,1] after decision, with the same exact past and other fixed inputs",
+    "same_future_in_each_action_pair": true,
+    "main_future_rows_used": false,
+    "source_file_future_label_is_provenance_only": true
+  },
+  "readout": {
+    "premises": ["zero delayed receiving margin at decision", "zero exit slopes throughout the preceding backward delay", "entire removed main service lies within the guaranteed zero receiving window"],
+    "derivation": "Delayed storage constraint and deterministic causal uniqueness; no future sampling",
+    "side_effects": "Reuse original independently verified SIDE_J2 eleven-field ledgers; side paths contain no incident supply parameter",
+    "independent": "Separate prefix interval arithmetic and service-window construction, direct side-ledger differences; no constructor or solver imports",
+    "false_premise": "UNSUPPORTED and end; no alternative time or action search",
+    "no_old_whole_physics_revalidation": true
+  },
+  "budget": {
+    "new_continuous_solutions": 0,
+    "new_ctm_solutions": 0,
+    "new_training_or_posterior_runs": 0,
+    "maximum_constructor_seconds_total": 20,
+    "maximum_independent_seconds_total": 20,
+    "maximum_prefix_pieces": 256,
+    "maximum_peak_rss_mib": 512,
+    "threads": 1,
+    "cpu_affinity": [23],
+    "maximum_local_small_records_bytes": 65536,
+    "automatic_retry_or_extension": false
+  },
+  "scientific_limits": [
+    "Conditional theorem instantiated on a previously used synthetic past, not new independent policy evaluation",
+    "Exact past is stronger than the prior noisy count and local-density information",
+    "Independent side paths, fixed one-cycle action, unchanged demand and discarded unaccepted attempts",
+    "Finite-horizon demand loss lower bound is not complete-journey welfare",
+    "No real-world safety, mainline spillback relief, calibration or completed first-paper claim"
+  ]
+}

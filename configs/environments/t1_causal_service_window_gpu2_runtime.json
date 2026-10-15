@@ -1,0 +1,21 @@
+{
+  "scope": "Causal service-window readout on existing evidence; zero traffic solving",
+  "design_path": "configs/physics/t1_causal_service_window_readout_design.json",
+  "expected_runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.17.0-40-generic",
+    "hostname": "erzhu419-Super-Server",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.0.2",
+    "numpy_file": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [23],
+    "thread_environment": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "PYTHONNOUSERSITE": "1", "PYTHONHASHSEED": "0"}
+  },
+  "allocation": "SCHEDULEURM_SINGLE_HOST_CPU23_ONE_THREAD",
+  "gpu": "NOT_USED",
+  "checkpoint": "NO_TRAINING",
+  "environment_reuse_is_independent_scientific_replication": false
+}
