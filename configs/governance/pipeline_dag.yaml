@@ -8,7 +8,9 @@ routes:
     scope: "Localized supply loss: propagation, issue-time observability, and legal service redistribution without harm transfer."
     execution_status: "NOT_RUN_READY"
     readiness_note: "Stage records are not launch approval; each new experiment needs fixed inputs, comparisons, readout, source, budget, stopping rules, and current SOP9 admission."
-    current_gaps: ["propagation-memory increment isolated in four post-hoc histories only; no independent online validation", "uncertainty calibration and adequate R comparison incomplete", "finite synthetic competing-service comparison completed; no beneficial tested transfer shared by both clearance futures; joint observation-driven intervention and real movement data/field safety remain unestablished"]
+    current_gaps: ["propagation-memory increment isolated in four post-hoc histories only; no independent online validation", "independent inventory outer-set evaluation not run; adequate R and probability calibration retained incomplete outside the narrowed advantage claim", "finite synthetic competing-service comparison completed; joint observation-driven intervention and real movement data/field safety remain unestablished"]
+    scope_decision_20261015: "USER_APPROVED_IDENTIFIABLE_RANGES_ABSTENTION_AND_CONSERVATIVE_DECISIONS_WITHOUT_PROBABILISTIC_METHOD_ADVANTAGE"
+    next_preparation_config: "configs/physics/t1_inventory_outer_evaluation_design.json"
     completed_bounded_evidence: ["docs/audits/t1_propagation_memory_result_2026-10-13.md", "docs/audits/t1_cumulative_count_envelope_result_2026-10-13.md", "docs/audits/t1_lagged_density_bounds_result_2026-10-13.md", "docs/audits/t1_competing_service_result_2026-10-13.md"]
     bounded_negative_results_are_answers: true
     method_winner_required: false

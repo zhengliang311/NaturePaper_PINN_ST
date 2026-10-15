@@ -1,0 +1,33 @@
+{
+  "design_path": "configs/physics/t1_inventory_outer_evaluation_design.json",
+  "environment_group": "HPC_CPU_20261015_R2",
+  "basis": {
+    "scheduler_task": "t0238",
+    "inspection_exit_code": 0,
+    "dependencies_match": true,
+    "scientific_admission": false,
+    "scipy_version": "1.13.1",
+    "physical_cpu_ids": "0..95"
+  },
+  "expected_runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "3.10.0-1062.12.1.el7.x86_64",
+    "hostname": "node004",
+    "python_executable": "/home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.0.2",
+    "numpy_file": "/home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [
+      0
+    ],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  }
+}
