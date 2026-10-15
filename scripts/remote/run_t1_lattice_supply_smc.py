@@ -10,8 +10,8 @@ import platform
 import sys
 import uuid
 
-from run_t1_signal_reference_attempt import REPO, _process_evidence, _utc_now, runtime, source, write
 from run_t1_two_signal_supply_loss_reference import child_matches, inputs_unchanged
+from run_t1_signal_reference_attempt import REPO, _process_evidence, _utc_now, runtime, source, write
 
 
 def panel_identity(index):
