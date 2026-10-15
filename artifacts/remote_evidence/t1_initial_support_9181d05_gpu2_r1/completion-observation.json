@@ -1,0 +1,47 @@
+{
+  "evidence_kind": "SCHEDULER_TERMINAL_STATUS_AND_READER_STDOUT",
+  "task_id": "t0165",
+  "scheduler_status": "done",
+  "scheduler_exit_code": 0,
+  "node": "gpu2",
+  "source_commit": "9181d05075adf8c5a51fdeeedfe41fbd87194d53",
+  "run_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_initial_support_9181d05_r1",
+  "reader_started_at_utc": "2026-10-15T10:57:18.214970+00:00",
+  "reader_finished_at_utc": "2026-10-15T10:57:18.307373+00:00",
+  "reader_exit_code": 0,
+  "runtime_before": {
+    "hostname": "erzhu419-Super-Server",
+    "system": "Linux",
+    "kernel": "6.17.0-40-generic",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python_version": "3.11.15",
+    "cpu_affinity": [
+      23
+    ],
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "runtime_after": {
+    "hostname": "erzhu419-Super-Server",
+    "system": "Linux",
+    "kernel": "6.17.0-40-generic",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python_version": "3.11.15",
+    "cpu_affinity": [
+      23
+    ],
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "scheduler_started_at_epoch": 1792061838.144752,
+  "scheduler_finished_at_epoch": 1792061954.8001044,
+  "scheduler_completion_time_is_status_collection_not_reader_wall_cost": true,
+  "small_record_source": "Exact reader JSON line retrieved with scheduler task_log; no full input download",
+  "support_summary_bytes": 22456
+}
