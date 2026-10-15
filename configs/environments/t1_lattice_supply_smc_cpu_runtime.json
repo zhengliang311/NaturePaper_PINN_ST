@@ -1,0 +1,23 @@
+{
+  "scope": "T1_CONDITIONED_LATTICE_COORDINATE_SMC_NUMERICAL_DEVELOPMENT_ONLY",
+  "status": "PROSPECTIVE_RUNTIME_CONTRACT",
+  "design_path": "configs/physics/t1_lattice_supply_smc_development_design.json",
+  "expected_runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.17.0-40-generic",
+    "hostname": "erzhu419-Super-Server",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.4.4",
+    "numpy_file": "/home/erzhu419/miniconda3/envs/csbapr/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1", "PYTHONHASHSEED": "0"
+    }
+  },
+  "affinity": "ONE_CPU_FROM_PRE_DISPATCH_TOPOLOGY_PER_PANEL_RECORDED_IN_ALLOCATION",
+  "gpu": "NOT_USED",
+  "environment_reuse_is_independent_scientific_replication": false
+}
