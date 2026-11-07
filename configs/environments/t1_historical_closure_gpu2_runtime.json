@@ -1,0 +1,43 @@
+{
+  "design_path": "configs/physics/t1_historical_closure_independent_evaluation_design.json",
+  "environment_purpose": "CURRENT_SINGLE_THREAD_CPU_HISTORY_RULE_EVALUATION",
+  "probe_task_id": "t30654",
+  "expected_runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.17.0-40-generic",
+    "hostname": "erzhu419-Super-Server",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.0.2",
+    "numpy_file": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [
+      0
+    ],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "physical_cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "scipy_version": "1.13.1",
+  "blas_version": "0.3.27",
+  "scientific_admission": "REQUIRES_CURRENT_SOURCE_ENTRY_READINESS_AND_EACH_ALLOCATION"
+}
