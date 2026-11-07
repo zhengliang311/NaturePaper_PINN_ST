@@ -34,6 +34,12 @@ def check(node, commit):
                                 capture_output=True, text=True, timeout=15)
         helps[entry] = {"exit_code": result.returncode, "stderr": result.stderr[-2000:]}
     checks["entry_imports"] = all(item["exit_code"] == 0 for item in helps.values())
+    dependency_result = subprocess.run(
+        [sys.executable, "-B", str(ROOT / "scripts/remote/run_t1_historical_closure_evaluation.py"),
+         "--check-runtime-imports"], cwd=ROOT, capture_output=True, text=True, timeout=15)
+    dependency_record = {"exit_code": dependency_result.returncode,
+                         "stdout": dependency_result.stdout[-2000:], "stderr": dependency_result.stderr[-2000:]}
+    checks["parent_runtime_imports"] = dependency_result.returncode == 0
     if node == "gpu2":
         base = Path("/home/erzhu419/NaturePaper_PINN_ST_runs")
         old = base / "t1_competing_2e0ef42_r1"
@@ -45,7 +51,8 @@ def check(node, commit):
     return {"node": node, "source_commit": actual_source["commit"], "dirty": actual_source["dirty"],
             "source_root": str(ROOT), "python_executable": sys.executable, "runtime_profile": profile_path,
             "runtime": observed, "physical_cpu_ids": profile["physical_cpu_ids"], "checks": checks,
-            "entry_help": helps, "admitted": all(checks.values()), "scientific_result": False,
+            "entry_help": helps, "parent_runtime_imports": dependency_record,
+            "admitted": all(checks.values()), "scientific_result": False,
             "new_traffic_solutions": 0}
 
 

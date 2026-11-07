@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -46,10 +47,33 @@ def constructor_artifacts(root, mode):
     return paths
 
 
+def run_dependencies():
+    """Load the remote matchers explicitly: the evidence helper prepends scripts/."""
+    import run_t1_signal_reference_attempt as evidence
+
+    path = Path(__file__).with_name("run_t1_two_signal_supply_loss_reference.py")
+    spec = importlib.util.spec_from_file_location("historical_closure_remote_matchers", path)
+    matchers = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(matchers)
+    for module, names in ((evidence, ("_process_evidence", "_utc_now", "runtime", "source", "write")),
+                          (matchers, ("child_matches", "inputs_unchanged"))):
+        if not all(callable(getattr(module, name, None)) for name in names):
+            raise ImportError("the actual parent runtime dependency is incomplete")
+    return evidence, matchers
+
+
+def check_runtime_imports():
+    evidence, matchers = run_dependencies()
+    return {"evidence_module": str(Path(evidence.__file__).resolve()),
+            "matchers_module": str(Path(matchers.__file__).resolve()),
+            "required_callables_available": True, "new_traffic_solutions": 0}
+
+
 def run(args):
-    # Linux-specific provenance imports are not needed for local --help or finite tests.
-    from run_t1_signal_reference_attempt import _process_evidence, _utc_now, runtime, source, write
-    from run_t1_two_signal_supply_loss_reference import child_matches, inputs_unchanged
+    evidence, matchers = run_dependencies()
+    _process_evidence, _utc_now = evidence._process_evidence, evidence._utc_now
+    runtime, source, write = evidence.runtime, evidence.source, evidence.write
+    child_matches, inputs_unchanged = matchers.child_matches, matchers.inputs_unchanged
 
     ident = identity(args.mode, args.event_index)
     config, profile_path, output = args.config.resolve(), args.runtime_profile.resolve(), args.output_dir.resolve()
@@ -186,7 +210,12 @@ def supervise(args, argv):
 
 
 def main():
+    if sys.argv[1:] == ["--check-runtime-imports"]:
+        print(json.dumps(check_runtime_imports()))
+        return 0
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-runtime-imports", action="store_true",
+                        help="Use alone to import the actual parent dependencies without traffic or file writes")
     for name in ("config", "runtime-profile", "output-dir"):
         parser.add_argument("--" + name, required=True, type=Path)
     for name in ("source-commit", "run-id", "allocation-id"):

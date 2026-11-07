@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
 import json
+import subprocess
 import sys
 from unittest.mock import patch
 
@@ -76,8 +77,7 @@ def fake_attempt(tmp_path, *, fail_first=False, source_dirty=False):
         runtime=lambda keys: expected, source=lambda: {"commit": "fixed", "dirty": source_dirty}, write=write)
     matchers = SimpleNamespace(child_matches=lambda *a: True, inputs_unchanged=lambda r: True)
     with patch.object(parent, "REPO", repo), patch.object(parent.platform, "system", return_value="Linux"), \
-         patch.dict(sys.modules, {"run_t1_signal_reference_attempt": helpers,
-                                  "run_t1_two_signal_supply_loss_reference": matchers}), \
+         patch.object(parent, "run_dependencies", return_value=(helpers, matchers)), \
          patch.dict(parent.os.environ, {}, clear=False):
         code = parent.run(args)
     completion = json.loads((args.output_dir / "host-completion.json").read_text())
@@ -117,3 +117,52 @@ def test_supervisor_refuses_existing_run_without_launch(tmp_path):
     popen.assert_not_called()
     record = json.loads((args.parent_receipt_dir / "parent-exit.json").read_text())
     assert record["status"] == "REFUSED_EXISTING_OUTPUT" and record["actual_parent_exit_code"] is None
+
+
+def real_dependency_subprocess(body):
+    # Windows lacks resource. Only this unused OS module is represented; both
+    # project modules and their imports execute from their real source files.
+    bootstrap = """
+import importlib, json, runpy, sys, types
+from pathlib import Path
+parent_path = Path(sys.argv[1])
+if sys.platform == 'win32':
+    sys.modules['resource'] = types.ModuleType('resource')
+sys.path.insert(0, str(parent_path.parent))
+import run_t1_historical_closure_evaluation as parent
+import run_t1_signal_reference_attempt
+wrong = importlib.import_module('run_t1_two_signal_supply_loss_reference')
+assert Path(wrong.__file__).resolve() == parent_path.parents[1] / 'run_t1_two_signal_supply_loss_reference.py'
+assert not hasattr(wrong, 'child_matches')
+"""
+    result = subprocess.run([sys.executable, "-B", "-c", bootstrap + body, str(PATH)],
+                            cwd=PATH.parents[2], capture_output=True, text=True, timeout=15)
+    assert result.returncode == 0, result.stdout + result.stderr
+    return result.stdout
+
+
+def test_runtime_dependencies_resolve_real_remote_module_despite_cached_constructor():
+    output = real_dependency_subprocess("""
+sys.argv = [str(parent_path), '--check-runtime-imports']
+runpy.run_path(str(parent_path), run_name='__main__')
+""")
+    record = json.loads(output)
+    assert Path(record["matchers_module"]) == PATH.with_name("run_t1_two_signal_supply_loss_reference.py")
+    assert Path(record["evidence_module"]) == PATH.with_name("run_t1_signal_reference_attempt.py")
+    assert record["required_callables_available"] is True and record["new_traffic_solutions"] == 0
+
+
+def test_runtime_dependencies_reach_real_run_input_check_without_traffic():
+    output = real_dependency_subprocess("""
+from types import SimpleNamespace
+args = SimpleNamespace(mode='event', event_index=0, config=parent_path,
+    runtime_profile=parent_path, output_dir=parent_path, cpu=0, run_id='fixture', allocation_id='fixture')
+try:
+    parent.run(args)
+except ValueError as exc:
+    assert str(exc) == 'fixed source configuration, current host profile and isolated server output required'
+    print('ACTUAL_RUN_DEPENDENCIES_RESOLVED_BEFORE_ZERO_TRAFFIC_INPUT_REFUSAL')
+else:
+    raise AssertionError('invalid artificial inputs should be refused before source or output access')
+""")
+    assert "ACTUAL_RUN_DEPENDENCIES_RESOLVED" in output
