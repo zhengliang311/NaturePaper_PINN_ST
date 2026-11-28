@@ -1,0 +1,122 @@
+{
+  "prepared_date": "2026-11-12",
+  "purpose": "Determine whether the indexed collision-aftermath observations support an independent directed cross-intersection spillback endpoint",
+  "status": "LOCAL_SERVER_ENTRY_TESTED_REAL_READ_NOT_RUN",
+  "author_reply": "author_reply.txt",
+  "member_index_basis": "Author email body supplied by the user; ZIP directories and CSV contents have not been read",
+  "record_url": "https://zenodo.org/records/17924857",
+  "release": "v2",
+  "recording_date": "2022-10-05",
+  "local_time_zone": "Asia/Seoul (UTC+09:00)",
+  "role": "One collision-aftermath development case, allocated to the fourth existing E0 slice; no additional Bangkok slice",
+  "development_case_count": 1,
+  "archives": [
+    {
+      "name": "2022-10-05_A.zip",
+      "url": "https://zenodo.org/records/17924857/files/2022-10-05_A.zip?download=1",
+      "displayed_size_MB": 157.6,
+      "members": ["2022-10-05_A_AM3.csv", "2022-10-05_A_AM4.csv"],
+      "author_description": "Collision aftermath"
+    },
+    {
+      "name": "2022-10-05_B.zip",
+      "url": "https://zenodo.org/records/17924857/files/2022-10-05_B.zip?download=1",
+      "displayed_size_MB": 193.9,
+      "members": ["2022-10-05_B_AM3.csv", "2022-10-05_B_AM4.csv"],
+      "author_description": "Adjacent intersection, same sessions"
+    },
+    {
+      "name": "2022-10-05_E.zip",
+      "url": "https://zenodo.org/records/17924857/files/2022-10-05_E.zip?download=1",
+      "displayed_size_MB": 110.9,
+      "members": ["2022-10-05_E_AM3.csv", "2022-10-05_E_AM4.csv"],
+      "author_description": "Adjacent intersection, same sessions"
+    }
+  ],
+  "public_metadata": {
+    "archives_listed": true,
+    "displayed_total_MB_approximate": 462.4,
+    "exact_archive_bytes": null,
+    "member_names_checked_inside_archives": false,
+    "collision_onset_time": null,
+    "clearance_time": null,
+    "affected_direction_and_lanes": null,
+    "directed_upstream_relationship": null
+  },
+  "spatial_preparation": {
+    "preferred_coordinates": "Local_X and Local_Y in EPSG:5186; Latitude and Longitude in EPSG:4326",
+    "ortho_coordinates": "Ortho_X and Ortho_Y are local to each intersection's 8000-by-8000 image and cannot be concatenated across intersections",
+    "optional_lane_geometry_members": ["segmentations/A.csv", "segmentations/B.csv", "segmentations/E.csv"],
+    "georeferencing_members_for_lane_polygons": ["orthophotos/ortho_parameters.txt", "orthophotos/A_center.txt", "orthophotos/B_center.txt", "orthophotos/E_center.txt"],
+    "published_transform": "Compute cut-out origin as center minus 7500 using the original 15000-pixel cut-out; multiply base geographic pixel increments by 15000/8000 before applying published polygon coordinates",
+    "unverified": "Road directions, affected approach, turn connections and actual AM3/AM4 field of view; static imagery does not establish temporal coverage"
+  },
+  "temporal_preparation": {
+    "record_presence": "File/Drone_ID record-time envelope and observed timestamp gaps only; no rows is not zero traffic",
+    "validated_coverage": "Populate only with an explicit basis for effective visibility of the relevant road during the stated interval; otherwise unknown",
+    "candidate_time_overlap": "Intersection of record-time envelopes, not proof of common valid observation",
+    "usable_common_window": "Requires both validated temporal coverage and directed spatial coverage",
+    "visibility_flag": "Per-vehicle Visibility is not a complete-road or complete-period coverage flag",
+    "hover_identity": "Do not invent hover identifiers from Vehicle_ID changes, Drone_ID or an arbitrary gap threshold",
+    "session_roles": "AM3 and AM4 are both aftermath observations, not a pre/post intervention pair; adjacent intersections are not automatically unaffected controls"
+  },
+  "endpoint_rules": [
+    "Inspect queue geometry and directed upstream junction obstruction; low speed, stopped vehicles or ordinary red-phase queues alone do not establish supply-induced spillback",
+    "Keep visible queue state and its attribution to the collision separate",
+    "Direct observation at a mapped threshold can establish occupancy at that place and time. Attribute directed spillback only with evidence connecting the affected approach to upstream obstruction. A claim that otherwise permitted discharge was suppressed also needs independently supported release opportunity",
+    "At first valid observation, an already-present endpoint is left-censored; first detection is not the full-event first arrival",
+    "A bracketed change across observations is not necessarily the first occurrence if an unobserved occurrence and dissipation could intervene",
+    "No interpolated queues or model-generated trajectories as independent truth; clearance-related endpoints require independent clearance evidence",
+    "Retain observed absence and unknown coverage as distinct outcomes; absence is evaluable only over the supported window",
+    "Do not identify vehicles across files or hovers by ID; do not treat distinct/max IDs or fragments as vehicle count, complete demand, flow or travel time",
+    "Use spatial queue observations first; only unambiguous short-range matching when essential, retain unmatched fragments, no global re-identification project"
+  ],
+  "planned_first_read_limits": {
+    "traffic_archives_max": 3,
+    "traffic_members_max": 6,
+    "traffic_download_total_max_bytes": 576716800,
+    "traffic_download_total_max_seconds": 900,
+    "member_inspection_total_max_seconds": 900,
+    "memory_max_MiB": 1024,
+    "threads": 1,
+    "automatic_retries": 0,
+    "local_return_max_bytes": 262144,
+    "limits_basis": "One bounded stream inspection of the three published day archives (approximately 462.4 MB compressed); operational ceilings, not measured runtime or scientific tolerances",
+    "optional_geometry": "Only listed small metadata members if separately available within 1 MiB; do not fetch the full 1.8 GB orthophoto archive under this scope",
+    "not_authorized_by_this_scope": ["other sessions or dates", "all 80 archives", "video archive", "master-frame archive", "full orthophoto archive", "new traffic simulation", "training", "automatic retry or budget extension"]
+  },
+  "execution": {
+    "scheduler": "Scheduleurm",
+    "preferred_host": "GPU2 for CPU-only stream inspection; no GPU required",
+    "allocation": "One available CPU and one thread; actual runtime and allocation must be recorded before execution, not inferred from an old profile",
+    "parallel_preparation": "Static geometry and temporal interpretation can proceed separately; combine only within this same case",
+    "access_status": "Existing managed remote-access refusal unresolved; no SSH retry, alternate transport, scheduler submission or remote command in this preparation",
+    "access_review_receipt": "access_blocker_review.json",
+    "implementation_status": "Six-member reader and bounded Linux entry implemented locally. Existing reader passed 25 artificial tests and the new entry passed 11. The actual node, deployment source and submission remain pending",
+    "local_preparation_authorized_before_remote_access": true,
+    "reader": "scripts/remote/inspect_songdo_abe_members.py",
+    "preparation_receipt": "preparation_receipt.json",
+    "server_entry": "scripts/remote/run_songdo_abe_pilot.py",
+    "server_entry_preparation_receipt": "server_entry_preparation_20261125.json",
+    "remote_run_dir": null,
+    "scheduler_task_id": null,
+    "source_commit": null,
+    "actual_exit": null,
+    "new_traffic_data_downloaded": false
+  },
+  "required_outputs": [
+    "Six-member inventory with original file/road/session identity and explicit missing fields",
+    "Directed road/observation map with unresolved directions retained",
+    "Record-presence and independently justified effective-coverage timeline",
+    "Supported endpoints, unknowns and one case-specific use decision"
+  ],
+  "merge_rule": "Keep file, intersection, session and Drone_ID identities; assess clock and coordinate consistency before combining; six members remain one development case; original data stay on server and failures remain in the inventory",
+  "stop_rule": "After one bounded read, decide supported Q1 development endpoints, local-response-only use or insufficient evidence; no automatic expansion, interpolation rescue or simulation launch",
+  "E0_complete": false,
+  "E1_E5_run": false,
+  "sources": [
+    "author_reply.txt",
+    "https://zenodo.org/records/17924857",
+    "https://arxiv.org/html/2411.02136v3"
+  ]
+}
