@@ -1,0 +1,746 @@
+{
+  "stage": "v3_S4_dual_city_sumo_counterfactuals_full_r1",
+  "governance": {
+    "sumo_teleport_disabled": true,
+    "identical_fixed_routes_across_policies": true,
+    "complete_attempted_demand_accounting": true,
+    "total_safety_violations_across_all_runs": 0,
+    "total_sumo_runs_executed": 104,
+    "max_auto_retry": 0
+  },
+  "started_utc": "2026-12-01T09:23:52Z",
+  "host": "erzhu419-Super-Server",
+  "corridors": {
+    "SLC_UDOT_Corridor": {
+      "city": "Salt Lake City (UDOT 0.1s ATSPM calibrated)",
+      "block_len_m": 350.0,
+      "cycle_s": 108,
+      "clearing_wave_hold_s": 77.8,
+      "policy_comparison": {
+        "baseline": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 470093.72,
+            "std": 47097.24
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 128.26,
+            "std": 12.46
+          },
+          "p95_delay_s": {
+            "mean": 472.09,
+            "std": 35.39
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 321725.24,
+            "std": 38156.66
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 35911.64,
+            "std": 8302.82
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 57786.62,
+            "std": 8719.85
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 49643.68,
+            "std": 3325.23
+          },
+          "j2_box_blocked_s": {
+            "mean": 42.4,
+            "std": 16.81
+          },
+          "j1_box_blocked_s": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_unentered_end": {
+            "mean": 18.2,
+            "std": 13.5
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": -0.0,
+          "cross_j2_pct_vs_baseline": 0.0
+        },
+        "regime_a_local": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 472417.62,
+            "std": 35808.24
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 128.92,
+            "std": 9.52
+          },
+          "p95_delay_s": {
+            "mean": 477.94,
+            "std": 34.25
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 325833.94,
+            "std": 37677.05
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 36058.66,
+            "std": 5887.79
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 58068.8,
+            "std": 6034.88
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 48433.5,
+            "std": 4907.91
+          },
+          "j2_box_blocked_s": {
+            "mean": 54.4,
+            "std": 9.97
+          },
+          "j1_box_blocked_s": {
+            "mean": 0.2,
+            "std": 0.4
+          },
+          "n_unentered_end": {
+            "mean": 18.0,
+            "std": 13.37
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": 0.49,
+          "cross_j2_pct_vs_baseline": 0.41
+        },
+        "regime_b_no_hold_tau30": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 472595.34,
+            "std": 34499.21
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 128.96,
+            "std": 9.14
+          },
+          "p95_delay_s": {
+            "mean": 457.8,
+            "std": 30.33
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 309147.44,
+            "std": 36860.16
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 24859.68,
+            "std": 3604.98
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 45179.0,
+            "std": 4243.83
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 48732.88,
+            "std": 4494.95
+          },
+          "j2_box_blocked_s": {
+            "mean": 1.4,
+            "std": 0.49
+          },
+          "j1_box_blocked_s": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_unentered_end": {
+            "mean": 18.2,
+            "std": 13.5
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": 0.53,
+          "cross_j2_pct_vs_baseline": -30.78
+        },
+        "regime_b_wave_hold_tau30": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 465122.4,
+            "std": 34649.97
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 126.93,
+            "std": 9.25
+          },
+          "p95_delay_s": {
+            "mean": 468.91,
+            "std": 35.73
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 320697.62,
+            "std": 36892.2
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 18530.52,
+            "std": 500.8
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 38707.02,
+            "std": 1349.2
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 48732.88,
+            "std": 4494.95
+          },
+          "j2_box_blocked_s": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "j1_box_blocked_s": {
+            "mean": 0.2,
+            "std": 0.4
+          },
+          "n_unentered_end": {
+            "mean": 18.2,
+            "std": 13.5
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": -1.06,
+          "cross_j2_pct_vs_baseline": -48.4
+        },
+        "oracle_wave_gating": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 474566.46,
+            "std": 36463.41
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 129.51,
+            "std": 9.81
+          },
+          "p95_delay_s": {
+            "mean": 473.49,
+            "std": 39.02
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 324775.92,
+            "std": 37157.26
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 18516.72,
+            "std": 492.3
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 38590.86,
+            "std": 1216.51
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 50719.0,
+            "std": 2572.61
+          },
+          "j2_box_blocked_s": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "j1_box_blocked_s": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_unentered_end": {
+            "mean": 18.2,
+            "std": 13.36
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": 0.95,
+          "cross_j2_pct_vs_baseline": -48.44
+        }
+      },
+      "unobserved_early_clearance_regime_a_test": {
+        "baseline_delay_veh_s": 393629.5,
+        "regime_a_delay_veh_s": 418338.0,
+        "pct_change_vs_baseline": 6.28
+      },
+      "h2_to_h3_tau_blind_collapse_curve": {
+        "tau_0s": {
+          "tau_blind_s": 0,
+          "total_delay_veh_s": 464346.8,
+          "pct_change_vs_baseline": -1.22,
+          "cross_j2_pct_change_vs_baseline": -47.95,
+          "j2_box_blocked_s": 0.0
+        },
+        "tau_30s": {
+          "tau_blind_s": 30,
+          "total_delay_veh_s": 454983.1,
+          "pct_change_vs_baseline": -3.21,
+          "cross_j2_pct_change_vs_baseline": -47.88,
+          "j2_box_blocked_s": 0.0
+        },
+        "tau_60s": {
+          "tau_blind_s": 60,
+          "total_delay_veh_s": 481474.4,
+          "pct_change_vs_baseline": 2.42,
+          "cross_j2_pct_change_vs_baseline": -46.04,
+          "j2_box_blocked_s": 0.0
+        },
+        "tau_90s": {
+          "tau_blind_s": 90,
+          "total_delay_veh_s": 453473.5,
+          "pct_change_vs_baseline": -3.54,
+          "cross_j2_pct_change_vs_baseline": -47.3,
+          "j2_box_blocked_s": 0.0
+        },
+        "tau_120s": {
+          "tau_blind_s": 120,
+          "total_delay_veh_s": 465995.1,
+          "pct_change_vs_baseline": -0.87,
+          "cross_j2_pct_change_vs_baseline": -44.81,
+          "j2_box_blocked_s": 3.0
+        },
+        "tau_180s": {
+          "tau_blind_s": 180,
+          "total_delay_veh_s": 469941.2,
+          "pct_change_vs_baseline": -0.03,
+          "cross_j2_pct_change_vs_baseline": -38.72,
+          "j2_box_blocked_s": 7.3
+        },
+        "tau_240s": {
+          "tau_blind_s": 240,
+          "total_delay_veh_s": 474099.9,
+          "pct_change_vs_baseline": 0.85,
+          "cross_j2_pct_change_vs_baseline": -22.02,
+          "j2_box_blocked_s": 33.0
+        },
+        "tau_300s": {
+          "tau_blind_s": 300,
+          "total_delay_veh_s": 493601.4,
+          "pct_change_vs_baseline": 5.0,
+          "cross_j2_pct_change_vs_baseline": -13.69,
+          "j2_box_blocked_s": 75.0
+        },
+        "tau_420s": {
+          "tau_blind_s": 420,
+          "total_delay_veh_s": 523521.6,
+          "pct_change_vs_baseline": 11.37,
+          "cross_j2_pct_change_vs_baseline": -18.82,
+          "j2_box_blocked_s": 60.7
+        }
+      },
+      "pareto_fairness_frontier": [
+        {
+          "gating_main_green_s": 15,
+          "total_delay_veh_s": 454983.1,
+          "main_eb_delay_veh_s": 311619.8,
+          "cross_j1j2_delay_veh_s": 38232.6,
+          "p95_delay_s": 463.76,
+          "j2_box_blocked_s": 0.0
+        },
+        {
+          "gating_main_green_s": 21,
+          "total_delay_veh_s": 452995.3,
+          "main_eb_delay_veh_s": 314797.3,
+          "cross_j1j2_delay_veh_s": 40216.3,
+          "p95_delay_s": 469.17,
+          "j2_box_blocked_s": 0.0
+        },
+        {
+          "gating_main_green_s": 27,
+          "total_delay_veh_s": 460771.5,
+          "main_eb_delay_veh_s": 314337.0,
+          "cross_j1j2_delay_veh_s": 47389.0,
+          "p95_delay_s": 472.15,
+          "j2_box_blocked_s": 20.0
+        },
+        {
+          "gating_main_green_s": 35,
+          "total_delay_veh_s": 452194.4,
+          "main_eb_delay_veh_s": 311901.2,
+          "cross_j1j2_delay_veh_s": 48664.2,
+          "p95_delay_s": 467.54,
+          "j2_box_blocked_s": 27.7
+        },
+        {
+          "gating_main_green_s": 56,
+          "total_delay_veh_s": 453665.5,
+          "main_eb_delay_veh_s": 312317.4,
+          "cross_j1j2_delay_veh_s": 54403.7,
+          "p95_delay_s": 467.38,
+          "j2_box_blocked_s": 37.7
+        }
+      ]
+    },
+    "PARIS_Dense_Boulevard": {
+      "city": "Paris (Open Data directed boulevard calibrated)",
+      "block_len_m": 180.0,
+      "cycle_s": 80,
+      "clearing_wave_hold_s": 45.0,
+      "policy_comparison": {
+        "baseline": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 470851.52,
+            "std": 48970.54
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 149.15,
+            "std": 15.45
+          },
+          "p95_delay_s": {
+            "mean": 474.14,
+            "std": 32.52
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 252968.68,
+            "std": 35702.84
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 47624.88,
+            "std": 9561.75
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 80660.3,
+            "std": 16796.77
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 49239.66,
+            "std": 3789.4
+          },
+          "j2_box_blocked_s": {
+            "mean": 108.6,
+            "std": 26.73
+          },
+          "j1_box_blocked_s": {
+            "mean": 43.4,
+            "std": 27.12
+          },
+          "n_unentered_end": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": 0.0,
+          "cross_j2_pct_vs_baseline": -0.0
+        },
+        "regime_a_local": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 1257934.98,
+            "std": 959648.49
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 403.26,
+            "std": 312.17
+          },
+          "p95_delay_s": {
+            "mean": 940.63,
+            "std": 571.59
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 423319.6,
+            "std": 197288.42
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 201465.0,
+            "std": 193553.33
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 343090.62,
+            "std": 337422.33
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 178340.18,
+            "std": 151470.07
+          },
+          "j2_box_blocked_s": {
+            "mean": 97.4,
+            "std": 17.41
+          },
+          "j1_box_blocked_s": {
+            "mean": 239.2,
+            "std": 262.73
+          },
+          "n_unentered_end": {
+            "mean": 486.2,
+            "std": 595.97
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": 167.16,
+          "cross_j2_pct_vs_baseline": 323.02
+        },
+        "regime_b_no_hold_tau30": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 817120.42,
+            "std": 731659.86
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 256.8,
+            "std": 226.57
+          },
+          "p95_delay_s": {
+            "mean": 697.5,
+            "std": 436.07
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 338142.92,
+            "std": 147857.61
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 91026.16,
+            "std": 139187.01
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 153443.52,
+            "std": 224972.66
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 105371.94,
+            "std": 111925.29
+          },
+          "j2_box_blocked_s": {
+            "mean": 34.8,
+            "std": 8.38
+          },
+          "j1_box_blocked_s": {
+            "mean": 100.8,
+            "std": 189.6
+          },
+          "n_unentered_end": {
+            "mean": 227.4,
+            "std": 454.8
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": 73.54,
+          "cross_j2_pct_vs_baseline": 91.13
+        },
+        "regime_b_wave_hold_tau30": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 814955.7,
+            "std": 726431.27
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 256.08,
+            "std": 224.95
+          },
+          "p95_delay_s": {
+            "mean": 697.49,
+            "std": 434.14
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 337536.5,
+            "std": 149498.41
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 91255.36,
+            "std": 139072.45
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 159836.6,
+            "std": 233600.39
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 105372.54,
+            "std": 111924.96
+          },
+          "j2_box_blocked_s": {
+            "mean": 34.8,
+            "std": 8.38
+          },
+          "j1_box_blocked_s": {
+            "mean": 116.8,
+            "std": 184.21
+          },
+          "n_unentered_end": {
+            "mean": 225.2,
+            "std": 450.4
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": 73.08,
+          "cross_j2_pct_vs_baseline": 91.61
+        },
+        "oracle_wave_gating": {
+          "n_seeds": 5,
+          "total_attempted_delay_veh_s": {
+            "mean": 796213.88,
+            "std": 644192.68
+          },
+          "mean_delay_s_per_veh": {
+            "mean": 254.08,
+            "std": 209.6
+          },
+          "p95_delay_s": {
+            "mean": 689.34,
+            "std": 417.83
+          },
+          "main_eb_delay_veh_s": {
+            "mean": 320504.06,
+            "std": 162885.99
+          },
+          "cross_j2_delay_veh_s": {
+            "mean": 63032.16,
+            "std": 74773.85
+          },
+          "cross_j1j2_delay_veh_s": {
+            "mean": 178405.6,
+            "std": 184559.91
+          },
+          "cross_j3_delay_veh_s": {
+            "mean": 87092.42,
+            "std": 69910.23
+          },
+          "j2_box_blocked_s": {
+            "mean": 13.4,
+            "std": 8.82
+          },
+          "j1_box_blocked_s": {
+            "mean": 60.0,
+            "std": 26.27
+          },
+          "n_unentered_end": {
+            "mean": 197.6,
+            "std": 390.72
+          },
+          "safety_violations": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "total_delay_pct_vs_baseline": 69.1,
+          "cross_j2_pct_vs_baseline": 32.35
+        }
+      },
+      "unobserved_early_clearance_regime_a_test": {
+        "baseline_delay_veh_s": 1725543.1,
+        "regime_a_delay_veh_s": 1761169.6,
+        "pct_change_vs_baseline": 2.06
+      },
+      "h2_to_h3_tau_blind_collapse_curve": {
+        "tau_0s": {
+          "tau_blind_s": 0,
+          "total_delay_veh_s": 970584.3,
+          "pct_change_vs_baseline": 106.13,
+          "cross_j2_pct_change_vs_baseline": 77.93,
+          "j2_box_blocked_s": 15.3
+        },
+        "tau_30s": {
+          "tau_blind_s": 30,
+          "total_delay_veh_s": 438851.6,
+          "pct_change_vs_baseline": -6.8,
+          "cross_j2_pct_change_vs_baseline": -57.52,
+          "j2_box_blocked_s": 40.3
+        },
+        "tau_60s": {
+          "tau_blind_s": 60,
+          "total_delay_veh_s": 490036.6,
+          "pct_change_vs_baseline": 4.07,
+          "cross_j2_pct_change_vs_baseline": -33.71,
+          "j2_box_blocked_s": 77.7
+        },
+        "tau_90s": {
+          "tau_blind_s": 90,
+          "total_delay_veh_s": 1551816.6,
+          "pct_change_vs_baseline": 229.58,
+          "cross_j2_pct_change_vs_baseline": 265.51,
+          "j2_box_blocked_s": 103.7
+        },
+        "tau_120s": {
+          "tau_blind_s": 120,
+          "total_delay_veh_s": 434830.0,
+          "pct_change_vs_baseline": -7.65,
+          "cross_j2_pct_change_vs_baseline": -14.56,
+          "j2_box_blocked_s": 163.7
+        },
+        "tau_180s": {
+          "tau_blind_s": 180,
+          "total_delay_veh_s": 514254.4,
+          "pct_change_vs_baseline": 9.22,
+          "cross_j2_pct_change_vs_baseline": 30.66,
+          "j2_box_blocked_s": 178.7
+        },
+        "tau_240s": {
+          "tau_blind_s": 240,
+          "total_delay_veh_s": 502211.9,
+          "pct_change_vs_baseline": 6.66,
+          "cross_j2_pct_change_vs_baseline": -11.72,
+          "j2_box_blocked_s": 166.3
+        },
+        "tau_300s": {
+          "tau_blind_s": 300,
+          "total_delay_veh_s": 540804.0,
+          "pct_change_vs_baseline": 14.86,
+          "cross_j2_pct_change_vs_baseline": -14.26,
+          "j2_box_blocked_s": 140.3
+        },
+        "tau_420s": {
+          "tau_blind_s": 420,
+          "total_delay_veh_s": 597886.8,
+          "pct_change_vs_baseline": 26.98,
+          "cross_j2_pct_change_vs_baseline": -16.11,
+          "j2_box_blocked_s": 115.3
+        }
+      },
+      "pareto_fairness_frontier": [
+        {
+          "gating_main_green_s": 12,
+          "total_delay_veh_s": 438851.6,
+          "main_eb_delay_veh_s": 254829.8,
+          "cross_j1j2_delay_veh_s": 40118.4,
+          "p95_delay_s": 476.26,
+          "j2_box_blocked_s": 40.3
+        },
+        {
+          "gating_main_green_s": 18,
+          "total_delay_veh_s": 430141.0,
+          "main_eb_delay_veh_s": 245322.6,
+          "cross_j1j2_delay_veh_s": 57274.8,
+          "p95_delay_s": 469.25,
+          "j2_box_blocked_s": 80.7
+        },
+        {
+          "gating_main_green_s": 24,
+          "total_delay_veh_s": 421515.3,
+          "main_eb_delay_veh_s": 238943.0,
+          "cross_j1j2_delay_veh_s": 57871.7,
+          "p95_delay_s": 459.62,
+          "j2_box_blocked_s": 76.0
+        },
+        {
+          "gating_main_green_s": 32,
+          "total_delay_veh_s": 470416.1,
+          "main_eb_delay_veh_s": 268120.4,
+          "cross_j1j2_delay_veh_s": 64883.4,
+          "p95_delay_s": 484.41,
+          "j2_box_blocked_s": 60.7
+        },
+        {
+          "gating_main_green_s": 38,
+          "total_delay_veh_s": 479201.8,
+          "main_eb_delay_veh_s": 252988.2,
+          "cross_j1j2_delay_veh_s": 90434.0,
+          "p95_delay_s": 483.64,
+          "j2_box_blocked_s": 126.7
+        }
+      ]
+    }
+  },
+  "elapsed_s": 1724.17
+}

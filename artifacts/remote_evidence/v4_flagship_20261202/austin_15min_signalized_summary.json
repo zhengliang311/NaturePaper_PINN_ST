@@ -1,0 +1,595 @@
+{
+  "stage": "v4_Austin_15min_Signalized_Urban_Arterial_Tier1_Final",
+  "governance": {
+    "pure_signalized_arterials_freeways_excluded": true,
+    "address_to_roadway_matched": true,
+    "strict_pre_incident_clean_S0_and_S1": true,
+    "exact_delta_matched_post_window_50_50": true,
+    "strictly_frozen_out_of_time_locked_test_2021": true,
+    "zero_overlap_15min_lead_h2_ladder": true
+  },
+  "month_metadata": {
+    "2019-05_DEV": {
+      "raw_bt_rows": 1269448,
+      "valid_signalized_segments": 115,
+      "chained_2hop_segments": 60,
+      "snapped_address_matched_incidents": 307,
+      "independent_mothers": 282,
+      "evaluated_real": 97,
+      "evaluated_placebo": 80,
+      "mean_upstream_seg_len_m": 1117.7
+    },
+    "2019-10_DEV": {
+      "raw_bt_rows": 1268592,
+      "valid_signalized_segments": 105,
+      "chained_2hop_segments": 51,
+      "snapped_address_matched_incidents": 274,
+      "independent_mothers": 249,
+      "evaluated_real": 103,
+      "evaluated_placebo": 77,
+      "mean_upstream_seg_len_m": 1077.5
+    },
+    "2021-03_LOCKED_FULL": {
+      "raw_bt_rows": 1253762,
+      "valid_signalized_segments": 72,
+      "chained_2hop_segments": 33,
+      "snapped_address_matched_incidents": 108,
+      "independent_mothers": 104,
+      "evaluated_real": 41,
+      "evaluated_placebo": 37,
+      "mean_upstream_seg_len_m": 1133.7
+    },
+    "2021-05_PARTIAL_OUTAGE": {
+      "raw_bt_rows": 580672,
+      "valid_signalized_segments": 65,
+      "chained_2hop_segments": 29,
+      "snapped_address_matched_incidents": 60,
+      "independent_mothers": 55,
+      "evaluated_real": 16,
+      "evaluated_placebo": 5,
+      "mean_upstream_seg_len_m": 1323.2
+    }
+  },
+  "dev_2019_delta_matched": {
+    "all_arterial_incidents": {
+      "real": {
+        "n": 200,
+        "s0_own_cong_rate": 0.165,
+        "prop": {
+          "n": 200,
+          "k": 46,
+          "rate": 0.23,
+          "ci95": [
+            0.17,
+            0.285
+          ]
+        },
+        "sh_b_all": {
+          "n": 200,
+          "k": 22,
+          "rate": 0.11,
+          "ci95": [
+            0.07,
+            0.155
+          ]
+        },
+        "sh_n_all": {
+          "n": 200,
+          "k": 19,
+          "rate": 0.095,
+          "ci95": [
+            0.06,
+            0.14
+          ]
+        },
+        "sh_b_given_prop": 0.4783,
+        "at_clr_given_prop": 0.2391,
+        "lag_frac_le_30min": 0.6818,
+        "lag_quantiles_p25_p50_p75_p90": [
+          0.0,
+          15.0,
+          45.0,
+          88.5
+        ]
+      },
+      "placebo": {
+        "n": 157,
+        "s0_own_cong_rate": 0.1338,
+        "prop": {
+          "n": 157,
+          "k": 28,
+          "rate": 0.1783,
+          "ci95": [
+            0.121,
+            0.2357
+          ]
+        },
+        "sh_b_all": {
+          "n": 157,
+          "k": 11,
+          "rate": 0.0701,
+          "ci95": [
+            0.0382,
+            0.1083
+          ]
+        },
+        "sh_n_all": {
+          "n": 157,
+          "k": 9,
+          "rate": 0.0573,
+          "ci95": [
+            0.0255,
+            0.0955
+          ]
+        },
+        "sh_b_given_prop": 0.3929,
+        "at_clr_given_prop": 0.1429,
+        "lag_frac_le_30min": 0.7273,
+        "lag_quantiles_p25_p50_p75_p90": [
+          15.0,
+          15.0,
+          30.0,
+          45.0
+        ]
+      },
+      "prop_excess_ratio": 1.29,
+      "sh_b_excess_ratio": 1.57
+    },
+    "crash_collision_stratum": {
+      "real": {
+        "n": 119,
+        "s0_own_cong_rate": 0.1849,
+        "prop": {
+          "n": 119,
+          "k": 34,
+          "rate": 0.2857,
+          "ci95": [
+            0.2101,
+            0.3697
+          ]
+        },
+        "sh_b_all": {
+          "n": 119,
+          "k": 16,
+          "rate": 0.1345,
+          "ci95": [
+            0.0756,
+            0.1933
+          ]
+        },
+        "sh_n_all": {
+          "n": 119,
+          "k": 14,
+          "rate": 0.1176,
+          "ci95": [
+            0.0588,
+            0.1765
+          ]
+        },
+        "sh_b_given_prop": 0.4706,
+        "at_clr_given_prop": 0.1471,
+        "lag_frac_le_30min": 0.5625,
+        "lag_quantiles_p25_p50_p75_p90": [
+          11.2,
+          30.0,
+          52.5,
+          90.0
+        ]
+      },
+      "placebo": {
+        "n": 100,
+        "s0_own_cong_rate": 0.16,
+        "prop": {
+          "n": 100,
+          "k": 21,
+          "rate": 0.21,
+          "ci95": [
+            0.1398,
+            0.3
+          ]
+        },
+        "sh_b_all": {
+          "n": 100,
+          "k": 9,
+          "rate": 0.09,
+          "ci95": [
+            0.04,
+            0.15
+          ]
+        },
+        "sh_n_all": {
+          "n": 100,
+          "k": 7,
+          "rate": 0.07,
+          "ci95": [
+            0.02,
+            0.13
+          ]
+        },
+        "sh_b_given_prop": 0.4286,
+        "at_clr_given_prop": 0.0952,
+        "lag_frac_le_30min": 0.6667,
+        "lag_quantiles_p25_p50_p75_p90": [
+          15.0,
+          15.0,
+          45.0,
+          51.0
+        ]
+      },
+      "prop_excess_ratio": 1.36,
+      "sh_b_excess_ratio": 1.49
+    }
+  },
+  "locked_2021_03_full_uptime": {
+    "all_arterial_incidents": {
+      "real": {
+        "n": 41,
+        "s0_own_cong_rate": 0.1951,
+        "prop": {
+          "n": 41,
+          "k": 3,
+          "rate": 0.0732,
+          "ci95": [
+            0.0,
+            0.1463
+          ]
+        },
+        "sh_b_all": {
+          "n": 41,
+          "k": 1,
+          "rate": 0.0244,
+          "ci95": [
+            0.0,
+            0.0732
+          ]
+        },
+        "sh_n_all": {
+          "n": 41,
+          "k": 1,
+          "rate": 0.0244,
+          "ci95": [
+            0.0,
+            0.0732
+          ]
+        },
+        "sh_b_given_prop": 0.3333,
+        "at_clr_given_prop": 0.3333,
+        "lag_frac_le_30min": 1.0,
+        "lag_quantiles_p25_p50_p75_p90": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "placebo": {
+        "n": 37,
+        "s0_own_cong_rate": 0.0811,
+        "prop": {
+          "n": 37,
+          "k": 5,
+          "rate": 0.1351,
+          "ci95": [
+            0.027,
+            0.2432
+          ]
+        },
+        "sh_b_all": {
+          "n": 37,
+          "k": 4,
+          "rate": 0.1081,
+          "ci95": [
+            0.027,
+            0.2162
+          ]
+        },
+        "sh_n_all": {
+          "n": 37,
+          "k": 4,
+          "rate": 0.1081,
+          "ci95": [
+            0.027,
+            0.2162
+          ]
+        },
+        "sh_b_given_prop": 0.8,
+        "at_clr_given_prop": 0.6,
+        "lag_frac_le_30min": 1.0,
+        "lag_quantiles_p25_p50_p75_p90": [
+          0.0,
+          0.0,
+          7.5,
+          21.0
+        ]
+      },
+      "prop_excess_ratio": 0.54,
+      "sh_b_excess_ratio": 0.23
+    },
+    "crash_collision_stratum": {
+      "real": {
+        "n": 16,
+        "s0_own_cong_rate": 0.25,
+        "prop": {
+          "n": 16,
+          "k": 1,
+          "rate": 0.0625,
+          "ci95": [
+            0.0,
+            0.1875
+          ]
+        },
+        "sh_b_all": {
+          "n": 16,
+          "k": 1,
+          "rate": 0.0625,
+          "ci95": [
+            0.0,
+            0.1875
+          ]
+        },
+        "sh_n_all": {
+          "n": 16,
+          "k": 1,
+          "rate": 0.0625,
+          "ci95": [
+            0.0,
+            0.1875
+          ]
+        },
+        "sh_b_given_prop": 1.0,
+        "at_clr_given_prop": 1.0,
+        "lag_frac_le_30min": 1.0,
+        "lag_quantiles_p25_p50_p75_p90": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "placebo": {
+        "n": 13,
+        "s0_own_cong_rate": 0.1538,
+        "prop": {
+          "n": 13,
+          "k": 2,
+          "rate": 0.1538,
+          "ci95": [
+            0.0,
+            0.3846
+          ]
+        },
+        "sh_b_all": {
+          "n": 13,
+          "k": 1,
+          "rate": 0.0769,
+          "ci95": [
+            0.0,
+            0.2308
+          ]
+        },
+        "sh_n_all": {
+          "n": 13,
+          "k": 1,
+          "rate": 0.0769,
+          "ci95": [
+            0.0,
+            0.2308
+          ]
+        },
+        "sh_b_given_prop": 0.5,
+        "at_clr_given_prop": 0.5,
+        "lag_frac_le_30min": 1.0,
+        "lag_quantiles_p25_p50_p75_p90": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "prop_excess_ratio": 0.41,
+      "sh_b_excess_ratio": 0.81
+    }
+  },
+  "locked_2021_pooled_mar_may_sensitivity": {
+    "all_arterial_incidents": {
+      "real": {
+        "n": 57,
+        "s0_own_cong_rate": 0.1754,
+        "prop": {
+          "n": 57,
+          "k": 6,
+          "rate": 0.1053,
+          "ci95": [
+            0.0351,
+            0.193
+          ]
+        },
+        "sh_b_all": {
+          "n": 57,
+          "k": 3,
+          "rate": 0.0526,
+          "ci95": [
+            0.0,
+            0.1228
+          ]
+        },
+        "sh_n_all": {
+          "n": 57,
+          "k": 2,
+          "rate": 0.0351,
+          "ci95": [
+            0.0,
+            0.0877
+          ]
+        },
+        "sh_b_given_prop": 0.5,
+        "at_clr_given_prop": 0.1667,
+        "lag_frac_le_30min": 0.3333,
+        "lag_quantiles_p25_p50_p75_p90": [
+          82.5,
+          165.0,
+          165.0,
+          165.0
+        ]
+      },
+      "placebo": {
+        "n": 42,
+        "s0_own_cong_rate": 0.0714,
+        "prop": {
+          "n": 42,
+          "k": 6,
+          "rate": 0.1429,
+          "ci95": [
+            0.0476,
+            0.2619
+          ]
+        },
+        "sh_b_all": {
+          "n": 42,
+          "k": 5,
+          "rate": 0.119,
+          "ci95": [
+            0.0476,
+            0.2381
+          ]
+        },
+        "sh_n_all": {
+          "n": 42,
+          "k": 5,
+          "rate": 0.119,
+          "ci95": [
+            0.0476,
+            0.2381
+          ]
+        },
+        "sh_b_given_prop": 0.8333,
+        "at_clr_given_prop": 0.5,
+        "lag_frac_le_30min": 0.8,
+        "lag_quantiles_p25_p50_p75_p90": [
+          0.0,
+          0.0,
+          30.0,
+          75.0
+        ]
+      },
+      "prop_excess_ratio": 0.74,
+      "sh_b_excess_ratio": 0.44
+    },
+    "crash_collision_stratum": {
+      "real": {
+        "n": 27,
+        "s0_own_cong_rate": 0.1481,
+        "prop": {
+          "n": 27,
+          "k": 3,
+          "rate": 0.1111,
+          "ci95": [
+            0.0,
+            0.2593
+          ]
+        },
+        "sh_b_all": {
+          "n": 27,
+          "k": 2,
+          "rate": 0.0741,
+          "ci95": [
+            0.0,
+            0.1852
+          ]
+        },
+        "sh_n_all": {
+          "n": 27,
+          "k": 2,
+          "rate": 0.0741,
+          "ci95": [
+            0.0,
+            0.1852
+          ]
+        },
+        "sh_b_given_prop": 0.6667,
+        "at_clr_given_prop": 0.3333,
+        "lag_frac_le_30min": 0.5,
+        "lag_quantiles_p25_p50_p75_p90": [
+          41.2,
+          82.5,
+          123.8,
+          148.5
+        ]
+      },
+      "placebo": {
+        "n": 16,
+        "s0_own_cong_rate": 0.125,
+        "prop": {
+          "n": 16,
+          "k": 3,
+          "rate": 0.1875,
+          "ci95": [
+            0.0,
+            0.375
+          ]
+        },
+        "sh_b_all": {
+          "n": 16,
+          "k": 2,
+          "rate": 0.125,
+          "ci95": [
+            0.0,
+            0.3125
+          ]
+        },
+        "sh_n_all": {
+          "n": 16,
+          "k": 2,
+          "rate": 0.125,
+          "ci95": [
+            0.0,
+            0.3125
+          ]
+        },
+        "sh_b_given_prop": 0.6667,
+        "at_clr_given_prop": 0.3333,
+        "lag_frac_le_30min": 0.5,
+        "lag_quantiles_p25_p50_p75_p90": [
+          26.2,
+          52.5,
+          78.8,
+          94.5
+        ]
+      },
+      "prop_excess_ratio": 0.59,
+      "sh_b_excess_ratio": 0.59
+    }
+  },
+  "zero_overlap_15m_lead_h2_ladder": {
+    "n_dev": 189,
+    "pos_rate_dev": 0.1852,
+    "n_locked_2021_03": 40,
+    "pos_rate_locked_2021_03": 0.05,
+    "rungs": {
+      "Info-0": {
+        "dev_oof_auroc": 0.4822,
+        "locked_2021_03_auroc": 0.4145
+      },
+      "Info-1": {
+        "dev_oof_auroc": 0.4649,
+        "locked_2021_03_auroc": 0.4474
+      },
+      "Info-2": {
+        "dev_oof_auroc": 0.5063,
+        "locked_2021_03_auroc": 0.5789
+      },
+      "Info-3": {
+        "dev_oof_auroc": 0.5798,
+        "locked_2021_03_auroc": 0.6184,
+        "dev_ece": 0.059,
+        "locked_2021_03_ece": 0.0891,
+        "locked_2021_03_frozen_90pct_conformal_cov": 0.95
+      },
+      "Info-4_expost_ceiling": {
+        "dev_oof_auroc": 0.6384,
+        "locked_2021_03_auroc": 0.6579
+      }
+    }
+  },
+  "elapsed_s": 23.65
+}

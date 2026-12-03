@@ -1,0 +1,12 @@
+{
+  "task_id": "t43767",
+  "stage": "v3_S1B_melbourne_dst_and_alignment_audit",
+  "scats_zip": "scats_sample_traffic_signal_volume_data_october_2025.zip",
+  "victorian_signals_total": 5066,
+  "oct5_scats_sites_total": 4682,
+  "matched_sites": 4507,
+  "oct4_v08_v11_neg_frac": 1.0,
+  "oct5_v07_v11_neg_frac": 1.0,
+  "oct6_v07_v11_neg_frac": 0.0325,
+  "finding": "Weekend 02:00-03:00 (and 01:45 on Oct 5 spring-forward DST Sunday) SCATS volume slots exhibit 100% -1 telemetry blanks across all 4,682 sites; weekday Oct 6 is 96.75% complete."
+}

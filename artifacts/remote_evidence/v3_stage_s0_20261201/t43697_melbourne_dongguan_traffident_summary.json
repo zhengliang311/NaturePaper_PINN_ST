@@ -1,0 +1,622 @@
+{
+  "stage": "v3_S0_wave2_melbourne_dongguan_traffident",
+  "started_utc": "2026-12-01T02:01:39Z",
+  "host": "erzhu419-Super-Server",
+  "disk_free_gib_start": 196.38,
+  "melbourne": {
+    "portal": "https://opendata.transport.vic.gov.au",
+    "searches": {
+      "scats_volumes": {
+        "http_status": 200,
+        "count": 7,
+        "packages": [
+          {
+            "id": "331b846b-1e18-415f-a3f3-ce4198d86c82",
+            "name": "traffic-signal-volume-data",
+            "title": "Traffic Signal Volume Data",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 35,
+            "resources_preview": [
+              {
+                "name": "Traffic Signal Volume Data November 2026",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/e40c98d2-62b3-4a52-96d2-d6fbe2405540/download/traffic_signal_volume_data_november_2026.zip",
+                "size": 31494435
+              },
+              {
+                "name": "Traffic Signal Volume Data October 2026",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/001ace40-280b-462d-b580-7a79e70185fb/download/traffic_signal_volume_data_october_2026.zip",
+                "size": 141274293
+              },
+              {
+                "name": "Traffic Signal Volume Data September 2026",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/74a90543-78fa-4759-8ab0-aea64748e698/download/traffic_signal_volume_data_september_2026.zip",
+                "size": 135616100
+              },
+              {
+                "name": "Traffic Signal Volume Data August 2026",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/ce074c05-93ed-4ce8-bee4-c327527a743c/download/traffic_signal_volume_data_august_2026.zip",
+                "size": 135584704
+              },
+              {
+                "name": "Traffic Signal Volume Data 2016",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/60bf2da1-85c6-4cec-9edc-8dac90a516f8/download/traffic_signal_volume_data_2016.zip",
+                "size": 1277363604
+              },
+              {
+                "name": "Traffic Signal Volume Data 2015",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/3901f85e-45c8-4809-84ad-19f9e980a246/download/traffic_signal_volume_data_2015.zip",
+                "size": 1244791227
+              },
+              {
+                "name": "Traffic Signal Volume Data 2014",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/fef12215-683b-4c5e-8210-5c152036a4d2/download/traffic_signal_volume_data_2014.zip",
+                "size": 1222622350
+              },
+              {
+                "name": "Traffic Signal Volume Data November 2026",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/13172cb8-4e30-48de-82dc-e5b93f7279b2/download/traffic_signal_volume_data_november_2026.zip",
+                "size": 104877581
+              }
+            ]
+          },
+          {
+            "id": "923af458-363d-469f-bc5e-84746a80b9a2",
+            "name": "victorian-traffic-signals",
+            "title": "Victorian Traffic Signals",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 1,
+            "resources_preview": [
+              {
+                "name": "Victorian Traffic Signals",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/923af458-363d-469f-bc5e-84746a80b9a2/resource/1036a318-8867-4dc6-bd84-fc3bcd6cbdb9/download/victorian_traffic_signals.csv",
+                "size": 301397
+              }
+            ]
+          },
+          {
+            "id": "48ec6c0a-994e-4f27-b3b8-bd7ffa86deda",
+            "name": "traffic-signal-configuration-data-sheets",
+            "title": "Traffic Signal Configuration Data Sheets",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 27,
+            "resources_preview": [
+              {
+                "name": "Traffic Signal Configuration Data Sheets 0-249",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/3d5b2b43-4c28-4e7a-b268-761545755a9c/download/0-249.zip",
+                "size": 2057942635
+              },
+              {
+                "name": "Traffic Signal Configuration Data Sheets 250-499",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/faa14a64-62b1-4465-8869-eda72c6dfab5/download/250-499.zip",
+                "size": 3026936738
+              },
+              {
+                "name": "Traffic Signal Configuration Data Sheets 500-749",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/f3eedaa6-2138-4475-98ac-212973c8d13e/download/500-749.zip",
+                "size": 2301662275
+              },
+              {
+                "name": "Traffic Signal Configuration Data Sheets 750-999",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/0ef79791-3f73-4d07-9ba2-23de179ad235/download/750-999.zip",
+                "size": 1943861163
+              },
+              {
+                "name": "Traffic Signal Configuration Data Sheets 5750-5999",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/3a729cd5-ab6d-4963-9c08-492af9392c9e/download/5750-5999.zip",
+                "size": 940424545
+              },
+              {
+                "name": "Traffic Signal Configuration Data Sheets 6000-6499",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/01b7183d-f667-4044-bcde-83aa8f3fb0c2/download/6000-6499.zip",
+                "size": 1927532885
+              },
+              {
+                "name": "Traffic Signal Configuration Data Sheets 6500-6999",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/32f107b4-76a3-4f16-9139-accc650f1a73/download/6500-6999.zip",
+                "size": 1259200643
+              },
+              {
+                "name": "Traffic Signal Configuration Data Sheets 7000up new",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/e155ea77-42b3-4c5e-9704-79d08280663d/download/7000up.zip",
+                "size": 1932973912
+              }
+            ]
+          },
+          {
+            "id": "26fafd1a-8d59-4da0-93cd-29f371147d8f",
+            "name": "historical-annual-average-daily-traffic-volume",
+            "title": "Historical Annual Average Daily Traffic Volume",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 19,
+            "resources_preview": [
+              {
+                "name": "Annual Average Daily Traffic Volume - 2019",
+                "format": "GeoJSON",
+                "url": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/425799c9-658c-41cf-b9b0-6c9a145856cf/download/yearly_aadt_volume_2019.geojson",
+                "size": 32003566
+              },
+              {
+                "name": "Annual Average Daily Traffic Volume - 2018",
+                "format": "GeoJSON",
+                "url": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/328f5156-c045-41cc-9969-311788442d19/download/yearly_aadt_volume_2018.geojson",
+                "size": 32003268
+              },
+              {
+                "name": "Annual Average Daily Traffic Volume - 2017",
+                "format": "GeoJSON",
+                "url": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/7c77e7b6-c298-4774-89da-a9dd1beb0306/download/yearly_aadt_volume_2017.geojson",
+                "size": 31998260
+              },
+              {
+                "name": "Annual Average Daily Traffic Volume - 2016",
+                "format": "GeoJSON",
+                "url": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/d089fd73-458f-4266-ade1-0392f09e6d76/download/yearly_aadt_volume_2016.geojson",
+                "size": 31998675
+              },
+              {
+                "name": "Annual Average Daily Traffic Volume - 2004",
+                "format": "GeoJSON",
+                "url": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/1535ebab-a8bb-46d9-be97-ca19f73e9bfe/download/yearly_aadt_volume_2004.geojson",
+                "size": 31529356
+              },
+              {
+                "name": "Annual Average Daily Traffic Volume - 2003",
+                "format": "GeoJSON",
+                "url": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/b713a17c-fc35-49c1-bb6e-7d55cfc66bbc/download/yearly_aadt_volume_2003.geojson",
+                "size": 31521347
+              },
+              {
+                "name": "Annual Average Daily Traffic Volume - 2002",
+                "format": "GeoJSON",
+                "url": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/3f29fe1f-1176-48f0-8f43-1f0019df0020/download/yearly_aadt_volume_2002.geojson",
+                "size": 31501087
+              },
+              {
+                "name": "Annual Average Daily Traffic Volume - 2001",
+                "format": "GeoJSON",
+                "url": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/55211d46-8b4b-4cb9-9e0f-f83e5c53759e/download/yearly_aadt_volume_2001.geojson",
+                "size": 31499379
+              }
+            ]
+          },
+          {
+            "id": "e2d78fb5-e16d-43b9-bcdc-607d9b4855f5",
+            "name": "tirtl-traffic-counts",
+            "title": "TIRTL Traffic Counts and Classification",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 14,
+            "resources_preview": [
+              {
+                "name": "TIRTL Sites",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/1f685833-24fd-4eb0-af11-2e7cfc94da74/download/tirtl_sites.csv",
+                "size": 31012
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification November 2026",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/0a94543e-d9a0-45fe-9273-7bd032bfa57a/download/tirtl_15min_volume_classification_november_2026.zip",
+                "size": 89341957
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification October 2026",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/026ef37b-b60a-423a-9b3f-22d9c3247bdb/download/tirtl_15min_volume_classification_october_2026.zip",
+                "size": 121663206
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification September 2026",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/e0dc2218-1c93-4f67-b921-bd8b15e43c3b/download/tirtl_15min_volume_classification_september_2026.zip",
+                "size": 112620418
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification February 2026",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/4dd117f1-92a1-4c47-ba82-e5cc572b4beb/download/tirtl_15min_volume_classification_february_2026.zip",
+                "size": 115198282
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification January 2026",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/b0563268-831a-4ccb-a074-8e8624bb18d4/download/tirtl_15min_volume_classification_january_2026.zip",
+                "size": 117357545
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification December 2025",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/d7e90482-eed8-4268-af43-e1ea5fcec9c7/download/tirtl_15min_volume_classification_december_2025.zip",
+                "size": 117983746
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification November 2025",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/7ddd191f-c689-4512-94a8-9f2e79061bb7/download/tirtl_15min_volume_classification_november_2025.zip",
+                "size": 115774312
+              }
+            ]
+          }
+        ]
+      },
+      "signal_sites": {
+        "http_status": 200,
+        "count": 2,
+        "packages": [
+          {
+            "id": "923af458-363d-469f-bc5e-84746a80b9a2",
+            "name": "victorian-traffic-signals",
+            "title": "Victorian Traffic Signals",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 1,
+            "resources_preview": [
+              {
+                "name": "Victorian Traffic Signals",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/923af458-363d-469f-bc5e-84746a80b9a2/resource/1036a318-8867-4dc6-bd84-fc3bcd6cbdb9/download/victorian_traffic_signals.csv",
+                "size": 301397
+              }
+            ]
+          },
+          {
+            "id": "e2d78fb5-e16d-43b9-bcdc-607d9b4855f5",
+            "name": "tirtl-traffic-counts",
+            "title": "TIRTL Traffic Counts and Classification",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 14,
+            "resources_preview": [
+              {
+                "name": "TIRTL Sites",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/1f685833-24fd-4eb0-af11-2e7cfc94da74/download/tirtl_sites.csv",
+                "size": 31012
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification November 2026",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/0a94543e-d9a0-45fe-9273-7bd032bfa57a/download/tirtl_15min_volume_classification_november_2026.zip",
+                "size": 89341957
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification October 2026",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/026ef37b-b60a-423a-9b3f-22d9c3247bdb/download/tirtl_15min_volume_classification_october_2026.zip",
+                "size": 121663206
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification September 2026",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/e0dc2218-1c93-4f67-b921-bd8b15e43c3b/download/tirtl_15min_volume_classification_september_2026.zip",
+                "size": 112620418
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification February 2026",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/4dd117f1-92a1-4c47-ba82-e5cc572b4beb/download/tirtl_15min_volume_classification_february_2026.zip",
+                "size": 115198282
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification January 2026",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/b0563268-831a-4ccb-a074-8e8624bb18d4/download/tirtl_15min_volume_classification_january_2026.zip",
+                "size": 117357545
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification December 2025",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/d7e90482-eed8-4268-af43-e1ea5fcec9c7/download/tirtl_15min_volume_classification_december_2025.zip",
+                "size": 117983746
+              },
+              {
+                "name": "TIRTL Traffic Counts and Classification November 2025",
+                "format": "ZIP",
+                "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/7ddd191f-c689-4512-94a8-9f2e79061bb7/download/tirtl_15min_volume_classification_november_2025.zip",
+                "size": 115774312
+              }
+            ]
+          }
+        ]
+      },
+      "disruptions": {
+        "http_status": 200,
+        "count": 4,
+        "packages": [
+          {
+            "id": "1a3d931e-12f9-49b8-ab7a-7ae8c9a299eb",
+            "name": "planned-disruptions-road",
+            "title": "Planned Disruptions - Road",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 1,
+            "resources_preview": [
+              {
+                "name": "Planned Disruptions - Road",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/1a3d931e-12f9-49b8-ab7a-7ae8c9a299eb/resource/337dcdcd-defd-427f-b3f7-e06954b853d8/download/planned_road_disruptions.openapi.json",
+                "size": 14526
+              }
+            ]
+          },
+          {
+            "id": "af595015-e191-45e5-ab89-6ebca7257e54",
+            "name": "unplanned-disruptions-road",
+            "title": "Unplanned Disruptions - Road",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 1,
+            "resources_preview": [
+              {
+                "name": "Unplanned Disruptions - Road - v3",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/af595015-e191-45e5-ab89-6ebca7257e54/resource/1b185c7f-d4b2-404d-a65c-b5a80da7582d/download/unplanned_road_disruptions_v3.openapi.json",
+                "size": 10753
+              }
+            ]
+          },
+          {
+            "id": "2d9a7228-5b81-40d3-8075-ae7a3da42198",
+            "name": "gtfs-realtime",
+            "title": "GTFS Realtime",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 10,
+            "resources_preview": [
+              {
+                "name": "GTFS Realtime - Trip Updates - Metro Train",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/2d9a7228-5b81-40d3-8075-ae7a3da42198/resource/0010d606-47bf-4abb-a04f-63add63a4d23/download/gtfsr_metro_train_trip_updates.openapi.json",
+                "size": 2502
+              },
+              {
+                "name": "GTFS Realtime - Vehicle Positions - Metro Train",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/2d9a7228-5b81-40d3-8075-ae7a3da42198/resource/e2158e21-e6cb-4611-919f-90117b36a610/download/gtfsr_metro_train_vehicle_positions.openapi.json",
+                "size": 2372
+              },
+              {
+                "name": "GTFS Realtime - Service Alerts - Metro Train",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/2d9a7228-5b81-40d3-8075-ae7a3da42198/resource/2a90e184-ac14-468a-92ff-9618cb43fb77/download/gtfsr_metro_train_service_alerts.openapi.json",
+                "size": 2515
+              },
+              {
+                "name": "GTFS Realtime - Trip Updates - Yarra Trams",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/2d9a7228-5b81-40d3-8075-ae7a3da42198/resource/1ae333b0-b822-4137-9060-7b0f9843bf4e/download/gtfsr_yarra_trams_trip_updates.openapi.json",
+                "size": 2303
+              },
+              {
+                "name": "GTFS Realtime - Trip Updates - Metro & Regional Bus",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/2d9a7228-5b81-40d3-8075-ae7a3da42198/resource/c2cbf93f-5d29-4f91-86a9-95811291996d/download/gtfsr_metro_bus_trip_updates.openapi.json",
+                "size": 2215
+              },
+              {
+                "name": "GTFS Realtime - Vehicle Position - Metro & Regional Bus",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/2d9a7228-5b81-40d3-8075-ae7a3da42198/resource/19e18563-677f-4a21-b3a0-404e0cfa20e2/download/gtfsr_metro_bus_vehicle_positions.openapi.json",
+                "size": 2136
+              },
+              {
+                "name": "GTFS Realtime - Trip Updates - V/Line (Regional Train)",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/2d9a7228-5b81-40d3-8075-ae7a3da42198/resource/616ebaab-b472-4715-9b31-f5f5ea37cd69/download/gtfsr_vline_trip_updates.openapi.json",
+                "size": 2256
+              },
+              {
+                "name": "GTFS Realtime - Vehicle Positions - V/Line (Regional Train)",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/2d9a7228-5b81-40d3-8075-ae7a3da42198/resource/90cc2d12-c992-462a-8c84-8a986945be8b/download/gtfsr_vline_vehicle_positions.openapi.json",
+                "size": 2109
+              }
+            ]
+          },
+          {
+            "id": "46b559b9-1846-4bf9-8ca6-fa4458f090ba",
+            "name": "train-service-passenger-counts",
+            "title": "Train Service Passenger Counts",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 8,
+            "resources_preview": [
+              {
+                "name": "Train Service Passenger Counts - FY - 2024-25",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/46b559b9-1846-4bf9-8ca6-fa4458f090ba/resource/3efba881-89bc-40f9-8e82-c1b433dd1422/download/train_service_passenger_counts_fy_2024_2025.csv",
+                "size": 2837419169
+              },
+              {
+                "name": "Train Service Passenger Counts - FY - 2023-24",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/46b559b9-1846-4bf9-8ca6-fa4458f090ba/resource/7f981313-3315-46a8-b6da-65f45f09f245/download/train_service_passenger_counts_fy_2023_2024.csv",
+                "size": 2756037875
+              },
+              {
+                "name": "Train Service Passenger Counts - FY - 2022-23",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/46b559b9-1846-4bf9-8ca6-fa4458f090ba/resource/205cf909-60a8-48ea-9051-6d26539824cf/download/train_service_passenger_counts_fy_2022_2023.csv",
+                "size": 2667819828
+              },
+              {
+                "name": "Train Service Passenger Counts - FY - 2021-22",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/46b559b9-1846-4bf9-8ca6-fa4458f090ba/resource/77d843a2-aad2-4353-ab1d-961fafa65f3e/download/train_service_passenger_counts_fy_2021_2022.csv",
+                "size": 2643542967
+              },
+              {
+                "name": "Train Service Passenger Counts - FY - 2020-21",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/46b559b9-1846-4bf9-8ca6-fa4458f090ba/resource/ec95d9b6-f381-4c11-90b8-5afd59c50010/download/train_service_passenger_counts_fy_2020_2021.csv",
+                "size": 2664035220
+              },
+              {
+                "name": "Train Service Passenger Counts - FY - 2019-20",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/46b559b9-1846-4bf9-8ca6-fa4458f090ba/resource/62318ac5-4cb7-4a23-b5fe-3048e8c7ad61/download/train_service_passenger_counts_fy_2019_2020.csv",
+                "size": 2746421467
+              },
+              {
+                "name": "Train Service Passenger Counts - FY - 2018-19",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/46b559b9-1846-4bf9-8ca6-fa4458f090ba/resource/4791fa2e-1294-47ff-a7dc-792fecc0ad43/download/train_service_passenger_counts_fy_2018_2019.csv",
+                "size": 2734495551
+              },
+              {
+                "name": "Train Service Passenger Counts - Model v2 - ARCHIVE",
+                "format": "CSV",
+                "url": "https://opendata.transport.vic.gov.au/dataset/46b559b9-1846-4bf9-8ca6-fa4458f090ba/resource/8e5713dd-45ab-4031-b51c-c6027278baa7/download/train_service_passenger_counts_model_v2_archive.zip",
+                "size": 999558426
+              }
+            ]
+          }
+        ]
+      },
+      "roadworks": {
+        "http_status": 200,
+        "count": 1,
+        "packages": [
+          {
+            "id": "1a3d931e-12f9-49b8-ab7a-7ae8c9a299eb",
+            "name": "planned-disruptions-road",
+            "title": "Planned Disruptions - Road",
+            "license_id": "CC-BY-4.0",
+            "resource_count": 1,
+            "resources_preview": [
+              {
+                "name": "Planned Disruptions - Road",
+                "format": "API",
+                "url": "https://opendata.transport.vic.gov.au/dataset/1a3d931e-12f9-49b8-ab7a-7ae8c9a299eb/resource/337dcdcd-defd-427f-b3f7-e06954b853d8/download/planned_road_disruptions.openapi.json",
+                "size": 14526
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "traffident": {
+    "croissant_status": 200,
+    "croissant_distribution_preview": [
+      {
+        "name": "archive.zip",
+        "contentUrl": "https://www.kaggle.com/api/v1/datasets/download/gpxlcj/xtraffic?datasetVersionNumber=5",
+        "encodingFormat": "application/zip",
+        "contentSize": "9.962 GB",
+        "description": "Archive containing all the contents of the TraffiDent dataset"
+      },
+      {
+        "name": "incidents_y2022.csv",
+        "contentUrl": "incidents_y2022.csv",
+        "encodingFormat": "text/csv"
+      },
+      {
+        "name": "incidents_y2023.csv",
+        "contentUrl": "incidents_y2023.csv",
+        "encodingFormat": "text/csv"
+      },
+      {
+        "name": "incidents_y2024.csv",
+        "contentUrl": "incidents_y2024.csv",
+        "encodingFormat": "text/csv"
+      },
+      {
+        "name": "sensor_meta_feature.csv",
+        "contentUrl": "sensor_meta_feature.csv",
+        "encodingFormat": "text/csv",
+        "description": "The sensor meta data consists of meta attributes for the lane where each sensor deployed on the road is located, including policy-related attributes (such as designated speed limits and road usage) and physical attributes (such as road material and road width)."
+      }
+    ],
+    "kaggle_direct_download_probe": {
+      "http_status": 200,
+      "content_type": "application/zip",
+      "content_length": "21946576875",
+      "magic_hex": "504b03042d00000808009735ea5c64f0"
+    },
+    "kaggle_cli": null,
+    "kaggle_json_exists": false
+  },
+  "dongguan": {
+    "dataset_id": "ftzzmh2cmt",
+    "meta_status": 200,
+    "name": "CityArtery ",
+    "doi": "10.17632/ftzzmh2cmt.1",
+    "files_raw_keys": [
+      "error"
+    ]
+  },
+  "bonus_portals": {
+    "tampere_signals": {
+      "http_status": 403,
+      "bytes": 24
+    },
+    "chicago_crashes": {
+      "http_status": 403,
+      "bytes": 24
+    },
+    "nyc_traffic_speed": {
+      "http_status": 403,
+      "bytes": 24
+    },
+    "nyc_collisions": {
+      "http_status": 403,
+      "bytes": 24
+    },
+    "zenodo_utd19": {
+      "http_status": 200,
+      "bytes": 23181,
+      "hits": [
+        {
+          "id": 2599906,
+          "title": "Preliminary Inter-comparison of AIS Data and Optimal Ship Tracks"
+        },
+        {
+          "id": 4707702,
+          "title": "A multi-modal approach to Traffic Management"
+        },
+        {
+          "id": 4007420,
+          "title": "Imputation Model of the Link Travel Speed Data for Incident Detection System"
+        }
+      ]
+    },
+    "zenodo_incident_loop": {
+      "http_status": 200,
+      "bytes": 36519,
+      "hits": [
+        {
+          "id": 14885819,
+          "title": "Using SQL for Managing Traffic Incident Data"
+        },
+        {
+          "id": 15489010,
+          "title": "A Traffic Incident Management Framework for Vehicular Ad Hoc Networks"
+        },
+        {
+          "id": 1248007,
+          "title": "TOMO: Traffic Optimization and Merge Organization"
+        },
+        {
+          "id": 21551131,
+          "title": "Advanced Traffic Incident Detection and Classification with Real-Time Computer V"
+        },
+        {
+          "id": 21579021,
+          "title": "Accident Severity Detection Using Machine Learning Algorithms"
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 169.801
+}

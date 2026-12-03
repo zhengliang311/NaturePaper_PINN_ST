@@ -1,0 +1,1065 @@
+{
+  "stage": "v32_TrackB2_udot_all_paired_approaches_4model_audit",
+  "n_candidate_paired_approaches": 2,
+  "n_valid_evaluated_approaches": 2,
+  "pooled_all_approaches_dev": {
+    "godunov_ctm": {
+      "rmse": {
+        "n": 28,
+        "mean": 0.3378,
+        "ci95": [
+          0.3221,
+          0.357
+        ]
+      },
+      "r": {
+        "n": 28,
+        "mean": 0.5754,
+        "ci95": [
+          0.5244,
+          0.6167
+        ]
+      },
+      "red_pct": {
+        "n": 28,
+        "mean": 39.6843,
+        "ci95": [
+          35.6497,
+          42.9586
+        ]
+      }
+    },
+    "spatial_newell_ltm": {
+      "rmse": {
+        "n": 28,
+        "mean": 0.4078,
+        "ci95": [
+          0.3944,
+          0.4227
+        ]
+      },
+      "r": {
+        "n": 28,
+        "mean": 0.5273,
+        "ci95": [
+          0.4781,
+          0.5673
+        ]
+      },
+      "red_pct": {
+        "n": 28,
+        "mean": 27.252,
+        "ci95": [
+          23.8595,
+          30.2392
+        ]
+      }
+    },
+    "pulse_point_queue": {
+      "rmse": {
+        "n": 28,
+        "mean": 0.4082,
+        "ci95": [
+          0.3949,
+          0.4229
+        ]
+      },
+      "r": {
+        "n": 28,
+        "mean": 0.5263,
+        "ci95": [
+          0.4777,
+          0.5663
+        ]
+      },
+      "red_pct": {
+        "n": 28,
+        "mean": 27.1938,
+        "ci95": [
+          23.858,
+          30.1091
+        ]
+      }
+    },
+    "cycle_averaged": {
+      "rmse": {
+        "n": 28,
+        "mean": 0.5625,
+        "ci95": [
+          0.5534,
+          0.5721
+        ]
+      },
+      "r": {
+        "n": 28,
+        "mean": 0.141,
+        "ci95": [
+          0.1205,
+          0.1606
+        ]
+      },
+      "red_pct": {
+        "n": 28,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "pooled_all_approaches_conf": {
+    "godunov_ctm": {
+      "rmse": {
+        "n": 18,
+        "mean": 0.3182,
+        "ci95": [
+          0.3084,
+          0.3275
+        ]
+      },
+      "r": {
+        "n": 18,
+        "mean": 0.6169,
+        "ci95": [
+          0.5958,
+          0.6411
+        ]
+      },
+      "red_pct": {
+        "n": 18,
+        "mean": 41.2375,
+        "ci95": [
+          39.1321,
+          43.0701
+        ]
+      }
+    },
+    "spatial_newell_ltm": {
+      "rmse": {
+        "n": 18,
+        "mean": 0.3879,
+        "ci95": [
+          0.3744,
+          0.3993
+        ]
+      },
+      "r": {
+        "n": 18,
+        "mean": 0.565,
+        "ci95": [
+          0.5397,
+          0.5927
+        ]
+      },
+      "red_pct": {
+        "n": 18,
+        "mean": 28.4718,
+        "ci95": [
+          26.3582,
+          30.2404
+        ]
+      }
+    },
+    "pulse_point_queue": {
+      "rmse": {
+        "n": 18,
+        "mean": 0.388,
+        "ci95": [
+          0.374,
+          0.3996
+        ]
+      },
+      "r": {
+        "n": 18,
+        "mean": 0.5644,
+        "ci95": [
+          0.5396,
+          0.5927
+        ]
+      },
+      "red_pct": {
+        "n": 18,
+        "mean": 28.4723,
+        "ci95": [
+          26.3901,
+          30.2183
+        ]
+      }
+    },
+    "cycle_averaged": {
+      "rmse": {
+        "n": 18,
+        "mean": 0.5445,
+        "ci95": [
+          0.5203,
+          0.5658
+        ]
+      },
+      "r": {
+        "n": 18,
+        "mean": 0.1483,
+        "ci95": [
+          0.1252,
+          0.1701
+        ]
+      },
+      "red_pct": {
+        "n": 18,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "pooled_advance_shadows_dev": {
+    "stopbar_sat_eps": 1649,
+    "reached_adv": 30,
+    "post_clearance": 24,
+    "post_share": 0.8
+  },
+  "pooled_advance_shadows_conf": {
+    "stopbar_sat_eps": 895,
+    "reached_adv": 12,
+    "post_clearance": 11,
+    "post_share": 0.9167
+  },
+  "pooled_post_shadow_lag_s_p50_p90": [
+    80.0,
+    160.0
+  ],
+  "per_approach_transparent_table": [
+    {
+      "signal": "7181",
+      "phase": "2",
+      "desc": "Northbound Phase 2",
+      "active_version_id": "unknown",
+      "dist_ft": 380.0,
+      "link_len_m": 115.8,
+      "adv_channels_dedup": [
+        "2"
+      ],
+      "stop_channels_dedup": [
+        "19",
+        "20",
+        "21",
+        "23",
+        "24",
+        "25",
+        "27",
+        "28"
+      ],
+      "detector_metadata_audit": [
+        {
+          "ch": "19",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718119"
+        },
+        {
+          "ch": "20",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718120"
+        },
+        {
+          "ch": "21",
+          "dist_ft": 0.0,
+          "mv": "4",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718121"
+        },
+        {
+          "ch": "2",
+          "dist_ft": 380.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718102"
+        },
+        {
+          "ch": "19",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718119"
+        },
+        {
+          "ch": "20",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718120"
+        },
+        {
+          "ch": "21",
+          "dist_ft": 0.0,
+          "mv": "4",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718121"
+        },
+        {
+          "ch": "2",
+          "dist_ft": 380.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718102"
+        },
+        {
+          "ch": "2",
+          "dist_ft": 380.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718102"
+        },
+        {
+          "ch": "19",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718119"
+        },
+        {
+          "ch": "20",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718120"
+        },
+        {
+          "ch": "21",
+          "dist_ft": 0.0,
+          "mv": "4",
+          "lt": "1",
+          "lane_num": "3",
+          "det_id": "718121"
+        },
+        {
+          "ch": "23",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718123"
+        },
+        {
+          "ch": "24",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718124"
+        },
+        {
+          "ch": "25",
+          "dist_ft": 0.0,
+          "mv": "4",
+          "lt": "1",
+          "lane_num": "3",
+          "det_id": "718125"
+        },
+        {
+          "ch": "27",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718127"
+        },
+        {
+          "ch": "28",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718128"
+        }
+      ],
+      "dev_14d": {
+        "n_valid_days": 14,
+        "active_adv_channels_dedup": [
+          "2"
+        ],
+        "active_stop_channels_dedup": [
+          "19",
+          "20",
+          "21"
+        ],
+        "max_mass_err_ltm": 0.0,
+        "max_mass_err_ctm": 4.2153391888177794e-11,
+        "models": {
+          "godunov_ctm": {
+            "rmse": {
+              "n": 14,
+              "mean": 0.3473,
+              "ci95": [
+                0.3262,
+                0.3751
+              ]
+            },
+            "r": {
+              "n": 14,
+              "mean": 0.5645,
+              "ci95": [
+                0.4877,
+                0.6237
+              ]
+            },
+            "red_pct": {
+              "n": 14,
+              "mean": 37.505,
+              "ci95": [
+                31.6669,
+                41.6658
+              ]
+            }
+          },
+          "spatial_newell_ltm": {
+            "rmse": {
+              "n": 14,
+              "mean": 0.4117,
+              "ci95": [
+                0.3943,
+                0.4341
+              ]
+            },
+            "r": {
+              "n": 14,
+              "mean": 0.5192,
+              "ci95": [
+                0.4432,
+                0.578
+              ]
+            },
+            "red_pct": {
+              "n": 14,
+              "mean": 25.9437,
+              "ci95": [
+                20.8717,
+                29.5934
+              ]
+            }
+          },
+          "pulse_point_queue": {
+            "rmse": {
+              "n": 14,
+              "mean": 0.4121,
+              "ci95": [
+                0.3948,
+                0.4347
+              ]
+            },
+            "r": {
+              "n": 14,
+              "mean": 0.5173,
+              "ci95": [
+                0.4405,
+                0.5764
+              ]
+            },
+            "red_pct": {
+              "n": 14,
+              "mean": 25.8739,
+              "ci95": [
+                20.8153,
+                29.5712
+              ]
+            }
+          },
+          "cycle_averaged": {
+            "rmse": {
+              "n": 14,
+              "mean": 0.5572,
+              "ci95": [
+                0.5454,
+                0.5694
+              ]
+            },
+            "r": {
+              "n": 14,
+              "mean": 0.1143,
+              "ci95": [
+                0.0893,
+                0.139
+              ]
+            },
+            "red_pct": {
+              "n": 14,
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "advance_shadow": {
+          "stopbar_sat_eps": 1046,
+          "reached_adv": 18,
+          "post_clearance": 13,
+          "post_share": 0.7222
+        }
+      },
+      "conf_9d": {
+        "n_valid_days": 9,
+        "active_adv_channels_dedup": [
+          "2"
+        ],
+        "active_stop_channels_dedup": [
+          "19",
+          "20",
+          "21"
+        ],
+        "max_mass_err_ltm": 0.0,
+        "max_mass_err_ctm": 4.629541194844933e-11,
+        "models": {
+          "godunov_ctm": {
+            "rmse": {
+              "n": 9,
+              "mean": 0.3277,
+              "ci95": [
+                0.3137,
+                0.3379
+              ]
+            },
+            "r": {
+              "n": 9,
+              "mean": 0.5977,
+              "ci95": [
+                0.581,
+                0.6135
+              ]
+            },
+            "red_pct": {
+              "n": 9,
+              "mean": 38.6178,
+              "ci95": [
+                35.8795,
+                40.9332
+              ]
+            }
+          },
+          "spatial_newell_ltm": {
+            "rmse": {
+              "n": 9,
+              "mean": 0.3923,
+              "ci95": [
+                0.376,
+                0.405
+              ]
+            },
+            "r": {
+              "n": 9,
+              "mean": 0.5468,
+              "ci95": [
+                0.5202,
+                0.5704
+              ]
+            },
+            "red_pct": {
+              "n": 9,
+              "mean": 26.5125,
+              "ci95": [
+                23.0977,
+                29.1198
+              ]
+            }
+          },
+          "pulse_point_queue": {
+            "rmse": {
+              "n": 9,
+              "mean": 0.3925,
+              "ci95": [
+                0.3755,
+                0.4056
+              ]
+            },
+            "r": {
+              "n": 9,
+              "mean": 0.5448,
+              "ci95": [
+                0.519,
+                0.5673
+              ]
+            },
+            "red_pct": {
+              "n": 9,
+              "mean": 26.4968,
+              "ci95": [
+                23.1967,
+                29.0305
+              ]
+            }
+          },
+          "cycle_averaged": {
+            "rmse": {
+              "n": 9,
+              "mean": 0.5378,
+              "ci95": [
+                0.4968,
+                0.57
+              ]
+            },
+            "r": {
+              "n": 9,
+              "mean": 0.1347,
+              "ci95": [
+                0.0959,
+                0.1703
+              ]
+            },
+            "red_pct": {
+              "n": 9,
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "advance_shadow": {
+          "stopbar_sat_eps": 593,
+          "reached_adv": 9,
+          "post_clearance": 8,
+          "post_share": 0.8889
+        }
+      }
+    },
+    {
+      "signal": "7181",
+      "phase": "6",
+      "desc": "Southbound Phase 6",
+      "active_version_id": "unknown",
+      "dist_ft": 390.0,
+      "link_len_m": 118.9,
+      "adv_channels_dedup": [
+        "4"
+      ],
+      "stop_channels_dedup": [
+        "32",
+        "33",
+        "34",
+        "36",
+        "37",
+        "38",
+        "41",
+        "42",
+        "43"
+      ],
+      "detector_metadata_audit": [
+        {
+          "ch": "32",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718132"
+        },
+        {
+          "ch": "33",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718133"
+        },
+        {
+          "ch": "34",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "3",
+          "det_id": "718134"
+        },
+        {
+          "ch": "4",
+          "dist_ft": 390.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718104"
+        },
+        {
+          "ch": "32",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718132"
+        },
+        {
+          "ch": "33",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718133"
+        },
+        {
+          "ch": "34",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "3",
+          "det_id": "718134"
+        },
+        {
+          "ch": "4",
+          "dist_ft": 390.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718104"
+        },
+        {
+          "ch": "4",
+          "dist_ft": 390.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718104"
+        },
+        {
+          "ch": "32",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718132"
+        },
+        {
+          "ch": "33",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718133"
+        },
+        {
+          "ch": "34",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "3",
+          "det_id": "718134"
+        },
+        {
+          "ch": "36",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718136"
+        },
+        {
+          "ch": "37",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718137"
+        },
+        {
+          "ch": "38",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "3",
+          "det_id": "718138"
+        },
+        {
+          "ch": "41",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "1",
+          "det_id": "718141"
+        },
+        {
+          "ch": "42",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "2",
+          "det_id": "718142"
+        },
+        {
+          "ch": "43",
+          "dist_ft": 0.0,
+          "mv": "1",
+          "lt": "1",
+          "lane_num": "3",
+          "det_id": "718143"
+        }
+      ],
+      "dev_14d": {
+        "n_valid_days": 14,
+        "active_adv_channels_dedup": [
+          "4"
+        ],
+        "active_stop_channels_dedup": [
+          "32",
+          "33",
+          "34",
+          "43"
+        ],
+        "max_mass_err_ltm": 0.0,
+        "max_mass_err_ctm": 2.356301820327644e-10,
+        "models": {
+          "godunov_ctm": {
+            "rmse": {
+              "n": 14,
+              "mean": 0.3282,
+              "ci95": [
+                0.3093,
+                0.3519
+              ]
+            },
+            "r": {
+              "n": 14,
+              "mean": 0.5863,
+              "ci95": [
+                0.5219,
+                0.6389
+              ]
+            },
+            "red_pct": {
+              "n": 14,
+              "mean": 41.8635,
+              "ci95": [
+                35.906,
+                45.931
+              ]
+            }
+          },
+          "spatial_newell_ltm": {
+            "rmse": {
+              "n": 14,
+              "mean": 0.4039,
+              "ci95": [
+                0.3893,
+                0.4226
+              ]
+            },
+            "r": {
+              "n": 14,
+              "mean": 0.5353,
+              "ci95": [
+                0.4731,
+                0.585
+              ]
+            },
+            "red_pct": {
+              "n": 14,
+              "mean": 28.5602,
+              "ci95": [
+                23.3757,
+                32.1543
+              ]
+            }
+          },
+          "pulse_point_queue": {
+            "rmse": {
+              "n": 14,
+              "mean": 0.4042,
+              "ci95": [
+                0.3898,
+                0.4227
+              ]
+            },
+            "r": {
+              "n": 14,
+              "mean": 0.5352,
+              "ci95": [
+                0.4739,
+                0.5844
+              ]
+            },
+            "red_pct": {
+              "n": 14,
+              "mean": 28.5137,
+              "ci95": [
+                23.3652,
+                32.0623
+              ]
+            }
+          },
+          "cycle_averaged": {
+            "rmse": {
+              "n": 14,
+              "mean": 0.5677,
+              "ci95": [
+                0.5546,
+                0.5808
+              ]
+            },
+            "r": {
+              "n": 14,
+              "mean": 0.1676,
+              "ci95": [
+                0.1481,
+                0.1898
+              ]
+            },
+            "red_pct": {
+              "n": 14,
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "advance_shadow": {
+          "stopbar_sat_eps": 603,
+          "reached_adv": 12,
+          "post_clearance": 11,
+          "post_share": 0.9167
+        }
+      },
+      "conf_9d": {
+        "n_valid_days": 9,
+        "active_adv_channels_dedup": [
+          "4"
+        ],
+        "active_stop_channels_dedup": [
+          "32",
+          "33",
+          "34",
+          "43"
+        ],
+        "max_mass_err_ltm": 0.0,
+        "max_mass_err_ctm": 2.2848567482469662e-10,
+        "models": {
+          "godunov_ctm": {
+            "rmse": {
+              "n": 9,
+              "mean": 0.3088,
+              "ci95": [
+                0.2979,
+                0.3189
+              ]
+            },
+            "r": {
+              "n": 9,
+              "mean": 0.6361,
+              "ci95": [
+                0.6011,
+                0.6733
+              ]
+            },
+            "red_pct": {
+              "n": 9,
+              "mean": 43.8572,
+              "ci95": [
+                42.3777,
+                45.6017
+              ]
+            }
+          },
+          "spatial_newell_ltm": {
+            "rmse": {
+              "n": 9,
+              "mean": 0.3836,
+              "ci95": [
+                0.3633,
+                0.3999
+              ]
+            },
+            "r": {
+              "n": 9,
+              "mean": 0.5832,
+              "ci95": [
+                0.5433,
+                0.6259
+              ]
+            },
+            "red_pct": {
+              "n": 9,
+              "mean": 30.4311,
+              "ci95": [
+                28.9138,
+                32.1896
+              ]
+            }
+          },
+          "pulse_point_queue": {
+            "rmse": {
+              "n": 9,
+              "mean": 0.3835,
+              "ci95": [
+                0.3626,
+                0.3999
+              ]
+            },
+            "r": {
+              "n": 9,
+              "mean": 0.584,
+              "ci95": [
+                0.5452,
+                0.6262
+              ]
+            },
+            "red_pct": {
+              "n": 9,
+              "mean": 30.4477,
+              "ci95": [
+                28.8782,
+                32.2097
+              ]
+            }
+          },
+          "cycle_averaged": {
+            "rmse": {
+              "n": 9,
+              "mean": 0.5512,
+              "ci95": [
+                0.5257,
+                0.571
+              ]
+            },
+            "r": {
+              "n": 9,
+              "mean": 0.1618,
+              "ci95": [
+                0.1375,
+                0.18
+              ]
+            },
+            "red_pct": {
+              "n": 9,
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "advance_shadow": {
+          "stopbar_sat_eps": 302,
+          "reached_adv": 3,
+          "post_clearance": 3,
+          "post_share": 1.0
+        }
+      }
+    }
+  ],
+  "elapsed_s": 15.71
+}

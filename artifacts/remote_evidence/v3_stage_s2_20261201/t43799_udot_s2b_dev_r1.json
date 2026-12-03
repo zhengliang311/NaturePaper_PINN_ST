@@ -1,0 +1,113 @@
+{
+  "task_id": "t43799",
+  "stage": "v3_S2B_udot_01s_atspm_pulse_ltm_and_shadow_dev_r1",
+  "split": "DEV_ONLY_2018-05-01_to_2018-05-20_weekdays",
+  "n_dev_weekdays": 14,
+  "rows_7181_dev_scanned": 3485221,
+  "rmse_pulse_10s": {
+    "mean": 0.3908,
+    "ci95": [
+      0.3756,
+      0.4098
+    ]
+  },
+  "rmse_cycleavg_10s": {
+    "mean": 0.5581,
+    "ci95": [
+      0.5513,
+      0.5655
+    ]
+  },
+  "rmse_reduction_pct": {
+    "mean": 29.87,
+    "ci95": [
+      25.7714,
+      33.2686
+    ]
+  },
+  "mae_pulse_10s": {
+    "mean": 0.2481,
+    "ci95": [
+      0.2352,
+      0.2612
+    ]
+  },
+  "mae_cycleavg_10s": {
+    "mean": 0.4276,
+    "ci95": [
+      0.419,
+      0.4361
+    ]
+  },
+  "pearson_r_pulse_10s": {
+    "mean": 0.5925,
+    "ci95": [
+      0.5313,
+      0.6379
+    ]
+  },
+  "pearson_r_cycleavg_10s": {
+    "mean": 0.2907,
+    "ci95": [
+      0.2642,
+      0.3157
+    ]
+  },
+  "shadow_390ft": {
+    "fixed_denominator_stopbar_sat_episodes": 1130,
+    "CONTAINED": 1117,
+    "ACTIVE_SPILLBACK": 4,
+    "POST_CLEARANCE_SHADOW_ONSET": 9,
+    "reached_390ft": 13,
+    "post_clearance_given_reached": 0.6923,
+    "shadow_lag_s_p50_p90_max": [
+      60.0,
+      126.0,
+      150.0
+    ]
+  },
+  "h2_temporal_aggregation_peak_retention": {
+    "10": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "30": {
+      "mean": 0.7153,
+      "ci95": [
+        0.6912,
+        0.7382
+      ]
+    },
+    "60": {
+      "mean": 0.5062,
+      "ci95": [
+        0.464,
+        0.5472
+      ]
+    },
+    "300": {
+      "mean": 0.157,
+      "ci95": [
+        0.1098,
+        0.2095
+      ]
+    },
+    "900": {
+      "mean": 0.0966,
+      "ci95": [
+        0.0493,
+        0.1443
+      ]
+    },
+    "3600": {
+      "mean": 0.0656,
+      "ci95": [
+        0.0,
+        0.1326
+      ]
+    }
+  }
+}

@@ -1,0 +1,865 @@
+{
+  "stage": "v3_S2B0_udot_topology_and_pilot",
+  "pilot_day_dev": "2018-05-02",
+  "xls_info": {
+    "available": false,
+    "size_mb": 7.13,
+    "note": "ImportError: `Import xlrd` failed. Install xlrd >= 2.0.1 for xls Excel support Use pip or conda to install the xlrd package."
+  },
+  "corridor_summary": {
+    "7076": {
+      "n_app": 2,
+      "sample_app": [
+        {
+          "desc": "NBT Ph2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": "45"
+        },
+        {
+          "desc": "SBT Ph6",
+          "dir_id": "2",
+          "prot_ph": "6",
+          "mph": "45"
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 2,
+      "advance_sample": [
+        {
+          "ch": "2",
+          "dist_ft": 340.0,
+          "desc": "NBT Ph2",
+          "ph": "2",
+          "mov": "Thru"
+        },
+        {
+          "ch": "4",
+          "dist_ft": 340.0,
+          "desc": "SBT Ph6",
+          "ph": "6",
+          "mov": "Thru"
+        }
+      ],
+      "day_rows": 71158,
+      "matched_det": "2/5",
+      "n_cong_ge35pct": 4,
+      "top3_cong": [
+        {
+          "ch": "2",
+          "dist_ft": 340.0,
+          "ph": "2",
+          "desc": "NBT Ph2",
+          "peak_5m_occ": 0.737,
+          "peak_hhmm": "18:50"
+        },
+        {
+          "ch": "17",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 0.545,
+          "peak_hhmm": "18:10"
+        },
+        {
+          "ch": "4",
+          "dist_ft": 340.0,
+          "ph": "6",
+          "desc": "SBT Ph6",
+          "peak_5m_occ": 0.381,
+          "peak_hhmm": "14:55"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 216,
+          "green_p50_s": 71.9,
+          "green_p90_s": 186.4,
+          "cycle_p50_s": 120.0
+        },
+        "6": {
+          "n_greens": 216,
+          "green_p50_s": 73.0,
+          "green_p90_s": 188.7,
+          "cycle_p50_s": 120.0
+        },
+        "8": {
+          "n_greens": 296,
+          "green_p50_s": 19.6,
+          "green_p90_s": 21.6,
+          "cycle_p50_s": 120.0
+        }
+      }
+    },
+    "7122": {
+      "n_app": 8,
+      "sample_app": [
+        {
+          "desc": "NBT Ph2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": ""
+        },
+        {
+          "desc": "NBL Ph5(2)",
+          "dir_id": "1",
+          "prot_ph": "5",
+          "mph": ""
+        },
+        {
+          "desc": "SBL Ph1(6)",
+          "dir_id": "2",
+          "prot_ph": "1",
+          "mph": ""
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 0,
+      "advance_sample": [],
+      "day_rows": 242070,
+      "matched_det": "32/41",
+      "n_cong_ge35pct": 14,
+      "top3_cong": [
+        {
+          "ch": "64",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "17:50"
+        },
+        {
+          "ch": "2",
+          "dist_ft": null,
+          "ph": "5",
+          "desc": "NBL Ph5(2)",
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "17:40"
+        },
+        {
+          "ch": "41",
+          "dist_ft": null,
+          "ph": "6",
+          "desc": "SBT Ph6",
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "14:55"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 1030,
+          "green_p50_s": 43.1,
+          "green_p90_s": 62.0,
+          "cycle_p50_s": 77.6
+        },
+        "4": {
+          "n_greens": 1004,
+          "green_p50_s": 11.6,
+          "green_p90_s": 24.2,
+          "cycle_p50_s": 81.0
+        },
+        "6": {
+          "n_greens": 1033,
+          "green_p50_s": 33.2,
+          "green_p90_s": 63.3,
+          "cycle_p50_s": 76.2
+        },
+        "8": {
+          "n_greens": 1043,
+          "green_p50_s": 12.6,
+          "green_p90_s": 26.9,
+          "cycle_p50_s": 81.0
+        }
+      }
+    },
+    "7123": {
+      "n_app": 6,
+      "sample_app": [
+        {
+          "desc": "SBT Ph6",
+          "dir_id": "2",
+          "prot_ph": "6",
+          "mph": "40"
+        },
+        {
+          "desc": "NBT Ph2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": "40"
+        },
+        {
+          "desc": "WBL Ph(8)",
+          "dir_id": "4",
+          "prot_ph": "0",
+          "mph": ""
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 3,
+      "advance_sample": [
+        {
+          "ch": "10",
+          "dist_ft": 270.0,
+          "desc": "SBT Ph6",
+          "ph": "6",
+          "mov": "Thru"
+        },
+        {
+          "ch": "12",
+          "dist_ft": 350.0,
+          "desc": "NBT Ph2",
+          "ph": "2",
+          "mov": "Left"
+        },
+        {
+          "ch": "16",
+          "dist_ft": 260.0,
+          "desc": "NBT Ph2",
+          "ph": "2",
+          "mov": "Thru"
+        }
+      ],
+      "day_rows": 147273,
+      "matched_det": "4/6",
+      "n_cong_ge35pct": 5,
+      "top3_cong": [
+        {
+          "ch": "15",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 0.866,
+          "peak_hhmm": "17:15"
+        },
+        {
+          "ch": "9",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 0.841,
+          "peak_hhmm": "08:15"
+        },
+        {
+          "ch": "5",
+          "dist_ft": null,
+          "ph": "0",
+          "desc": "WBL Ph(8)",
+          "peak_5m_occ": 0.672,
+          "peak_hhmm": "17:25"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 723,
+          "green_p50_s": 58.0,
+          "green_p90_s": 131.2,
+          "cycle_p50_s": 85.7
+        },
+        "4": {
+          "n_greens": 695,
+          "green_p50_s": 7.2,
+          "green_p90_s": 23.7,
+          "cycle_p50_s": 83.7
+        },
+        "6": {
+          "n_greens": 722,
+          "green_p50_s": 60.1,
+          "green_p90_s": 133.8,
+          "cycle_p50_s": 85.7
+        },
+        "8": {
+          "n_greens": 758,
+          "green_p50_s": 7.1,
+          "green_p90_s": 25.0,
+          "cycle_p50_s": 83.7
+        }
+      }
+    },
+    "7124": {
+      "n_app": 6,
+      "sample_app": [
+        {
+          "desc": "NBT Ph2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": "40"
+        },
+        {
+          "desc": "SBT Ph6",
+          "dir_id": "2",
+          "prot_ph": "6",
+          "mph": "40"
+        },
+        {
+          "desc": "WBL Ph(8)",
+          "dir_id": "4",
+          "prot_ph": "0",
+          "mph": ""
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 2,
+      "advance_sample": [
+        {
+          "ch": "2",
+          "dist_ft": 310.0,
+          "desc": "NBT Ph2",
+          "ph": "2",
+          "mov": "Thru"
+        },
+        {
+          "ch": "4",
+          "dist_ft": 310.0,
+          "desc": "SBT Ph6",
+          "ph": "6",
+          "mov": "Thru"
+        }
+      ],
+      "day_rows": 149436,
+      "matched_det": "6/8",
+      "n_cong_ge35pct": 8,
+      "top3_cong": [
+        {
+          "ch": "3",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "07:40"
+        },
+        {
+          "ch": "5",
+          "dist_ft": null,
+          "ph": "0",
+          "desc": "WBL Ph(8)",
+          "peak_5m_occ": 0.958,
+          "peak_hhmm": "07:35"
+        },
+        {
+          "ch": "8",
+          "dist_ft": null,
+          "ph": "4",
+          "desc": "EBT Ph4",
+          "peak_5m_occ": 0.872,
+          "peak_hhmm": "07:45"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 748,
+          "green_p50_s": 45.3,
+          "green_p90_s": 88.6,
+          "cycle_p50_s": 81.0
+        },
+        "4": {
+          "n_greens": 767,
+          "green_p50_s": 12.5,
+          "green_p90_s": 29.9,
+          "cycle_p50_s": 81.0
+        },
+        "6": {
+          "n_greens": 748,
+          "green_p50_s": 46.5,
+          "green_p90_s": 91.4,
+          "cycle_p50_s": 81.0
+        },
+        "8": {
+          "n_greens": 783,
+          "green_p50_s": 12.6,
+          "green_p90_s": 30.0,
+          "cycle_p50_s": 81.0
+        }
+      }
+    },
+    "7125": {
+      "n_app": 8,
+      "sample_app": [
+        {
+          "desc": "NBT Ph2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": ""
+        },
+        {
+          "desc": "NBL Ph5(2)",
+          "dir_id": "1",
+          "prot_ph": "5",
+          "mph": ""
+        },
+        {
+          "desc": "WBT Ph8",
+          "dir_id": "4",
+          "prot_ph": "8",
+          "mph": ""
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 0,
+      "advance_sample": [],
+      "day_rows": 255670,
+      "matched_det": "42/45",
+      "n_cong_ge35pct": 27,
+      "top3_cong": [
+        {
+          "ch": "46",
+          "dist_ft": null,
+          "ph": "2",
+          "desc": "NBT Ph2",
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "09:25"
+        },
+        {
+          "ch": "48",
+          "dist_ft": null,
+          "ph": "8",
+          "desc": "WBT Ph8",
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "08:40"
+        },
+        {
+          "ch": "14",
+          "dist_ft": null,
+          "ph": "1",
+          "desc": "SBL Ph1",
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "16:35"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 786,
+          "green_p50_s": 46.9,
+          "green_p90_s": 74.2,
+          "cycle_p50_s": 108.0
+        },
+        "4": {
+          "n_greens": 782,
+          "green_p50_s": 21.0,
+          "green_p90_s": 26.8,
+          "cycle_p50_s": 108.0
+        },
+        "6": {
+          "n_greens": 788,
+          "green_p50_s": 51.2,
+          "green_p90_s": 77.5,
+          "cycle_p50_s": 108.0
+        },
+        "8": {
+          "n_greens": 786,
+          "green_p50_s": 27.7,
+          "green_p90_s": 45.0,
+          "cycle_p50_s": 108.0
+        }
+      }
+    },
+    "7126": {
+      "n_app": 7,
+      "sample_app": [
+        {
+          "desc": "NBT Ph2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": ""
+        },
+        {
+          "desc": "WBL Ph3",
+          "dir_id": "4",
+          "prot_ph": "3",
+          "mph": ""
+        },
+        {
+          "desc": "WBT Ph8",
+          "dir_id": "4",
+          "prot_ph": "8",
+          "mph": ""
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 0,
+      "advance_sample": [],
+      "day_rows": 123138,
+      "matched_det": "7/14",
+      "n_cong_ge35pct": 9,
+      "top3_cong": [
+        {
+          "ch": "6",
+          "dist_ft": null,
+          "ph": "2",
+          "desc": "NBT Ph2",
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "17:25"
+        },
+        {
+          "ch": "1",
+          "dist_ft": null,
+          "ph": "3",
+          "desc": "WBL Ph3",
+          "peak_5m_occ": 0.978,
+          "peak_hhmm": "16:50"
+        },
+        {
+          "ch": "8",
+          "dist_ft": null,
+          "ph": "6",
+          "desc": "SBT Ph6",
+          "peak_5m_occ": 0.954,
+          "peak_hhmm": "08:40"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 653,
+          "green_p50_s": 53.5,
+          "green_p90_s": 91.2,
+          "cycle_p50_s": 109.0
+        },
+        "4": {
+          "n_greens": 609,
+          "green_p50_s": 28.4,
+          "green_p90_s": 44.7,
+          "cycle_p50_s": 114.0
+        },
+        "6": {
+          "n_greens": 653,
+          "green_p50_s": 53.5,
+          "green_p90_s": 91.2,
+          "cycle_p50_s": 109.0
+        },
+        "8": {
+          "n_greens": 681,
+          "green_p50_s": 39.0,
+          "green_p90_s": 57.8,
+          "cycle_p50_s": 108.0
+        }
+      }
+    },
+    "7127": {
+      "n_app": 9,
+      "sample_app": [
+        {
+          "desc": "Northbound Phase 2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": ""
+        },
+        {
+          "desc": "NBT Ph2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": ""
+        },
+        {
+          "desc": "NBL Ph(2)",
+          "dir_id": "1",
+          "prot_ph": "0",
+          "mph": ""
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 0,
+      "advance_sample": [],
+      "day_rows": 79101,
+      "matched_det": "4/4",
+      "n_cong_ge35pct": 4,
+      "top3_cong": [
+        {
+          "ch": "5",
+          "dist_ft": null,
+          "ph": "0",
+          "desc": "EBL Ph(4)",
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "09:00"
+        },
+        {
+          "ch": "7",
+          "dist_ft": null,
+          "ph": "0",
+          "desc": "WBL Ph(8)",
+          "peak_5m_occ": 0.845,
+          "peak_hhmm": "15:30"
+        },
+        {
+          "ch": "1",
+          "dist_ft": null,
+          "ph": "0",
+          "desc": "NBL Ph(2)",
+          "peak_5m_occ": 0.766,
+          "peak_hhmm": "17:00"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 498,
+          "green_p50_s": 80.4,
+          "green_p90_s": 100.1,
+          "cycle_p50_s": 110.0
+        },
+        "4": {
+          "n_greens": 520,
+          "green_p50_s": 8.4,
+          "green_p90_s": 25.0,
+          "cycle_p50_s": 108.0
+        },
+        "6": {
+          "n_greens": 497,
+          "green_p50_s": 84.6,
+          "green_p90_s": 103.9,
+          "cycle_p50_s": 110.0
+        },
+        "8": {
+          "n_greens": 536,
+          "green_p50_s": 9.4,
+          "green_p90_s": 27.0,
+          "cycle_p50_s": 108.0
+        }
+      }
+    },
+    "7128": {
+      "n_app": 1,
+      "sample_app": [
+        {
+          "desc": "Northbound Phase 2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": ""
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 0,
+      "advance_sample": [],
+      "day_rows": 122418,
+      "matched_det": "0/8",
+      "n_cong_ge35pct": 7,
+      "top3_cong": [
+        {
+          "ch": "6",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "16:30"
+        },
+        {
+          "ch": "8",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "16:55"
+        },
+        {
+          "ch": "4",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 0.955,
+          "peak_hhmm": "17:05"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 733,
+          "green_p50_s": 62.9,
+          "green_p90_s": 82.8,
+          "cycle_p50_s": 109.0
+        },
+        "4": {
+          "n_greens": 737,
+          "green_p50_s": 20.3,
+          "green_p90_s": 28.8,
+          "cycle_p50_s": 108.0
+        },
+        "6": {
+          "n_greens": 734,
+          "green_p50_s": 66.5,
+          "green_p90_s": 84.8,
+          "cycle_p50_s": 109.0
+        },
+        "8": {
+          "n_greens": 749,
+          "green_p50_s": 26.0,
+          "green_p90_s": 39.0,
+          "cycle_p50_s": 108.0
+        }
+      }
+    },
+    "7129": {
+      "n_app": 5,
+      "sample_app": [
+        {
+          "desc": "Northbound Phase 2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": ""
+        },
+        {
+          "desc": "EBL Ph(4)",
+          "dir_id": "3",
+          "prot_ph": "0",
+          "mph": ""
+        },
+        {
+          "desc": "EBT Ph4",
+          "dir_id": "3",
+          "prot_ph": "4",
+          "mph": ""
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 0,
+      "advance_sample": [],
+      "day_rows": 96885,
+      "matched_det": "2/6",
+      "n_cong_ge35pct": 5,
+      "top3_cong": [
+        {
+          "ch": "7",
+          "dist_ft": null,
+          "ph": "0",
+          "desc": "WBL Ph(8)",
+          "peak_5m_occ": 0.974,
+          "peak_hhmm": "17:10"
+        },
+        {
+          "ch": "1",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 0.929,
+          "peak_hhmm": "17:25"
+        },
+        {
+          "ch": "3",
+          "dist_ft": null,
+          "ph": null,
+          "desc": null,
+          "peak_5m_occ": 0.924,
+          "peak_hhmm": "14:55"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 614,
+          "green_p50_s": 75.2,
+          "green_p90_s": 92.7,
+          "cycle_p50_s": 109.5
+        },
+        "4": {
+          "n_greens": 634,
+          "green_p50_s": 14.9,
+          "green_p90_s": 25.5,
+          "cycle_p50_s": 108.0
+        },
+        "6": {
+          "n_greens": 613,
+          "green_p50_s": 78.0,
+          "green_p90_s": 94.4,
+          "cycle_p50_s": 109.0
+        },
+        "8": {
+          "n_greens": 646,
+          "green_p50_s": 22.8,
+          "green_p90_s": 26.0,
+          "cycle_p50_s": 108.0
+        }
+      }
+    },
+    "7181": {
+      "n_app": 14,
+      "sample_app": [
+        {
+          "desc": "Northbound Phase 2",
+          "dir_id": "1",
+          "prot_ph": "2",
+          "mph": "40"
+        },
+        {
+          "desc": "Northbound Phase 5",
+          "dir_id": "1",
+          "prot_ph": "5",
+          "mph": ""
+        },
+        {
+          "desc": "Southbound Phase 1",
+          "dir_id": "2",
+          "prot_ph": "1",
+          "mph": ""
+        }
+      ],
+      "n_stopbar": 0,
+      "n_advance": 2,
+      "advance_sample": [
+        {
+          "ch": "2",
+          "dist_ft": 380.0,
+          "desc": "Northbound Phase 2",
+          "ph": "2",
+          "mov": "Thru"
+        },
+        {
+          "ch": "4",
+          "dist_ft": 390.0,
+          "desc": "Southbound Phase 6",
+          "ph": "6",
+          "mov": "Thru"
+        }
+      ],
+      "day_rows": 252883,
+      "matched_det": "16/20",
+      "n_cong_ge35pct": 17,
+      "top3_cong": [
+        {
+          "ch": "18",
+          "dist_ft": null,
+          "ph": "5",
+          "desc": "Northbound Phase 5",
+          "peak_5m_occ": 1.0,
+          "peak_hhmm": "16:50"
+        },
+        {
+          "ch": "32",
+          "dist_ft": null,
+          "ph": "6",
+          "desc": "Southbound Phase 6",
+          "peak_5m_occ": 0.997,
+          "peak_hhmm": "17:25"
+        },
+        {
+          "ch": "33",
+          "dist_ft": null,
+          "ph": "6",
+          "desc": "Southbound Phase 6",
+          "peak_5m_occ": 0.975,
+          "peak_hhmm": "17:25"
+        }
+      ],
+      "ph2_ph6": {
+        "2": {
+          "n_greens": 592,
+          "green_p50_s": 79.9,
+          "green_p90_s": 96.7,
+          "cycle_p50_s": 111.2
+        },
+        "4": {
+          "n_greens": 620,
+          "green_p50_s": 17.0,
+          "green_p90_s": 32.0,
+          "cycle_p50_s": 108.0
+        },
+        "6": {
+          "n_greens": 592,
+          "green_p50_s": 77.9,
+          "green_p90_s": 96.2,
+          "cycle_p50_s": 111.8
+        },
+        "8": {
+          "n_greens": 620,
+          "green_p50_s": 17.0,
+          "green_p90_s": 32.0,
+          "cycle_p50_s": 108.0
+        }
+      }
+    }
+  },
+  "elapsed_s": 25.65
+}

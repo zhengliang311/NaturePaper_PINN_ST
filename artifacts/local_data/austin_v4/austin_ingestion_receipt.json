@@ -1,0 +1,33 @@
+{
+  "stage": "v4_austin_15min_signalized_ingestion",
+  "months": {
+    "2019-05": {
+      "split": "DEV",
+      "incidents_gz": "incidents_2019_05.csv.gz",
+      "incidents_bytes": 377844,
+      "incidents_sha256": "93b08d2e5941ef9b",
+      "bt_gz": "bluetooth_15m_2019_05.csv.gz",
+      "bt_bytes": 20642632,
+      "bt_sha256": "e8440b3de0f40884"
+    },
+    "2019-10": {
+      "split": "DEV",
+      "incidents_gz": "incidents_2019_10.csv.gz",
+      "incidents_bytes": 372098,
+      "incidents_sha256": "724a8f66b3a630cf",
+      "bt_gz": "bluetooth_15m_2019_10.csv.gz",
+      "bt_bytes": 20506086,
+      "bt_sha256": "7cd6b6593ad9d019"
+    },
+    "2021-05": {
+      "split": "LOCKED_TEST",
+      "incidents_gz": "incidents_2021_05.csv.gz",
+      "incidents_bytes": 273960,
+      "incidents_sha256": "f96055ff62ab1336",
+      "bt_gz": "bluetooth_15m_2021_05.csv.gz",
+      "bt_bytes": 9024815,
+      "bt_sha256": "71b260f5ee8de76a"
+    }
+  },
+  "elapsed_s": 933.72
+}

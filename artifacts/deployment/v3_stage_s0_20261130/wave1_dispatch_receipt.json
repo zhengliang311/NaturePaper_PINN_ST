@@ -1,0 +1,48 @@
+{
+  "date_asia_shanghai": "2026-11-30",
+  "stage": "v3_Stage_S0_Wave1",
+  "plan_docs": [
+    "docs/first_paper_v3_research_plan_2026-11-30.md",
+    "docs/first_paper_v3_execution_pipeline_2026-11-30.md"
+  ],
+  "remote_root": "/home/erzhu419/NaturePaper_PINN_ST_runs/v3_stage_s0",
+  "target_node": "gpu2",
+  "priority": "normal",
+  "preemption_safety_note": "Initial high-priority gpu1 drafts (t43273, t43274, t43275) were cancelled while still queued after confirming Scheduleurm high-priority preemption can evict normal-priority ChicagoCordon tasks after 16 min. Resubmitted cleanly on gpu2 with priority=normal and verified endpoints.",
+  "cancelled_predecessors": ["t43273", "t43274", "t43275"],
+  "active_queued_tasks": [
+    {
+      "task_id": "t43279",
+      "signature": "NaturePaper_PINN_ST/v3-s0-wave1-tier2-udot-bangkok-traffident-gpu2",
+      "script": "scripts/remote/v3_s0/s0_ingest_udot_bangkok_traffident.py",
+      "scope": "UDOT 0.1s ATSPM Zenodo 8229485 (5 metadata tables + Month 5 full 10-intersection corridor 1.77 GB) + Bangkok Sathorn Figshare 14643411 + XAITraffic/XTraffic, RESCO, NUMo discovery",
+      "resources": {"node": "gpu2", "cpu_cores": 1, "ram_mb": 2048, "vram_mb": 0, "priority": "normal"}
+    },
+    {
+      "task_id": "t43280",
+      "signature": "NaturePaper_PINN_ST/v3-s0-wave1-tier1-austin-madrid-gpu2",
+      "script": "scripts/remote/v3_s0/s0_ingest_austin_madrid.py",
+      "scope": "Austin Socrata 6 endpoints (dx9v-zd7x, sh59-i6y9, i626-g7ub, v7zg-5jg9, p53x-x73x, qpuw-8eeb) + Madrid CKAN 5 endpoints (300201-0, 208627-0, 202468-0, 300228-0, 300275-0) and spatiotemporal alignment audit",
+      "resources": {"node": "gpu2", "cpu_cores": 1, "ram_mb": 2048, "vram_mb": 0, "priority": "normal"}
+    },
+    {
+      "task_id": "t43281",
+      "signature": "NaturePaper_PINN_ST/v3-s0-wave1-songdo-range6-gpu2",
+      "script": "scripts/remote/v3_s0/s0_songdo_range_extract_and_inspect.py",
+      "scope": "Songdo Zenodo 17924857 6-CSV HTTP 206 Range extraction (101.6 MB compressed -> 624.2 MB CSVs) + ZIP CRC32 verification + A/B/E 1s overlap inspection",
+      "resources": {"node": "gpu2", "cpu_cores": 1, "ram_mb": 2048, "vram_mb": 0, "priority": "normal"}
+    }
+  ],
+  "local_preflight_endpoint_checks_passed": {
+    "udot_zenodo_8229485": "HTTP 200; 128 files (23.51 GB); 5 schema/topology tables (8.7 MB) + 12 months x 10 signals (7076, 7122-7129, 7181)",
+    "bangkok_figshare_14643411": "HTTP 200; 9 files including manual-signal/queue/volume RARs (99.8 KB) + signal.rar + loopcoil.rar",
+    "traffident_xtraffic": "HTTP 200; GitHub XAITraffic/XTraffic (NeurIPS 2025, doi:10.52202/085713-2796) + Kaggle gpxlcj/xtraffic",
+    "austin_socrata": "HTTP 200 on all 6 datasets; i626-g7ub includes occupancy; qpuw-8eeb includes detector_direction & detector_movement linked to signal_id",
+    "madrid_ckan": "HTTP 200 via /api/3/action/package_show and package_search; Calle 30 accidents through 2025, detector GIS through 10-2026, police accidents through 09-2026, signalized intersections through 10-2026",
+    "paris_opendata_v21": "HTTP 200 (gzip); comptages-routiers-permanents (29.4M records with q, k, iu_nd_amont, iu_nd_aval, etat_barre) + chantiers-perturbants"
+  },
+  "local_unit_tests": {
+    "suite": ["tests/test_v3_s0_scripts.py", "tests/test_v3_physics_and_atspm.py", "tests/test_v3_horizon_and_gating.py"],
+    "result": "9 passed in 0.43s"
+  }
+}

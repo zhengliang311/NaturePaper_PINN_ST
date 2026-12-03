@@ -1,0 +1,768 @@
+{
+  "stage": "v3_S1A_paris_dev_shadow_r1",
+  "governance": {
+    "split": "DEV_ONLY_2026-09-10_to_2026-09-30",
+    "locked_test_touched": false,
+    "max_auto_retry": 0,
+    "independent_mother_event_clustering": "2-hop undirected graph + +/-1h temporal overlap",
+    "open_upstream_requirement": "U1 strictly Ouvert throughout [t_start-1h, t_clear+4h]"
+  },
+  "started_utc": "2026-12-01T04:46:22Z",
+  "host": "erzhu419-Super-Server",
+  "fixed_denominator_ledger": {
+    "dev_rows_loaded": 1497431,
+    "raw_finite_open_barre_open_1_24h_episodes": 1091,
+    "independent_mother_closure_clusters": 116,
+    "excluded_no_open_u1_detector": 8,
+    "excluded_insufficient_k_observability": 21,
+    "evaluable_mother_events_total": 87,
+    "pre_congested_at_t_start_minus_1h": 12,
+    "clean_causal_mother_events_n": 75,
+    "matched_placebo_events_total": 87
+  },
+  "main_results_clean_causal_cohort": {
+    "n": 75,
+    "regimes": {
+      "ACTIVE_CLOSURE_SPILLBACK": 15,
+      "CONTAINED": 52,
+      "POST_CLEARANCE_SHADOW_ONSET": 7,
+      "POST_CLEARANCE_SHADOW_PEAK_OR_HOP2": 1
+    },
+    "upstream_spillback_rate": {
+      "n": 75,
+      "k": 23,
+      "n_clusters": 75,
+      "rate": 0.3067,
+      "ci95": [
+        0.2,
+        0.4133
+      ]
+    },
+    "post_clearance_shadow_narrow_all": {
+      "n": 75,
+      "k": 7,
+      "n_clusters": 75,
+      "rate": 0.0933,
+      "ci95": [
+        0.0267,
+        0.16
+      ]
+    },
+    "post_clearance_shadow_broad_all": {
+      "n": 75,
+      "k": 8,
+      "n_clusters": 75,
+      "rate": 0.1067,
+      "ci95": [
+        0.04,
+        0.1867
+      ]
+    },
+    "post_clearance_shadow_narrow_given_prop": {
+      "n": 23,
+      "k": 7,
+      "n_clusters": 23,
+      "rate": 0.3043,
+      "ci95": [
+        0.1304,
+        0.4783
+      ]
+    },
+    "post_clearance_shadow_broad_given_prop": {
+      "n": 23,
+      "k": 8,
+      "n_clusters": 23,
+      "rate": 0.3478,
+      "ci95": [
+        0.1739,
+        0.5652
+      ]
+    },
+    "h2_blind_at_clear_given_prop": {
+      "n": 23,
+      "k": 3,
+      "n_clusters": 23,
+      "rate": 0.1304,
+      "ci95": [
+        0.0,
+        0.2609
+      ]
+    },
+    "h2_blind_after_1h_given_prop": {
+      "n": 23,
+      "k": 9,
+      "n_clusters": 23,
+      "rate": 0.3913,
+      "ci95": [
+        0.1739,
+        0.6087
+      ]
+    },
+    "shadow_lag_hours_p50_p90_max": [
+      2.0,
+      4.0,
+      4
+    ],
+    "auroc_propagation": {
+      "rho0_only": 0.7028,
+      "phi_static": 0.6501,
+      "psi_wave_memory": 0.6835
+    },
+    "auroc_post_clearance_shadow": {
+      "phi_static": 0.5504,
+      "psi_wave_memory": 0.5429,
+      "s_over_w_only": 0.528
+    },
+    "by_duration": {
+      "1-2h": {
+        "n": 25,
+        "propagated": 12,
+        "prop_rate": 0.48,
+        "shadow_narrow": 3,
+        "shadow_broad": 4,
+        "shadow_broad_given_prop": 0.3333
+      },
+      "3-6h": {
+        "n": 21,
+        "propagated": 4,
+        "prop_rate": 0.1905,
+        "shadow_narrow": 2,
+        "shadow_broad": 2,
+        "shadow_broad_given_prop": 0.5
+      },
+      "7-12h": {
+        "n": 27,
+        "propagated": 7,
+        "prop_rate": 0.2593,
+        "shadow_narrow": 2,
+        "shadow_broad": 2,
+        "shadow_broad_given_prop": 0.2857
+      },
+      "13-24h": {
+        "n": 2,
+        "propagated": 0,
+        "prop_rate": 0.0,
+        "shadow_narrow": 0,
+        "shadow_broad": 0,
+        "shadow_broad_given_prop": null
+      }
+    },
+    "by_pre_demand_rho0": {
+      "low_rho<0.30": {
+        "n": 31,
+        "propagated": 5,
+        "prop_rate": 0.1613,
+        "shadow_narrow": 3,
+        "shadow_broad": 3,
+        "shadow_broad_given_prop": 0.6,
+        "mean_s_over_w": 0.024
+      },
+      "mid_0.30-0.60": {
+        "n": 7,
+        "propagated": 2,
+        "prop_rate": 0.2857,
+        "shadow_narrow": 1,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 0.5,
+        "mean_s_over_w": 0.39
+      },
+      "high_rho>=0.60": {
+        "n": 37,
+        "propagated": 16,
+        "prop_rate": 0.4324,
+        "shadow_narrow": 3,
+        "shadow_broad": 4,
+        "shadow_broad_given_prop": 0.25,
+        "mean_s_over_w": 0.744
+      }
+    }
+  },
+  "main_results_all_evaluable_unfiltered": {
+    "n": 87,
+    "regimes": {
+      "ACTIVE_CLOSURE_SPILLBACK": 19,
+      "CONTAINED": 57,
+      "POST_CLEARANCE_SHADOW_PEAK_OR_HOP2": 3,
+      "POST_CLEARANCE_SHADOW_ONSET": 8
+    },
+    "upstream_spillback_rate": {
+      "n": 87,
+      "k": 30,
+      "n_clusters": 87,
+      "rate": 0.3448,
+      "ci95": [
+        0.2529,
+        0.4483
+      ]
+    },
+    "post_clearance_shadow_narrow_all": {
+      "n": 87,
+      "k": 8,
+      "n_clusters": 87,
+      "rate": 0.092,
+      "ci95": [
+        0.0345,
+        0.1609
+      ]
+    },
+    "post_clearance_shadow_broad_all": {
+      "n": 87,
+      "k": 11,
+      "n_clusters": 87,
+      "rate": 0.1264,
+      "ci95": [
+        0.0575,
+        0.2069
+      ]
+    },
+    "post_clearance_shadow_narrow_given_prop": {
+      "n": 30,
+      "k": 8,
+      "n_clusters": 30,
+      "rate": 0.2667,
+      "ci95": [
+        0.1,
+        0.4333
+      ]
+    },
+    "post_clearance_shadow_broad_given_prop": {
+      "n": 30,
+      "k": 11,
+      "n_clusters": 30,
+      "rate": 0.3667,
+      "ci95": [
+        0.2,
+        0.5333
+      ]
+    },
+    "h2_blind_at_clear_given_prop": {
+      "n": 30,
+      "k": 5,
+      "n_clusters": 30,
+      "rate": 0.1667,
+      "ci95": [
+        0.0333,
+        0.3
+      ]
+    },
+    "h2_blind_after_1h_given_prop": {
+      "n": 30,
+      "k": 11,
+      "n_clusters": 30,
+      "rate": 0.3667,
+      "ci95": [
+        0.2,
+        0.5333
+      ]
+    },
+    "shadow_lag_hours_p50_p90_max": [
+      2.0,
+      4.0,
+      4
+    ],
+    "auroc_propagation": {
+      "rho0_only": 0.6251,
+      "phi_static": 0.6018,
+      "psi_wave_memory": 0.6187
+    },
+    "auroc_post_clearance_shadow": {
+      "phi_static": 0.5562,
+      "psi_wave_memory": 0.5287,
+      "s_over_w_only": 0.497
+    },
+    "by_duration": {
+      "1-2h": {
+        "n": 29,
+        "propagated": 15,
+        "prop_rate": 0.5172,
+        "shadow_narrow": 3,
+        "shadow_broad": 5,
+        "shadow_broad_given_prop": 0.3333
+      },
+      "3-6h": {
+        "n": 26,
+        "propagated": 6,
+        "prop_rate": 0.2308,
+        "shadow_narrow": 2,
+        "shadow_broad": 2,
+        "shadow_broad_given_prop": 0.3333
+      },
+      "7-12h": {
+        "n": 30,
+        "propagated": 9,
+        "prop_rate": 0.3,
+        "shadow_narrow": 3,
+        "shadow_broad": 4,
+        "shadow_broad_given_prop": 0.4444
+      },
+      "13-24h": {
+        "n": 2,
+        "propagated": 0,
+        "prop_rate": 0.0,
+        "shadow_narrow": 0,
+        "shadow_broad": 0,
+        "shadow_broad_given_prop": null
+      }
+    },
+    "by_pre_demand_rho0": {
+      "low_rho<0.30": {
+        "n": 37,
+        "propagated": 9,
+        "prop_rate": 0.2432,
+        "shadow_narrow": 3,
+        "shadow_broad": 4,
+        "shadow_broad_given_prop": 0.4444,
+        "mean_s_over_w": 0.023
+      },
+      "mid_0.30-0.60": {
+        "n": 7,
+        "propagated": 2,
+        "prop_rate": 0.2857,
+        "shadow_narrow": 1,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 0.5,
+        "mean_s_over_w": 0.39
+      },
+      "high_rho>=0.60": {
+        "n": 43,
+        "propagated": 19,
+        "prop_rate": 0.4419,
+        "shadow_narrow": 4,
+        "shadow_broad": 6,
+        "shadow_broad_given_prop": 0.3158,
+        "mean_s_over_w": 0.747
+      }
+    }
+  },
+  "placebo_negative_control_clean": {
+    "n": 84,
+    "regimes": {
+      "CONTAINED": 71,
+      "POST_CLEARANCE_SHADOW_ONSET": 6,
+      "ACTIVE_CLOSURE_SPILLBACK": 5,
+      "POST_CLEARANCE_SHADOW_PEAK_OR_HOP2": 2
+    },
+    "upstream_spillback_rate": {
+      "n": 84,
+      "k": 13,
+      "n_clusters": 84,
+      "rate": 0.1548,
+      "ci95": [
+        0.0833,
+        0.2381
+      ]
+    },
+    "post_clearance_shadow_narrow_all": {
+      "n": 84,
+      "k": 6,
+      "n_clusters": 84,
+      "rate": 0.0714,
+      "ci95": [
+        0.0238,
+        0.131
+      ]
+    },
+    "post_clearance_shadow_broad_all": {
+      "n": 84,
+      "k": 8,
+      "n_clusters": 84,
+      "rate": 0.0952,
+      "ci95": [
+        0.0357,
+        0.1667
+      ]
+    },
+    "post_clearance_shadow_narrow_given_prop": {
+      "n": 13,
+      "k": 6,
+      "n_clusters": 13,
+      "rate": 0.4615,
+      "ci95": [
+        0.1538,
+        0.6923
+      ]
+    },
+    "post_clearance_shadow_broad_given_prop": {
+      "n": 13,
+      "k": 8,
+      "n_clusters": 13,
+      "rate": 0.6154,
+      "ci95": [
+        0.3077,
+        0.8462
+      ]
+    },
+    "h2_blind_at_clear_given_prop": {
+      "n": 13,
+      "k": 1,
+      "n_clusters": 13,
+      "rate": 0.0769,
+      "ci95": [
+        0.0,
+        0.2308
+      ]
+    },
+    "h2_blind_after_1h_given_prop": {
+      "n": 13,
+      "k": 10,
+      "n_clusters": 13,
+      "rate": 0.7692,
+      "ci95": [
+        0.5385,
+        1.0
+      ]
+    },
+    "shadow_lag_hours_p50_p90_max": [
+      2.0,
+      3.0,
+      3
+    ],
+    "auroc_propagation": {
+      "rho0_only": 0.5005,
+      "phi_static": 0.5818,
+      "psi_wave_memory": 0.5255
+    },
+    "auroc_post_clearance_shadow": {
+      "phi_static": 0.5954,
+      "psi_wave_memory": 0.5444,
+      "s_over_w_only": 0.5074
+    },
+    "by_duration": {
+      "1-2h": {
+        "n": 27,
+        "propagated": 2,
+        "prop_rate": 0.0741,
+        "shadow_narrow": 2,
+        "shadow_broad": 2,
+        "shadow_broad_given_prop": 1.0
+      },
+      "3-6h": {
+        "n": 25,
+        "propagated": 3,
+        "prop_rate": 0.12,
+        "shadow_narrow": 0,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 0.3333
+      },
+      "7-12h": {
+        "n": 30,
+        "propagated": 8,
+        "prop_rate": 0.2667,
+        "shadow_narrow": 4,
+        "shadow_broad": 5,
+        "shadow_broad_given_prop": 0.625
+      },
+      "13-24h": {
+        "n": 2,
+        "propagated": 0,
+        "prop_rate": 0.0,
+        "shadow_narrow": 0,
+        "shadow_broad": 0,
+        "shadow_broad_given_prop": null
+      }
+    },
+    "by_pre_demand_rho0": {
+      "low_rho<0.30": {
+        "n": 30,
+        "propagated": 4,
+        "prop_rate": 0.1333,
+        "shadow_narrow": 1,
+        "shadow_broad": 2,
+        "shadow_broad_given_prop": 0.5,
+        "mean_s_over_w": 0.019
+      },
+      "mid_0.30-0.60": {
+        "n": 4,
+        "propagated": 0,
+        "prop_rate": 0.0,
+        "shadow_narrow": 0,
+        "shadow_broad": 0,
+        "shadow_broad_given_prop": null,
+        "mean_s_over_w": 0.441
+      },
+      "high_rho>=0.60": {
+        "n": 50,
+        "propagated": 9,
+        "prop_rate": 0.18,
+        "shadow_narrow": 5,
+        "shadow_broad": 6,
+        "shadow_broad_given_prop": 0.6667,
+        "mean_s_over_w": 0.753
+      }
+    }
+  },
+  "sensitivity_strict_threshold_k20_p95_clean": {
+    "n": 81,
+    "regimes": {
+      "POST_CLEARANCE_SHADOW_ONSET": 5,
+      "CONTAINED": 65,
+      "POST_CLEARANCE_SHADOW_PEAK_OR_HOP2": 3,
+      "ACTIVE_CLOSURE_SPILLBACK": 8
+    },
+    "upstream_spillback_rate": {
+      "n": 81,
+      "k": 16,
+      "n_clusters": 81,
+      "rate": 0.1975,
+      "ci95": [
+        0.1111,
+        0.2963
+      ]
+    },
+    "post_clearance_shadow_narrow_all": {
+      "n": 81,
+      "k": 5,
+      "n_clusters": 81,
+      "rate": 0.0617,
+      "ci95": [
+        0.0123,
+        0.1235
+      ]
+    },
+    "post_clearance_shadow_broad_all": {
+      "n": 81,
+      "k": 8,
+      "n_clusters": 81,
+      "rate": 0.0988,
+      "ci95": [
+        0.037,
+        0.1728
+      ]
+    },
+    "post_clearance_shadow_narrow_given_prop": {
+      "n": 16,
+      "k": 5,
+      "n_clusters": 16,
+      "rate": 0.3125,
+      "ci95": [
+        0.125,
+        0.5625
+      ]
+    },
+    "post_clearance_shadow_broad_given_prop": {
+      "n": 16,
+      "k": 8,
+      "n_clusters": 16,
+      "rate": 0.5,
+      "ci95": [
+        0.25,
+        0.75
+      ]
+    },
+    "h2_blind_at_clear_given_prop": {
+      "n": 16,
+      "k": 3,
+      "n_clusters": 16,
+      "rate": 0.1875,
+      "ci95": [
+        0.0,
+        0.375
+      ]
+    },
+    "h2_blind_after_1h_given_prop": {
+      "n": 16,
+      "k": 5,
+      "n_clusters": 16,
+      "rate": 0.3125,
+      "ci95": [
+        0.125,
+        0.5625
+      ]
+    },
+    "shadow_lag_hours_p50_p90_max": [
+      1.5,
+      3.3,
+      4
+    ],
+    "auroc_propagation": {
+      "rho0_only": 0.6904,
+      "phi_static": 0.6673,
+      "psi_wave_memory": 0.6856
+    },
+    "auroc_post_clearance_shadow": {
+      "phi_static": 0.5514,
+      "psi_wave_memory": 0.5462,
+      "s_over_w_only": 0.5334
+    },
+    "by_duration": {
+      "1-2h": {
+        "n": 27,
+        "propagated": 7,
+        "prop_rate": 0.2593,
+        "shadow_narrow": 2,
+        "shadow_broad": 4,
+        "shadow_broad_given_prop": 0.5714
+      },
+      "3-6h": {
+        "n": 22,
+        "propagated": 3,
+        "prop_rate": 0.1364,
+        "shadow_narrow": 1,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 0.3333
+      },
+      "7-12h": {
+        "n": 30,
+        "propagated": 6,
+        "prop_rate": 0.2,
+        "shadow_narrow": 2,
+        "shadow_broad": 3,
+        "shadow_broad_given_prop": 0.5
+      },
+      "13-24h": {
+        "n": 2,
+        "propagated": 0,
+        "prop_rate": 0.0,
+        "shadow_narrow": 0,
+        "shadow_broad": 0,
+        "shadow_broad_given_prop": null
+      }
+    },
+    "by_pre_demand_rho0": {
+      "low_rho<0.30": {
+        "n": 34,
+        "propagated": 3,
+        "prop_rate": 0.0882,
+        "shadow_narrow": 2,
+        "shadow_broad": 3,
+        "shadow_broad_given_prop": 1.0,
+        "mean_s_over_w": 0.023
+      },
+      "mid_0.30-0.60": {
+        "n": 7,
+        "propagated": 1,
+        "prop_rate": 0.1429,
+        "shadow_narrow": 0,
+        "shadow_broad": 0,
+        "shadow_broad_given_prop": 0.0,
+        "mean_s_over_w": 0.39
+      },
+      "high_rho>=0.60": {
+        "n": 40,
+        "propagated": 12,
+        "prop_rate": 0.3,
+        "shadow_narrow": 3,
+        "shadow_broad": 5,
+        "shadow_broad_given_prop": 0.4167,
+        "mean_s_over_w": 0.738
+      }
+    }
+  },
+  "stratified_chantier_planned_vs_unlisted": {
+    "matches_chantier_n": 0,
+    "matches_chantier_prop_rate": null,
+    "non_chantier_n": 75,
+    "non_chantier_prop_rate": 0.3067,
+    "non_chantier_shadow_broad_given_prop": 0.3478
+  },
+  "top_post_clearance_shadow_examples": [
+    {
+      "cluster_id": "M0044",
+      "s0": "1779 (Bd_Magenta)",
+      "u1": "1778 (Bd_Magenta)",
+      "dur_h": 4,
+      "start_hod": 14,
+      "regime": "POST_CLEARANCE_SHADOW_ONSET",
+      "rho0": 0.3676,
+      "s_over_w": 0.3319,
+      "active_peak_dk": -4.24,
+      "post_peak_dk": 22.95,
+      "lag_h": 2
+    },
+    {
+      "cluster_id": "M0113",
+      "s0": "787 (SI_Gentilly_bretelle_2)",
+      "u1": "5310 (PI_Poterne)",
+      "dur_h": 1,
+      "start_hod": 10,
+      "regime": "POST_CLEARANCE_SHADOW_ONSET",
+      "rho0": 0.6637,
+      "s_over_w": 0.5884,
+      "active_peak_dk": 4.4,
+      "post_peak_dk": 16.8,
+      "lag_h": 0
+    },
+    {
+      "cluster_id": "M0088",
+      "s0": "5496 (Bercy_bretelle_17)",
+      "u1": "5494 (SE_Bercy_bretelle_4)",
+      "dur_h": 7,
+      "start_hod": 23,
+      "regime": "POST_CLEARANCE_SHADOW_ONSET",
+      "rho0": 0.6601,
+      "s_over_w": 0.602,
+      "active_peak_dk": 0.35,
+      "post_peak_dk": 16.55,
+      "lag_h": 3
+    },
+    {
+      "cluster_id": "M0043",
+      "s0": "1200 (AI_Italie)",
+      "u1": "822 (Av_Pte_d'Italie)",
+      "dur_h": 1,
+      "start_hod": 2,
+      "regime": "POST_CLEARANCE_SHADOW_ONSET",
+      "rho0": 0.0,
+      "s_over_w": 0.01,
+      "active_peak_dk": 5.47,
+      "post_peak_dk": 15.82,
+      "lag_h": 2
+    },
+    {
+      "cluster_id": "M0042",
+      "s0": "920 (SE_Charenton)",
+      "u1": "5324 (PE_Charenton)",
+      "dur_h": 2,
+      "start_hod": 13,
+      "regime": "POST_CLEARANCE_SHADOW_PEAK_OR_HOP2",
+      "rho0": 0.9703,
+      "s_over_w": 0.92,
+      "active_peak_dk": 14.55,
+      "post_peak_dk": 15.7,
+      "lag_h": 4
+    },
+    {
+      "cluster_id": "M0036",
+      "s0": "4184 (Quai_Anatole_France)",
+      "u1": "206 (Quai_Voltaire)",
+      "dur_h": 6,
+      "start_hod": 15,
+      "regime": "POST_CLEARANCE_SHADOW_ONSET",
+      "rho0": 0.2706,
+      "s_over_w": 0.2407,
+      "active_peak_dk": -12.88,
+      "post_peak_dk": 13.24,
+      "lag_h": 0
+    },
+    {
+      "cluster_id": "M0087",
+      "s0": "5496 (Bercy_bretelle_17)",
+      "u1": "5494 (SE_Bercy_bretelle_4)",
+      "dur_h": 9,
+      "start_hod": 22,
+      "regime": "POST_CLEARANCE_SHADOW_ONSET",
+      "rho0": 0.8764,
+      "s_over_w": 0.8468,
+      "active_peak_dk": -1.1,
+      "post_peak_dk": 10.4,
+      "lag_h": 0
+    },
+    {
+      "cluster_id": "M0067",
+      "s0": "5457 (SE_A13_bretelle_4)",
+      "u1": "5442 (PE_Mortemart)",
+      "dur_h": 2,
+      "start_hod": 4,
+      "regime": "POST_CLEARANCE_SHADOW_ONSET",
+      "rho0": 0.0,
+      "s_over_w": 0.01,
+      "active_peak_dk": -0.27,
+      "post_peak_dk": 5.0,
+      "lag_h": 4
+    }
+  ],
+  "timing_s": {
+    "load_s": 6.46,
+    "total_s": 8.52
+  }
+}

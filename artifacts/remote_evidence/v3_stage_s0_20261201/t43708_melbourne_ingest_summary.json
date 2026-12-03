@@ -1,0 +1,263 @@
+{
+  "stage": "v3_S0_wave2d_melbourne_ingest",
+  "started_utc": "2026-12-01T03:20:11Z",
+  "host": "erzhu419-Super-Server",
+  "disk_free_gib_start": 194.76,
+  "packages": {
+    "scats_volumes": {
+      "title": "Traffic Signal Volume Data",
+      "name": "traffic-signal-volume-data",
+      "license": "CC-BY-4.0",
+      "resource_count": 35,
+      "resources_preview": [
+        {
+          "name": "Traffic Signal Volume Data November 2026",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/e40c98d2-62b3-4a52-96d2-d6fbe2405540/download/traffic_signal_volume_data_november_2026.zip"
+        },
+        {
+          "name": "Traffic Signal Volume Data October 2026",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/001ace40-280b-462d-b580-7a79e70185fb/download/traffic_signal_volume_data_october_2026.zip"
+        },
+        {
+          "name": "Traffic Signal Volume Data September 2026",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/74a90543-78fa-4759-8ab0-aea64748e698/download/traffic_signal_volume_data_september_2026.zip"
+        },
+        {
+          "name": "Traffic Signal Volume Data August 2026",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/ce074c05-93ed-4ce8-bee4-c327527a743c/download/traffic_signal_volume_data_august_2026.zip"
+        },
+        {
+          "name": "Traffic Signal Volume Data July 2026",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/f18419a6-7598-412c-8961-2303c51b0ad6/download/traffic_signal_volume_data_july_2026.zip"
+        },
+        {
+          "name": "Traffic Signal Volume Data 2017",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/0514134b-6ec4-48eb-b060-feaaad91581e/download/traffic_signal_volume_data_2017.zip"
+        },
+        {
+          "name": "Traffic Signal Volume Data 2016",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/60bf2da1-85c6-4cec-9edc-8dac90a516f8/download/traffic_signal_volume_data_2016.zip"
+        },
+        {
+          "name": "Traffic Signal Volume Data 2015",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/3901f85e-45c8-4809-84ad-19f9e980a246/download/traffic_signal_volume_data_2015.zip"
+        },
+        {
+          "name": "Traffic Signal Volume Data 2014",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/fef12215-683b-4c5e-8210-5c152036a4d2/download/traffic_signal_volume_data_2014.zip"
+        },
+        {
+          "name": "Traffic Signal Volume Data November 2026",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/13172cb8-4e30-48de-82dc-e5b93f7279b2/download/traffic_signal_volume_data_november_2026.zip"
+        }
+      ],
+      "chosen": {
+        "name": "Traffic Signal Volume Data October 2025",
+        "url": "https://opendata.transport.vic.gov.au/dataset/331b846b-1e18-415f-a3f3-ce4198d86c82/resource/0e07a36b-df09-486c-8181-3560d4244530/download/traffic_signal_volume_data_october_2025.zip"
+      },
+      "download": {
+        "file": "scats_sample_traffic_signal_volume_data_october_2025.zip",
+        "status": "OK",
+        "bytes": 139462718,
+        "elapsed_s": 57.91
+      },
+      "zip_member_count": 31,
+      "zip_members_sample": [
+        "VSDATA_20251001.csv",
+        "VSDATA_20251024.csv",
+        "VSDATA_20251029.csv",
+        "VSDATA_20251010.csv",
+        "VSDATA_20251002.csv",
+        "VSDATA_20251016.csv",
+        "VSDATA_20251003.csv",
+        "VSDATA_20251004.csv",
+        "VSDATA_20251023.csv",
+        "VSDATA_20251009.csv"
+      ],
+      "scats_csv_preview": {
+        "member": "VSDATA_20251001.csv",
+        "num_cols": 103,
+        "cols_head": [
+          "NB_SCATS_SITE",
+          "QT_INTERVAL_COUNT",
+          "NB_DETECTOR",
+          "V00",
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "V11"
+        ],
+        "cols_tail": [
+          "V94",
+          "V95",
+          "NM_REGION",
+          "CT_RECORDS",
+          "QT_VOLUME_24HOUR",
+          "CT_ALARM_24HOUR"
+        ],
+        "row1_head": [
+          "100",
+          "2025-10-01",
+          "1",
+          "2",
+          "2",
+          "3",
+          "2",
+          "1",
+          "2",
+          "0"
+        ]
+      }
+    },
+    "victorian_signals": {
+      "title": "Victorian Traffic Signals",
+      "name": "victorian-traffic-signals",
+      "license": "CC-BY-4.0",
+      "resource_count": 1,
+      "resources_preview": [
+        {
+          "name": "Victorian Traffic Signals",
+          "format": "CSV",
+          "url": "https://opendata.transport.vic.gov.au/dataset/923af458-363d-469f-bc5e-84746a80b9a2/resource/1036a318-8867-4dc6-bd84-fc3bcd6cbdb9/download/victorian_traffic_signals.csv"
+        }
+      ],
+      "download": {
+        "file": "victorian_signals.csv",
+        "status": "OK",
+        "bytes": 301397,
+        "elapsed_s": 2.58
+      }
+    },
+    "planned_disruptions": {
+      "title": "Planned Disruptions - Road",
+      "name": "planned-disruptions-road",
+      "license": "CC-BY-4.0",
+      "resource_count": 1,
+      "resources_preview": [
+        {
+          "name": "Planned Disruptions - Road",
+          "format": "API",
+          "url": "https://opendata.transport.vic.gov.au/dataset/1a3d931e-12f9-49b8-ab7a-7ae8c9a299eb/resource/337dcdcd-defd-427f-b3f7-e06954b853d8/download/planned_road_disruptions.openapi.json"
+        }
+      ],
+      "download": {
+        "file": "planned_disruptions.json",
+        "status": "OK",
+        "bytes": 14526,
+        "elapsed_s": 0.85
+      },
+      "json_keys": [
+        "openapi",
+        "info",
+        "servers",
+        "paths",
+        "components",
+        "security"
+      ]
+    },
+    "unplanned_disruptions": {
+      "title": "Unplanned Disruptions - Road",
+      "name": "unplanned-disruptions-road",
+      "license": "CC-BY-4.0",
+      "resource_count": 1,
+      "resources_preview": [
+        {
+          "name": "Unplanned Disruptions - Road - v3",
+          "format": "API",
+          "url": "https://opendata.transport.vic.gov.au/dataset/af595015-e191-45e5-ab89-6ebca7257e54/resource/1b185c7f-d4b2-404d-a65c-b5a80da7582d/download/unplanned_road_disruptions_v3.openapi.json"
+        }
+      ],
+      "download": {
+        "file": "unplanned_disruptions.json",
+        "status": "OK",
+        "bytes": 10753,
+        "elapsed_s": 1.6
+      },
+      "json_keys": [
+        "openapi",
+        "info",
+        "servers",
+        "security",
+        "paths",
+        "components"
+      ]
+    },
+    "config_sheets": {
+      "title": "Traffic Signal Configuration Data Sheets",
+      "name": "traffic-signal-configuration-data-sheets",
+      "license": "CC-BY-4.0",
+      "resource_count": 27,
+      "resources_preview": [
+        {
+          "name": "Traffic Signal Configuration Data Sheets 0-249",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/3d5b2b43-4c28-4e7a-b268-761545755a9c/download/0-249.zip"
+        },
+        {
+          "name": "Traffic Signal Configuration Data Sheets 250-499",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/faa14a64-62b1-4465-8869-eda72c6dfab5/download/250-499.zip"
+        },
+        {
+          "name": "Traffic Signal Configuration Data Sheets 500-749",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/f3eedaa6-2138-4475-98ac-212973c8d13e/download/500-749.zip"
+        },
+        {
+          "name": "Traffic Signal Configuration Data Sheets 750-999",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/0ef79791-3f73-4d07-9ba2-23de179ad235/download/750-999.zip"
+        },
+        {
+          "name": "Traffic Signal Configuration Data Sheets 1000-1249",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/2e05206b-68f1-4cf4-8f19-f5018268a9dd/download/1000-1249.zip"
+        },
+        {
+          "name": "Traffic Signal Configuration Data Sheets 5500-5749",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/7dc0e8fe-9bba-4e8a-845e-d97972104c2c/download/5500-5749.zip"
+        },
+        {
+          "name": "Traffic Signal Configuration Data Sheets 5750-5999",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/3a729cd5-ab6d-4963-9c08-492af9392c9e/download/5750-5999.zip"
+        },
+        {
+          "name": "Traffic Signal Configuration Data Sheets 6000-6499",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/01b7183d-f667-4044-bcde-83aa8f3fb0c2/download/6000-6499.zip"
+        },
+        {
+          "name": "Traffic Signal Configuration Data Sheets 6500-6999",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/32f107b4-76a3-4f16-9139-accc650f1a73/download/6500-6999.zip"
+        },
+        {
+          "name": "Traffic Signal Configuration Data Sheets 7000up new",
+          "format": "ZIP",
+          "url": "https://opendata.transport.vic.gov.au/dataset/48ec6c0a-994e-4f27-b3b8-bd7ffa86deda/resource/e155ea77-42b3-4c5e-9704-79d08280663d/download/7000up.zip"
+        }
+      ]
+    }
+  },
+  "disk_free_gib_end": 194.62,
+  "elapsed_seconds": 69.35
+}

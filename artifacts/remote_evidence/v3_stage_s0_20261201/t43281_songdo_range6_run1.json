@@ -1,0 +1,468 @@
+{
+  "stage": "v3_S0_wave1_songdo_range6",
+  "started_utc": "2026-11-30T12:13:28Z",
+  "host": "erzhu419-Super-Server",
+  "python": "3.12.3",
+  "record_url": "https://zenodo.org/records/17924857",
+  "coordinate_reference": "EPSG:5186",
+  "local_time_zone": "Asia/Seoul (UTC+09:00)",
+  "disk_free_gib_start": 196.0,
+  "archives": [
+    {
+      "archive": "2022-10-05_A.zip",
+      "url": "https://zenodo.org/records/17924857/files/2022-10-05_A.zip?download=1",
+      "object_bytes": 157557412,
+      "cd_member_count": 10,
+      "status": "CD_PARSED"
+    },
+    {
+      "archive": "2022-10-05_B.zip",
+      "url": "https://zenodo.org/records/17924857/files/2022-10-05_B.zip?download=1",
+      "object_bytes": 193932050,
+      "cd_member_count": 10,
+      "status": "CD_PARSED"
+    },
+    {
+      "archive": "2022-10-05_E.zip",
+      "url": "https://zenodo.org/records/17924857/files/2022-10-05_E.zip?download=1",
+      "object_bytes": 110926937,
+      "cd_member_count": 10,
+      "status": "CD_PARSED"
+    }
+  ],
+  "members": [
+    {
+      "archive": "2022-10-05_A.zip",
+      "member": "2022-10-05_A_AM3.csv",
+      "cd_meta": {
+        "compressed_bytes": 19637188,
+        "uncompressed_bytes": 118908570,
+        "crc32_hex": "f498cbba",
+        "method": 8,
+        "local_header_offset": 137919492
+      },
+      "data_start_offset": 137919542,
+      "transfer": {
+        "status": "DOWNLOADED",
+        "have_bytes": 19637188,
+        "bytes_fetched_this_run": 19637188,
+        "chunks_fetched": 10,
+        "elapsed_s": 1286.703,
+        "avg_kib_per_s": 14.9
+      },
+      "integrity": {
+        "verified": true,
+        "uncompressed_bytes": 118908570,
+        "crc32_hex": "f498cbba"
+      },
+      "inspection": {
+        "member": "2022-10-05_A_AM3.csv",
+        "recording_date": "2022-10-05",
+        "intersection": "A",
+        "session": "AM3",
+        "status": "READ_COMPLETE",
+        "rows": 1163922,
+        "missing_headers": [],
+        "unexpected_headers": [],
+        "duplicate_headers": [],
+        "missing_by_field": {
+          "Vehicle_ID": 0,
+          "Local_Time": 0,
+          "Drone_ID": 0,
+          "Ortho_X": 0,
+          "Ortho_Y": 0,
+          "Local_X": 0,
+          "Local_Y": 0,
+          "Latitude": 0,
+          "Longitude": 0,
+          "Vehicle_Length": 78544,
+          "Vehicle_Width": 78544,
+          "Vehicle_Class": 0,
+          "Vehicle_Speed": 118618,
+          "Vehicle_Acceleration": 119699,
+          "Road_Section": 482213,
+          "Lane_Number": 482213,
+          "Visibility": 0
+        },
+        "invalid_by_field": {
+          "Vehicle_ID": 0,
+          "Local_Time": 0,
+          "Drone_ID": 0,
+          "Ortho_X": 0,
+          "Ortho_Y": 0,
+          "Local_X": 0,
+          "Local_Y": 0,
+          "Latitude": 0,
+          "Longitude": 0,
+          "Vehicle_Length": 0,
+          "Vehicle_Width": 0,
+          "Vehicle_Class": 0,
+          "Vehicle_Speed": 0,
+          "Vehicle_Acceleration": 0,
+          "Road_Section": 0,
+          "Lane_Number": 0,
+          "Visibility": 0
+        },
+        "malformed_rows": 0,
+        "record_time_ms_range": [
+          30077646,
+          31598091
+        ],
+        "local_xy_bounds": {
+          "Local_X": [
+            167368.19,
+            167570.58
+          ],
+          "Local_Y": [
+            532931.55,
+            533158.28
+          ]
+        },
+        "visibility_counts": {
+          "0": 117530,
+          "1": 1046392,
+          "other": 0
+        },
+        "road_sections_distinct": [
+          "1_1",
+          "1_2",
+          "2_1",
+          "2_2",
+          "3_1",
+          "3_2",
+          "3_3",
+          "3_4",
+          "4_2",
+          "4_3"
+        ],
+        "lane_numbers_distinct": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "drones": [
+          {
+            "drone_id": 1,
+            "rows": 513390,
+            "record_time_ms_range": [
+              30077646,
+              31121621
+            ],
+            "record_presence_1s": [
+              [
+                30077,
+                30221
+              ],
+              [
+                30954,
+                31122
+              ]
+            ],
+            "presence_seconds": 312
+          },
+          {
+            "drone_id": 2,
+            "rows": 650532,
+            "record_time_ms_range": [
+              30626253,
+              31598091
+            ],
+            "record_presence_1s": [
+              [
+                30626,
+                30810
+              ],
+              [
+                31422,
+                31599
+              ]
+            ],
+            "presence_seconds": 361
+          }
+        ],
+        "errors": [],
+        "union_presence_seconds": 673,
+        "union_presence_runs": [
+          [
+            30077,
+            30221
+          ],
+          [
+            30626,
+            30810
+          ],
+          [
+            30954,
+            31122
+          ],
+          [
+            31422,
+            31599
+          ]
+        ]
+      },
+      "status": "READ_COMPLETE"
+    },
+    {
+      "archive": "2022-10-05_A.zip",
+      "member": "2022-10-05_A_AM4.csv",
+      "cd_meta": {
+        "compressed_bytes": 14006732,
+        "uncompressed_bytes": 84166739,
+        "crc32_hex": "f3320511",
+        "method": 8,
+        "local_header_offset": 107022712
+      },
+      "data_start_offset": 107022762,
+      "status": "ERROR",
+      "error": "IncompleteRead: IncompleteRead(2079004 bytes read, 18148 more expected)"
+    },
+    {
+      "archive": "2022-10-05_B.zip",
+      "member": "2022-10-05_B_AM3.csv",
+      "cd_meta": {
+        "compressed_bytes": 27522438,
+        "uncompressed_bytes": 181717276,
+        "crc32_hex": "9e3e7a14",
+        "method": 8,
+        "local_header_offset": 152305688
+      },
+      "data_start_offset": 152305738,
+      "status": "ERROR",
+      "error": "IncompleteRead: IncompleteRead(2085976 bytes read, 11176 more expected)"
+    },
+    {
+      "archive": "2022-10-05_B.zip",
+      "member": "2022-10-05_B_AM4.csv",
+      "cd_meta": {
+        "compressed_bytes": 18359242,
+        "uncompressed_bytes": 121742042,
+        "crc32_hex": "38195475",
+        "method": 8,
+        "local_header_offset": 114837083
+      },
+      "data_start_offset": 114837133,
+      "status": "ERROR",
+      "error": "IncompleteRead: IncompleteRead(2075748 bytes read, 21404 more expected)"
+    },
+    {
+      "archive": "2022-10-05_E.zip",
+      "member": "2022-10-05_E_AM3.csv",
+      "cd_meta": {
+        "compressed_bytes": 13989485,
+        "uncompressed_bytes": 72004042,
+        "crc32_hex": "b2eb29a8",
+        "method": 8,
+        "local_header_offset": 10070812
+      },
+      "data_start_offset": 10070862,
+      "transfer": {
+        "status": "DOWNLOADED",
+        "have_bytes": 13989485,
+        "bytes_fetched_this_run": 13989485,
+        "chunks_fetched": 7,
+        "elapsed_s": 820.038,
+        "avg_kib_per_s": 16.66
+      },
+      "integrity": {
+        "verified": true,
+        "uncompressed_bytes": 72004042,
+        "crc32_hex": "b2eb29a8"
+      },
+      "inspection": {
+        "member": "2022-10-05_E_AM3.csv",
+        "recording_date": "2022-10-05",
+        "intersection": "E",
+        "session": "AM3",
+        "status": "READ_COMPLETE",
+        "rows": 697807,
+        "missing_headers": [],
+        "unexpected_headers": [],
+        "duplicate_headers": [],
+        "missing_by_field": {
+          "Vehicle_ID": 0,
+          "Local_Time": 0,
+          "Drone_ID": 0,
+          "Ortho_X": 0,
+          "Ortho_Y": 0,
+          "Local_X": 0,
+          "Local_Y": 0,
+          "Latitude": 0,
+          "Longitude": 0,
+          "Vehicle_Length": 30389,
+          "Vehicle_Width": 30389,
+          "Vehicle_Class": 0,
+          "Vehicle_Speed": 40104,
+          "Vehicle_Acceleration": 40931,
+          "Road_Section": 203620,
+          "Lane_Number": 203620,
+          "Visibility": 0
+        },
+        "invalid_by_field": {
+          "Vehicle_ID": 0,
+          "Local_Time": 0,
+          "Drone_ID": 0,
+          "Ortho_X": 0,
+          "Ortho_Y": 0,
+          "Local_X": 0,
+          "Local_Y": 0,
+          "Latitude": 0,
+          "Longitude": 0,
+          "Vehicle_Length": 0,
+          "Vehicle_Width": 0,
+          "Vehicle_Class": 0,
+          "Vehicle_Speed": 0,
+          "Vehicle_Acceleration": 0,
+          "Road_Section": 0,
+          "Lane_Number": 0,
+          "Visibility": 0
+        },
+        "malformed_rows": 0,
+        "record_time_ms_range": [
+          30059787,
+          31740200
+        ],
+        "local_xy_bounds": {
+          "Local_X": [
+            167544.78,
+            167715.5
+          ],
+          "Local_Y": [
+            532646.07,
+            532877.38
+          ]
+        },
+        "visibility_counts": {
+          "0": 39272,
+          "1": 658535,
+          "other": 0
+        },
+        "road_sections_distinct": [
+          "1_1",
+          "1_2",
+          "1_3",
+          "2_1",
+          "2_2",
+          "3_1",
+          "3_2",
+          "3_4",
+          "3_5",
+          "3_6"
+        ],
+        "lane_numbers_distinct": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "drones": [
+          {
+            "drone_id": 2,
+            "rows": 697807,
+            "record_time_ms_range": [
+              30059787,
+              31740200
+            ],
+            "record_presence_1s": [
+              [
+                30059,
+                30180
+              ],
+              [
+                30479,
+                30602
+              ],
+              [
+                30837,
+                30960
+              ],
+              [
+                31189,
+                31397
+              ],
+              [
+                31623,
+                31741
+              ]
+            ],
+            "presence_seconds": 693
+          }
+        ],
+        "errors": [],
+        "union_presence_seconds": 693,
+        "union_presence_runs": [
+          [
+            30059,
+            30180
+          ],
+          [
+            30479,
+            30602
+          ],
+          [
+            30837,
+            30960
+          ],
+          [
+            31189,
+            31397
+          ],
+          [
+            31623,
+            31741
+          ]
+        ]
+      },
+      "status": "READ_COMPLETE"
+    },
+    {
+      "archive": "2022-10-05_E.zip",
+      "member": "2022-10-05_E_AM4.csv",
+      "cd_meta": {
+        "compressed_bytes": 8105277,
+        "uncompressed_bytes": 45703095,
+        "crc32_hex": "f40aa27e",
+        "method": 8,
+        "local_header_offset": 39057325
+      },
+      "data_start_offset": 39057375,
+      "transfer": {
+        "status": "DEADLINE_REACHED",
+        "have_bytes": 0,
+        "expected_bytes": 8105277,
+        "elapsed_s": 0.0
+      },
+      "status": "DEADLINE_REACHED"
+    }
+  ],
+  "session_overlap_1s": {
+    "AM3": {
+      "per_site_presence_seconds": {
+        "A": 673,
+        "E": 693
+      },
+      "pairwise_overlap": {
+        "A_E": {
+          "overlap_seconds": 109,
+          "overlap_runs": [
+            [
+              30077,
+              30180
+            ],
+            [
+              30954,
+              30960
+            ]
+          ]
+        }
+      },
+      "all_three_overlap": null
+    }
+  },
+  "verified_member_count": 2,
+  "elapsed_seconds": 3746.266
+}

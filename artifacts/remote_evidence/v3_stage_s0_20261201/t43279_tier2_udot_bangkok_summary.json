@@ -1,0 +1,620 @@
+{
+  "stage": "v3_S0_wave1_tier2_and_discovery",
+  "started_utc": "2026-11-30T12:08:09Z",
+  "host": "erzhu419-Super-Server",
+  "python": "3.12.3",
+  "root": "/home/erzhu419/NaturePaper_PINN_ST_runs/v3_stage_s0",
+  "disk_free_gib_start": 196.01,
+  "disk_total_gib": 936.79,
+  "bangkok_sathorn": {
+    "article_id": 14643411,
+    "api_url": "https://api.figshare.com/v2/articles/14643411",
+    "available_extractors": {},
+    "status": "ERROR",
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "traffident_github": {
+    "repo": "XAITraffic/XTraffic",
+    "default_branch": "main",
+    "description": null,
+    "pushed_at": "2026-09-08T12:24:51Z",
+    "stars": 38,
+    "readme_chars": 3433,
+    "readme_links": [
+      "https://github.com/XAITraffic/XTraffic/blob/main/xtraffic-metadata.json",
+      "https://github.com/liuxu77/LargeST",
+      "https://github.com/your-username/XTraffic-dataset.git",
+      "https://www.kaggle.com/datasets/gpxlcj/xtraffic/"
+    ],
+    "root_entries": [
+      {
+        "name": ".gitignore",
+        "type": "file",
+        "size": 32
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "size": 3433
+      },
+      {
+        "name": "causal_analysis",
+        "type": "dir",
+        "size": 0
+      },
+      {
+        "name": "classification",
+        "type": "dir",
+        "size": 0
+      },
+      {
+        "name": "process",
+        "type": "dir",
+        "size": 0
+      },
+      {
+        "name": "xtraffic-metadata.json",
+        "type": "file",
+        "size": 19509
+      }
+    ],
+    "status": "OK"
+  },
+  "traffident_site": {
+    "url": "https://xaitraffic.github.io/",
+    "http_status": 200,
+    "data_links": [
+      "https://github.com/XAITraffic/XTraffic/blob/main/xtraffic-metadata.json",
+      "https://github.com/xaitraffic/xtraffic",
+      "https://github.githubassets.com/favicons/favicon.png",
+      "https://www.kaggle.com/datasets/gpxlcj/xtraffic",
+      "https://www.kaggle.com/static/images/favicon.ico"
+    ],
+    "status": "OK"
+  },
+  "resco_github": {
+    "repo": "Pi-Star-Lab/RESCO",
+    "default_branch": "main",
+    "description": "Reinforcement Learning Benchmarks for Traffic Signal Control (RESCO)",
+    "pushed_at": "2025-12-11T18:20:47Z",
+    "stars": 192,
+    "status": "ERROR",
+    "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "numo_github": {
+    "repo": "ToyotaInfoTech/numo",
+    "default_branch": "master",
+    "description": "City-scale SUMO traffic scenario of Nagoya, Japan",
+    "pushed_at": "2026-09-04T11:30:04Z",
+    "stars": 14,
+    "readme_chars": 7801,
+    "readme_links": [
+      "https://doi.org/10.1109/VNC61989.2024.10575975",
+      "https://eclipse.dev/sumo/",
+      "https://sumo.dlr.de/docs/Simulation/Output/FCDOutput.html"
+    ],
+    "root_entries": [
+      {
+        "name": ".gitignore",
+        "type": "file",
+        "size": 5
+      },
+      {
+        "name": "LICENSE.md",
+        "type": "file",
+        "size": 8348
+      },
+      {
+        "name": "README.md",
+        "type": "file",
+        "size": 7816
+      },
+      {
+        "name": "docker",
+        "type": "dir",
+        "size": 0
+      },
+      {
+        "name": "nagoya.net.xml",
+        "type": "file",
+        "size": 15706083
+      },
+      {
+        "name": "nagoya.sumocfg",
+        "type": "file",
+        "size": 2377
+      },
+      {
+        "name": "nagoya_waut.add.xml",
+        "type": "file",
+        "size": 7040927
+      },
+      {
+        "name": "resources",
+        "type": "dir",
+        "size": 0
+      },
+      {
+        "name": "routes",
+        "type": "dir",
+        "size": 0
+      }
+    ],
+    "status": "OK"
+  },
+  "udot_atspm_8229485": {
+    "record_id": 8229485,
+    "api_url": "https://zenodo.org/api/records/8229485",
+    "http_status": 200,
+    "title": "Data Fusion for Signalized Arterial Performance Measurement - ATSPM Dataset",
+    "doi": "10.5281/zenodo.8229485",
+    "license": "cc-by-4.0",
+    "publication_date": "2023-08-09",
+    "file_count": 128,
+    "total_catalog_bytes": 23512118839,
+    "downloaded_bytes": 8719706,
+    "files": [
+      {
+        "key": "MovementTypes.csv",
+        "size": 128,
+        "md5_expected": "beee3668ae5c4b13208af4c954e1d09e",
+        "url": "https://zenodo.org/api/records/8229485/files/MovementTypes.csv/content",
+        "download": {
+          "status": "DOWNLOADED_VERIFIED",
+          "bytes": 128,
+          "md5": "beee3668ae5c4b13208af4c954e1d09e",
+          "elapsed_s": 1.095,
+          "attempts": 1
+        },
+        "inspection": {
+          "file": "MovementTypes.csv",
+          "bytes": 128,
+          "ext": ".csv",
+          "csv_inspection": {
+            "delimiter": ",",
+            "columns": [
+              "MovementTypeID",
+              "Description",
+              "Abbreviation",
+              "DisplayOrder"
+            ],
+            "num_columns": 4,
+            "scanned_rows": 5,
+            "scan_truncated": false,
+            "sample_rows": [
+              [
+                "1",
+                "Thru",
+                "T",
+                "3"
+              ],
+              [
+                "2",
+                "Right",
+                "R",
+                "5"
+              ],
+              [
+                "3",
+                "Left",
+                "L",
+                "1"
+              ]
+            ],
+            "time_bounds_lex": {},
+            "sample_unique_values": {}
+          }
+        }
+      },
+      {
+        "key": "Lanetypes.csv",
+        "size": 158,
+        "md5_expected": "f805d0213a3d614f38502e57489fd22e",
+        "url": "https://zenodo.org/api/records/8229485/files/Lanetypes.csv/content",
+        "download": {
+          "status": "DOWNLOADED_VERIFIED",
+          "bytes": 158,
+          "md5": "f805d0213a3d614f38502e57489fd22e",
+          "elapsed_s": 1.024,
+          "attempts": 1
+        },
+        "inspection": {
+          "file": "Lanetypes.csv",
+          "bytes": 158,
+          "ext": ".csv",
+          "csv_inspection": {
+            "delimiter": ",",
+            "columns": [
+              "LaneTypeID",
+              "Description",
+              "Abbreviation"
+            ],
+            "num_columns": 3,
+            "scanned_rows": 7,
+            "scan_truncated": false,
+            "sample_rows": [
+              [
+                "1",
+                "Vehicle",
+                "V"
+              ],
+              [
+                "2",
+                "Bike",
+                "Bike"
+              ],
+              [
+                "3",
+                "Pedestrian",
+                "Ped"
+              ]
+            ],
+            "time_bounds_lex": {},
+            "sample_unique_values": {}
+          }
+        }
+      },
+      {
+        "key": "Approaches.csv",
+        "size": 7322,
+        "md5_expected": "e04ac367530939cf8d83ce3b9c536409",
+        "url": "https://zenodo.org/api/records/8229485/files/Approaches.csv/content",
+        "download": {
+          "status": "DOWNLOADED_VERIFIED",
+          "bytes": 7322,
+          "md5": "e04ac367530939cf8d83ce3b9c536409",
+          "elapsed_s": 0.767,
+          "attempts": 1
+        },
+        "inspection": {
+          "file": "Approaches.csv",
+          "bytes": 7322,
+          "ext": ".csv",
+          "csv_inspection": {
+            "delimiter": ",",
+            "columns": [
+              "ApproachID",
+              "SignalID",
+              "DirectionTypeID",
+              "Description",
+              "MPH",
+              "ProtectedPhaseNumber",
+              "IsProtectedPhaseOverlap",
+              "PermissivePhaseNumber",
+              "VersionID",
+              "IsPermissivePhaseOverlap"
+            ],
+            "num_columns": 10,
+            "scanned_rows": 192,
+            "scan_truncated": false,
+            "sample_rows": [
+              [
+                "2731",
+                "7076",
+                "1",
+                "NBT Ph2",
+                "45",
+                "2",
+                "0",
+                "",
+                "1110",
+                "0"
+              ],
+              [
+                "2732",
+                "7076",
+                "2",
+                "SBT Ph6",
+                "45",
+                "6",
+                "0",
+                "",
+                "1110",
+                "0"
+              ],
+              [
+                "2901",
+                "7122",
+                "1",
+                "NBT Ph2",
+                "",
+                "2",
+                "0",
+                "",
+                "1119",
+                "0"
+              ]
+            ],
+            "time_bounds_lex": {},
+            "sample_unique_values": {
+              "SignalID": [
+                "7076",
+                "7122",
+                "7123",
+                "7124",
+                "7125",
+                "7126",
+                "7127",
+                "7128",
+                "7129",
+                "7180",
+                "7181",
+                "7182",
+                "7183",
+                "7184",
+                "7185",
+                "7186",
+                "7187",
+                "7188",
+                "7189",
+                "7190"
+              ],
+              "ProtectedPhaseNumber": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8"
+              ],
+              "IsProtectedPhaseOverlap": [
+                "-1",
+                "0"
+              ],
+              "PermissivePhaseNumber": [
+                "2",
+                "3",
+                "4",
+                "6",
+                "8"
+              ],
+              "IsPermissivePhaseOverlap": [
+                "-1",
+                "0"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "key": "Detectors.csv",
+        "size": 1579426,
+        "md5_expected": "c55f62a850577fd329ebcef74676f49d",
+        "url": "https://zenodo.org/api/records/8229485/files/Detectors.csv/content",
+        "download": {
+          "status": "DOWNLOADED_VERIFIED",
+          "bytes": 1579426,
+          "md5": "c55f62a850577fd329ebcef74676f49d",
+          "elapsed_s": 29.661,
+          "attempts": 1
+        },
+        "inspection": {
+          "file": "Detectors.csv",
+          "bytes": 1579426,
+          "ext": ".csv",
+          "csv_inspection": {
+            "delimiter": ",",
+            "columns": [
+              "ID",
+              "DetectorID",
+              "DetChannel",
+              "DistanceFromStopBar",
+              "MinSpeedFilter",
+              "DateAdded",
+              "DateDisabled",
+              "LaneNumber",
+              "MovementTypeID",
+              "LaneTypeID",
+              "DecisionPoint",
+              "MovementDelay",
+              "ApproachID",
+              "DetectionHardwareID",
+              "LatencyCorrection"
+            ],
+            "num_columns": 15,
+            "scanned_rows": 32965,
+            "scan_truncated": false,
+            "sample_rows": [
+              [
+                "2",
+                "101006",
+                "6",
+                "",
+                "",
+                "10/9/2015",
+                "",
+                "1",
+                "1",
+                "2",
+                "",
+                ""
+              ],
+              [
+                "3",
+                "101005",
+                "5",
+                "",
+                "",
+                "10/9/2015",
+                "",
+                "1",
+                "1",
+                "1",
+                "",
+                ""
+              ],
+              [
+                "4",
+                "101007",
+                "7",
+                "",
+                "",
+                "10/9/2015",
+                "",
+                "1",
+                "2",
+                "1",
+                "",
+                ""
+              ]
+            ],
+            "time_bounds_lex": {
+              "DateAdded": [
+                "1/1/2019",
+                "9/9/2017"
+              ]
+            },
+            "sample_unique_values": {
+              "DetectorID": [
+                "101005",
+                "101006",
+                "101007",
+                "101014",
+                "101015",
+                "101016",
+                "101023",
+                "101024",
+                "101030",
+                "101031",
+                "102502",
+                "102503",
+                "102504",
+                "102506",
+                "102507",
+                "102508",
+                "102510",
+                "102511",
+                "102512",
+                "102514"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "key": "All Important tables.xls",
+        "size": 7132672,
+        "md5_expected": "e0ae2eca67526840d052954beec928d7",
+        "url": "https://zenodo.org/api/records/8229485/files/All%20Important%20tables.xls/content",
+        "download": {
+          "status": "DOWNLOADED_VERIFIED",
+          "bytes": 7132672,
+          "md5": "e0ae2eca67526840d052954beec928d7",
+          "elapsed_s": 659.093,
+          "attempts": 3
+        },
+        "inspection": {
+          "file": "All Important tables.xls",
+          "bytes": 7132672,
+          "ext": ".xls"
+        }
+      },
+      {
+        "key": "5_7076.csv",
+        "size": 83803280,
+        "md5_expected": "590cde749b73eef86cd2ff87e2590cc4",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7076.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 22572380
+        }
+      },
+      {
+        "key": "5_7127.csv",
+        "size": 95704467,
+        "md5_expected": "8ca17ccbada51e16a1b990d65c090284",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7127.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 0
+        }
+      },
+      {
+        "key": "5_7129.csv",
+        "size": 115315367,
+        "md5_expected": "a6d2c6248975b5f288dca4879b5a333a",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7129.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 0
+        }
+      },
+      {
+        "key": "5_7126.csv",
+        "size": 145751006,
+        "md5_expected": "97fc634de99c3226eebb993ecac3f206",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7126.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 0
+        }
+      },
+      {
+        "key": "5_7128.csv",
+        "size": 146214813,
+        "md5_expected": "0f973f012bec37ea5c7ef98c0f001398",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7128.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 0
+        }
+      },
+      {
+        "key": "5_7123.csv",
+        "size": 163296620,
+        "md5_expected": "92dcf2a97c5d2a93ae1708809bcbdbd0",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7123.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 0
+        }
+      },
+      {
+        "key": "5_7124.csv",
+        "size": 169069463,
+        "md5_expected": "c42c23abf60d75726c9d56a82e5a0853",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7124.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 0
+        }
+      },
+      {
+        "key": "5_7122.csv",
+        "size": 272367944,
+        "md5_expected": "ed4be1e47628bb152822dc39db4b4705",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7122.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 0
+        }
+      },
+      {
+        "key": "5_7181.csv",
+        "size": 286064180,
+        "md5_expected": "59c7c75ffbab42db0b54344241d254d5",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7181.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 0
+        }
+      },
+      {
+        "key": "5_7125.csv",
+        "size": 290814399,
+        "md5_expected": "fae1ed545b1bf75ebe0e5388c857a72f",
+        "url": "https://zenodo.org/api/records/8229485/files/5_7125.csv/content",
+        "download": {
+          "status": "DEADLINE_REACHED",
+          "bytes": 0
+        }
+      }
+    ],
+    "status": "OK"
+  },
+  "disk_free_gib_end": 195.78,
+  "elapsed_seconds": 2436.414
+}

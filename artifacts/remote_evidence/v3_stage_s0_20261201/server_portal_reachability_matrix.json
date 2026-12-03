@@ -1,0 +1,20 @@
+{
+  "date_asia_shanghai": "2026-12-01",
+  "purpose": "Sanctioned read-only HTTP portal reachability and disk inventory across online Scheduleurm nodes",
+  "nodes": {
+    "gpu1": {
+      "task_id": "t43693",
+      "host": "huiwei-Super-Server",
+      "free_gib": 150.63,
+      "http_200_portals": ["paris (opendata.paris.fr)", "melbourne (opendata.transport.vic.gov.au)", "kaggle_page (gpxlcj/xtraffic)", "mendeley (Dongguan ftzzmh2cmt)", "zenodo (UDOT 8229485 / Songdo 17924857)"],
+      "http_403_portals": ["austin (data.austintexas.gov)", "madrid (datos.madrid.es)", "figshare (Bangkok 14643411)"]
+    },
+    "gpu2": {
+      "task_id": "t43694",
+      "host": "erzhu419-Super-Server",
+      "free_gib": 196.46,
+      "http_200_portals": ["paris (opendata.paris.fr)", "melbourne (opendata.transport.vic.gov.au)", "kaggle_page (gpxlcj/xtraffic)", "mendeley (Dongguan ftzzmh2cmt)", "zenodo (UDOT 8229485 / Songdo 17924857)"],
+      "http_403_portals": ["austin (data.austintexas.gov)", "madrid (datos.madrid.es)", "figshare (Bangkok 14643411)"]
+    }
+  }
+}
