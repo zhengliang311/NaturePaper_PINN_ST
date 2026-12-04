@@ -1,0 +1,1859 @@
+{
+  "stage": "V7_1A_udot_biff8_official_atspm_and_4model",
+  "xls_biff8_audit": {
+    "parser": "full_pure_python_ole2_biff8_with_difat_continue",
+    "n_difat_sectors": 109,
+    "n_sst_strings": 30606,
+    "sheets_summary": {
+      "Approaches": {
+        "n_rows": 192,
+        "headers": [
+          "ApproachID",
+          "SignalID",
+          "DirectionTypeID",
+          "Description",
+          "MPH",
+          "ProtectedPhaseNumber",
+          "IsProtectedPhaseOverlap",
+          "PermissivePhaseNumber",
+          "VersionID",
+          "IsPermissivePhaseOverlap"
+        ],
+        "sample_row": {
+          "ApproachID": 2731,
+          "SignalID": "7076",
+          "DirectionTypeID": 1,
+          "Description": "NBT Ph2",
+          "MPH": 45,
+          "ProtectedPhaseNumber": 2,
+          "IsProtectedPhaseOverlap": 0,
+          "VersionID": 1110,
+          "IsPermissivePhaseOverlap": 0
+        }
+      },
+      "ApproachRoute": {
+        "n_rows": 62,
+        "headers": [
+          "ApproachRouteId",
+          "RouteName"
+        ],
+        "sample_row": {
+          "ApproachRouteId": 1,
+          "RouteName": "R1: Riverdale Rd"
+        }
+      },
+      "ControllerTypes": {
+        "n_rows": 8,
+        "headers": [
+          "ControllerTypeID",
+          "Description",
+          "SNMPPort",
+          "FTPDirectory",
+          "ActiveFTP"
+        ],
+        "sample_row": {
+          "ControllerTypeID": 1,
+          "Description": "ASC3",
+          "SNMPPort": 161,
+          "FTPDirectory": "//Set1",
+          "ActiveFTP": -1
+        }
+      },
+      "DetectionHardwares": {
+        "n_rows": 6,
+        "headers": [
+          "ID",
+          "Name"
+        ],
+        "sample_row": {
+          "ID": 0,
+          "Name": "Unknown"
+        }
+      },
+      "DetectionTypeDetector": {
+        "n_rows": 34516,
+        "headers": [
+          "ID",
+          "DetectionTypeID"
+        ],
+        "sample_row": {
+          "ID": 2,
+          "DetectionTypeID": 4
+        }
+      },
+      "DetectionTypeMetricTypes": {
+        "n_rows": 16,
+        "headers": [
+          "DetectionType_DetectionTypeID",
+          "MetricType_MetricID"
+        ],
+        "sample_row": {
+          "DetectionType_DetectionTypeID": 1,
+          "MetricType_MetricID": 1
+        }
+      },
+      "DetectionTypes": {
+        "n_rows": 6,
+        "headers": [
+          "DetectionTypeID",
+          "Description"
+        ],
+        "sample_row": {
+          "DetectionTypeID": 1,
+          "Description": "Basic"
+        }
+      },
+      "DetectorComments": {
+        "n_rows": 4764,
+        "headers": [
+          "CommentID",
+          "ID",
+          "TimeStamp",
+          "CommentText"
+        ],
+        "sample_row": {
+          "CommentID": 2,
+          "ID": 2,
+          "TimeStamp": 42690.70004452546,
+          "CommentText": "Bike lane"
+        }
+      },
+      "Detectors": {
+        "n_rows": 32965,
+        "headers": [
+          "ID",
+          "DetectorID",
+          "DetChannel",
+          "DistanceFromStopBar",
+          "MinSpeedFilter",
+          "DateAdded",
+          "DateDisabled",
+          "LaneNumber",
+          "MovementTypeID",
+          "LaneTypeID",
+          "DecisionPoint",
+          "MovementDelay",
+          "ApproachID",
+          "DetectionHardwareID",
+          "LatencyCorrection",
+          "SignalID"
+        ],
+        "sample_row": {
+          "ID": 2,
+          "DetectorID": "101006",
+          "DetChannel": 6,
+          "DateAdded": "2015-10-09",
+          "LaneNumber": 1,
+          "MovementTypeID": 1,
+          "LaneTypeID": 2,
+          "ApproachID": 11,
+          "DetectionHardwareID": 0,
+          "LatencyCorrection": 0
+        }
+      },
+      "DirectionTypes": {
+        "n_rows": 8,
+        "headers": [
+          "DirectionTypeID",
+          "Description",
+          "Abbreviation",
+          "DisplayOrder"
+        ],
+        "sample_row": {
+          "DirectionTypeID": 1,
+          "Description": "Northbound",
+          "Abbreviation": "NB",
+          "DisplayOrder": 3
+        }
+      },
+      "LaneTypes": {
+        "n_rows": 7,
+        "headers": [
+          "LaneTypeID",
+          "Description",
+          "Abbreviation"
+        ],
+        "sample_row": {
+          "LaneTypeID": 1,
+          "Description": "Vehicle",
+          "Abbreviation": "V"
+        }
+      },
+      "MetricCommentMetricTypes": {
+        "n_rows": 1205,
+        "headers": [
+          "MetricComment_CommentID",
+          "MetricType_MetricID"
+        ],
+        "sample_row": {
+          "MetricComment_CommentID": 1,
+          "MetricType_MetricID": 1
+        }
+      },
+      "MetricComments": {
+        "n_rows": 962,
+        "headers": [
+          "CommentID",
+          "SignalID",
+          "TimeStamp",
+          "CommentText",
+          "VersionID"
+        ],
+        "sample_row": {
+          "CommentID": 1,
+          "SignalID": "5163",
+          "TimeStamp": 42691.65589228009,
+          "CommentText": "Note: Signal removed on 10/13/2014",
+          "VersionID": 370
+        }
+      },
+      "MetricsFilterTypes": {
+        "n_rows": 3,
+        "headers": [
+          "FilterID",
+          "FilterName"
+        ],
+        "sample_row": {
+          "FilterID": 1,
+          "FilterName": "Signal ID"
+        }
+      },
+      "MetricTypes": {
+        "n_rows": 27,
+        "headers": [
+          "MetricID",
+          "ChartName",
+          "Abbreviation",
+          "ShowOnWebsite",
+          "ShowOnAggregationSite"
+        ],
+        "sample_row": {
+          "MetricID": 1,
+          "ChartName": "Purdue Phase Termination",
+          "Abbreviation": "PPT",
+          "ShowOnWebsite": -1,
+          "ShowOnAggregationSite": 0
+        }
+      },
+      "MovementTypes": {
+        "n_rows": 5,
+        "headers": [
+          "MovementTypeID",
+          "Description",
+          "Abbreviation",
+          "DisplayOrder"
+        ],
+        "sample_row": {
+          "MovementTypeID": 1,
+          "Description": "Thru",
+          "Abbreviation": "T",
+          "DisplayOrder": 3
+        }
+      },
+      "Region": {
+        "n_rows": 5,
+        "headers": [
+          "ID",
+          "Description"
+        ],
+        "sample_row": {
+          "ID": 1,
+          "Description": "Region 1"
+        }
+      },
+      "RoutePhaseDirections": {
+        "n_rows": 610,
+        "headers": [
+          "Id",
+          "RouteSignalId",
+          "Phase",
+          "DirectionTypeId",
+          "IsOverlap",
+          "IsPrimaryApproach"
+        ],
+        "sample_row": {
+          "Id": 1,
+          "RouteSignalId": 1,
+          "Phase": 6,
+          "DirectionTypeId": 3,
+          "IsOverlap": 0,
+          "IsPrimaryApproach": -1
+        }
+      },
+      "Routes": {
+        "n_rows": 65,
+        "headers": [
+          "Id",
+          "RouteName"
+        ],
+        "sample_row": {
+          "Id": 1,
+          "RouteName": "R1: Riverdale Rd"
+        }
+      },
+      "RouteSignals": {
+        "n_rows": 311,
+        "headers": [
+          "Id",
+          "RouteId",
+          "Order",
+          "SignalId"
+        ],
+        "sample_row": {
+          "Id": 298,
+          "RouteId": 63,
+          "Order": 2,
+          "SignalId": "1206"
+        }
+      },
+      "Signals": {
+        "n_rows": 32,
+        "headers": [
+          "SignalID",
+          "Latitude",
+          "Longitude",
+          "PrimaryName",
+          "SecondaryName",
+          "IPAddress",
+          "RegionID",
+          "ControllerTypeID",
+          "Enabled",
+          "VersionID",
+          "VersionActionId",
+          "Note",
+          "Start"
+        ],
+        "sample_row": {
+          "SignalID": "7076",
+          "Latitude": "40.722721",
+          "Longitude": "-111.87121",
+          "PrimaryName": "700 East (SR-71)",
+          "SecondaryName": "2250 S / Sugar House Streetcar",
+          "IPAddress": "10.10.10.10",
+          "RegionID": 2,
+          "ControllerTypeID": 1,
+          "Enabled": -1,
+          "VersionID": 1110,
+          "VersionActionId": 10,
+          "Note": "Initial",
+          "Start": 40544
+        }
+      }
+    },
+    "corridor_10sig_signals": [
+      {
+        "SignalID": "7076",
+        "Latitude": "40.722721",
+        "Longitude": "-111.87121",
+        "PrimaryName": "700 East (SR-71)",
+        "SecondaryName": "2250 S / Sugar House Streetcar",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 1,
+        "Enabled": -1,
+        "VersionID": 1110,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7122",
+        "Latitude": "40.78242356",
+        "Longitude": "-111.8997201",
+        "PrimaryName": "300 West",
+        "SecondaryName": "600 North",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 1,
+        "Enabled": -1,
+        "VersionID": 1119,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7123",
+        "Latitude": "40.78016643",
+        "Longitude": "-111.8996897",
+        "PrimaryName": "300 West",
+        "SecondaryName": "500 North",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 1,
+        "Enabled": -1,
+        "VersionID": 1120,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7123",
+        "Latitude": "40.78016643",
+        "Longitude": "-111.8996897",
+        "PrimaryName": "300 West",
+        "SecondaryName": "500 North",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 1,
+        "Enabled": -1,
+        "VersionID": 2108,
+        "VersionActionId": 4,
+        "Note": "Added 2nd channels for WB/EB Matrix",
+        "Start": "2018-09-25"
+      },
+      {
+        "SignalID": "7124",
+        "Latitude": "40.77590662",
+        "Longitude": "-111.8996801",
+        "PrimaryName": "300 West",
+        "SecondaryName": "300 North",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 1,
+        "Enabled": -1,
+        "VersionID": 1121,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7125",
+        "Latitude": "40.771467",
+        "Longitude": "-111.899735",
+        "PrimaryName": "300 West",
+        "SecondaryName": "North Temple",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 1,
+        "Enabled": -1,
+        "VersionID": 1122,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7126",
+        "Latitude": "40.76931722",
+        "Longitude": "-111.8995912",
+        "PrimaryName": "300 West (US-89)",
+        "SecondaryName": "South Temple",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 4,
+        "Enabled": -1,
+        "VersionID": 1913,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7127",
+        "Latitude": "40.76713252",
+        "Longitude": "-111.8996096",
+        "PrimaryName": "300 West",
+        "SecondaryName": "100 South",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 1,
+        "Enabled": -1,
+        "VersionID": 1123,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7127",
+        "Latitude": "40.76713252",
+        "Longitude": "-111.8996096",
+        "PrimaryName": "300 West",
+        "SecondaryName": "100 South",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 1,
+        "Enabled": -1,
+        "VersionID": 2112,
+        "VersionActionId": 4,
+        "Note": "Added 2nd channels for Matrix",
+        "Start": "2018-09-25"
+      },
+      {
+        "SignalID": "7128",
+        "Latitude": "40.76498459",
+        "Longitude": "-111.8995807",
+        "PrimaryName": "300 West",
+        "SecondaryName": "200 South",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 1,
+        "Enabled": -1,
+        "VersionID": 1124,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7129",
+        "Latitude": "40.76283629",
+        "Longitude": "-111.8995996",
+        "PrimaryName": "300 West",
+        "SecondaryName": "300 South",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 2,
+        "Enabled": -1,
+        "VersionID": 1682,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7129",
+        "Latitude": "40.76283629",
+        "Longitude": "-111.8995996",
+        "PrimaryName": "300 West",
+        "SecondaryName": "300 South",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 2,
+        "Enabled": -1,
+        "VersionID": 2113,
+        "VersionActionId": 4,
+        "Note": "Added 2nd channels for WB/EB Matrix",
+        "Start": "2018-09-25"
+      },
+      {
+        "SignalID": "7181",
+        "Latitude": "40.75849508",
+        "Longitude": "-111.8710594",
+        "PrimaryName": "700 East",
+        "SecondaryName": "500 South",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 4,
+        "Enabled": -1,
+        "VersionID": 1923,
+        "VersionActionId": 10,
+        "Note": "Initial",
+        "Start": "2011-01-01"
+      },
+      {
+        "SignalID": "7181",
+        "Latitude": "40.75849508",
+        "Longitude": "-111.8710594",
+        "PrimaryName": "700 East",
+        "SecondaryName": "500 South",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 4,
+        "Enabled": -1,
+        "VersionID": 2005,
+        "VersionActionId": 4,
+        "Note": "IP change",
+        "Start": "2018-08-17"
+      },
+      {
+        "SignalID": "7181",
+        "Latitude": "40.75849508",
+        "Longitude": "-111.8710594",
+        "PrimaryName": "700 East",
+        "SecondaryName": "500 South",
+        "IPAddress": "10.10.10.10",
+        "RegionID": 2,
+        "ControllerTypeID": 4,
+        "Enabled": -1,
+        "VersionID": 2189,
+        "VersionActionId": 4,
+        "Note": "Detection updates to add SPMs",
+        "Start": "2018-10-31"
+      }
+    ],
+    "corridor_10sig_detectors_may2018": {
+      "7076": {
+        "n_rows": 2,
+        "sample": [
+          {
+            "ID": 5964,
+            "DetectorID": "707602",
+            "DetChannel": 2,
+            "DistanceFromStopBar": 340,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2016-11-16",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "MovementDelay": 15,
+            "ApproachID": 2731,
+            "DetectionHardwareID": 2,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 5965,
+            "DetectorID": "707604",
+            "DetChannel": 4,
+            "DistanceFromStopBar": 340,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2016-11-16",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "MovementDelay": 15,
+            "ApproachID": 2732,
+            "DetectionHardwareID": 2,
+            "LatencyCorrection": 0
+          }
+        ]
+      },
+      "7122": {
+        "n_rows": 32,
+        "sample": [
+          {
+            "ID": 6490,
+            "DetectorID": "712204",
+            "DetChannel": 4,
+            "DateAdded": "2014-08-14",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2901,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6491,
+            "DetectorID": "712205",
+            "DetChannel": 5,
+            "DateAdded": "2014-08-14",
+            "LaneNumber": 2,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2901,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6492,
+            "DetectorID": "712206",
+            "DetChannel": 6,
+            "DateAdded": "2014-08-14",
+            "LaneNumber": 1,
+            "MovementTypeID": 4,
+            "LaneTypeID": 1,
+            "ApproachID": 2901,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6493,
+            "DetectorID": "712208",
+            "DetChannel": 8,
+            "DateAdded": "2015-03-11",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 2,
+            "ApproachID": 2901,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6494,
+            "DetectorID": "712230",
+            "DetChannel": 30,
+            "DateAdded": "2015-03-11",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 4,
+            "ApproachID": 2901,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6495,
+            "DetectorID": "712231",
+            "DetChannel": 31,
+            "DateAdded": "2015-03-11",
+            "LaneNumber": 2,
+            "MovementTypeID": 1,
+            "LaneTypeID": 4,
+            "ApproachID": 2901,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6496,
+            "DetectorID": "712234",
+            "DetChannel": 34,
+            "DateAdded": "2015-04-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2901,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6497,
+            "DetectorID": "712235",
+            "DetChannel": 35,
+            "DateAdded": "2015-04-08",
+            "LaneNumber": 2,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2901,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6498,
+            "DetectorID": "712203",
+            "DetChannel": 3,
+            "DateAdded": "2014-08-14",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 2902,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6499,
+            "DetectorID": "712233",
+            "DetChannel": 33,
+            "DateAdded": "2015-04-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 2902,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6500,
+            "DetectorID": "712212",
+            "DetChannel": 12,
+            "DateAdded": "2014-08-14",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 2903,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6501,
+            "DetectorID": "712239",
+            "DetChannel": 39,
+            "DateAdded": "2015-04-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 2903,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          }
+        ]
+      },
+      "7123": {
+        "n_rows": 12,
+        "sample": [
+          {
+            "ID": 6518,
+            "DetectorID": "712312",
+            "DetChannel": 12,
+            "DistanceFromStopBar": 350,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2016-09-05",
+            "LaneNumber": 0,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "MovementDelay": 15,
+            "ApproachID": 2913,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6519,
+            "DetectorID": "712316",
+            "DetChannel": 16,
+            "DistanceFromStopBar": 260,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2016-09-05",
+            "LaneNumber": 0,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "MovementDelay": 15,
+            "ApproachID": 2913,
+            "DetectionHardwareID": 2,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 6520,
+            "DetectorID": "712310",
+            "DetChannel": 10,
+            "DistanceFromStopBar": 270,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2016-09-05",
+            "LaneNumber": 0,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "MovementDelay": 15,
+            "ApproachID": 2912,
+            "DetectionHardwareID": 2,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 27689,
+            "DetectorID": "712305",
+            "DetChannel": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8762,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27690,
+            "DetectorID": "712306",
+            "DetChannel": 6,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 4,
+            "LaneTypeID": 1,
+            "ApproachID": 8763,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27691,
+            "DetectorID": "712310",
+            "DetChannel": 10,
+            "DistanceFromStopBar": 270,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 0,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8764,
+            "DetectionHardwareID": 2,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 27692,
+            "DetectorID": "712312",
+            "DetChannel": 12,
+            "DistanceFromStopBar": 350,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 0,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8765,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 27693,
+            "DetectorID": "712316",
+            "DetChannel": 16,
+            "DistanceFromStopBar": 260,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 0,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8765,
+            "DetectionHardwareID": 2,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 27694,
+            "DetectorID": "712305",
+            "DetChannel": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8766,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27695,
+            "DetectorID": "712306",
+            "DetChannel": 6,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 4,
+            "LaneTypeID": 1,
+            "ApproachID": 8767,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27696,
+            "DetectorID": "712307",
+            "DetChannel": 7,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8768,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27697,
+            "DetectorID": "712308",
+            "DetChannel": 8,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8769,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          }
+        ]
+      },
+      "7124": {
+        "n_rows": 6,
+        "sample": [
+          {
+            "ID": 27725,
+            "DetectorID": "712402",
+            "DetChannel": 2,
+            "DistanceFromStopBar": 310,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "MovementDelay": 15,
+            "ApproachID": 2914,
+            "DetectionHardwareID": 2,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 27728,
+            "DetectorID": "712404",
+            "DetChannel": 4,
+            "DistanceFromStopBar": 310,
+            "MinSpeedFilter": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "MovementDelay": 15,
+            "ApproachID": 8786,
+            "DetectionHardwareID": 2,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 27734,
+            "DetectorID": "712405",
+            "DetChannel": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8787,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27735,
+            "DetectorID": "712406",
+            "DetChannel": 6,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8788,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27737,
+            "DetectorID": "712407",
+            "DetChannel": 7,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8789,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27739,
+            "DetectorID": "712408",
+            "DetChannel": 8,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8790,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          }
+        ]
+      },
+      "7125": {
+        "n_rows": 45,
+        "sample": [
+          {
+            "ID": 6521,
+            "DetectorID": "712503",
+            "DetChannel": 3,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2915,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6522,
+            "DetectorID": "712504",
+            "DetChannel": 4,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 2,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2915,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6523,
+            "DetectorID": "712505",
+            "DetChannel": 5,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 4,
+            "LaneTypeID": 1,
+            "ApproachID": 2915,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6524,
+            "DetectorID": "712502",
+            "DetChannel": 2,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 2916,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6525,
+            "DetectorID": "712535",
+            "DetChannel": 35,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2917,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6526,
+            "DetectorID": "712536",
+            "DetChannel": 36,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 2,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2917,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6527,
+            "DetectorID": "712525",
+            "DetChannel": 25,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 2918,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6528,
+            "DetectorID": "712514",
+            "DetChannel": 14,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 2919,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6529,
+            "DetectorID": "712515",
+            "DetChannel": 15,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2920,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6530,
+            "DetectorID": "712516",
+            "DetChannel": 16,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 2,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2920,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6531,
+            "DetectorID": "712517",
+            "DetChannel": 17,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 3,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2920,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6532,
+            "DetectorID": "712526",
+            "DetChannel": 26,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2921,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          }
+        ]
+      },
+      "7126": {
+        "n_rows": 7,
+        "sample": [
+          {
+            "ID": 6567,
+            "DetectorID": "712606",
+            "DetChannel": 6,
+            "DateAdded": "2016-10-06",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2923,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6568,
+            "DetectorID": "712601",
+            "DetChannel": 1,
+            "DateAdded": "2016-10-06",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 2924,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6569,
+            "DetectorID": "712602",
+            "DetChannel": 2,
+            "DateAdded": "2016-10-06",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2925,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6570,
+            "DetectorID": "712603",
+            "DetChannel": 3,
+            "DateAdded": "2016-10-06",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2926,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 6572,
+            "DetectorID": "712608",
+            "DetChannel": 8,
+            "DateAdded": "2016-10-06",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2927,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27747,
+            "DetectorID": "712605",
+            "DetChannel": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8791,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27748,
+            "DetectorID": "712607",
+            "DetChannel": 7,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8792,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          }
+        ]
+      },
+      "7127": {
+        "n_rows": 9,
+        "sample": [
+          {
+            "ID": 6573,
+            "DetectorID": "712700",
+            "DetChannel": 2,
+            "DateAdded": "2016-11-16",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 2928,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0
+          },
+          {
+            "ID": 27761,
+            "DetectorID": "712702",
+            "DetChannel": 2,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8801,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27762,
+            "DetectorID": "712701",
+            "DetChannel": 1,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8802,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27763,
+            "DetectorID": "712703",
+            "DetChannel": 3,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8803,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27764,
+            "DetectorID": "712704",
+            "DetChannel": 4,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8804,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27766,
+            "DetectorID": "712705",
+            "DetChannel": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8805,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27767,
+            "DetectorID": "712706",
+            "DetChannel": 6,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8806,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27768,
+            "DetectorID": "712707",
+            "DetChannel": 7,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8807,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27769,
+            "DetectorID": "712708",
+            "DetChannel": 8,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8808,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          }
+        ]
+      },
+      "7129": {
+        "n_rows": 4,
+        "sample": [
+          {
+            "ID": 27781,
+            "DetectorID": "712905",
+            "DetChannel": 5,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8809,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27782,
+            "DetectorID": "712906",
+            "DetChannel": 6,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8810,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27783,
+            "DetectorID": "712907",
+            "DetChannel": 7,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 8811,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          },
+          {
+            "ID": 27784,
+            "DetectorID": "712908",
+            "DetChannel": 8,
+            "DateAdded": "2018-09-25",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 8812,
+            "DetectionHardwareID": 1,
+            "LatencyCorrection": 1.2
+          }
+        ]
+      },
+      "7181": {
+        "n_rows": 77,
+        "sample": [
+          {
+            "ID": 6869,
+            "DetectorID": "718119",
+            "DetChannel": 19,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 3053,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6870,
+            "DetectorID": "718120",
+            "DetChannel": 20,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 2,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 3053,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6871,
+            "DetectorID": "718121",
+            "DetChannel": 21,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 4,
+            "LaneTypeID": 1,
+            "ApproachID": 3053,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6872,
+            "DetectorID": "718118",
+            "DetChannel": 18,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 3054,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6873,
+            "DetectorID": "718131",
+            "DetChannel": 31,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 3055,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6874,
+            "DetectorID": "718132",
+            "DetChannel": 32,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 3056,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6875,
+            "DetectorID": "718133",
+            "DetChannel": 33,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 2,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 3056,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6876,
+            "DetectorID": "718134",
+            "DetChannel": 34,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 3,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 3056,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6877,
+            "DetectorID": "718143",
+            "DetChannel": 43,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 3057,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6878,
+            "DetectorID": "718144",
+            "DetChannel": 44,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 3057,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6879,
+            "DetectorID": "718145",
+            "DetChannel": 45,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 2,
+            "MovementTypeID": 1,
+            "LaneTypeID": 1,
+            "ApproachID": 3057,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          },
+          {
+            "ID": 6880,
+            "DetectorID": "718154",
+            "DetChannel": 54,
+            "DateAdded": "2016-03-08",
+            "LaneNumber": 1,
+            "MovementTypeID": 3,
+            "LaneTypeID": 1,
+            "ApproachID": 3058,
+            "DetectionHardwareID": 0,
+            "LatencyCorrection": 0,
+            "SignalID": 7181
+          }
+        ]
+      }
+    }
+  },
+  "ten_signal_official_ec_inventory": {
+    "7076": {
+      "1": 30614,
+      "8": 30540,
+      "10": 30597,
+      "11": 30619,
+      "81": 651885,
+      "82": 655780
+    },
+    "7122": {
+      "1": 152801,
+      "8": 152777,
+      "10": 152464,
+      "11": 152792,
+      "81": 1884217,
+      "82": 1884323
+    },
+    "7123": {
+      "1": 94761,
+      "8": 94745,
+      "10": 94457,
+      "11": 94761,
+      "81": 923427,
+      "82": 923662
+    },
+    "7124": {
+      "1": 104874,
+      "8": 104890,
+      "10": 104680,
+      "11": 104874,
+      "81": 1064576,
+      "82": 1065273
+    },
+    "7125": {
+      "1": 136349,
+      "8": 136306,
+      "10": 136156,
+      "11": 136312,
+      "81": 1860036,
+      "82": 1860073
+    },
+    "7126": {
+      "1": 94746,
+      "8": 94769,
+      "10": 94771,
+      "11": 94745,
+      "81": 350258,
+      "82": 350264
+    },
+    "7127": {
+      "1": 66089,
+      "8": 66107,
+      "10": 65713,
+      "11": 66089,
+      "81": 278902,
+      "82": 278826
+    },
+    "7128": {
+      "1": 107644,
+      "8": 107633,
+      "10": 107472,
+      "11": 107625,
+      "81": 379800,
+      "82": 379648
+    },
+    "7129": {
+      "1": 81545,
+      "8": 81563,
+      "10": 81393,
+      "11": 81542,
+      "81": 317257,
+      "82": 317113
+    },
+    "7181": {
+      "1": 77252,
+      "8": 77254,
+      "10": 77258,
+      "11": 77252,
+      "81": 2235043,
+      "82": 2235037,
+      "102": 33,
+      "104": 33
+    }
+  },
+  "signal_7181_preemption_inventory": {
+    "n_ec105_preempt_entry_events": 0,
+    "n_ec102_104_input_episodes": 33,
+    "ec105_sample": []
+  },
+  "signal_7181_official_atspm_cycles": {
+    "state_machine": "EC1_green_begin -> EC10_red_begin -> next_EC10_truncation; causal_trailing_5s_mean",
+    "total_clean_cycles": 5471,
+    "n_unique_days": 23,
+    "n_unique_day_approach_clusters": 46,
+    "by_regime": {
+      "subcritical_psi_lt_1": {
+        "n_cycles": 4776,
+        "n_reach_adv": 372,
+        "reach_rate": 0.0779,
+        "reach_day_cluster_ci95": [
+          0.071,
+          0.0849
+        ],
+        "reach_day_approach_cluster_ci95": [
+          0.0684,
+          0.0879
+        ],
+        "n_post_green_first_reach": 164,
+        "post_green_uncond_rate": 0.0343,
+        "post_green_day_cluster_ci95": [
+          0.0299,
+          0.0389
+        ],
+        "post_green_day_approach_cluster_ci95": [
+          0.0289,
+          0.0405
+        ],
+        "post_green_cond_given_reach": 0.4409,
+        "median_post_green_lag_s": 18.0,
+        "iqr_post_green_lag_s": [
+          10.0,
+          27.0
+        ]
+      },
+      "shadow_wedge_1_minus_sow_to_1": {
+        "n_cycles": 691,
+        "n_reach_adv": 92,
+        "reach_rate": 0.1331,
+        "reach_day_cluster_ci95": [
+          0.1137,
+          0.1547
+        ],
+        "reach_day_approach_cluster_ci95": [
+          0.1137,
+          0.1547
+        ],
+        "n_post_green_first_reach": 38,
+        "post_green_uncond_rate": 0.055,
+        "post_green_day_cluster_ci95": [
+          0.0404,
+          0.0719
+        ],
+        "post_green_day_approach_cluster_ci95": [
+          0.0404,
+          0.0719
+        ],
+        "post_green_cond_given_reach": 0.413,
+        "median_post_green_lag_s": 28.0,
+        "iqr_post_green_lag_s": [
+          18.2,
+          49.2
+        ]
+      },
+      "supercritical_phi_ge_1": {
+        "n_cycles": 4,
+        "n_reach_adv": 0,
+        "reach_rate": 0.0,
+        "reach_day_cluster_ci95": [
+          0.0,
+          0.0
+        ],
+        "reach_day_approach_cluster_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_post_green_first_reach": 0,
+        "post_green_uncond_rate": 0.0,
+        "post_green_day_cluster_ci95": [
+          0.0,
+          0.0
+        ],
+        "post_green_day_approach_cluster_ci95": [
+          0.0,
+          0.0
+        ],
+        "post_green_cond_given_reach": null,
+        "median_post_green_lag_s": null,
+        "iqr_post_green_lag_s": null
+      }
+    },
+    "exact_fisher_tests": {
+      "general_adv_reach_wedge_vs_subcritical": {
+        "table_2x2": [
+          [
+            92,
+            599
+          ],
+          [
+            372,
+            4404
+          ]
+        ],
+        "rate_ratio": 1.709,
+        "fisher_two_sided_p": 5.046666e-06
+      },
+      "strict_post_green_first_reach_wedge_vs_subcritical": {
+        "table_2x2": [
+          [
+            38,
+            653
+          ],
+          [
+            164,
+            4612
+          ]
+        ],
+        "rate_ratio": 1.601,
+        "fisher_two_sided_p": 0.009509323
+      }
+    }
+  },
+  "signal_7181_4model_conservation": {
+    "DEV_May01_18": {
+      "n_approach_days": 28,
+      "global_max_mass_error_all_4_models": 5.848e-10,
+      "models": {
+        "CycleAvg": {
+          "rmse_10s_native": 0.6592,
+          "vs_cycleavg_native_pct": 0.0,
+          "rmse_10s_matched_30m_zone": 0.6367,
+          "vs_cycleavg_matched_zone_pct": 0.0,
+          "pearson_r_matched_zone": 0.1058,
+          "max_mass_conservation_error": 5.848e-10
+        },
+        "PointQueue": {
+          "rmse_10s_native": 0.5842,
+          "vs_cycleavg_native_pct": -11.38,
+          "rmse_10s_matched_30m_zone": 0.4532,
+          "vs_cycleavg_matched_zone_pct": -28.82,
+          "pearson_r_matched_zone": 0.6337,
+          "max_mass_conservation_error": 1.573e-10
+        },
+        "Newell_LTM": {
+          "rmse_10s_native": 0.5251,
+          "vs_cycleavg_native_pct": -20.35,
+          "rmse_10s_matched_30m_zone": 0.4189,
+          "vs_cycleavg_matched_zone_pct": -34.21,
+          "pearson_r_matched_zone": 0.6782,
+          "max_mass_conservation_error": 0.0
+        },
+        "Godunov_CTM": {
+          "rmse_10s_native": 0.4135,
+          "vs_cycleavg_native_pct": -37.28,
+          "rmse_10s_matched_30m_zone": 0.4135,
+          "vs_cycleavg_matched_zone_pct": -35.06,
+          "pearson_r_matched_zone": 0.6796,
+          "max_mass_conservation_error": 1.054e-10
+        }
+      }
+    },
+    "CONF_May21_31": {
+      "n_approach_days": 18,
+      "global_max_mass_error_all_4_models": 6.958e-10,
+      "models": {
+        "CycleAvg": {
+          "rmse_10s_native": 0.6356,
+          "vs_cycleavg_native_pct": 0.0,
+          "rmse_10s_matched_30m_zone": 0.6144,
+          "vs_cycleavg_matched_zone_pct": 0.0,
+          "pearson_r_matched_zone": 0.1192,
+          "max_mass_conservation_error": 6.958e-10
+        },
+        "PointQueue": {
+          "rmse_10s_native": 0.5666,
+          "vs_cycleavg_native_pct": -10.85,
+          "rmse_10s_matched_30m_zone": 0.4422,
+          "vs_cycleavg_matched_zone_pct": -28.02,
+          "pearson_r_matched_zone": 0.6273,
+          "max_mass_conservation_error": 1.716e-10
+        },
+        "Newell_LTM": {
+          "rmse_10s_native": 0.509,
+          "vs_cycleavg_native_pct": -19.91,
+          "rmse_10s_matched_30m_zone": 0.4064,
+          "vs_cycleavg_matched_zone_pct": -33.85,
+          "pearson_r_matched_zone": 0.675,
+          "max_mass_conservation_error": 0.0
+        },
+        "Godunov_CTM": {
+          "rmse_10s_native": 0.3994,
+          "vs_cycleavg_native_pct": -37.16,
+          "rmse_10s_matched_30m_zone": 0.3994,
+          "vs_cycleavg_matched_zone_pct": -35.0,
+          "pearson_r_matched_zone": 0.6809,
+          "max_mass_conservation_error": 1.137e-10
+        }
+      }
+    }
+  },
+  "elapsed_s": 63.02
+}

@@ -1,82 +1,85 @@
-schema_version: "6.0.0"
-document_id: "CLAIM-EVIDENCE-LEDGER-v6.0-PAPER1-NATURE-CITIES"
-status: "VERIFIED_V60_POST_AUDIT_COMPLETE"
+schema_version: "7.0.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v7.0-PAPER1-NATURE-CITIES"
+status: "VERIFIED_V70_SCIENTIFIC_CLOSURE_COMPLETE"
 target_journal: "Nature Cities"
 audit_date: "2026-12-04"
-baseline_audit_anchor: "commit 39219f3 & docs/audits/paper1_v5_independent_review_and_revision_plan_20261203.md"
+baseline_audit_anchor: "commits 96966bd/1938d93 & docs/audits/paper1_v6_independent_review_and_revision_plan_20261204.md"
 rules:
   protocol_is_not_empirical_evidence: true
   preserve_counterevidence_and_failures: true
   evidence_tiers_strictly_separated:
-    - "Tier 1: Machine-checked Lean 4.36.0 formal proofs (zero sorry, zero custom axioms)"
-    - "Tier 2: Direct 0.1-s physical reopening & contiguous queue-tail / preemption measurements (NGSIM, UDOT 7181)"
-    - "Tier 3: Zero-leakage prospective & strictly causal municipal archive proxies (CA 5-min, Paris 1-h, Austin 15-min null)"
-    - "Tier 4: Strictly fair equal-information, equal-action-space microscopic SUMO counterfactuals (3,120 runs)"
-  zero_future_leakage_verified_bit_for_bit: true
-  true_disjoint_split_mondrian_and_online_aci: true
-  unified_finite_horizon_attempted_demand_delay: true
-  equal_action_space_verified_all_runs: true
+    - "Tier 1: Machine-checked Lean 4.36.0 formal proofs (15 algebraic & conservation theorems; zero sorry, zero custom axioms; explicitly NOT PDE entropy or closed-loop stability proofs)"
+    - "Tier 2: Official signal-timed 0.1-s physical measurements (NGSIM Peachtree official FHWA logs & session-separated rear-bumper queues; UDOT Signal 7181 BIFF8 21-sheet audit & 5,471-cycle official ATSPM)"
+    - "Tier 3: Strictly issue-time prospective & causal municipal archive cohorts (CA 5 months incl. held-out 2024-11 with Manski bounds & true delayed-feedback online ACI; Paris 1:1 paired; Austin direction-provenance null)"
+    - "Tier 4: Manifest-verified, textbook-standard, Common-OD microscopic SUMO counterfactuals (3,280 runs: 2,820 test + 440 disjoint-seed DEV calib + 20 preflight)"
+  issue_time_observability_with_manski_bounds: true
+  true_delayed_feedback_online_mondrian_aci: true
+  faithful_textbook_varaiya_and_gregoire_argmax: true
+  bounded_physical_block_density_le_1: true
+  common_od_finite_horizon_excess_time_primary: true
+  decoupled_demand_and_routing_rng_verified: true
   portable_relative_tex_paths_only: true
-  non_circular_integrity_gate_passed: true
+  hardened_consistency_gate_passed: true
 
 provenance_chain:
-  stage_r0_formal:
-    - "formal_proofs/CascadeWaveTheorems.lean (Lean 4.36.0, exit 0, zero sorry, zero custom axioms)"
-    - "tests/test_v6_zero_leakage_and_clock.py + tests/test_v31_deconfound_and_ctm.py (9 passed)"
-  stage_r1_physical_and_archives:
-    - "artifacts/remote_evidence/v6_audit_20261204/v6_r1c_ngsim_summary.json & v6_r1c_ngsim_spacetime_and_misclass.json (USDOT FHWA NGSIM Peachtree 873,887 rows + Lankershim 1,607,319 rows)"
-    - "artifacts/remote_evidence/v6_audit_20261204/v6_r1a_udot_audit_summary.json & v6_r1a2_udot_preempt_summary.json (UDOT 7181 BIFF8 xls deduplication, 33 preemptions, 4,280 clean cycles, unified-operator 4-model conservation)"
-    - "artifacts/remote_evidence/v6_audit_20261204/v6_r1b_songdo_madrid_summary.json (Songdo 60-109 s pairwise / 0 s 3-way overlap audit; Madrid temporal mismatch excluded)"
-    - "artifacts/remote_evidence/v6_audit_20261204/v6_r1d_paris_iana_summary.json (Europe/Paris IANA DST + strictly past-only 45-day rolling baseline)"
-    - "artifacts/remote_evidence/v6_audit_20261204/austin_v6_iana_directed_summary.json (America/Chicago IANA DST + exact Union-Find + strict directional null)"
-  stage_r2_zero_leakage_prospective:
-    - "artifacts/remote_evidence/v6_audit_20261204/v6_r2_ca_zero_leakage_summary.json (57,837 CA incidents across 4 months; strictly prior-month baselines p04->p05, p09->p10; frozen 2023-04 channels; 122 rescued long-incident FNs; one-shot evaluation on previously unopened 2024-10)"
-  stage_r3_fair_sumo_counterfactuals:
-    - "artifacts/remote_evidence/v6_audit_20261204/v6_r3_fair_sumo_master_summary.json & v6_r3_spatial_maps.json (3,120 SUMO runs: 700 Suite A causal L_up sweep + 480 Suite C disjoint DEV calib + 1,940 Suite B real-OSM SLC SB-aligned & Paris unseen seeds 401..430; 0 teleports, 0 safety violations, exact vehicle conservation verified on every run)"
-  stage_r4_r5_r6_packaging:
-    - "paper/figures_v6/Fig1..5.{png,pdf} & paper/source_data_v6/Source_Data_Fig1..5.csv"
-    - "paper/manuscript_v6_nature_cities.{md,tex,pdf} (72-char Title, 149-word Abstract, 3,481-word Main Text, 860-word Methods, 48/48 verified references, 100% relative TeX paths)"
-    - "paper/supplementary_information_v6.{md,tex,pdf}"
-    - "scripts/paper_v6/verify_v6_scientific_integrity.py (TOTAL_ERRORS=0)"
+  stage_v7_0_formal_and_contracts:
+    - "formal_proofs/CascadeWaveTheorems.lean (15 Lean 4 theorems, exit code 0, zero sorry, zero custom axioms)"
+    - "tests/test_v7_scientific_contracts.py (10/10 production-path contract tests passed)"
+  stage_v7_1_physical_and_archives:
+    - "artifacts/remote_evidence/v7_audit_20261204/v7_r1a_udot_biff8_atspm_summary.json (21-sheet pure-Python OLE2/DIFAT/BIFF8 audit; 0 EC 105 vs 33 EC 102/104; 5,471 weekday PM cycles; matched 30-m zone 4-model conservation)"
+    - "artifacts/remote_evidence/v7_audit_20261204/v7_r1b_ngsim_01s_official_summary.json (session-separated Peachtree 873,887 rows with official FHWA BG_Thru/BR_Thru logs + Lankershim 1,607,319 rows; 100% v_length match; virtual-loop FNR)"
+    - "artifacts/remote_evidence/v7_audit_20261204/v7_r1c_paris_paired_summary.json (strict Europe/Paris CEST, past-only 45-day rolling baseline, N=149 1:1 paired)"
+    - "artifacts/remote_evidence/v7_audit_20261204/v7_r1d_austin_dir_prov_summary.json (strict America/Chicago CDT, direction provenance split: 1 explicit vs 122/113 sensor-chain)"
+  stage_v7_2_issue_time_and_delayed_aci:
+    - "artifacts/remote_evidence/v7_audit_20261204/v7_r2_ca_issue_time_delayed_aci_summary.json (5 CA months 2023-05..2024-11: 72,348 issued, 99.69% observable, 67,249 1:1 pairs, 126 rescued long FNs; held-out 2024-11 Manski bounds, 30-epoch MLP, delayed-feedback vs immediate-oracle Mondrian ACI at gamma=0.01)"
+  stage_v7_3_fair_sumo_counterfactuals:
+    - "artifacts/remote_evidence/v7_audit_20261204/v7_r3_fair_sumo_master_summary.json & v7_r3_spatial_maps.json (3,280 runs: 54/54 shards verified, 0 missing/unexpected/duplicate, 0 teleports, 0 safety violations, max_rho=1.0, decoupled RNG verified)"
+    - "artifacts/remote_evidence/v7_audit_20261204/calib/{dev_calib_slc_v7,dev_calib_paris_v7,preflight_equiv_n2,preflight_equiv_n3}.json (440 disjoint-seed DEV runs + 20 preflight runs)"
+  stage_v7_4_to_6_packaging:
+    - "paper/figures_v7/Fig1..5.{png,pdf} & paper/source_data_v7/Source_Data_Fig1..5.csv (19/19 panels verified, pixel-inspected)"
+    - "paper/manuscript_v7_nature_cities.{md,tex,pdf} (72-char Title, 149-word Abstract, 3,493-word Main Text, 1,040-word Methods, 50/50 verified refs, 100% relative TeX paths)"
+    - "paper/supplementary_information_v7.{md,tex,pdf} (Notes 1-5, transparent 50-ref verification-tier audit, code-synchronized equations & gamma=0.01)"
+    - "scripts/paper_v7/verify_v7_scientific_integrity.py (TOTAL_ERRORS=0; explicitly bounded to internal software/artifact consistency)"
 
 claims:
-  - id: "V6-H1"
-    evidence_tier: "formal_proof + 0.1s_physical_ground_truth + archive_proxy"
-    statement: "Under a triangular fundamental diagram (crediting Taylor et al. 2017 Eq. 10 for maximum reach x*), an upstream junction at distance L experiences strictly positive-duration post-reopening obstruction iff 1 - s/w < s*Delta/L < 1 (boundary equality is zero-measure grazing). Direct 0.1-s physical trajectories (NGSIM) and hardware cycles/preemptions (UDOT 7181) verify post-reopening queue growth and 1.72x higher upstream reach inside the analytical shadow wedge; California 5-min loops replicate 2.28-2.65x upstream congestion across four calendar months including unopened 2024-10 under strictly prior-month baselines."
+  - id: "V7-H1"
+    evidence_tier: "formal_algebraic_proof + official_signal_timed_0.1s_field + multi_city_archives"
+    statement: "Extending Taylor et al. (2017 Eq. 10) to arbitrary pre-existing queues x0 >= 0, strict open-interval post-reopening obstruction at upstream junction distance L holds iff x0 + s*Delta < L < w*(x0 + s*Delta)/(w - s). Session-separated 0.1-s Peachtree trajectories aligned to official FHWA signal-change logs confirm post-green rear-bumper growth >=10 m in 18/148 lane-cycles (up to +43.9 m, 0/148 strict official Int_ID crossings in 15-min non-incident clips); 5,471 weekday PM-peak cycles at UDOT Signal 7181 confirm 1.71x general advance-loop reach (P=5.05e-6) and 1.60x strict post-green first arrival (5.50% vs 3.43%, P=0.0095, median lag 28.0 s); matched 30-m stop-line 4-model conservation separates pulse release (-28.0%) from finite-wave propagation (Newell-LTM -33.9%, Godunov-CTM -35.0%, max mass error <=6.96e-10); and five California months replicate 2.39-2.77x upstream congestion and 1.87-4.67x unconditional shadow-wedge excess."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
     key_evidence:
-      - "Lean 4.36.0 machine-checked Theorems 1a-1c & 2a-2c (exact secant bounds [1.9491, 2.4951] m/s for w=5, vf in [15,18], gamma in [0.46,0.56]; exact demand-coupled counterexample s/w_sec: 9/17 -> 67/1287 when gamma drops 1 -> 0.65)."
-      - "NGSIM 0.1-s through trajectories: post-reopening queue growth >=10 m in 17/32 (53.1%, +22.6 m) Peachtree & 8/44 (18.2%, +31.4 m, w=4.00 m/s) Lankershim; direct physical post-reopening upstream junction first reach on Lankershim sec 3 SB (L=165.2 m): tail 108.4 -> 145.3 m (+36.9 m), crossing +16.5 s after physical green reopening."
-      - "UDOT Signal 7181: 33 hardware preemptions (5 clean post-green first-reach shadows, +17.9 to +96.8 s) and 4,280 clean weekday peak cycles (shadow wedge reach 13.28% vs 7.74%, 1.72x, P < 1e-5; post-green 5.28% vs 3.64%, med lag 33.0 s); unified stop-line zone-capacity 4-model conservation cuts 10-s RMSE by 31.7%/34.6% (Godunov CTM, max mass err <= 5.19e-10)."
-      - "California prior-month baselines (57,837 incidents, 55,505 matched pairs, 122 rescued long FNs): prop 2.28-2.65x across all 4 months (unopened 2024-10: 11.51% vs 5.04%); broad post-res 1.61-1.91x (unopened 2024-10: 4.90% vs 3.04%); unconditional shadow-wedge excess 1.64-3.25x across all 4 months (unopened 2024-10: 4.87% vs 1.50% = 3.25x)."
+      - "Lean 4 Theorems 1a-1d & 2a-2c: arbitrary x0 >= 0 meeting identity, open-interval contact vs zero-measure grazing, exact secant bounds [1.9491, 2.4951] m/s, demand-coupled non-monotonicity counterexample (9/17 -> 67/1287)."
+      - "Peachtree official FHWA signal logs (81.49% overall moving alignment; 91.2-95.7% primary approaches): 28/148 >=5 m, 18/148 >=10 m (median +14.78 m at +5.2 s; max +43.86 m at +9.5 s on Sec 2 NB L1, L=126.0 m); 0/148 strict Int_ID crossings. Lankershim (motion-inferred): 12/246 >=10 m, 0/246 strict Int_ID crossings."
+      - "UDOT Signal 7181 (BIFF8 21-sheet audit; 0 EC 105 active preemptions, 33 EC 102/104 input-only; 5,471 weekday PM cycles across 23 days): shadow wedge 13.31% vs 7.79% any reach (1.71x, P=5.05e-6) and 5.50% vs 3.43% strict post-green first reach (1.60x, P=0.0095, med lag 28.0 s vs 18.0 s)."
+      - "California 5 months (72,348 issued, 99.69% obs, 67,249 1:1 pairs, 126 rescued long FNs): upstream prop 2.39-2.77x (2024-11: 10.81% vs 4.04% = 2.68x); broad post-res 1.69-1.99x (2024-11: 1.95x); shadow-wedge unconditional 1.87-4.67x (2024-11: 5.03% vs 1.72% = 2.92x)."
+      - "Paris 1:1 paired (N=149, Europe/Paris CEST, past-only 45-day baseline): 38.26% vs 24.16% (1.58x, P=0.0122); 1-h post-reopening overlaps (20.13% vs 18.12%, P=0.769). Austin 15-min CDT null (19.51% vs 19.30%, P=1.0; 1 explicit + 122/113 sensor-chain pairs)."
     counterevidence_and_boundaries:
-      - "Signalized secant w_bar_sec is a continuum approximation, NOT a universal periodic-signal wave law; Songdo has only 60-109 s pairwise / 0 s 3-way camera overlap (local approach kinematics only, no cross-junction validation)."
-      - "CA shadow-wedge conditional delayed share fluctuates across months (55.8% vs 68.8%, 80.0% vs 61.1%, 61.5% vs 93.8%, 67.3% vs 66.7%) due to tiny comparison denominators (n=15-18/month); must always be reported alongside unconditional excess."
-      - "Paris 1-h strictly causal past-only baseline shows broad post-reopening interval overlap (20.86% vs 18.12%) due to 1-h binning; Austin 15-min strict directional Bluetooth is a clean null (22.36% vs 19.88%, P=0.68)."
-      - "0.1-s physical truth covers arterial signal cycles & hardware preemptions rather than continuous aerial trajectories of multi-intersection freeway crashes."
+      - "0/148 Peachtree and 0/246 Lankershim strict official upstream Int_ID crossings in 15-min non-incident clips; public sub-second incident trajectories spanning multiple intersections remain unavailable."
+      - "Songdo has only 60-109 s pairwise / 0 s three-way overlap (restricted strictly to single-approach kinematics)."
+      - "UDOT Signal 7181 has 0 active EC 105 preemptions (33 EC 102/104 input-only episodes); CA shadow-wedge conditional shares fluctuate due to small comparison denominators (n_prop = 11-20/month)."
 
-  - id: "V6-H2"
-    evidence_tier: "0.1s_physical_ground_truth + zero_leakage_prospective_archive"
-    statement: "Same-input temporal downsampling discards 88.1% of 10-s saturation peaks by 5 min (548 UDOT channel-days), while single fixed-point loops misclassify 40-61% of 10-s intervals relative to continuous physical queue tails (NGSIM). Under a bit-for-bit verified zero-leakage causal clock, California 10-min prospective prediction attains 0.7612 AUROC (HistGB, ECE 0.0044) on previously unopened October 2024, where naive marginal split conformal collapses to 3.8% positive coverage against a 90.6% trivial always-negative baseline and Mondrian class-conditional conformal restores 90.8% positive coverage."
+  - id: "V7-H2"
+    evidence_tier: "0.1s_field_sensing + strictly_issue_time_prospective_archive"
+    statement: "Temporal downsampling on 10 UDOT signals retains only 11.9% of 10-s saturation duration at 5 min and 4.8% at 60 min (n=548), while session-separated virtual fixed loops miss 28.3-43.9% of physical rear-bumper queues at 10 s and 80.4-100.0% at 300 s. Under strictly issue-time cohort entry on held-out November 2024 (13,969 issued, 0.27% unobservable), real-time detectors achieve 0.7478 AUROC (Manski bounds [0.7467, 0.7473], ECE 0.0103; 0.7611 with archived type, 30-epoch MLP 0.7519), bounded ~0.09-0.10 below retrospective severity ceilings (0.8520). True delayed-feedback Mondrian ACI (gamma=0.01, t_avail <= t_issue, median lag 20-60 min) maintains 89.98% marginal and 89.63% positive coverage with 0.0% empty sets at the explicit cost of 56.23% ambiguous {0,1} abstention (53.83% on Info-3, within 0.30 pp of immediate-label oracle)."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
     key_evidence:
-      - "NGSIM Lankershim direct point-loop vs physical tail error (832 10-s bins, 79 true spillbacks): 60.7% (15 m), 49.9% (30 m), 40.4% (50 m) overall misclassification (44.1-66.1% FPR; 83.3% FPR at 300 s)."
-      - "Zero-leakage prospective 10-min ladder on unopened 2024-10 (n=14,859, 1,395 pos = 9.39%): LR Info-0 0.5867 -> Info-1 0.6069 -> Info-2 0.7071 -> Info-3 0.7323; HistGB Info-2 0.7434 / Info-3 0.7612 (Brier 0.0759, ECE 0.0044); MLP Info-3 0.7388; decomposed hindsight oracle Info-4a (+dur) 0.7591 vs Info-4b (+full S0 sev) 0.8368."
-      - "Disjoint Split Conformal (2023-10 cal -> unopened 2024-10 test): Marginal 90.73% marg / 3.80% pos (99.30% {0}); Mondrian 89.72% marg / 90.75% pos (32.89% {0}, 13.32% {1}, 53.79% {0,1}); Online ACI (Gibbs & Candes 2021) 90.03% marg / 10.75% pos (2.79% amb)."
+      - "Issue-time 10-min ladder on 2024-11 (n_issued=13,969, n_obs=13,931, 1,244 pos=8.93%): Info-0 HGB 0.5930 -> Info-1 0.6160 -> Info-2 (real-time only) 0.7478 [0.7467, 0.7473] -> Info-3 (+type) 0.7611 [0.7604, 0.7606]; retrospective Info-4a (+dur) 0.7863, Info-4b (+full S0 sev) 0.8520."
+      - "Delayed-feedback Mondrian ACI (gamma=0.01, alpha=0.10) vs naive marginal on 2024-11 Info-2: static marginal 0.88% pos cov, delayed marginal ACI 13.02% pos cov (3.27% empty), delayed Mondrian ACI 89.98% marg / 89.63% pos / 90.01% neg / 0.0% empty / 56.23% amb / 12.55% singleton-pos (PPV 27.52%)."
+      - "Operational frontier alpha in {0.05, 0.10, 0.15, 0.20} on Info-2: pos cov 94.77% -> 89.63% -> 84.32% -> 79.18% vs amb 74.09% -> 56.23% -> 41.38% -> 26.67%."
     counterevidence_and_boundaries:
-      - "Hindsight decomposition proves unobserved future downstream severity evolution (0.76 -> 0.84) dominates over duration uncertainty alone (0.73 -> 0.76)."
-      - "Mondrian 90.8% positive coverage on rare 9.4% events requires 53.8% ambiguous abstention sets."
+      - "Unobserved future incident duration and severity impose an ~0.09-0.10 AUROC ceiling at 10-min lead time regardless of model family (LR, HGB, 30-epoch MLP)."
+      - "Maintaining 90% positive coverage on rare 8.9% spillback events under 5-min loop sensing requires >53% ambiguous {0,1} abstention."
 
-  - id: "V6-H3"
-    evidence_tier: "equal_action_space_microscopic_counterfactual_simulation"
-    statement: "Across 3,120 strictly fair, equal-information, equal-action-space SUMO simulations with exact finite-horizon attempted-demand delay and vehicle conservation (0 teleports, 0 safety violations), single-network causal variation of L_up proves a two-sided storage regime (-40.2% at 350 m vs +33-69% harm at 120-180 m and +32.6% at 480 m). On real OpenStreetMap corridors without diversion, local retiming (+48.6%/+20.2%) and unconstrained Max-Pressure (+133.5%/+19.8%) inflict severe net harm, while corridor-only symmetric metering fails to beat fixed timing on short Haussmannian Paris blocks (+7.8%, displacing +70.9 s/veh onto upstream cross streets) or bidirectional SLC without bypass or directional phasing. Adding 20% parallel-bypass diversion on SLC yields a statistically significant -53.1% delay cut with 0.0 unentered vehicles across all 20 seeds for SA_WH, while directional southbound-only authority lets CA_MP_Gregoire_Dir reach -32.9% (80% win rate)."
+  - id: "V7-H3"
+    evidence_tier: "manifest_verified_textbook_fair_microscopic_simulation"
+    statement: "Across 3,280 manifest-verified SUMO runs evaluated on Common-OD finite-horizon excess travel time (0 teleports, 0 safety violations, max_rho=1.0, decoupled demand vs routing RNG), faithful textbook Varaiya (2013) and Gregoire (2015) phase-weight argmax controllers inflict statistically significant net harm on congested dense Paris blocks (+15.64% to +23.25%, N=30). Storage-aware wave-hold (SA_WH, +2.25%) outperforms all three pressure controllers by -11.58% to -17.04% yet cannot beat fixed timing without relief. On wide-block Salt Lake City 700 East, pairing SA_WH with either 20% parallel-bypass diversion (-38.02% [-54.72, -12.78], 0.0 unentered 20/20 seeds, 6/6 subgroups improved) or equal-action-space southbound-only directional phasing at 0% bypass (-37.11% [-51.42, -15.39], 0.0 unentered 20/20 seeds, 5/5 subgroups significantly improved, beating Gregoire_Dir by -46.25%) achieves unanimous Pareto reductions. Two-factor isolation proves naive block-length sweeps are strongly confounded by progression-offset alignment, and nine-point latency sweeps refute any universal reporting-latency cliff."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
     key_evidence:
-      - "Suite A single-network causal sweep (L_crit=300 m, N=20, 700 runs): SA_WH +69.4% (120 m), +33.0% (180 m), -10.1% (250 m vs rigid FixedHold +22.2%), -40.2% (350 m, 0.0 unent, best of all 7 controllers), +32.6% (480 m)."
-      - "Suite B Real-OSM B0 (N=30 unseen seeds): SLC Local_Retiming +48.6%*, Queue_MP +133.5%*, CA_MP +1.6% (med -39.8%), SA_WH +17.8% (med -0.3%, beats Queue_MP -49.6%*), FixedHold -9.5%, NoHold -9.2%; Paris ALL 6 harm (+6.4%* to +20.2%*), SA_WH cuts crit_cross -19.1 s/veh (-15.5%*) while shifting +70.9 s/veh (+21.9%*) onto upstream_cross."
-      - "Suite B Real-OSM B1 20% bypass (N=20): SLC SA_WH -53.12% [-65.24, -29.73] (lockup 18.66%->8.28%, 0.0 unentered 20/20 seeds), beating FixedHold -34.89%, CA_MP -20.10%, Queue_MP +43.59%; Paris SA_WH flips to -5.43% (B1) / -2.88% (B2) while CA_MP (+9.45%*) & FixedHold (+7.68%*) still significantly harm at B2."
-      - "Suite B Directional Appendix (SLC SB-only, N=20): CA_MP_Gregoire_Dir -32.90% [-55.81, +4.69] (80% win, SB -39.5%*) vs SA_WH_Dir -6.31% (70% win)."
-      - "Suite B 9-pt tau_blind sweep (N=20): non-monotonic cycle-dependent phase interactions in both cities (Paris SA_WH -3.4%* at 300 s; SLC CA_MP oscillates +1.8% to +100.5%*), refuting any universal single latency threshold."
+      - "Paris BSG B0 (N=30, 0 collisions): Varaiya_MP_Std +15.64%*, Varaiya_MP_IncAware +23.25%*, Gregoire_CA_BP_Std +16.28%*; SA_WH +2.25% beats all three (-11.58%*, -17.04%*, -12.07%*) but shifts +18.3 s/veh (crit_cross) and +21.1 s/veh (upstream_cross)."
+      - "SLC 700 East B0 (N=30): Local_Retiming +43.38%*, Varaiya_MP_IncAware +59.38%*; symmetric SA_WH (+20.53%) and Gregoire (+23.40%) span zero due to opposing NB hold penalty (+45.9 s/veh)."
+      - "SLC 700 East B1 20% bypass (N=20, Common-OD charging detour): SA_WH -38.02% [-54.72, -12.78] (-42.58% vs B0), 0.0 unentered 20/20 seeds, all 6 subgroups improved (-8.3% to -63.9%), vs Varaiya_Inc +61.76%* and Gregoire -2.50%."
+      - "SLC Directional SB-only (N=20, 0% bypass): SA_WH_Dir -37.11% [-51.42, -15.39], 0.0 unentered 20/20 seeds, all 5 subgroups significantly improved (-20.7% to -67.0%), beating Gregoire_Dir (+17.00%) by -46.25% [-60.89, -22.45] (85% win rate)."
+      - "Suite A1 (SLC fixed geometry Delta=180..540 s) & Suite A2 (L=150..450 m x fixed/matched offsets): L=150 m flips SA_WH from -11.71% (fixed) to +67.99%* (matched); L=450 m flips -28.06% (fixed) to +15.53% (matched)."
     counterevidence_and_boundaries:
-      - "5-seed DEV calibration (Suite C) overfitted bimodal SLC B0 deadlocks, regressing on N=30 unseen test seeds — demonstrating necessity of large unseen test ensembles."
-      - "6 minor collision warnings occurred across 2,640 test runs (0 on SLC main, 4 on Paris main); microscopic corridor-plus-bypass counterfactuals use fixed Poisson demand and exogenous diversion rather than city-wide route equilibrium or field controller trials."
+      - "Corridor-plus-bypass subnetworks use exogenous fixed diversion fractions rather than citywide dynamic traffic assignment or adaptive routing-app compliance."
+      - "Without bypass diversion or directional phase separation, single-corridor metering does not outperform coordinated fixed timing on either Paris BSG or bidirectional SLC 700 East."
+      - "10 minor collision warnings occurred across 2,820 test runs (0 in Paris main; 2 in SLC fixed baseline)."

@@ -1,0 +1,931 @@
+{
+  "suite": "baseline_equiv_check",
+  "scenario": "ctrl_L350_n2_fixed",
+  "submode": "main",
+  "tau_blind": 30,
+  "bypass_frac": 0.0,
+  "n_runs": 10,
+  "elapsed_s": 20.35,
+  "runs": [
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 201,
+      "inc_dur_s": 360,
+      "n_demand": 2734,
+      "n_arrived": 2562,
+      "n_unfinished": 172,
+      "n_unentered": 0,
+      "common_od_delay_s": 245827.25,
+      "common_od_delay_vehh": 68.2853,
+      "common_od_mean_s_per_veh": 89.91,
+      "total_sys_time_vehh": 152.529,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 64.9786,
+      "crit_lockup_s": 3,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 0.368,
+      "crit_spill_occ_s": 100,
+      "max_rho_observed": 0.53904,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 890,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 50.359,
+          "common_od_mean_s_per_veh": 203.7,
+          "legacy_delay_vehh": 49.8435
+        },
+        "main_opposing": {
+          "n_veh": 548,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 6.4919,
+          "common_od_mean_s_per_veh": 42.65,
+          "legacy_delay_vehh": 5.1535
+        },
+        "crit_cross": {
+          "n_veh": 189,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 1.6576,
+          "common_od_mean_s_per_veh": 31.57,
+          "legacy_delay_vehh": 1.4908
+        },
+        "upstream_cross": {
+          "n_veh": 438,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 4.087,
+          "common_od_mean_s_per_veh": 33.59,
+          "legacy_delay_vehh": 3.5842
+        },
+        "downstream_cross": {
+          "n_veh": 669,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.6898,
+          "common_od_mean_s_per_veh": 30.62,
+          "legacy_delay_vehh": 4.9066
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 202,
+      "inc_dur_s": 360,
+      "n_demand": 2646,
+      "n_arrived": 2466,
+      "n_unfinished": 180,
+      "n_unentered": 0,
+      "common_od_delay_s": 238806.69,
+      "common_od_delay_vehh": 66.3352,
+      "common_od_mean_s_per_veh": 90.25,
+      "total_sys_time_vehh": 149.1376,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 63.398,
+      "crit_lockup_s": 6,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 0.735,
+      "crit_spill_occ_s": 89,
+      "max_rho_observed": 0.626791,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 887,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 49.4181,
+          "common_od_mean_s_per_veh": 200.57,
+          "legacy_delay_vehh": 49.0565
+        },
+        "main_opposing": {
+          "n_veh": 547,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 6.0755,
+          "common_od_mean_s_per_veh": 39.98,
+          "legacy_delay_vehh": 4.8582
+        },
+        "crit_cross": {
+          "n_veh": 216,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 1.8106,
+          "common_od_mean_s_per_veh": 30.18,
+          "legacy_delay_vehh": 1.5553
+        },
+        "upstream_cross": {
+          "n_veh": 403,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 3.6987,
+          "common_od_mean_s_per_veh": 33.04,
+          "legacy_delay_vehh": 3.2939
+        },
+        "downstream_cross": {
+          "n_veh": 593,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.3323,
+          "common_od_mean_s_per_veh": 32.37,
+          "legacy_delay_vehh": 4.6342
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 203,
+      "inc_dur_s": 360,
+      "n_demand": 2613,
+      "n_arrived": 2455,
+      "n_unfinished": 158,
+      "n_unentered": 0,
+      "common_od_delay_s": 247409.79,
+      "common_od_delay_vehh": 68.7249,
+      "common_od_mean_s_per_veh": 94.68,
+      "total_sys_time_vehh": 150.3012,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 65.1785,
+      "crit_lockup_s": 4,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 0.49,
+      "crit_spill_occ_s": 144,
+      "max_rho_observed": 0.651862,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 876,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 51.4937,
+          "common_od_mean_s_per_veh": 211.62,
+          "legacy_delay_vehh": 50.6053
+        },
+        "main_opposing": {
+          "n_veh": 531,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 6.107,
+          "common_od_mean_s_per_veh": 41.4,
+          "legacy_delay_vehh": 4.6937
+        },
+        "crit_cross": {
+          "n_veh": 179,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 1.8843,
+          "common_od_mean_s_per_veh": 37.9,
+          "legacy_delay_vehh": 1.6986
+        },
+        "upstream_cross": {
+          "n_veh": 429,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 4.2305,
+          "common_od_mean_s_per_veh": 35.5,
+          "legacy_delay_vehh": 3.7678
+        },
+        "downstream_cross": {
+          "n_veh": 598,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.0094,
+          "common_od_mean_s_per_veh": 30.16,
+          "legacy_delay_vehh": 4.4132
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 204,
+      "inc_dur_s": 360,
+      "n_demand": 2735,
+      "n_arrived": 2528,
+      "n_unfinished": 207,
+      "n_unentered": 0,
+      "common_od_delay_s": 253821.14,
+      "common_od_delay_vehh": 70.5059,
+      "common_od_mean_s_per_veh": 92.8,
+      "total_sys_time_vehh": 156.2322,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 67.5404,
+      "crit_lockup_s": 3,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 0.368,
+      "crit_spill_occ_s": 153,
+      "max_rho_observed": 0.626791,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 928,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 52.6216,
+          "common_od_mean_s_per_veh": 204.14,
+          "legacy_delay_vehh": 52.2954
+        },
+        "main_opposing": {
+          "n_veh": 563,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 6.3581,
+          "common_od_mean_s_per_veh": 40.66,
+          "legacy_delay_vehh": 4.9964
+        },
+        "crit_cross": {
+          "n_veh": 205,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 1.9334,
+          "common_od_mean_s_per_veh": 33.95,
+          "legacy_delay_vehh": 1.7043
+        },
+        "upstream_cross": {
+          "n_veh": 406,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 3.916,
+          "common_od_mean_s_per_veh": 34.72,
+          "legacy_delay_vehh": 3.5003
+        },
+        "downstream_cross": {
+          "n_veh": 633,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.6768,
+          "common_od_mean_s_per_veh": 32.28,
+          "legacy_delay_vehh": 5.044
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 205,
+      "inc_dur_s": 360,
+      "n_demand": 2642,
+      "n_arrived": 2466,
+      "n_unfinished": 176,
+      "n_unentered": 0,
+      "common_od_delay_s": 229685.22,
+      "common_od_delay_vehh": 63.8014,
+      "common_od_mean_s_per_veh": 86.94,
+      "total_sys_time_vehh": 143.9565,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 61.0036,
+      "crit_lockup_s": 7,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 0.858,
+      "crit_spill_occ_s": 135,
+      "max_rho_observed": 0.576648,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 836,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 46.4707,
+          "common_od_mean_s_per_veh": 200.11,
+          "legacy_delay_vehh": 46.035
+        },
+        "main_opposing": {
+          "n_veh": 511,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.49,
+          "common_od_mean_s_per_veh": 38.68,
+          "legacy_delay_vehh": 4.5495
+        },
+        "crit_cross": {
+          "n_veh": 208,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 1.8662,
+          "common_od_mean_s_per_veh": 32.3,
+          "legacy_delay_vehh": 1.6795
+        },
+        "upstream_cross": {
+          "n_veh": 452,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 4.6021,
+          "common_od_mean_s_per_veh": 36.65,
+          "legacy_delay_vehh": 4.0986
+        },
+        "downstream_cross": {
+          "n_veh": 635,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.3724,
+          "common_od_mean_s_per_veh": 30.46,
+          "legacy_delay_vehh": 4.641
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 206,
+      "inc_dur_s": 360,
+      "n_demand": 2710,
+      "n_arrived": 2525,
+      "n_unfinished": 185,
+      "n_unentered": 0,
+      "common_od_delay_s": 241595.89,
+      "common_od_delay_vehh": 67.11,
+      "common_od_mean_s_per_veh": 89.15,
+      "total_sys_time_vehh": 150.9359,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 63.8508,
+      "crit_lockup_s": 7,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 0.858,
+      "crit_spill_occ_s": 177,
+      "max_rho_observed": 0.651862,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 874,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 49.0812,
+          "common_od_mean_s_per_veh": 202.17,
+          "legacy_delay_vehh": 48.651
+        },
+        "main_opposing": {
+          "n_veh": 567,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 6.6007,
+          "common_od_mean_s_per_veh": 41.91,
+          "legacy_delay_vehh": 5.1907
+        },
+        "crit_cross": {
+          "n_veh": 223,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 2.068,
+          "common_od_mean_s_per_veh": 33.38,
+          "legacy_delay_vehh": 1.8046
+        },
+        "upstream_cross": {
+          "n_veh": 420,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 3.9662,
+          "common_od_mean_s_per_veh": 34.0,
+          "legacy_delay_vehh": 3.514
+        },
+        "downstream_cross": {
+          "n_veh": 626,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.3938,
+          "common_od_mean_s_per_veh": 31.02,
+          "legacy_delay_vehh": 4.6905
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 207,
+      "inc_dur_s": 360,
+      "n_demand": 2685,
+      "n_arrived": 2488,
+      "n_unfinished": 197,
+      "n_unentered": 0,
+      "common_od_delay_s": 249724.81,
+      "common_od_delay_vehh": 69.368,
+      "common_od_mean_s_per_veh": 93.01,
+      "total_sys_time_vehh": 152.898,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 66.5934,
+      "crit_lockup_s": 6,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 0.735,
+      "crit_spill_occ_s": 174,
+      "max_rho_observed": 0.601719,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 928,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 52.2103,
+          "common_od_mean_s_per_veh": 202.54,
+          "legacy_delay_vehh": 52.1395
+        },
+        "main_opposing": {
+          "n_veh": 509,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.6393,
+          "common_od_mean_s_per_veh": 39.89,
+          "legacy_delay_vehh": 4.335
+        },
+        "crit_cross": {
+          "n_veh": 197,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 1.872,
+          "common_od_mean_s_per_veh": 34.21,
+          "legacy_delay_vehh": 1.6405
+        },
+        "upstream_cross": {
+          "n_veh": 414,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 4.006,
+          "common_od_mean_s_per_veh": 34.84,
+          "legacy_delay_vehh": 3.5438
+        },
+        "downstream_cross": {
+          "n_veh": 637,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.6402,
+          "common_od_mean_s_per_veh": 31.88,
+          "legacy_delay_vehh": 4.9346
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 208,
+      "inc_dur_s": 360,
+      "n_demand": 2731,
+      "n_arrived": 2524,
+      "n_unfinished": 207,
+      "n_unentered": 0,
+      "common_od_delay_s": 252513.78,
+      "common_od_delay_vehh": 70.1427,
+      "common_od_mean_s_per_veh": 92.46,
+      "total_sys_time_vehh": 155.5168,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 67.3704,
+      "crit_lockup_s": 1,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 0.123,
+      "crit_spill_occ_s": 195,
+      "max_rho_observed": 0.676934,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 903,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 52.7657,
+          "common_od_mean_s_per_veh": 210.36,
+          "legacy_delay_vehh": 52.426
+        },
+        "main_opposing": {
+          "n_veh": 577,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 6.1756,
+          "common_od_mean_s_per_veh": 38.53,
+          "legacy_delay_vehh": 5.0581
+        },
+        "crit_cross": {
+          "n_veh": 207,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 1.8508,
+          "common_od_mean_s_per_veh": 32.19,
+          "legacy_delay_vehh": 1.5951
+        },
+        "upstream_cross": {
+          "n_veh": 417,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 3.8123,
+          "common_od_mean_s_per_veh": 32.91,
+          "legacy_delay_vehh": 3.3896
+        },
+        "downstream_cross": {
+          "n_veh": 627,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.5384,
+          "common_od_mean_s_per_veh": 31.8,
+          "legacy_delay_vehh": 4.9015
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 209,
+      "inc_dur_s": 360,
+      "n_demand": 2662,
+      "n_arrived": 2480,
+      "n_unfinished": 182,
+      "n_unentered": 0,
+      "common_od_delay_s": 239389.94,
+      "common_od_delay_vehh": 66.4972,
+      "common_od_mean_s_per_veh": 89.93,
+      "total_sys_time_vehh": 148.9719,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 63.4396,
+      "crit_lockup_s": 11,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 1.348,
+      "crit_spill_occ_s": 100,
+      "max_rho_observed": 0.513968,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 865,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 48.8653,
+          "common_od_mean_s_per_veh": 203.37,
+          "legacy_delay_vehh": 48.4459
+        },
+        "main_opposing": {
+          "n_veh": 553,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 6.2895,
+          "common_od_mean_s_per_veh": 40.94,
+          "legacy_delay_vehh": 4.9979
+        },
+        "crit_cross": {
+          "n_veh": 212,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 2.0435,
+          "common_od_mean_s_per_veh": 34.7,
+          "legacy_delay_vehh": 1.8355
+        },
+        "upstream_cross": {
+          "n_veh": 381,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 3.8815,
+          "common_od_mean_s_per_veh": 36.68,
+          "legacy_delay_vehh": 3.4817
+        },
+        "downstream_cross": {
+          "n_veh": 651,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 5.4174,
+          "common_od_mean_s_per_veh": 29.96,
+          "legacy_delay_vehh": 4.6785
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 210,
+      "inc_dur_s": 360,
+      "n_demand": 2711,
+      "n_arrived": 2507,
+      "n_unfinished": 204,
+      "n_unentered": 0,
+      "common_od_delay_s": 257369.23,
+      "common_od_delay_vehh": 71.4915,
+      "common_od_mean_s_per_veh": 94.94,
+      "total_sys_time_vehh": 157.2194,
+      "unentered_od_excess_vehh": 0.0,
+      "legacy_delay_vehh": 68.9001,
+      "crit_lockup_s": 2,
+      "crit_cross_g_total_s": 816,
+      "crit_lockup_pct": 0.245,
+      "crit_spill_occ_s": 273,
+      "max_rho_observed": 0.564112,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "exec_tls_stats": {
+        "J2": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J3": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        },
+        "J4": {
+          "exec_main_g_s": 1344,
+          "exec_opp_only_g_s": 0,
+          "exec_cross_g_s": 816,
+          "exec_switches": 48
+        }
+      },
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 938,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 54.2163,
+          "common_od_mean_s_per_veh": 208.08,
+          "legacy_delay_vehh": 54.1964
+        },
+        "main_opposing": {
+          "n_veh": 565,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 6.4197,
+          "common_od_mean_s_per_veh": 40.9,
+          "legacy_delay_vehh": 5.136
+        },
+        "crit_cross": {
+          "n_veh": 198,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 1.8648,
+          "common_od_mean_s_per_veh": 33.9,
+          "legacy_delay_vehh": 1.6561
+        },
+        "upstream_cross": {
+          "n_veh": 421,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 4.0564,
+          "common_od_mean_s_per_veh": 34.69,
+          "legacy_delay_vehh": 3.5918
+        },
+        "downstream_cross": {
+          "n_veh": 589,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 4.9344,
+          "common_od_mean_s_per_veh": 30.16,
+          "legacy_delay_vehh": 4.3198
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "common_od_delay_vehh": 0.0,
+          "common_od_mean_s_per_veh": 0.0,
+          "legacy_delay_vehh": 0.0
+        }
+      },
+      "suite": "baseline_equiv_check",
+      "scenario": "ctrl_L350_n2_fixed",
+      "submode": "main"
+    }
+  ]
+}

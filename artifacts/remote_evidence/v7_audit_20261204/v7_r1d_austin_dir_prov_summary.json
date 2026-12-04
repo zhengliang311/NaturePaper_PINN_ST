@@ -1,0 +1,31 @@
+{
+  "stage": "V7_1D_austin_iana_direction_provenance_audit",
+  "timezone": "America/Chicago",
+  "tz_names_observed": {
+    "CDT": 12663
+  },
+  "all_unambiguous_combined": {
+    "n_real": 123,
+    "n_placebo": 114,
+    "real_prop_rate": 0.1951,
+    "placebo_prop_rate": 0.193,
+    "fisher_two_sided_p": 1.0
+  },
+  "by_direction_provenance": {
+    "explicit_address_direction": {
+      "n_real": 1,
+      "n_placebo": 1,
+      "real_prop_rate": 1.0,
+      "placebo_prop_rate": 0.0,
+      "fisher_two_sided_p": 1.0
+    },
+    "single_direction_sensor_chain_only": {
+      "n_real": 122,
+      "n_placebo": 113,
+      "real_prop_rate": 0.1885,
+      "placebo_prop_rate": 0.1947,
+      "fisher_two_sided_p": 1.0
+    }
+  },
+  "elapsed_s": 16.38
+}

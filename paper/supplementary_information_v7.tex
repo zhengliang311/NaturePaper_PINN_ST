@@ -1,0 +1,402 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=2.0cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Georgia}
+\setsansfont{Arial}
+\setmonofont[Scale=0.82]{Consolas}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ncaccent}{HTML}{1F4E79}
+\definecolor{ncbg}{HTML}{F4F7FA}
+\definecolor{ncmuted}{HTML}{55606E}
+
+\titleformat{\section}{\large\sffamily\bfseries\color{ncaccent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{black}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titleformat{\paragraph}[runin]{\small\sffamily\bfseries}{}{0pt}{}[.\ ]
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ncmuted} Nature Cities | Supplementary Information}
+\fancyhead[R]{\footnotesize\sffamily\color{ncmuted} Page \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+
+\begin{document}
+{\LARGE\sffamily\bfseries\color{black} Supplementary Information\par}
+\vspace{6pt}
+
+\textbf{Propagation, information and storage bounds on urban traffic disruptions}
+
+\section*{Contents}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=3pt]
+\item \textbf{Supplementary Note 1}: Analytical kinematic derivations, signal-interrupted secant bounds and scope of the 15 Lean 4 theorems
+\item \textbf{Supplementary Note 2}: Multi-city empirical audits (UDOT BIFF8 \& 5,471-cycle ATSPM, NGSIM Peachtree/Lankershim, Songdo, Paris and Austin)
+\item \textbf{Supplementary Note 3}: California five-month issue-time cohort, Manski bounds, prospective ladders and delayed-feedback online adaptive conformal inference
+\item \textbf{Supplementary Note 4}: Code-synchronized microscopic SUMO benchmark (3,280 manifest-verified runs), calibration grids, isolation suites and six-subgroup ledgers
+\item \textbf{Supplementary Note 5}: Transparent 50-reference verification-tier table, municipal dataset identifiers and bounded verification scope
+\end{itemize}
+\section*{Supplementary Note 1: Analytical kinematic derivations and Lean 4 formalization}
+\subsection*{1.1 Two-front reach with arbitrary pre-existing standing queue}
+Consider a homogeneous corridor link governed by a triangular fundamental diagram with free-flow speed $v_f > 0$, backward release wave speed $w > 0$, jam density $k_j > 0$ and capacity $Q = v_f w k_j / (v_f + w)$. Suppose a pre-existing standing queue of length $x_0 \ge 0$ is present at blockage onset $t_0 = 0$, and an obstruction of duration $\Delta > 0$ restricts discharge to $q_{\mathrm{res}} < q_{\mathrm{in}} < Q$, driving the queue tail upstream at shock speed $s = (q_{\mathrm{in}} - q_{\mathrm{res}})/(k_b - k_{\mathrm{in}}) \in (0, w)$, where $k_b = k_j - q_{\mathrm{res}}/w$ and $k_{\mathrm{in}} = q_{\mathrm{in}}/v_f$. At capacity restoration $t_c = \Delta$, the queue tail lies at $x_0 + s\Delta$. For $t \ge \Delta$, the growing tail trajectory $x_{\mathrm{tail}}(t) = x_0 + s t$ and the forward-launched clearing wave $x_{\mathrm{rel}}(t) = w(t - \Delta)$ intersect at:
+
+\begin{equation*}
+t^*(x_0) = \frac{x_0 + w\Delta}{w - s} = \Delta + \frac{x_0 + s\Delta}{w - s}, \qquad x^*(x_0) = \frac{w(x_0 + s\Delta)}{w - s}.
+\end{equation*}
+When $x_0 = 0$, this reduces identically to the classical maximum queue reach formula of Taylor et al. (2017, Eq. (10)), $x^*(0) = s w \Delta / (w - s)$. Placing an upstream intersection at distance $L > x_0$ defines the blockage-end dimensionless extent $\Phi = (x_0 + s\Delta)/L$ and the maximum reach ratio $\Psi = x^*(x_0)/L$. Strict post-reopening first arrival with strictly positive blocking duration occurs if and only if $\Phi < 1 < \Psi$, equivalently:
+
+\begin{equation*}
+x_0 + s\Delta < L < \frac{w(x_0 + s\Delta)}{w - s}.
+\end{equation*}
+In this open analytical shadow wedge, first arrival occurs strictly after reopening at lag $t_{\mathrm{reach}} - \Delta = (L - x_0)/s - \Delta > 0$, and the upstream junction remains obstructed over the strictly positive interval:
+
+\begin{equation*}
+\tau_{\mathrm{obs}}(L) = t_{\mathrm{clear}}(L) - t_{\mathrm{reach}}(L) = \left(\Delta + \frac{L}{w}\right) - \frac{L - x_0}{s} = \frac{w(x_0 + s\Delta) - L(w - s)}{sw} > 0.
+\end{equation*}
+At the boundary $L = x^*(x_0)$, contact collapses to instantaneous zero-measure grazing ($\tau_{\mathrm{obs}} = 0$), where first-arrival lag equals catch-up lag $(x_0 + s\Delta)/(w - s)$.
+
+\subsection*{1.2 Signal-interrupted secant release speed and demand-coupled non-monotonicity}
+Across periodic signal cycles of length $C$ with effective green ratio $\gamma = g/C \in (0, 1)$, red intervals of length $(1 - \gamma) C$ interrupt backward release-wave propagation. Over a cycle-averaged discharge traverse, the exact secant release speed is:
+
+\begin{equation*}
+\bar{w}_{\mathrm{sec}}(\gamma) = \frac{\gamma w v_f}{v_f + (1 - \gamma) w}.
+\end{equation*}
+Because $(1 - \gamma) w > 0$ for all $v_f, w > 0$ and $\gamma \in (0, 1)$, $\bar{w}_{\mathrm{sec}}(\gamma)$ lies strictly below the naive linear scaling $\gamma w$. For $w = 5\text{ m s}^{-1}$, $v_f \in [15, 18]\text{ m s}^{-1}$ and $\gamma \in [0.46, 0.56]$, exact rational evaluation yields $\bar{w}_{\mathrm{sec}} \in [115/59, 252/101]\text{ m s}^{-1} = [1.94915, 2.49505]\text{ m s}^{-1}$ (contained strictly in $[1.9491, 2.4951]\text{ m s}^{-1}$). Furthermore, lowering $\gamma$ does \textbf{not} universally widen the shadow wedge when upstream arrival demand scales with signalized capacity. Under $v_f = 15\text{ m s}^{-1}$, $w = 5\text{ m s}^{-1}$, $k_j = 1\text{ veh m}^{-1}$ ($Q = 15/4$), bottleneck discharge $q_{\mathrm{res}} = Q/2 = 15/8$, and demand-coupled arrival $q_{\mathrm{in}}(\gamma) = 0.8 \gamma Q = 3\gamma$, reducing $\gamma$ from $1.00$ to $0.65$ keeps both operating points strictly within $q_{\mathrm{res}} < q_{\mathrm{in}}(\gamma) < \gamma Q$, yet \textbf{strictly decreases} the wave-speed ratio $s/\bar{w}_{\mathrm{sec}}$ from $9/17 \approx 0.5294$ down to $67/1287 \approx 0.0521$.
+
+\subsection*{1.3 Scope and inventory of the 15 Lean 4 machine-checked theorems}
+All 15 theorems in \texttt{\footnotesize formal\_\allowbreak{}proofs/\allowbreak{}CascadeWaveTheorems.\allowbreak{}lean} compile under pure Lean 4 core (\texttt{\footnotesize lean}, exit code 0, zero \texttt{\footnotesize sorry}, zero custom axioms, exact integer/rational cross-multiplication without floating-point arithmetic or \texttt{\footnotesize native\_\allowbreak{}decide}). \textbf{Explicit scope}: these proofs certify exact algebraic inequalities, rational corner bounds, counterexamples, pressure normalization bounds and discrete finite-horizon vehicle/time conservation identities; they do not constitute partial-differential-equation entropy-solution proofs or closed-loop multi-intersection Lyapunov stability theorems.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\#} & \textbf{Lean 4 theorem identifier} & \textbf{Verified mathematical statement} \\
+\midrule
+1 & \texttt{\footnotesize theorem\_\allowbreak{}1a\_\allowbreak{}two\_\allowbreak{}front\_\allowbreak{}exact\_\allowbreak{}meeting} & Exact meeting identity at $t^* = w\Delta/(w - s)$, $x^* = sw\Delta/(w - s)$ (Taylor et al. 2017 Eq. 10) \\
+2 & \texttt{\footnotesize theorem\_\allowbreak{}1b\_\allowbreak{}open\_\allowbreak{}contact\_\allowbreak{}positive\_\allowbreak{}duration} & Strict open shadow wedge ($s\Delta < L < x^*$) implies positive arrival lag and $\tau_{\mathrm{obs}} > 0$ \\
+3 & \texttt{\footnotesize theorem\_\allowbreak{}1b\_\allowbreak{}grazing\_\allowbreak{}equality\_\allowbreak{}zero\_\allowbreak{}duration} & Boundary equality $L = x^*$ implies $\tau_{\mathrm{obs}} = 0$ and arrival lag $=$ catch-up lag \\
+4 & \texttt{\footnotesize theorem\_\allowbreak{}1c\_\allowbreak{}lag\_\allowbreak{}ordering} & Strict bound $0 < L/s - \Delta \le s\Delta/(w - s)$ across the post-reopening shadow band \\
+5 & \texttt{\footnotesize theorem\_\allowbreak{}1d\_\allowbreak{}initial\_\allowbreak{}queue\_\allowbreak{}two\_\allowbreak{}front} & Generalization to arbitrary pre-existing queue $x_0 \ge 0$: $t^* = (x_0 + w\Delta)/(w - s)$, $x^* = w(x_0 + s\Delta)/(w - s)$ \\
+6 & \texttt{\footnotesize theorem\_\allowbreak{}2a\_\allowbreak{}secant\_\allowbreak{}strictly\_\allowbreak{}below\_\allowbreak{}linear} & Strict inequality $\bar{w}_{\mathrm{sec}}(\gamma) < \gamma w$ for all $v_f, w > 0$, $\gamma \in (0, 1)$ \\
+7 & \texttt{\footnotesize theorem\_\allowbreak{}2b\_\allowbreak{}exact\_\allowbreak{}secant\_\allowbreak{}corner\_\allowbreak{}bounds} & Exact rational corner evaluation: $115/59 \in (1.9491, 1.9492)$ and $252/101 \in (2.4950, 2.4951)\text{ m s}^{-1}$ \\
+8 & \texttt{\footnotesize theorem\_\allowbreak{}2c\_\allowbreak{}green\_\allowbreak{}ratio\_\allowbreak{}non\_\allowbreak{}monotonicity\_\allowbreak{}counterexample} & Demand-coupled counterexample: lowering $\gamma$ from $1$ to $0.65$ lowers $s/\bar{w}_{\mathrm{sec}}$ from $9/17$ to $67/1287$ \\
+9 & \texttt{\footnotesize theorem\_\allowbreak{}3\_\allowbreak{}horizon\_\allowbreak{}inversion\_\allowbreak{}monotone} & Monotone contraction of actionable lead time $\Lambda$ under detector offset, aggregation, reporting and execution lags \\
+10 & \texttt{\footnotesize theorem\_\allowbreak{}4a\_\allowbreak{}exact\_\allowbreak{}vehicle\_\allowbreak{}conservation} & Exact cumulative vehicle conservation $(A - N_{\mathrm{in}}) + (N_{\mathrm{in}} - N_{\mathrm{out}}) + N_{\mathrm{out}} = A$ \\
+11 & \texttt{\footnotesize theorem\_\allowbreak{}4b\_\allowbreak{}upstream\_\allowbreak{}storage\_\allowbreak{}phase\_\allowbreak{}boundary} & Exact upstream non-overflow iff $(q_{\mathrm{up}} - c_{\mathrm{hold}}) H_{\mathrm{hold}} \le K_{\mathrm{up}} - I_0$ \\
+12 & \texttt{\footnotesize theorem\_\allowbreak{}4c\_\allowbreak{}normalized\_\allowbreak{}gregoire\_\allowbreak{}pressure\_\allowbreak{}bounds} & Strictly positive denominator $dq - bp > 0$ and exact $[0, 1]$ boundedness of $\tilde{\psi}_\beta(\rho)$ \\
+13 & \texttt{\footnotesize theorem\_\allowbreak{}4c\_\allowbreak{}normalized\_\allowbreak{}gregoire\_\allowbreak{}pressure\_\allowbreak{}endpoints} & Exact boundary identities $\tilde{\psi}_\beta(0) = 0$ and $\tilde{\psi}_\beta(1) = 1$ \\
+14 & \texttt{\footnotesize theorem\_\allowbreak{}4c\_\allowbreak{}normalized\_\allowbreak{}gregoire\_\allowbreak{}pressure\_\allowbreak{}monotone} & Strict monotonicity $\rho_1 < \rho_2 \implies \tilde{\psi}_\beta(\rho_1) < \tilde{\psi}_\beta(\rho_2)$ for $\beta \in [0, 1)$ \\
+15 & \texttt{\footnotesize theorem\_\allowbreak{}4d\_\allowbreak{}common\_\allowbreak{}od\_\allowbreak{}finite\_\allowbreak{}horizon\_\allowbreak{}conservation} & Common-OD finite-horizon total occupancy-time conservation across arrived, unfinished and unentered cohorts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section*{Supplementary Note 2: Multi-city empirical protocols and full endpoint tables}
+\subsection*{2.1 UDOT Signal 7181: full BIFF8 audit, preemption verification and 5,471-cycle ATSPM}
+All 21 relational worksheets of \texttt{\footnotesize All Important tables.\allowbreak{}xls} (109 DIFAT sectors, 30,606 shared strings, 32,965 detector records, 192 approaches) were decoded with a pure-Python OLE2/BIFF8 parser, verifying single-version active channel assignments across the 10-signal 700 East corridor (Salt Lake City). Auditing Signal 7181 controller event codes across May 2019 confirmed \textbf{0 active preemption entries (\texttt{\footnotesize EC 105})} and \textbf{33 input-only preemption call events (\texttt{\footnotesize EC 102}/\texttt{\footnotesize 104})}; accordingly, no active emergency preemptions are claimed.
+
+For the clean weekday evening-peak analysis (\texttt{\footnotesize N = 5,471} cycles across 23 days and 46 day-by-approach clusters), cycle boundaries were extracted directly from official phase-change codes (\texttt{\footnotesize EC 1} green begin, \texttt{\footnotesize EC 10} red begin, truncated strictly at the subsequent \texttt{\footnotesize EC 10}). Advance-detector saturation (116--119 m upstream) was evaluated using strictly causal trailing 5-s mean occupancy ($\ge 0.35$).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{UDOT Signal 7181 regime} & \textbf{Cycles ($n$)} & \textbf{Any adv. reach ($n$, rate)} & \textbf{Day-cluster 95\% CI} & \textbf{Day\(\times\)approach 95\% CI} & \textbf{Strict post-green 1st reach ($n$, rate)} & \textbf{Day-cluster 95\% CI} & \textbf{Median post-green lag (IQR)} \\
+\midrule
+Subcritical ($\Psi < 1$) & 4,776 & 372 (7.79\%) & [7.10, 8.49]\% & [6.84, 8.79]\% & 164 (3.43\%) & [2.99, 3.89]\% & 18.0 s (10.0--27.0) \\
+Shadow wedge ($\Phi < 1 \le \Psi$) & 691 & 92 (13.31\%) & [11.37, 15.47]\% & [11.37, 15.47]\% & 38 (5.50\%) & [4.04, 7.19]\% & 28.0 s (18.2--49.2) \\
+Supercritical ($\Phi \ge 1$) & 4 & 0 (0.00\%) & [0.00, 0.00]\% & [0.00, 0.00]\% & 0 (0.00\%) & [0.00, 0.00]\% & --- \\
+\textbf{Wedge vs subcritical} & --- & \textbf{1.71\(\times\) ($P = 5.05 \times 10^{-6}$)} & --- & --- & \textbf{1.60\(\times\) ($P = 0.0095$)} & --- & \textbf{+10.0 s median shift} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+To compare kinematic models without spatial-support asymmetry, all four mass-conserving models were evaluated on the identical 30-m stop-line detector zone (\texttt{\footnotesize Early May} May 1--18, $n = 28$ approach-days; \texttt{\footnotesize Late May} May 21--31, $n = 18$; two through lanes, $w = 5.0\text{ m s}^{-1}$):
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Model (Signal 7181, matched 30 m zone)} & \textbf{Early May 10 s RMSE} & \textbf{Early May $\Delta$ vs CycleAvg} & \textbf{Early May $r$} & \textbf{Early May max mass error} & \textbf{Late May 10 s RMSE} & \textbf{Late May $\Delta$ vs CycleAvg} & \textbf{Late May $r$} & \textbf{Late May max mass error} \\
+\midrule
+Cycle-averaged inflow (\texttt{\footnotesize CycleAvg}) & 0.6367 & 0.00\% & 0.1058 & $5.85 \times 10^{-10}$ & 0.6144 & 0.00\% & 0.1192 & $6.96 \times 10^{-10}$ \\
+Zero-wave point queue (\texttt{\footnotesize PointQueue}) & 0.4532 & -28.82\% & 0.6337 & $1.57 \times 10^{-10}$ & 0.4422 & -28.02\% & 0.6273 & $1.72 \times 10^{-10}$ \\
+Newell Link Transmission (\texttt{\footnotesize Newell\_\allowbreak{}LTM}) & 0.4189 & -34.21\% & 0.6782 & $0.00$ & 0.4064 & -33.85\% & 0.6750 & $0.00$ \\
+Godunov Cell Transmission (\texttt{\footnotesize Godunov\_\allowbreak{}CTM}) & 0.4135 & -35.06\% & 0.6796 & $1.05 \times 10^{-10}$ & 0.3994 & -35.00\% & 0.6809 & $1.14 \times 10^{-10}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Across the full 10-signal UDOT corridor ($n = 548$ saturation episodes), temporal downsampling from 10-s raw logs reduces retained saturation duration as follows: 10 s (\texttt{\footnotesize 100.\allowbreak{}0\%}), 30 s (\texttt{\footnotesize 69.\allowbreak{}6\%}), 1 min (\texttt{\footnotesize 47.\allowbreak{}6\%}), 5 min (\texttt{\footnotesize 11.\allowbreak{}9\%}), 15 min (\texttt{\footnotesize 7.\allowbreak{}7\%}) and 60 min (\texttt{\footnotesize 4.\allowbreak{}8\%}).
+
+\subsection*{2.2 NGSIM Peachtree Street and Lankershim Boulevard (0.1-s session-separated audit)}
+Both recording sessions per site were strictly partitioned via the frame-anchored epoch base $\mathrm{round}((\mathrm{Global\_Time} - 100\,\mathrm{Frame\_ID})/10^4)\times 10^4$ to eliminate cross-session \texttt{\footnotesize Vehicle\_\allowbreak{}ID} reuse, matching 100\% of through-moving vehicles to official FHWA vehicle lengths (\texttt{\footnotesize v\_\allowbreak{}length}). On Peachtree Street, official FHWA signal-change logs (\texttt{\footnotesize BG\_\allowbreak{}Thru}, \texttt{\footnotesize BR\_\allowbreak{}Thru}) achieved 81.49\% overall moving-trajectory stop-line alignment (reaching 94.78\% at Int 2 NB and 95.66\% at Int 3 NB in \texttt{\footnotesize 1245--0100}, and 91.21\% at Int 2 SB and 91.34\% at Int 3 SB in \texttt{\footnotesize 0400--0415}).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{NGSIM site \& onset source} & \textbf{Raw rows (sessions)} & \textbf{Through vehicles (\texttt{\footnotesize v\_\allowbreak{}length} matched)} & \textbf{Candidate lane-cycles} & \textbf{Growth $\ge 5\text{ m}$ above red max} & \textbf{Growth $\ge 10\text{ m}$ above red max} & \textbf{Median growth / lag ($\ge 10\text{ m}$)} & \textbf{Strict \texttt{\footnotesize Int\_\allowbreak{}ID} crossings} & \textbf{Virtual-loop FNR (10 s / 300 s)} \\
+\midrule
+Peachtree (\texttt{\footnotesize official\_\allowbreak{}fhwa\_\allowbreak{}signal\_\allowbreak{}change\_\allowbreak{}log}) & 873,887 (\texttt{\footnotesize 391,646} + \texttt{\footnotesize 482,241}) & 1,965 / 1,965 & 148 & 28 (18.9\%) & 18 (12.2\%) & +14.78 m / +5.2 s & 0 / 148 & 43.88\% (\texttt{\footnotesize 43/\allowbreak{}98}) / 100.0\% (\texttt{\footnotesize 23/\allowbreak{}23}) \\
+Lankershim (\texttt{\footnotesize motion\_\allowbreak{}inferred\_\allowbreak{}discharge\_\allowbreak{}onset}) & 1,607,319 (\texttt{\footnotesize 705,294} + \texttt{\footnotesize 902,025}) & 2,439 / 2,439 & 246 & 25 (10.2\%) & 12 (4.9\%) & +14.68 m / +1.6 s & 0 / 246 & 28.31\% (\texttt{\footnotesize 94/\allowbreak{}332}) / 80.43\% (\texttt{\footnotesize 37/\allowbreak{}46}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Peak Peachtree single-lane expansion occurred during \texttt{\footnotesize 0400--0415} on Section 2 NB Lane 1 (\texttt{\footnotesize L\_\allowbreak{}official = 126.\allowbreak{}0 m}, official \texttt{\footnotesize BG\_\allowbreak{}Thru} frame \texttt{\footnotesize 7346}, red duration \texttt{\footnotesize 55.\allowbreak{}4 s}): the contiguous rear-bumper tail grew from \texttt{\footnotesize 25.\allowbreak{}8 m} (full-red maximum) to \texttt{\footnotesize 69.\allowbreak{}66 m} (\texttt{\footnotesize +43.\allowbreak{}86 m}) at \texttt{\footnotesize +9.\allowbreak{}5 s} after official green onset.
+
+\subsection*{2.3 Songdo, Paris and Austin scope audits}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=3pt]
+\item \textbf{Songdo drone trajectories}: Inter-site distances are \texttt{\footnotesize 258.\allowbreak{}7 m} (A--B), \texttt{\footnotesize 303.\allowbreak{}0 m} (A--E) and \texttt{\footnotesize 470.\allowbreak{}9 m} (B--E). Exact timestamp overlap across concurrent hover windows is only \texttt{\footnotesize 60 s} (A--B) and \texttt{\footnotesize 109 s} (A--E) in \texttt{\footnotesize AM3}, \texttt{\footnotesize 66 s} (A--B) and \texttt{\footnotesize 104 s} (A--E) in \texttt{\footnotesize AM4}, and \textbf{\texttt{\footnotesize 0 s} three-way overlap (A--B--E)} in both sessions. Songdo therefore informs single-approach local kinematics only and is not used as cross-intersection propagation evidence.
+\item \textbf{Paris permanent loops (1-h bins, \texttt{\footnotesize Europe/\allowbreak{}Paris} CEST)}: Under strictly past-only 45-day rolling baselines, 1:1 paired road closures ($N = 149$ pairs) yielded upstream congestion of \texttt{\footnotesize 38.\allowbreak{}26\% [30.\allowbreak{}87, 46.\allowbreak{}31]} vs \texttt{\footnotesize 24.\allowbreak{}16\% [17.\allowbreak{}45, 31.\allowbreak{}54]} (\texttt{\footnotesize 1.\allowbreak{}58\(\times\)}, paired difference \texttt{\footnotesize +14.\allowbreak{}09 pp [+6.\allowbreak{}04, +22.\allowbreak{}82]}, two-sided Fisher $P = 0.0122$; full unpaired real $N = 163$: \texttt{\footnotesize 38.\allowbreak{}65\% [31.\allowbreak{}29, 46.\allowbreak{}01]}). Broad post-reopening 1-h windows overlapped (\texttt{\footnotesize 20.\allowbreak{}13\%} vs \texttt{\footnotesize 18.\allowbreak{}12\%}, $P = 0.769$). Under retrospective archive baselines ($N = 191$ pairs), the contrast was \texttt{\footnotesize 34.\allowbreak{}03\%} vs \texttt{\footnotesize 16.\allowbreak{}75\%} (\texttt{\footnotesize 2.\allowbreak{}03\(\times\)}, $P = 1.52 \times 10^{-4}$).
+\item \textbf{Austin 15-min Bluetooth links (\texttt{\footnotesize America/\allowbreak{}Chicago} CDT)}: Combined unambiguous pairs (\texttt{\footnotesize N = 123} real vs \texttt{\footnotesize 114} comparison) produced a clean null (\texttt{\footnotesize 19.\allowbreak{}51\%} vs \texttt{\footnotesize 19.\allowbreak{}30\%}, Fisher $P = 1.0$). Decomposing direction provenance revealed only \texttt{\footnotesize 1} explicit-address direction pair (\texttt{\footnotesize 1/\allowbreak{}1} vs \texttt{\footnotesize 0/\allowbreak{}1}) and \texttt{\footnotesize 122/\allowbreak{}113} single-direction sensor-chain pairs (\texttt{\footnotesize 18.\allowbreak{}85\%} vs \texttt{\footnotesize 19.\allowbreak{}47\%}, $P = 1.0$).
+\end{itemize}
+\section*{Supplementary Note 3: California five-month issue-time cohort and delayed-feedback ACI}
+\subsection*{3.1 Five-month H1 replication, issue-time observability and rescued long incidents}
+All five California months (\texttt{\footnotesize 2023-05}, \texttt{\footnotesize 2023-10}, \texttt{\footnotesize 2024-05}, \texttt{\footnotesize 2024-10}, \texttt{\footnotesize 2024-11}) used frozen April 2023 corridor topology, exact Union-Find incident deduplication, strictly prior-month rolling baselines, full-window exclusion of all raw archived incidents from comparison slots, and issue-time eligibility requiring only detector availability in $[t_0 - 30\text{ min}, t_0 + 10\text{ min}]$.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Month} & \textbf{Issue-eligible ($n$)} & \textbf{Observable ($n$, unobs \%)} & \textbf{Rescued long FN} & \textbf{1:1 pairs} & \textbf{Upstream cong. (Real / Plc, ratio)} & \textbf{Broad post-res. (Real / Plc, ratio)} & \textbf{Wedge uncond. (Real / Plc, ratio)} & \textbf{Wedge cond. $\mid$ prop ($n_{\mathrm{prop}}$ R/P)} \\
+\midrule
+\texttt{\footnotesize 2023-05} & 13,982 & 13,947 (0.25\%) & 22 & 13,087 & 11.04\% / 4.06\% (2.72\(\times\)) & 4.84\% / 2.67\% (1.81\(\times\)) & 3.39\% / 1.28\% (2.65\(\times\)) & 53.7\% (41) / 61.5\% (13) \\
+\texttt{\footnotesize 2023-10} & 14,491 & 14,448 (0.30\%) & 27 & 13,388 & 12.56\% / 4.53\% (2.77\(\times\)) & 5.32\% / 2.79\% (1.91\(\times\)) & 4.42\% / 2.02\% (2.19\(\times\)) & 80.0\% (35) / 65.0\% (20) \\
+\texttt{\footnotesize 2024-05} & 14,203 & 14,150 (0.37\%) & 26 & 13,295 & 12.53\% / 4.70\% (2.67\(\times\)) & 5.54\% / 2.79\% (1.99\(\times\)) & 4.03\% / 2.15\% (1.87\(\times\)) & 61.5\% (39) / 92.9\% (14) \\
+\texttt{\footnotesize 2024-10} & 15,339 & 15,283 (0.37\%) & 30 & 14,157 & 11.40\% / 4.76\% (2.39\(\times\)) & 4.87\% / 2.89\% (1.69\(\times\)) & 5.00\% / 1.07\% (4.67\(\times\)) & 68.8\% (48) / 58.3\% (12) \\
+\texttt{\footnotesize 2024-11} & 14,333 & 14,295 (0.27\%) & 21 & 13,322 & 10.81\% / 4.04\% (2.68\(\times\)) & 4.71\% / 2.41\% (1.95\(\times\)) & 5.03\% / 1.72\% (2.92\(\times\)) & 81.1\% (37) / 90.9\% (11) \\
+\textbf{Total} & \textbf{72,348} & \textbf{72,123 (0.31\%)} & \textbf{126} & \textbf{67,249} & \textbf{2.39--2.77\(\times\)} & \textbf{1.69--1.99\(\times\)} & \textbf{1.87--4.67\(\times\)} & Small-denom. (\texttt{\footnotesize 11--20}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection*{3.2 Issue-time prospective ladder, Manski worst-case bounds and exact model diagnostics}
+On prospectively held-out \texttt{\footnotesize 2024-11} (\texttt{\footnotesize 13,969} issued at 10-min lead time, \texttt{\footnotesize 13,931} observable, \texttt{\footnotesize 38} unobservable = \texttt{\footnotesize 0.\allowbreak{}27\%}, \texttt{\footnotesize 1,244} positives = \texttt{\footnotesize 8.\allowbreak{}93\%}, Manski prevalence bounds \texttt{\footnotesize [8.\allowbreak{}91\%, 9.\allowbreak{}18\%]}), worst-case Manski AUROC bounds assign all 38 unobservable outcomes either \texttt{\footnotesize 0} or \texttt{\footnotesize 1}:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Feature rung} & \textbf{\texttt{\footnotesize 2024-05} HGB (LR)} & \textbf{\texttt{\footnotesize 2024-10} HGB (LR)} & \textbf{\texttt{\footnotesize 2024-11} 10 m HGB (LR)} & \textbf{\texttt{\footnotesize 2024-11} HGB ECE} & \textbf{\texttt{\footnotesize 2024-11} Manski AUROC bounds} & \textbf{\texttt{\footnotesize 2024-11} 5 m HGB (LR)} \\
+\midrule
+\texttt{\footnotesize Info-0} (geometry + clock) & 0.6072 (0.5985) & 0.6091 (0.5868) & 0.5930 (0.5705) & 0.0059 & [0.5923, 0.5964] & 0.5938 (0.5821) \\
+\texttt{\footnotesize Info-1} (+ pre-incident volume) & 0.6320 (0.6243) & 0.6275 (0.6070) & 0.6160 (0.5871) & 0.0022 & [0.6156, 0.6168] & 0.6220 (0.5994) \\
+\textbf{\texttt{\footnotesize Info-2} (real-time detectors only)} & \textbf{0.7398 (0.7166)} & \textbf{0.7460 (0.7073)} & \textbf{0.7478 (0.7088)} & \textbf{0.0103} & \textbf{[0.7467, 0.7473]} & \textbf{0.7395 (0.6922)} \\
+\textbf{\texttt{\footnotesize Info-3} (+ archived incident type)} & \textbf{0.7518 (0.7362)} & \textbf{0.7586 (0.7325)} & \textbf{0.7611 (0.7303)} & \textbf{0.0081} & \textbf{[0.7604, 0.7606]} & \textbf{0.7592 (0.7237)} \\
+\texttt{\footnotesize Info-4a} (retrospective + duration) & 0.7858 (0.7664) & 0.7862 (0.7592) & 0.7863 (0.7566) & 0.0037 & [0.7853, 0.7857] & 0.7800 (0.7471) \\
+\texttt{\footnotesize Info-4b} (retrospective + full S0 sev.) & 0.8442 (0.8396) & 0.8465 (0.8369) & 0.8520 (0.8423) & 0.0029 & [0.8486, 0.8518] & 0.8573 (0.8475) \\
+\texttt{\footnotesize Info-4c} (retrospective + wave terms) & 0.8540 (0.8408) & 0.8508 (0.8350) & 0.8549 (0.8422) & 0.0067 & [0.8415, 0.8551] & 0.8643 (0.8486) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The exact 30-epoch MLP trained on \texttt{\footnotesize Info-3} converges monotonically across epochs \texttt{\footnotesize 1 -\textgreater{} 5 -\textgreater{} 15 -\textgreater{} 30} (validation \texttt{\footnotesize 2024-10} AUROC \texttt{\footnotesize 0.\allowbreak{}6481 -\textgreater{} 0.\allowbreak{}7407 -\textgreater{} 0.\allowbreak{}7530 -\textgreater{} 0.\allowbreak{}7543}, log-loss \texttt{\footnotesize 0.\allowbreak{}3015 -\textgreater{} 0.\allowbreak{}2743}) and achieves \texttt{\footnotesize 0.\allowbreak{}7519} on \texttt{\footnotesize 2024-11}. Staged HGB iterations \texttt{\footnotesize 1 -\textgreater{} 10 -\textgreater{} 20 -\textgreater{} 40} reach \texttt{\footnotesize 0.\allowbreak{}7253 -\textgreater{} 0.\allowbreak{}7431 -\textgreater{} 0.\allowbreak{}7549 -\textgreater{} 0.\allowbreak{}7584} on \texttt{\footnotesize 2024-10} (log-loss \texttt{\footnotesize 0.\allowbreak{}3066 -\textgreater{} 0.\allowbreak{}2705}).
+
+\subsection*{3.3 True delayed-feedback online ACI (\texttt{\footnotesize gamma = 0.\allowbreak{}01}) and reliability--abstention frontier}
+Production online ACI (\texttt{\footnotesize scripts/\allowbreak{}remote/\allowbreak{}v7\_\allowbreak{}audit/\allowbreak{}run\_\allowbreak{}v7\_\allowbreak{}r2\_\allowbreak{}ca\_\allowbreak{}issue\_\allowbreak{}time\_\allowbreak{}and\_\allowbreak{}delayed\_\allowbreak{}aci.\allowbreak{}py}) uses exact step size \texttt{\footnotesize gamma = 0.\allowbreak{}01} (\texttt{\footnotesize alpha\_\allowbreak{}\{t+1,y\} = clip(alpha\_\allowbreak{}\{t,y\} + gamma * (alpha\_\allowbreak{}target - err\_\allowbreak{}t), 0.\allowbreak{}001, 0.\allowbreak{}999)}) updated strictly from a min-heap priority queue releasing feedback only once \texttt{\footnotesize t\_\allowbreak{}avail \textless{}= t\_\allowbreak{}issue} (median verification delay \texttt{\footnotesize 20.\allowbreak{}0 min} for positives, \texttt{\footnotesize 60.\allowbreak{}0 min} for negatives; mean \texttt{\footnotesize 28.\allowbreak{}11} pending predictions in flight; \texttt{\footnotesize 13,915} updates completed before month end with \texttt{\footnotesize 16} still pending at horizon close).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Method on \texttt{\footnotesize 2024-11} (\texttt{\footnotesize alpha = 0.\allowbreak{}10}, \texttt{\footnotesize gamma = 0.\allowbreak{}01})} & \textbf{Marginal cov.} & \textbf{Positive cov.} & \textbf{Negative cov.} & \textbf{Ambiguous \texttt{\footnotesize \{0,1\}}} & \textbf{Empty \texttt{\footnotesize \{\}}} & \textbf{Singleton \texttt{\footnotesize \{1\}} (PPV)} \\
+\midrule
+\texttt{\footnotesize Info-2} Static split marginal & 91.15\% & 0.88\% & 100.00\% & 0.20\% & 0.00\% & 0.00\% (---) \\
+\texttt{\footnotesize Info-2} Static split Mondrian & 89.96\% & 89.55\% & 90.00\% & 56.35\% & 0.00\% & 12.66\% (28.02\%) \\
+\texttt{\footnotesize Info-2} Delayed marginal ACI & 90.05\% & 13.02\% & 97.60\% & 4.20\% & 3.27\% & 0.00\% (---) \\
+\textbf{\texttt{\footnotesize Info-2} Delayed Mondrian ACI} & \textbf{89.98\%} & \textbf{89.63\%} & \textbf{90.01\%} & \textbf{56.23\%} & \textbf{0.00\%} & \textbf{12.55\% (27.52\%)} \\
+\texttt{\footnotesize Info-2} Immediate-oracle Mondrian ACI & 90.00\% & 89.63\% & 90.04\% & 56.32\% & 0.00\% & 12.50\% (27.44\%) \\
+\textbf{\texttt{\footnotesize Info-3} Delayed Mondrian ACI} & \textbf{89.96\%} & \textbf{89.63\%} & \textbf{89.99\%} & \textbf{53.83\%} & \textbf{0.00\%} & \textbf{12.78\% (28.65\%)} \\
+\texttt{\footnotesize Info-3} Immediate-oracle Mondrian ACI & 89.99\% & 89.63\% & 90.03\% & 53.53\% & 0.00\% & 12.63\% (28.12\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Sweeping target miscoverage $\alpha \in \{0.05, 0.10, 0.15, 0.20\}$ under delayed Mondrian ACI yields the explicit operational frontier on \texttt{\footnotesize 2024-11}:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=3pt]
+\item \texttt{\footnotesize Info-2}: positive coverage \texttt{\footnotesize 94.\allowbreak{}77\% -\textgreater{} 89.\allowbreak{}63\% -\textgreater{} 84.\allowbreak{}32\% -\textgreater{} 79.\allowbreak{}18\%}, ambiguous \texttt{\footnotesize \{0,1\}} rate \texttt{\footnotesize 74.\allowbreak{}09\% -\textgreater{} 56.\allowbreak{}23\% -\textgreater{} 41.\allowbreak{}38\% -\textgreater{} 26.\allowbreak{}67\%}, singleton \texttt{\footnotesize \{1\}} rate \texttt{\footnotesize 6.\allowbreak{}78\% -\textgreater{} 12.\allowbreak{}55\% -\textgreater{} 17.\allowbreak{}76\% -\textgreater{} 22.\allowbreak{}93\%} (PPV \texttt{\footnotesize 32.\allowbreak{}70\% -\textgreater{} 27.\allowbreak{}52\% -\textgreater{} 23.\allowbreak{}28\% -\textgreater{} 20.\allowbreak{}91\%}).
+\item \texttt{\footnotesize Info-3}: positive coverage \texttt{\footnotesize 94.\allowbreak{}77\% -\textgreater{} 89.\allowbreak{}63\% -\textgreater{} 84.\allowbreak{}41\% -\textgreater{} 79.\allowbreak{}42\%}, ambiguous \texttt{\footnotesize \{0,1\}} rate \texttt{\footnotesize 72.\allowbreak{}61\% -\textgreater{} 53.\allowbreak{}83\% -\textgreater{} 39.\allowbreak{}57\% -\textgreater{} 25.\allowbreak{}41\%}, singleton \texttt{\footnotesize \{1\}} rate \texttt{\footnotesize 7.\allowbreak{}02\% -\textgreater{} 12.\allowbreak{}78\% -\textgreater{} 18.\allowbreak{}00\% -\textgreater{} 23.\allowbreak{}05\%} (PPV \texttt{\footnotesize 34.\allowbreak{}46\% -\textgreater{} 28.\allowbreak{}65\% -\textgreater{} 24.\allowbreak{}25\% -\textgreater{} 21.\allowbreak{}27\%}).
+\end{itemize}
+\section*{Supplementary Note 4: Code-synchronized SUMO benchmark (3,280 runs)}
+\subsection*{4.1 Verbatim controller equations, bounded density and Common-OD accounting}
+All equations below match \texttt{\footnotesize scripts/\allowbreak{}remote/\allowbreak{}v7\_\allowbreak{}audit/\allowbreak{}run\_\allowbreak{}v7\_\allowbreak{}r3\_\allowbreak{}fair\_\allowbreak{}sumo\_\allowbreak{}worker.\allowbreak{}py} verbatim. For any physical block $B$ composed of edges $e \in B$ with lengths $\ell_e$, lane counts $n_e$, current vehicle counts $N_e(t)$ and jam spacing $\ell_{\mathrm{veh}} = 7.0\text{ m}$:
+
+\begin{equation*}
+\rho_B(t) = \min\!\left(1,\; \max\!\left(0,\; \frac{\sum_{e \in B} N_e(t)}{\max\!\left(1,\; \sum_{e \in B} \ell_e n_e / 7.0\right)}\right)\right) \in [0, 1].
+\end{equation*}
+Aggregating short OSM edge fragments (such as Paris edge \texttt{\footnotesize 668237354}, length \texttt{\footnotesize 0.\allowbreak{}20 m}) into their physical block guarantees $\max \rho_B(t) \le 1.0$ identically across all 3,280 runs (\texttt{\footnotesize global\_\allowbreak{}max\_\allowbreak{}rho\_\allowbreak{}observed = 1.\allowbreak{}0}). Normalized bounded capacity-aware pressure (\texttt{\footnotesize theorem\_\allowbreak{}4c}) is:
+
+\begin{equation*}
+\tilde{\psi}_\beta(\rho) = \frac{(1 - \beta)\rho}{1 - \beta\rho} \in [0, 1], \qquad \beta \in [0, 0.95].
+\end{equation*}
+At each controlled intersection inside the 3-signal zone, NEMA-safe controllers share identical \texttt{\footnotesize \{MAIN\_\allowbreak{}G, CROSS\_\allowbreak{}G\}} legal phases, \texttt{\footnotesize g\_\allowbreak{}min = 12 s}, \texttt{\footnotesize yellow = 3 s}, \texttt{\footnotesize allred = 2 s} and a delayed ring buffer of length \texttt{\footnotesize tau\_\allowbreak{}blind + 1}:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=3pt]
+\item \textbf{\texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}Std} / \texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}IncAware}}: computes $P_{\mathrm{main}} = s_{\mathrm{aff}}(n_{\mathrm{aff}} - n^{\mathrm{eff}}_{\mathrm{dn}}) + s_{\mathrm{opp}} n_{\mathrm{opp}}$ and $P_{\mathrm{cross}} = s_{\mathrm{cr}} n_{\mathrm{cr}}$, where \texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}IncAware} sets $n^{\mathrm{eff}}_{\mathrm{dn}} = \max(n_{\mathrm{dn}}, c_{\mathrm{dn}})$ at the incident junction during active blockage, and selects $\arg\max(P_{\mathrm{main}}, P_{\mathrm{cross}})$ via \texttt{\footnotesize select\_\allowbreak{}argmax\_\allowbreak{}phase}.
+\item \textbf{\texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std}}: replaces queue counts with $\tilde{\psi}_\beta(\rho)$ using $w_{\mathrm{aff}} = \tilde{\psi}_\beta(\rho_{\mathrm{aff}}) - \tilde{\psi}_\beta(\rho^{\mathrm{eff}}_{\mathrm{dn}})$, $w_{\mathrm{opp}} = \tilde{\psi}_\beta(\rho_{\mathrm{opp}})$ and $w_{\mathrm{cr}} = \tilde{\psi}_\beta(\rho_{\mathrm{cr}})$, selecting $\arg\max(s_{\mathrm{aff}} w_{\mathrm{aff}} + s_{\mathrm{opp}} w_{\mathrm{opp}},\, s_{\mathrm{cr}} w_{\mathrm{cr}})$. In the directional appendix (\texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std\_\allowbreak{}Dir}), upstream meter junctions cut only the blocked southbound phase when $w_{\mathrm{aff}} < 0$ while optimizing opposing vs cross-street phases.
+\item \textbf{\texttt{\footnotesize SA\_\allowbreak{}WH} / \texttt{\footnotesize SA\_\allowbreak{}WH\_\allowbreak{}Dir}}: active during the delayed incident flag and clearing-wave hold $\tau_{\mathrm{hold}} = \mathrm{round}(\kappa_{\mathrm{hold}} L_{\mathrm{block}}/w)$, computing headroom $h = \mathrm{clip}((\rho_{\mathrm{hi}} - \rho_{\mathrm{up}})/(\rho_{\mathrm{hi}} - \rho_{\mathrm{lo}}), 0, 1)$ (attenuated by \texttt{\footnotesize 0.\allowbreak{}35} post-clearance when $\rho_{\mathrm{crit}} < 0.22$) and tapering main-corridor green between $g_{\mathrm{nom}}$ and $\max(g_{\min}, \mathrm{round}(s_{\min}(g_{\mathrm{nom}} + g_{\mathrm{cr}})))$ (hop weights \texttt{\footnotesize 1.\allowbreak{}0} at first upstream meter and \texttt{\footnotesize 0.\allowbreak{}72} at second).
+\end{itemize}
+For every scheduled vehicle $i$ generated by decoupled random streams (\texttt{\footnotesize demand\_\allowbreak{}rng(seed * 7919 + 17)} vs \texttt{\footnotesize route\_\allowbreak{}rng(seed * 104729 + 31)}), \textbf{Common-OD finite-horizon excess travel time} evaluates:
+
+\begin{equation*}
+T^{\mathrm{exc}}_i = \max\!\left(0,\; \min(t_{i,\mathrm{arr}}, H) - t_{i,\mathrm{dep}} - \min\!\left(T^{\mathrm{ff}}_{i,\mathrm{OD}},\, H - t_{i,\mathrm{dep}}\right)\right),
+\end{equation*}
+with $t_{i,\mathrm{arr}} = H$ for unfinished and unentered vehicles ($H = 2,700\text{ s}$ on Real-OSM; $2,400\text{ s}$ on controlled corridors).
+
+\subsection*{4.2 Manifest integrity, disjoint-seed calibration (440 runs) and preflight (20 runs)}
+Across all 54 test shards (\texttt{\footnotesize 2,820} runs), manifest verification confirmed \texttt{\footnotesize 0} missing keys, \texttt{\footnotesize 0} unexpected keys, \texttt{\footnotesize 0} duplicate keys, \texttt{\footnotesize 0} teleports, \texttt{\footnotesize 0} signal-safety violations, \texttt{\footnotesize global\_\allowbreak{}max\_\allowbreak{}rho\_\allowbreak{}observed = 1.\allowbreak{}0}, \texttt{\footnotesize decoupled\_\allowbreak{}demand\_\allowbreak{}invariance\_\allowbreak{}verified = True} and \texttt{\footnotesize 10} total collision warnings (\texttt{\footnotesize 0} across all Paris main runs; \texttt{\footnotesize 2} in SLC fixed baseline). Fixed-grid calibration on disjoint seeds \texttt{\footnotesize 201--210} (\texttt{\footnotesize 440} runs total, \texttt{\footnotesize 0} collisions/\texttt{\footnotesize 0} teleports) selected:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=3pt]
+\item \textbf{SLC 700 East}: \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std} ($\beta = 0.50$, coupling $= 0.00$; best DEV \texttt{\footnotesize +43.\allowbreak{}01\%}), \texttt{\footnotesize SA\_\allowbreak{}WH} ($\rho_{\mathrm{lo}} = 0.25$, $\rho_{\mathrm{hi}} = 0.68$, $\kappa_{\mathrm{hold}} = 0.75$, $s_{\min} = 0.20$; best DEV \texttt{\footnotesize -15.\allowbreak{}43\%}).
+\item \textbf{Paris BSG}: \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std} ($\beta = 0.75$, coupling $= 0.85$; best DEV \texttt{\footnotesize +21.\allowbreak{}99\%}), \texttt{\footnotesize SA\_\allowbreak{}WH} ($\rho_{\mathrm{lo}} = 0.25$, $\rho_{\mathrm{hi}} = 0.55$, $\kappa_{\mathrm{hold}} = 0.75$, $s_{\min} = 0.20$; best DEV \texttt{\footnotesize +3.\allowbreak{}09\%}).
+\item \textbf{Preflight baseline equivalence} (controlled corridor $L = 350\text{ m}$, fixed offsets, seeds \texttt{\footnotesize 201--210}, 20 runs): mean system time under $n = 2$ vs $n = 3$ upstream lanes differed by only \texttt{\footnotesize -1.\allowbreak{}03\%} (\texttt{\footnotesize 151.\allowbreak{}77} vs \texttt{\footnotesize 150.\allowbreak{}20 veh-h}, \texttt{\footnotesize 0.\allowbreak{}0} unentered in all 20 runs), confirming clean baseline matching prior to blockage.
+\end{itemize}
+\subsection*{4.3 Suite B Real-OSM main, diversion, directional and latency tables}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X r r@{}}
+\toprule
+\textbf{City \& condition} & \textbf{Policy} & \textbf{Mean excess (veh-h)} & \textbf{$\Delta$ vs fixed [95\% CI]} & \textbf{Mean unentered} & \textbf{Collisions} \\
+\midrule
+\textbf{Paris BSG (\texttt{\footnotesize 0\%}, $N=30$)} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} & 169.74 & 0.00\% & 107.5 & 0 \\
+ & \texttt{\footnotesize Local\_\allowbreak{}Retiming} & 175.59 & +3.45\% [-2.38, +9.51] & 139.3 & 0 \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}Std} & 196.29 & \textbf{+15.64\% [+8.97, +22.55]} & 202.7 & 0 \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}IncAware} & 209.20 & \textbf{+23.25\% [+14.20, +31.97]} & 248.0 & 0 \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std} & 197.38 & \textbf{+16.28\% [+11.13, +21.62]} & 209.6 & 0 \\
+ & \texttt{\footnotesize Upstream\_\allowbreak{}NoHold} & 170.15 & +0.24\% [-4.85, +5.36] & 119.2 & 0 \\
+ & \texttt{\footnotesize Upstream\_\allowbreak{}FixedHold} & 170.62 & +0.52\% [-4.92, +5.71] & 123.4 & 0 \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH} & 173.56 & +2.25\% [-1.46, +6.03] & 116.4 & 0 \\
+\textbf{SLC 700 E (\texttt{\footnotesize 0\%}, $N=30$)} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} & 178.67 & 0.00\% & 103.2 & 2 \\
+ & \texttt{\footnotesize Local\_\allowbreak{}Retiming} & 256.18 & \textbf{+43.38\% [+14.59, +81.75]} & 188.6 & 0 \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}Std} & 187.81 & +5.11\% [-29.03, +57.82] & 116.0 & 0 \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}IncAware} & 284.76 & \textbf{+59.38\% [+14.94, +119.49]} & 289.2 & 0 \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std} & 220.47 & +23.40\% [-14.06, +77.07] & 168.5 & 0 \\
+ & \texttt{\footnotesize Upstream\_\allowbreak{}NoHold} & 203.00 & +13.62\% [-11.67, +50.14] & 131.8 & 0 \\
+ & \texttt{\footnotesize Upstream\_\allowbreak{}FixedHold} & 149.26 & -16.46\% [-37.47, +11.60] & 43.9 & 0 \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH} & 215.34 & +20.53\% [-9.98, +62.20] & 159.8 & 0 \\
+\textbf{SLC 700 E (\texttt{\footnotesize 20\%} bypass, $N=20$)} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} & 177.76 & 0.00\% (vs same-div) & 97.7 & 0 \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}IncAware} & 287.54 & \textbf{+61.76\% [+6.85, +146.32]} & 260.1 & 0 \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std} & 173.31 & -2.50\% [-37.66, +57.25] & 105.0 & 0 \\
+ & \textbf{\texttt{\footnotesize SA\_\allowbreak{}WH}} & \textbf{110.17} & \textbf{-38.02\% [-54.72, -12.78]} & \textbf{0.0} & \textbf{0} \\
+\textbf{SLC 700 E (SB-only dir., $N=20$)} & \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std\_\allowbreak{}Dir} & 224.49 & +17.00\% [-30.27, +88.89] & 161.9 & 0 \\
+ & \textbf{\texttt{\footnotesize SA\_\allowbreak{}WH\_\allowbreak{}Dir}} & \textbf{120.67} & \textbf{-37.11\% [-51.42, -15.39]} & \textbf{0.0} & \textbf{0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Direct paired comparisons in Paris (\texttt{\footnotesize N = 30}): \texttt{\footnotesize SA\_\allowbreak{}WH} beat \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std} by \texttt{\footnotesize -12.\allowbreak{}07\% [-16.\allowbreak{}12, -8.\allowbreak{}07]} (\texttt{\footnotesize 86.\allowbreak{}7\%} win rate), \texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}Std} by \texttt{\footnotesize -11.\allowbreak{}58\% [-16.\allowbreak{}51, -6.\allowbreak{}42]} (\texttt{\footnotesize 83.\allowbreak{}3\%}) and \texttt{\footnotesize Varaiya\_\allowbreak{}MP\_\allowbreak{}IncAware} by \texttt{\footnotesize -17.\allowbreak{}04\% [-22.\allowbreak{}02, -11.\allowbreak{}29]} (\texttt{\footnotesize 83.\allowbreak{}3\%}). In SLC directional phasing (\texttt{\footnotesize N = 20}), \texttt{\footnotesize SA\_\allowbreak{}WH\_\allowbreak{}Dir} beat \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std\_\allowbreak{}Dir} by \texttt{\footnotesize -46.\allowbreak{}25\% [-60.\allowbreak{}89, -22.\allowbreak{}45]} (\texttt{\footnotesize 85.\allowbreak{}0\%} win rate). Under Paris \texttt{\footnotesize 20\%} / \texttt{\footnotesize 40\%} diversion (\texttt{\footnotesize N = 20}), \texttt{\footnotesize Gregoire} (\texttt{\footnotesize +17.\allowbreak{}86\%} / \texttt{\footnotesize +12.\allowbreak{}59\%}) and \texttt{\footnotesize Varaiya\_\allowbreak{}Inc} (\texttt{\footnotesize +19.\allowbreak{}73\%} / \texttt{\footnotesize +9.\allowbreak{}80\%}) remained significantly harmful vs same-diversion fixed timing while \texttt{\footnotesize SA\_\allowbreak{}WH} remained neutral (\texttt{\footnotesize +1.\allowbreak{}39\%} / \texttt{\footnotesize -0.\allowbreak{}47\%}; \texttt{\footnotesize -5.\allowbreak{}34\%} / \texttt{\footnotesize -5.\allowbreak{}26\%} vs \texttt{\footnotesize 0\%}-bypass fixed).
+
+\textbf{Six-subgroup Common-OD equity ledger (\texttt{\footnotesize SA\_\allowbreak{}WH} / \texttt{\footnotesize SA\_\allowbreak{}WH\_\allowbreak{}Dir} vs matched fixed baseline):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Subgroup} & \textbf{Paris \texttt{\footnotesize 0\%} $\Delta$ (s/veh, \% [CI])} & \textbf{SLC \texttt{\footnotesize 0\%} $\Delta$ (s/veh, \% [CI])} & \textbf{SLC \texttt{\footnotesize 20\%} bypass $\Delta$ (s/veh, \% [CI])} & \textbf{SLC SB-only dir. $\Delta$ (s/veh, \% [CI])} \\
+\midrule
+\texttt{\footnotesize main\_\allowbreak{}affected} & -1.4 s (-0.2\% [-3.2, +2.9]) & +68.0 s (+18.8\% [-2.3, +43.8]) & \textbf{-89.5 s (-25.1\% [-40.6, -5.2])} & \textbf{-78.1 s (-20.7\% [-33.5, -6.0])} \\
+\texttt{\footnotesize main\_\allowbreak{}opposing} & --- (one-way EB) & +45.9 s (+18.6\% [-22.9, +86.5]) & \textbf{-133.0 s (-55.1\% [-70.9, -23.5])} & \textbf{-164.4 s (-58.7\% [-70.7, -33.0])} \\
+\texttt{\footnotesize crit\_\allowbreak{}cross} & +18.3 s (+13.3\% [-1.5, +30.0]) & +37.1 s (+32.7\% [-13.4, +92.3]) & \textbf{-65.0 s (-48.5\% [-66.4, -16.4])} & \textbf{-49.9 s (-41.2\% [-56.5, -16.2])} \\
+\texttt{\footnotesize upstream\_\allowbreak{}cross} & +21.1 s (+5.8\% [-3.6, +16.8]) & +31.4 s (+20.7\% [-28.2, +105.9]) & \textbf{-91.0 s (-63.9\% [-77.3, -32.7])} & \textbf{-115.2 s (-67.0\% [-77.9, -41.1])} \\
+\texttt{\footnotesize downstream\_\allowbreak{}cross} & -0.3 s (-0.3\% [-0.9, +0.2]) & +38.3 s (+64.7\% [-5.3, +167.4]) & \textbf{-47.3 s (-53.3\% [-73.3, -10.0])} & \textbf{-24.3 s (-37.5\% [-54.0, -10.9])} \\
+\texttt{\footnotesize bypass\_\allowbreak{}diverted} & --- & --- & -30.0 s (-8.3\% [-27.7, +7.3]) & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection*{4.4 Suites A1 \& A2 causal isolation and 9-point reporting-latency sweep}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Isolation setting} & \textbf{\texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std} vs fixed} & \textbf{\texttt{\footnotesize Upstream\_\allowbreak{}FixedHold} vs fixed} & \textbf{\texttt{\footnotesize SA\_\allowbreak{}WH} vs fixed} \\
+\midrule
+\textbf{Suite A1}: SLC $\Delta = 180\text{ s}$ ($N=20$) & \textbf{+69.33\% [+8.42, +156.62]} & -0.17\% [-2.06, +1.73] & +0.93\% [-1.71, +4.99] \\
+\textbf{Suite A1}: SLC $\Delta = 300\text{ s}$ ($N=20$) & -1.61\% [-32.31, +37.53] & \textbf{-38.77\% [-55.39, -11.43]} & -9.37\% [-45.88, +60.74] \\
+\textbf{Suite A1}: SLC $\Delta = 420\text{ s}$ ($N=20$) & +5.94\% [-28.81, +55.17] & +31.01\% [-5.72, +80.21] & +17.63\% [-12.70, +59.23] \\
+\textbf{Suite A1}: SLC $\Delta = 540\text{ s}$ ($N=20$) & +14.20\% [-4.14, +38.04] & -4.36\% [-21.61, +17.54] & +0.39\% [-14.92, +19.30] \\
+\textbf{Suite A2}: \texttt{\footnotesize L150\_\allowbreak{}n2\_\allowbreak{}fixed} / \texttt{\footnotesize matched} & +6.24\% / \textbf{+71.66\% [+14.7, +166.2]} & -6.55\% / \textbf{+31.01\% [+12.6, +53.2]} & -11.71\% / \textbf{+67.99\% [+12.0, +148.3]} \\
+\textbf{Suite A2}: \texttt{\footnotesize L250\_\allowbreak{}n2\_\allowbreak{}fixed} / \texttt{\footnotesize matched} & -15.39\% / -12.37\% & +4.93\% / \textbf{-45.63\% [-61.2, -16.6]} & \textbf{-35.02\% [-53.3, -6.7]} / -37.51\% \\
+\textbf{Suite A2}: \texttt{\footnotesize L350\_\allowbreak{}n2\_\allowbreak{}fixed} / \texttt{\footnotesize matched} ($N=30/20$) & \textbf{+40.64\% [+3.2, +88.5]} / +30.57\% & +11.51\% / +17.35\% & +13.38\% / -0.14\% \\
+\textbf{Suite A2}: \texttt{\footnotesize L350\_\allowbreak{}n3\_\allowbreak{}fixed} (pure lane storage, $N=30$) & -19.97\% [-47.1, +25.2] & +32.73\% [-4.1, +87.0] & +9.96\% [-22.2, +57.6] \\
+\textbf{Suite A2}: \texttt{\footnotesize L450\_\allowbreak{}n2\_\allowbreak{}fixed} / \texttt{\footnotesize matched} & \textbf{-28.45\% [-49.4, -3.7]} / +31.57\% & -28.86\% / +20.43\% & -28.06\% / +15.53\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Nine-point reporting latency sweep ($\tau_{\mathrm{blind}} \in \{0, 30, 60, 90, 120, 180, 240, 300, 420\}\text{ s}$, $N = 20$):
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=3pt]
+\item \textbf{Paris BSG}: \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std} = \texttt{\footnotesize +17.\allowbreak{}42\%}, \texttt{\footnotesize +15.\allowbreak{}36\%}, \texttt{\footnotesize +23.\allowbreak{}53\%}, \texttt{\footnotesize +23.\allowbreak{}11\%}, \texttt{\footnotesize +23.\allowbreak{}16\%}, \texttt{\footnotesize +24.\allowbreak{}80\%}, \texttt{\footnotesize +25.\allowbreak{}68\%}, \texttt{\footnotesize +28.\allowbreak{}13\%}, \texttt{\footnotesize +27.\allowbreak{}73\%} (all nine 95\% CIs strictly positive); \texttt{\footnotesize SA\_\allowbreak{}WH} = \texttt{\footnotesize +4.\allowbreak{}26\%}, \texttt{\footnotesize +1.\allowbreak{}36\%}, \texttt{\footnotesize +0.\allowbreak{}56\%}, \texttt{\footnotesize +5.\allowbreak{}49\%}, \texttt{\footnotesize -3.\allowbreak{}03\%}, \texttt{\footnotesize +2.\allowbreak{}10\%}, \texttt{\footnotesize +2.\allowbreak{}80\%}, \texttt{\footnotesize -3.\allowbreak{}94\% [-6.\allowbreak{}66, -1.\allowbreak{}65]}, \texttt{\footnotesize -1.\allowbreak{}19\%}.
+\item \textbf{SLC 700 E}: \texttt{\footnotesize Gregoire\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}Std} = \texttt{\footnotesize +66.\allowbreak{}77\%}, \texttt{\footnotesize +2.\allowbreak{}29\%}, \texttt{\footnotesize +11.\allowbreak{}81\%}, \texttt{\footnotesize +58.\allowbreak{}35\%}, \texttt{\footnotesize +65.\allowbreak{}38\%}, \texttt{\footnotesize +105.\allowbreak{}14\%}, \texttt{\footnotesize +41.\allowbreak{}14\%}, \texttt{\footnotesize +116.\allowbreak{}10\%}, \texttt{\footnotesize +105.\allowbreak{}99\%}; \texttt{\footnotesize SA\_\allowbreak{}WH} = \texttt{\footnotesize -10.\allowbreak{}45\%}, \texttt{\footnotesize +11.\allowbreak{}96\%}, \texttt{\footnotesize -10.\allowbreak{}06\%}, \texttt{\footnotesize -35.\allowbreak{}23\% [-49.\allowbreak{}84, -12.\allowbreak{}62]}, \texttt{\footnotesize -24.\allowbreak{}73\%}, \texttt{\footnotesize -10.\allowbreak{}42\%}, \texttt{\footnotesize +28.\allowbreak{}50\%}, \texttt{\footnotesize -21.\allowbreak{}47\%}, \texttt{\footnotesize -12.\allowbreak{}12\%}.
+\end{itemize}
+\section*{Supplementary Note 5: Reference verification-tier audit, dataset DOIs and gate scope}
+\subsection*{5.1 Transparent verification tiers for all 50 cited references}
+Each reference in \texttt{\footnotesize paper/\allowbreak{}v7\_\allowbreak{}verified\_\allowbreak{}bibliography.\allowbreak{}json} is tagged with its exact verification depth without inflating abstract-level checks into full-text claims:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=3pt]
+\item \textbf{\texttt{\footnotesize fulltext\_\allowbreak{}relevant\_\allowbreak{}sections} (7 references)}: \texttt{\footnotesize [5]} Loder et al. (2019), \texttt{\footnotesize [18]} Taylor et al. (2017, Eq. 10), \texttt{\footnotesize [36]} USDOT FHWA NGSIM (2017, DOI \texttt{\footnotesize 10.\allowbreak{}21949/\allowbreak{}1504477}, official signal logs \& metadata), \texttt{\footnotesize [41]} Gibbs \& Cand\`{e}s (2021), \texttt{\footnotesize [44]} Varaiya (2013), \texttt{\footnotesize [45]} Gr\'{e}goire et al. (2015), \texttt{\footnotesize [49]} Alvarez Lopez et al. (2018).
+\item \textbf{\texttt{\footnotesize author\_\allowbreak{}manuscript\_\allowbreak{}and\_\allowbreak{}metadata} (2 references)}: \texttt{\footnotesize [2]} Geroliminis \& Daganzo (2008), \texttt{\footnotesize [6]} Amb\"{u}hl et al. (2020).
+\item \textbf{\texttt{\footnotesize repository\_\allowbreak{}record\_\allowbreak{}and\_\allowbreak{}metadata} (3 references)}: \texttt{\footnotesize [21]} Yperman (2007), \texttt{\footnotesize [23]} Godunov (1959), \texttt{\footnotesize [50]} Samandar (2023, Zenodo \texttt{\footnotesize 8229485}).
+\item \textbf{\texttt{\footnotesize official\_\allowbreak{}metadata\_\allowbreak{}and\_\allowbreak{}abstract} (37 references)}: \texttt{\footnotesize [1, 3, 4, 7--16, 19, 20, 22, 24--35, 37--40, 42, 43, 46--48]} (including corrected \texttt{\footnotesize [43]} Papageorgiou, M., Diakaki, C. et al. 2003 and \texttt{\footnotesize [24]} Nie, Ma \& Zhang 2008).
+\item \textbf{\texttt{\footnotesize official\_\allowbreak{}metadata\_\allowbreak{}only} (1 reference)}: \texttt{\footnotesize [17]} Newell (1993).
+\end{itemize}
+\subsection*{5.2 Public dataset persistent identifiers and licenses}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{City / archive} & \textbf{Persistent identifier / portal} & \textbf{Scope used in study} & \textbf{License / access} \\
+\midrule
+NGSIM Peachtree \& Lankershim & \texttt{\footnotesize https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}21949/\allowbreak{}1504477} & 0.1-s vehicle trajectories \& official Peachtree signal logs & US Public Domain (FHWA) \\
+UDOT Signal 7181 / 700 East & \texttt{\footnotesize https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}5281/\allowbreak{}zenodo.\allowbreak{}8229485} & 0.1-s ATSPM logs \& 21-sheet BIFF8 configuration workbook & CC BY 4.0 (Zenodo) \\
+California TraffiDent (PeMS/CHP) & NeurIPS 2025 Datasets \& Benchmarks\textsuperscript{33} & Five monthly incident \& 5-min loop detector cohorts & Open research benchmark \\
+Songdo Traffic drone dataset & \texttt{\footnotesize https:/\allowbreak{}/\allowbreak{}doi.\allowbreak{}org/\allowbreak{}10.\allowbreak{}5281/\allowbreak{}zenodo.\allowbreak{}17924857} & Single-approach local kinematics \& hover-overlap audit & CC BY 4.0 (Zenodo) \\
+Paris permanent loop counts & \texttt{\footnotesize https:/\allowbreak{}/\allowbreak{}opendata.\allowbreak{}paris.\allowbreak{}fr} & Hourly loop occupancy/flow \& road-closure records & Open Licence 2.0 (Etalab) \\
+Austin arterial Bluetooth \& 911 & \texttt{\footnotesize data.\allowbreak{}austintexas.\allowbreak{}gov} (\texttt{\footnotesize v7zg-5jg9}, \texttt{\footnotesize dx9v-zd7x}, \texttt{\footnotesize p53x-x73x}) & 15-min travel times, incidents and signal locations & Public Domain (City of Austin) \\
+Salt Lake City \& Paris street maps & OpenStreetMap (\texttt{\footnotesize © OpenStreetMap contributors}) & Exact road geometry for SUMO microscopic subnetworks & ODbL 1.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection*{5.3 Bounded scope of the automated consistency gate}
+The verification suite (\texttt{\footnotesize scripts/\allowbreak{}paper\_\allowbreak{}v7/\allowbreak{}verify\_\allowbreak{}v7\_\allowbreak{}scientific\_\allowbreak{}integrity.\allowbreak{}py} and \texttt{\footnotesize tests/\allowbreak{}test\_\allowbreak{}v7\_\allowbreak{}scientific\_\allowbreak{}contracts.\allowbreak{}py}) checks Lean 4 compilation exit codes, production unit contracts (issue-time future-corruption invariance, delayed-feedback heap ordering, physical-block density bounds, NEMA safety, decoupled RNG invariance, Common-OD conservation, BIFF8 decoding and exact Fisher tests), manifest completeness (\texttt{\footnotesize 2,820} unseen-seed test runs), code-to-SI parameter synchronization (\texttt{\footnotesize gamma = 0.\allowbreak{}01}), Source Data coverage across all 19 figure panels (\texttt{\footnotesize 1a--5d}), relative-path TeX portability and \textit{Nature Cities} formatting limits. Passing this suite confirms internal software and artifact consistency; it does not substitute for independent field validation or peer review of scientific interpretation.
+
+\end{document}

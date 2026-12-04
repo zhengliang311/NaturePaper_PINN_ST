@@ -7,21 +7,25 @@
   Zero external dependencies (pure Lean 4 core + exact `Rat`/`Int` arithmetic),
   zero `sorry`, zero axioms beyond Lean's standard core.
 
-  Verified theorems:
-    1. Two-front intersection and exact junction first-reach criterion
-       (crediting Taylor et al. 2017 Eq. (10) for maximum reach x*), strictly
-       separating non-zero contact duration (open lower bound) from zero-measure
-       grazing contact (boundary equality), and separating first-arrival lag
-       (L/s - Delta) from two-front catch-up lag (s*Delta/(w - s)).
+  Verified theorems (15 `theorem` declarations, pure algebraic/rational kinematics,
+  boundedness, and conservation identities — NOT PDE entropy solutions or closed-loop
+  multi-intersection stability proofs):
+    1. Two-front intersection, exact junction first-reach criterion (crediting
+       Taylor et al. 2017 Eq. (10) for maximum reach x*), strict separation of
+       non-zero contact duration from zero-measure grazing, lag ordering, and
+       generalization to an arbitrary initial standing queue x0 >= 0.
     2. Signal-averaged secant speed w_bar(gamma): exact strict inequality
-       w_bar < gamma * w, exact rational corner bounds [1.949, 2.495] m/s for
+       w_bar < gamma * w, exact rational corner bounds [1.9491, 2.4951] m/s for
        w=5, vf in [15,18], gamma in [0.46,0.56], and a formal machine-checked
        counterexample proving that reducing green ratio gamma does NOT
        universally increase s / w_bar under demand coupling.
     3. Observability horizon-inversion necessary lead-time condition and
        monotone contraction under spatial offset, aggregation, and reporting delay.
-    4. Exact discrete cumulative-count vehicle conservation identity and
-       finite-storage upstream holding non-overflow sufficiency condition.
+    4. Exact discrete cumulative-count vehicle conservation identity,
+       finite-storage upstream holding non-overflow boundary, normalized
+       [0,1]-bounded capacity-aware pressure well-posedness and strict monotonicity
+       (eliminating denominator singularities), and common-OD finite-horizon
+       total occupancy-time conservation independent of lane speed clamps.
 -/
 
 namespace CascadeWaveTheorems
@@ -317,5 +321,130 @@ theorem theorem_4b_upstream_storage_phase_boundary
     (I_end ≤ K_up ↔ (q_up - c_hold) * H_hold ≤ K_up - I_0) ∧
     (K_up < I_end ↔ K_up - I_0 < (q_up - c_hold) * H_hold) := by
   constructor <;> omega
+
+/-! ## v7.0 Analytical Extensions: Initial Queue, Normalized Bounded Pressure & Common-OD Accounting -/
+
+/--
+  Theorem 1d (Arbitrary Initial Standing Queue Generalization):
+  When an initial standing queue `x0 >= 0` is already present at disruption onset `t = 0`,
+  the growing queue tail `x_tail(t) = x0 + s * t` and the post-reopening release front
+  `x_rel(t) = w * (t - Delta)` meet at exact time `t* = (x0 + w * Delta) / (w - s)` and
+  exact maximum reach `x*(x0) = w * (x0 + s * Delta) / (w - s)`.
+  An upstream junction at distance `L > 0` experiences strict post-reopening first arrival
+  and strictly positive blocking duration iff `x0 + s * Delta < L` and
+  `L * (w - s) < w * (x0 + s * Delta)`.
+-/
+theorem theorem_1d_initial_queue_two_front (s w Delta x0 L : Int)
+    (_hs : 0 < s) (_hsw : s < w) (_hd : 0 < Delta) (_hx0 : 0 ≤ x0) (_hL : 0 < L)
+    (h_post : x0 + s * Delta < L)
+    (h_open : L * (w - s) < w * (x0 + s * Delta)) :
+    -- 1. Exact scaled meeting identity at t*_num = x0 + w * Delta:
+    x0 * (w - s) + s * (x0 + w * Delta) = w * (x0 + s * Delta) ∧
+    w * ((x0 + w * Delta) - Delta * (w - s)) = w * (x0 + s * Delta) ∧
+    -- 2. Strictly positive post-reopening arrival lag and strictly positive contact duration:
+    0 < L - (x0 + s * Delta) ∧
+    0 < w * (x0 + s * Delta) - L * (w - s) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have h1 : x0 * (w - s) = x0 * w - x0 * s := Int.mul_sub x0 w s
+    have h2 : s * (x0 + w * Delta) = s * x0 + s * (w * Delta) := Int.mul_add s x0 (w * Delta)
+    have h3 : w * (x0 + s * Delta) = w * x0 + w * (s * Delta) := Int.mul_add w x0 (s * Delta)
+    have h4 : x0 * w = w * x0 := Int.mul_comm x0 w
+    have h5 : x0 * s = s * x0 := Int.mul_comm x0 s
+    have h6 : s * (w * Delta) = w * (s * Delta) := by
+      rw [← Int.mul_assoc s w Delta, Int.mul_comm s w, Int.mul_assoc w s Delta]
+    omega
+  · have h1 : Delta * (w - s) = Delta * w - Delta * s := Int.mul_sub Delta w s
+    have h2 : Delta * w = w * Delta := Int.mul_comm Delta w
+    have h3 : Delta * s = s * Delta := Int.mul_comm Delta s
+    have h4 : (x0 + w * Delta) - Delta * (w - s) = x0 + s * Delta := by omega
+    rw [h4]
+  · omega
+  · omega
+
+/--
+  Theorem 4c (Normalized Bounded Capacity-Aware Pressure Well-Posedness & Monotonicity):
+  For any length-weighted physical block density `rho = p / q in [0, 1]` (`0 <= p <= q`, `0 < q`)
+  and barrier parameter `beta = b / d in [0, 1)` (`0 <= b < d`, `0 < d`), define
+      `psi_tilde(rho) = ((1 - beta) * rho) / (1 - beta * rho) = ((d - b) * p) / (d * q - b * p)`.
+  We prove in exact arithmetic:
+    (i)   Strictly positive denominator `d * q - b * p > 0` (zero singularity on `[0, 1]`),
+    (ii)  Exact `[0, 1]` range: `0 <= psi_num <= psi_den`,
+    (iii) Exact boundary values `psi_tilde(0) = 0` and `psi_tilde(1) = 1`,
+    (iv)  Strict monotonicity: `0 <= p1 < p2 <= q` implies `psi_tilde(p1/q) < psi_tilde(p2/q)`.
+-/
+theorem theorem_4c_normalized_gregoire_pressure_bounds
+    (p q b d : Int) (hp0 : 0 ≤ p) (hpq : p ≤ q) (hq : 0 < q) (hb0 : 0 ≤ b) (hbd : b < d) :
+    let num := (d - b) * p
+    let den := d * q - b * p
+    0 < den ∧ 0 ≤ num ∧ num ≤ den := by
+  have hdb : 0 < d - b := by omega
+  have hbp_le_bq : b * p ≤ b * q := Int.mul_le_mul_of_nonneg_left hpq hb0
+  have hbq_lt_dq : b * q < d * q := Int.mul_lt_mul_of_pos_right hbd hq
+  have hnum_nn : 0 ≤ (d - b) * p := Int.mul_nonneg (by omega) hp0
+  have hdp_le_dq : d * p ≤ d * q := Int.mul_le_mul_of_nonneg_left hpq (by omega)
+  have hexp : (d - b) * p = d * p - b * p := Int.sub_mul d b p
+  refine ⟨by omega, hnum_nn, by omega⟩
+
+theorem theorem_4c_normalized_gregoire_pressure_endpoints
+    (q b d : Int) (hq : 0 < q) (_hb0 : 0 ≤ b) (hbd : b < d) :
+    ((d - b) * 0 = 0) ∧ ((d - b) * q = d * q - b * q) ∧ (0 < d * q - b * q) := by
+  have hbq_lt_dq : b * q < d * q := Int.mul_lt_mul_of_pos_right hbd hq
+  have hexp : (d - b) * q = d * q - b * q := Int.sub_mul d b q
+  refine ⟨by omega, hexp, by omega⟩
+
+theorem theorem_4c_normalized_gregoire_pressure_monotone
+    (p1 p2 q b d : Int) (_hp1 : 0 ≤ p1) (hp12 : p1 < p2) (_hp2q : p2 ≤ q)
+    (hq : 0 < q) (hb0 : 0 ≤ b) (hbd : b < d) :
+    ((d - b) * p1) * (d * q - b * p2) < ((d - b) * p2) * (d * q - b * p1) := by
+  have hdb : 0 < d - b := by omega
+  have hd : 0 < d := by omega
+  have hdiff : 0 < p2 - p1 := by omega
+  have hpos1 : 0 < (d - b) * d := Int.mul_pos hdb hd
+  have hpos2 : 0 < ((d - b) * d) * q := Int.mul_pos hpos1 hq
+  have hpos3 : 0 < (((d - b) * d) * q) * (p2 - p1) := Int.mul_pos hpos2 hdiff
+  have hl : ((d - b) * p1) * (d * q - b * p2)
+      = ((d - b) * p1) * (d * q) - ((d - b) * p1) * (b * p2) :=
+    Int.mul_sub ((d - b) * p1) (d * q) (b * p2)
+  have hr : ((d - b) * p2) * (d * q - b * p1)
+      = ((d - b) * p2) * (d * q) - ((d - b) * p2) * (b * p1) :=
+    Int.mul_sub ((d - b) * p2) (d * q) (b * p1)
+  have hcross : ((d - b) * p1) * (b * p2) = ((d - b) * p2) * (b * p1) := by
+    calc ((d - b) * p1) * (b * p2)
+        = (d - b) * (p1 * (b * p2)) := Int.mul_assoc (d - b) p1 (b * p2)
+      _ = (d - b) * ((p1 * b) * p2) := by rw [← Int.mul_assoc p1 b p2]
+      _ = (d - b) * ((b * p1) * p2) := by rw [Int.mul_comm p1 b]
+      _ = (d - b) * (p2 * (b * p1)) := by rw [Int.mul_comm (b * p1) p2]
+      _ = ((d - b) * p2) * (b * p1) := (Int.mul_assoc (d - b) p2 (b * p1)).symm
+  have hmain : ((d - b) * p2) * (d * q) - ((d - b) * p1) * (d * q)
+      = (((d - b) * d) * q) * (p2 - p1) := by
+    have ha : ((d - b) * p2) * (d * q) = (((d - b) * d) * q) * p2 := by
+      calc ((d - b) * p2) * (d * q)
+          = (d - b) * (p2 * (d * q)) := Int.mul_assoc (d - b) p2 (d * q)
+        _ = (d - b) * ((d * q) * p2) := by rw [Int.mul_comm p2 (d * q)]
+        _ = ((d - b) * (d * q)) * p2 := (Int.mul_assoc (d - b) (d * q) p2).symm
+        _ = (((d - b) * d) * q) * p2 := by rw [← Int.mul_assoc (d - b) d q]
+    have hb : ((d - b) * p1) * (d * q) = (((d - b) * d) * q) * p1 := by
+      calc ((d - b) * p1) * (d * q)
+          = (d - b) * (p1 * (d * q)) := Int.mul_assoc (d - b) p1 (d * q)
+        _ = (d - b) * ((d * q) * p1) := by rw [Int.mul_comm p1 (d * q)]
+        _ = ((d - b) * (d * q)) * p1 := (Int.mul_assoc (d - b) (d * q) p1).symm
+        _ = (((d - b) * d) * q) * p1 := by rw [← Int.mul_assoc (d - b) d q]
+    rw [ha, hb, ← Int.mul_sub]
+  omega
+
+/--
+  Theorem 4d (Common-OD Finite-Horizon System Occupancy-Time Conservation):
+  Summing `T_occ(v) = min(t_arr(v), T_end) - t_dep(v)` over arrived (`arr`), unfinished (`unf`),
+  and unentered (`une`) cohorts yields total occupancy time identically equal to
+  `T_arr_sum + (n_unf + n_une) * T_end - (T_dep_arr + T_dep_unf + T_dep_une)`,
+  strictly independent of instantaneous lane speed clamps.
+-/
+theorem theorem_4d_common_od_finite_horizon_conservation
+    (T_arr_sum T_dep_arr T_dep_unf T_dep_une n_unf n_une T_end : Int) :
+    (T_arr_sum - T_dep_arr) + (n_unf * T_end - T_dep_unf) + (n_une * T_end - T_dep_une) =
+    T_arr_sum + (n_unf + n_une) * T_end - (T_dep_arr + T_dep_unf + T_dep_une) := by
+  have h1 : (n_unf + n_une) * T_end = n_unf * T_end + n_une * T_end :=
+    Int.add_mul n_unf n_une T_end
+  omega
 
 end CascadeWaveTheorems

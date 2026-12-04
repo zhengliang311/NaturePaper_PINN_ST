@@ -1,0 +1,84 @@
+{
+  "n_shards": 13,
+  "total_test_runs": 2820,
+  "shards": [
+    {
+      "shard_id": "b_div_b1_20_paris_s2",
+      "task_id": "t44297",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_div_b1_20_paris_s2.json"
+    },
+    {
+      "shard_id": "b_div_b2_40_paris_s1",
+      "task_id": "t44298",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_div_b2_40_paris_s1.json"
+    },
+    {
+      "shard_id": "b_div_b2_40_paris_s2",
+      "task_id": "t44299",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_div_b2_40_paris_s2.json"
+    },
+    {
+      "shard_id": "b_tau0_slc",
+      "task_id": "t44300",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau0_slc.json"
+    },
+    {
+      "shard_id": "b_tau0_paris",
+      "task_id": "t44301",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau0_paris.json"
+    },
+    {
+      "shard_id": "b_tau30_paris",
+      "task_id": "t44302",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau30_paris.json"
+    },
+    {
+      "shard_id": "b_tau60_paris",
+      "task_id": "t44303",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau60_paris.json"
+    },
+    {
+      "shard_id": "b_tau90_paris",
+      "task_id": "t44304",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau90_paris.json"
+    },
+    {
+      "shard_id": "b_tau120_paris",
+      "task_id": "t44305",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau120_paris.json"
+    },
+    {
+      "shard_id": "b_tau180_paris",
+      "task_id": "t44306",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau180_paris.json"
+    },
+    {
+      "shard_id": "b_tau240_paris",
+      "task_id": "t44307",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau240_paris.json"
+    },
+    {
+      "shard_id": "b_tau300_paris",
+      "task_id": "t44308",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau300_paris.json"
+    },
+    {
+      "shard_id": "b_tau420_paris",
+      "task_id": "t44309",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v7_sumo_stage/results/b_tau420_paris.json"
+    }
+  ]
+}

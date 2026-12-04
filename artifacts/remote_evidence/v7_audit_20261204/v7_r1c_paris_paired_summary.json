@@ -1,0 +1,289 @@
+{
+  "stage": "V7_1C_paris_iana_1to1_paired_and_full_audit",
+  "timezone": "Europe/Paris",
+  "tz_names_observed": {
+    "CEST": 2639
+  },
+  "n_files": 110,
+  "n_raw_closures": 4261,
+  "n_clusters": 499,
+  "strictly_causal_past_only_baseline": {
+    "full_unpaired_real": {
+      "n": 163,
+      "prop_dm": {
+        "n": 163,
+        "n_clusters": 163,
+        "rate": 0.3865,
+        "ci95": [
+          0.3129,
+          0.4601
+        ]
+      },
+      "sh_n_dm": {
+        "n": 163,
+        "n_clusters": 163,
+        "rate": 0.0798,
+        "ci95": [
+          0.0429,
+          0.1227
+        ]
+      },
+      "sh_b_dm": {
+        "n": 163,
+        "n_clusters": 163,
+        "rate": 0.2086,
+        "ci95": [
+          0.1532,
+          0.2699
+        ]
+      },
+      "auroc_rho0": 0.6225,
+      "auroc_phi": 0.6148,
+      "auroc_psi": 0.6265
+    },
+    "paired_1to1_real": {
+      "n": 149,
+      "prop_dm": {
+        "n": 149,
+        "n_clusters": 149,
+        "rate": 0.3826,
+        "ci95": [
+          0.3087,
+          0.4631
+        ]
+      },
+      "sh_n_dm": {
+        "n": 149,
+        "n_clusters": 149,
+        "rate": 0.0604,
+        "ci95": [
+          0.0268,
+          0.1007
+        ]
+      },
+      "sh_b_dm": {
+        "n": 149,
+        "n_clusters": 149,
+        "rate": 0.2013,
+        "ci95": [
+          0.1409,
+          0.2685
+        ]
+      },
+      "auroc_rho0": 0.6308,
+      "auroc_phi": 0.6251,
+      "auroc_psi": 0.6386
+    },
+    "paired_1to1_placebo": {
+      "n": 149,
+      "prop_dm": {
+        "n": 149,
+        "n_clusters": 149,
+        "rate": 0.2416,
+        "ci95": [
+          0.1745,
+          0.3154
+        ]
+      },
+      "sh_n_dm": {
+        "n": 149,
+        "n_clusters": 149,
+        "rate": 0.1477,
+        "ci95": [
+          0.094,
+          0.2081
+        ]
+      },
+      "sh_b_dm": {
+        "n": 149,
+        "n_clusters": 149,
+        "rate": 0.1812,
+        "ci95": [
+          0.1208,
+          0.2483
+        ]
+      },
+      "auroc_rho0": 0.7144,
+      "auroc_phi": 0.6755,
+      "auroc_psi": 0.7008
+    },
+    "paired_1to1_comparisons": {
+      "prop_dm": {
+        "n_pairs": 149,
+        "real_rate": 0.3826,
+        "placebo_rate": 0.2416,
+        "rate_ratio": 1.583,
+        "paired_diff": 0.1409,
+        "paired_diff_ci95": [
+          0.0604,
+          0.2282
+        ],
+        "fisher_two_sided_p": 0.01218918
+      },
+      "sh_b_dm": {
+        "n_pairs": 149,
+        "real_rate": 0.2013,
+        "placebo_rate": 0.1812,
+        "rate_ratio": 1.111,
+        "paired_diff": 0.0201,
+        "paired_diff_ci95": [
+          -0.0604,
+          0.1007
+        ],
+        "fisher_two_sided_p": 0.768527
+      },
+      "sh_n_dm": {
+        "n_pairs": 149,
+        "real_rate": 0.0604,
+        "placebo_rate": 0.1477,
+        "rate_ratio": 0.409,
+        "paired_diff": -0.0872,
+        "paired_diff_ci95": [
+          -0.1611,
+          -0.0201
+        ],
+        "fisher_two_sided_p": 0.02153145
+      }
+    }
+  },
+  "archive_baseline_reference": {
+    "full_unpaired_real": {
+      "n": 203,
+      "prop_dm": {
+        "n": 203,
+        "n_clusters": 203,
+        "rate": 0.3399,
+        "ci95": [
+          0.2759,
+          0.4039
+        ]
+      },
+      "sh_n_dm": {
+        "n": 203,
+        "n_clusters": 203,
+        "rate": 0.064,
+        "ci95": [
+          0.0345,
+          0.0985
+        ]
+      },
+      "sh_b_dm": {
+        "n": 203,
+        "n_clusters": 203,
+        "rate": 0.133,
+        "ci95": [
+          0.0887,
+          0.1773
+        ]
+      },
+      "auroc_rho0": 0.6175,
+      "auroc_phi": 0.5907,
+      "auroc_psi": 0.6031
+    },
+    "paired_1to1_real": {
+      "n": 191,
+      "prop_dm": {
+        "n": 191,
+        "n_clusters": 191,
+        "rate": 0.3403,
+        "ci95": [
+          0.2775,
+          0.4084
+        ]
+      },
+      "sh_n_dm": {
+        "n": 191,
+        "n_clusters": 191,
+        "rate": 0.0471,
+        "ci95": [
+          0.0209,
+          0.0785
+        ]
+      },
+      "sh_b_dm": {
+        "n": 191,
+        "n_clusters": 191,
+        "rate": 0.1204,
+        "ci95": [
+          0.0785,
+          0.1675
+        ]
+      },
+      "auroc_rho0": 0.6393,
+      "auroc_phi": 0.6141,
+      "auroc_psi": 0.629
+    },
+    "paired_1to1_placebo": {
+      "n": 191,
+      "prop_dm": {
+        "n": 191,
+        "n_clusters": 191,
+        "rate": 0.1675,
+        "ci95": [
+          0.1152,
+          0.2251
+        ]
+      },
+      "sh_n_dm": {
+        "n": 191,
+        "n_clusters": 191,
+        "rate": 0.0681,
+        "ci95": [
+          0.0366,
+          0.1047
+        ]
+      },
+      "sh_b_dm": {
+        "n": 191,
+        "n_clusters": 191,
+        "rate": 0.0733,
+        "ci95": [
+          0.0366,
+          0.1099
+        ]
+      },
+      "auroc_rho0": 0.6464,
+      "auroc_phi": 0.6472,
+      "auroc_psi": 0.6639
+    },
+    "paired_1to1_comparisons": {
+      "prop_dm": {
+        "n_pairs": 191,
+        "real_rate": 0.3403,
+        "placebo_rate": 0.1675,
+        "rate_ratio": 2.031,
+        "paired_diff": 0.1728,
+        "paired_diff_ci95": [
+          0.0942,
+          0.2565
+        ],
+        "fisher_two_sided_p": 0.0001523715
+      },
+      "sh_b_dm": {
+        "n_pairs": 191,
+        "real_rate": 0.1204,
+        "placebo_rate": 0.0733,
+        "rate_ratio": 1.643,
+        "paired_diff": 0.0471,
+        "paired_diff_ci95": [
+          -0.0052,
+          0.1047
+        ],
+        "fisher_two_sided_p": 0.1656897
+      },
+      "sh_n_dm": {
+        "n_pairs": 191,
+        "real_rate": 0.0471,
+        "placebo_rate": 0.0681,
+        "rate_ratio": 0.692,
+        "paired_diff": -0.0209,
+        "paired_diff_ci95": [
+          -0.0681,
+          0.0209
+        ],
+        "fisher_two_sided_p": 0.5108966
+      }
+    }
+  },
+  "elapsed_s": 40.48
+}
