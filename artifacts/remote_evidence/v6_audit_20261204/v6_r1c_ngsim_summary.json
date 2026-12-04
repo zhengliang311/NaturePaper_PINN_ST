@@ -1,0 +1,303 @@
+{
+  "stage": "v6_R1C_ngsim_direct_01s_physical_reopening_and_queue_tail_verification",
+  "downloads": {
+    "peachtree": {
+      "location": "peachtree",
+      "status": "cached",
+      "size_mb": 68.41
+    },
+    "lankershim": {
+      "location": "lankershim",
+      "status": "cached",
+      "size_mb": 130.85
+    }
+  },
+  "corridors": {
+    "peachtree": {
+      "location": "peachtree",
+      "rows_read": 873887,
+      "dir_travel_sign": {
+        "2": 1.0,
+        "4": -1.0
+      },
+      "links_analyzed": [
+        {
+          "section": "2",
+          "dir": "2",
+          "L_m": 131.2,
+          "n_chunks": 1,
+          "n_episodes": 8
+        },
+        {
+          "section": "2",
+          "dir": "4",
+          "L_m": 131.8,
+          "n_chunks": 1,
+          "n_episodes": 9
+        },
+        {
+          "section": "3",
+          "dir": "2",
+          "L_m": 130.7,
+          "n_chunks": 3,
+          "n_episodes": 1
+        },
+        {
+          "section": "3",
+          "dir": "4",
+          "L_m": 127.1,
+          "n_chunks": 2,
+          "n_episodes": 7
+        },
+        {
+          "section": "4",
+          "dir": "2",
+          "L_m": 112.3,
+          "n_chunks": 1,
+          "n_episodes": 0
+        },
+        {
+          "section": "4",
+          "dir": "4",
+          "L_m": 111.0,
+          "n_chunks": 1,
+          "n_episodes": 3
+        },
+        {
+          "section": "5",
+          "dir": "2",
+          "L_m": 105.9,
+          "n_chunks": 1,
+          "n_episodes": 4
+        },
+        {
+          "section": "5",
+          "dir": "4",
+          "L_m": 109.0,
+          "n_chunks": 3,
+          "n_episodes": 0
+        }
+      ],
+      "total_physical_reopening_episodes": 32,
+      "episodes_with_post_clearance_queue_growth_ge10m": 17,
+      "post_clearance_growth_rate": 0.5312,
+      "median_post_growth_m": 22.6,
+      "episodes_reaching_upstream_junction_total": 0,
+      "episodes_reaching_during_red": 0,
+      "episodes_first_reaching_AFTER_physical_reopening": 0,
+      "share_of_junction_reaches_occurring_post_reopening": 0.0,
+      "post_reopening_first_reach_lags_s": [],
+      "empirical_s_back_n_med_iqr_mps": [
+        11,
+        0.624,
+        [
+          0.51,
+          0.782
+        ]
+      ],
+      "empirical_w_release_n_med_iqr_mps": [
+        4,
+        1.884,
+        [
+          1.157,
+          3.374
+        ]
+      ],
+      "theorem1_direct_regime_test": {
+        "subcritical_psi_lt_1": {
+          "n": 11,
+          "reach_any": 0,
+          "reach_active": 0,
+          "first_reach_post": 0,
+          "post_grow_ge10m": 6
+        }
+      },
+      "virtual_point_detector_vs_true_physical_tail_misclassification": {
+        "L_det_15m": {
+          "n_10s_bins": 649,
+          "n_true_spill": 1,
+          "fnr_missed_true_spill": 0.0,
+          "fpr_false_alarm": 0.6296,
+          "overall_misclass_rate": 0.6287,
+          "precision": 0.0024,
+          "recall": 1.0
+        },
+        "L_det_30m": {
+          "n_10s_bins": 649,
+          "n_true_spill": 1,
+          "fnr_missed_true_spill": 0.0,
+          "fpr_false_alarm": 0.5093,
+          "overall_misclass_rate": 0.5085,
+          "precision": 0.003,
+          "recall": 1.0
+        },
+        "L_det_50m": {
+          "n_10s_bins": 649,
+          "n_true_spill": 1,
+          "fnr_missed_true_spill": 0.0,
+          "fpr_false_alarm": 0.3565,
+          "overall_misclass_rate": 0.3559,
+          "precision": 0.0043,
+          "recall": 1.0
+        },
+        "L_det_80m": {
+          "n_10s_bins": 649,
+          "n_true_spill": 1,
+          "fnr_missed_true_spill": 0.0,
+          "fpr_false_alarm": 0.2222,
+          "overall_misclass_rate": 0.2219,
+          "precision": 0.0069,
+          "recall": 1.0
+        }
+      },
+      "sample_post_clearance_junction_reaches": [],
+      "elapsed_s": 2.03
+    },
+    "lankershim": {
+      "location": "lankershim",
+      "rows_read": 1607319,
+      "dir_travel_sign": {
+        "2": 1.0,
+        "4": -1.0
+      },
+      "links_analyzed": [
+        {
+          "section": "2",
+          "dir": "2",
+          "L_m": 80.6,
+          "n_chunks": 2,
+          "n_episodes": 12
+        },
+        {
+          "section": "2",
+          "dir": "4",
+          "L_m": 79.5,
+          "n_chunks": 5,
+          "n_episodes": 5
+        },
+        {
+          "section": "3",
+          "dir": "2",
+          "L_m": 170.2,
+          "n_chunks": 4,
+          "n_episodes": 2
+        },
+        {
+          "section": "3",
+          "dir": "4",
+          "L_m": 165.2,
+          "n_chunks": 1,
+          "n_episodes": 16
+        },
+        {
+          "section": "4",
+          "dir": "2",
+          "L_m": 112.8,
+          "n_chunks": 6,
+          "n_episodes": 4
+        },
+        {
+          "section": "4",
+          "dir": "4",
+          "L_m": 115.9,
+          "n_chunks": 6,
+          "n_episodes": 5
+        }
+      ],
+      "total_physical_reopening_episodes": 44,
+      "episodes_with_post_clearance_queue_growth_ge10m": 8,
+      "post_clearance_growth_rate": 0.1818,
+      "median_post_growth_m": 31.4,
+      "episodes_reaching_upstream_junction_total": 13,
+      "episodes_reaching_during_red": 12,
+      "episodes_first_reaching_AFTER_physical_reopening": 1,
+      "share_of_junction_reaches_occurring_post_reopening": 0.0769,
+      "post_reopening_first_reach_lags_s": [
+        16.5
+      ],
+      "empirical_s_back_n_med_iqr_mps": [
+        9,
+        0.719,
+        [
+          0.546,
+          0.867
+        ]
+      ],
+      "empirical_w_release_n_med_iqr_mps": [
+        16,
+        4.002,
+        [
+          2.147,
+          6.963
+        ]
+      ],
+      "theorem1_direct_regime_test": {
+        "subcritical_psi_lt_1": {
+          "n": 9,
+          "reach_any": 3,
+          "reach_active": 3,
+          "first_reach_post": 0,
+          "post_grow_ge10m": 0
+        }
+      },
+      "virtual_point_detector_vs_true_physical_tail_misclassification": {
+        "L_det_15m": {
+          "n_10s_bins": 832,
+          "n_true_spill": 79,
+          "fnr_missed_true_spill": 0.0886,
+          "fpr_false_alarm": 0.6614,
+          "overall_misclass_rate": 0.607,
+          "precision": 0.1263,
+          "recall": 0.9114
+        },
+        "L_det_30m": {
+          "n_10s_bins": 832,
+          "n_true_spill": 79,
+          "fnr_missed_true_spill": 0.0,
+          "fpr_false_alarm": 0.5511,
+          "overall_misclass_rate": 0.4988,
+          "precision": 0.1599,
+          "recall": 1.0
+        },
+        "L_det_50m": {
+          "n_10s_bins": 832,
+          "n_true_spill": 79,
+          "fnr_missed_true_spill": 0.0506,
+          "fpr_false_alarm": 0.4409,
+          "overall_misclass_rate": 0.4038,
+          "precision": 0.1843,
+          "recall": 0.9494
+        },
+        "L_det_80m": {
+          "n_10s_bins": 535,
+          "n_true_spill": 2,
+          "fnr_missed_true_spill": 0.0,
+          "fpr_false_alarm": 0.3734,
+          "overall_misclass_rate": 0.372,
+          "precision": 0.01,
+          "recall": 1.0
+        }
+      },
+      "sample_post_clearance_junction_reaches": [
+        {
+          "location": "lankershim",
+          "section": "3",
+          "dir": "4",
+          "L_m": 165.2,
+          "dur_s": 27.5,
+          "tail_at_c_m": 108.4,
+          "max_tail_post_m": 145.3,
+          "post_growth_m": 36.9,
+          "reached_active": false,
+          "reached_any": true,
+          "first_reach_post_clearance": true,
+          "obs_lag_s": 16.5,
+          "s_emp_mps": null,
+          "w_emp_mps": null
+        }
+      ],
+      "elapsed_s": 5.43
+    }
+  },
+  "elapsed_s": 7.54
+}

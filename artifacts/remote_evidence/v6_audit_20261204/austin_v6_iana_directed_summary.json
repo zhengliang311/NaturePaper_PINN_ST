@@ -1,0 +1,317 @@
+{
+  "stage": "v6_R1D_austin_iana_dst_and_strict_directional_audit",
+  "timezone": "America/Chicago (IANA zoneinfo)",
+  "clustering": "exact_union_find_connected_components",
+  "placebo_exclusion": "full_extended_window_[pts-4, ptc+max(4,ds)]",
+  "months": {
+    "2019-05": {
+      "month": "2019-05",
+      "n_valid_segments": 96,
+      "n_2hop_chains": 51,
+      "n_mothers": 250,
+      "dir_status_counts": {
+        "unique_one_dir_chain": 209,
+        "explicit_dir_no_seg_match": 8,
+        "ambiguous_bidirectional": 32,
+        "explicit_address_dir": 1
+      },
+      "dst_transition_early_utc_records": 0,
+      "all_proximity": {
+        "full_cohort": {
+          "n_real": 142,
+          "n_placebo": 125,
+          "s0_rate_real": 0.0986,
+          "s0_rate_placebo": 0.128,
+          "prop_real": 0.2535,
+          "prop_placebo": 0.184,
+          "fisher_p_prop": 0.186,
+          "sh_b_real": 0.1338,
+          "sh_b_placebo": 0.096,
+          "fisher_p_sh_b": 0.4443,
+          "sh_n_real": 0.1127,
+          "sh_n_placebo": 0.072,
+          "fisher_p_sh_n": 0.2966,
+          "real_le30m_frac": 0.7368,
+          "placebo_le30m_frac": 0.75
+        },
+        "matched_pairs_only": {
+          "n_real": 125,
+          "n_placebo": 125,
+          "s0_rate_real": 0.104,
+          "s0_rate_placebo": 0.128,
+          "prop_real": 0.24,
+          "prop_placebo": 0.184,
+          "fisher_p_prop": 0.3533,
+          "sh_b_real": 0.112,
+          "sh_b_placebo": 0.096,
+          "fisher_p_sh_b": 0.8363,
+          "sh_n_real": 0.096,
+          "sh_n_placebo": 0.072,
+          "fisher_p_sh_n": 0.6493,
+          "real_le30m_frac": 0.8571,
+          "placebo_le30m_frac": 0.75
+        }
+      },
+      "strict_unambiguous_direction": {
+        "full_cohort": {
+          "n_real": 109,
+          "n_placebo": 97,
+          "s0_rate_real": 0.055,
+          "s0_rate_placebo": 0.1443,
+          "prop_real": 0.211,
+          "prop_placebo": 0.134,
+          "fisher_p_prop": 0.1979,
+          "sh_b_real": 0.1101,
+          "sh_b_placebo": 0.0515,
+          "fisher_p_sh_b": 0.2037,
+          "sh_n_real": 0.0826,
+          "sh_n_placebo": 0.0412,
+          "fisher_p_sh_n": 0.2623,
+          "real_le30m_frac": 0.6667,
+          "placebo_le30m_frac": 0.6
+        },
+        "matched_pairs_only": {
+          "n_real": 97,
+          "n_placebo": 97,
+          "s0_rate_real": 0.0619,
+          "s0_rate_placebo": 0.1443,
+          "prop_real": 0.2062,
+          "prop_placebo": 0.134,
+          "fisher_p_prop": 0.2514,
+          "sh_b_real": 0.0928,
+          "sh_b_placebo": 0.0515,
+          "fisher_p_sh_b": 0.4062,
+          "sh_n_real": 0.0722,
+          "sh_n_placebo": 0.0412,
+          "fisher_p_sh_n": 0.5368,
+          "real_le30m_frac": 0.7778,
+          "placebo_le30m_frac": 0.6
+        }
+      }
+    },
+    "2019-10": {
+      "month": "2019-10",
+      "n_valid_segments": 88,
+      "n_2hop_chains": 45,
+      "n_mothers": 204,
+      "dir_status_counts": {
+        "unique_one_dir_chain": 159,
+        "ambiguous_bidirectional": 36,
+        "explicit_dir_no_seg_match": 8,
+        "explicit_address_dir": 1
+      },
+      "dst_transition_early_utc_records": 0,
+      "all_proximity": {
+        "full_cohort": {
+          "n_real": 117,
+          "n_placebo": 98,
+          "s0_rate_real": 0.1453,
+          "s0_rate_placebo": 0.102,
+          "prop_real": 0.2821,
+          "prop_placebo": 0.2755,
+          "fisher_p_prop": 1.0,
+          "sh_b_real": 0.1111,
+          "sh_b_placebo": 0.0714,
+          "fisher_p_sh_b": 0.3549,
+          "sh_n_real": 0.0769,
+          "sh_n_placebo": 0.051,
+          "fisher_p_sh_n": 0.5818,
+          "real_le30m_frac": 0.7692,
+          "placebo_le30m_frac": 0.5714
+        },
+        "matched_pairs_only": {
+          "n_real": 98,
+          "n_placebo": 98,
+          "s0_rate_real": 0.1429,
+          "s0_rate_placebo": 0.102,
+          "prop_real": 0.2857,
+          "prop_placebo": 0.2755,
+          "fisher_p_prop": 1.0,
+          "sh_b_real": 0.102,
+          "sh_b_placebo": 0.0714,
+          "fisher_p_sh_b": 0.613,
+          "sh_n_real": 0.0918,
+          "sh_n_placebo": 0.051,
+          "fisher_p_sh_n": 0.4064,
+          "real_le30m_frac": 0.7,
+          "placebo_le30m_frac": 0.5714
+        }
+      },
+      "strict_unambiguous_direction": {
+        "full_cohort": {
+          "n_real": 78,
+          "n_placebo": 64,
+          "s0_rate_real": 0.1154,
+          "s0_rate_placebo": 0.0938,
+          "prop_real": 0.2564,
+          "prop_placebo": 0.2969,
+          "fisher_p_prop": 0.7059,
+          "sh_b_real": 0.0769,
+          "sh_b_placebo": 0.0625,
+          "fisher_p_sh_b": 1.0,
+          "sh_n_real": 0.0385,
+          "sh_n_placebo": 0.0312,
+          "fisher_p_sh_n": 1.0,
+          "real_le30m_frac": 0.6667,
+          "placebo_le30m_frac": 0.5
+        },
+        "matched_pairs_only": {
+          "n_real": 64,
+          "n_placebo": 64,
+          "s0_rate_real": 0.1094,
+          "s0_rate_placebo": 0.0938,
+          "prop_real": 0.25,
+          "prop_placebo": 0.2969,
+          "fisher_p_prop": 0.692,
+          "sh_b_real": 0.0625,
+          "sh_b_placebo": 0.0625,
+          "fisher_p_sh_b": 1.0,
+          "sh_n_real": 0.0469,
+          "sh_n_placebo": 0.0312,
+          "fisher_p_sh_n": 1.0,
+          "real_le30m_frac": 0.5,
+          "placebo_le30m_frac": 0.5
+        }
+      }
+    },
+    "2021-03": {
+      "month": "2021-03",
+      "n_valid_segments": 62,
+      "n_2hop_chains": 31,
+      "n_mothers": 95,
+      "dir_status_counts": {
+        "unique_one_dir_chain": 73,
+        "ambiguous_bidirectional": 15,
+        "explicit_dir_no_seg_match": 7
+      },
+      "dst_transition_early_utc_records": 6,
+      "all_proximity": {
+        "full_cohort": {
+          "n_real": 61,
+          "n_placebo": 50,
+          "s0_rate_real": 0.1967,
+          "s0_rate_placebo": 0.06,
+          "prop_real": 0.1803,
+          "prop_placebo": 0.26,
+          "fisher_p_prop": 0.3585,
+          "sh_b_real": 0.0984,
+          "sh_b_placebo": 0.18,
+          "fisher_p_sh_b": 0.2681,
+          "sh_n_real": 0.082,
+          "sh_n_placebo": 0.16,
+          "fisher_p_sh_n": 0.2438,
+          "real_le30m_frac": 1.0,
+          "placebo_le30m_frac": 0.8889
+        },
+        "matched_pairs_only": {
+          "n_real": 50,
+          "n_placebo": 50,
+          "s0_rate_real": 0.2,
+          "s0_rate_placebo": 0.06,
+          "prop_real": 0.14,
+          "prop_placebo": 0.26,
+          "fisher_p_prop": 0.2107,
+          "sh_b_real": 0.06,
+          "sh_b_placebo": 0.18,
+          "fisher_p_sh_b": 0.1212,
+          "sh_n_real": 0.04,
+          "sh_n_placebo": 0.16,
+          "fisher_p_sh_n": 0.0916,
+          "real_le30m_frac": 1.0,
+          "placebo_le30m_frac": 0.8889
+        }
+      },
+      "strict_unambiguous_direction": {
+        "full_cohort": {
+          "n_real": 42,
+          "n_placebo": 33,
+          "s0_rate_real": 0.1905,
+          "s0_rate_placebo": 0.0606,
+          "prop_real": 0.1905,
+          "prop_placebo": 0.2727,
+          "fisher_p_prop": 0.4198,
+          "sh_b_real": 0.119,
+          "sh_b_placebo": 0.1818,
+          "fisher_p_sh_b": 0.5204,
+          "sh_n_real": 0.0952,
+          "sh_n_placebo": 0.1515,
+          "fisher_p_sh_n": 0.495,
+          "real_le30m_frac": 1.0,
+          "placebo_le30m_frac": 0.8333
+        },
+        "matched_pairs_only": {
+          "n_real": 33,
+          "n_placebo": 33,
+          "s0_rate_real": 0.2121,
+          "s0_rate_placebo": 0.0606,
+          "prop_real": 0.1515,
+          "prop_placebo": 0.2727,
+          "fisher_p_prop": 0.367,
+          "sh_b_real": 0.0909,
+          "sh_b_placebo": 0.1818,
+          "fisher_p_sh_b": 0.4752,
+          "sh_n_real": 0.0606,
+          "sh_n_placebo": 0.1515,
+          "fisher_p_sh_n": 0.4266,
+          "real_le30m_frac": 1.0,
+          "placebo_le30m_frac": 0.8333
+        }
+      }
+    }
+  },
+  "pooled_2019_dev": {
+    "all_proximity": {
+      "full_cohort": {
+        "n_real": 259,
+        "n_placebo": 223,
+        "s0_real": 0.1197,
+        "s0_placebo": 0.1166,
+        "prop_real": 0.2664,
+        "prop_placebo": 0.2242,
+        "fisher_p_prop": 0.2917,
+        "sh_b_real": 0.1236,
+        "sh_b_placebo": 0.0852,
+        "fisher_p_sh_b": 0.1843
+      },
+      "matched_pairs_only": {
+        "n_real": 223,
+        "n_placebo": 223,
+        "s0_real": 0.1211,
+        "s0_placebo": 0.1166,
+        "prop_real": 0.2601,
+        "prop_placebo": 0.2242,
+        "fisher_p_prop": 0.4392,
+        "sh_b_real": 0.1076,
+        "sh_b_placebo": 0.0852,
+        "fisher_p_sh_b": 0.5215
+      }
+    },
+    "strict_unambiguous_direction": {
+      "full_cohort": {
+        "n_real": 187,
+        "n_placebo": 161,
+        "s0_real": 0.0802,
+        "s0_placebo": 0.1242,
+        "prop_real": 0.2299,
+        "prop_placebo": 0.1988,
+        "fisher_p_prop": 0.515,
+        "sh_b_real": 0.0963,
+        "sh_b_placebo": 0.0559,
+        "fisher_p_sh_b": 0.2274
+      },
+      "matched_pairs_only": {
+        "n_real": 161,
+        "n_placebo": 161,
+        "s0_real": 0.0807,
+        "s0_placebo": 0.1242,
+        "prop_real": 0.2236,
+        "prop_placebo": 0.1988,
+        "fisher_p_prop": 0.6823,
+        "sh_b_real": 0.0807,
+        "sh_b_placebo": 0.0559,
+        "fisher_p_sh_b": 0.5084
+      }
+    }
+  },
+  "elapsed_s": 21.28
+}

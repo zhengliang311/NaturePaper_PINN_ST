@@ -45,8 +45,12 @@ class ShadowPrediction:
     max_reach_m: float
     shadow_amplification: float
     shadow_lag_s: float
+    first_arrival_lag_s: float | None
+    contact_duration_s: float
+    is_grazing_contact: bool
     cascade_arrival_time_s: float | None
     reaches_upstream_link: bool
+    sustained_upstream_contact: bool
     regime: SpillbackRegime
     signal_pulse_margin_m: float
 
@@ -126,8 +130,11 @@ def predict_post_clearance_shadow(
     red_duration = (1.0 - signal_green_ratio) * signal_cycle_s
     signal_margin = s_back * red_duration
 
-    reaches = max_reach >= link_length_m
-    if reach_at_clearance >= link_length_m:
+    tol = 1e-9 * max(1.0, link_length_m)
+    reaches = max_reach >= link_length_m - tol
+    is_grazing = abs(max_reach - link_length_m) <= tol
+    sustained = max_reach > link_length_m + tol
+    if reach_at_clearance >= link_length_m - tol:
         regime = SpillbackRegime.ACTIVE_INCIDENT_SPILLBACK
     elif reaches:
         regime = SpillbackRegime.POST_CLEARANCE_SHADOW
@@ -135,6 +142,12 @@ def predict_post_clearance_shadow(
         regime = SpillbackRegime.CONTAINED
 
     arrival_time = (link_length_m / s_back) if reaches else None
+    first_arrival_lag = (arrival_time - duration_s) if arrival_time is not None else None
+    # Contact duration at x = L: t_release(L) - t_arrival(L) = duration_s + L/w - L/s_back
+    # Strictly positive iff max_reach > L; identically 0 at grazing equality max_reach == L!
+    contact_dur = max(0.0, duration_s + (link_length_m / w) - (link_length_m / s_back)) if reaches else 0.0
+    if is_grazing:
+        contact_dur = 0.0
 
     return ShadowPrediction(
         static_deficit_phi=phi_jam,
@@ -147,8 +160,12 @@ def predict_post_clearance_shadow(
         max_reach_m=max_reach,
         shadow_amplification=shadow_amp,
         shadow_lag_s=shadow_lag,
+        first_arrival_lag_s=first_arrival_lag,
+        contact_duration_s=contact_dur,
+        is_grazing_contact=is_grazing,
         cascade_arrival_time_s=arrival_time,
         reaches_upstream_link=reaches,
+        sustained_upstream_contact=sustained,
         regime=regime,
         signal_pulse_margin_m=signal_margin,
     )
@@ -156,7 +173,14 @@ def predict_post_clearance_shadow(
 
 @dataclass(frozen=True, slots=True)
 class SignalizedWaveScale:
-    """Theorem 1b signalized green-ratio extension bridging freeway and urban arterial wave speeds."""
+    """Cycle-averaged secant clearing-wave approximation under reduced discharge capacity gamma*Q_cap.
+
+    Note: This is an illustrative secant approximation joining jam density to free-branch density
+    at mean service gamma * Q_cap, NOT a universal periodic-signal wave law. Under an actual periodic
+    signal with unblocked downstream receiver, the first green release head can still propagate at w,
+    and reducing gamma under demand coupling does not universally widen s / w_bar (proven in
+    formal_proofs/CascadeWaveTheorems.lean, Theorem 2c).
+    """
 
     green_ratio_gamma: float
     free_clearing_wave_mps: float
@@ -171,12 +195,11 @@ def compute_signalized_wave_extension(
     free_clearing_wave_mps: float,
     green_ratio_gamma: float,
 ) -> SignalizedWaveScale:
-    """Compute cycle-averaged clearing wave speed w_bar(gamma) on a signalized arterial (Theorem 1b).
+    """Compute exact cycle-averaged secant speed w_bar(gamma) = gamma*w / [1 + (1-gamma)*w/v_f].
 
-    Under triangular FD with jam density k_jam = q_cap * (1/v_f + 1/w_free) and cycle-averaged
-    discharge capacity q_bar(gamma) = gamma * q_cap:
-        w_bar(gamma) = (gamma / (1 + (1 - gamma) * (w_free / v_f))) * w_free  ~  gamma * w_free.
-    Recovers exact w_free at gamma = 1 and vanishes as gamma -> 0.
+    For w = 5.0 m/s, v_f in [15, 18] m/s, gamma in [0.46, 0.56], yields [1.949, 2.495] m/s
+    (strictly below linear gamma*w = [2.30, 2.80] m/s). Machine-verified in
+    formal_proofs/CascadeWaveTheorems.lean (Theorems 2a-2c).
     """
     if free_flow_speed_mps <= 0.0 or free_clearing_wave_mps <= 0.0:
         raise ValueError("free_flow_speed_mps and free_clearing_wave_mps must be positive")

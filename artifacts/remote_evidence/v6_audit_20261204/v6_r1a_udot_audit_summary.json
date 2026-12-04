@@ -1,0 +1,965 @@
+{
+  "stage": "v6_R1A_udot_10sig_xls_preempt_and_unified_4model",
+  "xls_audit": {
+    "exists": true,
+    "size_bytes": 7132672,
+    "xlrd_error": "No module named 'xlrd'",
+    "magic_hex": "d0cf11e0a1b11ae1",
+    "parser": "pure_python_ole2_biff8",
+    "streams": [
+      {
+        "name": "Root Entry",
+        "type": 5,
+        "size": 0,
+        "sec": -2
+      },
+      {
+        "name": "Workbook",
+        "type": 2,
+        "size": 7067320,
+        "sec": 0
+      },
+      {
+        "name": "\u0005SummaryInformation",
+        "type": 2,
+        "size": 4096,
+        "sec": 13804
+      },
+      {
+        "name": "\u0005DocumentSummaryInformation",
+        "type": 2,
+        "size": 4096,
+        "sec": 13812
+      }
+    ],
+    "sst_counts": {
+      "total": 40926,
+      "unique": 30606
+    },
+    "sheet_names": [
+      "Approaches",
+      "ApproachRoute",
+      "ControllerTypes",
+      "DetectionHardwares",
+      "DetectionTypeDetector",
+      "DetectionTypeMetricTypes",
+      "DetectionTypes",
+      "DetectorComments",
+      "Detectors",
+      "DirectionTypes",
+      "LaneTypes",
+      "MetricCommentMetricTypes",
+      "MetricComments",
+      "MetricsFilterTypes",
+      "MetricTypes",
+      "MovementTypes",
+      "Region",
+      "RoutePhaseDirections",
+      "Routes",
+      "RouteSignals",
+      "Signals"
+    ],
+    "sst_first_100": [
+      "ApproachID",
+      "SignalID",
+      "DirectionTypeID",
+      "Description",
+      "MPH",
+      "ProtectedPhaseNumber",
+      "IsProtectedPhaseOverlap",
+      "PermissivePhaseNumber",
+      "VersionID",
+      "IsPermissivePhaseOverlap",
+      "NBT Ph2",
+      "Northbound Phase 2",
+      "1021",
+      "Eastbound Phase 4",
+      "Southbound Phase 6",
+      "Westbound Phase 8",
+      "EBT Ph4",
+      "1206",
+      "1216",
+      "WBT Ph8",
+      "1235",
+      "1236",
+      "4010",
+      "4011",
+      "4013",
+      "4024",
+      "4029",
+      "4090",
+      "4101",
+      "4104",
+      "SBL Ph1(6)",
+      "SBT Ph6",
+      "WBL Ph(8)",
+      "NBL Ph5(2)",
+      "EBL Ph(4)",
+      "4105",
+      "4112",
+      "4128",
+      "4143",
+      "4156",
+      "4165",
+      "4172",
+      "4300",
+      "NBL Ph5",
+      "SBL Ph1",
+      "EBL Ph7",
+      "WBL Ph3",
+      "4301",
+      "4388",
+      "4389",
+      "4402",
+      "4406",
+      "4508",
+      "4510",
+      "4513",
+      "4650",
+      "4704",
+      "4705",
+      "4706",
+      "4708",
+      "4804",
+      "4807",
+      "4822",
+      "4823",
+      "4871",
+      "4874",
+      "4891",
+      "4895",
+      "4896",
+      "5000",
+      "5001",
+      "5002",
+      "5003",
+      "5004",
+      "5005",
+      "5006",
+      "5007",
+      "5008",
+      "WBL Ph3(8)",
+      "5009",
+      "5011",
+      "5012",
+      "5015",
+      "5020",
+      "5021",
+      "5022",
+      "5024",
+      "5025",
+      "5026",
+      "5027",
+      "5028",
+      "5029",
+      "5031",
+      "5033",
+      "NBL Ph5(6)",
+      "5036",
+      "5037",
+      "5040",
+      "5041",
+      "5042"
+    ]
+  },
+  "signals_10_event_scan": {
+    "7076": {
+      "rows": 2153294,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {},
+      "top_event_codes": [
+        [
+          82,
+          655780
+        ],
+        [
+          81,
+          651885
+        ],
+        [
+          63,
+          41043
+        ],
+        [
+          65,
+          40840
+        ],
+        [
+          61,
+          40840
+        ],
+        [
+          64,
+          40811
+        ],
+        [
+          6,
+          37667
+        ],
+        [
+          90,
+          37418
+        ],
+        [
+          89,
+          37395
+        ],
+        [
+          150,
+          32924
+        ],
+        [
+          151,
+          32728
+        ],
+        [
+          2,
+          30983
+        ]
+      ],
+      "preempt_sample_count": 0,
+      "preempt_samples_first5": []
+    },
+    "7122": {
+      "rows": 6939441,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {},
+      "top_event_codes": [
+        [
+          82,
+          1884323
+        ],
+        [
+          81,
+          1884217
+        ],
+        [
+          83,
+          348178
+        ],
+        [
+          44,
+          290236
+        ],
+        [
+          43,
+          289817
+        ],
+        [
+          2,
+          225223
+        ],
+        [
+          3,
+          152884
+        ],
+        [
+          1,
+          152801
+        ],
+        [
+          12,
+          152799
+        ],
+        [
+          9,
+          152794
+        ],
+        [
+          11,
+          152792
+        ],
+        [
+          8,
+          152777
+        ]
+      ],
+      "preempt_sample_count": 0,
+      "preempt_samples_first5": []
+    },
+    "7123": {
+      "rows": 4175369,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {},
+      "top_event_codes": [
+        [
+          82,
+          923662
+        ],
+        [
+          81,
+          923427
+        ],
+        [
+          44,
+          462649
+        ],
+        [
+          43,
+          461971
+        ],
+        [
+          3,
+          98160
+        ],
+        [
+          1,
+          94761
+        ],
+        [
+          11,
+          94761
+        ],
+        [
+          12,
+          94761
+        ],
+        [
+          8,
+          94745
+        ],
+        [
+          9,
+          94733
+        ],
+        [
+          0,
+          94505
+        ],
+        [
+          10,
+          94457
+        ]
+      ],
+      "preempt_sample_count": 0,
+      "preempt_samples_first5": []
+    },
+    "7124": {
+      "rows": 4355308,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {},
+      "top_event_codes": [
+        [
+          82,
+          1065273
+        ],
+        [
+          81,
+          1064576
+        ],
+        [
+          44,
+          341020
+        ],
+        [
+          43,
+          340130
+        ],
+        [
+          3,
+          106172
+        ],
+        [
+          2,
+          106167
+        ],
+        [
+          9,
+          104900
+        ],
+        [
+          8,
+          104890
+        ],
+        [
+          1,
+          104874
+        ],
+        [
+          12,
+          104874
+        ],
+        [
+          11,
+          104874
+        ],
+        [
+          7,
+          104680
+        ]
+      ],
+      "preempt_sample_count": 0,
+      "preempt_samples_first5": []
+    },
+    "7125": {
+      "rows": 7412333,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {},
+      "top_event_codes": [
+        [
+          82,
+          1860073
+        ],
+        [
+          81,
+          1860036
+        ],
+        [
+          2,
+          377430
+        ],
+        [
+          44,
+          314286
+        ],
+        [
+          43,
+          313805
+        ],
+        [
+          83,
+          171235
+        ],
+        [
+          49,
+          157689
+        ],
+        [
+          48,
+          157672
+        ],
+        [
+          46,
+          155161
+        ],
+        [
+          47,
+          155025
+        ],
+        [
+          3,
+          141754
+        ],
+        [
+          1,
+          136349
+        ]
+      ],
+      "preempt_sample_count": 0,
+      "preempt_samples_first5": []
+    },
+    "7126": {
+      "rows": 3734793,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {
+        "112": 18569,
+        "113": 6879,
+        "114": 8340,
+        "115": 26708
+      },
+      "top_event_codes": [
+        [
+          82,
+          350264
+        ],
+        [
+          81,
+          350258
+        ],
+        [
+          43,
+          252328
+        ],
+        [
+          44,
+          252323
+        ],
+        [
+          46,
+          130100
+        ],
+        [
+          47,
+          130089
+        ],
+        [
+          48,
+          121088
+        ],
+        [
+          49,
+          121080
+        ],
+        [
+          2,
+          109553
+        ],
+        [
+          64,
+          96747
+        ],
+        [
+          3,
+          94773
+        ],
+        [
+          10,
+          94771
+        ]
+      ],
+      "preempt_sample_count": 30,
+      "preempt_samples_first5": [
+        {
+          "ts": "2018-05-02 05:29:12.0000000",
+          "ec": 114,
+          "ep": "1"
+        },
+        {
+          "ts": "2018-05-02 05:37:10.3000000",
+          "ec": 112,
+          "ep": "1"
+        },
+        {
+          "ts": "2018-05-02 05:29:11.9000000",
+          "ec": 112,
+          "ep": "1"
+        },
+        {
+          "ts": "2018-05-02 05:21:00.3000000",
+          "ec": 112,
+          "ep": "1"
+        },
+        {
+          "ts": "2018-05-02 05:29:20.4000000",
+          "ec": 112,
+          "ep": "1"
+        }
+      ]
+    },
+    "7127": {
+      "rows": 2465111,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {},
+      "top_event_codes": [
+        [
+          81,
+          278902
+        ],
+        [
+          82,
+          278826
+        ],
+        [
+          44,
+          276869
+        ],
+        [
+          43,
+          276361
+        ],
+        [
+          3,
+          88229
+        ],
+        [
+          8,
+          66107
+        ],
+        [
+          11,
+          66089
+        ],
+        [
+          9,
+          66089
+        ],
+        [
+          12,
+          66089
+        ],
+        [
+          1,
+          66089
+        ],
+        [
+          7,
+          65920
+        ],
+        [
+          0,
+          65918
+        ]
+      ],
+      "preempt_sample_count": 0,
+      "preempt_samples_first5": []
+    },
+    "7128": {
+      "rows": 3770457,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {},
+      "top_event_codes": [
+        [
+          81,
+          379800
+        ],
+        [
+          82,
+          379648
+        ],
+        [
+          44,
+          264968
+        ],
+        [
+          43,
+          264897
+        ],
+        [
+          2,
+          187514
+        ],
+        [
+          83,
+          146345
+        ],
+        [
+          49,
+          140590
+        ],
+        [
+          48,
+          140327
+        ],
+        [
+          46,
+          138320
+        ],
+        [
+          47,
+          138282
+        ],
+        [
+          3,
+          114940
+        ],
+        [
+          1,
+          107644
+        ]
+      ],
+      "preempt_sample_count": 0,
+      "preempt_samples_first5": []
+    },
+    "7129": {
+      "rows": 2971421,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {},
+      "top_event_codes": [
+        [
+          81,
+          317257
+        ],
+        [
+          82,
+          317113
+        ],
+        [
+          43,
+          261517
+        ],
+        [
+          44,
+          261469
+        ],
+        [
+          49,
+          100440
+        ],
+        [
+          48,
+          100410
+        ],
+        [
+          46,
+          99482
+        ],
+        [
+          47,
+          99239
+        ],
+        [
+          2,
+          98973
+        ],
+        [
+          3,
+          95936
+        ],
+        [
+          8,
+          81563
+        ],
+        [
+          1,
+          81545
+        ]
+      ],
+      "preempt_sample_count": 0,
+      "preempt_samples_first5": []
+    },
+    "7181": {
+      "rows": 7288772,
+      "n_days": 31,
+      "day_range": [
+        "2018-05-01",
+        "2018-05-31"
+      ],
+      "preempt_codes_101_119": {
+        "102": 33,
+        "104": 33
+      },
+      "top_event_codes": [
+        [
+          81,
+          2235043
+        ],
+        [
+          82,
+          2235037
+        ],
+        [
+          44,
+          325666
+        ],
+        [
+          43,
+          325656
+        ],
+        [
+          47,
+          119572
+        ],
+        [
+          46,
+          119561
+        ],
+        [
+          49,
+          119057
+        ],
+        [
+          48,
+          119053
+        ],
+        [
+          2,
+          86545
+        ],
+        [
+          9,
+          77258
+        ],
+        [
+          10,
+          77258
+        ],
+        [
+          3,
+          77258
+        ]
+      ],
+      "preempt_sample_count": 30,
+      "preempt_samples_first5": [
+        {
+          "ts": "2018-05-02 21:12:56.5000000",
+          "ec": 102,
+          "ep": "3"
+        },
+        {
+          "ts": "2018-05-02 21:13:18.3000000",
+          "ec": 104,
+          "ep": "3"
+        },
+        {
+          "ts": "2018-05-24 14:03:47.5000000",
+          "ec": 104,
+          "ep": "3"
+        },
+        {
+          "ts": "2018-05-24 14:03:12.6000000",
+          "ec": 102,
+          "ep": "3"
+        },
+        {
+          "ts": "2018-05-24 18:33:06.6000000",
+          "ec": 104,
+          "ep": "3"
+        }
+      ]
+    }
+  },
+  "total_preempt_102_105_107_111_events": 33,
+  "signal_7181_unified_4model_audit": {
+    "native": {
+      "dev": {
+        "godunov_ctm": {
+          "n": 28,
+          "rmse_mean": 0.3261,
+          "r_mean": 0.6319,
+          "red_pct_mean": 38.34,
+          "max_mass_err": 4.849e-10
+        },
+        "spatial_newell_ltm": {
+          "n": 28,
+          "rmse_mean": 0.3835,
+          "r_mean": 0.5967,
+          "red_pct_mean": 27.52,
+          "max_mass_err": 0.0
+        },
+        "pulse_point_queue": {
+          "n": 28,
+          "rmse_mean": 0.3738,
+          "r_mean": 0.6035,
+          "red_pct_mean": 29.32,
+          "max_mass_err": 5.599e-10
+        },
+        "cycle_averaged": {
+          "n": 28,
+          "rmse_mean": 0.5305,
+          "r_mean": 0.2167,
+          "red_pct_mean": 0.0,
+          "max_mass_err": 1.894e-10
+        }
+      },
+      "conf": {
+        "godunov_ctm": {
+          "n": 18,
+          "rmse_mean": 0.3069,
+          "r_mean": 0.6697,
+          "red_pct_mean": 40.57,
+          "max_mass_err": 5.187e-10
+        },
+        "spatial_newell_ltm": {
+          "n": 18,
+          "rmse_mean": 0.3659,
+          "r_mean": 0.6279,
+          "red_pct_mean": 29.19,
+          "max_mass_err": 0.0
+        },
+        "pulse_point_queue": {
+          "n": 18,
+          "rmse_mean": 0.3561,
+          "r_mean": 0.6354,
+          "red_pct_mean": 31.04,
+          "max_mass_err": 6.13e-10
+        },
+        "cycle_averaged": {
+          "n": 18,
+          "rmse_mean": 0.52,
+          "r_mean": 0.2164,
+          "red_pct_mean": 0.0,
+          "max_mass_err": 1.841e-10
+        }
+      }
+    },
+    "unified_zone_cap": {
+      "dev": {
+        "godunov_ctm": {
+          "n": 28,
+          "rmse_mean": 0.3835,
+          "r_mean": 0.5941,
+          "red_pct_mean": 31.7,
+          "max_mass_err": 4.849e-10
+        },
+        "spatial_newell_ltm": {
+          "n": 28,
+          "rmse_mean": 0.3916,
+          "r_mean": 0.6084,
+          "red_pct_mean": 30.13,
+          "max_mass_err": 0.0
+        },
+        "pulse_point_queue": {
+          "n": 28,
+          "rmse_mean": 0.3847,
+          "r_mean": 0.6122,
+          "red_pct_mean": 31.32,
+          "max_mass_err": 5.599e-10
+        },
+        "cycle_averaged": {
+          "n": 28,
+          "rmse_mean": 0.5628,
+          "r_mean": 0.1968,
+          "red_pct_mean": 0.0,
+          "max_mass_err": 1.894e-10
+        }
+      },
+      "conf": {
+        "godunov_ctm": {
+          "n": 18,
+          "rmse_mean": 0.3594,
+          "r_mean": 0.6459,
+          "red_pct_mean": 34.61,
+          "max_mass_err": 5.187e-10
+        },
+        "spatial_newell_ltm": {
+          "n": 18,
+          "rmse_mean": 0.3714,
+          "r_mean": 0.6469,
+          "red_pct_mean": 32.23,
+          "max_mass_err": 0.0
+        },
+        "pulse_point_queue": {
+          "n": 18,
+          "rmse_mean": 0.3643,
+          "r_mean": 0.6518,
+          "red_pct_mean": 33.49,
+          "max_mass_err": 6.13e-10
+        },
+        "cycle_averaged": {
+          "n": 18,
+          "rmse_mean": 0.551,
+          "r_mean": 0.1943,
+          "red_pct_mean": 0.0,
+          "max_mass_err": 1.841e-10
+        }
+      }
+    }
+  },
+  "elapsed_s": 60.62
+}

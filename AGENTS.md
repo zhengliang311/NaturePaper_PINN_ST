@@ -1,6 +1,21 @@
 # Project working instructions
 
-## 首篇论文 v5.0 *Nature Cities* 终极投稿重塑版与封面级实景 GIS 视觉升级闭环（2026-12-03当前）
+## 首篇论文 v6.0 独立审稿后决定性实证、Lean 4 形式化证明与严格公平仿真闭环（2026-12-04当前）
+
+针对 GPT-6 Astra 对提交 `39219f3` 的系统独立审稿报告（`docs/audits/paper1_v5_independent_review_and_revision_plan_20261203.md`），按修订方案 `docs/first_paper_v6_post_audit_revision_plan_and_pipeline_2026-12-04.md` 完整推进 Stages **R0–R6**，逐项根治传播、观测与干预三类边界漏洞，全部产物经非循环门禁 `scripts/paper_v6/verify_v6_scientific_integrity.py`（`TOTAL_ERRORS=0`）与 `9/9` 项 `pytest` 单元测试一次性验收通过：
+
+- **R0 — Lean 4 (v4.36.0) 机器形式化证明与零泄露单测**：`formal_proofs/CascadeWaveTheorems.lean`（0 `sorry`、0 自定义公理、退出码 0）严格证明 `Theorem 1a–1c`（显式归功 Taylor et al. 2017 Eq. 10，区分开区间非零阻断与零测度掠过）、`Theorem 2a–2c`（精确割线界 `[1.9491, 2.4951] m/s` 及需求耦合非单调反例 $s/\bar{w}_{\mathrm{sec}}: 9/17 \to 67/1287$）、`Theorem 3` 与 `Theorem 4a–4b`；`tests/test_v6_zero_leakage_and_clock.py` 验证未来篡改逐比特不变性、长事故等长窗标签挽救、精确 Union-Find 与 `America/Chicago` 夏令时。
+- **R1 — 决定性验证 #1（0.1 s 物理开绿—队尾实证与严格因果多城档案，`artifacts/remote_evidence/v6_audit_20261204/`）**：
+  - **USDOT FHWA NGSIM** 9 信号连续轨迹（Peachtree `873,887` 行，Lankershim `1,607,319` 行，严格直行）：物理开绿后连续队尾增长 $\ge 10\text{ m}$ 占 `17/32` (`+22.6 m`) 与 `8/44` (`+31.4 m`, $w=4.00\text{ m/s}$)，直接观测到 Lankershim `sec 3 SB (L=165.2 m)` 开绿后队尾 `108.4 -> 145.3 m (+36.9 m)` 并于 **`+16.5 s`** 首次越过上游路口阈值；直接量化虚拟固定线圈相对物理队尾的错标率 `40.4%–60.7%`（10 s FPR `44.1%–66.1%`，300 s 达 `83.3%`）。
+  - **UDOT Signal 7181**：BIFF8 解析 `All Important tables.xls` 确认 10 路口通道；33 次硬件优先抢占（5 次开绿后首达滞后 `+17.9..+96.8 s`）与 `4,280` 干净周期（阴影楔形区到达率 `13.28% vs 7.74%`, `1.72×`, $P<10^{-5}$）；统一停车线区域容量算子下 4 模型守恒重评（`Godunov CTM -31.7% / -34.6%`, 质量误差 $\le 5.19 \times 10^{-10}$）。
+  - **Songdo / Paris / Austin 严格限定**：Songdo 两两重叠仅 `60–109 s`（三口 `0 s`），限定为单进口道局部运动学；Paris 严格 `Europe/Paris` IANA + 过去 45 天因果基线（`38.65% vs 24.16%`, `1.60×`，1-h 阴影 `20.86% vs 18.12%`）；Austin 严格 `America/Chicago` + 无歧义方向配对（`22.36% vs 19.88%`, $P=0.68$ 零结果）。
+- **R2 — 决定性验证 #2（零泄露前瞻 California H1/H2 与未曝光 `2024-10` 一次评估，`v6_r2_ca_zero_leakage_summary.json`）**：严格前月基线（`p04->p05`, `p09->p10`）、冻结 `2023-04` 通道、精确 Union-Find、挽救 `122` 例长事故假阴性、全延展窗安慰剂排除；4 个月（`57,837` 例含未曝光 `2024-10`）上游拥堵 `2.28–2.65×`、广义阴影 `1.61–1.91×`、楔形无条件超额 `1.64–3.25×`（并列披露条件比例波动）。在**全新未曝光 `2024-10`** (`n=14,859`, `1,395` 阳性 = `9.39%`) 上，10 min 因果阶梯达 LR `0.7323`、**HistGB `0.7612` (ECE `0.0044`)**、MLP `0.7388`（拆分后验：仅知时长 `0.7591` vs 完整严重度 `0.8368`）；揭露朴素边际分裂共形仅 `3.80%` 阳性覆盖（`99.3%` 报 `{0}`），**Mondrian 类别条件共形恢复 `89.72%` 边际与 `90.75%` 阳性覆盖**，**在线 ACI (Gibbs & Candès 2021)** 逐日追踪 `90.03%`。
+- **R3 — `3,120` 次严格等动作空间、等延迟、精确守恒 SUMO 仿真（`v6_r3_fair_sumo_master_summary.json`，`0` 瞬移/`0` 安全违例/全量守恒）**：
+  - **Suite A 单网络因果蓄车扫描**（`L_up=120..480 m`, `L_crit=300 m`, `N=20`, `700` 次）：揭示双侧蓄车边界——`120–180 m`（`+33.0%..+69.4%`）与 `480 m`（`+32.6%`）对称截流净害，`250–350 m` 关键区 `SA_WH` 达 `-10.1%` 与 **`-40.2%`**（`0.0` 未进入，胜过刚性保持与 `CA_MP_Gregoire`）。
+  - **Suite B 实景 OSM（SLC 精确南向重流 `1,396.5 vph` & Paris `Bd Saint-Germain`，`N=30` 未见种子 + Suite C 独立 DEV 校准 `480` 次 + 改道/时延/单向附录 = `1,940` 次测试）**：无改道时 `Local_Retiming (+48.6% / +20.2%)` 与 `Queue_MP (+133.5% / +19.8%)` 造成显著净害；Paris 短街区全部 6 种单廊道控制均相对固定配时净害（`SA_WH +7.8%`，削减关键横街 `-19.1 s/veh` 却将 `+70.9 s/veh` 移至上游横街）；SLC 开启真实 `500 East` `20%` 旁路改道后 **`SA_WH` 达统计显著 `-53.1% [-65.2, -29.7]`、`0.0` 未进入（`20/20` 种子）**；SLC 等动作空间单向相位附录中 `CA_MP_Gregoire_Dir` 达 `-32.9%`（`80%` 胜率）优于 `SA_WH_Dir (-6.3%)`；9 点 `tau_blind` 证实两城非单调周期谐波交互，放弃普适单阈值悬崖。
+- **R4–R6 — *Nature Cities* 官方体例定稿、相对路径 XeLaTeX PDF 与非循环门禁**：主文 `paper/manuscript_v6_nature_cities.{md,tex,pdf}`（**Title `72` 字符 $\le 90$，Abstract `149` 词 $\le 150$，无 `## Introduction`，Main Text `3,481` 词 $\le 3,500$，Methods `860` 词 $\le 3,000$，`48/48` 核验文献**，100% 相对图像路径 `figures_v6/Fig*.pdf`）、补充材料 `paper/supplementary_information_v6.{md,tex,pdf}`、逐像素目检 5 幅主图 `paper/figures_v6/Fig1..5.{png,pdf}` 与 `paper/source_data_v6/Source_Data_Fig1..5.csv`、证据台账 `v6.0.0` 及审稿溯源报告 `docs/audits/paper1_v6_post_audit_revision_and_verification_report_20261204.md` 全部闭环。下节保留 v5.0 历史记录。
+
+## 首篇论文 v5.0 *Nature Cities* 终极投稿重塑版与封面级实景 GIS 视觉升级闭环（2026-12-03历史）
 
 经用户批准执行**选项 A（v5.0 *Nature Cities* 投稿终极重塑版）**，全面根治三轮深度自查挖出的最后残留问题（含参考文献 `[^7]` 误写、旧 `v4.0/t43937` 标签、篇幅超标、仅 11 篇文献、缺失强制投稿声明及图表缺少实景城市地图空间冲击力），所有交付资产落盘并一次性通过严格门禁 `scripts/paper_v3/verify_v5_integrity.py` 与 `14/14` `pytest` 单元测试：
 

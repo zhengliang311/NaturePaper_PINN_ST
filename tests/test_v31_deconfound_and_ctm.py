@@ -52,24 +52,58 @@ def test_delta_matched_window_eliminates_uniform_background_duration_bias() -> N
         assert abs(frac_post - 0.50) < 0.025, f"Duration bias detected at dur={dur_slots}: {frac_post}"
 
 
-def test_signalized_green_ratio_wave_extension_limits_and_songdo_scale() -> None:
-    """Verify Theorem 1b signalized green-ratio analytical extension directly from wave_shadow_theory.py:
-    w_bar(gamma) = gamma * w_free / (1 + (1 - gamma) * w_free / v_f).
-    Must recover exact w_free at gamma = 1, vanish at gamma -> 0, and predict Songdo's
-    empirical clearing wave (~2.4 m/s) at typical urban signal green splits gamma in [0.50, 0.55]."""
-    from cascade_pinn.v3.wave_shadow_theory import compute_signalized_wave_extension
+def test_signalized_green_ratio_wave_extension_limits_and_counterexample() -> None:
+    """Verify exact secant approximation bounds [1.949, 2.495] m/s AND the formal non-monotonicity
+    counterexample matching formal_proofs/CascadeWaveTheorems.lean (Theorems 2a-2c)."""
+    from cascade_pinn.physics.fundamental_diagram import TriangularFundamentalDiagram
+    from cascade_pinn.v3.wave_shadow_theory import (
+        compute_signalized_wave_extension,
+        predict_post_clearance_shadow,
+    )
 
-    vf, w_free = 15.0, 5.0
-    w1 = compute_signalized_wave_extension(free_flow_speed_mps=vf, free_clearing_wave_mps=w_free, green_ratio_gamma=1.0)
-    w0 = compute_signalized_wave_extension(free_flow_speed_mps=vf, free_clearing_wave_mps=w_free, green_ratio_gamma=0.0)
-    w50 = compute_signalized_wave_extension(free_flow_speed_mps=vf, free_clearing_wave_mps=w_free, green_ratio_gamma=0.50)
-    w45 = compute_signalized_wave_extension(free_flow_speed_mps=vf, free_clearing_wave_mps=w_free, green_ratio_gamma=0.45)
-    w65 = compute_signalized_wave_extension(free_flow_speed_mps=vf, free_clearing_wave_mps=w_free, green_ratio_gamma=0.65)
-
-    assert abs(w1.effective_clearing_wave_mps - w_free) < 1e-12
+    # 1. Exact corner bounds for w=5, vf in [15, 18], gamma in [0.46, 0.56]
+    w_lo = compute_signalized_wave_extension(free_flow_speed_mps=15.0, free_clearing_wave_mps=5.0, green_ratio_gamma=0.46)
+    w_hi = compute_signalized_wave_extension(free_flow_speed_mps=18.0, free_clearing_wave_mps=5.0, green_ratio_gamma=0.56)
+    w1 = compute_signalized_wave_extension(free_flow_speed_mps=15.0, free_clearing_wave_mps=5.0, green_ratio_gamma=1.0)
+    w0 = compute_signalized_wave_extension(free_flow_speed_mps=15.0, free_clearing_wave_mps=5.0, green_ratio_gamma=0.0)
+    assert abs(w1.effective_clearing_wave_mps - 5.0) < 1e-12
     assert w0.effective_clearing_wave_mps == 0.0
-    assert 2.1 <= w50.effective_clearing_wave_mps <= 2.5
-    assert w45.effective_clearing_wave_mps < w65.effective_clearing_wave_mps < w1.effective_clearing_wave_mps
+    assert abs(w_lo.effective_clearing_wave_mps - 115.0 / 59.0) < 1e-12  # 1.94915 m/s (NOT 2.30!)
+    assert abs(w_hi.effective_clearing_wave_mps - 252.0 / 101.0) < 1e-12  # 2.49505 m/s (NOT 2.80!)
+
+    # 2. Formal non-monotonicity counterexample (Astra H1.2 / Lean Theorem 2c):
+    # vf=15, w=5, kj=1 => Q_cap=3.75; qi=0.5*Q_cap, q0=0.8*gamma*Q_cap.
+    # Reducing gamma from 1.0 to 0.65 REDUCES s/w_bar from 9/17 (~0.5294) to 67/1287 (~0.0521)!
+    vf, w, kj = 15.0, 5.0, 1.0
+    qcap = vf * w * kj / (vf + w)
+    qi = 0.5 * qcap
+    ratios = []
+    for gamma in (1.0, 0.65):
+        q0 = 0.8 * gamma * qcap
+        assert qi < q0 < gamma * qcap
+        s = (q0 - qi) / ((kj - qi / w) - (q0 / vf))
+        wb = compute_signalized_wave_extension(
+            free_flow_speed_mps=vf, free_clearing_wave_mps=w, green_ratio_gamma=gamma
+        ).effective_clearing_wave_mps
+        ratios.append(s / wb)
+    assert abs(ratios[0] - 9.0 / 17.0) < 1e-12
+    assert abs(ratios[1] - 67.0 / 1287.0) < 1e-12
+    assert ratios[1] < ratios[0]
+
+    # 3. Grazing equality vs strict open-bound positive contact duration (Lean Theorems 1b-1c)
+    fd = TriangularFundamentalDiagram(free_flow_speed=15.0, congestion_wave_speed=5.0, jam_density=0.15)
+    probe = predict_post_clearance_shadow(fd, link_length_m=1000.0, demand_flow=0.35, incident_capacity=0.10, duration_s=100.0)
+    x_star = probe.max_reach_m
+    p_graze = predict_post_clearance_shadow(fd, link_length_m=x_star, demand_flow=0.35, incident_capacity=0.10, duration_s=100.0)
+    assert p_graze.reaches_upstream_link and p_graze.is_grazing_contact
+    assert not p_graze.sustained_upstream_contact
+    assert p_graze.contact_duration_s == 0.0
+    assert abs(p_graze.first_arrival_lag_s - p_graze.shadow_lag_s) < 1e-9
+
+    p_open = predict_post_clearance_shadow(fd, link_length_m=0.8 * x_star, demand_flow=0.35, incident_capacity=0.10, duration_s=100.0)
+    assert p_open.sustained_upstream_contact and not p_open.is_grazing_contact
+    assert p_open.contact_duration_s > 0.0
+    assert 0.0 < p_open.first_arrival_lag_s < p_open.shadow_lag_s
 
 
 def test_real_osm_tls_controller_zero_safety_violations_under_dynamic_switching() -> None:

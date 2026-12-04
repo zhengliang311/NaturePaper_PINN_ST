@@ -1,0 +1,481 @@
+{
+  "stage": "v6_R1D_paris_iana_dst_causal_baseline_and_placebo_audit",
+  "timezone": "Europe/Paris",
+  "tz_names_observed": {
+    "CEST": 2639
+  },
+  "n_files": 110,
+  "n_raw_closures": 4261,
+  "n_clusters": 499,
+  "strictly_causal_past_only_baseline": {
+    "real_all": {
+      "n": 163,
+      "prop_dm": {
+        "n": 163,
+        "n_clusters": 163,
+        "rate": 0.3865,
+        "ci95": [
+          0.3129,
+          0.4601
+        ]
+      },
+      "sh_n_dm": {
+        "n": 163,
+        "n_clusters": 163,
+        "rate": 0.0798,
+        "ci95": [
+          0.0429,
+          0.1227
+        ]
+      },
+      "sh_b_dm": {
+        "n": 163,
+        "n_clusters": 163,
+        "rate": 0.2086,
+        "ci95": [
+          0.1472,
+          0.2699
+        ]
+      },
+      "auroc_rho0": 0.6225,
+      "auroc_phi": 0.6148,
+      "auroc_psi": 0.6265
+    },
+    "placebo_all": {
+      "n": 149,
+      "prop_dm": {
+        "n": 149,
+        "n_clusters": 149,
+        "rate": 0.2416,
+        "ci95": [
+          0.1745,
+          0.3087
+        ]
+      },
+      "sh_n_dm": {
+        "n": 149,
+        "n_clusters": 149,
+        "rate": 0.1477,
+        "ci95": [
+          0.094,
+          0.2081
+        ]
+      },
+      "sh_b_dm": {
+        "n": 149,
+        "n_clusters": 149,
+        "rate": 0.1812,
+        "ci95": [
+          0.1208,
+          0.2416
+        ]
+      },
+      "auroc_rho0": 0.7144,
+      "auroc_phi": 0.6755,
+      "auroc_psi": 0.7008
+    },
+    "real_daytime_07_20": {
+      "n": 69,
+      "prop_dm": {
+        "n": 69,
+        "n_clusters": 69,
+        "rate": 0.5217,
+        "ci95": [
+          0.4058,
+          0.6377
+        ]
+      },
+      "sh_n_dm": {
+        "n": 69,
+        "n_clusters": 69,
+        "rate": 0.029,
+        "ci95": [
+          0.0,
+          0.0725
+        ]
+      },
+      "sh_b_dm": {
+        "n": 69,
+        "n_clusters": 69,
+        "rate": 0.2029,
+        "ci95": [
+          0.1156,
+          0.3043
+        ]
+      },
+      "auroc_rho0": 0.5737,
+      "auroc_phi": 0.6343,
+      "auroc_psi": 0.6216
+    },
+    "real_overnight_21_06": {
+      "n": 94,
+      "prop_dm": {
+        "n": 94,
+        "n_clusters": 94,
+        "rate": 0.2872,
+        "ci95": [
+          0.2021,
+          0.383
+        ]
+      },
+      "sh_n_dm": {
+        "n": 94,
+        "n_clusters": 94,
+        "rate": 0.117,
+        "ci95": [
+          0.0532,
+          0.1809
+        ]
+      },
+      "sh_b_dm": {
+        "n": 94,
+        "n_clusters": 94,
+        "rate": 0.2128,
+        "ci95": [
+          0.1383,
+          0.2979
+        ]
+      },
+      "auroc_rho0": 0.6722,
+      "auroc_phi": 0.6722,
+      "auroc_psi": 0.6799
+    },
+    "real_by_duration": {
+      "1_2h": {
+        "n": 52,
+        "prop_dm": {
+          "n": 52,
+          "n_clusters": 52,
+          "rate": 0.3654,
+          "ci95": [
+            0.2308,
+            0.5
+          ]
+        },
+        "sh_n_dm": {
+          "n": 52,
+          "n_clusters": 52,
+          "rate": 0.0192,
+          "ci95": [
+            0.0,
+            0.0577
+          ]
+        },
+        "sh_b_dm": {
+          "n": 52,
+          "n_clusters": 52,
+          "rate": 0.0962,
+          "ci95": [
+            0.0192,
+            0.1731
+          ]
+        },
+        "auroc_rho0": 0.5534,
+        "auroc_phi": 0.6045,
+        "auroc_psi": 0.5821
+      },
+      "3_6h": {
+        "n": 34,
+        "prop_dm": {
+          "n": 34,
+          "n_clusters": 34,
+          "rate": 0.3529,
+          "ci95": [
+            0.2051,
+            0.5
+          ]
+        },
+        "sh_n_dm": {
+          "n": 34,
+          "n_clusters": 34,
+          "rate": 0.0588,
+          "ci95": [
+            0.0,
+            0.1471
+          ]
+        },
+        "sh_b_dm": {
+          "n": 34,
+          "n_clusters": 34,
+          "rate": 0.1471,
+          "ci95": [
+            0.0294,
+            0.2647
+          ]
+        },
+        "auroc_rho0": 0.6364,
+        "auroc_phi": 0.625,
+        "auroc_psi": 0.6515
+      },
+      "7_12h": {
+        "n": 71,
+        "prop_dm": {
+          "n": 71,
+          "n_clusters": 71,
+          "rate": 0.3662,
+          "ci95": [
+            0.2535,
+            0.4789
+          ]
+        },
+        "sh_n_dm": {
+          "n": 71,
+          "n_clusters": 71,
+          "rate": 0.1408,
+          "ci95": [
+            0.0563,
+            0.2254
+          ]
+        },
+        "sh_b_dm": {
+          "n": 71,
+          "n_clusters": 71,
+          "rate": 0.2535,
+          "ci95": [
+            0.1549,
+            0.3662
+          ]
+        },
+        "auroc_rho0": 0.6761,
+        "auroc_phi": 0.6846,
+        "auroc_psi": 0.6803
+      }
+    }
+  },
+  "archive_baseline_reference": {
+    "real_all": {
+      "n": 203,
+      "prop_dm": {
+        "n": 203,
+        "n_clusters": 203,
+        "rate": 0.3399,
+        "ci95": [
+          0.2807,
+          0.4041
+        ]
+      },
+      "sh_n_dm": {
+        "n": 203,
+        "n_clusters": 203,
+        "rate": 0.064,
+        "ci95": [
+          0.0345,
+          0.0985
+        ]
+      },
+      "sh_b_dm": {
+        "n": 203,
+        "n_clusters": 203,
+        "rate": 0.133,
+        "ci95": [
+          0.0887,
+          0.1775
+        ]
+      },
+      "auroc_rho0": 0.6175,
+      "auroc_phi": 0.5907,
+      "auroc_psi": 0.6031
+    },
+    "placebo_all": {
+      "n": 191,
+      "prop_dm": {
+        "n": 191,
+        "n_clusters": 191,
+        "rate": 0.1675,
+        "ci95": [
+          0.1203,
+          0.2251
+        ]
+      },
+      "sh_n_dm": {
+        "n": 191,
+        "n_clusters": 191,
+        "rate": 0.0681,
+        "ci95": [
+          0.0366,
+          0.1047
+        ]
+      },
+      "sh_b_dm": {
+        "n": 191,
+        "n_clusters": 191,
+        "rate": 0.0733,
+        "ci95": [
+          0.0419,
+          0.1101
+        ]
+      },
+      "auroc_rho0": 0.6464,
+      "auroc_phi": 0.6472,
+      "auroc_psi": 0.6639
+    },
+    "real_daytime_07_20": {
+      "n": 84,
+      "prop_dm": {
+        "n": 84,
+        "n_clusters": 84,
+        "rate": 0.4643,
+        "ci95": [
+          0.3571,
+          0.5598
+        ]
+      },
+      "sh_n_dm": {
+        "n": 84,
+        "n_clusters": 84,
+        "rate": 0.0357,
+        "ci95": [
+          0.0,
+          0.0714
+        ]
+      },
+      "sh_b_dm": {
+        "n": 84,
+        "n_clusters": 84,
+        "rate": 0.1071,
+        "ci95": [
+          0.0473,
+          0.1786
+        ]
+      },
+      "auroc_rho0": 0.5479,
+      "auroc_phi": 0.5849,
+      "auroc_psi": 0.5758
+    },
+    "real_overnight_21_06": {
+      "n": 119,
+      "prop_dm": {
+        "n": 119,
+        "n_clusters": 119,
+        "rate": 0.2521,
+        "ci95": [
+          0.1765,
+          0.3361
+        ]
+      },
+      "sh_n_dm": {
+        "n": 119,
+        "n_clusters": 119,
+        "rate": 0.084,
+        "ci95": [
+          0.042,
+          0.1345
+        ]
+      },
+      "sh_b_dm": {
+        "n": 119,
+        "n_clusters": 119,
+        "rate": 0.1513,
+        "ci95": [
+          0.0924,
+          0.2185
+        ]
+      },
+      "auroc_rho0": 0.6725,
+      "auroc_phi": 0.6515,
+      "auroc_psi": 0.6594
+    },
+    "real_by_duration": {
+      "1_2h": {
+        "n": 65,
+        "prop_dm": {
+          "n": 65,
+          "n_clusters": 65,
+          "rate": 0.3231,
+          "ci95": [
+            0.2154,
+            0.4462
+          ]
+        },
+        "sh_n_dm": {
+          "n": 65,
+          "n_clusters": 65,
+          "rate": 0.0154,
+          "ci95": [
+            0.0,
+            0.0462
+          ]
+        },
+        "sh_b_dm": {
+          "n": 65,
+          "n_clusters": 65,
+          "rate": 0.0769,
+          "ci95": [
+            0.0154,
+            0.1385
+          ]
+        },
+        "auroc_rho0": 0.5682,
+        "auroc_phi": 0.5952,
+        "auroc_psi": 0.5833
+      },
+      "3_6h": {
+        "n": 36,
+        "prop_dm": {
+          "n": 36,
+          "n_clusters": 36,
+          "rate": 0.3333,
+          "ci95": [
+            0.1944,
+            0.5
+          ]
+        },
+        "sh_n_dm": {
+          "n": 36,
+          "n_clusters": 36,
+          "rate": 0.0556,
+          "ci95": [
+            0.0,
+            0.1389
+          ]
+        },
+        "sh_b_dm": {
+          "n": 36,
+          "n_clusters": 36,
+          "rate": 0.1111,
+          "ci95": [
+            0.0278,
+            0.2222
+          ]
+        },
+        "auroc_rho0": 0.6944,
+        "auroc_phi": 0.6667,
+        "auroc_psi": 0.7083
+      },
+      "7_12h": {
+        "n": 96,
+        "prop_dm": {
+          "n": 96,
+          "n_clusters": 96,
+          "rate": 0.3125,
+          "ci95": [
+            0.2188,
+            0.4062
+          ]
+        },
+        "sh_n_dm": {
+          "n": 96,
+          "n_clusters": 96,
+          "rate": 0.1042,
+          "ci95": [
+            0.0521,
+            0.1667
+          ]
+        },
+        "sh_b_dm": {
+          "n": 96,
+          "n_clusters": 96,
+          "rate": 0.1562,
+          "ci95": [
+            0.0833,
+            0.2292
+          ]
+        },
+        "auroc_rho0": 0.6366,
+        "auroc_phi": 0.624,
+        "auroc_psi": 0.6311
+      }
+    }
+  },
+  "elapsed_s": 42.21
+}
