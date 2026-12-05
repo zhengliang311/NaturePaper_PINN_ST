@@ -1,0 +1,313 @@
+{
+  "git_commit": "3c0960c",
+  "total_manifest_runs": 1600,
+  "total_shards": 51,
+  "submitted": [
+    {
+      "shard_id": "v10_2a_slc_b0_var_s1",
+      "task_id": "t44571",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_b0_var_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_slc_b0_reg_s1",
+      "task_id": "t44572",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_b0_reg_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_slc_b0_var_s2",
+      "task_id": "t44573",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_b0_var_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_slc_b0_reg_s2",
+      "task_id": "t44574",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_b0_reg_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_slc_b1_var_s1",
+      "task_id": "t44575",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_b1_var_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_slc_b1_reg_s1",
+      "task_id": "t44576",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_b1_reg_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_slc_b1_var_s2",
+      "task_id": "t44577",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_b1_var_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_slc_b1_reg_s2",
+      "task_id": "t44578",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_b1_reg_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_paris_b0_var_s1",
+      "task_id": "t44579",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_paris_b0_var_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_paris_b0_reg_s1",
+      "task_id": "t44580",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_paris_b0_reg_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_paris_b0_var_s2",
+      "task_id": "t44581",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_paris_b0_var_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_paris_b0_reg_s2",
+      "task_id": "t44582",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_paris_b0_reg_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_paris_b1_var_s1",
+      "task_id": "t44583",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_paris_b1_var_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_paris_b1_reg_s1",
+      "task_id": "t44584",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_paris_b1_reg_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_paris_b1_var_s2",
+      "task_id": "t44585",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_paris_b1_var_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_paris_b1_reg_s2",
+      "task_id": "t44586",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_paris_b1_reg_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_bcn_b0_var_s1",
+      "task_id": "t44587",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_bcn_b0_var_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_bcn_b0_reg_s1",
+      "task_id": "t44588",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_bcn_b0_reg_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_bcn_b0_var_s2",
+      "task_id": "t44589",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_bcn_b0_var_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_bcn_b0_reg_s2",
+      "task_id": "t44590",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_bcn_b0_reg_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_bcn_b1_var_s1",
+      "task_id": "t44591",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_bcn_b1_var_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_bcn_b1_reg_s1",
+      "task_id": "t44592",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_bcn_b1_reg_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_bcn_b1_var_s2",
+      "task_id": "t44593",
+      "n_runs": 30,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_bcn_b1_var_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_bcn_b1_reg_s2",
+      "task_id": "t44594",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_bcn_b1_reg_s2.json"
+    },
+    {
+      "shard_id": "v10_2a_slc_dir_s1",
+      "task_id": "t44595",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_dir_s1.json"
+    },
+    {
+      "shard_id": "v10_2a_slc_dir_s2",
+      "task_id": "t44596",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2a_slc_dir_s2.json"
+    },
+    {
+      "shard_id": "v10_2b_d0_base",
+      "task_id": "t44597",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d0_base.json"
+    },
+    {
+      "shard_id": "v10_2b_d0_froz_1",
+      "task_id": "t44598",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d0_froz_1.json"
+    },
+    {
+      "shard_id": "v10_2b_d0_froz_2",
+      "task_id": "t44599",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d0_froz_2.json"
+    },
+    {
+      "shard_id": "v10_2b_d0_devcal",
+      "task_id": "t44600",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d0_devcal.json"
+    },
+    {
+      "shard_id": "v10_2b_d0_b1_base",
+      "task_id": "t44601",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d0_b1_base.json"
+    },
+    {
+      "shard_id": "v10_2b_d0_b1_froz",
+      "task_id": "t44602",
+      "n_runs": 60,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d0_b1_froz.json"
+    },
+    {
+      "shard_id": "v10_2b_d0_b1_devcal",
+      "task_id": "t44603",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d0_b1_devcal.json"
+    },
+    {
+      "shard_id": "v10_2b_d120_b0_g1",
+      "task_id": "t44604",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d120_b0_g1.json"
+    },
+    {
+      "shard_id": "v10_2b_d120_b0_g2",
+      "task_id": "t44605",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d120_b0_g2.json"
+    },
+    {
+      "shard_id": "v10_2b_d120_b0_g3",
+      "task_id": "t44606",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d120_b0_g3.json"
+    },
+    {
+      "shard_id": "v10_2b_d120_b1_g1",
+      "task_id": "t44607",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d120_b1_g1.json"
+    },
+    {
+      "shard_id": "v10_2b_d120_b1_g2",
+      "task_id": "t44608",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d120_b1_g2.json"
+    },
+    {
+      "shard_id": "v10_2b_d120_b1_g3",
+      "task_id": "t44609",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d120_b1_g3.json"
+    },
+    {
+      "shard_id": "v10_2b_d180_b0_g1",
+      "task_id": "t44610",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d180_b0_g1.json"
+    },
+    {
+      "shard_id": "v10_2b_d180_b0_g2",
+      "task_id": "t44611",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d180_b0_g2.json"
+    },
+    {
+      "shard_id": "v10_2b_d180_b0_g3",
+      "task_id": "t44612",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d180_b0_g3.json"
+    },
+    {
+      "shard_id": "v10_2b_d180_b1_g1",
+      "task_id": "t44613",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d180_b1_g1.json"
+    },
+    {
+      "shard_id": "v10_2b_d180_b1_g2",
+      "task_id": "t44614",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d180_b1_g2.json"
+    },
+    {
+      "shard_id": "v10_2b_d180_b1_g3",
+      "task_id": "t44615",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d180_b1_g3.json"
+    },
+    {
+      "shard_id": "v10_2b_d360_b0_g1",
+      "task_id": "t44616",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d360_b0_g1.json"
+    },
+    {
+      "shard_id": "v10_2b_d360_b0_g2",
+      "task_id": "t44617",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d360_b0_g2.json"
+    },
+    {
+      "shard_id": "v10_2b_d360_b0_g3",
+      "task_id": "t44618",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d360_b0_g3.json"
+    },
+    {
+      "shard_id": "v10_2b_d360_b1_g1",
+      "task_id": "t44619",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d360_b1_g1.json"
+    },
+    {
+      "shard_id": "v10_2b_d360_b1_g2",
+      "task_id": "t44620",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d360_b1_g2.json"
+    },
+    {
+      "shard_id": "v10_2b_d360_b1_g3",
+      "task_id": "t44621",
+      "n_runs": 40,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_r2/v10_2b_d360_b1_g3.json"
+    }
+  ]
+}

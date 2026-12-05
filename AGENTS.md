@@ -1,6 +1,24 @@
 # Project working instructions
 
-## 首篇论文 v9.0 全球 40 城真实 OSM 形态学图谱、1,000 次动态多事件闭环 SUMO 验证与 *Nature Cities* 终稿跃迁定稿（2026-12-05当前）
+## 首篇论文 v10.0 同目标同钟在线闭环、精确转向级压力基准、Boeing 2025 全球 40 城投影与 *Nature Cities* 终稿定稿（2026-12-05当前）
+
+针对 GPT-6 Astra 对 v9.0（提交 `ee28e29 / 40b2cf1 / 3c0960c`）的 34 页独立审稿报告（`docs/audits/paper1_v9_independent_review_and_revision_plan_20261205.md`），按预注册方案 `docs/first_paper_v10_same_clock_scientific_closure_plan_2026-12-05.md` 完整执行 **V10-0 至 V10-7**，逐项关闭全部 **`I9-01..I9-10` 与 `C01..C09`** 及附录 A–E 问题，全部产物经有界完整性门禁 `scripts/paper_v10/verify_v10_scientific_integrity.py`（`TOTAL_ERRORS=0`）一次性通过：
+
+- **V10-0 — Lean 4 (`19` 条定理) 与 `10/10` 生产反例单测**：`formal_proofs/CascadeWaveTheorems.lean` 增至 **19 条无 `sorry`/自定义公理定理**（修正 `theorem_5a` 删除 `"uniquely"` 并严格限定 `5a/5b/5c` 范围，新增 `theorem_5d_matched_policy_breakeven_ppv`；精确两波公式 $x^* = w(x_0+s\Delta)/(w-s)$ 逐符号对齐 `theorem_1d`）；`tests/test_v10_scientific_contracts.py` **`10/10`** 通过。
+- **V10-1 — 三项实证与全球拓扑重建（`gpu2` → `artifacts/remote_evidence/v10_closure_20261205/`）**：
+  - **NGSIM (`v10_r1_ngsim_ambiguity_summary.json`)**：Peachtree `542` 车长重叠实体包络（`>=5m: [26,27]`, `>=10m: [16,18]`, max `+44.7 m`）；`Int5 NB` `100` 红灯帧 = **`25` 辆独立车**；Lankershim 三端点分离（**`20/246` 红灯前已跨、`16/246` 复通后仍跨、`0/246` 严格首次跨**）；6-m 线圈严格 `NA`（Peachtree `300s = NA (0/0)`，Lankershim `10s = 0.36% (1/274)`、`30s = 0.89% (1/112)`）。
+  - **UDOT Signal 7181 (`v10_r1_udot_matched_boundary_summary.json`)**：5 模型共享同一 CTM 准入入流（`3.864%` 共享上限、**`0.0 veh` 额外差异**，$\Delta x_{\mathrm{eff}}=28.96/29.72\text{ m}$）：`0.6573 → 0.6541 (-0.50%) → 0.5000 (-23.93%) → 0.4590 (-30.18%) → 0.4484 (-31.78%, r=0.634)`。
+  - **Boeing (2025) 全球 40 城 OSM 三尺度几何投影 (`v10_r1_40city_boeing_morphology.json`)**：连通分量 25-m 合并（拆分 **`911`** 座高架）+ Liang–Barsky `4×4 km` 严格裁剪（**`2,398`** 条边），**`40/40` 城完整**；`L_all` (`12,826` 块) / `L_sig` (`8,613` 块, `39/40` 城, Nairobi 信号不足) / `L_major` (`5,856` 块) 呈 **5 倍 Band III 跃迁（`10.0% → 50.0%`）**；精准命名 `Africa (n=3)` 并披露 Johannesburg `1,022.2 m` 离群。
+- **V10-2 — `1,600` 次精确转向级压力基准与严格同策略 $\mathrm{PPV}^*$（`v10_master_statistics.json`）**：
+  - **真转向级有符号 Varaiya (2013 Eq. 21) & Grégoire (2015 Alg. 1)（`640` 次）**：Paris 仍净害（`+4.48%..+19.11%`）；Barcelona（合成高峰 `1,350 veh/h`，**预注册 wave-hold 未获证实**，post-hoc `NoHold -0.73%`）Grégoire 净害（`+9.59%..+10.21%`, `0%` 胜率）而有符号 Varaiya 接近持平（`-0.12%..+3.22%`）；**SLC 重大诚实修正**：未告知精确 Varaiya（`-8.78%`）与 Grégoire（`-8.84%`, `70%` 胜率）远优于旧截断版（`+46.1%..+55.4%`）及局部关停 `IncAware`（`+36.81%/+35.83%`）。
+  - **严格同策略 $\mathrm{PPV}^*$（`960` 次）**：`dur=0` 误报下 `FixedHold@20%` **`8.95%`**（`[4.91, 26.87]`，无改道 `13.05%`）、`FixedHold@0%` **`15.70%`**、`SA_WH_Dir@0%` 校准 **`13.06%`** / 冻结 **`24.13%`**、对称冻结 `SA_WH@0%` 永不盈亏平衡；真实短事故 `120/180 s` 下降至 **`0.0%–6.7%`**。
+- **V10-3 — `3,820` 次同目标同钟在线闭环（`100%` 真实物理封堵，`CausalClearanceDetector` `200/200` 恢复退出）**：
+  - $t_0+60\text{ s}$ 因果 L2 逻辑回归 **AUROC `0.9057`**（激增 `0.9181`）；参考反馈延迟 Mondrian ACI ($\gamma=0.02$) 维持 **`90.5%` 边际 / `86.7%` 阳性 / `92.1%` 阴性（`0.0%` 空集，`PPV 74.4%`）**并在 `+15%` 需求激增下**恢复 `90.0%` 阳性覆盖**（静态 `83.3%`）；**动作删失 ACI** 暴露选择性漂移（阴性覆盖 **`92.1% → 81.4%`**）。
+  - **纯 $2\times 2$ 单事故（`N=200`, `2,600` 次）**：`0%` 旁路 `SA_WH_Dir` (`PPV*=13.5%`) 下延迟 ACI `{1}` 削减 `98.6%` 非传播伤害并得严格负 CI **`-12.38 [-23.76, -2.75]` veh-h (`-7.82%`)**；`20%` 旁路 `SA_WH_Dir` (`PPV*=0.0% << p0=30%`) 下 `Always_Meter` **`-39.14 [-60.12, -18.83]` (`-22.63%`, 持平 Oracle `-38.97`)** 优于保守 `{1}` (`-14.42`)；`EqualRate_Prob_MatchedTest` 均值仅差 **`-0.26..-0.30 veh-h`**。
+  - **连续 90-min 在线实时预测班次（`40` 班次 = `720` 次，`0` 碰撞）**：`b0_SA_WH_Dir` `Live_Conformal_1` **`-164.54 [-334.60, -30.52]` veh-h/班次 (`-18.4%`)**（稳健跨正常 `-161.3` 与激增 `-167.8`）；`b20_SA_WH_Dir` `Live_Conformal_1` **`-134.67 [-309.29, -6.99]`**（`Always_Meter -236.94`, `>500` 班次 `18→14`）。旧 v9 `1,000` 次降级为 SI Note 7 辅助外生警报压力测试并修正单位（`-11.38 [-67.62, +43.51]` veh-h/班次）。
+- **终稿、6 幅主图与完整可追溯产物**：`paper/manuscript_v10_nature_cities.{md,tex,pdf}`（13 页，`0` 右溢，零标点 Title `74` 字符、Abstract `143` 词、MainText `3,246` 词、Methods `1,395` 词、`54/54` 严格顺排文献、零内部黑话，完整披露 Paris 窄阴影反转 `-8.72 pp, P=0.0192` 与具体数据集 ID）、`paper/supplementary_information_v10.{md,tex,pdf}`（9 页，`0` 右溢，Notes 1–7，阅读层级表移出至 `docs/audits/v10_bibliography_verification_archive.md`）、`paper/figures_v10/Fig1..6.{png,pdf}`、`paper/source_data_v10/Source_Data_Fig1..6.csv` + `Source_Data_Dictionary.csv`、台账 `v10.0.0` 及溯源报告 `docs/audits/paper1_3c0960c_to_v10_comprehensive_traceability_report_20261205.md`。下节保留 v9.0 历史记录。
+
+## 首篇论文 v9.0 全球 40 城真实 OSM 形态学图谱、1,000 次动态多事件闭环 SUMO 验证与 *Nature Cities* 终稿跃迁定稿（2026-12-05历史）
 
 在 v8.0（提交 `ee28e29`）基础上，完成全部三项 *Nature Cities* 高杠杆升级（**支柱 1 文献体例精修 + 支柱 2 全球六大洲 40 城真实 OSM 形态学图谱 + 支柱 3 1,000 次连续 `5,400 s` 动态多事件闭环 SUMO 验证**），全部产物一次性通过有界门禁 `scripts/paper_v9/verify_v9_scientific_integrity.py`（`TOTAL_ERRORS=0`）与 `10/10` 项契约单测：
 

@@ -1,0 +1,10 @@
+{
+  "reviewed_head": "3c0960c",
+  "command": "python tmp/v9_control_artificial_fixture.py",
+  "exit_code": 0,
+  "new_traffic_solves": 0,
+  "max_green_regression": {"actual": 86, "g_max": 86, "monitor_violations": 0},
+  "positive_part_changes_argmax": {"signed_main": -10.0, "clipped_main": 20.0, "cross": 5, "signed_selected": "CROSS_G", "clipped_selected": "MAIN_G"},
+  "gregoire_full_capacity": 1.0,
+  "common_od_positive_part": {"occupancy": 10.0, "reference": 20.0, "output": 0.0, "linear_difference": -10.0}
+}

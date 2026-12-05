@@ -1,0 +1,644 @@
+{
+  "stage": "V10_1B_udot_signal7181_matched_boundary_5model_audit",
+  "window_local": "15:00-19:00 (14,400 s per approach-day)",
+  "method_note": "Exact May 2018 BIFF8 relational join (VersionID=1923) for UDOT Signal 7181 (US-89 / 700 East corridor). Matches exact 29-m CTM discretization (4 cells: dx_eff = 28.955 m NB, 29.7175 m SB; vf = 17.88 m/s, w = 4.5 m/s, k_jam = 1/7.0 veh/m/lane; CFL = 0.6175 / 0.6017 \u2014 identical to v8). Under `models_matched_ctm_inflow`, ALL five models receive the identical CTM-admitted boundary stream f_in_ctm(t) to isolate internal dynamics from boundary-admission differences. State-to-occupancy mappings remain structurally family-specific and are explicitly reported for both terminal-cell scaling and whole-link density.",
+  "strict_through_2L_NB_3L_SB": {
+    "DEV_May01_18": {
+      "n_approach_days": 28,
+      "geometry": {
+        "NB_Ph2_Strict2L": {
+          "L_m": 115.82,
+          "n_lanes": 2,
+          "stop_channels": [
+            "19",
+            "20"
+          ],
+          "n_cells": 4,
+          "dx_eff_m": 28.955,
+          "cap_cell_veh": 8.2729,
+          "cap_link_veh": 33.0914,
+          "tau_ff_s": 6,
+          "tau_bw_s": 26,
+          "cfl": 0.6175
+        },
+        "SB_Ph6_Strict3L": {
+          "L_m": 118.87,
+          "n_lanes": 3,
+          "stop_channels": [
+            "32",
+            "33",
+            "34"
+          ],
+          "n_cells": 4,
+          "dx_eff_m": 29.7175,
+          "cap_cell_veh": 12.7361,
+          "cap_link_veh": 50.9443,
+          "tau_ff_s": 7,
+          "tau_bw_s": 26,
+          "cfl": 0.6017
+        }
+      },
+      "total_raw_advance_arrivals_veh": 116416.0,
+      "shared_ctm_admitted_inflow_veh": 111815.7,
+      "shared_unadmitted_pct_of_raw": 3.9516,
+      "models_matched_ctm_inflow": {
+        "CycleAvg_4h_Const": {
+          "state_definition": "whole-link inventory (4-h constant green fraction); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.6776,
+          "rmse_10s_pooled_stopzone": 0.682,
+          "vs_4h_const_daymean_stopzone_pct": 0.0,
+          "vs_108s_rolling_daymean_stopzone_pct": 0.49,
+          "pearson_r_stopzone": -0.0772,
+          "rmse_10s_daymean_link_avg": 0.6813,
+          "rmse_10s_pooled_link_avg": 0.6855,
+          "vs_4h_const_daymean_link_avg_pct": 0.0,
+          "pearson_r_link_avg": -0.0772,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 2.86e-10
+        },
+        "CycleAvg_108s_Rolling": {
+          "state_definition": "whole-link inventory (causal 108-s trailing green fraction); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.6743,
+          "rmse_10s_pooled_stopzone": 0.6786,
+          "vs_4h_const_daymean_stopzone_pct": -0.48,
+          "vs_108s_rolling_daymean_stopzone_pct": 0.0,
+          "pearson_r_stopzone": 0.0187,
+          "rmse_10s_daymean_link_avg": 0.6804,
+          "rmse_10s_pooled_link_avg": 0.6845,
+          "vs_4h_const_daymean_link_avg_pct": -0.14,
+          "pearson_r_link_avg": 0.0093,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 6.015e-11
+        },
+        "PointQueue": {
+          "state_definition": "whole-link inventory (1-s signal gating, zero transit delay); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.5084,
+          "rmse_10s_pooled_stopzone": 0.5095,
+          "vs_4h_const_daymean_stopzone_pct": -24.97,
+          "vs_108s_rolling_daymean_stopzone_pct": -24.6,
+          "pearson_r_stopzone": 0.5751,
+          "rmse_10s_daymean_link_avg": 0.625,
+          "rmse_10s_pooled_link_avg": 0.6278,
+          "vs_4h_const_daymean_link_avg_pct": -8.27,
+          "pearson_r_link_avg": 0.5557,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 5.684e-11
+        },
+        "Newell_LTM": {
+          "state_definition": "delayed-exit stopped count N_up(t-tau_ff)-N_dn(t) scaled by cap_cell [zone] / total inventory N_up-N_dn by cap_link [link]",
+          "rmse_10s_daymean_stopzone": 0.469,
+          "rmse_10s_pooled_stopzone": 0.4701,
+          "vs_4h_const_daymean_stopzone_pct": -30.77,
+          "vs_108s_rolling_daymean_stopzone_pct": -30.44,
+          "pearson_r_stopzone": 0.6242,
+          "rmse_10s_daymean_link_avg": 0.5739,
+          "rmse_10s_pooled_link_avg": 0.5762,
+          "vs_4h_const_daymean_link_avg_pct": -15.77,
+          "pearson_r_link_avg": 0.6254,
+          "extra_unadmitted_vs_ctm_stream_veh": 1.3417,
+          "extra_unadmitted_pct": 0.0012,
+          "max_stepwise_mass_error_veh": 7.564e-11
+        },
+        "Godunov_CTM": {
+          "state_definition": "physical terminal ~29-m cell vehicle count (incl. moving vehicles) / cap_cell [zone] / sum of 4 cells / cap_link [link]",
+          "rmse_10s_daymean_stopzone": 0.4584,
+          "rmse_10s_pooled_stopzone": 0.4596,
+          "vs_4h_const_daymean_stopzone_pct": -32.34,
+          "vs_108s_rolling_daymean_stopzone_pct": -32.01,
+          "pearson_r_stopzone": 0.6312,
+          "rmse_10s_daymean_link_avg": 0.5804,
+          "rmse_10s_pooled_link_avg": 0.583,
+          "vs_4h_const_daymean_link_avg_pct": -14.82,
+          "pearson_r_link_avg": 0.6197,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 7.232e-11
+        }
+      },
+      "models_raw_inflow_v8_reference": {
+        "CycleAvg_4h_Const": {
+          "rmse_10s_daymean_stopzone": 0.675,
+          "vs_4h_const_daymean_stopzone_pct": 0.0,
+          "rmse_10s_daymean_link_avg": 0.6807,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 3.669e-10
+        },
+        "CycleAvg_108s_Rolling": {
+          "rmse_10s_daymean_stopzone": 0.6707,
+          "vs_4h_const_daymean_stopzone_pct": -0.64,
+          "rmse_10s_daymean_link_avg": 0.6794,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 9.562e-11
+        },
+        "PointQueue": {
+          "rmse_10s_daymean_stopzone": 0.5035,
+          "vs_4h_const_daymean_stopzone_pct": -25.41,
+          "rmse_10s_daymean_link_avg": 0.6226,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 7.185e-11
+        },
+        "Newell_LTM": {
+          "rmse_10s_daymean_stopzone": 0.469,
+          "vs_4h_const_daymean_stopzone_pct": -30.52,
+          "rmse_10s_daymean_link_avg": 0.5739,
+          "total_unadmitted_veh": 4601.64,
+          "unadmitted_pct_of_raw": 3.9528,
+          "max_stepwise_mass_error_veh": 7.564e-11
+        },
+        "Godunov_CTM": {
+          "rmse_10s_daymean_stopzone": 0.4584,
+          "vs_4h_const_daymean_stopzone_pct": -32.08,
+          "rmse_10s_daymean_link_avg": 0.4584,
+          "total_unadmitted_veh": 4600.3,
+          "unadmitted_pct_of_raw": 3.9516,
+          "max_stepwise_mass_error_veh": 7.232e-11
+        }
+      }
+    },
+    "CONF_May21_31": {
+      "n_approach_days": 18,
+      "geometry": {
+        "NB_Ph2_Strict2L": {
+          "L_m": 115.82,
+          "n_lanes": 2,
+          "stop_channels": [
+            "19",
+            "20"
+          ],
+          "n_cells": 4,
+          "dx_eff_m": 28.955,
+          "cap_cell_veh": 8.2729,
+          "cap_link_veh": 33.0914,
+          "tau_ff_s": 6,
+          "tau_bw_s": 26,
+          "cfl": 0.6175
+        },
+        "SB_Ph6_Strict3L": {
+          "L_m": 118.87,
+          "n_lanes": 3,
+          "stop_channels": [
+            "32",
+            "33",
+            "34"
+          ],
+          "n_cells": 4,
+          "dx_eff_m": 29.7175,
+          "cap_cell_veh": 12.7361,
+          "cap_link_veh": 50.9443,
+          "tau_ff_s": 7,
+          "tau_bw_s": 26,
+          "cfl": 0.6017
+        }
+      },
+      "total_raw_advance_arrivals_veh": 71883.0,
+      "shared_ctm_admitted_inflow_veh": 69105.47,
+      "shared_unadmitted_pct_of_raw": 3.864,
+      "models_matched_ctm_inflow": {
+        "CycleAvg_4h_Const": {
+          "state_definition": "whole-link inventory (4-h constant green fraction); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.6573,
+          "rmse_10s_pooled_stopzone": 0.6639,
+          "vs_4h_const_daymean_stopzone_pct": 0.0,
+          "vs_108s_rolling_daymean_stopzone_pct": 0.5,
+          "pearson_r_stopzone": -0.0495,
+          "rmse_10s_daymean_link_avg": 0.661,
+          "rmse_10s_pooled_link_avg": 0.6673,
+          "vs_4h_const_daymean_link_avg_pct": 0.0,
+          "pearson_r_link_avg": -0.0495,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 3.041e-10
+        },
+        "CycleAvg_108s_Rolling": {
+          "state_definition": "whole-link inventory (causal 108-s trailing green fraction); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.6541,
+          "rmse_10s_pooled_stopzone": 0.6605,
+          "vs_4h_const_daymean_stopzone_pct": -0.5,
+          "vs_108s_rolling_daymean_stopzone_pct": 0.0,
+          "pearson_r_stopzone": 0.0274,
+          "rmse_10s_daymean_link_avg": 0.66,
+          "rmse_10s_pooled_link_avg": 0.6663,
+          "vs_4h_const_daymean_link_avg_pct": -0.15,
+          "pearson_r_link_avg": 0.024,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 4.674e-11
+        },
+        "PointQueue": {
+          "state_definition": "whole-link inventory (1-s signal gating, zero transit delay); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.5,
+          "rmse_10s_pooled_stopzone": 0.5024,
+          "vs_4h_const_daymean_stopzone_pct": -23.93,
+          "vs_108s_rolling_daymean_stopzone_pct": -23.55,
+          "pearson_r_stopzone": 0.572,
+          "rmse_10s_daymean_link_avg": 0.6097,
+          "rmse_10s_pooled_link_avg": 0.6142,
+          "vs_4h_const_daymean_link_avg_pct": -7.76,
+          "pearson_r_link_avg": 0.5516,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 6.92e-11
+        },
+        "Newell_LTM": {
+          "state_definition": "delayed-exit stopped count N_up(t-tau_ff)-N_dn(t) scaled by cap_cell [zone] / total inventory N_up-N_dn by cap_link [link]",
+          "rmse_10s_daymean_stopzone": 0.459,
+          "rmse_10s_pooled_stopzone": 0.4613,
+          "vs_4h_const_daymean_stopzone_pct": -30.18,
+          "vs_108s_rolling_daymean_stopzone_pct": -29.83,
+          "pearson_r_stopzone": 0.6249,
+          "rmse_10s_daymean_link_avg": 0.5598,
+          "rmse_10s_pooled_link_avg": 0.5638,
+          "vs_4h_const_daymean_link_avg_pct": -15.31,
+          "pearson_r_link_avg": 0.6345,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 8.11e-11
+        },
+        "Godunov_CTM": {
+          "state_definition": "physical terminal ~29-m cell vehicle count (incl. moving vehicles) / cap_cell [zone] / sum of 4 cells / cap_link [link]",
+          "rmse_10s_daymean_stopzone": 0.4484,
+          "rmse_10s_pooled_stopzone": 0.4508,
+          "vs_4h_const_daymean_stopzone_pct": -31.78,
+          "vs_108s_rolling_daymean_stopzone_pct": -31.44,
+          "pearson_r_stopzone": 0.6341,
+          "rmse_10s_daymean_link_avg": 0.5662,
+          "rmse_10s_pooled_link_avg": 0.5704,
+          "vs_4h_const_daymean_link_avg_pct": -14.34,
+          "pearson_r_link_avg": 0.6275,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 7.479e-11
+        }
+      },
+      "models_raw_inflow_v8_reference": {
+        "CycleAvg_4h_Const": {
+          "rmse_10s_daymean_stopzone": 0.655,
+          "vs_4h_const_daymean_stopzone_pct": 0.0,
+          "rmse_10s_daymean_link_avg": 0.6603,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 3.259e-10
+        },
+        "CycleAvg_108s_Rolling": {
+          "rmse_10s_daymean_stopzone": 0.6507,
+          "vs_4h_const_daymean_stopzone_pct": -0.65,
+          "rmse_10s_daymean_link_avg": 0.659,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 5.943e-11
+        },
+        "PointQueue": {
+          "rmse_10s_daymean_stopzone": 0.4954,
+          "vs_4h_const_daymean_stopzone_pct": -24.36,
+          "rmse_10s_daymean_link_avg": 0.6076,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 9.012e-11
+        },
+        "Newell_LTM": {
+          "rmse_10s_daymean_stopzone": 0.459,
+          "vs_4h_const_daymean_stopzone_pct": -29.93,
+          "rmse_10s_daymean_link_avg": 0.5598,
+          "total_unadmitted_veh": 2777.53,
+          "unadmitted_pct_of_raw": 3.864,
+          "max_stepwise_mass_error_veh": 8.112e-11
+        },
+        "Godunov_CTM": {
+          "rmse_10s_daymean_stopzone": 0.4484,
+          "vs_4h_const_daymean_stopzone_pct": -31.54,
+          "rmse_10s_daymean_link_avg": 0.4484,
+          "total_unadmitted_veh": 2777.53,
+          "unadmitted_pct_of_raw": 3.864,
+          "max_stepwise_mass_error_veh": 7.479e-11
+        }
+      }
+    }
+  },
+  "incl_shared_right_3L_NB_3L_SB_sensitivity": {
+    "DEV_May01_18": {
+      "n_approach_days": 28,
+      "geometry": {
+        "NB_Ph2_InclShared3L": {
+          "L_m": 115.82,
+          "n_lanes": 3,
+          "stop_channels": [
+            "19",
+            "20",
+            "21"
+          ],
+          "n_cells": 4,
+          "dx_eff_m": 28.955,
+          "cap_cell_veh": 12.4093,
+          "cap_link_veh": 49.6371,
+          "tau_ff_s": 6,
+          "tau_bw_s": 26,
+          "cfl": 0.6175
+        },
+        "SB_Ph6_Strict3L": {
+          "L_m": 118.87,
+          "n_lanes": 3,
+          "stop_channels": [
+            "32",
+            "33",
+            "34"
+          ],
+          "n_cells": 4,
+          "dx_eff_m": 29.7175,
+          "cap_cell_veh": 12.7361,
+          "cap_link_veh": 50.9443,
+          "tau_ff_s": 7,
+          "tau_bw_s": 26,
+          "cfl": 0.6017
+        }
+      },
+      "total_raw_advance_arrivals_veh": 116416.0,
+      "shared_ctm_admitted_inflow_veh": 112868.57,
+      "shared_unadmitted_pct_of_raw": 3.0472,
+      "models_matched_ctm_inflow": {
+        "CycleAvg_4h_Const": {
+          "state_definition": "whole-link inventory (4-h constant green fraction); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.6667,
+          "rmse_10s_pooled_stopzone": 0.6725,
+          "vs_4h_const_daymean_stopzone_pct": 0.0,
+          "vs_108s_rolling_daymean_stopzone_pct": 0.4,
+          "pearson_r_stopzone": 0.041,
+          "rmse_10s_daymean_link_avg": 0.6677,
+          "rmse_10s_pooled_link_avg": 0.6735,
+          "vs_4h_const_daymean_link_avg_pct": 0.0,
+          "pearson_r_link_avg": 0.041,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 2.86e-10
+        },
+        "CycleAvg_108s_Rolling": {
+          "state_definition": "whole-link inventory (causal 108-s trailing green fraction); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.6641,
+          "rmse_10s_pooled_stopzone": 0.6697,
+          "vs_4h_const_daymean_stopzone_pct": -0.39,
+          "vs_108s_rolling_daymean_stopzone_pct": 0.0,
+          "pearson_r_stopzone": 0.0477,
+          "rmse_10s_daymean_link_avg": 0.6669,
+          "rmse_10s_pooled_link_avg": 0.6727,
+          "vs_4h_const_daymean_link_avg_pct": -0.11,
+          "pearson_r_link_avg": 0.0272,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 6.015e-11
+        },
+        "PointQueue": {
+          "state_definition": "whole-link inventory (1-s signal gating, zero transit delay); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.511,
+          "rmse_10s_pooled_stopzone": 0.5118,
+          "vs_4h_const_daymean_stopzone_pct": -23.36,
+          "vs_108s_rolling_daymean_stopzone_pct": -23.06,
+          "pearson_r_stopzone": 0.5811,
+          "rmse_10s_daymean_link_avg": 0.6175,
+          "rmse_10s_pooled_link_avg": 0.621,
+          "vs_4h_const_daymean_link_avg_pct": -7.52,
+          "pearson_r_link_avg": 0.5599,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 5.684e-11
+        },
+        "Newell_LTM": {
+          "state_definition": "delayed-exit stopped count N_up(t-tau_ff)-N_dn(t) scaled by cap_cell [zone] / total inventory N_up-N_dn by cap_link [link]",
+          "rmse_10s_daymean_stopzone": 0.477,
+          "rmse_10s_pooled_stopzone": 0.4776,
+          "vs_4h_const_daymean_stopzone_pct": -28.46,
+          "vs_108s_rolling_daymean_stopzone_pct": -28.17,
+          "pearson_r_stopzone": 0.6245,
+          "rmse_10s_daymean_link_avg": 0.5731,
+          "rmse_10s_pooled_link_avg": 0.5755,
+          "vs_4h_const_daymean_link_avg_pct": -14.16,
+          "pearson_r_link_avg": 0.626,
+          "extra_unadmitted_vs_ctm_stream_veh": 1.3417,
+          "extra_unadmitted_pct": 0.00119,
+          "max_stepwise_mass_error_veh": 7.564e-11
+        },
+        "Godunov_CTM": {
+          "state_definition": "physical terminal ~29-m cell vehicle count (incl. moving vehicles) / cap_cell [zone] / sum of 4 cells / cap_link [link]",
+          "rmse_10s_daymean_stopzone": 0.4675,
+          "rmse_10s_pooled_stopzone": 0.4681,
+          "vs_4h_const_daymean_stopzone_pct": -29.88,
+          "vs_108s_rolling_daymean_stopzone_pct": -29.61,
+          "pearson_r_stopzone": 0.6332,
+          "rmse_10s_daymean_link_avg": 0.5791,
+          "rmse_10s_pooled_link_avg": 0.5818,
+          "vs_4h_const_daymean_link_avg_pct": -13.27,
+          "pearson_r_link_avg": 0.6224,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 7.232e-11
+        }
+      },
+      "models_raw_inflow_v8_reference": {
+        "CycleAvg_4h_Const": {
+          "rmse_10s_daymean_stopzone": 0.6657,
+          "vs_4h_const_daymean_stopzone_pct": 0.0,
+          "rmse_10s_daymean_link_avg": 0.6674,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 3.669e-10
+        },
+        "CycleAvg_108s_Rolling": {
+          "rmse_10s_daymean_stopzone": 0.6623,
+          "vs_4h_const_daymean_stopzone_pct": -0.5,
+          "rmse_10s_daymean_link_avg": 0.6664,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 9.562e-11
+        },
+        "PointQueue": {
+          "rmse_10s_daymean_stopzone": 0.5077,
+          "vs_4h_const_daymean_stopzone_pct": -23.73,
+          "rmse_10s_daymean_link_avg": 0.6159,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 7.185e-11
+        },
+        "Newell_LTM": {
+          "rmse_10s_daymean_stopzone": 0.477,
+          "vs_4h_const_daymean_stopzone_pct": -28.34,
+          "rmse_10s_daymean_link_avg": 0.5731,
+          "total_unadmitted_veh": 3548.77,
+          "unadmitted_pct_of_raw": 3.0484,
+          "max_stepwise_mass_error_veh": 7.564e-11
+        },
+        "Godunov_CTM": {
+          "rmse_10s_daymean_stopzone": 0.4675,
+          "vs_4h_const_daymean_stopzone_pct": -29.77,
+          "rmse_10s_daymean_link_avg": 0.4675,
+          "total_unadmitted_veh": 3547.43,
+          "unadmitted_pct_of_raw": 3.0472,
+          "max_stepwise_mass_error_veh": 7.232e-11
+        }
+      }
+    },
+    "CONF_May21_31": {
+      "n_approach_days": 18,
+      "geometry": {
+        "NB_Ph2_InclShared3L": {
+          "L_m": 115.82,
+          "n_lanes": 3,
+          "stop_channels": [
+            "19",
+            "20",
+            "21"
+          ],
+          "n_cells": 4,
+          "dx_eff_m": 28.955,
+          "cap_cell_veh": 12.4093,
+          "cap_link_veh": 49.6371,
+          "tau_ff_s": 6,
+          "tau_bw_s": 26,
+          "cfl": 0.6175
+        },
+        "SB_Ph6_Strict3L": {
+          "L_m": 118.87,
+          "n_lanes": 3,
+          "stop_channels": [
+            "32",
+            "33",
+            "34"
+          ],
+          "n_cells": 4,
+          "dx_eff_m": 29.7175,
+          "cap_cell_veh": 12.7361,
+          "cap_link_veh": 50.9443,
+          "tau_ff_s": 7,
+          "tau_bw_s": 26,
+          "cfl": 0.6017
+        }
+      },
+      "total_raw_advance_arrivals_veh": 71883.0,
+      "shared_ctm_admitted_inflow_veh": 69721.28,
+      "shared_unadmitted_pct_of_raw": 3.0073,
+      "models_matched_ctm_inflow": {
+        "CycleAvg_4h_Const": {
+          "state_definition": "whole-link inventory (4-h constant green fraction); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.6427,
+          "rmse_10s_pooled_stopzone": 0.6505,
+          "vs_4h_const_daymean_stopzone_pct": 0.0,
+          "vs_108s_rolling_daymean_stopzone_pct": 0.46,
+          "pearson_r_stopzone": 0.0572,
+          "rmse_10s_daymean_link_avg": 0.6435,
+          "rmse_10s_pooled_link_avg": 0.6514,
+          "vs_4h_const_daymean_link_avg_pct": 0.0,
+          "pearson_r_link_avg": 0.0572,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 3.041e-10
+        },
+        "CycleAvg_108s_Rolling": {
+          "state_definition": "whole-link inventory (causal 108-s trailing green fraction); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.6397,
+          "rmse_10s_pooled_stopzone": 0.6473,
+          "vs_4h_const_daymean_stopzone_pct": -0.46,
+          "vs_108s_rolling_daymean_stopzone_pct": 0.0,
+          "pearson_r_stopzone": 0.0703,
+          "rmse_10s_daymean_link_avg": 0.6427,
+          "rmse_10s_pooled_link_avg": 0.6506,
+          "vs_4h_const_daymean_link_avg_pct": -0.13,
+          "pearson_r_link_avg": 0.0703,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 4.674e-11
+        },
+        "PointQueue": {
+          "state_definition": "whole-link inventory (1-s signal gating, zero transit delay); terminal-zone metric scales total Q / cap_cell",
+          "rmse_10s_daymean_stopzone": 0.4975,
+          "rmse_10s_pooled_stopzone": 0.4998,
+          "vs_4h_const_daymean_stopzone_pct": -22.59,
+          "vs_108s_rolling_daymean_stopzone_pct": -22.23,
+          "pearson_r_stopzone": 0.5784,
+          "rmse_10s_daymean_link_avg": 0.5974,
+          "rmse_10s_pooled_link_avg": 0.6028,
+          "vs_4h_const_daymean_link_avg_pct": -7.17,
+          "pearson_r_link_avg": 0.5599,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 6.92e-11
+        },
+        "Newell_LTM": {
+          "state_definition": "delayed-exit stopped count N_up(t-tau_ff)-N_dn(t) scaled by cap_cell [zone] / total inventory N_up-N_dn by cap_link [link]",
+          "rmse_10s_daymean_stopzone": 0.4619,
+          "rmse_10s_pooled_stopzone": 0.4641,
+          "vs_4h_const_daymean_stopzone_pct": -28.12,
+          "vs_108s_rolling_daymean_stopzone_pct": -27.79,
+          "pearson_r_stopzone": 0.6261,
+          "rmse_10s_daymean_link_avg": 0.5541,
+          "rmse_10s_pooled_link_avg": 0.5582,
+          "vs_4h_const_daymean_link_avg_pct": -13.9,
+          "pearson_r_link_avg": 0.6378,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 8.11e-11
+        },
+        "Godunov_CTM": {
+          "state_definition": "physical terminal ~29-m cell vehicle count (incl. moving vehicles) / cap_cell [zone] / sum of 4 cells / cap_link [link]",
+          "rmse_10s_daymean_stopzone": 0.4526,
+          "rmse_10s_pooled_stopzone": 0.4547,
+          "vs_4h_const_daymean_stopzone_pct": -29.57,
+          "vs_108s_rolling_daymean_stopzone_pct": -29.24,
+          "pearson_r_stopzone": 0.6364,
+          "rmse_10s_daymean_link_avg": 0.56,
+          "rmse_10s_pooled_link_avg": 0.5645,
+          "vs_4h_const_daymean_link_avg_pct": -12.98,
+          "pearson_r_link_avg": 0.6331,
+          "extra_unadmitted_vs_ctm_stream_veh": 0.0,
+          "extra_unadmitted_pct": 0.0,
+          "max_stepwise_mass_error_veh": 7.479e-11
+        }
+      },
+      "models_raw_inflow_v8_reference": {
+        "CycleAvg_4h_Const": {
+          "rmse_10s_daymean_stopzone": 0.6417,
+          "vs_4h_const_daymean_stopzone_pct": 0.0,
+          "rmse_10s_daymean_link_avg": 0.6433,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 3.259e-10
+        },
+        "CycleAvg_108s_Rolling": {
+          "rmse_10s_daymean_stopzone": 0.638,
+          "vs_4h_const_daymean_stopzone_pct": -0.57,
+          "rmse_10s_daymean_link_avg": 0.6422,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 5.943e-11
+        },
+        "PointQueue": {
+          "rmse_10s_daymean_stopzone": 0.4943,
+          "vs_4h_const_daymean_stopzone_pct": -22.96,
+          "rmse_10s_daymean_link_avg": 0.5959,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_raw": 0.0,
+          "max_stepwise_mass_error_veh": 9.012e-11
+        },
+        "Newell_LTM": {
+          "rmse_10s_daymean_stopzone": 0.4619,
+          "vs_4h_const_daymean_stopzone_pct": -28.01,
+          "rmse_10s_daymean_link_avg": 0.5541,
+          "total_unadmitted_veh": 2161.72,
+          "unadmitted_pct_of_raw": 3.0073,
+          "max_stepwise_mass_error_veh": 8.112e-11
+        },
+        "Godunov_CTM": {
+          "rmse_10s_daymean_stopzone": 0.4526,
+          "vs_4h_const_daymean_stopzone_pct": -29.46,
+          "rmse_10s_daymean_link_avg": 0.4526,
+          "total_unadmitted_veh": 2161.72,
+          "unadmitted_pct_of_raw": 3.0073,
+          "max_stepwise_mass_error_veh": 7.479e-11
+        }
+      }
+    }
+  },
+  "elapsed_s": 63.63
+}

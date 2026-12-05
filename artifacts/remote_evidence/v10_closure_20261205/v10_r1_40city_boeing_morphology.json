@@ -1,0 +1,5507 @@
+{
+  "stage": "V10_1C_boeing2025_aligned_40city_real_osm_descriptive_morphology",
+  "method_note": "Descriptive arterial block-spacing atlas across 40 purposively sampled 4.0 km x 4.0 km (16 km^2) urban cores spanning six continents (Africa labeled accurately without missing Middle East cities). Uses local metric cos(lat) projection, strict Liang-Barsky 4 km x 4 km clipping, highway classes `trunk, primary, secondary, tertiary` (explicitly excluding `*_link` ramps), pure topological degree>=3 junction detection (no street-name splitting), and Boeing (2025, DOI 10.1111/tgis.70037) connected-component splitting within 25-m Euclidean clusters (max graph path 40 m) to preserve grade-separated overpasses. Reports all three spacing scales (L_all, graph-coarsened L_major, and explicit OSM highway=traffic_signals L_sig) plus both equal-weight city averages and pooled block-weighted shares. Explicitly descriptive geometry, not 40 microsimulations.",
+  "n_cities": 40,
+  "total_overpass_splits_all": 911,
+  "total_segments_clipped_all": 2398,
+  "total_blocks_all": 12826,
+  "total_blocks_major": 5856,
+  "total_blocks_signals": 8613,
+  "dominant_city_median_counts_all": {
+    "Band_II_140_260m": 17,
+    "Band_I_lt_140m": 19,
+    "Band_III_ge_260m": 4
+  },
+  "dominant_city_median_counts_major": {
+    "Band_III_ge_260m": 20,
+    "Band_II_140_260m": 18,
+    "Band_I_lt_140m": 2
+  },
+  "dominant_city_median_counts_signals": {
+    "Band_II_140_260m": 19,
+    "Band_I_lt_140m": 16,
+    "Band_III_ge_260m": 4,
+    "Insufficient": 1
+  },
+  "anchor_cities": {
+    "salt_lake_city": {
+      "all_median_L_m": 219.5,
+      "major_median_L_m": 473.2,
+      "sig_median_L_m": 220.9,
+      "all_n_blocks": 164,
+      "major_n_blocks": 46,
+      "sig_n_blocks": 129
+    },
+    "paris": {
+      "all_median_L_m": 107.2,
+      "major_median_L_m": 181.9,
+      "sig_median_L_m": 110.8,
+      "all_n_blocks": 386,
+      "major_n_blocks": 150,
+      "sig_n_blocks": 268
+    },
+    "barcelona": {
+      "all_median_L_m": 108.2,
+      "major_median_L_m": 185.6,
+      "sig_median_L_m": 129.4,
+      "all_n_blocks": 480,
+      "major_n_blocks": 160,
+      "sig_n_blocks": 346
+    }
+  },
+  "global_summary": {
+    "n_cities": 40,
+    "all_n_cities_with_blocks": 40,
+    "all_total_blocks_pooled": 12826,
+    "all_city_median_of_medians_L_m": 141.9,
+    "all_city_equal_weight_shares": {
+      "lt_140m": 0.482,
+      "140_to_260m": 0.2987,
+      "ge_260m": 0.2193
+    },
+    "all_block_pooled_median_L_m": 128.8,
+    "all_block_pooled_shares": {
+      "lt_140m": 0.5647,
+      "140_to_260m": 0.2849,
+      "ge_260m": 0.1504
+    },
+    "major_n_cities_with_blocks": 40,
+    "major_total_blocks_pooled": 5856,
+    "major_city_median_of_medians_L_m": 249.1,
+    "major_city_equal_weight_shares": {
+      "lt_140m": 0.305,
+      "140_to_260m": 0.2002,
+      "ge_260m": 0.4948
+    },
+    "major_block_pooled_median_L_m": 199.9,
+    "major_block_pooled_shares": {
+      "lt_140m": 0.3554,
+      "140_to_260m": 0.2409,
+      "ge_260m": 0.4037
+    },
+    "signals_n_cities_with_blocks": 39,
+    "signals_total_blocks_pooled": 8613,
+    "signals_city_median_of_medians_L_m": 144.4,
+    "signals_city_equal_weight_shares": {
+      "lt_140m": 0.4486,
+      "140_to_260m": 0.3324,
+      "ge_260m": 0.2191
+    },
+    "signals_block_pooled_median_L_m": 131.6,
+    "signals_block_pooled_shares": {
+      "lt_140m": 0.5583,
+      "140_to_260m": 0.3096,
+      "ge_260m": 0.132
+    }
+  },
+  "regional_summary": {
+    "Africa": {
+      "n_cities": 3,
+      "all_n_cities_with_blocks": 3,
+      "all_total_blocks_pooled": 360,
+      "all_city_median_of_medians_L_m": 236.4,
+      "all_city_equal_weight_shares": {
+        "lt_140m": 0.2632,
+        "140_to_260m": 0.2596,
+        "ge_260m": 0.4772
+      },
+      "all_block_pooled_median_L_m": 230.9,
+      "all_block_pooled_shares": {
+        "lt_140m": 0.3167,
+        "140_to_260m": 0.2361,
+        "ge_260m": 0.4472
+      },
+      "major_n_cities_with_blocks": 3,
+      "major_total_blocks_pooled": 220,
+      "major_city_median_of_medians_L_m": 279.9,
+      "major_city_equal_weight_shares": {
+        "lt_140m": 0.2357,
+        "140_to_260m": 0.0828,
+        "ge_260m": 0.6815
+      },
+      "major_block_pooled_median_L_m": 282.7,
+      "major_block_pooled_shares": {
+        "lt_140m": 0.3455,
+        "140_to_260m": 0.1227,
+        "ge_260m": 0.5318
+      },
+      "signals_n_cities_with_blocks": 2,
+      "signals_total_blocks_pooled": 92,
+      "signals_city_median_of_medians_L_m": 220.9,
+      "signals_city_equal_weight_shares": {
+        "lt_140m": 0.2028,
+        "140_to_260m": 0.4014,
+        "ge_260m": 0.3958
+      },
+      "signals_block_pooled_median_L_m": 253.0,
+      "signals_block_pooled_shares": {
+        "lt_140m": 0.1196,
+        "140_to_260m": 0.4022,
+        "ge_260m": 0.4783
+      }
+    },
+    "Asia": {
+      "n_cities": 10,
+      "all_n_cities_with_blocks": 10,
+      "all_total_blocks_pooled": 2665,
+      "all_city_median_of_medians_L_m": 192.8,
+      "all_city_equal_weight_shares": {
+        "lt_140m": 0.3597,
+        "140_to_260m": 0.3059,
+        "ge_260m": 0.3344
+      },
+      "all_block_pooled_median_L_m": 148.7,
+      "all_block_pooled_shares": {
+        "lt_140m": 0.4627,
+        "140_to_260m": 0.3253,
+        "ge_260m": 0.212
+      },
+      "major_n_cities_with_blocks": 10,
+      "major_total_blocks_pooled": 1017,
+      "major_city_median_of_medians_L_m": 332.0,
+      "major_city_equal_weight_shares": {
+        "lt_140m": 0.2038,
+        "140_to_260m": 0.1874,
+        "ge_260m": 0.6089
+      },
+      "major_block_pooled_median_L_m": 306.5,
+      "major_block_pooled_shares": {
+        "lt_140m": 0.2232,
+        "140_to_260m": 0.2163,
+        "ge_260m": 0.5605
+      },
+      "signals_n_cities_with_blocks": 10,
+      "signals_total_blocks_pooled": 1696,
+      "signals_city_median_of_medians_L_m": 202.7,
+      "signals_city_equal_weight_shares": {
+        "lt_140m": 0.2885,
+        "140_to_260m": 0.347,
+        "ge_260m": 0.3645
+      },
+      "signals_block_pooled_median_L_m": 152.2,
+      "signals_block_pooled_shares": {
+        "lt_140m": 0.4399,
+        "140_to_260m": 0.3903,
+        "ge_260m": 0.1698
+      }
+    },
+    "Europe": {
+      "n_cities": 10,
+      "all_n_cities_with_blocks": 10,
+      "all_total_blocks_pooled": 2973,
+      "all_city_median_of_medians_L_m": 129.6,
+      "all_city_equal_weight_shares": {
+        "lt_140m": 0.5844,
+        "140_to_260m": 0.2593,
+        "ge_260m": 0.1563
+      },
+      "all_block_pooled_median_L_m": 119.5,
+      "all_block_pooled_shares": {
+        "lt_140m": 0.6276,
+        "140_to_260m": 0.2432,
+        "ge_260m": 0.1292
+      },
+      "major_n_cities_with_blocks": 10,
+      "major_total_blocks_pooled": 1297,
+      "major_city_median_of_medians_L_m": 181.7,
+      "major_city_equal_weight_shares": {
+        "lt_140m": 0.386,
+        "140_to_260m": 0.1938,
+        "ge_260m": 0.4201
+      },
+      "major_block_pooled_median_L_m": 192.6,
+      "major_block_pooled_shares": {
+        "lt_140m": 0.3955,
+        "140_to_260m": 0.2028,
+        "ge_260m": 0.4017
+      },
+      "signals_n_cities_with_blocks": 10,
+      "signals_total_blocks_pooled": 1768,
+      "signals_city_median_of_medians_L_m": 141.3,
+      "signals_city_equal_weight_shares": {
+        "lt_140m": 0.5527,
+        "140_to_260m": 0.2856,
+        "ge_260m": 0.1617
+      },
+      "signals_block_pooled_median_L_m": 128.7,
+      "signals_block_pooled_shares": {
+        "lt_140m": 0.616,
+        "140_to_260m": 0.2636,
+        "ge_260m": 0.1205
+      }
+    },
+    "Latin America": {
+      "n_cities": 4,
+      "all_n_cities_with_blocks": 4,
+      "all_total_blocks_pooled": 1542,
+      "all_city_median_of_medians_L_m": 143.3,
+      "all_city_equal_weight_shares": {
+        "lt_140m": 0.553,
+        "140_to_260m": 0.2972,
+        "ge_260m": 0.1498
+      },
+      "all_block_pooled_median_L_m": 131.5,
+      "all_block_pooled_shares": {
+        "lt_140m": 0.572,
+        "140_to_260m": 0.2879,
+        "ge_260m": 0.1401
+      },
+      "major_n_cities_with_blocks": 4,
+      "major_total_blocks_pooled": 485,
+      "major_city_median_of_medians_L_m": 306.8,
+      "major_city_equal_weight_shares": {
+        "lt_140m": 0.2767,
+        "140_to_260m": 0.1663,
+        "ge_260m": 0.5571
+      },
+      "major_block_pooled_median_L_m": 296.1,
+      "major_block_pooled_shares": {
+        "lt_140m": 0.301,
+        "140_to_260m": 0.167,
+        "ge_260m": 0.532
+      },
+      "signals_n_cities_with_blocks": 4,
+      "signals_total_blocks_pooled": 1086,
+      "signals_city_median_of_medians_L_m": 145.5,
+      "signals_city_equal_weight_shares": {
+        "lt_140m": 0.5449,
+        "140_to_260m": 0.3313,
+        "ge_260m": 0.1237
+      },
+      "signals_block_pooled_median_L_m": 133.0,
+      "signals_block_pooled_shares": {
+        "lt_140m": 0.5718,
+        "140_to_260m": 0.3177,
+        "ge_260m": 0.1105
+      }
+    },
+    "North America": {
+      "n_cities": 10,
+      "all_n_cities_with_blocks": 10,
+      "all_total_blocks_pooled": 4426,
+      "all_city_median_of_medians_L_m": 144.4,
+      "all_city_equal_weight_shares": {
+        "lt_140m": 0.5106,
+        "140_to_260m": 0.3384,
+        "ge_260m": 0.151
+      },
+      "all_block_pooled_median_L_m": 119.7,
+      "all_block_pooled_shares": {
+        "lt_140m": 0.5974,
+        "140_to_260m": 0.2867,
+        "ge_260m": 0.1159
+      },
+      "major_n_cities_with_blocks": 10,
+      "major_total_blocks_pooled": 2410,
+      "major_city_median_of_medians_L_m": 196.4,
+      "major_city_equal_weight_shares": {
+        "lt_140m": 0.3383,
+        "140_to_260m": 0.2507,
+        "ge_260m": 0.411
+      },
+      "major_block_pooled_median_L_m": 155.5,
+      "major_block_pooled_shares": {
+        "lt_140m": 0.3992,
+        "140_to_260m": 0.2942,
+        "ge_260m": 0.3066
+      },
+      "signals_n_cities_with_blocks": 10,
+      "signals_total_blocks_pooled": 3516,
+      "signals_city_median_of_medians_L_m": 151.6,
+      "signals_city_equal_weight_shares": {
+        "lt_140m": 0.4818,
+        "140_to_260m": 0.3531,
+        "ge_260m": 0.1652
+      },
+      "signals_block_pooled_median_L_m": 121.0,
+      "signals_block_pooled_shares": {
+        "lt_140m": 0.5922,
+        "140_to_260m": 0.2878,
+        "ge_260m": 0.12
+      }
+    },
+    "Oceania": {
+      "n_cities": 3,
+      "all_n_cities_with_blocks": 3,
+      "all_total_blocks_pooled": 860,
+      "all_city_median_of_medians_L_m": 120.7,
+      "all_city_equal_weight_shares": {
+        "lt_140m": 0.5778,
+        "140_to_260m": 0.3146,
+        "ge_260m": 0.1075
+      },
+      "all_block_pooled_median_L_m": 121.0,
+      "all_block_pooled_shares": {
+        "lt_140m": 0.586,
+        "140_to_260m": 0.3093,
+        "ge_260m": 0.1047
+      },
+      "major_n_cities_with_blocks": 3,
+      "major_total_blocks_pooled": 427,
+      "major_city_median_of_medians_L_m": 198.0,
+      "major_city_equal_weight_shares": {
+        "lt_140m": 0.3683,
+        "140_to_260m": 0.2586,
+        "ge_260m": 0.373
+      },
+      "major_block_pooled_median_L_m": 203.0,
+      "major_block_pooled_shares": {
+        "lt_140m": 0.3677,
+        "140_to_260m": 0.26,
+        "ge_260m": 0.3724
+      },
+      "signals_n_cities_with_blocks": 3,
+      "signals_total_blocks_pooled": 455,
+      "signals_city_median_of_medians_L_m": 130.0,
+      "signals_city_equal_weight_shares": {
+        "lt_140m": 0.5595,
+        "140_to_260m": 0.3261,
+        "ge_260m": 0.1144
+      },
+      "signals_block_pooled_median_L_m": 130.1,
+      "signals_block_pooled_shares": {
+        "lt_140m": 0.5714,
+        "140_to_260m": 0.3187,
+        "ge_260m": 0.1099
+      }
+    }
+  },
+  "cities": [
+    {
+      "city_id": "salt_lake_city",
+      "name": "Salt Lake City",
+      "region": "North America",
+      "lat": 40.755,
+      "lon": -111.871,
+      "sumo_anchor": true,
+      "snapshot_provenance": {
+        "filename": "salt_lake_city_4km.json",
+        "size_bytes": 1331864,
+        "sha256_12": "43485e3021ba",
+        "osm_timestamp_base": "2026-12-05T04:52:49Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 294,
+        "n_spatial_25m_clusters": 144,
+        "n_overpass_splits_added": 3,
+        "n_logical_intersections": 147,
+        "n_mapped_signal_nodes_on_arterials": 200,
+        "n_segments_clipped_to_4km_box": 42,
+        "n_segments_dropped_outside_4km_box": 211,
+        "n_blocks": 164,
+        "median_L_m": 219.5,
+        "mean_L_m": 216.8,
+        "sd_L_m": 124.1,
+        "iqr_L_m": [
+          132.9,
+          241.3
+        ],
+        "p10_p90_L_m": [
+          80.4,
+          350.6
+        ],
+        "t_clr_s_w40": 54.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.784,
+          "w40_C90": 0.61,
+          "w45_C108": 0.452
+        },
+        "band_counts": {
+          "lt_140m": 47,
+          "140_to_260m": 94,
+          "ge_260m": 23
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2866,
+          "band_II_140_to_260m": 0.5732,
+          "band_III_ge_260m": 0.1402
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 66,
+        "n_spatial_25m_clusters": 36,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 36,
+        "n_mapped_signal_nodes_on_arterials": 200,
+        "n_segments_clipped_to_4km_box": 19,
+        "n_segments_dropped_outside_4km_box": 66,
+        "n_blocks": 46,
+        "median_L_m": 473.2,
+        "mean_L_m": 556.4,
+        "sd_L_m": 425.0,
+        "iqr_L_m": [
+          232.6,
+          726.0
+        ],
+        "p10_p90_L_m": [
+          156.8,
+          1358.9
+        ],
+        "t_clr_s_w40": 118.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.69,
+          "w40_C90": 1.314,
+          "w45_C108": 0.974
+        },
+        "band_counts": {
+          "lt_140m": 3,
+          "140_to_260m": 16,
+          "ge_260m": 27
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.0652,
+          "band_II_140_to_260m": 0.3478,
+          "band_III_ge_260m": 0.587
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 200,
+        "n_spatial_25m_clusters": 177,
+        "n_overpass_splits_added": 5,
+        "n_logical_intersections": 182,
+        "n_mapped_signal_nodes_on_arterials": 200,
+        "n_segments_clipped_to_4km_box": 19,
+        "n_segments_dropped_outside_4km_box": 66,
+        "n_blocks": 129,
+        "median_L_m": 220.9,
+        "mean_L_m": 220.8,
+        "sd_L_m": 127.7,
+        "iqr_L_m": [
+          137.2,
+          241.9
+        ],
+        "p10_p90_L_m": [
+          80.3,
+          330.8
+        ],
+        "t_clr_s_w40": 55.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.789,
+          "w40_C90": 0.614,
+          "w45_C108": 0.455
+        },
+        "band_counts": {
+          "lt_140m": 33,
+          "140_to_260m": 79,
+          "ge_260m": 17
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2558,
+          "band_II_140_to_260m": 0.6124,
+          "band_III_ge_260m": 0.1318
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 219.7
+    },
+    {
+      "city_id": "new_york",
+      "name": "New York",
+      "region": "North America",
+      "lat": 40.7549,
+      "lon": -73.984,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "new_york_4km.json",
+        "size_bytes": 1979087,
+        "sha256_12": "ef26298d753f",
+        "osm_timestamp_base": "2026-12-05T04:53:55Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 984,
+        "n_spatial_25m_clusters": 770,
+        "n_overpass_splits_added": 29,
+        "n_logical_intersections": 799,
+        "n_mapped_signal_nodes_on_arterials": 896,
+        "n_segments_clipped_to_4km_box": 51,
+        "n_segments_dropped_outside_4km_box": 260,
+        "n_blocks": 987,
+        "median_L_m": 80.0,
+        "mean_L_m": 106.6,
+        "sd_L_m": 63.5,
+        "iqr_L_m": [
+          78.5,
+          101.6
+        ],
+        "p10_p90_L_m": [
+          70.2,
+          193.2
+        ],
+        "t_clr_s_w40": 20.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.286,
+          "w40_C90": 0.222,
+          "w45_C108": 0.165
+        },
+        "band_counts": {
+          "lt_140m": 809,
+          "140_to_260m": 118,
+          "ge_260m": 60
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.8197,
+          "band_II_140_to_260m": 0.1196,
+          "band_III_ge_260m": 0.0608
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 289,
+        "n_spatial_25m_clusters": 251,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 251,
+        "n_mapped_signal_nodes_on_arterials": 896,
+        "n_segments_clipped_to_4km_box": 47,
+        "n_segments_dropped_outside_4km_box": 251,
+        "n_blocks": 445,
+        "median_L_m": 200.0,
+        "mean_L_m": 217.6,
+        "sd_L_m": 144.1,
+        "iqr_L_m": [
+          129.4,
+          273.2
+        ],
+        "p10_p90_L_m": [
+          79.5,
+          324.6
+        ],
+        "t_clr_s_w40": 50.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.714,
+          "w40_C90": 0.555,
+          "w45_C108": 0.411
+        },
+        "band_counts": {
+          "lt_140m": 117,
+          "140_to_260m": 196,
+          "ge_260m": 132
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2629,
+          "band_II_140_to_260m": 0.4404,
+          "band_III_ge_260m": 0.2966
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 896,
+        "n_spatial_25m_clusters": 786,
+        "n_overpass_splits_added": 28,
+        "n_logical_intersections": 814,
+        "n_mapped_signal_nodes_on_arterials": 896,
+        "n_segments_clipped_to_4km_box": 47,
+        "n_segments_dropped_outside_4km_box": 251,
+        "n_blocks": 891,
+        "median_L_m": 80.0,
+        "mean_L_m": 104.6,
+        "sd_L_m": 57.0,
+        "iqr_L_m": [
+          78.6,
+          91.9
+        ],
+        "p10_p90_L_m": [
+          74.9,
+          179.1
+        ],
+        "t_clr_s_w40": 20.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.286,
+          "w40_C90": 0.222,
+          "w45_C108": 0.165
+        },
+        "band_counts": {
+          "lt_140m": 745,
+          "140_to_260m": 92,
+          "ge_260m": 54
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.8361,
+          "band_II_140_to_260m": 0.1033,
+          "band_III_ge_260m": 0.0606
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 79.9
+    },
+    {
+      "city_id": "chicago",
+      "name": "Chicago",
+      "region": "North America",
+      "lat": 41.8832,
+      "lon": -87.6324,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "chicago_4km.json",
+        "size_bytes": 2526810,
+        "sha256_12": "495001b79de9",
+        "osm_timestamp_base": "2026-12-05T04:53:55Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 775,
+        "n_spatial_25m_clusters": 421,
+        "n_overpass_splits_added": 22,
+        "n_logical_intersections": 443,
+        "n_mapped_signal_nodes_on_arterials": 603,
+        "n_segments_clipped_to_4km_box": 49,
+        "n_segments_dropped_outside_4km_box": 169,
+        "n_blocks": 631,
+        "median_L_m": 124.5,
+        "mean_L_m": 149.9,
+        "sd_L_m": 102.8,
+        "iqr_L_m": [
+          96.5,
+          143.3
+        ],
+        "p10_p90_L_m": [
+          77.1,
+          259.1
+        ],
+        "t_clr_s_w40": 31.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.445,
+          "w40_C90": 0.346,
+          "w45_C108": 0.256
+        },
+        "band_counts": {
+          "lt_140m": 402,
+          "140_to_260m": 167,
+          "ge_260m": 62
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6371,
+          "band_II_140_to_260m": 0.2647,
+          "band_III_ge_260m": 0.0983
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 365,
+        "n_spatial_25m_clusters": 272,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 273,
+        "n_mapped_signal_nodes_on_arterials": 603,
+        "n_segments_clipped_to_4km_box": 30,
+        "n_segments_dropped_outside_4km_box": 66,
+        "n_blocks": 466,
+        "median_L_m": 137.9,
+        "mean_L_m": 175.0,
+        "sd_L_m": 118.7,
+        "iqr_L_m": [
+          120.1,
+          180.8
+        ],
+        "p10_p90_L_m": [
+          89.8,
+          291.8
+        ],
+        "t_clr_s_w40": 34.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.492,
+          "w40_C90": 0.383,
+          "w45_C108": 0.284
+        },
+        "band_counts": {
+          "lt_140m": 252,
+          "140_to_260m": 138,
+          "ge_260m": 76
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5408,
+          "band_II_140_to_260m": 0.2961,
+          "band_III_ge_260m": 0.1631
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 603,
+        "n_spatial_25m_clusters": 429,
+        "n_overpass_splits_added": 44,
+        "n_logical_intersections": 473,
+        "n_mapped_signal_nodes_on_arterials": 603,
+        "n_segments_clipped_to_4km_box": 30,
+        "n_segments_dropped_outside_4km_box": 66,
+        "n_blocks": 543,
+        "median_L_m": 126.4,
+        "mean_L_m": 152.2,
+        "sd_L_m": 100.2,
+        "iqr_L_m": [
+          110.3,
+          143.3
+        ],
+        "p10_p90_L_m": [
+          88.5,
+          257.0
+        ],
+        "t_clr_s_w40": 31.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.451,
+          "w40_C90": 0.351,
+          "w45_C108": 0.26
+        },
+        "band_counts": {
+          "lt_140m": 337,
+          "140_to_260m": 156,
+          "ge_260m": 50
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6206,
+          "band_II_140_to_260m": 0.2873,
+          "band_III_ge_260m": 0.0921
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 123.9
+    },
+    {
+      "city_id": "los_angeles",
+      "name": "Los Angeles",
+      "region": "North America",
+      "lat": 34.0618,
+      "lon": -118.3086,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "los_angeles_4km.json",
+        "size_bytes": 919874,
+        "sha256_12": "39e03d271e52",
+        "osm_timestamp_base": "2026-12-05T04:54:58Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 231,
+        "n_spatial_25m_clusters": 208,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 209,
+        "n_mapped_signal_nodes_on_arterials": 196,
+        "n_segments_clipped_to_4km_box": 46,
+        "n_segments_dropped_outside_4km_box": 111,
+        "n_blocks": 224,
+        "median_L_m": 176.6,
+        "mean_L_m": 200.4,
+        "sd_L_m": 121.7,
+        "iqr_L_m": [
+          114.9,
+          234.1
+        ],
+        "p10_p90_L_m": [
+          87.3,
+          379.8
+        ],
+        "t_clr_s_w40": 44.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.631,
+          "w40_C90": 0.491,
+          "w45_C108": 0.363
+        },
+        "band_counts": {
+          "lt_140m": 89,
+          "140_to_260m": 90,
+          "ge_260m": 45
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3973,
+          "band_II_140_to_260m": 0.4018,
+          "band_III_ge_260m": 0.2009
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 64,
+        "n_spatial_25m_clusters": 64,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 64,
+        "n_mapped_signal_nodes_on_arterials": 196,
+        "n_segments_clipped_to_4km_box": 32,
+        "n_segments_dropped_outside_4km_box": 59,
+        "n_blocks": 87,
+        "median_L_m": 458.1,
+        "mean_L_m": 472.5,
+        "sd_L_m": 311.8,
+        "iqr_L_m": [
+          175.0,
+          779.7
+        ],
+        "p10_p90_L_m": [
+          76.2,
+          819.8
+        ],
+        "t_clr_s_w40": 114.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.636,
+          "w40_C90": 1.272,
+          "w45_C108": 0.943
+        },
+        "band_counts": {
+          "lt_140m": 20,
+          "140_to_260m": 8,
+          "ge_260m": 59
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2299,
+          "band_II_140_to_260m": 0.092,
+          "band_III_ge_260m": 0.6782
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 196,
+        "n_spatial_25m_clusters": 186,
+        "n_overpass_splits_added": 2,
+        "n_logical_intersections": 188,
+        "n_mapped_signal_nodes_on_arterials": 196,
+        "n_segments_clipped_to_4km_box": 32,
+        "n_segments_dropped_outside_4km_box": 59,
+        "n_blocks": 192,
+        "median_L_m": 201.7,
+        "mean_L_m": 219.1,
+        "sd_L_m": 124.5,
+        "iqr_L_m": [
+          116.7,
+          251.7
+        ],
+        "p10_p90_L_m": [
+          103.7,
+          391.7
+        ],
+        "t_clr_s_w40": 50.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.72,
+          "w40_C90": 0.56,
+          "w45_C108": 0.415
+        },
+        "band_counts": {
+          "lt_140m": 62,
+          "140_to_260m": 84,
+          "ge_260m": 46
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3229,
+          "band_II_140_to_260m": 0.4375,
+          "band_III_ge_260m": 0.2396
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 177.8
+    },
+    {
+      "city_id": "phoenix",
+      "name": "Phoenix",
+      "region": "North America",
+      "lat": 33.465,
+      "lon": -112.074,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "phoenix_4km.json",
+        "size_bytes": 875995,
+        "sha256_12": "e43faca8e8fc",
+        "osm_timestamp_base": "2026-12-05T04:54:58Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 161,
+        "n_spatial_25m_clusters": 114,
+        "n_overpass_splits_added": 21,
+        "n_logical_intersections": 135,
+        "n_mapped_signal_nodes_on_arterials": 134,
+        "n_segments_clipped_to_4km_box": 38,
+        "n_segments_dropped_outside_4km_box": 124,
+        "n_blocks": 151,
+        "median_L_m": 200.7,
+        "mean_L_m": 251.8,
+        "sd_L_m": 193.8,
+        "iqr_L_m": [
+          118.6,
+          352.6
+        ],
+        "p10_p90_L_m": [
+          79.0,
+          427.9
+        ],
+        "t_clr_s_w40": 50.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.717,
+          "w40_C90": 0.558,
+          "w45_C108": 0.413
+        },
+        "band_counts": {
+          "lt_140m": 56,
+          "140_to_260m": 45,
+          "ge_260m": 50
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3709,
+          "band_II_140_to_260m": 0.298,
+          "band_III_ge_260m": 0.3311
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 46,
+        "n_spatial_25m_clusters": 38,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 38,
+        "n_mapped_signal_nodes_on_arterials": 134,
+        "n_segments_clipped_to_4km_box": 28,
+        "n_segments_dropped_outside_4km_box": 59,
+        "n_blocks": 43,
+        "median_L_m": 323.1,
+        "mean_L_m": 413.2,
+        "sd_L_m": 302.1,
+        "iqr_L_m": [
+          124.0,
+          741.5
+        ],
+        "p10_p90_L_m": [
+          93.8,
+          811.3
+        ],
+        "t_clr_s_w40": 80.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.154,
+          "w40_C90": 0.898,
+          "w45_C108": 0.665
+        },
+        "band_counts": {
+          "lt_140m": 14,
+          "140_to_260m": 6,
+          "ge_260m": 23
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3256,
+          "band_II_140_to_260m": 0.1395,
+          "band_III_ge_260m": 0.5349
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 134,
+        "n_spatial_25m_clusters": 98,
+        "n_overpass_splits_added": 23,
+        "n_logical_intersections": 121,
+        "n_mapped_signal_nodes_on_arterials": 134,
+        "n_segments_clipped_to_4km_box": 28,
+        "n_segments_dropped_outside_4km_box": 59,
+        "n_blocks": 113,
+        "median_L_m": 223.9,
+        "mean_L_m": 286.3,
+        "sd_L_m": 204.5,
+        "iqr_L_m": [
+          124.3,
+          394.9
+        ],
+        "p10_p90_L_m": [
+          116.0,
+          463.2
+        ],
+        "t_clr_s_w40": 56.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.8,
+          "w40_C90": 0.622,
+          "w45_C108": 0.461
+        },
+        "band_counts": {
+          "lt_140m": 35,
+          "140_to_260m": 34,
+          "ge_260m": 44
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3097,
+          "band_II_140_to_260m": 0.3009,
+          "band_III_ge_260m": 0.3894
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 216.2
+    },
+    {
+      "city_id": "houston",
+      "name": "Houston",
+      "region": "North America",
+      "lat": 29.7499,
+      "lon": -95.3698,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "houston_4km.json",
+        "size_bytes": 1555906,
+        "sha256_12": "df85a18037b5",
+        "osm_timestamp_base": "2026-12-05T04:56:03Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 523,
+        "n_spatial_25m_clusters": 341,
+        "n_overpass_splits_added": 2,
+        "n_logical_intersections": 343,
+        "n_mapped_signal_nodes_on_arterials": 392,
+        "n_segments_clipped_to_4km_box": 59,
+        "n_segments_dropped_outside_4km_box": 246,
+        "n_blocks": 435,
+        "median_L_m": 101.1,
+        "mean_L_m": 154.1,
+        "sd_L_m": 125.5,
+        "iqr_L_m": [
+          99.2,
+          149.3
+        ],
+        "p10_p90_L_m": [
+          88.4,
+          308.6
+        ],
+        "t_clr_s_w40": 25.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.361,
+          "w40_C90": 0.281,
+          "w45_C108": 0.208
+        },
+        "band_counts": {
+          "lt_140m": 321,
+          "140_to_260m": 62,
+          "ge_260m": 52
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.7379,
+          "band_II_140_to_260m": 0.1425,
+          "band_III_ge_260m": 0.1195
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 177,
+        "n_spatial_25m_clusters": 151,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 151,
+        "n_mapped_signal_nodes_on_arterials": 392,
+        "n_segments_clipped_to_4km_box": 40,
+        "n_segments_dropped_outside_4km_box": 181,
+        "n_blocks": 246,
+        "median_L_m": 102.2,
+        "mean_L_m": 233.4,
+        "sd_L_m": 245.7,
+        "iqr_L_m": [
+          99.4,
+          302.4
+        ],
+        "p10_p90_L_m": [
+          96.0,
+          604.8
+        ],
+        "t_clr_s_w40": 25.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.365,
+          "w40_C90": 0.284,
+          "w45_C108": 0.21
+        },
+        "band_counts": {
+          "lt_140m": 160,
+          "140_to_260m": 13,
+          "ge_260m": 73
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6504,
+          "band_II_140_to_260m": 0.0528,
+          "band_III_ge_260m": 0.2967
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 392,
+        "n_spatial_25m_clusters": 337,
+        "n_overpass_splits_added": 4,
+        "n_logical_intersections": 341,
+        "n_mapped_signal_nodes_on_arterials": 392,
+        "n_segments_clipped_to_4km_box": 40,
+        "n_segments_dropped_outside_4km_box": 181,
+        "n_blocks": 369,
+        "median_L_m": 101.3,
+        "mean_L_m": 152.0,
+        "sd_L_m": 131.1,
+        "iqr_L_m": [
+          99.8,
+          110.7
+        ],
+        "p10_p90_L_m": [
+          94.2,
+          266.1
+        ],
+        "t_clr_s_w40": 25.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.362,
+          "w40_C90": 0.281,
+          "w45_C108": 0.208
+        },
+        "band_counts": {
+          "lt_140m": 280,
+          "140_to_260m": 48,
+          "ge_260m": 41
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.7588,
+          "band_II_140_to_260m": 0.1301,
+          "band_III_ge_260m": 0.1111
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 101.1
+    },
+    {
+      "city_id": "toronto",
+      "name": "Toronto",
+      "region": "North America",
+      "lat": 43.6629,
+      "lon": -79.3858,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "toronto_4km.json",
+        "size_bytes": 1265464,
+        "sha256_12": "4518c0714208",
+        "osm_timestamp_base": "2026-12-05T04:56:03Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 348,
+        "n_spatial_25m_clusters": 284,
+        "n_overpass_splits_added": 2,
+        "n_logical_intersections": 286,
+        "n_mapped_signal_nodes_on_arterials": 301,
+        "n_segments_clipped_to_4km_box": 48,
+        "n_segments_dropped_outside_4km_box": 132,
+        "n_blocks": 337,
+        "median_L_m": 180.8,
+        "mean_L_m": 181.8,
+        "sd_L_m": 78.0,
+        "iqr_L_m": [
+          116.5,
+          220.1
+        ],
+        "p10_p90_L_m": [
+          92.0,
+          291.2
+        ],
+        "t_clr_s_w40": 45.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.646,
+          "w40_C90": 0.502,
+          "w45_C108": 0.372
+        },
+        "band_counts": {
+          "lt_140m": 116,
+          "140_to_260m": 166,
+          "ge_260m": 55
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3442,
+          "band_II_140_to_260m": 0.4926,
+          "band_III_ge_260m": 0.1632
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 110,
+        "n_spatial_25m_clusters": 95,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 95,
+        "n_mapped_signal_nodes_on_arterials": 301,
+        "n_segments_clipped_to_4km_box": 35,
+        "n_segments_dropped_outside_4km_box": 104,
+        "n_blocks": 147,
+        "median_L_m": 293.7,
+        "mean_L_m": 366.3,
+        "sd_L_m": 267.7,
+        "iqr_L_m": [
+          146.8,
+          581.8
+        ],
+        "p10_p90_L_m": [
+          97.0,
+          789.7
+        ],
+        "t_clr_s_w40": 73.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.049,
+          "w40_C90": 0.816,
+          "w45_C108": 0.604
+        },
+        "band_counts": {
+          "lt_140m": 33,
+          "140_to_260m": 36,
+          "ge_260m": 78
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2245,
+          "band_II_140_to_260m": 0.2449,
+          "band_III_ge_260m": 0.5306
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 301,
+        "n_spatial_25m_clusters": 273,
+        "n_overpass_splits_added": 3,
+        "n_logical_intersections": 276,
+        "n_mapped_signal_nodes_on_arterials": 301,
+        "n_segments_clipped_to_4km_box": 35,
+        "n_segments_dropped_outside_4km_box": 104,
+        "n_blocks": 289,
+        "median_L_m": 190.3,
+        "mean_L_m": 190.2,
+        "sd_L_m": 75.8,
+        "iqr_L_m": [
+          128.5,
+          222.7
+        ],
+        "p10_p90_L_m": [
+          102.8,
+          298.4
+        ],
+        "t_clr_s_w40": 47.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.679,
+          "w40_C90": 0.528,
+          "w45_C108": 0.391
+        },
+        "band_counts": {
+          "lt_140m": 84,
+          "140_to_260m": 152,
+          "ge_260m": 53
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2907,
+          "band_II_140_to_260m": 0.526,
+          "band_III_ge_260m": 0.1834
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 182.6
+    },
+    {
+      "city_id": "san_francisco",
+      "name": "San Francisco",
+      "region": "North America",
+      "lat": 37.7815,
+      "lon": -122.416,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "san_francisco_4km.json",
+        "size_bytes": 2788945,
+        "sha256_12": "03fcccb2f0eb",
+        "osm_timestamp_base": "2026-12-05T04:57:02Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 652,
+        "n_spatial_25m_clusters": 465,
+        "n_overpass_splits_added": 34,
+        "n_logical_intersections": 499,
+        "n_mapped_signal_nodes_on_arterials": 587,
+        "n_segments_clipped_to_4km_box": 74,
+        "n_segments_dropped_outside_4km_box": 197,
+        "n_blocks": 626,
+        "median_L_m": 132.7,
+        "mean_L_m": 140.5,
+        "sd_L_m": 63.8,
+        "iqr_L_m": [
+          104.8,
+          149.7
+        ],
+        "p10_p90_L_m": [
+          85.0,
+          200.7
+        ],
+        "t_clr_s_w40": 33.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.474,
+          "w40_C90": 0.369,
+          "w45_C108": 0.273
+        },
+        "band_counts": {
+          "lt_140m": 353,
+          "140_to_260m": 226,
+          "ge_260m": 47
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5639,
+          "band_II_140_to_260m": 0.361,
+          "band_III_ge_260m": 0.0751
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 259,
+        "n_spatial_25m_clusters": 197,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 198,
+        "n_mapped_signal_nodes_on_arterials": 587,
+        "n_segments_clipped_to_4km_box": 46,
+        "n_segments_dropped_outside_4km_box": 86,
+        "n_blocks": 318,
+        "median_L_m": 192.8,
+        "mean_L_m": 239.7,
+        "sd_L_m": 163.8,
+        "iqr_L_m": [
+          133.1,
+          292.9
+        ],
+        "p10_p90_L_m": [
+          89.9,
+          444.1
+        ],
+        "t_clr_s_w40": 48.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.689,
+          "w40_C90": 0.536,
+          "w45_C108": 0.397
+        },
+        "band_counts": {
+          "lt_140m": 93,
+          "140_to_260m": 114,
+          "ge_260m": 111
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2925,
+          "band_II_140_to_260m": 0.3585,
+          "band_III_ge_260m": 0.3491
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 587,
+        "n_spatial_25m_clusters": 447,
+        "n_overpass_splits_added": 51,
+        "n_logical_intersections": 498,
+        "n_mapped_signal_nodes_on_arterials": 587,
+        "n_segments_clipped_to_4km_box": 46,
+        "n_segments_dropped_outside_4km_box": 86,
+        "n_blocks": 560,
+        "median_L_m": 136.7,
+        "mean_L_m": 143.3,
+        "sd_L_m": 57.6,
+        "iqr_L_m": [
+          105.0,
+          151.1
+        ],
+        "p10_p90_L_m": [
+          97.6,
+          202.7
+        ],
+        "t_clr_s_w40": 34.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.488,
+          "w40_C90": 0.38,
+          "w45_C108": 0.281
+        },
+        "band_counts": {
+          "lt_140m": 306,
+          "140_to_260m": 210,
+          "ge_260m": 44
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5464,
+          "band_II_140_to_260m": 0.375,
+          "band_III_ge_260m": 0.0786
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 136.7
+    },
+    {
+      "city_id": "atlanta",
+      "name": "Atlanta",
+      "region": "North America",
+      "lat": 33.7815,
+      "lon": -84.3835,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "atlanta_4km.json",
+        "size_bytes": 751747,
+        "sha256_12": "b53d2f908c4a",
+        "osm_timestamp_base": "2026-12-05T04:57:02Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 193,
+        "n_spatial_25m_clusters": 167,
+        "n_overpass_splits_added": 4,
+        "n_logical_intersections": 171,
+        "n_mapped_signal_nodes_on_arterials": 157,
+        "n_segments_clipped_to_4km_box": 35,
+        "n_segments_dropped_outside_4km_box": 128,
+        "n_blocks": 192,
+        "median_L_m": 156.1,
+        "mean_L_m": 213.6,
+        "sd_L_m": 161.9,
+        "iqr_L_m": [
+          127.8,
+          242.8
+        ],
+        "p10_p90_L_m": [
+          93.0,
+          417.9
+        ],
+        "t_clr_s_w40": 39.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.558,
+          "w40_C90": 0.434,
+          "w45_C108": 0.321
+        },
+        "band_counts": {
+          "lt_140m": 76,
+          "140_to_260m": 77,
+          "ge_260m": 39
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3958,
+          "band_II_140_to_260m": 0.401,
+          "band_III_ge_260m": 0.2031
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 74,
+        "n_spatial_25m_clusters": 62,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 62,
+        "n_mapped_signal_nodes_on_arterials": 157,
+        "n_segments_clipped_to_4km_box": 23,
+        "n_segments_dropped_outside_4km_box": 76,
+        "n_blocks": 84,
+        "median_L_m": 190.1,
+        "mean_L_m": 362.3,
+        "sd_L_m": 327.1,
+        "iqr_L_m": [
+          131.3,
+          551.1
+        ],
+        "p10_p90_L_m": [
+          85.8,
+          934.8
+        ],
+        "t_clr_s_w40": 47.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.679,
+          "w40_C90": 0.528,
+          "w45_C108": 0.391
+        },
+        "band_counts": {
+          "lt_140m": 28,
+          "140_to_260m": 19,
+          "ge_260m": 37
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3333,
+          "band_II_140_to_260m": 0.2262,
+          "band_III_ge_260m": 0.4405
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 157,
+        "n_spatial_25m_clusters": 146,
+        "n_overpass_splits_added": 5,
+        "n_logical_intersections": 151,
+        "n_mapped_signal_nodes_on_arterials": 157,
+        "n_segments_clipped_to_4km_box": 23,
+        "n_segments_dropped_outside_4km_box": 76,
+        "n_blocks": 154,
+        "median_L_m": 166.4,
+        "mean_L_m": 226.0,
+        "sd_L_m": 166.7,
+        "iqr_L_m": [
+          133.2,
+          254.4
+        ],
+        "p10_p90_L_m": [
+          107.1,
+          427.0
+        ],
+        "t_clr_s_w40": 41.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.594,
+          "w40_C90": 0.462,
+          "w45_C108": 0.342
+        },
+        "band_counts": {
+          "lt_140m": 53,
+          "140_to_260m": 66,
+          "ge_260m": 35
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3442,
+          "band_II_140_to_260m": 0.4286,
+          "band_III_ge_260m": 0.2273
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 153.3
+    },
+    {
+      "city_id": "boston",
+      "name": "Boston",
+      "region": "North America",
+      "lat": 42.3505,
+      "lon": -71.0765,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "boston_4km.json",
+        "size_bytes": 2471065,
+        "sha256_12": "d40621c54838",
+        "osm_timestamp_base": "2026-12-05T04:58:03Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 1035,
+        "n_spatial_25m_clusters": 498,
+        "n_overpass_splits_added": 20,
+        "n_logical_intersections": 518,
+        "n_mapped_signal_nodes_on_arterials": 675,
+        "n_segments_clipped_to_4km_box": 81,
+        "n_segments_dropped_outside_4km_box": 367,
+        "n_blocks": 679,
+        "median_L_m": 126.9,
+        "mean_L_m": 154.2,
+        "sd_L_m": 114.5,
+        "iqr_L_m": [
+          79.1,
+          187.4
+        ],
+        "p10_p90_L_m": [
+          56.5,
+          278.2
+        ],
+        "t_clr_s_w40": 31.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.453,
+          "w40_C90": 0.352,
+          "w45_C108": 0.261
+        },
+        "band_counts": {
+          "lt_140m": 375,
+          "140_to_260m": 224,
+          "ge_260m": 80
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5523,
+          "band_II_140_to_260m": 0.3299,
+          "band_III_ge_260m": 0.1178
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 404,
+        "n_spatial_25m_clusters": 343,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 343,
+        "n_mapped_signal_nodes_on_arterials": 675,
+        "n_segments_clipped_to_4km_box": 70,
+        "n_segments_dropped_outside_4km_box": 337,
+        "n_blocks": 528,
+        "median_L_m": 154.5,
+        "mean_L_m": 195.1,
+        "sd_L_m": 157.4,
+        "iqr_L_m": [
+          92.2,
+          236.6
+        ],
+        "p10_p90_L_m": [
+          63.3,
+          378.9
+        ],
+        "t_clr_s_w40": 38.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.552,
+          "w40_C90": 0.429,
+          "w45_C108": 0.318
+        },
+        "band_counts": {
+          "lt_140m": 242,
+          "140_to_260m": 163,
+          "ge_260m": 123
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4583,
+          "band_II_140_to_260m": 0.3087,
+          "band_III_ge_260m": 0.233
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 675,
+        "n_spatial_25m_clusters": 457,
+        "n_overpass_splits_added": 38,
+        "n_logical_intersections": 495,
+        "n_mapped_signal_nodes_on_arterials": 675,
+        "n_segments_clipped_to_4km_box": 70,
+        "n_segments_dropped_outside_4km_box": 337,
+        "n_blocks": 276,
+        "median_L_m": 135.1,
+        "mean_L_m": 163.0,
+        "sd_L_m": 116.1,
+        "iqr_L_m": [
+          87.6,
+          200.9
+        ],
+        "p10_p90_L_m": [
+          65.1,
+          292.8
+        ],
+        "t_clr_s_w40": 33.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.483,
+          "w40_C90": 0.375,
+          "w45_C108": 0.278
+        },
+        "band_counts": {
+          "lt_140m": 147,
+          "140_to_260m": 91,
+          "ge_260m": 38
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5326,
+          "band_II_140_to_260m": 0.3297,
+          "band_III_ge_260m": 0.1377
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 127.3
+    },
+    {
+      "city_id": "paris",
+      "name": "Paris",
+      "region": "Europe",
+      "lat": 48.852,
+      "lon": 2.344,
+      "sumo_anchor": true,
+      "snapshot_provenance": {
+        "filename": "paris_4km.json",
+        "size_bytes": 1993810,
+        "sha256_12": "8d58749b430f",
+        "osm_timestamp_base": "2026-12-05T04:59:03Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 620,
+        "n_spatial_25m_clusters": 386,
+        "n_overpass_splits_added": 17,
+        "n_logical_intersections": 403,
+        "n_mapped_signal_nodes_on_arterials": 474,
+        "n_segments_clipped_to_4km_box": 62,
+        "n_segments_dropped_outside_4km_box": 243,
+        "n_blocks": 386,
+        "median_L_m": 107.2,
+        "mean_L_m": 139.4,
+        "sd_L_m": 104.3,
+        "iqr_L_m": [
+          71.7,
+          165.4
+        ],
+        "p10_p90_L_m": [
+          55.4,
+          279.8
+        ],
+        "t_clr_s_w40": 26.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.383,
+          "w40_C90": 0.298,
+          "w45_C108": 0.221
+        },
+        "band_counts": {
+          "lt_140m": 261,
+          "140_to_260m": 79,
+          "ge_260m": 46
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6762,
+          "band_II_140_to_260m": 0.2047,
+          "band_III_ge_260m": 0.1192
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 153,
+        "n_spatial_25m_clusters": 119,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 120,
+        "n_mapped_signal_nodes_on_arterials": 474,
+        "n_segments_clipped_to_4km_box": 45,
+        "n_segments_dropped_outside_4km_box": 181,
+        "n_blocks": 150,
+        "median_L_m": 181.9,
+        "mean_L_m": 331.6,
+        "sd_L_m": 315.4,
+        "iqr_L_m": [
+          82.6,
+          532.9
+        ],
+        "p10_p90_L_m": [
+          56.8,
+          759.6
+        ],
+        "t_clr_s_w40": 45.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.65,
+          "w40_C90": 0.505,
+          "w45_C108": 0.374
+        },
+        "band_counts": {
+          "lt_140m": 64,
+          "140_to_260m": 20,
+          "ge_260m": 66
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4267,
+          "band_II_140_to_260m": 0.1333,
+          "band_III_ge_260m": 0.44
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 474,
+        "n_spatial_25m_clusters": 362,
+        "n_overpass_splits_added": 25,
+        "n_logical_intersections": 387,
+        "n_mapped_signal_nodes_on_arterials": 474,
+        "n_segments_clipped_to_4km_box": 45,
+        "n_segments_dropped_outside_4km_box": 181,
+        "n_blocks": 268,
+        "median_L_m": 110.8,
+        "mean_L_m": 139.7,
+        "sd_L_m": 93.9,
+        "iqr_L_m": [
+          74.1,
+          167.6
+        ],
+        "p10_p90_L_m": [
+          56.8,
+          283.1
+        ],
+        "t_clr_s_w40": 27.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.396,
+          "w40_C90": 0.308,
+          "w45_C108": 0.228
+        },
+        "band_counts": {
+          "lt_140m": 179,
+          "140_to_260m": 55,
+          "ge_260m": 34
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6679,
+          "band_II_140_to_260m": 0.2052,
+          "band_III_ge_260m": 0.1269
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 107.3
+    },
+    {
+      "city_id": "barcelona",
+      "name": "Barcelona",
+      "region": "Europe",
+      "lat": 41.3917,
+      "lon": 2.1649,
+      "sumo_anchor": true,
+      "snapshot_provenance": {
+        "filename": "barcelona_4km.json",
+        "size_bytes": 2237722,
+        "sha256_12": "07e5de2d0aac",
+        "osm_timestamp_base": "2026-12-05T04:59:03Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 877,
+        "n_spatial_25m_clusters": 565,
+        "n_overpass_splits_added": 28,
+        "n_logical_intersections": 593,
+        "n_mapped_signal_nodes_on_arterials": 633,
+        "n_segments_clipped_to_4km_box": 57,
+        "n_segments_dropped_outside_4km_box": 173,
+        "n_blocks": 480,
+        "median_L_m": 108.2,
+        "mean_L_m": 112.5,
+        "sd_L_m": 44.6,
+        "iqr_L_m": [
+          86.5,
+          134.1
+        ],
+        "p10_p90_L_m": [
+          52.1,
+          153.3
+        ],
+        "t_clr_s_w40": 27.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.386,
+          "w40_C90": 0.301,
+          "w45_C108": 0.223
+        },
+        "band_counts": {
+          "lt_140m": 410,
+          "140_to_260m": 63,
+          "ge_260m": 7
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.8542,
+          "band_II_140_to_260m": 0.1313,
+          "band_III_ge_260m": 0.0146
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 134,
+        "n_spatial_25m_clusters": 112,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 113,
+        "n_mapped_signal_nodes_on_arterials": 633,
+        "n_segments_clipped_to_4km_box": 34,
+        "n_segments_dropped_outside_4km_box": 58,
+        "n_blocks": 160,
+        "median_L_m": 185.6,
+        "mean_L_m": 280.4,
+        "sd_L_m": 241.3,
+        "iqr_L_m": [
+          129.9,
+          375.3
+        ],
+        "p10_p90_L_m": [
+          83.1,
+          561.2
+        ],
+        "t_clr_s_w40": 46.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.663,
+          "w40_C90": 0.516,
+          "w45_C108": 0.382
+        },
+        "band_counts": {
+          "lt_140m": 60,
+          "140_to_260m": 31,
+          "ge_260m": 69
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.375,
+          "band_II_140_to_260m": 0.1938,
+          "band_III_ge_260m": 0.4313
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 633,
+        "n_spatial_25m_clusters": 535,
+        "n_overpass_splits_added": 34,
+        "n_logical_intersections": 569,
+        "n_mapped_signal_nodes_on_arterials": 633,
+        "n_segments_clipped_to_4km_box": 34,
+        "n_segments_dropped_outside_4km_box": 58,
+        "n_blocks": 346,
+        "median_L_m": 129.4,
+        "mean_L_m": 119.1,
+        "sd_L_m": 47.3,
+        "iqr_L_m": [
+          85.0,
+          136.7
+        ],
+        "p10_p90_L_m": [
+          52.0,
+          161.3
+        ],
+        "t_clr_s_w40": 32.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.462,
+          "w40_C90": 0.36,
+          "w45_C108": 0.266
+        },
+        "band_counts": {
+          "lt_140m": 279,
+          "140_to_260m": 61,
+          "ge_260m": 6
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.8064,
+          "band_II_140_to_260m": 0.1763,
+          "band_III_ge_260m": 0.0173
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 108.2
+    },
+    {
+      "city_id": "london",
+      "name": "London",
+      "region": "Europe",
+      "lat": 51.5145,
+      "lon": -0.1419,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "london_4km.json",
+        "size_bytes": 2954874,
+        "sha256_12": "2f88ed1cf946",
+        "osm_timestamp_base": "2026-12-05T05:00:03Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 1211,
+        "n_spatial_25m_clusters": 470,
+        "n_overpass_splits_added": 31,
+        "n_logical_intersections": 501,
+        "n_mapped_signal_nodes_on_arterials": 754,
+        "n_segments_clipped_to_4km_box": 53,
+        "n_segments_dropped_outside_4km_box": 104,
+        "n_blocks": 470,
+        "median_L_m": 95.1,
+        "mean_L_m": 126.6,
+        "sd_L_m": 104.2,
+        "iqr_L_m": [
+          62.9,
+          153.4
+        ],
+        "p10_p90_L_m": [
+          49.3,
+          230.1
+        ],
+        "t_clr_s_w40": 23.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.34,
+          "w40_C90": 0.264,
+          "w45_C108": 0.196
+        },
+        "band_counts": {
+          "lt_140m": 341,
+          "140_to_260m": 96,
+          "ge_260m": 33
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.7255,
+          "band_II_140_to_260m": 0.2043,
+          "band_III_ge_260m": 0.0702
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 368,
+        "n_spatial_25m_clusters": 263,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 264,
+        "n_mapped_signal_nodes_on_arterials": 754,
+        "n_segments_clipped_to_4km_box": 51,
+        "n_segments_dropped_outside_4km_box": 103,
+        "n_blocks": 295,
+        "median_L_m": 145.5,
+        "mean_L_m": 209.7,
+        "sd_L_m": 194.8,
+        "iqr_L_m": [
+          74.2,
+          268.6
+        ],
+        "p10_p90_L_m": [
+          50.9,
+          437.6
+        ],
+        "t_clr_s_w40": 36.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.52,
+          "w40_C90": 0.404,
+          "w45_C108": 0.299
+        },
+        "band_counts": {
+          "lt_140m": 144,
+          "140_to_260m": 75,
+          "ge_260m": 76
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4881,
+          "band_II_140_to_260m": 0.2542,
+          "band_III_ge_260m": 0.2576
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 754,
+        "n_spatial_25m_clusters": 505,
+        "n_overpass_splits_added": 64,
+        "n_logical_intersections": 569,
+        "n_mapped_signal_nodes_on_arterials": 754,
+        "n_segments_clipped_to_4km_box": 51,
+        "n_segments_dropped_outside_4km_box": 103,
+        "n_blocks": 246,
+        "median_L_m": 96.8,
+        "mean_L_m": 120.7,
+        "sd_L_m": 91.3,
+        "iqr_L_m": [
+          65.6,
+          141.9
+        ],
+        "p10_p90_L_m": [
+          45.4,
+          212.9
+        ],
+        "t_clr_s_w40": 24.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.346,
+          "w40_C90": 0.269,
+          "w45_C108": 0.199
+        },
+        "band_counts": {
+          "lt_140m": 183,
+          "140_to_260m": 51,
+          "ge_260m": 12
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.7439,
+          "band_II_140_to_260m": 0.2073,
+          "band_III_ge_260m": 0.0488
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 93.1
+    },
+    {
+      "city_id": "berlin",
+      "name": "Berlin",
+      "region": "Europe",
+      "lat": 52.517,
+      "lon": 13.3889,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "berlin_4km.json",
+        "size_bytes": 2849981,
+        "sha256_12": "fad80944e799",
+        "osm_timestamp_base": "2026-12-05T05:01:01Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 500,
+        "n_spatial_25m_clusters": 217,
+        "n_overpass_splits_added": 20,
+        "n_logical_intersections": 237,
+        "n_mapped_signal_nodes_on_arterials": 308,
+        "n_segments_clipped_to_4km_box": 47,
+        "n_segments_dropped_outside_4km_box": 75,
+        "n_blocks": 245,
+        "median_L_m": 149.7,
+        "mean_L_m": 199.2,
+        "sd_L_m": 162.6,
+        "iqr_L_m": [
+          103.9,
+          264.2
+        ],
+        "p10_p90_L_m": [
+          72.6,
+          360.3
+        ],
+        "t_clr_s_w40": 37.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.535,
+          "w40_C90": 0.416,
+          "w45_C108": 0.308
+        },
+        "band_counts": {
+          "lt_140m": 115,
+          "140_to_260m": 67,
+          "ge_260m": 63
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4694,
+          "band_II_140_to_260m": 0.2735,
+          "band_III_ge_260m": 0.2571
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 148,
+        "n_spatial_25m_clusters": 89,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 90,
+        "n_mapped_signal_nodes_on_arterials": 308,
+        "n_segments_clipped_to_4km_box": 38,
+        "n_segments_dropped_outside_4km_box": 66,
+        "n_blocks": 105,
+        "median_L_m": 269.7,
+        "mean_L_m": 360.8,
+        "sd_L_m": 292.5,
+        "iqr_L_m": [
+          152.4,
+          458.1
+        ],
+        "p10_p90_L_m": [
+          78.3,
+          747.9
+        ],
+        "t_clr_s_w40": 67.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.963,
+          "w40_C90": 0.749,
+          "w45_C108": 0.555
+        },
+        "band_counts": {
+          "lt_140m": 22,
+          "140_to_260m": 28,
+          "ge_260m": 55
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2095,
+          "band_II_140_to_260m": 0.2667,
+          "band_III_ge_260m": 0.5238
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 308,
+        "n_spatial_25m_clusters": 258,
+        "n_overpass_splits_added": 23,
+        "n_logical_intersections": 281,
+        "n_mapped_signal_nodes_on_arterials": 308,
+        "n_segments_clipped_to_4km_box": 38,
+        "n_segments_dropped_outside_4km_box": 66,
+        "n_blocks": 130,
+        "median_L_m": 144.4,
+        "mean_L_m": 184.4,
+        "sd_L_m": 121.2,
+        "iqr_L_m": [
+          102.2,
+          257.1
+        ],
+        "p10_p90_L_m": [
+          73.3,
+          333.9
+        ],
+        "t_clr_s_w40": 36.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.516,
+          "w40_C90": 0.401,
+          "w45_C108": 0.297
+        },
+        "band_counts": {
+          "lt_140m": 63,
+          "140_to_260m": 35,
+          "ge_260m": 32
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4846,
+          "band_II_140_to_260m": 0.2692,
+          "band_III_ge_260m": 0.2462
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 145.6
+    },
+    {
+      "city_id": "madrid",
+      "name": "Madrid",
+      "region": "Europe",
+      "lat": 40.428,
+      "lon": -3.688,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "madrid_4km.json",
+        "size_bytes": 1383436,
+        "sha256_12": "116d34f54e65",
+        "osm_timestamp_base": "2026-12-05T05:02:01Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 688,
+        "n_spatial_25m_clusters": 275,
+        "n_overpass_splits_added": 60,
+        "n_logical_intersections": 335,
+        "n_mapped_signal_nodes_on_arterials": 469,
+        "n_segments_clipped_to_4km_box": 57,
+        "n_segments_dropped_outside_4km_box": 147,
+        "n_blocks": 325,
+        "median_L_m": 126.8,
+        "mean_L_m": 155.9,
+        "sd_L_m": 114.0,
+        "iqr_L_m": [
+          85.0,
+          178.0
+        ],
+        "p10_p90_L_m": [
+          53.9,
+          288.6
+        ],
+        "t_clr_s_w40": 31.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.453,
+          "w40_C90": 0.352,
+          "w45_C108": 0.261
+        },
+        "band_counts": {
+          "lt_140m": 196,
+          "140_to_260m": 86,
+          "ge_260m": 43
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6031,
+          "band_II_140_to_260m": 0.2646,
+          "band_III_ge_260m": 0.1323
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 144,
+        "n_spatial_25m_clusters": 84,
+        "n_overpass_splits_added": 6,
+        "n_logical_intersections": 90,
+        "n_mapped_signal_nodes_on_arterials": 469,
+        "n_segments_clipped_to_4km_box": 27,
+        "n_segments_dropped_outside_4km_box": 42,
+        "n_blocks": 119,
+        "median_L_m": 273.1,
+        "mean_L_m": 356.9,
+        "sd_L_m": 316.5,
+        "iqr_L_m": [
+          90.8,
+          522.4
+        ],
+        "p10_p90_L_m": [
+          49.9,
+          843.2
+        ],
+        "t_clr_s_w40": 68.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.975,
+          "w40_C90": 0.759,
+          "w45_C108": 0.562
+        },
+        "band_counts": {
+          "lt_140m": 41,
+          "140_to_260m": 14,
+          "ge_260m": 64
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3445,
+          "band_II_140_to_260m": 0.1176,
+          "band_III_ge_260m": 0.5378
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 469,
+        "n_spatial_25m_clusters": 277,
+        "n_overpass_splits_added": 99,
+        "n_logical_intersections": 376,
+        "n_mapped_signal_nodes_on_arterials": 469,
+        "n_segments_clipped_to_4km_box": 27,
+        "n_segments_dropped_outside_4km_box": 42,
+        "n_blocks": 239,
+        "median_L_m": 121.3,
+        "mean_L_m": 149.9,
+        "sd_L_m": 105.8,
+        "iqr_L_m": [
+          84.2,
+          169.2
+        ],
+        "p10_p90_L_m": [
+          53.9,
+          276.6
+        ],
+        "t_clr_s_w40": 30.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.433,
+          "w40_C90": 0.337,
+          "w45_C108": 0.25
+        },
+        "band_counts": {
+          "lt_140m": 149,
+          "140_to_260m": 60,
+          "ge_260m": 30
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6234,
+          "band_II_140_to_260m": 0.251,
+          "band_III_ge_260m": 0.1255
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 127.2
+    },
+    {
+      "city_id": "rome",
+      "name": "Rome",
+      "region": "Europe",
+      "lat": 41.9028,
+      "lon": 12.482,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "rome_4km.json",
+        "size_bytes": 1662814,
+        "sha256_12": "141b40539671",
+        "osm_timestamp_base": "2026-12-05T05:03:06Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 358,
+        "n_spatial_25m_clusters": 203,
+        "n_overpass_splits_added": 14,
+        "n_logical_intersections": 217,
+        "n_mapped_signal_nodes_on_arterials": 141,
+        "n_segments_clipped_to_4km_box": 70,
+        "n_segments_dropped_outside_4km_box": 454,
+        "n_blocks": 212,
+        "median_L_m": 128.2,
+        "mean_L_m": 173.6,
+        "sd_L_m": 142.1,
+        "iqr_L_m": [
+          73.7,
+          230.5
+        ],
+        "p10_p90_L_m": [
+          52.5,
+          354.0
+        ],
+        "t_clr_s_w40": 32.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.458,
+          "w40_C90": 0.356,
+          "w45_C108": 0.264
+        },
+        "band_counts": {
+          "lt_140m": 120,
+          "140_to_260m": 49,
+          "ge_260m": 43
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.566,
+          "band_II_140_to_260m": 0.2311,
+          "band_III_ge_260m": 0.2028
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 116,
+        "n_spatial_25m_clusters": 100,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 100,
+        "n_mapped_signal_nodes_on_arterials": 141,
+        "n_segments_clipped_to_4km_box": 37,
+        "n_segments_dropped_outside_4km_box": 170,
+        "n_blocks": 112,
+        "median_L_m": 152.7,
+        "mean_L_m": 260.7,
+        "sd_L_m": 270.9,
+        "iqr_L_m": [
+          91.3,
+          302.3
+        ],
+        "p10_p90_L_m": [
+          59.0,
+          571.1
+        ],
+        "t_clr_s_w40": 38.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.545,
+          "w40_C90": 0.424,
+          "w45_C108": 0.314
+        },
+        "band_counts": {
+          "lt_140m": 50,
+          "140_to_260m": 25,
+          "ge_260m": 37
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4464,
+          "band_II_140_to_260m": 0.2232,
+          "band_III_ge_260m": 0.3304
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 141,
+        "n_spatial_25m_clusters": 108,
+        "n_overpass_splits_added": 16,
+        "n_logical_intersections": 124,
+        "n_mapped_signal_nodes_on_arterials": 141,
+        "n_segments_clipped_to_4km_box": 37,
+        "n_segments_dropped_outside_4km_box": 170,
+        "n_blocks": 53,
+        "median_L_m": 156.8,
+        "mean_L_m": 185.5,
+        "sd_L_m": 131.9,
+        "iqr_L_m": [
+          93.5,
+          203.9
+        ],
+        "p10_p90_L_m": [
+          70.2,
+          400.5
+        ],
+        "t_clr_s_w40": 39.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.56,
+          "w40_C90": 0.436,
+          "w45_C108": 0.323
+        },
+        "band_counts": {
+          "lt_140m": 25,
+          "140_to_260m": 18,
+          "ge_260m": 10
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4717,
+          "band_II_140_to_260m": 0.3396,
+          "band_III_ge_260m": 0.1887
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 128.2
+    },
+    {
+      "city_id": "amsterdam",
+      "name": "Amsterdam",
+      "region": "Europe",
+      "lat": 52.362,
+      "lon": 4.888,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "amsterdam_4km.json",
+        "size_bytes": 1208436,
+        "sha256_12": "e1204b39eaa5",
+        "osm_timestamp_base": "2026-12-05T05:03:06Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 273,
+        "n_spatial_25m_clusters": 116,
+        "n_overpass_splits_added": 8,
+        "n_logical_intersections": 124,
+        "n_mapped_signal_nodes_on_arterials": 130,
+        "n_segments_clipped_to_4km_box": 56,
+        "n_segments_dropped_outside_4km_box": 214,
+        "n_blocks": 117,
+        "median_L_m": 143.0,
+        "mean_L_m": 198.0,
+        "sd_L_m": 169.2,
+        "iqr_L_m": [
+          73.3,
+          261.3
+        ],
+        "p10_p90_L_m": [
+          50.0,
+          391.3
+        ],
+        "t_clr_s_w40": 35.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.511,
+          "w40_C90": 0.397,
+          "w45_C108": 0.294
+        },
+        "band_counts": {
+          "lt_140m": 58,
+          "140_to_260m": 28,
+          "ge_260m": 31
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4957,
+          "band_II_140_to_260m": 0.2393,
+          "band_III_ge_260m": 0.265
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 77,
+        "n_spatial_25m_clusters": 47,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 47,
+        "n_mapped_signal_nodes_on_arterials": 130,
+        "n_segments_clipped_to_4km_box": 30,
+        "n_segments_dropped_outside_4km_box": 144,
+        "n_blocks": 38,
+        "median_L_m": 168.4,
+        "mean_L_m": 307.0,
+        "sd_L_m": 313.8,
+        "iqr_L_m": [
+          78.0,
+          434.0
+        ],
+        "p10_p90_L_m": [
+          46.9,
+          744.9
+        ],
+        "t_clr_s_w40": 42.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.602,
+          "w40_C90": 0.468,
+          "w45_C108": 0.347
+        },
+        "band_counts": {
+          "lt_140m": 18,
+          "140_to_260m": 5,
+          "ge_260m": 15
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4737,
+          "band_II_140_to_260m": 0.1316,
+          "band_III_ge_260m": 0.3947
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 130,
+        "n_spatial_25m_clusters": 114,
+        "n_overpass_splits_added": 11,
+        "n_logical_intersections": 125,
+        "n_mapped_signal_nodes_on_arterials": 130,
+        "n_segments_clipped_to_4km_box": 30,
+        "n_segments_dropped_outside_4km_box": 144,
+        "n_blocks": 57,
+        "median_L_m": 218.0,
+        "mean_L_m": 233.0,
+        "sd_L_m": 170.7,
+        "iqr_L_m": [
+          82.9,
+          332.9
+        ],
+        "p10_p90_L_m": [
+          51.8,
+          405.9
+        ],
+        "t_clr_s_w40": 54.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.778,
+          "w40_C90": 0.605,
+          "w45_C108": 0.449
+        },
+        "band_counts": {
+          "lt_140m": 25,
+          "140_to_260m": 10,
+          "ge_260m": 22
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4386,
+          "band_II_140_to_260m": 0.1754,
+          "band_III_ge_260m": 0.386
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 147.6
+    },
+    {
+      "city_id": "milan",
+      "name": "Milan",
+      "region": "Europe",
+      "lat": 45.472,
+      "lon": 9.198,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "milan_4km.json",
+        "size_bytes": 1514157,
+        "sha256_12": "93f7c3c16b22",
+        "osm_timestamp_base": "2026-12-05T05:04:03Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 395,
+        "n_spatial_25m_clusters": 148,
+        "n_overpass_splits_added": 24,
+        "n_logical_intersections": 172,
+        "n_mapped_signal_nodes_on_arterials": 276,
+        "n_segments_clipped_to_4km_box": 51,
+        "n_segments_dropped_outside_4km_box": 66,
+        "n_blocks": 167,
+        "median_L_m": 140.9,
+        "mean_L_m": 170.2,
+        "sd_L_m": 112.6,
+        "iqr_L_m": [
+          86.3,
+          218.8
+        ],
+        "p10_p90_L_m": [
+          54.7,
+          325.2
+        ],
+        "t_clr_s_w40": 35.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.503,
+          "w40_C90": 0.391,
+          "w45_C108": 0.29
+        },
+        "band_counts": {
+          "lt_140m": 83,
+          "140_to_260m": 54,
+          "ge_260m": 30
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.497,
+          "band_II_140_to_260m": 0.3234,
+          "band_III_ge_260m": 0.1796
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 131,
+        "n_spatial_25m_clusters": 75,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 75,
+        "n_mapped_signal_nodes_on_arterials": 276,
+        "n_segments_clipped_to_4km_box": 27,
+        "n_segments_dropped_outside_4km_box": 36,
+        "n_blocks": 82,
+        "median_L_m": 181.5,
+        "mean_L_m": 252.8,
+        "sd_L_m": 245.4,
+        "iqr_L_m": [
+          75.9,
+          345.9
+        ],
+        "p10_p90_L_m": [
+          49.5,
+          569.3
+        ],
+        "t_clr_s_w40": 45.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.648,
+          "w40_C90": 0.504,
+          "w45_C108": 0.374
+        },
+        "band_counts": {
+          "lt_140m": 37,
+          "140_to_260m": 18,
+          "ge_260m": 27
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4512,
+          "band_II_140_to_260m": 0.2195,
+          "band_III_ge_260m": 0.3293
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 276,
+        "n_spatial_25m_clusters": 159,
+        "n_overpass_splits_added": 31,
+        "n_logical_intersections": 190,
+        "n_mapped_signal_nodes_on_arterials": 276,
+        "n_segments_clipped_to_4km_box": 27,
+        "n_segments_dropped_outside_4km_box": 36,
+        "n_blocks": 108,
+        "median_L_m": 138.4,
+        "mean_L_m": 165.8,
+        "sd_L_m": 108.8,
+        "iqr_L_m": [
+          86.9,
+          205.7
+        ],
+        "p10_p90_L_m": [
+          55.5,
+          300.1
+        ],
+        "t_clr_s_w40": 34.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.494,
+          "w40_C90": 0.384,
+          "w45_C108": 0.285
+        },
+        "band_counts": {
+          "lt_140m": 55,
+          "140_to_260m": 35,
+          "ge_260m": 18
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5093,
+          "band_II_140_to_260m": 0.3241,
+          "band_III_ge_260m": 0.1667
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 145.0
+    },
+    {
+      "city_id": "munich",
+      "name": "Munich",
+      "region": "Europe",
+      "lat": 48.144,
+      "lon": 11.572,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "munich_4km.json",
+        "size_bytes": 1441928,
+        "sha256_12": "8b472aa26e3e",
+        "osm_timestamp_base": "2026-12-05T05:05:02Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 460,
+        "n_spatial_25m_clusters": 223,
+        "n_overpass_splits_added": 11,
+        "n_logical_intersections": 234,
+        "n_mapped_signal_nodes_on_arterials": 301,
+        "n_segments_clipped_to_4km_box": 47,
+        "n_segments_dropped_outside_4km_box": 125,
+        "n_blocks": 234,
+        "median_L_m": 179.9,
+        "mean_L_m": 192.2,
+        "sd_L_m": 117.6,
+        "iqr_L_m": [
+          103.8,
+          239.5
+        ],
+        "p10_p90_L_m": [
+          63.5,
+          351.6
+        ],
+        "t_clr_s_w40": 45.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.642,
+          "w40_C90": 0.5,
+          "w45_C108": 0.37
+        },
+        "band_counts": {
+          "lt_140m": 92,
+          "140_to_260m": 95,
+          "ge_260m": 47
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3932,
+          "band_II_140_to_260m": 0.406,
+          "band_III_ge_260m": 0.2009
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 130,
+        "n_spatial_25m_clusters": 85,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 86,
+        "n_mapped_signal_nodes_on_arterials": 301,
+        "n_segments_clipped_to_4km_box": 39,
+        "n_segments_dropped_outside_4km_box": 107,
+        "n_blocks": 111,
+        "median_L_m": 312.6,
+        "mean_L_m": 335.8,
+        "sd_L_m": 242.1,
+        "iqr_L_m": [
+          138.0,
+          463.8
+        ],
+        "p10_p90_L_m": [
+          62.6,
+          655.8
+        ],
+        "t_clr_s_w40": 78.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.117,
+          "w40_C90": 0.868,
+          "w45_C108": 0.643
+        },
+        "band_counts": {
+          "lt_140m": 29,
+          "140_to_260m": 22,
+          "ge_260m": 60
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2613,
+          "band_II_140_to_260m": 0.1982,
+          "band_III_ge_260m": 0.5405
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 301,
+        "n_spatial_25m_clusters": 250,
+        "n_overpass_splits_added": 15,
+        "n_logical_intersections": 265,
+        "n_mapped_signal_nodes_on_arterials": 301,
+        "n_segments_clipped_to_4km_box": 39,
+        "n_segments_dropped_outside_4km_box": 107,
+        "n_blocks": 125,
+        "median_L_m": 194.3,
+        "mean_L_m": 201.6,
+        "sd_L_m": 106.9,
+        "iqr_L_m": [
+          125.8,
+          239.7
+        ],
+        "p10_p90_L_m": [
+          84.9,
+          332.6
+        ],
+        "t_clr_s_w40": 48.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.694,
+          "w40_C90": 0.54,
+          "w45_C108": 0.4
+        },
+        "band_counts": {
+          "lt_140m": 39,
+          "140_to_260m": 65,
+          "ge_260m": 21
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.312,
+          "band_II_140_to_260m": 0.52,
+          "band_III_ge_260m": 0.168
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 181.5
+    },
+    {
+      "city_id": "vienna",
+      "name": "Vienna",
+      "region": "Europe",
+      "lat": 48.204,
+      "lon": 16.364,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "vienna_4km.json",
+        "size_bytes": 1862955,
+        "sha256_12": "91eb44a745e6",
+        "osm_timestamp_base": "2026-12-05T05:05:02Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 600,
+        "n_spatial_25m_clusters": 323,
+        "n_overpass_splits_added": 15,
+        "n_logical_intersections": 338,
+        "n_mapped_signal_nodes_on_arterials": 395,
+        "n_segments_clipped_to_4km_box": 70,
+        "n_segments_dropped_outside_4km_box": 239,
+        "n_blocks": 337,
+        "median_L_m": 130.9,
+        "mean_L_m": 150.5,
+        "sd_L_m": 87.6,
+        "iqr_L_m": [
+          84.4,
+          188.6
+        ],
+        "p10_p90_L_m": [
+          59.0,
+          289.0
+        ],
+        "t_clr_s_w40": 32.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.468,
+          "w40_C90": 0.364,
+          "w45_C108": 0.269
+        },
+        "band_counts": {
+          "lt_140m": 190,
+          "140_to_260m": 106,
+          "ge_260m": 41
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5638,
+          "band_II_140_to_260m": 0.3145,
+          "band_III_ge_260m": 0.1217
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 134,
+        "n_spatial_25m_clusters": 96,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 96,
+        "n_mapped_signal_nodes_on_arterials": 395,
+        "n_segments_clipped_to_4km_box": 47,
+        "n_segments_dropped_outside_4km_box": 145,
+        "n_blocks": 125,
+        "median_L_m": 169.9,
+        "mean_L_m": 335.0,
+        "sd_L_m": 329.1,
+        "iqr_L_m": [
+          88.3,
+          505.7
+        ],
+        "p10_p90_L_m": [
+          57.2,
+          820.2
+        ],
+        "t_clr_s_w40": 42.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.607,
+          "w40_C90": 0.472,
+          "w45_C108": 0.35
+        },
+        "band_counts": {
+          "lt_140m": 48,
+          "140_to_260m": 25,
+          "ge_260m": 52
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.384,
+          "band_II_140_to_260m": 0.2,
+          "band_III_ge_260m": 0.416
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 395,
+        "n_spatial_25m_clusters": 315,
+        "n_overpass_splits_added": 23,
+        "n_logical_intersections": 338,
+        "n_mapped_signal_nodes_on_arterials": 395,
+        "n_segments_clipped_to_4km_box": 47,
+        "n_segments_dropped_outside_4km_box": 145,
+        "n_blocks": 196,
+        "median_L_m": 144.2,
+        "mean_L_m": 169.0,
+        "sd_L_m": 85.8,
+        "iqr_L_m": [
+          109.6,
+          219.6
+        ],
+        "p10_p90_L_m": [
+          75.0,
+          298.1
+        ],
+        "t_clr_s_w40": 36.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.515,
+          "w40_C90": 0.401,
+          "w45_C108": 0.297
+        },
+        "band_counts": {
+          "lt_140m": 92,
+          "140_to_260m": 76,
+          "ge_260m": 28
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4694,
+          "band_II_140_to_260m": 0.3878,
+          "band_III_ge_260m": 0.1429
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 130.9
+    },
+    {
+      "city_id": "tokyo",
+      "name": "Tokyo",
+      "region": "Asia",
+      "lat": 35.6762,
+      "lon": 139.765,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "tokyo_4km.json",
+        "size_bytes": 1796707,
+        "sha256_12": "a885e53a8540",
+        "osm_timestamp_base": "2026-12-05T05:06:07Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 899,
+        "n_spatial_25m_clusters": 407,
+        "n_overpass_splits_added": 65,
+        "n_logical_intersections": 472,
+        "n_mapped_signal_nodes_on_arterials": 613,
+        "n_segments_clipped_to_4km_box": 118,
+        "n_segments_dropped_outside_4km_box": 452,
+        "n_blocks": 556,
+        "median_L_m": 127.9,
+        "mean_L_m": 148.5,
+        "sd_L_m": 86.6,
+        "iqr_L_m": [
+          96.4,
+          177.7
+        ],
+        "p10_p90_L_m": [
+          62.2,
+          255.8
+        ],
+        "t_clr_s_w40": 32.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.457,
+          "w40_C90": 0.355,
+          "w45_C108": 0.263
+        },
+        "band_counts": {
+          "lt_140m": 339,
+          "140_to_260m": 164,
+          "ge_260m": 53
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6097,
+          "band_II_140_to_260m": 0.295,
+          "band_III_ge_260m": 0.0953
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 272,
+        "n_spatial_25m_clusters": 118,
+        "n_overpass_splits_added": 9,
+        "n_logical_intersections": 127,
+        "n_mapped_signal_nodes_on_arterials": 613,
+        "n_segments_clipped_to_4km_box": 67,
+        "n_segments_dropped_outside_4km_box": 218,
+        "n_blocks": 196,
+        "median_L_m": 225.8,
+        "mean_L_m": 275.2,
+        "sd_L_m": 202.9,
+        "iqr_L_m": [
+          127.0,
+          372.7
+        ],
+        "p10_p90_L_m": [
+          64.3,
+          515.1
+        ],
+        "t_clr_s_w40": 56.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.807,
+          "w40_C90": 0.627,
+          "w45_C108": 0.465
+        },
+        "band_counts": {
+          "lt_140m": 55,
+          "140_to_260m": 58,
+          "ge_260m": 83
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2806,
+          "band_II_140_to_260m": 0.2959,
+          "band_III_ge_260m": 0.4235
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 613,
+        "n_spatial_25m_clusters": 419,
+        "n_overpass_splits_added": 101,
+        "n_logical_intersections": 520,
+        "n_mapped_signal_nodes_on_arterials": 613,
+        "n_segments_clipped_to_4km_box": 67,
+        "n_segments_dropped_outside_4km_box": 218,
+        "n_blocks": 392,
+        "median_L_m": 135.7,
+        "mean_L_m": 158.9,
+        "sd_L_m": 79.3,
+        "iqr_L_m": [
+          111.2,
+          199.3
+        ],
+        "p10_p90_L_m": [
+          78.5,
+          254.0
+        ],
+        "t_clr_s_w40": 33.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.485,
+          "w40_C90": 0.377,
+          "w45_C108": 0.279
+        },
+        "band_counts": {
+          "lt_140m": 209,
+          "140_to_260m": 149,
+          "ge_260m": 34
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5332,
+          "band_II_140_to_260m": 0.3801,
+          "band_III_ge_260m": 0.0867
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 127.7
+    },
+    {
+      "city_id": "seoul",
+      "name": "Seoul",
+      "region": "Asia",
+      "lat": 37.5015,
+      "lon": 127.0396,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "seoul_4km.json",
+        "size_bytes": 401446,
+        "sha256_12": "4a0cf19cd3cc",
+        "osm_timestamp_base": "2026-12-05T05:07:05Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 115,
+        "n_spatial_25m_clusters": 62,
+        "n_overpass_splits_added": 2,
+        "n_logical_intersections": 64,
+        "n_mapped_signal_nodes_on_arterials": 33,
+        "n_segments_clipped_to_4km_box": 62,
+        "n_segments_dropped_outside_4km_box": 373,
+        "n_blocks": 81,
+        "median_L_m": 452.7,
+        "mean_L_m": 476.1,
+        "sd_L_m": 228.6,
+        "iqr_L_m": [
+          305.1,
+          652.6
+        ],
+        "p10_p90_L_m": [
+          156.1,
+          781.6
+        ],
+        "t_clr_s_w40": 113.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.617,
+          "w40_C90": 1.258,
+          "w45_C108": 0.932
+        },
+        "band_counts": {
+          "lt_140m": 5,
+          "140_to_260m": 11,
+          "ge_260m": 65
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.0617,
+          "band_II_140_to_260m": 0.1358,
+          "band_III_ge_260m": 0.8025
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 77,
+        "n_spatial_25m_clusters": 40,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 40,
+        "n_mapped_signal_nodes_on_arterials": 33,
+        "n_segments_clipped_to_4km_box": 51,
+        "n_segments_dropped_outside_4km_box": 252,
+        "n_blocks": 55,
+        "median_L_m": 595.4,
+        "mean_L_m": 615.9,
+        "sd_L_m": 174.8,
+        "iqr_L_m": [
+          508.9,
+          766.1
+        ],
+        "p10_p90_L_m": [
+          410.8,
+          815.7
+        ],
+        "t_clr_s_w40": 148.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 2.127,
+          "w40_C90": 1.654,
+          "w45_C108": 1.225
+        },
+        "band_counts": {
+          "lt_140m": 0,
+          "140_to_260m": 2,
+          "ge_260m": 53
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.0,
+          "band_II_140_to_260m": 0.0364,
+          "band_III_ge_260m": 0.9636
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 33,
+        "n_spatial_25m_clusters": 21,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 22,
+        "n_mapped_signal_nodes_on_arterials": 33,
+        "n_segments_clipped_to_4km_box": 51,
+        "n_segments_dropped_outside_4km_box": 252,
+        "n_blocks": 8,
+        "median_L_m": 591.0,
+        "mean_L_m": 536.3,
+        "sd_L_m": 240.0,
+        "iqr_L_m": [
+          310.9,
+          696.7
+        ],
+        "p10_p90_L_m": [
+          258.8,
+          815.5
+        ],
+        "t_clr_s_w40": 147.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 2.111,
+          "w40_C90": 1.642,
+          "w45_C108": 1.216
+        },
+        "band_counts": {
+          "lt_140m": 0,
+          "140_to_260m": 1,
+          "ge_260m": 7
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.0,
+          "band_II_140_to_260m": 0.125,
+          "band_III_ge_260m": 0.875
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 455.0
+    },
+    {
+      "city_id": "beijing",
+      "name": "Beijing",
+      "region": "Asia",
+      "lat": 39.914,
+      "lon": 116.447,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "beijing_4km.json",
+        "size_bytes": 429756,
+        "sha256_12": "f381de4a0746",
+        "osm_timestamp_base": "2026-12-05T05:08:09Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 195,
+        "n_spatial_25m_clusters": 87,
+        "n_overpass_splits_added": 8,
+        "n_logical_intersections": 95,
+        "n_mapped_signal_nodes_on_arterials": 63,
+        "n_segments_clipped_to_4km_box": 68,
+        "n_segments_dropped_outside_4km_box": 207,
+        "n_blocks": 89,
+        "median_L_m": 262.9,
+        "mean_L_m": 319.5,
+        "sd_L_m": 212.1,
+        "iqr_L_m": [
+          165.2,
+          427.5
+        ],
+        "p10_p90_L_m": [
+          94.5,
+          621.5
+        ],
+        "t_clr_s_w40": 65.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.939,
+          "w40_C90": 0.73,
+          "w45_C108": 0.541
+        },
+        "band_counts": {
+          "lt_140m": 16,
+          "140_to_260m": 28,
+          "ge_260m": 45
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.1798,
+          "band_II_140_to_260m": 0.3146,
+          "band_III_ge_260m": 0.5056
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 47,
+        "n_spatial_25m_clusters": 18,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 19,
+        "n_mapped_signal_nodes_on_arterials": 63,
+        "n_segments_clipped_to_4km_box": 34,
+        "n_segments_dropped_outside_4km_box": 80,
+        "n_blocks": 23,
+        "median_L_m": 339.7,
+        "mean_L_m": 411.1,
+        "sd_L_m": 285.6,
+        "iqr_L_m": [
+          179.8,
+          509.1
+        ],
+        "p10_p90_L_m": [
+          132.3,
+          826.9
+        ],
+        "t_clr_s_w40": 84.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.213,
+          "w40_C90": 0.944,
+          "w45_C108": 0.699
+        },
+        "band_counts": {
+          "lt_140m": 4,
+          "140_to_260m": 5,
+          "ge_260m": 14
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.1739,
+          "band_II_140_to_260m": 0.2174,
+          "band_III_ge_260m": 0.6087
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 63,
+        "n_spatial_25m_clusters": 48,
+        "n_overpass_splits_added": 6,
+        "n_logical_intersections": 54,
+        "n_mapped_signal_nodes_on_arterials": 63,
+        "n_segments_clipped_to_4km_box": 34,
+        "n_segments_dropped_outside_4km_box": 80,
+        "n_blocks": 23,
+        "median_L_m": 380.6,
+        "mean_L_m": 404.5,
+        "sd_L_m": 261.1,
+        "iqr_L_m": [
+          233.3,
+          491.8
+        ],
+        "p10_p90_L_m": [
+          161.4,
+          700.4
+        ],
+        "t_clr_s_w40": 95.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.359,
+          "w40_C90": 1.057,
+          "w45_C108": 0.783
+        },
+        "band_counts": {
+          "lt_140m": 2,
+          "140_to_260m": 7,
+          "ge_260m": 14
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.087,
+          "band_II_140_to_260m": 0.3043,
+          "band_III_ge_260m": 0.6087
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 286.9
+    },
+    {
+      "city_id": "shanghai",
+      "name": "Shanghai",
+      "region": "Asia",
+      "lat": 31.228,
+      "lon": 121.458,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "shanghai_4km.json",
+        "size_bytes": 741132,
+        "sha256_12": "ef7f959b28b9",
+        "osm_timestamp_base": "2026-12-05T05:08:09Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 360,
+        "n_spatial_25m_clusters": 225,
+        "n_overpass_splits_added": 29,
+        "n_logical_intersections": 254,
+        "n_mapped_signal_nodes_on_arterials": 235,
+        "n_segments_clipped_to_4km_box": 89,
+        "n_segments_dropped_outside_4km_box": 553,
+        "n_blocks": 297,
+        "median_L_m": 190.5,
+        "mean_L_m": 213.1,
+        "sd_L_m": 136.4,
+        "iqr_L_m": [
+          116.6,
+          265.2
+        ],
+        "p10_p90_L_m": [
+          73.9,
+          374.8
+        ],
+        "t_clr_s_w40": 47.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.68,
+          "w40_C90": 0.529,
+          "w45_C108": 0.392
+        },
+        "band_counts": {
+          "lt_140m": 102,
+          "140_to_260m": 116,
+          "ge_260m": 79
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3434,
+          "band_II_140_to_260m": 0.3906,
+          "band_III_ge_260m": 0.266
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 169,
+        "n_spatial_25m_clusters": 104,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 105,
+        "n_mapped_signal_nodes_on_arterials": 235,
+        "n_segments_clipped_to_4km_box": 66,
+        "n_segments_dropped_outside_4km_box": 476,
+        "n_blocks": 138,
+        "median_L_m": 311.5,
+        "mean_L_m": 367.1,
+        "sd_L_m": 244.4,
+        "iqr_L_m": [
+          188.6,
+          516.4
+        ],
+        "p10_p90_L_m": [
+          73.9,
+          757.2
+        ],
+        "t_clr_s_w40": 77.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.112,
+          "w40_C90": 0.865,
+          "w45_C108": 0.641
+        },
+        "band_counts": {
+          "lt_140m": 24,
+          "140_to_260m": 30,
+          "ge_260m": 84
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.1739,
+          "band_II_140_to_260m": 0.2174,
+          "band_III_ge_260m": 0.6087
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 235,
+        "n_spatial_25m_clusters": 147,
+        "n_overpass_splits_added": 45,
+        "n_logical_intersections": 192,
+        "n_mapped_signal_nodes_on_arterials": 235,
+        "n_segments_clipped_to_4km_box": 66,
+        "n_segments_dropped_outside_4km_box": 476,
+        "n_blocks": 168,
+        "median_L_m": 189.5,
+        "mean_L_m": 212.6,
+        "sd_L_m": 132.8,
+        "iqr_L_m": [
+          124.3,
+          255.2
+        ],
+        "p10_p90_L_m": [
+          83.5,
+          378.2
+        ],
+        "t_clr_s_w40": 47.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.677,
+          "w40_C90": 0.526,
+          "w45_C108": 0.39
+        },
+        "band_counts": {
+          "lt_140m": 58,
+          "140_to_260m": 69,
+          "ge_260m": 41
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3452,
+          "band_II_140_to_260m": 0.4107,
+          "band_III_ge_260m": 0.244
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 196.3
+    },
+    {
+      "city_id": "singapore",
+      "name": "Singapore",
+      "region": "Asia",
+      "lat": 1.298,
+      "lon": 103.845,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "singapore_4km.json",
+        "size_bytes": 1783080,
+        "sha256_12": "6f93b790024a",
+        "osm_timestamp_base": "2026-12-05T05:09:08Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 337,
+        "n_spatial_25m_clusters": 207,
+        "n_overpass_splits_added": 10,
+        "n_logical_intersections": 217,
+        "n_mapped_signal_nodes_on_arterials": 269,
+        "n_segments_clipped_to_4km_box": 67,
+        "n_segments_dropped_outside_4km_box": 41,
+        "n_blocks": 263,
+        "median_L_m": 195.1,
+        "mean_L_m": 240.7,
+        "sd_L_m": 168.5,
+        "iqr_L_m": [
+          111.3,
+          350.1
+        ],
+        "p10_p90_L_m": [
+          70.4,
+          436.6
+        ],
+        "t_clr_s_w40": 48.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.697,
+          "w40_C90": 0.542,
+          "w45_C108": 0.401
+        },
+        "band_counts": {
+          "lt_140m": 89,
+          "140_to_260m": 80,
+          "ge_260m": 94
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3384,
+          "band_II_140_to_260m": 0.3042,
+          "band_III_ge_260m": 0.3574
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 178,
+        "n_spatial_25m_clusters": 109,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 109,
+        "n_mapped_signal_nodes_on_arterials": 269,
+        "n_segments_clipped_to_4km_box": 60,
+        "n_segments_dropped_outside_4km_box": 37,
+        "n_blocks": 157,
+        "median_L_m": 228.5,
+        "mean_L_m": 306.5,
+        "sd_L_m": 231.8,
+        "iqr_L_m": [
+          143.8,
+          401.8
+        ],
+        "p10_p90_L_m": [
+          76.7,
+          587.7
+        ],
+        "t_clr_s_w40": 57.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.816,
+          "w40_C90": 0.635,
+          "w45_C108": 0.47
+        },
+        "band_counts": {
+          "lt_140m": 39,
+          "140_to_260m": 44,
+          "ge_260m": 74
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2484,
+          "band_II_140_to_260m": 0.2803,
+          "band_III_ge_260m": 0.4713
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 269,
+        "n_spatial_25m_clusters": 157,
+        "n_overpass_splits_added": 20,
+        "n_logical_intersections": 177,
+        "n_mapped_signal_nodes_on_arterials": 269,
+        "n_segments_clipped_to_4km_box": 60,
+        "n_segments_dropped_outside_4km_box": 37,
+        "n_blocks": 183,
+        "median_L_m": 215.8,
+        "mean_L_m": 256.5,
+        "sd_L_m": 165.8,
+        "iqr_L_m": [
+          116.9,
+          356.9
+        ],
+        "p10_p90_L_m": [
+          96.5,
+          431.7
+        ],
+        "t_clr_s_w40": 53.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.771,
+          "w40_C90": 0.599,
+          "w45_C108": 0.444
+        },
+        "band_counts": {
+          "lt_140m": 56,
+          "140_to_260m": 55,
+          "ge_260m": 72
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.306,
+          "band_II_140_to_260m": 0.3005,
+          "band_III_ge_260m": 0.3934
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 196.8
+    },
+    {
+      "city_id": "hong_kong",
+      "name": "Hong Kong",
+      "region": "Asia",
+      "lat": 22.279,
+      "lon": 114.178,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "hong_kong_4km.json",
+        "size_bytes": 2041216,
+        "sha256_12": "c65f355bcd59",
+        "osm_timestamp_base": "2026-12-05T05:09:08Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 443,
+        "n_spatial_25m_clusters": 201,
+        "n_overpass_splits_added": 17,
+        "n_logical_intersections": 218,
+        "n_mapped_signal_nodes_on_arterials": 168,
+        "n_segments_clipped_to_4km_box": 44,
+        "n_segments_dropped_outside_4km_box": 475,
+        "n_blocks": 218,
+        "median_L_m": 129.3,
+        "mean_L_m": 171.2,
+        "sd_L_m": 158.3,
+        "iqr_L_m": [
+          77.6,
+          190.9
+        ],
+        "p10_p90_L_m": [
+          53.2,
+          333.9
+        ],
+        "t_clr_s_w40": 32.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.462,
+          "w40_C90": 0.359,
+          "w45_C108": 0.266
+        },
+        "band_counts": {
+          "lt_140m": 127,
+          "140_to_260m": 57,
+          "ge_260m": 34
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5826,
+          "band_II_140_to_260m": 0.2615,
+          "band_III_ge_260m": 0.156
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 147,
+        "n_spatial_25m_clusters": 94,
+        "n_overpass_splits_added": 4,
+        "n_logical_intersections": 98,
+        "n_mapped_signal_nodes_on_arterials": 168,
+        "n_segments_clipped_to_4km_box": 33,
+        "n_segments_dropped_outside_4km_box": 327,
+        "n_blocks": 116,
+        "median_L_m": 170.9,
+        "mean_L_m": 257.5,
+        "sd_L_m": 228.2,
+        "iqr_L_m": [
+          104.0,
+          329.1
+        ],
+        "p10_p90_L_m": [
+          53.2,
+          562.3
+        ],
+        "t_clr_s_w40": 42.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.61,
+          "w40_C90": 0.475,
+          "w45_C108": 0.352
+        },
+        "band_counts": {
+          "lt_140m": 43,
+          "140_to_260m": 35,
+          "ge_260m": 38
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3707,
+          "band_II_140_to_260m": 0.3017,
+          "band_III_ge_260m": 0.3276
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 168,
+        "n_spatial_25m_clusters": 128,
+        "n_overpass_splits_added": 14,
+        "n_logical_intersections": 142,
+        "n_mapped_signal_nodes_on_arterials": 168,
+        "n_segments_clipped_to_4km_box": 33,
+        "n_segments_dropped_outside_4km_box": 327,
+        "n_blocks": 53,
+        "median_L_m": 133.1,
+        "mean_L_m": 156.1,
+        "sd_L_m": 85.6,
+        "iqr_L_m": [
+          94.1,
+          201.7
+        ],
+        "p10_p90_L_m": [
+          69.5,
+          312.7
+        ],
+        "t_clr_s_w40": 33.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.476,
+          "w40_C90": 0.37,
+          "w45_C108": 0.274
+        },
+        "band_counts": {
+          "lt_140m": 31,
+          "140_to_260m": 13,
+          "ge_260m": 9
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5849,
+          "band_II_140_to_260m": 0.2453,
+          "band_III_ge_260m": 0.1698
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 130.9
+    },
+    {
+      "city_id": "taipei",
+      "name": "Taipei",
+      "region": "Asia",
+      "lat": 25.0415,
+      "lon": 121.55,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "taipei_4km.json",
+        "size_bytes": 1722371,
+        "sha256_12": "226a9523165a",
+        "osm_timestamp_base": "2026-12-05T05:10:09Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 671,
+        "n_spatial_25m_clusters": 253,
+        "n_overpass_splits_added": 63,
+        "n_logical_intersections": 316,
+        "n_mapped_signal_nodes_on_arterials": 497,
+        "n_segments_clipped_to_4km_box": 95,
+        "n_segments_dropped_outside_4km_box": 487,
+        "n_blocks": 345,
+        "median_L_m": 162.4,
+        "mean_L_m": 181.8,
+        "sd_L_m": 113.1,
+        "iqr_L_m": [
+          119.2,
+          226.1
+        ],
+        "p10_p90_L_m": [
+          82.1,
+          285.1
+        ],
+        "t_clr_s_w40": 40.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.58,
+          "w40_C90": 0.451,
+          "w45_C108": 0.334
+        },
+        "band_counts": {
+          "lt_140m": 120,
+          "140_to_260m": 176,
+          "ge_260m": 49
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3478,
+          "band_II_140_to_260m": 0.5101,
+          "band_III_ge_260m": 0.142
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 161,
+        "n_spatial_25m_clusters": 48,
+        "n_overpass_splits_added": 3,
+        "n_logical_intersections": 51,
+        "n_mapped_signal_nodes_on_arterials": 497,
+        "n_segments_clipped_to_4km_box": 58,
+        "n_segments_dropped_outside_4km_box": 264,
+        "n_blocks": 74,
+        "median_L_m": 401.5,
+        "mean_L_m": 485.7,
+        "sd_L_m": 383.2,
+        "iqr_L_m": [
+          95.3,
+          858.2
+        ],
+        "p10_p90_L_m": [
+          51.6,
+          1089.2
+        ],
+        "t_clr_s_w40": 100.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.434,
+          "w40_C90": 1.115,
+          "w45_C108": 0.826
+        },
+        "band_counts": {
+          "lt_140m": 21,
+          "140_to_260m": 5,
+          "ge_260m": 48
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2838,
+          "band_II_140_to_260m": 0.0676,
+          "band_III_ge_260m": 0.6486
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 497,
+        "n_spatial_25m_clusters": 264,
+        "n_overpass_splits_added": 115,
+        "n_logical_intersections": 379,
+        "n_mapped_signal_nodes_on_arterials": 497,
+        "n_segments_clipped_to_4km_box": 58,
+        "n_segments_dropped_outside_4km_box": 264,
+        "n_blocks": 325,
+        "median_L_m": 169.1,
+        "mean_L_m": 187.2,
+        "sd_L_m": 89.2,
+        "iqr_L_m": [
+          128.0,
+          234.1
+        ],
+        "p10_p90_L_m": [
+          88.7,
+          311.2
+        ],
+        "t_clr_s_w40": 42.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.604,
+          "w40_C90": 0.47,
+          "w45_C108": 0.348
+        },
+        "band_counts": {
+          "lt_140m": 98,
+          "140_to_260m": 175,
+          "ge_260m": 52
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3015,
+          "band_II_140_to_260m": 0.5385,
+          "band_III_ge_260m": 0.16
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 163.3
+    },
+    {
+      "city_id": "osaka",
+      "name": "Osaka",
+      "region": "Asia",
+      "lat": 34.6937,
+      "lon": 135.5023,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "osaka_4km.json",
+        "size_bytes": 1639246,
+        "sha256_12": "36410f8a324b",
+        "osm_timestamp_base": "2026-12-05T05:10:09Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 728,
+        "n_spatial_25m_clusters": 461,
+        "n_overpass_splits_added": 57,
+        "n_logical_intersections": 518,
+        "n_mapped_signal_nodes_on_arterials": 577,
+        "n_segments_clipped_to_4km_box": 98,
+        "n_segments_dropped_outside_4km_box": 682,
+        "n_blocks": 546,
+        "median_L_m": 110.9,
+        "mean_L_m": 134.0,
+        "sd_L_m": 109.0,
+        "iqr_L_m": [
+          83.9,
+          151.9
+        ],
+        "p10_p90_L_m": [
+          62.1,
+          221.0
+        ],
+        "t_clr_s_w40": 27.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.396,
+          "w40_C90": 0.308,
+          "w45_C108": 0.228
+        },
+        "band_counts": {
+          "lt_140m": 376,
+          "140_to_260m": 143,
+          "ge_260m": 27
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6886,
+          "band_II_140_to_260m": 0.2619,
+          "band_III_ge_260m": 0.0495
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 137,
+        "n_spatial_25m_clusters": 83,
+        "n_overpass_splits_added": 3,
+        "n_logical_intersections": 86,
+        "n_mapped_signal_nodes_on_arterials": 577,
+        "n_segments_clipped_to_4km_box": 47,
+        "n_segments_dropped_outside_4km_box": 298,
+        "n_blocks": 130,
+        "median_L_m": 372.2,
+        "mean_L_m": 418.1,
+        "sd_L_m": 260.7,
+        "iqr_L_m": [
+          209.9,
+          550.2
+        ],
+        "p10_p90_L_m": [
+          118.5,
+          751.0
+        ],
+        "t_clr_s_w40": 93.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.329,
+          "w40_C90": 1.034,
+          "w45_C108": 0.766
+        },
+        "band_counts": {
+          "lt_140m": 15,
+          "140_to_260m": 26,
+          "ge_260m": 89
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.1154,
+          "band_II_140_to_260m": 0.2,
+          "band_III_ge_260m": 0.6846
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 577,
+        "n_spatial_25m_clusters": 447,
+        "n_overpass_splits_added": 73,
+        "n_logical_intersections": 520,
+        "n_mapped_signal_nodes_on_arterials": 577,
+        "n_segments_clipped_to_4km_box": 47,
+        "n_segments_dropped_outside_4km_box": 298,
+        "n_blocks": 470,
+        "median_L_m": 122.2,
+        "mean_L_m": 141.1,
+        "sd_L_m": 104.0,
+        "iqr_L_m": [
+          88.0,
+          164.3
+        ],
+        "p10_p90_L_m": [
+          70.1,
+          233.3
+        ],
+        "t_clr_s_w40": 30.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.436,
+          "w40_C90": 0.339,
+          "w45_C108": 0.251
+        },
+        "band_counts": {
+          "lt_140m": 288,
+          "140_to_260m": 155,
+          "ge_260m": 27
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6128,
+          "band_II_140_to_260m": 0.3298,
+          "band_III_ge_260m": 0.0574
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 109.4
+    },
+    {
+      "city_id": "bangkok",
+      "name": "Bangkok",
+      "region": "Asia",
+      "lat": 13.738,
+      "lon": 100.556,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "bangkok_4km.json",
+        "size_bytes": 576220,
+        "sha256_12": "0a19c0d35b27",
+        "osm_timestamp_base": "2026-12-05T05:11:07Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 130,
+        "n_spatial_25m_clusters": 58,
+        "n_overpass_splits_added": 14,
+        "n_logical_intersections": 72,
+        "n_mapped_signal_nodes_on_arterials": 53,
+        "n_segments_clipped_to_4km_box": 60,
+        "n_segments_dropped_outside_4km_box": 278,
+        "n_blocks": 82,
+        "median_L_m": 321.8,
+        "mean_L_m": 402.9,
+        "sd_L_m": 317.6,
+        "iqr_L_m": [
+          156.0,
+          545.4
+        ],
+        "p10_p90_L_m": [
+          84.6,
+          860.0
+        ],
+        "t_clr_s_w40": 80.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.149,
+          "w40_C90": 0.894,
+          "w45_C108": 0.662
+        },
+        "band_counts": {
+          "lt_140m": 19,
+          "140_to_260m": 14,
+          "ge_260m": 49
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2317,
+          "band_II_140_to_260m": 0.1707,
+          "band_III_ge_260m": 0.5976
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 70,
+        "n_spatial_25m_clusters": 36,
+        "n_overpass_splits_added": 5,
+        "n_logical_intersections": 41,
+        "n_mapped_signal_nodes_on_arterials": 53,
+        "n_segments_clipped_to_4km_box": 49,
+        "n_segments_dropped_outside_4km_box": 203,
+        "n_blocks": 50,
+        "median_L_m": 324.4,
+        "mean_L_m": 452.3,
+        "sd_L_m": 351.1,
+        "iqr_L_m": [
+          235.0,
+          588.1
+        ],
+        "p10_p90_L_m": [
+          59.9,
+          885.2
+        ],
+        "t_clr_s_w40": 81.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.159,
+          "w40_C90": 0.901,
+          "w45_C108": 0.668
+        },
+        "band_counts": {
+          "lt_140m": 8,
+          "140_to_260m": 9,
+          "ge_260m": 33
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.16,
+          "band_II_140_to_260m": 0.18,
+          "band_III_ge_260m": 0.66
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 53,
+        "n_spatial_25m_clusters": 24,
+        "n_overpass_splits_added": 9,
+        "n_logical_intersections": 33,
+        "n_mapped_signal_nodes_on_arterials": 53,
+        "n_segments_clipped_to_4km_box": 49,
+        "n_segments_dropped_outside_4km_box": 203,
+        "n_blocks": 16,
+        "median_L_m": 444.5,
+        "mean_L_m": 584.2,
+        "sd_L_m": 425.3,
+        "iqr_L_m": [
+          177.3,
+          1093.5
+        ],
+        "p10_p90_L_m": [
+          147.9,
+          1126.4
+        ],
+        "t_clr_s_w40": 111.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.587,
+          "w40_C90": 1.235,
+          "w45_C108": 0.915
+        },
+        "band_counts": {
+          "lt_140m": 1,
+          "140_to_260m": 4,
+          "ge_260m": 11
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.0625,
+          "band_II_140_to_260m": 0.25,
+          "band_III_ge_260m": 0.6875
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 337.2
+    },
+    {
+      "city_id": "shenzhen",
+      "name": "Shenzhen",
+      "region": "Asia",
+      "lat": 22.5431,
+      "lon": 114.0579,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "shenzhen_4km.json",
+        "size_bytes": 703849,
+        "sha256_12": "e7d53e5a61ef",
+        "osm_timestamp_base": "2026-12-05T05:11:07Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 403,
+        "n_spatial_25m_clusters": 157,
+        "n_overpass_splits_added": 14,
+        "n_logical_intersections": 171,
+        "n_mapped_signal_nodes_on_arterials": 166,
+        "n_segments_clipped_to_4km_box": 77,
+        "n_segments_dropped_outside_4km_box": 578,
+        "n_blocks": 188,
+        "median_L_m": 213.4,
+        "mean_L_m": 304.7,
+        "sd_L_m": 254.9,
+        "iqr_L_m": [
+          157.6,
+          335.1
+        ],
+        "p10_p90_L_m": [
+          84.5,
+          658.9
+        ],
+        "t_clr_s_w40": 53.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.762,
+          "w40_C90": 0.593,
+          "w45_C108": 0.439
+        },
+        "band_counts": {
+          "lt_140m": 40,
+          "140_to_260m": 78,
+          "ge_260m": 70
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2128,
+          "band_II_140_to_260m": 0.4149,
+          "band_III_ge_260m": 0.3723
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 130,
+        "n_spatial_25m_clusters": 56,
+        "n_overpass_splits_added": 3,
+        "n_logical_intersections": 59,
+        "n_mapped_signal_nodes_on_arterials": 166,
+        "n_segments_clipped_to_4km_box": 55,
+        "n_segments_dropped_outside_4km_box": 413,
+        "n_blocks": 78,
+        "median_L_m": 461.7,
+        "mean_L_m": 502.0,
+        "sd_L_m": 357.7,
+        "iqr_L_m": [
+          183.3,
+          694.0
+        ],
+        "p10_p90_L_m": [
+          84.5,
+          1089.7
+        ],
+        "t_clr_s_w40": 115.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.649,
+          "w40_C90": 1.282,
+          "w45_C108": 0.95
+        },
+        "band_counts": {
+          "lt_140m": 18,
+          "140_to_260m": 6,
+          "ge_260m": 54
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2308,
+          "band_II_140_to_260m": 0.0769,
+          "band_III_ge_260m": 0.6923
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 166,
+        "n_spatial_25m_clusters": 154,
+        "n_overpass_splits_added": 11,
+        "n_logical_intersections": 165,
+        "n_mapped_signal_nodes_on_arterials": 166,
+        "n_segments_clipped_to_4km_box": 55,
+        "n_segments_dropped_outside_4km_box": 413,
+        "n_blocks": 58,
+        "median_L_m": 228.4,
+        "mean_L_m": 323.8,
+        "sd_L_m": 228.4,
+        "iqr_L_m": [
+          200.6,
+          305.0
+        ],
+        "p10_p90_L_m": [
+          167.5,
+          656.7
+        ],
+        "t_clr_s_w40": 57.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.816,
+          "w40_C90": 0.634,
+          "w45_C108": 0.47
+        },
+        "band_counts": {
+          "lt_140m": 3,
+          "140_to_260m": 34,
+          "ge_260m": 21
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.0517,
+          "band_II_140_to_260m": 0.5862,
+          "band_III_ge_260m": 0.3621
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 216.5
+    },
+    {
+      "city_id": "mexico_city",
+      "name": "Mexico City",
+      "region": "Latin America",
+      "lat": 19.427,
+      "lon": -99.1677,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "mexico_city_4km.json",
+        "size_bytes": 1190242,
+        "sha256_12": "299687d8bf6d",
+        "osm_timestamp_base": "2026-12-05T05:12:05Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 559,
+        "n_spatial_25m_clusters": 306,
+        "n_overpass_splits_added": 57,
+        "n_logical_intersections": 363,
+        "n_mapped_signal_nodes_on_arterials": 369,
+        "n_segments_clipped_to_4km_box": 79,
+        "n_segments_dropped_outside_4km_box": 338,
+        "n_blocks": 396,
+        "median_L_m": 153.5,
+        "mean_L_m": 188.0,
+        "sd_L_m": 140.9,
+        "iqr_L_m": [
+          102.0,
+          213.9
+        ],
+        "p10_p90_L_m": [
+          65.3,
+          359.9
+        ],
+        "t_clr_s_w40": 38.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.548,
+          "w40_C90": 0.426,
+          "w45_C108": 0.316
+        },
+        "band_counts": {
+          "lt_140m": 178,
+          "140_to_260m": 147,
+          "ge_260m": 71
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4495,
+          "band_II_140_to_260m": 0.3712,
+          "band_III_ge_260m": 0.1793
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 178,
+        "n_spatial_25m_clusters": 99,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 100,
+        "n_mapped_signal_nodes_on_arterials": 369,
+        "n_segments_clipped_to_4km_box": 53,
+        "n_segments_dropped_outside_4km_box": 167,
+        "n_blocks": 139,
+        "median_L_m": 281.0,
+        "mean_L_m": 351.4,
+        "sd_L_m": 285.2,
+        "iqr_L_m": [
+          125.1,
+          520.3
+        ],
+        "p10_p90_L_m": [
+          55.2,
+          709.8
+        ],
+        "t_clr_s_w40": 70.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.004,
+          "w40_C90": 0.781,
+          "w45_C108": 0.578
+        },
+        "band_counts": {
+          "lt_140m": 38,
+          "140_to_260m": 28,
+          "ge_260m": 73
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2734,
+          "band_II_140_to_260m": 0.2014,
+          "band_III_ge_260m": 0.5252
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 369,
+        "n_spatial_25m_clusters": 238,
+        "n_overpass_splits_added": 69,
+        "n_logical_intersections": 307,
+        "n_mapped_signal_nodes_on_arterials": 369,
+        "n_segments_clipped_to_4km_box": 53,
+        "n_segments_dropped_outside_4km_box": 167,
+        "n_blocks": 264,
+        "median_L_m": 149.9,
+        "mean_L_m": 181.5,
+        "sd_L_m": 138.5,
+        "iqr_L_m": [
+          106.4,
+          191.9
+        ],
+        "p10_p90_L_m": [
+          78.0,
+          304.6
+        ],
+        "t_clr_s_w40": 37.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.535,
+          "w40_C90": 0.416,
+          "w45_C108": 0.308
+        },
+        "band_counts": {
+          "lt_140m": 121,
+          "140_to_260m": 106,
+          "ge_260m": 37
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4583,
+          "band_II_140_to_260m": 0.4015,
+          "band_III_ge_260m": 0.1402
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 153.5
+    },
+    {
+      "city_id": "buenos_aires",
+      "name": "Buenos Aires",
+      "region": "Latin America",
+      "lat": -34.6037,
+      "lon": -58.3816,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "buenos_aires_4km.json",
+        "size_bytes": 1005699,
+        "sha256_12": "21b9c6391cd9",
+        "osm_timestamp_base": "2026-12-05T05:12:05Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 516,
+        "n_spatial_25m_clusters": 430,
+        "n_overpass_splits_added": 18,
+        "n_logical_intersections": 448,
+        "n_mapped_signal_nodes_on_arterials": 431,
+        "n_segments_clipped_to_4km_box": 46,
+        "n_segments_dropped_outside_4km_box": 159,
+        "n_blocks": 470,
+        "median_L_m": 124.3,
+        "mean_L_m": 127.3,
+        "sd_L_m": 80.5,
+        "iqr_L_m": [
+          93.8,
+          136.0
+        ],
+        "p10_p90_L_m": [
+          60.9,
+          159.2
+        ],
+        "t_clr_s_w40": 31.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.444,
+          "w40_C90": 0.345,
+          "w45_C108": 0.256
+        },
+        "band_counts": {
+          "lt_140m": 377,
+          "140_to_260m": 76,
+          "ge_260m": 17
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.8021,
+          "band_II_140_to_260m": 0.1617,
+          "band_III_ge_260m": 0.0362
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 128,
+        "n_spatial_25m_clusters": 115,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 115,
+        "n_mapped_signal_nodes_on_arterials": 431,
+        "n_segments_clipped_to_4km_box": 39,
+        "n_segments_dropped_outside_4km_box": 89,
+        "n_blocks": 156,
+        "median_L_m": 177.0,
+        "mean_L_m": 306.5,
+        "sd_L_m": 285.3,
+        "iqr_L_m": [
+          68.1,
+          512.1
+        ],
+        "p10_p90_L_m": [
+          50.0,
+          759.2
+        ],
+        "t_clr_s_w40": 44.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.632,
+          "w40_C90": 0.492,
+          "w45_C108": 0.364
+        },
+        "band_counts": {
+          "lt_140m": 71,
+          "140_to_260m": 20,
+          "ge_260m": 65
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4551,
+          "band_II_140_to_260m": 0.1282,
+          "band_III_ge_260m": 0.4167
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 431,
+        "n_spatial_25m_clusters": 391,
+        "n_overpass_splits_added": 20,
+        "n_logical_intersections": 411,
+        "n_mapped_signal_nodes_on_arterials": 431,
+        "n_segments_clipped_to_4km_box": 39,
+        "n_segments_dropped_outside_4km_box": 89,
+        "n_blocks": 363,
+        "median_L_m": 127.6,
+        "mean_L_m": 129.6,
+        "sd_L_m": 56.2,
+        "iqr_L_m": [
+          109.4,
+          137.6
+        ],
+        "p10_p90_L_m": [
+          83.1,
+          157.0
+        ],
+        "t_clr_s_w40": 31.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.456,
+          "w40_C90": 0.354,
+          "w45_C108": 0.263
+        },
+        "band_counts": {
+          "lt_140m": 284,
+          "140_to_260m": 70,
+          "ge_260m": 9
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.7824,
+          "band_II_140_to_260m": 0.1928,
+          "band_III_ge_260m": 0.0248
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 124.2
+    },
+    {
+      "city_id": "sao_paulo",
+      "name": "S\u00e3o Paulo",
+      "region": "Latin America",
+      "lat": -23.5614,
+      "lon": -46.6559,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "sao_paulo_4km.json",
+        "size_bytes": 1208499,
+        "sha256_12": "be53f9b2e345",
+        "osm_timestamp_base": "2026-12-05T05:13:09Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 444,
+        "n_spatial_25m_clusters": 288,
+        "n_overpass_splits_added": 64,
+        "n_logical_intersections": 352,
+        "n_mapped_signal_nodes_on_arterials": 356,
+        "n_segments_clipped_to_4km_box": 81,
+        "n_segments_dropped_outside_4km_box": 264,
+        "n_blocks": 379,
+        "median_L_m": 137.1,
+        "mean_L_m": 187.2,
+        "sd_L_m": 173.0,
+        "iqr_L_m": [
+          91.7,
+          217.7
+        ],
+        "p10_p90_L_m": [
+          59.0,
+          341.0
+        ],
+        "t_clr_s_w40": 34.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.49,
+          "w40_C90": 0.381,
+          "w45_C108": 0.282
+        },
+        "band_counts": {
+          "lt_140m": 193,
+          "140_to_260m": 121,
+          "ge_260m": 65
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5092,
+          "band_II_140_to_260m": 0.3193,
+          "band_III_ge_260m": 0.1715
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 119,
+        "n_spatial_25m_clusters": 85,
+        "n_overpass_splits_added": 4,
+        "n_logical_intersections": 89,
+        "n_mapped_signal_nodes_on_arterials": 356,
+        "n_segments_clipped_to_4km_box": 52,
+        "n_segments_dropped_outside_4km_box": 160,
+        "n_blocks": 107,
+        "median_L_m": 332.5,
+        "mean_L_m": 415.7,
+        "sd_L_m": 345.0,
+        "iqr_L_m": [
+          140.2,
+          538.6
+        ],
+        "p10_p90_L_m": [
+          68.8,
+          872.2
+        ],
+        "t_clr_s_w40": 83.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.188,
+          "w40_C90": 0.924,
+          "w45_C108": 0.684
+        },
+        "band_counts": {
+          "lt_140m": 25,
+          "140_to_260m": 23,
+          "ge_260m": 59
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.2336,
+          "band_II_140_to_260m": 0.215,
+          "band_III_ge_260m": 0.5514
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 356,
+        "n_spatial_25m_clusters": 239,
+        "n_overpass_splits_added": 84,
+        "n_logical_intersections": 323,
+        "n_mapped_signal_nodes_on_arterials": 356,
+        "n_segments_clipped_to_4km_box": 52,
+        "n_segments_dropped_outside_4km_box": 160,
+        "n_blocks": 287,
+        "median_L_m": 143.6,
+        "mean_L_m": 177.9,
+        "sd_L_m": 140.4,
+        "iqr_L_m": [
+          96.3,
+          221.4
+        ],
+        "p10_p90_L_m": [
+          65.2,
+          306.4
+        ],
+        "t_clr_s_w40": 35.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.513,
+          "w40_C90": 0.399,
+          "w45_C108": 0.296
+        },
+        "band_counts": {
+          "lt_140m": 136,
+          "140_to_260m": 108,
+          "ge_260m": 43
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4739,
+          "band_II_140_to_260m": 0.3763,
+          "band_III_ge_260m": 0.1498
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 140.3
+    },
+    {
+      "city_id": "bogota",
+      "name": "Bogot\u00e1",
+      "region": "Latin America",
+      "lat": 4.6486,
+      "lon": -74.063,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "bogota_4km.json",
+        "size_bytes": 1237558,
+        "sha256_12": "cf052ef539a6",
+        "osm_timestamp_base": "2026-12-05T05:13:09Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 519,
+        "n_spatial_25m_clusters": 233,
+        "n_overpass_splits_added": 24,
+        "n_logical_intersections": 257,
+        "n_mapped_signal_nodes_on_arterials": 303,
+        "n_segments_clipped_to_4km_box": 60,
+        "n_segments_dropped_outside_4km_box": 303,
+        "n_blocks": 297,
+        "median_L_m": 149.6,
+        "mean_L_m": 211.3,
+        "sd_L_m": 195.7,
+        "iqr_L_m": [
+          98.1,
+          233.2
+        ],
+        "p10_p90_L_m": [
+          71.7,
+          404.0
+        ],
+        "t_clr_s_w40": 37.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.534,
+          "w40_C90": 0.416,
+          "w45_C108": 0.308
+        },
+        "band_counts": {
+          "lt_140m": 134,
+          "140_to_260m": 100,
+          "ge_260m": 63
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4512,
+          "band_II_140_to_260m": 0.3367,
+          "band_III_ge_260m": 0.2121
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 111,
+        "n_spatial_25m_clusters": 61,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 61,
+        "n_mapped_signal_nodes_on_arterials": 303,
+        "n_segments_clipped_to_4km_box": 44,
+        "n_segments_dropped_outside_4km_box": 210,
+        "n_blocks": 83,
+        "median_L_m": 446.6,
+        "mean_L_m": 454.0,
+        "sd_L_m": 270.7,
+        "iqr_L_m": [
+          254.9,
+          545.4
+        ],
+        "p10_p90_L_m": [
+          99.6,
+          855.9
+        ],
+        "t_clr_s_w40": 111.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.595,
+          "w40_C90": 1.24,
+          "w45_C108": 0.919
+        },
+        "band_counts": {
+          "lt_140m": 12,
+          "140_to_260m": 10,
+          "ge_260m": 61
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.1446,
+          "band_II_140_to_260m": 0.1205,
+          "band_III_ge_260m": 0.7349
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 303,
+        "n_spatial_25m_clusters": 206,
+        "n_overpass_splits_added": 35,
+        "n_logical_intersections": 241,
+        "n_mapped_signal_nodes_on_arterials": 303,
+        "n_segments_clipped_to_4km_box": 44,
+        "n_segments_dropped_outside_4km_box": 210,
+        "n_blocks": 172,
+        "median_L_m": 147.4,
+        "mean_L_m": 200.4,
+        "sd_L_m": 190.7,
+        "iqr_L_m": [
+          100.4,
+          223.1
+        ],
+        "p10_p90_L_m": [
+          75.6,
+          313.0
+        ],
+        "t_clr_s_w40": 36.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.526,
+          "w40_C90": 0.409,
+          "w45_C108": 0.303
+        },
+        "band_counts": {
+          "lt_140m": 80,
+          "140_to_260m": 61,
+          "ge_260m": 31
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4651,
+          "band_II_140_to_260m": 0.3547,
+          "band_III_ge_260m": 0.1802
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 151.0
+    },
+    {
+      "city_id": "cairo",
+      "name": "Cairo",
+      "region": "Africa",
+      "lat": 30.048,
+      "lon": 31.236,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "cairo_4km.json",
+        "size_bytes": 732918,
+        "sha256_12": "222a83adc974",
+        "osm_timestamp_base": "2026-12-05T05:14:13Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 245,
+        "n_spatial_25m_clusters": 164,
+        "n_overpass_splits_added": 6,
+        "n_logical_intersections": 170,
+        "n_mapped_signal_nodes_on_arterials": 43,
+        "n_segments_clipped_to_4km_box": 65,
+        "n_segments_dropped_outside_4km_box": 1230,
+        "n_blocks": 185,
+        "median_L_m": 184.3,
+        "mean_L_m": 262.5,
+        "sd_L_m": 229.6,
+        "iqr_L_m": [
+          86.0,
+          338.5
+        ],
+        "p10_p90_L_m": [
+          52.6,
+          565.7
+        ],
+        "t_clr_s_w40": 46.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.658,
+          "w40_C90": 0.512,
+          "w45_C108": 0.379
+        },
+        "band_counts": {
+          "lt_140m": 70,
+          "140_to_260m": 43,
+          "ge_260m": 72
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3784,
+          "band_II_140_to_260m": 0.2324,
+          "band_III_ge_260m": 0.3892
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 135,
+        "n_spatial_25m_clusters": 98,
+        "n_overpass_splits_added": 2,
+        "n_logical_intersections": 100,
+        "n_mapped_signal_nodes_on_arterials": 43,
+        "n_segments_clipped_to_4km_box": 50,
+        "n_segments_dropped_outside_4km_box": 1069,
+        "n_blocks": 123,
+        "median_L_m": 277.3,
+        "mean_L_m": 354.3,
+        "sd_L_m": 293.8,
+        "iqr_L_m": [
+          89.0,
+          544.3
+        ],
+        "p10_p90_L_m": [
+          54.6,
+          786.8
+        ],
+        "t_clr_s_w40": 69.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.99,
+          "w40_C90": 0.77,
+          "w45_C108": 0.571
+        },
+        "band_counts": {
+          "lt_140m": 42,
+          "140_to_260m": 16,
+          "ge_260m": 65
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3415,
+          "band_II_140_to_260m": 0.1301,
+          "band_III_ge_260m": 0.5285
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 43,
+        "n_spatial_25m_clusters": 41,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 42,
+        "n_mapped_signal_nodes_on_arterials": 43,
+        "n_segments_clipped_to_4km_box": 50,
+        "n_segments_dropped_outside_4km_box": 1069,
+        "n_blocks": 20,
+        "median_L_m": 179.9,
+        "mean_L_m": 196.4,
+        "sd_L_m": 117.8,
+        "iqr_L_m": [
+          90.7,
+          246.7
+        ],
+        "p10_p90_L_m": [
+          78.2,
+          317.3
+        ],
+        "t_clr_s_w40": 45.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.642,
+          "w40_C90": 0.5,
+          "w45_C108": 0.37
+        },
+        "band_counts": {
+          "lt_140m": 7,
+          "140_to_260m": 8,
+          "ge_260m": 5
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.35,
+          "band_II_140_to_260m": 0.4,
+          "band_III_ge_260m": 0.25
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 184.3
+    },
+    {
+      "city_id": "nairobi",
+      "name": "Nairobi",
+      "region": "Africa",
+      "lat": -1.288,
+      "lon": 36.8219,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "nairobi_4km.json",
+        "size_bytes": 533220,
+        "sha256_12": "1113d5f794b4",
+        "osm_timestamp_base": "2026-12-05T05:15:15Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 230,
+        "n_spatial_25m_clusters": 99,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 100,
+        "n_mapped_signal_nodes_on_arterials": 13,
+        "n_segments_clipped_to_4km_box": 47,
+        "n_segments_dropped_outside_4km_box": 292,
+        "n_blocks": 113,
+        "median_L_m": 236.4,
+        "mean_L_m": 359.3,
+        "sd_L_m": 311.3,
+        "iqr_L_m": [
+          86.8,
+          572.9
+        ],
+        "p10_p90_L_m": [
+          48.8,
+          827.8
+        ],
+        "t_clr_s_w40": 59.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.844,
+          "w40_C90": 0.657,
+          "w45_C108": 0.486
+        },
+        "band_counts": {
+          "lt_140m": 41,
+          "140_to_260m": 18,
+          "ge_260m": 54
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3628,
+          "band_II_140_to_260m": 0.1593,
+          "band_III_ge_260m": 0.4779
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 161,
+        "n_spatial_25m_clusters": 80,
+        "n_overpass_splits_added": 1,
+        "n_logical_intersections": 81,
+        "n_mapped_signal_nodes_on_arterials": 13,
+        "n_segments_clipped_to_4km_box": 39,
+        "n_segments_dropped_outside_4km_box": 210,
+        "n_blocks": 93,
+        "median_L_m": 279.9,
+        "mean_L_m": 407.5,
+        "sd_L_m": 346.6,
+        "iqr_L_m": [
+          74.0,
+          645.3
+        ],
+        "p10_p90_L_m": [
+          45.6,
+          860.3
+        ],
+        "t_clr_s_w40": 70.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.0,
+          "w40_C90": 0.778,
+          "w45_C108": 0.576
+        },
+        "band_counts": {
+          "lt_140m": 34,
+          "140_to_260m": 11,
+          "ge_260m": 48
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3656,
+          "band_II_140_to_260m": 0.1183,
+          "band_III_ge_260m": 0.5161
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 13,
+        "n_spatial_25m_clusters": 10,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 10,
+        "n_mapped_signal_nodes_on_arterials": 13,
+        "n_segments_clipped_to_4km_box": 39,
+        "n_segments_dropped_outside_4km_box": 210,
+        "n_blocks": 0,
+        "median_L_m": null,
+        "band_140_260_shares": null,
+        "dominant_band": "Insufficient"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 236.4
+    },
+    {
+      "city_id": "johannesburg",
+      "name": "Johannesburg",
+      "region": "Africa",
+      "lat": -26.1076,
+      "lon": 28.0567,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "johannesburg_4km.json",
+        "size_bytes": 284422,
+        "sha256_12": "26c492f2d8ba",
+        "osm_timestamp_base": "2026-12-05T05:15:15Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 101,
+        "n_spatial_25m_clusters": 38,
+        "n_overpass_splits_added": 21,
+        "n_logical_intersections": 59,
+        "n_mapped_signal_nodes_on_arterials": 100,
+        "n_segments_clipped_to_4km_box": 18,
+        "n_segments_dropped_outside_4km_box": 93,
+        "n_blocks": 62,
+        "median_L_m": 265.0,
+        "mean_L_m": 351.7,
+        "sd_L_m": 215.5,
+        "iqr_L_m": [
+          230.9,
+          406.9
+        ],
+        "p10_p90_L_m": [
+          203.7,
+          554.0
+        ],
+        "t_clr_s_w40": 66.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.946,
+          "w40_C90": 0.736,
+          "w45_C108": 0.545
+        },
+        "band_counts": {
+          "lt_140m": 3,
+          "140_to_260m": 24,
+          "ge_260m": 35
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.0484,
+          "band_II_140_to_260m": 0.3871,
+          "band_III_ge_260m": 0.5645
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 13,
+        "n_spatial_25m_clusters": 4,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 4,
+        "n_mapped_signal_nodes_on_arterials": 100,
+        "n_segments_clipped_to_4km_box": 10,
+        "n_segments_dropped_outside_4km_box": 4,
+        "n_blocks": 4,
+        "median_L_m": 1022.2,
+        "mean_L_m": 1085.7,
+        "sd_L_m": 219.9,
+        "iqr_L_m": [
+          949.9,
+          1158.0
+        ],
+        "p10_p90_L_m": [
+          892.6,
+          1329.7
+        ],
+        "t_clr_s_w40": 255.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 3.651,
+          "w40_C90": 2.839,
+          "w45_C108": 2.103
+        },
+        "band_counts": {
+          "lt_140m": 0,
+          "140_to_260m": 0,
+          "ge_260m": 4
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.0,
+          "band_II_140_to_260m": 0.0,
+          "band_III_ge_260m": 1.0
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 100,
+        "n_spatial_25m_clusters": 38,
+        "n_overpass_splits_added": 32,
+        "n_logical_intersections": 70,
+        "n_mapped_signal_nodes_on_arterials": 100,
+        "n_segments_clipped_to_4km_box": 10,
+        "n_segments_dropped_outside_4km_box": 4,
+        "n_blocks": 72,
+        "median_L_m": 261.9,
+        "mean_L_m": 343.7,
+        "sd_L_m": 207.0,
+        "iqr_L_m": [
+          227.6,
+          408.4
+        ],
+        "p10_p90_L_m": [
+          177.1,
+          552.7
+        ],
+        "t_clr_s_w40": 65.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.935,
+          "w40_C90": 0.728,
+          "w45_C108": 0.539
+        },
+        "band_counts": {
+          "lt_140m": 4,
+          "140_to_260m": 29,
+          "ge_260m": 39
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.0556,
+          "band_II_140_to_260m": 0.4028,
+          "band_III_ge_260m": 0.5417
+        },
+        "dominant_band": "Band_III_ge_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 259.9
+    },
+    {
+      "city_id": "melbourne",
+      "name": "Melbourne",
+      "region": "Oceania",
+      "lat": -37.8136,
+      "lon": 144.9631,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "melbourne_4km.json",
+        "size_bytes": 2980907,
+        "sha256_12": "218c39603245",
+        "osm_timestamp_base": "2026-12-05T05:16:18Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 966,
+        "n_spatial_25m_clusters": 290,
+        "n_overpass_splits_added": 52,
+        "n_logical_intersections": 342,
+        "n_mapped_signal_nodes_on_arterials": 452,
+        "n_segments_clipped_to_4km_box": 71,
+        "n_segments_dropped_outside_4km_box": 332,
+        "n_blocks": 392,
+        "median_L_m": 113.0,
+        "mean_L_m": 147.9,
+        "sd_L_m": 95.5,
+        "iqr_L_m": [
+          91.4,
+          187.1
+        ],
+        "p10_p90_L_m": [
+          60.7,
+          253.6
+        ],
+        "t_clr_s_w40": 28.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.403,
+          "w40_C90": 0.314,
+          "w45_C108": 0.232
+        },
+        "band_counts": {
+          "lt_140m": 244,
+          "140_to_260m": 112,
+          "ge_260m": 36
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6224,
+          "band_II_140_to_260m": 0.2857,
+          "band_III_ge_260m": 0.0918
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 351,
+        "n_spatial_25m_clusters": 131,
+        "n_overpass_splits_added": 3,
+        "n_logical_intersections": 134,
+        "n_mapped_signal_nodes_on_arterials": 452,
+        "n_segments_clipped_to_4km_box": 42,
+        "n_segments_dropped_outside_4km_box": 163,
+        "n_blocks": 160,
+        "median_L_m": 198.0,
+        "mean_L_m": 257.5,
+        "sd_L_m": 209.2,
+        "iqr_L_m": [
+          89.0,
+          369.2
+        ],
+        "p10_p90_L_m": [
+          56.7,
+          586.2
+        ],
+        "t_clr_s_w40": 49.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.707,
+          "w40_C90": 0.55,
+          "w45_C108": 0.407
+        },
+        "band_counts": {
+          "lt_140m": 65,
+          "140_to_260m": 35,
+          "ge_260m": 60
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4062,
+          "band_II_140_to_260m": 0.2188,
+          "band_III_ge_260m": 0.375
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 452,
+        "n_spatial_25m_clusters": 341,
+        "n_overpass_splits_added": 54,
+        "n_logical_intersections": 395,
+        "n_mapped_signal_nodes_on_arterials": 452,
+        "n_segments_clipped_to_4km_box": 42,
+        "n_segments_dropped_outside_4km_box": 163,
+        "n_blocks": 207,
+        "median_L_m": 130.0,
+        "mean_L_m": 167.5,
+        "sd_L_m": 116.5,
+        "iqr_L_m": [
+          105.3,
+          201.0
+        ],
+        "p10_p90_L_m": [
+          82.5,
+          256.9
+        ],
+        "t_clr_s_w40": 32.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.464,
+          "w40_C90": 0.361,
+          "w45_C108": 0.267
+        },
+        "band_counts": {
+          "lt_140m": 126,
+          "140_to_260m": 60,
+          "ge_260m": 21
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.6087,
+          "band_II_140_to_260m": 0.2899,
+          "band_III_ge_260m": 0.1014
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 115.6
+    },
+    {
+      "city_id": "sydney",
+      "name": "Sydney",
+      "region": "Oceania",
+      "lat": -33.873,
+      "lon": 151.209,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "sydney_4km.json",
+        "size_bytes": 1450583,
+        "sha256_12": "765489df0c49",
+        "osm_timestamp_base": "2026-12-05T05:17:17Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 515,
+        "n_spatial_25m_clusters": 220,
+        "n_overpass_splits_added": 13,
+        "n_logical_intersections": 233,
+        "n_mapped_signal_nodes_on_arterials": 349,
+        "n_segments_clipped_to_4km_box": 30,
+        "n_segments_dropped_outside_4km_box": 77,
+        "n_blocks": 234,
+        "median_L_m": 120.7,
+        "mean_L_m": 144.4,
+        "sd_L_m": 105.1,
+        "iqr_L_m": [
+          79.7,
+          172.6
+        ],
+        "p10_p90_L_m": [
+          58.3,
+          231.3
+        ],
+        "t_clr_s_w40": 30.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.431,
+          "w40_C90": 0.335,
+          "w45_C108": 0.248
+        },
+        "band_counts": {
+          "lt_140m": 140,
+          "140_to_260m": 74,
+          "ge_260m": 20
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5983,
+          "band_II_140_to_260m": 0.3162,
+          "band_III_ge_260m": 0.0855
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 134,
+        "n_spatial_25m_clusters": 88,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 88,
+        "n_mapped_signal_nodes_on_arterials": 349,
+        "n_segments_clipped_to_4km_box": 21,
+        "n_segments_dropped_outside_4km_box": 52,
+        "n_blocks": 113,
+        "median_L_m": 187.7,
+        "mean_L_m": 261.5,
+        "sd_L_m": 216.5,
+        "iqr_L_m": [
+          107.4,
+          353.8
+        ],
+        "p10_p90_L_m": [
+          63.0,
+          588.8
+        ],
+        "t_clr_s_w40": 46.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.67,
+          "w40_C90": 0.521,
+          "w45_C108": 0.386
+        },
+        "band_counts": {
+          "lt_140m": 43,
+          "140_to_260m": 27,
+          "ge_260m": 43
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3805,
+          "band_II_140_to_260m": 0.2389,
+          "band_III_ge_260m": 0.3805
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 349,
+        "n_spatial_25m_clusters": 244,
+        "n_overpass_splits_added": 20,
+        "n_logical_intersections": 264,
+        "n_mapped_signal_nodes_on_arterials": 349,
+        "n_segments_clipped_to_4km_box": 21,
+        "n_segments_dropped_outside_4km_box": 52,
+        "n_blocks": 141,
+        "median_L_m": 125.1,
+        "mean_L_m": 147.5,
+        "sd_L_m": 108.9,
+        "iqr_L_m": [
+          85.0,
+          162.4
+        ],
+        "p10_p90_L_m": [
+          63.6,
+          239.5
+        ],
+        "t_clr_s_w40": 31.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.447,
+          "w40_C90": 0.348,
+          "w45_C108": 0.257
+        },
+        "band_counts": {
+          "lt_140m": 81,
+          "140_to_260m": 47,
+          "ge_260m": 13
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5745,
+          "band_II_140_to_260m": 0.3333,
+          "band_III_ge_260m": 0.0922
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 122.8
+    },
+    {
+      "city_id": "auckland",
+      "name": "Auckland",
+      "region": "Oceania",
+      "lat": -36.8509,
+      "lon": 174.7645,
+      "sumo_anchor": false,
+      "snapshot_provenance": {
+        "filename": "auckland_4km.json",
+        "size_bytes": 1357087,
+        "sha256_12": "1dfd56126c56",
+        "osm_timestamp_base": "2026-12-05T05:17:17Z"
+      },
+      "all_arterial_crossings": {
+        "n_raw_junction_nodes": 521,
+        "n_spatial_25m_clusters": 221,
+        "n_overpass_splits_added": 10,
+        "n_logical_intersections": 231,
+        "n_mapped_signal_nodes_on_arterials": 318,
+        "n_segments_clipped_to_4km_box": 30,
+        "n_segments_dropped_outside_4km_box": 150,
+        "n_blocks": 234,
+        "median_L_m": 137.5,
+        "mean_L_m": 171.6,
+        "sd_L_m": 136.6,
+        "iqr_L_m": [
+          87.8,
+          202.5
+        ],
+        "p10_p90_L_m": [
+          57.3,
+          307.2
+        ],
+        "t_clr_s_w40": 34.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.491,
+          "w40_C90": 0.382,
+          "w45_C108": 0.283
+        },
+        "band_counts": {
+          "lt_140m": 120,
+          "140_to_260m": 80,
+          "ge_260m": 34
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.5128,
+          "band_II_140_to_260m": 0.3419,
+          "band_III_ge_260m": 0.1453
+        },
+        "dominant_band": "Band_I_lt_140m"
+      },
+      "major_arterial_crossings": {
+        "n_raw_junction_nodes": 176,
+        "n_spatial_25m_clusters": 131,
+        "n_overpass_splits_added": 0,
+        "n_logical_intersections": 131,
+        "n_mapped_signal_nodes_on_arterials": 318,
+        "n_segments_clipped_to_4km_box": 21,
+        "n_segments_dropped_outside_4km_box": 74,
+        "n_blocks": 154,
+        "median_L_m": 211.2,
+        "mean_L_m": 255.1,
+        "sd_L_m": 190.2,
+        "iqr_L_m": [
+          121.5,
+          333.9
+        ],
+        "p10_p90_L_m": [
+          62.1,
+          496.9
+        ],
+        "t_clr_s_w40": 52.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.754,
+          "w40_C90": 0.587,
+          "w45_C108": 0.435
+        },
+        "band_counts": {
+          "lt_140m": 49,
+          "140_to_260m": 49,
+          "ge_260m": 56
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.3182,
+          "band_II_140_to_260m": 0.3182,
+          "band_III_ge_260m": 0.3636
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "mapped_signal_spacing": {
+        "n_raw_junction_nodes": 318,
+        "n_spatial_25m_clusters": 213,
+        "n_overpass_splits_added": 15,
+        "n_logical_intersections": 228,
+        "n_mapped_signal_nodes_on_arterials": 318,
+        "n_segments_clipped_to_4km_box": 21,
+        "n_segments_dropped_outside_4km_box": 74,
+        "n_blocks": 107,
+        "median_L_m": 141.0,
+        "mean_L_m": 169.7,
+        "sd_L_m": 129.6,
+        "iqr_L_m": [
+          92.8,
+          193.2
+        ],
+        "p10_p90_L_m": [
+          62.6,
+          296.4
+        ],
+        "t_clr_s_w40": 35.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.504,
+          "w40_C90": 0.392,
+          "w45_C108": 0.29
+        },
+        "band_counts": {
+          "lt_140m": 53,
+          "140_to_260m": 38,
+          "ge_260m": 16
+        },
+        "band_shares": {
+          "band_I_lt_140m": 0.4953,
+          "band_II_140_to_260m": 0.3551,
+          "band_III_ge_260m": 0.1495
+        },
+        "dominant_band": "Band_II_140_260m"
+      },
+      "sensitivity_all_no_connectivity_split_median_L_m": 137.3
+    }
+  ],
+  "elapsed_s": 4.34
+}

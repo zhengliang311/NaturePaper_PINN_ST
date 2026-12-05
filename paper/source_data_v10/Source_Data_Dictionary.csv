@@ -1,0 +1,11 @@
+file,column_group,description,unit_note
+Source_Data_Fig1.csv,panel,"Figure panel identifier (`1a`, `1b_trace`, `1b_cycles`, `1c`, `1d`)",categorical
+Source_Data_Fig1.csv,x_or_dev_value,"Time coordinate (`1a`/`1b_trace`), session (`1b_cycles`), weighted diff pp (`1c`), or May 1-18 matched-inflow RMSE (`1d`)",see `unit` col
+Source_Data_Fig1.csv,y_or_conf_value,"Distance (`1a`/`1b_trace`), section ID (`1b_cycles`), CI low (`1c`), or May 21-31 matched-inflow RMSE (`1d`)",see `unit` col
+Source_Data_Fig2.csv,incident_rate_or_phi,Bin center Phi (`2a`) or incident/closure congestion rate (`2b`/`2c`),dimensionless or %
+Source_Data_Fig2.csv,placebo_rate_or_sow,Bin center s/w (`2a`) or matched incident-free comparison rate (`2b`/`2c`),dimensionless or %
+Source_Data_Fig2.csv,rate_ratio_or_shadow_pct,Broad shadow rate % (`2a`) or real/placebo rate ratio (`2b_uncond`/`2c`) incl. Paris narrow-shadow reversal,% or ratio
+Source_Data_Fig3.csv,metric_1..metric_4,Loop washout FNR / platoon FPR / matched FNR (`NA` when 0/0) / denominator (`3a_ngsim`); UDOT RMSE & Pearson r (`3a_udot`); AUROC & sharp bounds & ECE (`3b`); daily coverage & abstention (`3c`); abstention & PPV & pos cov & matched PPV* (`3d`),see `unit` col
+Source_Data_Fig4.csv,"point_estimate, ci95_low, ci95_high","Peak edge occupancy 0-1 (`4a`) or paired % change in Common-OD excess travel time vs fixed with 10,000-resample percentile bootstrap 95% CI (`4b`, `4c`, `4d`)",see `unit` col
+Source_Data_Fig5.csv,primary_value..count_or_prob_aux,ACI coverage & PPV (`5a`); 200-incident 2x2 causal-exit mean delta veh-h/inc (`5b`); 40-shift 90-min mean delta veh-h/shift & per-inc (`5c_agg`); full un-subsampled 40 raw shifts incl. `oracle_vehh` (`5c_shift_raw`); 200 raw test incidents (`5b_inc_raw`); 3-city frozen vs unconnected calibrated summary (`5d`),see `unit` col
+Source_Data_Fig6.csv,L_all/L_sig/L_major_or_band*,"Median arterial spacing (m) across all crossings, mapped OSM traffic signals (`NA` if insufficient), and major crossings (`6a`/`6b`), or continental band shares % for equal-city & block-pooled (`6c`)",m or %
