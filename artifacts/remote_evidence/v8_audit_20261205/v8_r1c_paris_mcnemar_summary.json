@@ -1,0 +1,339 @@
+{
+  "stage": "V8_1C_paris_mcnemar_discordant_pairs_and_clustered_ci",
+  "timezone": "Europe/Paris",
+  "tz_names_observed": {
+    "CEST": 2639
+  },
+  "n_files": 110,
+  "n_raw_closures": 4261,
+  "n_clusters": 499,
+  "strictly_causal_past_only_baseline": {
+    "n_full_unpaired_real": 163,
+    "n_matched_pairs": 149,
+    "paired_1to1_mcnemar_day_clustered": {
+      "prop_dm": {
+        "n_pairs": 149,
+        "n_clusters": 62,
+        "paired_2x2_table": {
+          "n11_both": 24,
+          "n10_real_only": 33,
+          "n01_placebo_only": 12,
+          "n00_neither": 80
+        },
+        "real_rate": 0.3826,
+        "placebo_rate": 0.2416,
+        "rate_ratio": 1.583,
+        "paired_diff": 0.1409,
+        "paired_diff_ci95": [
+          0.0537,
+          0.2282
+        ],
+        "rate_ratio_ci95": [
+          1.2,
+          2.167
+        ],
+        "clustered_paired_diff_ci95": [
+          0.0479,
+          0.2345
+        ],
+        "clustered_rate_ratio_ci95": [
+          1.179,
+          2.154
+        ],
+        "mcnemar_exact_two_sided_p": 0.0024589
+      },
+      "sh_b_dm": {
+        "n_pairs": 149,
+        "n_clusters": 62,
+        "paired_2x2_table": {
+          "n11_both": 11,
+          "n10_real_only": 19,
+          "n01_placebo_only": 16,
+          "n00_neither": 103
+        },
+        "real_rate": 0.2013,
+        "placebo_rate": 0.1812,
+        "rate_ratio": 1.111,
+        "paired_diff": 0.0201,
+        "paired_diff_ci95": [
+          -0.0604,
+          0.1007
+        ],
+        "rate_ratio_ci95": [
+          0.731,
+          1.7
+        ],
+        "clustered_paired_diff_ci95": [
+          -0.0696,
+          0.1143
+        ],
+        "clustered_rate_ratio_ci95": [
+          0.666,
+          1.774
+        ],
+        "mcnemar_exact_two_sided_p": 0.7358788
+      },
+      "sh_n_dm": {
+        "n_pairs": 149,
+        "n_clusters": 62,
+        "paired_2x2_table": {
+          "n11_both": 2,
+          "n10_real_only": 7,
+          "n01_placebo_only": 20,
+          "n00_neither": 120
+        },
+        "real_rate": 0.0604,
+        "placebo_rate": 0.1477,
+        "rate_ratio": 0.409,
+        "paired_diff": -0.0872,
+        "paired_diff_ci95": [
+          -0.1544,
+          -0.0201
+        ],
+        "rate_ratio_ci95": [
+          0.167,
+          0.789
+        ],
+        "clustered_paired_diff_ci95": [
+          -0.1548,
+          -0.0146
+        ],
+        "clustered_rate_ratio_ci95": [
+          0.136,
+          0.857
+        ],
+        "mcnemar_exact_two_sided_p": 0.01915729
+      }
+    },
+    "paired_1to1_mcnemar_arc_clustered": {
+      "prop_dm": {
+        "n_pairs": 149,
+        "n_clusters": 80,
+        "paired_2x2_table": {
+          "n11_both": 24,
+          "n10_real_only": 33,
+          "n01_placebo_only": 12,
+          "n00_neither": 80
+        },
+        "real_rate": 0.3826,
+        "placebo_rate": 0.2416,
+        "rate_ratio": 1.583,
+        "paired_diff": 0.1409,
+        "paired_diff_ci95": [
+          0.0537,
+          0.2282
+        ],
+        "rate_ratio_ci95": [
+          1.2,
+          2.167
+        ],
+        "clustered_paired_diff_ci95": [
+          0.0621,
+          0.2239
+        ],
+        "clustered_rate_ratio_ci95": [
+          1.238,
+          2.069
+        ],
+        "mcnemar_exact_two_sided_p": 0.0024589
+      },
+      "sh_b_dm": {
+        "n_pairs": 149,
+        "n_clusters": 80,
+        "paired_2x2_table": {
+          "n11_both": 11,
+          "n10_real_only": 19,
+          "n01_placebo_only": 16,
+          "n00_neither": 103
+        },
+        "real_rate": 0.2013,
+        "placebo_rate": 0.1812,
+        "rate_ratio": 1.111,
+        "paired_diff": 0.0201,
+        "paired_diff_ci95": [
+          -0.0604,
+          0.1007
+        ],
+        "rate_ratio_ci95": [
+          0.731,
+          1.7
+        ],
+        "clustered_paired_diff_ci95": [
+          -0.0437,
+          0.0902
+        ],
+        "clustered_rate_ratio_ci95": [
+          0.778,
+          1.565
+        ],
+        "mcnemar_exact_two_sided_p": 0.7358788
+      }
+    },
+    "matched_real_auroc_psi": 0.6386
+  },
+  "archive_baseline_reference": {
+    "n_full_unpaired_real": 203,
+    "n_matched_pairs": 191,
+    "paired_1to1_mcnemar_day_clustered": {
+      "prop_dm": {
+        "n_pairs": 191,
+        "n_clusters": 81,
+        "paired_2x2_table": {
+          "n11_both": 14,
+          "n10_real_only": 51,
+          "n01_placebo_only": 18,
+          "n00_neither": 108
+        },
+        "real_rate": 0.3403,
+        "placebo_rate": 0.1675,
+        "rate_ratio": 2.031,
+        "paired_diff": 0.1728,
+        "paired_diff_ci95": [
+          0.089,
+          0.2513
+        ],
+        "rate_ratio_ci95": [
+          1.439,
+          3.0
+        ],
+        "clustered_paired_diff_ci95": [
+          0.0904,
+          0.2547
+        ],
+        "clustered_rate_ratio_ci95": [
+          1.45,
+          3.043
+        ],
+        "mcnemar_exact_two_sided_p": 8.768662e-05
+      },
+      "sh_b_dm": {
+        "n_pairs": 191,
+        "n_clusters": 81,
+        "paired_2x2_table": {
+          "n11_both": 4,
+          "n10_real_only": 19,
+          "n01_placebo_only": 10,
+          "n00_neither": 158
+        },
+        "real_rate": 0.1204,
+        "placebo_rate": 0.0733,
+        "rate_ratio": 1.643,
+        "paired_diff": 0.0471,
+        "paired_diff_ci95": [
+          -0.0105,
+          0.1047
+        ],
+        "rate_ratio_ci95": [
+          0.917,
+          3.286
+        ],
+        "clustered_paired_diff_ci95": [
+          -0.016,
+          0.1094
+        ],
+        "clustered_rate_ratio_ci95": [
+          0.839,
+          3.714
+        ],
+        "mcnemar_exact_two_sided_p": 0.1360459
+      },
+      "sh_n_dm": {
+        "n_pairs": 191,
+        "n_clusters": 81,
+        "paired_2x2_table": {
+          "n11_both": 2,
+          "n10_real_only": 7,
+          "n01_placebo_only": 11,
+          "n00_neither": 171
+        },
+        "real_rate": 0.0471,
+        "placebo_rate": 0.0681,
+        "rate_ratio": 0.692,
+        "paired_diff": -0.0209,
+        "paired_diff_ci95": [
+          -0.0628,
+          0.0209
+        ],
+        "rate_ratio_ci95": [
+          0.286,
+          1.556
+        ],
+        "clustered_paired_diff_ci95": [
+          -0.0728,
+          0.0289
+        ],
+        "clustered_rate_ratio_ci95": [
+          0.261,
+          1.833
+        ],
+        "mcnemar_exact_two_sided_p": 0.4806824
+      }
+    },
+    "paired_1to1_mcnemar_arc_clustered": {
+      "prop_dm": {
+        "n_pairs": 191,
+        "n_clusters": 91,
+        "paired_2x2_table": {
+          "n11_both": 14,
+          "n10_real_only": 51,
+          "n01_placebo_only": 18,
+          "n00_neither": 108
+        },
+        "real_rate": 0.3403,
+        "placebo_rate": 0.1675,
+        "rate_ratio": 2.031,
+        "paired_diff": 0.1728,
+        "paired_diff_ci95": [
+          0.089,
+          0.2513
+        ],
+        "rate_ratio_ci95": [
+          1.439,
+          3.0
+        ],
+        "clustered_paired_diff_ci95": [
+          0.0757,
+          0.2759
+        ],
+        "clustered_rate_ratio_ci95": [
+          1.382,
+          3.133
+        ],
+        "mcnemar_exact_two_sided_p": 8.768662e-05
+      },
+      "sh_b_dm": {
+        "n_pairs": 191,
+        "n_clusters": 91,
+        "paired_2x2_table": {
+          "n11_both": 4,
+          "n10_real_only": 19,
+          "n01_placebo_only": 10,
+          "n00_neither": 158
+        },
+        "real_rate": 0.1204,
+        "placebo_rate": 0.0733,
+        "rate_ratio": 1.643,
+        "paired_diff": 0.0471,
+        "paired_diff_ci95": [
+          -0.0105,
+          0.1047
+        ],
+        "rate_ratio_ci95": [
+          0.917,
+          3.286
+        ],
+        "clustered_paired_diff_ci95": [
+          -0.0101,
+          0.1023
+        ],
+        "clustered_rate_ratio_ci95": [
+          0.9,
+          3.333
+        ],
+        "mcnemar_exact_two_sided_p": 0.1360459
+      }
+    },
+    "matched_real_auroc_psi": 0.629
+  },
+  "elapsed_s": 46.15
+}

@@ -1,0 +1,1079 @@
+{
+  "stage": "V8_1A_udot_biff8_relational_join_cluster_inference_and_5model_conservation",
+  "exact_parameters": {
+    "archive_month": "2018-05",
+    "pre_cycle_clean_threshold": 0.45,
+    "advance_reach_threshold": 0.6,
+    "causal_smoothing_window_s": 5,
+    "wave_w_mps": 4.5,
+    "v_free_mps": 17.88,
+    "n_ec105_preempt_entries_sig7181": 0,
+    "n_ec102_preempt_inputs_sig7181": 33
+  },
+  "biff8_relational_join_signal_7181_may2018": {
+    "sheets_used": {
+      "signals": "Signals",
+      "approaches": "Approaches",
+      "detectors": "Detectors",
+      "movement_types": "MovementTypes",
+      "direction_types": "DirectionTypes",
+      "lane_types": "LaneTypes"
+    },
+    "movement_type_lookup": {
+      "1": "Thru",
+      "2": "Right",
+      "3": "Left",
+      "4": "Thru-Right",
+      "5": "Thru-Left"
+    },
+    "direction_type_lookup": {
+      "1": "Northbound",
+      "2": "Southbound",
+      "3": "Eastbound",
+      "4": "Westbound",
+      "5": "Northeast",
+      "6": "Northwest",
+      "7": "Southeast",
+      "8": "Southwest"
+    },
+    "lane_type_lookup": {
+      "1": "Vehicle",
+      "2": "Bike",
+      "3": "Pedestrian",
+      "4": "Exit",
+      "5": "Light Rail Transit",
+      "6": "Bus",
+      "7": "High Occupancy Vehicle"
+    },
+    "signal_7181_all_versions": [
+      {
+        "VersionID": "1923",
+        "SignalID": "7181",
+        "Start": "2011-01-01",
+        "VersionActionId": 10,
+        "PrimaryName": "700 East",
+        "SecondaryName": "500 South",
+        "Note": "Initial"
+      },
+      {
+        "VersionID": "2005",
+        "SignalID": "7181",
+        "Start": "2018-08-17",
+        "VersionActionId": 4,
+        "PrimaryName": "700 East",
+        "SecondaryName": "500 South",
+        "Note": "IP change"
+      },
+      {
+        "VersionID": "2189",
+        "SignalID": "7181",
+        "Start": "2018-10-31",
+        "VersionActionId": 4,
+        "PrimaryName": "700 East",
+        "SecondaryName": "500 South",
+        "Note": "Detection updates to add SPMs"
+      }
+    ],
+    "signal_7181_active_may2018_version": {
+      "VersionID": "1923",
+      "SignalID": "7181",
+      "Start": "2011-01-01",
+      "VersionActionId": 10,
+      "PrimaryName": "700 East",
+      "SecondaryName": "500 South",
+      "Note": "Initial"
+    },
+    "signal_7181_active_approaches": [
+      {
+        "ApproachID": "3053",
+        "SignalID": "7181",
+        "VersionID": "1923",
+        "Description": "Northbound Phase 2",
+        "ProtectedPhaseNumber": "2",
+        "DirectionTypeID": "1",
+        "DirectionLabel": "Northbound",
+        "MPH": 40,
+        "is_active_may2018_version": true
+      },
+      {
+        "ApproachID": "3054",
+        "SignalID": "7181",
+        "VersionID": "1923",
+        "Description": "Northbound Phase 5",
+        "ProtectedPhaseNumber": "5",
+        "DirectionTypeID": "1",
+        "DirectionLabel": "Northbound",
+        "MPH": "",
+        "is_active_may2018_version": true
+      },
+      {
+        "ApproachID": "3055",
+        "SignalID": "7181",
+        "VersionID": "1923",
+        "Description": "Southbound Phase 1",
+        "ProtectedPhaseNumber": "1",
+        "DirectionTypeID": "2",
+        "DirectionLabel": "Southbound",
+        "MPH": "",
+        "is_active_may2018_version": true
+      },
+      {
+        "ApproachID": "3056",
+        "SignalID": "7181",
+        "VersionID": "1923",
+        "Description": "Southbound Phase 6",
+        "ProtectedPhaseNumber": "6",
+        "DirectionTypeID": "2",
+        "DirectionLabel": "Southbound",
+        "MPH": 40,
+        "is_active_may2018_version": true
+      },
+      {
+        "ApproachID": "3057",
+        "SignalID": "7181",
+        "VersionID": "1923",
+        "Description": "Eastbound Phase 4",
+        "ProtectedPhaseNumber": "4",
+        "DirectionTypeID": "3",
+        "DirectionLabel": "Eastbound",
+        "MPH": "",
+        "is_active_may2018_version": true
+      },
+      {
+        "ApproachID": "3058",
+        "SignalID": "7181",
+        "VersionID": "1923",
+        "Description": "Westbound Phase 8",
+        "ProtectedPhaseNumber": "8",
+        "DirectionTypeID": "4",
+        "DirectionLabel": "Westbound",
+        "MPH": "",
+        "is_active_may2018_version": true
+      }
+    ],
+    "signal_7181_joined_detectors_count": 16,
+    "signal_7181_derived_phases_may2018": {
+      "2": {
+        "n_active_detectors": 4,
+        "advance_detectors": [
+          {
+            "ch": "2",
+            "dist_ft": 380.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru"
+          }
+        ],
+        "stopbar_thru_or_shared_detectors": [
+          {
+            "ch": "19",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 1
+          },
+          {
+            "ch": "20",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 2
+          },
+          {
+            "ch": "21",
+            "dist_ft": 0.0,
+            "MovementTypeID": "4",
+            "MovementLabel": "Thru-Right",
+            "LaneNumber": 1
+          }
+        ],
+        "stopbar_all_near_detectors": [
+          {
+            "ch": "19",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 1
+          },
+          {
+            "ch": "20",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 2
+          },
+          {
+            "ch": "21",
+            "dist_ft": 0.0,
+            "MovementTypeID": "4",
+            "MovementLabel": "Thru-Right",
+            "LaneNumber": 1
+          }
+        ],
+        "all_active_detectors": [
+          {
+            "DetectorID": "718119",
+            "DetChannel": "19",
+            "ApproachID": "3053",
+            "ProtectedPhaseNumber": "2",
+            "DirectionLabel": "Northbound",
+            "ApproachDescription": "Northbound Phase 2",
+            "DistanceFromStopBar_ft": "",
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneTypeID": "1",
+            "LaneTypeLabel": "Vehicle",
+            "LaneNumber": 1,
+            "DateAdded": "2016-03-08",
+            "DateDisabled": "",
+            "active_in_may2018": true
+          },
+          {
+            "DetectorID": "718120",
+            "DetChannel": "20",
+            "ApproachID": "3053",
+            "ProtectedPhaseNumber": "2",
+            "DirectionLabel": "Northbound",
+            "ApproachDescription": "Northbound Phase 2",
+            "DistanceFromStopBar_ft": "",
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneTypeID": "1",
+            "LaneTypeLabel": "Vehicle",
+            "LaneNumber": 2,
+            "DateAdded": "2016-03-08",
+            "DateDisabled": "",
+            "active_in_may2018": true
+          },
+          {
+            "DetectorID": "718121",
+            "DetChannel": "21",
+            "ApproachID": "3053",
+            "ProtectedPhaseNumber": "2",
+            "DirectionLabel": "Northbound",
+            "ApproachDescription": "Northbound Phase 2",
+            "DistanceFromStopBar_ft": "",
+            "MovementTypeID": "4",
+            "MovementLabel": "Thru-Right",
+            "LaneTypeID": "1",
+            "LaneTypeLabel": "Vehicle",
+            "LaneNumber": 1,
+            "DateAdded": "2016-03-08",
+            "DateDisabled": "",
+            "active_in_may2018": true
+          },
+          {
+            "DetectorID": "718102",
+            "DetChannel": "2",
+            "ApproachID": "3053",
+            "ProtectedPhaseNumber": "2",
+            "DirectionLabel": "Northbound",
+            "ApproachDescription": "Northbound Phase 2",
+            "DistanceFromStopBar_ft": 380,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneTypeID": "1",
+            "LaneTypeLabel": "Vehicle",
+            "LaneNumber": 1,
+            "DateAdded": "2017-06-03",
+            "DateDisabled": "",
+            "active_in_may2018": true
+          }
+        ]
+      },
+      "6": {
+        "n_active_detectors": 4,
+        "advance_detectors": [
+          {
+            "ch": "4",
+            "dist_ft": 390.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru"
+          }
+        ],
+        "stopbar_thru_or_shared_detectors": [
+          {
+            "ch": "32",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 1
+          },
+          {
+            "ch": "33",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 2
+          },
+          {
+            "ch": "34",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 3
+          }
+        ],
+        "stopbar_all_near_detectors": [
+          {
+            "ch": "32",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 1
+          },
+          {
+            "ch": "33",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 2
+          },
+          {
+            "ch": "34",
+            "dist_ft": 0.0,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneNumber": 3
+          }
+        ],
+        "all_active_detectors": [
+          {
+            "DetectorID": "718132",
+            "DetChannel": "32",
+            "ApproachID": "3056",
+            "ProtectedPhaseNumber": "6",
+            "DirectionLabel": "Southbound",
+            "ApproachDescription": "Southbound Phase 6",
+            "DistanceFromStopBar_ft": "",
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneTypeID": "1",
+            "LaneTypeLabel": "Vehicle",
+            "LaneNumber": 1,
+            "DateAdded": "2016-03-08",
+            "DateDisabled": "",
+            "active_in_may2018": true
+          },
+          {
+            "DetectorID": "718133",
+            "DetChannel": "33",
+            "ApproachID": "3056",
+            "ProtectedPhaseNumber": "6",
+            "DirectionLabel": "Southbound",
+            "ApproachDescription": "Southbound Phase 6",
+            "DistanceFromStopBar_ft": "",
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneTypeID": "1",
+            "LaneTypeLabel": "Vehicle",
+            "LaneNumber": 2,
+            "DateAdded": "2016-03-08",
+            "DateDisabled": "",
+            "active_in_may2018": true
+          },
+          {
+            "DetectorID": "718134",
+            "DetChannel": "34",
+            "ApproachID": "3056",
+            "ProtectedPhaseNumber": "6",
+            "DirectionLabel": "Southbound",
+            "ApproachDescription": "Southbound Phase 6",
+            "DistanceFromStopBar_ft": "",
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneTypeID": "1",
+            "LaneTypeLabel": "Vehicle",
+            "LaneNumber": 3,
+            "DateAdded": "2016-03-08",
+            "DateDisabled": "",
+            "active_in_may2018": true
+          },
+          {
+            "DetectorID": "718104",
+            "DetChannel": "4",
+            "ApproachID": "3056",
+            "ProtectedPhaseNumber": "6",
+            "DirectionLabel": "Southbound",
+            "ApproachDescription": "Southbound Phase 6",
+            "DistanceFromStopBar_ft": 390,
+            "MovementTypeID": "1",
+            "MovementLabel": "Thru",
+            "LaneTypeID": "1",
+            "LaneTypeLabel": "Vehicle",
+            "LaneNumber": 1,
+            "DateAdded": "2017-06-03",
+            "DateDisabled": "",
+            "active_in_may2018": true
+          }
+        ]
+      }
+    }
+  },
+  "signal_7181_cycles_relationally_joined": {
+    "config_tag": "relationally_joined_may2018",
+    "total_clean_cycles": 5471,
+    "n_unique_days": 23,
+    "n_unique_day_approach_clusters": 46,
+    "by_regime": {
+      "subcritical_psi_lt_1": {
+        "n_cycles": 5471,
+        "n_reach_adv": 464,
+        "reach_rate": 0.0848,
+        "n_post_green_first_reach": 202,
+        "post_green_uncond_rate": 0.0369,
+        "post_green_cond_given_reach": 0.4353,
+        "median_post_green_lag_s": 19.0,
+        "iqr_post_green_lag_s": [
+          11.0,
+          30.0
+        ]
+      },
+      "shadow_wedge_1_minus_sow_to_1": {
+        "n_cycles": 0,
+        "n_reach_adv": 0,
+        "reach_rate": 0.0,
+        "n_post_green_first_reach": 0,
+        "post_green_uncond_rate": 0.0,
+        "post_green_cond_given_reach": null,
+        "median_post_green_lag_s": null,
+        "iqr_post_green_lag_s": null
+      },
+      "supercritical_phi_ge_1": {
+        "n_cycles": 0,
+        "n_reach_adv": 0,
+        "reach_rate": 0.0,
+        "n_post_green_first_reach": 0,
+        "post_green_uncond_rate": 0.0,
+        "post_green_cond_given_reach": null,
+        "median_post_green_lag_s": null,
+        "iqr_post_green_lag_s": null
+      }
+    },
+    "primary_day_clustered_contrasts": {
+      "general_adv_reach_wedge_vs_subcritical": {
+        "cluster_key": "day",
+        "n_clusters_total": 23,
+        "n_clusters_with_both_regimes": 0,
+        "table_2x2_cycles": [
+          [
+            0,
+            0
+          ],
+          [
+            464,
+            5007
+          ]
+        ],
+        "treat_rate": null,
+        "ctrl_rate": 0.0848,
+        "risk_diff": null,
+        "risk_diff_cluster_ci95": null,
+        "rate_ratio": null,
+        "rate_ratio_cluster_ci95": null,
+        "day_cluster_weighted_perm_p": null,
+        "unclustered_fisher_p_secondary_ref": null
+      },
+      "strict_post_green_first_reach_wedge_vs_subcritical": {
+        "cluster_key": "day",
+        "n_clusters_total": 23,
+        "n_clusters_with_both_regimes": 0,
+        "table_2x2_cycles": [
+          [
+            0,
+            0
+          ],
+          [
+            202,
+            5269
+          ]
+        ],
+        "treat_rate": null,
+        "ctrl_rate": 0.0369,
+        "risk_diff": null,
+        "risk_diff_cluster_ci95": null,
+        "rate_ratio": null,
+        "rate_ratio_cluster_ci95": null,
+        "day_cluster_weighted_perm_p": null,
+        "unclustered_fisher_p_secondary_ref": null
+      }
+    },
+    "day_approach_clustered_contrasts": {
+      "general_adv_reach_wedge_vs_subcritical": {
+        "cluster_key": "day_dir",
+        "n_clusters_total": 46,
+        "n_clusters_with_both_regimes": 0,
+        "table_2x2_cycles": [
+          [
+            0,
+            0
+          ],
+          [
+            464,
+            5007
+          ]
+        ],
+        "treat_rate": null,
+        "ctrl_rate": 0.0848,
+        "risk_diff": null,
+        "risk_diff_cluster_ci95": null,
+        "rate_ratio": null,
+        "rate_ratio_cluster_ci95": null,
+        "day_cluster_weighted_perm_p": null,
+        "unclustered_fisher_p_secondary_ref": null
+      },
+      "strict_post_green_first_reach_wedge_vs_subcritical": {
+        "cluster_key": "day_dir",
+        "n_clusters_total": 46,
+        "n_clusters_with_both_regimes": 0,
+        "table_2x2_cycles": [
+          [
+            0,
+            0
+          ],
+          [
+            202,
+            5269
+          ]
+        ],
+        "treat_rate": null,
+        "ctrl_rate": 0.0369,
+        "risk_diff": null,
+        "risk_diff_cluster_ci95": null,
+        "rate_ratio": null,
+        "rate_ratio_cluster_ci95": null,
+        "day_cluster_weighted_perm_p": null,
+        "unclustered_fisher_p_secondary_ref": null
+      }
+    }
+  },
+  "signal_7181_cycles_v7_2lane_sensitivity": {
+    "config_tag": "v7_2lane_reference",
+    "total_clean_cycles": 5471,
+    "n_unique_days": 23,
+    "n_unique_day_approach_clusters": 46,
+    "by_regime": {
+      "subcritical_psi_lt_1": {
+        "n_cycles": 4776,
+        "n_reach_adv": 372,
+        "reach_rate": 0.0779,
+        "n_post_green_first_reach": 164,
+        "post_green_uncond_rate": 0.0343,
+        "post_green_cond_given_reach": 0.4409,
+        "median_post_green_lag_s": 18.0,
+        "iqr_post_green_lag_s": [
+          10.0,
+          27.0
+        ]
+      },
+      "shadow_wedge_1_minus_sow_to_1": {
+        "n_cycles": 691,
+        "n_reach_adv": 92,
+        "reach_rate": 0.1331,
+        "n_post_green_first_reach": 38,
+        "post_green_uncond_rate": 0.055,
+        "post_green_cond_given_reach": 0.413,
+        "median_post_green_lag_s": 28.0,
+        "iqr_post_green_lag_s": [
+          18.2,
+          49.2
+        ]
+      },
+      "supercritical_phi_ge_1": {
+        "n_cycles": 4,
+        "n_reach_adv": 0,
+        "reach_rate": 0.0,
+        "n_post_green_first_reach": 0,
+        "post_green_uncond_rate": 0.0,
+        "post_green_cond_given_reach": null,
+        "median_post_green_lag_s": null,
+        "iqr_post_green_lag_s": null
+      }
+    },
+    "primary_day_clustered_contrasts": {
+      "general_adv_reach_wedge_vs_subcritical": {
+        "cluster_key": "day",
+        "n_clusters_total": 23,
+        "n_clusters_with_both_regimes": 22,
+        "n_clusters_treat_gt_ctrl": 18,
+        "table_2x2_cycles": [
+          [
+            92,
+            599
+          ],
+          [
+            372,
+            4404
+          ]
+        ],
+        "treat_rate": 0.1331,
+        "treat_cluster_ci95": [
+          0.1135,
+          0.1537
+        ],
+        "ctrl_rate": 0.0779,
+        "ctrl_cluster_ci95": [
+          0.0709,
+          0.085
+        ],
+        "risk_diff": 0.0553,
+        "risk_diff_cluster_ci95": [
+          0.0328,
+          0.0779
+        ],
+        "rate_ratio": 1.709,
+        "rate_ratio_cluster_ci95": [
+          1.404,
+          2.05
+        ],
+        "day_cluster_weighted_diff": 0.0536,
+        "day_cluster_weighted_perm_p": 0.00049995,
+        "day_cluster_unweighted_diff": 0.0532,
+        "day_cluster_unweighted_perm_p": 0.00039996,
+        "unclustered_fisher_p_secondary_ref": 5.046666e-06
+      },
+      "strict_post_green_first_reach_wedge_vs_subcritical": {
+        "cluster_key": "day",
+        "n_clusters_total": 23,
+        "n_clusters_with_both_regimes": 22,
+        "n_clusters_treat_gt_ctrl": 15,
+        "table_2x2_cycles": [
+          [
+            38,
+            653
+          ],
+          [
+            164,
+            4612
+          ]
+        ],
+        "treat_rate": 0.055,
+        "treat_cluster_ci95": [
+          0.0397,
+          0.0708
+        ],
+        "ctrl_rate": 0.0343,
+        "ctrl_cluster_ci95": [
+          0.0298,
+          0.0388
+        ],
+        "risk_diff": 0.0207,
+        "risk_diff_cluster_ci95": [
+          0.0056,
+          0.0364
+        ],
+        "rate_ratio": 1.601,
+        "rate_ratio_cluster_ci95": [
+          1.161,
+          2.102
+        ],
+        "day_cluster_weighted_diff": 0.0203,
+        "day_cluster_weighted_perm_p": 0.01879812,
+        "day_cluster_unweighted_diff": 0.0209,
+        "day_cluster_unweighted_perm_p": 0.01829817,
+        "unclustered_fisher_p_secondary_ref": 0.009509323
+      }
+    },
+    "day_approach_clustered_contrasts": {
+      "general_adv_reach_wedge_vs_subcritical": {
+        "cluster_key": "day_dir",
+        "n_clusters_total": 46,
+        "n_clusters_with_both_regimes": 22,
+        "n_clusters_treat_gt_ctrl": 12,
+        "table_2x2_cycles": [
+          [
+            92,
+            599
+          ],
+          [
+            372,
+            4404
+          ]
+        ],
+        "treat_rate": 0.1331,
+        "treat_cluster_ci95": [
+          0.1133,
+          0.1541
+        ],
+        "ctrl_rate": 0.0779,
+        "ctrl_cluster_ci95": [
+          0.0685,
+          0.088
+        ],
+        "risk_diff": 0.0553,
+        "risk_diff_cluster_ci95": [
+          0.0322,
+          0.0796
+        ],
+        "rate_ratio": 1.709,
+        "rate_ratio_cluster_ci95": [
+          1.384,
+          2.105
+        ],
+        "day_cluster_weighted_diff": 0.0267,
+        "day_cluster_weighted_perm_p": 0.06709329,
+        "day_cluster_unweighted_diff": 0.0258,
+        "day_cluster_unweighted_perm_p": 0.06819318,
+        "unclustered_fisher_p_secondary_ref": 5.046666e-06
+      },
+      "strict_post_green_first_reach_wedge_vs_subcritical": {
+        "cluster_key": "day_dir",
+        "n_clusters_total": 46,
+        "n_clusters_with_both_regimes": 22,
+        "n_clusters_treat_gt_ctrl": 10,
+        "table_2x2_cycles": [
+          [
+            38,
+            653
+          ],
+          [
+            164,
+            4612
+          ]
+        ],
+        "treat_rate": 0.055,
+        "treat_cluster_ci95": [
+          0.0397,
+          0.0708
+        ],
+        "ctrl_rate": 0.0343,
+        "ctrl_cluster_ci95": [
+          0.029,
+          0.0403
+        ],
+        "risk_diff": 0.0207,
+        "risk_diff_cluster_ci95": [
+          0.005,
+          0.0373
+        ],
+        "rate_ratio": 1.601,
+        "rate_ratio_cluster_ci95": [
+          1.139,
+          2.187
+        ],
+        "day_cluster_weighted_diff": 0.0075,
+        "day_cluster_weighted_perm_p": 0.4088591,
+        "day_cluster_unweighted_diff": 0.0074,
+        "day_cluster_unweighted_perm_p": 0.4393561,
+        "unclustered_fisher_p_secondary_ref": 0.009509323
+      }
+    }
+  },
+  "signal_7181_5model_conservation_relationally_joined": {
+    "config_label": "biff8_relationally_joined_may2018",
+    "approaches_config": [
+      {
+        "name": "Ph2_NB_RelJoined",
+        "phase": "2",
+        "L_m": 115.82,
+        "adv": "2",
+        "adv_pulses_may2018": 711208,
+        "stop": [
+          "19",
+          "20"
+        ],
+        "stop_pulses_may2018": {
+          "19": 222273,
+          "20": 247800
+        },
+        "n_lanes": 2,
+        "strict_thru_channels_from_biff8": [
+          "19",
+          "20"
+        ],
+        "all_thru_or_shared_channels_from_biff8": [
+          "19",
+          "20",
+          "21"
+        ]
+      },
+      {
+        "name": "Ph6_SB_RelJoined",
+        "phase": "6",
+        "L_m": 118.87,
+        "adv": "4",
+        "adv_pulses_may2018": 946369,
+        "stop": [
+          "32",
+          "33",
+          "34"
+        ],
+        "stop_pulses_may2018": {
+          "32": 180641,
+          "33": 203693,
+          "34": 188328
+        },
+        "n_lanes": 3,
+        "strict_thru_channels_from_biff8": [
+          "32",
+          "33",
+          "34"
+        ],
+        "all_thru_or_shared_channels_from_biff8": [
+          "32",
+          "33",
+          "34"
+        ]
+      }
+    ],
+    "operator_note": "Lumped models (CycleAvg, PointQueue) map total link queue to a 29-m zone capacity proxy min(1, Q/C_zone); Newell-LTM maps stopped downstream count to min(1, Q_stop/C_zone); Godunov-CTM reports the physical terminal 29-m cell occupancy.",
+    "DEV_May01_18": {
+      "n_approach_days": 28,
+      "total_raw_advance_arrivals": 116416.0,
+      "global_max_stepwise_mass_error": 3.669e-10,
+      "models": {
+        "CycleAvg_4h_Const": {
+          "rmse_10s_link_avg": 0.6807,
+          "rmse_10s_stopzone_scaled": 0.675,
+          "vs_cycleavg_4h_pct": 0.0,
+          "vs_cycleavg_108s_rolling_pct": 0.65,
+          "pearson_r_stopzone": -0.0484,
+          "max_stepwise_mass_conservation_error": 3.669e-10,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "CycleAvg_108s_Rolling": {
+          "rmse_10s_link_avg": 0.6794,
+          "rmse_10s_stopzone_scaled": 0.6707,
+          "vs_cycleavg_4h_pct": -0.64,
+          "vs_cycleavg_108s_rolling_pct": 0.0,
+          "pearson_r_stopzone": 0.0212,
+          "max_stepwise_mass_conservation_error": 9.562e-11,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "PointQueue": {
+          "rmse_10s_link_avg": 0.6226,
+          "rmse_10s_stopzone_scaled": 0.5035,
+          "vs_cycleavg_4h_pct": -25.41,
+          "vs_cycleavg_108s_rolling_pct": -24.93,
+          "pearson_r_stopzone": 0.5778,
+          "max_stepwise_mass_conservation_error": 7.185e-11,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "Newell_LTM": {
+          "rmse_10s_link_avg": 0.5739,
+          "rmse_10s_stopzone_scaled": 0.469,
+          "vs_cycleavg_4h_pct": -30.52,
+          "vs_cycleavg_108s_rolling_pct": -30.07,
+          "pearson_r_stopzone": 0.6242,
+          "max_stepwise_mass_conservation_error": 7.564e-11,
+          "total_unadmitted_veh": 4601.64,
+          "unadmitted_pct_of_arrivals": 3.9528
+        },
+        "Godunov_CTM": {
+          "rmse_10s_link_avg": 0.4584,
+          "rmse_10s_stopzone_scaled": 0.4584,
+          "vs_cycleavg_4h_pct": -32.08,
+          "vs_cycleavg_108s_rolling_pct": -31.65,
+          "pearson_r_stopzone": 0.6312,
+          "max_stepwise_mass_conservation_error": 7.232e-11,
+          "total_unadmitted_veh": 4600.3,
+          "unadmitted_pct_of_arrivals": 3.9516
+        }
+      }
+    },
+    "CONF_May21_31": {
+      "n_approach_days": 18,
+      "total_raw_advance_arrivals": 71883.0,
+      "global_max_stepwise_mass_error": 3.259e-10,
+      "models": {
+        "CycleAvg_4h_Const": {
+          "rmse_10s_link_avg": 0.6603,
+          "rmse_10s_stopzone_scaled": 0.655,
+          "vs_cycleavg_4h_pct": 0.0,
+          "vs_cycleavg_108s_rolling_pct": 0.66,
+          "pearson_r_stopzone": -0.0202,
+          "max_stepwise_mass_conservation_error": 3.259e-10,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "CycleAvg_108s_Rolling": {
+          "rmse_10s_link_avg": 0.659,
+          "rmse_10s_stopzone_scaled": 0.6507,
+          "vs_cycleavg_4h_pct": -0.65,
+          "vs_cycleavg_108s_rolling_pct": 0.0,
+          "pearson_r_stopzone": 0.0369,
+          "max_stepwise_mass_conservation_error": 5.943e-11,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "PointQueue": {
+          "rmse_10s_link_avg": 0.6076,
+          "rmse_10s_stopzone_scaled": 0.4954,
+          "vs_cycleavg_4h_pct": -24.36,
+          "vs_cycleavg_108s_rolling_pct": -23.87,
+          "pearson_r_stopzone": 0.5754,
+          "max_stepwise_mass_conservation_error": 9.012e-11,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "Newell_LTM": {
+          "rmse_10s_link_avg": 0.5598,
+          "rmse_10s_stopzone_scaled": 0.459,
+          "vs_cycleavg_4h_pct": -29.93,
+          "vs_cycleavg_108s_rolling_pct": -29.47,
+          "pearson_r_stopzone": 0.6249,
+          "max_stepwise_mass_conservation_error": 8.112e-11,
+          "total_unadmitted_veh": 2777.53,
+          "unadmitted_pct_of_arrivals": 3.864
+        },
+        "Godunov_CTM": {
+          "rmse_10s_link_avg": 0.4484,
+          "rmse_10s_stopzone_scaled": 0.4484,
+          "vs_cycleavg_4h_pct": -31.54,
+          "vs_cycleavg_108s_rolling_pct": -31.09,
+          "pearson_r_stopzone": 0.6341,
+          "max_stepwise_mass_conservation_error": 7.479e-11,
+          "total_unadmitted_veh": 2777.53,
+          "unadmitted_pct_of_arrivals": 3.864
+        }
+      }
+    }
+  },
+  "signal_7181_5model_conservation_v7_2lane_sensitivity": {
+    "config_label": "v7_legacy_2lane_reference",
+    "approaches_config": [
+      {
+        "name": "Ph2_NB_v7Legacy",
+        "phase": "2",
+        "L_m": 115.82,
+        "adv": "2",
+        "stop": [
+          "19",
+          "20",
+          "21"
+        ],
+        "n_lanes": 2
+      },
+      {
+        "name": "Ph6_SB_v7Legacy",
+        "phase": "6",
+        "L_m": 118.87,
+        "adv": "4",
+        "stop": [
+          "32",
+          "33",
+          "34"
+        ],
+        "n_lanes": 2
+      }
+    ],
+    "operator_note": "Lumped models (CycleAvg, PointQueue) map total link queue to a 29-m zone capacity proxy min(1, Q/C_zone); Newell-LTM maps stopped downstream count to min(1, Q_stop/C_zone); Godunov-CTM reports the physical terminal 29-m cell occupancy.",
+    "DEV_May01_18": {
+      "n_approach_days": 28,
+      "total_raw_advance_arrivals": 116416.0,
+      "global_max_stepwise_mass_error": 5.853e-10,
+      "models": {
+        "CycleAvg_4h_Const": {
+          "rmse_10s_link_avg": 0.6592,
+          "rmse_10s_stopzone_scaled": 0.6367,
+          "vs_cycleavg_4h_pct": 0.0,
+          "vs_cycleavg_108s_rolling_pct": 2.14,
+          "pearson_r_stopzone": 0.1058,
+          "max_stepwise_mass_conservation_error": 5.853e-10,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "CycleAvg_108s_Rolling": {
+          "rmse_10s_link_avg": 0.6536,
+          "rmse_10s_stopzone_scaled": 0.6234,
+          "vs_cycleavg_4h_pct": -2.1,
+          "vs_cycleavg_108s_rolling_pct": 0.0,
+          "pearson_r_stopzone": 0.1385,
+          "max_stepwise_mass_conservation_error": 1.795e-10,
+          "total_unadmitted_veh": 5.32,
+          "unadmitted_pct_of_arrivals": 0.0046
+        },
+        "PointQueue": {
+          "rmse_10s_link_avg": 0.5842,
+          "rmse_10s_stopzone_scaled": 0.4532,
+          "vs_cycleavg_4h_pct": -28.82,
+          "vs_cycleavg_108s_rolling_pct": -27.3,
+          "pearson_r_stopzone": 0.6337,
+          "max_stepwise_mass_conservation_error": 1.573e-10,
+          "total_unadmitted_veh": 16.07,
+          "unadmitted_pct_of_arrivals": 0.0138
+        },
+        "Newell_LTM": {
+          "rmse_10s_link_avg": 0.5251,
+          "rmse_10s_stopzone_scaled": 0.4189,
+          "vs_cycleavg_4h_pct": -34.21,
+          "vs_cycleavg_108s_rolling_pct": -32.8,
+          "pearson_r_stopzone": 0.6782,
+          "max_stepwise_mass_conservation_error": 1.228e-10,
+          "total_unadmitted_veh": 7396.08,
+          "unadmitted_pct_of_arrivals": 6.3531
+        },
+        "Godunov_CTM": {
+          "rmse_10s_link_avg": 0.4135,
+          "rmse_10s_stopzone_scaled": 0.4135,
+          "vs_cycleavg_4h_pct": -35.06,
+          "vs_cycleavg_108s_rolling_pct": -33.67,
+          "pearson_r_stopzone": 0.6796,
+          "max_stepwise_mass_conservation_error": 1.072e-10,
+          "total_unadmitted_veh": 7364.07,
+          "unadmitted_pct_of_arrivals": 6.3257
+        }
+      }
+    },
+    "CONF_May21_31": {
+      "n_approach_days": 18,
+      "total_raw_advance_arrivals": 71883.0,
+      "global_max_stepwise_mass_error": 6.96e-10,
+      "models": {
+        "CycleAvg_4h_Const": {
+          "rmse_10s_link_avg": 0.6356,
+          "rmse_10s_stopzone_scaled": 0.6144,
+          "vs_cycleavg_4h_pct": 0.0,
+          "vs_cycleavg_108s_rolling_pct": 2.19,
+          "pearson_r_stopzone": 0.1192,
+          "max_stepwise_mass_conservation_error": 6.96e-10,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "CycleAvg_108s_Rolling": {
+          "rmse_10s_link_avg": 0.6298,
+          "rmse_10s_stopzone_scaled": 0.6012,
+          "vs_cycleavg_4h_pct": -2.14,
+          "vs_cycleavg_108s_rolling_pct": 0.0,
+          "pearson_r_stopzone": 0.1513,
+          "max_stepwise_mass_conservation_error": 1.176e-10,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "PointQueue": {
+          "rmse_10s_link_avg": 0.5666,
+          "rmse_10s_stopzone_scaled": 0.4422,
+          "vs_cycleavg_4h_pct": -28.02,
+          "vs_cycleavg_108s_rolling_pct": -26.45,
+          "pearson_r_stopzone": 0.6273,
+          "max_stepwise_mass_conservation_error": 1.716e-10,
+          "total_unadmitted_veh": 0.0,
+          "unadmitted_pct_of_arrivals": 0.0
+        },
+        "Newell_LTM": {
+          "rmse_10s_link_avg": 0.509,
+          "rmse_10s_stopzone_scaled": 0.4064,
+          "vs_cycleavg_4h_pct": -33.85,
+          "vs_cycleavg_108s_rolling_pct": -32.41,
+          "pearson_r_stopzone": 0.675,
+          "max_stepwise_mass_conservation_error": 1.234e-10,
+          "total_unadmitted_veh": 4526.6,
+          "unadmitted_pct_of_arrivals": 6.2972
+        },
+        "Godunov_CTM": {
+          "rmse_10s_link_avg": 0.3994,
+          "rmse_10s_stopzone_scaled": 0.3994,
+          "vs_cycleavg_4h_pct": -35.0,
+          "vs_cycleavg_108s_rolling_pct": -33.57,
+          "pearson_r_stopzone": 0.6809,
+          "max_stepwise_mass_conservation_error": 1.163e-10,
+          "total_unadmitted_veh": 4478.61,
+          "unadmitted_pct_of_arrivals": 6.2304
+        }
+      }
+    }
+  },
+  "elapsed_s": 66.78
+}

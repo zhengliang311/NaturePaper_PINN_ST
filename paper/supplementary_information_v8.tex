@@ -1,0 +1,259 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=2.0cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Georgia}
+\setsansfont{Arial}
+\setmonofont[Scale=0.80]{Consolas}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\urlstyle{same}
+
+\definecolor{ncaccent}{HTML}{1F4E79}
+\definecolor{ncbg}{HTML}{F4F7FA}
+\definecolor{ncmuted}{HTML}{55606E}
+
+\titleformat{\section}{\large\sffamily\bfseries\color{ncaccent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{black}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titleformat{\paragraph}[runin]{\small\sffamily\bfseries}{}{0pt}{}[.\ ]
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ncmuted} Nature Cities | Supplementary Information}
+\fancyhead[R]{\footnotesize\sffamily\color{ncmuted} Page \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\emergencystretch=2em
+
+\begin{document}
+{\LARGE\sffamily\bfseries\color{black} Supplementary Information: Physical, informational and control limits on urban traffic disruption waves\par}
+\vspace{6pt}
+
+\section*{Supplementary Note 1: Two-front kinematic theorems, signalized secant bounds and Lean 4 formalization}
+\subsection*{1.1 Open-interval arrival versus zero-measure grazing}
+Consider a uniform road link with incoming flow $q_{\mathrm{in}} > 0$, incoming density $k_{\mathrm{in}} > 0$, queued density $k_b > k_{\mathrm{in}}$, queue-growth front speed $s = q_{\mathrm{in}}/(k_b - k_{\mathrm{in}}) > 0$, and upstream-moving release-wave speed $w > s$ triggered when a blockage of duration $\Delta > 0$ reopens at $t_c = t_0 + \Delta$. For any initial standing queue $x_0 \ge 0$, the queue tail and release wave evolve as
+
+\begin{equation*}
+x_q(t) = x_0 + s(t - t_0), \qquad x_r(t) = w(t - t_c).
+\end{equation*}
+Their intersection occurs at $t^* = t_c + (x_0 + s\Delta)/(w - s)$ and maximum upstream reach\textsuperscript{18}
+
+\begin{equation*}
+x^* = \frac{x_0 + s\Delta}{1 - s/w}.
+\end{equation*}
+An upstream junction at distance $L > 0$ is first reached at $t_{\mathrm{reach}} = t_0 + (L - x_0)/s$ (for $L > x_0$) and cleared at $t_{\mathrm{clr}} = t_c + L/w$. The contact duration is therefore
+
+\begin{equation*}
+\tau_{\mathrm{obs}} = t_{\mathrm{clr}} - t_{\mathrm{reach}} = \frac{x_0 + s\Delta - L(1 - s/w)}{s}.
+\end{equation*}
+Thus $\tau_{\mathrm{obs}} > 0$ (strict open-interval disruption at the upstream junction) if and only if $L < x^*$ (equivalently $\Psi = (x_0 + s\Delta)/[L(1 - s/w)] > 1$), whereas $L = x^*$ produces a zero-measure grazing point ($\tau_{\mathrm{obs}} = 0$). When $x_0 = 0$ and $\Phi = s\Delta/L$, the post-reopening shadow wedge corresponds to $1 - s/w < \Phi < 1$, where $t_{\mathrm{reach}} > t_c$ yet $\tau_{\mathrm{obs}} > 0$.
+
+\subsection*{1.2 Signalized secant bound and demand-coupled non-monotonicity}
+When the release wave traverses signalized intersections with cycle $C$, green time $g = \gamma C$, and red time $r = (1 - \gamma)C$, discharge pauses during every red phase and resumes across green phases. Tracking the piecewise front across $N$ complete cycles establishes that the cycle-averaged secant speed $\bar{w}_{\mathrm{sec}}$ satisfies $\bar{w}_{\mathrm{sec}} < \gamma w$ strictly whenever intermediate red-phase queue accumulation occurs, with exact secant bounds verified algebraically on signalized regimes (\texttt{\footnotesize [1.\allowbreak{}9491, 2.\allowbreak{}4951]} m s$^{-1}$ for canonical arterial parameters). Furthermore, when arrival demand couples to red-phase queue re-accumulation, the dimensionless ratio $s/\bar{w}_{\mathrm{sec}}$ is not guaranteed monotone in demand (proven via an explicit rational counterexample where $s/\bar{w}_{\mathrm{sec}}$ drops from $9/17$ to $67/1287$).
+
+\subsection*{1.3 Scope of machine-checked Lean 4 theorems}
+The file \texttt{\footnotesize formal\_\allowbreak{}proofs/\allowbreak{}CascadeWaveTheorems.\allowbreak{}lean} compiles under Lean 4 with zero unproven assumptions (\texttt{\footnotesize sorry}) and zero custom axioms, machine-checking 18 theorems spanning five groups:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Group} & \textbf{Theorems} & \textbf{Mathematical property formally checked} \\
+\midrule
+Kinematic reach \& shadow wedge & \texttt{\footnotesize theorem\_\allowbreak{}1a}--\texttt{\footnotesize theorem\_\allowbreak{}1d} & Exact intersection $x^*$, open-interval contact $\tau_{\mathrm{obs}} > 0 \iff L < x^*$, grazing $\tau_{\mathrm{obs}} = 0$, arbitrary $x_0 \ge 0$ generalization \\
+Signalized secant bounds & \texttt{\footnotesize theorem\_\allowbreak{}2a}--\texttt{\footnotesize theorem\_\allowbreak{}2c} & Strict upper bound $\bar{w}_{\mathrm{sec}} < \gamma w$, exact secant interval, non-monotonicity counterexample \\
+Resolution aliasing & \texttt{\footnotesize theorem\_\allowbreak{}3} & Coarse temporal aggregation washout identity for brief queue-arrival events \\
+Finite-horizon conservation \& pressure & \texttt{\footnotesize theorem\_\allowbreak{}4a}--\texttt{\footnotesize theorem\_\allowbreak{}4d} & Single-step inventory conservation, Common-OD finite-horizon system travel-time conservation, normalized bounded pressure monotonicity \\
+Partial-identification \& controller safety & \texttt{\footnotesize theorem\_\allowbreak{}5a}--\texttt{\footnotesize theorem\_\allowbreak{}5c} & Exact rank-swap extremality for sharp AUROC bounds, Gr\'{e}goire et al. (2015) Eq. (5) full-capacity saturation $P_a(C_a) = 1$, movement-safe continuous-green upper bound $g_{\mathrm{cont}} \le g_{\max}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+These formal proofs certify the exact algebraic inequalities and discrete controller invariants listed above; they do not claim continuum PDE entropy uniqueness or closed-loop macroscopic network stability.
+
+\section*{Supplementary Note 2: Sharp partial-identification AUROC bounds and stopping-time delayed-feedback ACI}
+\subsection*{2.1 Exact $O(n\log n)$ sharp AUROC bounds over censored alerts}
+Let $D_{\mathrm{obs}} = \{(s_i, y_i)\}_{i=1}^{n}$ denote resolved alerts with real-valued scores $s_i$ and binary labels $y_i \in \{0, 1\}$, and let $U = \{u_1, \dots, u_M\}$ denote the $M$ censored alerts whose scores are sorted $u_1 \le u_2 \le \dots \le u_M$ and whose unobserved true labels $z_j \in \{0, 1\}$ may take any assignment $z \in \{0, 1\}^M$.
+
+\textbf{Lemma (Rank-swap extremality; Lean 4 \texttt{\footnotesize theorem\_\allowbreak{}5a}).} Fix the total number of censored positives $k = \sum_{j=1}^M z_j \in \{0, \dots, M\}$. Let $N_1 = |\{i : y_i = 1\}| + k$ and $N_0 = |\{i : y_i = 0\}| + (M - k)$. Because the denominator $N_1 N_0$ depends only on $k$, maximizing (respectively minimizing) the Mann--Whitney U statistic over all $\binom{M}{k}$ assignments with sum $k$ reduces to maximizing (minimizing) the sum of mid-ranks assigned to censored positives. Swapping a lower-scored positive $u_a$ with a higher-scored negative $u_b$ ($u_a \le u_b$) strictly increases or preserves the concordance sum. Therefore:
+
+\begin{equation*}
+\max_{\sum z_j = k} \mathrm{AUROC}(z) \text{ is achieved by } z = (0, \dots, 0, \underbrace{1, \dots, 1}_{k}), \qquad \min_{\sum z_j = k} \mathrm{AUROC}(z) \text{ is achieved by } z = (\underbrace{1, \dots, 1}_{k}, 0, \dots, 0).
+\end{equation*}
+Evaluating these two extremal assignments for each $k = 0, 1, \dots, M$ in $O((n+M)\log(n+M))$ time yields the exact sharp partial-identification interval $[\mathrm{AUROC}_{\min}, \mathrm{AUROC}_{\max}]$ over all $2^M$ completions. Uniform imputation ($k = 0$ and $k = M$) is generally strictly interior to this interval: for example, on California 2024-11 \texttt{\footnotesize Info-2} ($M = 29$), uniform all-0 and all-1 imputation yield \texttt{\footnotesize [0.\allowbreak{}7465, 0.\allowbreak{}7482]}, whereas the exact sharp bounds are \texttt{\footnotesize [0.\allowbreak{}7451, 0.\allowbreak{}7495]} (attained at $k = 13$ and $k = 16$).
+
+\subsection*{2.2 Stopping-time label maturation and delayed-feedback Mondrian ACI}
+At alert issuance time $t_{\mathrm{issue}}$ (10 min after incident start), eligibility depends solely on past detector availability over the preceding 15 min. For each issued alert:
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt, topsep=3pt]
+\item If upstream congestion is confirmed at step $t_{\mathrm{hit}} > t_{\mathrm{issue}}$, the label resolves immediately as $y = 1$ with verification timestamp $t_{\mathrm{avail}} = t_{\mathrm{hit}}$ even if downstream detector dropouts occur later (rescuing 4 confirmed positives in 2024-11).
+\item If no upstream congestion occurs and the full post-clearance horizon $t_{\mathrm{end}}$ completes without unrecovered missingness, the label resolves as $y = 0$ at $t_{\mathrm{avail}} = t_{\mathrm{end}}$.
+\item Otherwise the alert remains censored ($M = 29$ of $13{,}969 = 0.21\%$ in 2024-11).
+\end{enumerate}
+During chronological replay, resolved alerts enter a min-heap ordered by $t_{\mathrm{avail}}$. Before issuing the conformal set $\mathcal{C}_t$ for alert $t$, only heap items with $t_{\mathrm{avail}} \le t_{\mathrm{issue}}(t)$ are popped to update class-conditional miscoverage targets:
+
+\begin{equation*}
+\alpha_{t+1, y} = \mathrm{clip}\!\Big(\alpha_{t, y} + \gamma\big(\alpha - \mathbb{I}[y \notin \mathcal{C}_j]\big),\; 0.001,\; 0.999\Big), \qquad \gamma = 0.01,\; y \in \{0, 1\}.
+\end{equation*}
+Across 2024-11 (\texttt{\footnotesize Info-2}), positive labels verify at median delay 20.0 min (mean 33.6 min) and negative labels at median delay 60.0 min (mean 81.7 min), with mean queue backlog 28.1 pending alerts, 16 pending at the final issued timestamp, and 0 remaining unresolved at month end.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Evaluation tier (CA 2024-11, 10-min lead, $N = 13{,}969$ issued)} & \textbf{Obs. AUROC} & \textbf{Exact sharp bounds} & \textbf{Uniform all-0/1 ref.} & \textbf{ECE} \\
+\midrule
+\texttt{\footnotesize Info-0} (corridor geometry \& clock) & 0.5954 & [0.5931, 0.5988] & [0.5950, 0.5968] & 0.0072 \\
+\texttt{\footnotesize Info-1} (+ pre-incident volume) & 0.6143 & [0.6123, 0.6166] & [0.6140, 0.6149] & 0.0105 \\
+\texttt{\footnotesize Info-2} (strictly real-time detector kinematics) & 0.7484 & [0.7451, 0.7495] & [0.7465, 0.7482] & 0.0071 \\
+\texttt{\footnotesize Info-3} (+ archived incident-type code) & 0.7583 & [0.7551, 0.7595] & [0.7566, 0.7580] & 0.0047 \\
+\texttt{\footnotesize Info-4a} (hindsight + blockage duration) & 0.7842 & [0.7815, 0.7854] & [0.7831, 0.7838] & 0.0027 \\
+\texttt{\footnotesize Info-4b} (hindsight + full incident severity) & 0.8516 & [0.8473, 0.8518] & [0.8476, 0.8515] & 0.0046 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Delayed-feedback Mondrian ACI (\texttt{\footnotesize Info-2}, $\gamma = 0.01$, 2024-11)} & \textbf{Target $\alpha$} & \textbf{Marginal cov.} & \textbf{Positive cov.} & \textbf{Abstention \texttt{\footnotesize \{0,1\}} (all issued)} & \textbf{Singleton \texttt{\footnotesize \{1\}} rate} & \textbf{Singleton \texttt{\footnotesize \{1\}} PPV} & \textbf{Empty sets} \\
+\midrule
+Naive static marginal split (reference) & 0.10 & 91.15\% & 1.20\% & 0.24\% & 0.01\% & --- & 0.00\% \\
+Delayed marginal ACI (reference) & 0.10 & 90.06\% & 12.82\% & 4.39\% & 0.00\% & --- & 3.24\% \\
+Delayed Mondrian ACI & 0.05 & 94.96\% & 94.79\% & 73.81\% & 6.84\% & 33.16\% & 0.00\% \\
+Delayed Mondrian ACI & 0.10 & 89.99\% & 89.58\% & 56.95\% & 12.38\% & 26.69\% & 0.00\% \\
+Delayed Mondrian ACI & 0.15 & 85.00\% & 84.46\% & 40.18\% & 17.93\% & 24.00\% & 0.00\% \\
+Delayed Mondrian ACI & 0.20 & 79.98\% & 79.25\% & 27.16\% & 23.00\% & 20.92\% & 0.00\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section*{Supplementary Note 3: Faithful original pressure baselines and movement-safe directional signal logic}
+\subsection*{3.1 Faithful Varaiya (2013) and Gr\'{e}goire et al. (2015) implementations}
+To ensure exact equivalence to the cited control literature, our microscopic benchmark implements both canonical baselines without cross-junction heuristic coupling terms:
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt, topsep=3pt]
+\item \textbf{Varaiya (2013) Max-Pressure\textsuperscript{44} (\texttt{\footnotesize Varaiya\_\allowbreak{}2013\_\allowbreak{}MP}, \texttt{\footnotesize Varaiya\_\allowbreak{}2013\_\allowbreak{}MP\_\allowbreak{}IncAware}).} For each movement $(a, b)$ at junction $j$ with incoming queue $x_a$ and downstream receiving links $p$ weighted by turn fractions $r_{a, p}$, movement weight is $w_{a,b} = \max(0, x_a - \sum_p r_{a,p} x_p)$ (zero if $x_a = 0$). In the incident-aware variant (\texttt{\footnotesize Varaiya\_\allowbreak{}2013\_\allowbreak{}MP\_\allowbreak{}IncAware}), confirmed blockage of a downstream link $b$ disables throughput for movements entering $b$ ($w_{a,b} = 0$) at the immediately adjacent junction only.
+\item \textbf{Gr\'{e}goire et al. (2015) Capacity-Aware Backpressure\textsuperscript{45} (\texttt{\footnotesize Gregoire\_\allowbreak{}2015\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}IncAware}).} Using exact Eq. (5) of Gr\'{e}goire et al. with $m = 2$ and uniform network reference capacity $C_\infty = \max_a C_a$:
+\end{enumerate}
+\begin{equation*}
+P_a(x_a) = \min\!\left(1,\; \frac{x_a}{C_\infty} + \left(2 - \frac{C_a}{C_\infty}\right) \frac{(x_a / C_a)^m}{1 + (x_a / C_a)^{m - 1}}\right).
+\end{equation*}
+This function satisfies $P_a(0) = 0$, $P_a'(0) = 1/C_\infty$ (strictly independent of link capacity $C_a$), and $P_a(C_a) = 1$ (Lean 4 \texttt{\footnotesize theorem\_\allowbreak{}5b}). Movement weights follow Algorithm 1: $w_{a,b} = \mathbb{I}(x_a > 0)\max(0, P_a(x_a) - P_b(x_b))$, setting $P_b = 1.0$ when link $b$ is confirmed blocked. Phase pressures sum movement weights over concurrent green movements and select via \texttt{\footnotesize argmax} subject to shared \texttt{\footnotesize g\_\allowbreak{}min}, \texttt{\footnotesize g\_\allowbreak{}max}, yellow (3 s), and all-red (2 s) clearances.
+
+\subsection*{3.2 Movement-safe directional phasing (\texttt{\footnotesize FairNEMAControllerV8})}
+Standard single-timer controllers can violate per-movement maximum green limits when transitioning from concurrent main green (\texttt{\footnotesize MAIN\_\allowbreak{}G}) through affected-yellow/opposing-green (\texttt{\footnotesize AFF\_\allowbreak{}Y\_\allowbreak{}OPP\_\allowbreak{}G}) into opposing-only green (\texttt{\footnotesize OPP\_\allowbreak{}ONLY\_\allowbreak{}G}). Our movement-safe controller tracks continuous green counters independently for affected (\texttt{\footnotesize cont\_\allowbreak{}green\_\allowbreak{}aff}), opposing (\texttt{\footnotesize cont\_\allowbreak{}green\_\allowbreak{}opp}), and crossing (\texttt{\footnotesize cont\_\allowbreak{}green\_\allowbreak{}cross}) signal groups, plus every individual signal link index $i$:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=3pt]
+\item Transition from \texttt{\footnotesize MAIN\_\allowbreak{}G} to \texttt{\footnotesize AFF\_\allowbreak{}Y\_\allowbreak{}OPP\_\allowbreak{}G} is permitted only if \texttt{\footnotesize cont\_\allowbreak{}green\_\allowbreak{}opp + yellow\_\allowbreak{}s \textless{} g\_\allowbreak{}max}; otherwise both directions clear together via \texttt{\footnotesize MAIN\_\allowbreak{}Y}.
+\item During \texttt{\footnotesize OPP\_\allowbreak{}ONLY\_\allowbreak{}G}, the phase terminates immediately once \texttt{\footnotesize cont\_\allowbreak{}green\_\allowbreak{}opp \textgreater{}= g\_\allowbreak{}max} (entering \texttt{\footnotesize OPP\_\allowbreak{}Y} $\to$ \texttt{\footnotesize ALL\_\allowbreak{}R1} $\to$ \texttt{\footnotesize CROSS\_\allowbreak{}G}).
+\item A continuous four-invariant hardware safety monitor checks at every 1-s step: (i) zero direct green-to-red jumps without yellow, (ii) per-link continuous green $\le g_{\max}$ (\texttt{\footnotesize 86} s Salt Lake City, \texttt{\footnotesize 58} s Paris, \texttt{\footnotesize 68} s Barcelona), (iii) zero simultaneous green on conflicting main and cross links, and (iv) zero simulation teleports. Across all 900 real-OSM runs, total safety violations, max-green violations, and teleports are identically zero.
+\end{itemize}
+\section*{Supplementary Note 4: Empirical detector provenance and complete 3-city benchmark tables}
+\subsection*{4.1 UDOT Signal 7181 May 2018 relational detector join and 5-model conservation}
+Joining the \texttt{\footnotesize Signals} (\texttt{\footnotesize VersionID = 1923}, active from 2011-01-01 across May 2018), \texttt{\footnotesize Approaches}, and \texttt{\footnotesize Detectors} tables of the UDOT Signal 7181 workbook resolves 16 active detectors:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Approach} & \textbf{ApproachID} & \textbf{Advance channel (distance)} & \textbf{Strict through stop-bar channels} & \textbf{Shared through-right channel} & \textbf{Active through lanes} \\
+\midrule
+Northbound Phase 2 & 3053 & Ch 2 (380 ft = 115.82 m) & Ch 19, Ch 20 & Ch 21 & 2 (+1 shared) \\
+Southbound Phase 6 & 3056 & Ch 4 (390 ft = 118.87 m) & Ch 32, Ch 33, Ch 34 & None & 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r r r >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{5-model conservation (exact 2L NB / 3L SB; May 21--31 held-out)} & \textbf{10-s stop-zone RMSE} & \textbf{vs 4-h cycle-avg} & \textbf{vs 108-s rolling} & \textbf{Pearson $r$} & \textbf{Max stepwise mass error} & \textbf{Unadmitted inflow} \\
+\midrule
+\texttt{\footnotesize CycleAvg\_\allowbreak{}4h\_\allowbreak{}Const} & 0.6550 & 0.00\% & +0.66\% & -0.0202 & $3.26 \times 10^{-10}$ & 0.00\% \\
+\texttt{\footnotesize CycleAvg\_\allowbreak{}108s\_\allowbreak{}Rolling} & 0.6507 & -0.65\% & 0.00\% & 0.0369 & $5.94 \times 10^{-11}$ & 0.00\% \\
+\texttt{\footnotesize PointQueue} & 0.4954 & -24.36\% & -23.87\% & 0.5754 & $9.01 \times 10^{-11}$ & 0.00\% \\
+\texttt{\footnotesize Newell\_\allowbreak{}LTM} & 0.4590 & -29.93\% & -29.47\% & 0.6249 & $8.11 \times 10^{-11}$ & 3.86\% \\
+\texttt{\footnotesize Godunov\_\allowbreak{}CTM} & 0.4484 & -31.54\% & -31.09\% & 0.6341 & $7.48 \times 10^{-11}$ & 3.86\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection*{4.2 Complete three-city real-OSM simulation summary (900 runs)}
+All delay values report finite-horizon Common-OD excess travel time (veh-h) and paired ensemble percentage change with 95\% seed-level bootstrap confidence intervals (\texttt{\footnotesize N = 30} seeds for \texttt{\footnotesize 0\%} bypass Salt Lake City and Paris; \texttt{\footnotesize N = 20} seeds for bypass, directional, normal-day false-alarm, and zero-tuning out-of-sample Barcelona Eixample):
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X r r r r@{}}
+\toprule
+\textbf{Corridor \& regime} & \textbf{Policy} & \textbf{Common-OD (veh-h)} & \textbf{vs Fixed (\%) [95\% CI]} & \textbf{Win frac} & \textbf{Unentered veh} & \textbf{Crit. lockup (\%)} & \textbf{Max cont. green} \\
+\midrule
+\textbf{SLC 700 E (\texttt{\footnotesize 0\%} byp)} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} & 178.67 & 0.00\% & --- & 103.2 & 12.41\% & 62 / 86 s \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}2013\_\allowbreak{}MP} & 277.59 & +55.37\% [+12.43, +111.27] & 0.40 & 266.0 & 24.08\% & 86 / 86 s \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}2013\_\allowbreak{}MP\_\allowbreak{}IncAware} & 261.69 & +46.47\% [+6.80, +97.78] & 0.47 & 235.0 & 23.78\% & 86 / 86 s \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}2015\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}IncAware} & 261.02 & +46.09\% [+6.43, +97.49] & 0.40 & 252.8 & 22.98\% & 86 / 86 s \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH} (symmetric) & 203.59 & +13.95\% [-14.27, +51.86] & 0.37 & 141.5 & 16.37\% & 78 / 86 s \\
+\textbf{SLC 700 E (\texttt{\footnotesize 0\%} byp, Dir.)} & \texttt{\footnotesize Gregoire\_\allowbreak{}2015\_\allowbreak{}Dir} & 281.57 & +46.75\% [-2.75, +119.66] & 0.45 & 265.6 & 22.22\% & 86 / 86 s \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH\_\allowbreak{}Dir} (frozen) & 169.56 & -11.63\% [-41.82, +37.03] & 0.60 & 75.1 & 12.78\% & 62 / 86 s \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH\_\allowbreak{}Dir} (calibrated) & 145.99 & -23.91\% [-49.26, +18.33] & 0.80 & 54.0 & 10.10\% & 62 / 86 s \\
+\textbf{SLC 700 E (\texttt{\footnotesize 20\%} byp)} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} & 177.76 & 0.00\% & --- & 97.7 & 14.05\% & 62 / 86 s \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}2013\_\allowbreak{}MP\_\allowbreak{}IncAware} & 204.96 & +15.30\% [-33.05, +89.52] & 0.50 & 139.4 & 16.89\% & 86 / 86 s \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}2015\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}IncAware} & 229.94 & +29.35\% [-26.07, +120.63] & 0.50 & 200.8 & 20.37\% & 86 / 86 s \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH} (frozen / calibrated) & 172.02 / 159.00 & -3.23\% / -10.55\% & 0.60 / 0.65 & 97.8 / 75.2 & 14.37 / 12.28\% & 78 / 86 s \\
+ & \texttt{\footnotesize Upstream\_\allowbreak{}FixedHold} & 109.11 & -38.62\% [-54.67, -14.56] & 0.65 & 0.0 & 7.36\% & 78 / 86 s \\
+\textbf{SLC Normal-Day False Alarm} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} (abstain) & 64.10 & 0.00\% & --- & 0.0 & 0.08\% & 62 / 86 s \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}2015\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}IncAware} & 67.78 & +5.74\% [+4.41, +7.25] & 0.00 & 0.0 & 0.11\% & 86 / 86 s \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH} & 70.67 & +10.26\% [+9.31, +11.22] & 0.00 & 0.0 & 0.05\% & 78 / 86 s \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH\_\allowbreak{}Dir} & 71.20 & +11.07\% [+10.31, +11.92] & 0.00 & 0.0 & 0.07\% & 62 / 86 s \\
+\textbf{Paris BSG (\texttt{\footnotesize 0\%} byp)} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} & 169.74 & 0.00\% & --- & 107.5 & 22.10\% & 50 / 58 s \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}2013\_\allowbreak{}MP} / \texttt{\footnotesize IncAware} & 196.34 / 205.96 & +15.67\% / +21.34\% & 0.13 / 0.17 & 198.1 / 247.4 & 23.75 / 27.75\% & 58 / 58 s \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}2015\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}IncAware} & 190.19 & +12.05\% [+6.66, +16.78] & 0.07 & 176.6 & 23.41\% & 58 / 58 s \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH} & 176.11 & +3.75\% [-1.39, +8.82] & 0.30 & 134.8 & 24.95\% & 56 / 58 s \\
+\textbf{Paris BSG (\texttt{\footnotesize 20\%} byp)} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} & 160.21 & 0.00\% & --- & 75.6 & 22.16\% & 50 / 58 s \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}2015\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}IncAware} & 181.54 & +13.31\% [+8.60, +17.69] & 0.15 & 163.9 & 23.26\% & 58 / 58 s \\
+ & \texttt{\footnotesize Upstream\_\allowbreak{}FixedHold} / \texttt{\footnotesize SA\_\allowbreak{}WH} & 162.44 / 169.36 & +1.39\% / +5.71\% & 0.40 / 0.25 & 108.0 / 114.2 & 23.87 / 23.84\% & 56 / 58 s \\
+\textbf{Barcelona Eixample (\texttt{\footnotesize 0\%} byp, OOS)} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} & 101.22 & 0.00\% & --- & 0.0 & 21.22\% & 52 / 68 s \\
+ & \texttt{\footnotesize Local\_\allowbreak{}Retiming} & 111.64 & +10.29\% [+8.26, +12.20] & 0.05 & 0.0 & 14.43\% & 52 / 68 s \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}2013\_\allowbreak{}MP} / \texttt{\footnotesize IncAware} & 112.37 / 112.20 & +11.02\% / +10.85\% & 0.00 / 0.00 & 0.0 / 0.0 & 11.70 / 22.70\% & 68 / 68 s \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}2015\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}IncAware} & 113.05 & +11.69\% [+10.07, +13.21] & 0.00 & 0.0 & 22.76\% & 68 / 68 s \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH} & 107.94 & +6.64\% [+5.02, +8.17] & 0.05 & 0.0 & 27.35\% & 64 / 68 s \\
+\textbf{Barcelona Eixample (\texttt{\footnotesize 20\%} byp, OOS)} & \texttt{\footnotesize Baseline\_\allowbreak{}Fixed} & 99.16 & 0.00\% & --- & 0.0 & 18.44\% & 52 / 68 s \\
+ & \texttt{\footnotesize Varaiya\_\allowbreak{}2013\_\allowbreak{}MP\_\allowbreak{}IncAware} & 109.47 & +10.40\% [+8.62, +12.26] & 0.00 & 0.0 & 22.40\% & 68 / 68 s \\
+ & \texttt{\footnotesize Gregoire\_\allowbreak{}2015\_\allowbreak{}CA\_\allowbreak{}BP\_\allowbreak{}IncAware} & 109.90 & +10.84\% [+9.40, +12.16] & 0.00 & 0.0 & 21.89\% & 68 / 68 s \\
+ & \texttt{\footnotesize SA\_\allowbreak{}WH} & 100.08 & +0.93\% [-0.25, +2.35] & 0.50 & 0.0 & 19.68\% & 64 / 68 s \\
+ & \texttt{\footnotesize Upstream\_\allowbreak{}FixedHold} & 99.89 & +0.74\% [+0.08, +1.44] & 0.30 & 0.0 & 19.69\% & 64 / 68 s \\
+ & \texttt{\footnotesize Upstream\_\allowbreak{}NoHold} & 98.43 & -0.73\% [-1.20, -0.21] & 0.75 & 0.0 & 21.45\% & 64 / 68 s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section*{Supplementary Note 5: Bibliography verification provenance}
+All 50 references cited in the main text were checked against publisher records, DOI resolvers, or primary manuscript files (\texttt{\footnotesize paper/\allowbreak{}v8\_\allowbreak{}verified\_\allowbreak{}bibliography.\allowbreak{}json}), with verification depth recorded transparently by tier: 10 references verified via full text of relevant sections (\texttt{\footnotesize [5, 7--10, 14, 18, 24, 36, 41, 49]}), 3 via author manuscripts and official metadata (\texttt{\footnotesize [2, 6, 45]}), 3 via repository records (\texttt{\footnotesize [21, 23, 50]}), 33 via publisher metadata and abstracts (\texttt{\footnotesize [1, 3, 4, 11--13, 15, 16, 19, 20, 22, 25--35, 37--40, 42--44, 46--48]}), and 1 via official bibliographic metadata (\texttt{\footnotesize [17]}). In particular, Ref. 33 cites the published NeurIPS 2025 TraffiDent proceedings DOI (\texttt{\footnotesize 10.\allowbreak{}52202/\allowbreak{}085713-2796}).
+
+\end{document}

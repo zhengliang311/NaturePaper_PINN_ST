@@ -1,0 +1,22 @@
+[
+  {
+    "signature": "NaturePaper_PINN_ST/v8_r1a_udot_rel_cluster",
+    "stdout": "submitted t44406  cpu=2 ram=6144MB vram=0MB  prio=normal  (vram=explicit,ram=explicit,cpu=explicit)  v8.0 V8-1A: UDOT BIFF8 relational join + day-clust\n  run `dispatch` to launch (resource-aware: respects 1/3 VRAM rule, CPU/RAM headroom)."
+  },
+  {
+    "signature": "NaturePaper_PINN_ST/v8_r1b_ngsim_session_lane0_loop",
+    "stdout": "submitted t44407  cpu=2 ram=8192MB vram=0MB  prio=normal  (vram=explicit,ram=explicit,cpu=explicit)  v8.0 V8-1B: NGSIM session v_length + Lane0 continu\n  run `dispatch` to launch (resource-aware: respects 1/3 VRAM rule, CPU/RAM headroom)."
+  },
+  {
+    "signature": "NaturePaper_PINN_ST/v8_r1c_paris_mcnemar",
+    "stdout": "submitted t44408  cpu=1 ram=4096MB vram=0MB  prio=normal  (vram=explicit,ram=explicit,cpu=explicit)  v8.0 V8-1C: Paris 1:1 paired McNemar discordant pa\n  run `dispatch` to launch (resource-aware: respects 1/3 VRAM rule, CPU/RAM headroom)."
+  },
+  {
+    "signature": "NaturePaper_PINN_ST/v8_r1d_austin_excluded",
+    "stdout": "submitted t44409  cpu=1 ram=4096MB vram=0MB  prio=normal  (vram=explicit,ram=explicit,cpu=explicit)  v8.0 V8-1D: Austin raw-incident excluded compariso\n  run `dispatch` to launch (resource-aware: respects 1/3 VRAM rule, CPU/RAM headroom)."
+  },
+  {
+    "signature": "NaturePaper_PINN_ST/v8_r2_ca_stopping_sharp",
+    "stdout": "submitted t44410  cpu=5 ram=24576MB vram=0MB  prio=normal  (vram=explicit,ram=explicit,cpu=explicit)  v8.0 V8-2: CA stopping-time delayed-feedback ACI +\n  run `dispatch` to launch (resource-aware: respects 1/3 VRAM rule, CPU/RAM headroom)."
+  }
+]

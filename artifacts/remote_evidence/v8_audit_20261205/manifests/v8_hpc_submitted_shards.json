@@ -1,0 +1,20 @@
+{
+  "git_commit": "11698ca",
+  "total_manifest_runs": 900,
+  "total_shards": 35,
+  "submitted_count": 2,
+  "submitted": [
+    {
+      "shard_id": "v8_slc_b1_devcal",
+      "task_id": "t44446",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/results/v8_slc_b1_devcal.json"
+    },
+    {
+      "shard_id": "v8_slc_dir_devcal",
+      "task_id": "t44447",
+      "n_runs": 20,
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/results/v8_slc_dir_devcal.json"
+    }
+  ]
+}

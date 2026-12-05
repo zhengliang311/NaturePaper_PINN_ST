@@ -1,0 +1,39 @@
+{
+  "stage": "V8_1D_austin_raw_incident_excluded_mcnemar_audit",
+  "timezone": "America/Chicago",
+  "tz_names_observed": {
+    "CDT": 12663
+  },
+  "n_real_unpaired": 123,
+  "n_placebo_candidates_excluded_by_raw_incidents": 187,
+  "paired_1to1_combined": {
+    "n_pairs": 50,
+    "real_prop_rate": 0.18,
+    "placebo_prop_rate": 0.2,
+    "paired_2x2": {
+      "n11": 3,
+      "n10": 6,
+      "n01": 7,
+      "n00": 34
+    },
+    "mcnemar_exact_two_sided_p": 1.0
+  },
+  "paired_1to1_by_provenance": {
+    "explicit_address_direction": {
+      "n_pairs": 0
+    },
+    "single_direction_sensor_chain_only": {
+      "n_pairs": 50,
+      "real_prop_rate": 0.18,
+      "placebo_prop_rate": 0.2,
+      "paired_2x2": {
+        "n11": 3,
+        "n10": 6,
+        "n01": 7,
+        "n00": 34
+      },
+      "mcnemar_exact_two_sided_p": 1.0
+    }
+  },
+  "elapsed_s": 16.36
+}

@@ -1,0 +1,18 @@
+{
+  "ngsim_session_vlengths": {
+    "out_csv": "d:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_data\\ngsim_v7_official\\ngsim_vehicle_lengths_session.csv",
+    "n_rows": 4779,
+    "n_unique_loc_vid": 3051,
+    "n_loc_vid_with_multiple_sessions": 1728,
+    "n_loc_vid_with_conflicting_vlengths_across_sessions": 1659,
+    "elapsed_s": 29.15
+  },
+  "barcelona_eixample_osm": {
+    "osm_bytes": 958790,
+    "net_file": "d:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_data\\real_osm_v4\\barcelona_eixample_real.net.xml",
+    "n_edges": 484,
+    "n_tls": 125,
+    "top_streets": [],
+    "elapsed_s": 13.64
+  }
+}
