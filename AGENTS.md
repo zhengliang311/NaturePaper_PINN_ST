@@ -10,7 +10,7 @@
   - 全部 `82` 个无事故正常班次（`0` 倾覆）：共形 `{1}` 削减 **`91.3%`**（`20%` 旁路：`+44.5 -> +3.9 veh-h/班次`）与 **`90.7%`**（`0%` 旁路：`+29.1 -> +2.7 veh-h/班次`）误报延误（`100%` 胜始终截流）；
   - 全部 `100` 班次配对比较：共形 `{1}` 胜始终截流 **`94.0%`**（`20%` 旁路，中位 `-43.4 veh-h/班次`，Wilcoxon $P = 1.9 \times 10^{-12}$；胜不弃权 `83.0%`，$P = 6.6 \times 10^{-10}$）与 **`90.0%`**（`0%` 旁路，中位 `-27.5 veh-h/班次`，$P = 2.2 \times 10^{-9}$；胜不弃权 `80.0%`，$P = 3.1 \times 10^{-9}$）；
   - 重尾双稳态死锁倾覆（`>500 veh-h`）分离缓解机制：`20%` 旁路下共形 `{1}` 是唯一均值净省延误策略（`-11.4 veh-h/班次`，倾覆班次 `8 -> 5`），而 `0%` 旁路下长时 `420–480 s` 阻塞即便在完全先知 `Oracle` 下也有 `7/100` 班次倾覆（基准 `5/100`，均值 `+62.2`），证明空间旁路分流对多小时级尾风险韧性不可或缺。
-- **终稿、6 幅封面级主图与 100% 非抽样 Source Data**：`paper/manuscript_v9_nature_cities.{md,tex,pdf}`（Title `76` 字符、Abstract `143` 词、Main Text `3,409` 词、Methods `1,251` 词、`50/50` 核验文献、原生嵌图且 `right_margin_overflows = 0`）、`paper/supplementary_information_v9.{md,tex,pdf}`（Notes 1–7，`right_margin_overflows = 0`）、`paper/figures_v9/Fig1..6.{png,pdf}`、`paper/source_data_v9/Source_Data_Fig1..6.csv`、台账 `v9.0.0` 与溯源报告 `docs/audits/paper1_v8_to_v9_global_morphology_and_dynamic_closed_loop_report_20261205.md` 全部闭环。下节保留 v8.0 历史记录。
+- **终稿、6 幅封面级主图与 100% 非抽样 Source Data**：`paper/manuscript_v9_nature_cities.{md,tex,pdf}`（Title `76` 字符、Abstract `143` 词、Main Text `3,409` 词、Methods `1,251` 词、`50/50` 核验文献、原生嵌图且 `right_margin_overflows = 0`）、`paper/supplementary_information_v9.{md,tex,pdf}`（Notes 1–7，`right_margin_overflows = 0`）、`paper/figures_v9/Fig1..6.{png,pdf}`、`paper/source_data_v9/Source_Data_Fig1..6.csv`、台账 `v9.0.0`、`v9` 终态作业台账（`40/40 done`）及 `9eb025e/11698ca → v9.0` 全链路可追溯总报告 `docs/audits/paper1_9eb025e_to_v9_comprehensive_traceability_and_comparison_report_20261205.md` 全部闭环。下节保留 v8.0 历史记录。
 
 ## 首篇论文 v8.0 科学闭环、零调参第三城巴塞罗那迁移与 H2→H3 闭环共形耦合定稿（2026-12-05历史）
 
