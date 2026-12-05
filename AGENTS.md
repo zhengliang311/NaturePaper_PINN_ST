@@ -1,6 +1,18 @@
 # Project working instructions
 
-## 首篇论文 v8.0 科学闭环、零调参第三城巴塞罗那迁移与 H2→H3 闭环共形耦合定稿（2026-12-05当前）
+## 首篇论文 v9.0 全球 40 城真实 OSM 形态学图谱、1,000 次动态多事件闭环 SUMO 验证与 *Nature Cities* 终稿跃迁定稿（2026-12-05当前）
+
+在 v8.0（提交 `ee28e29`）基础上，完成全部三项 *Nature Cities* 高杠杆升级（**支柱 1 文献体例精修 + 支柱 2 全球六大洲 40 城真实 OSM 形态学图谱 + 支柱 3 1,000 次连续 `5,400 s` 动态多事件闭环 SUMO 验证**），全部产物一次性通过有界门禁 `scripts/paper_v9/verify_v9_scientific_integrity.py`（`TOTAL_ERRORS=0`）与 `10/10` 项契约单测：
+
+- **支柱 1 — 最近邻文献直面定位、Barcelona 需求透明披露、Table 1 操作定律与 Methods 扩容**：正文开篇直接定位并区隔 **Wu & Liu [25]**、**Liu et al. [26]**、**Han & Gayah [27, 28]**、**Kouvelas et al. [46]**；明确披露 Barcelona Eixample 采用真实 OSM Cerdà 几何 + 合成校准高峰流量 `1,350 veh/h`（对比 SLC 实测 `1,396.5 veh/h`、Paris 实测 `869.8 veh/h`）；正文嵌入 **Table 1（三模态街区形态学与不确定性操作定律表）**；Methods 扩容至 **`1,251` 词**，Discussion 升级为面向全球不同街区形态与信号层级的城市基础设施投资与治理准则。
+- **支柱 2 — 全球六大洲 40 城真实 OpenStreetMap 双尺度动脉形态学几何投影（`artifacts/remote_evidence/v9_elevation_20261205/v9_global_40city_osm_morphology.json` & `Fig. 6`）**：对全球 6 大洲 40 座城市核心区（`4.0 × 4.0 km = 16 km²`）真实 OSM 干道网执行 `25 m` 路口合并与跨 way-ID 拓扑链追踪（严格剔除 `deg == 1` 边界断头），提取 **`12,803` 条全交叉街区（$L_{\mathrm{all}}$）**与 **`6,669` 条主次干道街区（$L_{\mathrm{major}}$）**（显式界定为几何投影而非 40 城微观仿真），3 座 SUMO 锚点城市精准标定光谱（Paris `107.0/172.8 m`、Barcelona `107.8/195.8 m`、Salt Lake City `220.0/473.2 m`），揭示**欧美短街区（欧洲全交叉 `60.9%` Regime I）vs 亚洲/非洲宽街区超网格（亚洲主干道 `59.6%` Regime III）的地理分化**以及**信号分层驱动的 4 倍 Regime III 跃迁（$L_{\mathrm{all}}$ `10.0%` $\to$ $L_{\mathrm{major}}$ `40.0%`）**。
+- **支柱 3 — `1,000` 次连续 `5,400 s` 动态多事件闭环真实 OSM SUMO 验证（`v9_dynamic_closed_loop_master_summary.json` & `Fig. 5b`）**：通过 `scheduleurm` 在 HPC（`t44494–t44513`, `20/20` 分片）运行 `100` 配对班次 $\times$ `5` 触发策略 $\times$ `2` 控制模式 = **`1,000` 次 90 分钟连续班次（`3,000` 警报时段）**，逐行对齐 v8 控制器并直接从加州 `2024-11 Info-2` 停时延迟 Mondrian ACI 实证联合混淆矩阵抽样（`0` 重复/瞬移/安全违例/碰撞，`maxG = 78/86 s`，100% 需求哈希不变）：
+  - 全部 `82` 个无事故正常班次（`0` 倾覆）：共形 `{1}` 削减 **`91.3%`**（`20%` 旁路：`+44.5 -> +3.9 veh-h/班次`）与 **`90.7%`**（`0%` 旁路：`+29.1 -> +2.7 veh-h/班次`）误报延误（`100%` 胜始终截流）；
+  - 全部 `100` 班次配对比较：共形 `{1}` 胜始终截流 **`94.0%`**（`20%` 旁路，中位 `-43.4 veh-h/班次`，Wilcoxon $P = 1.9 \times 10^{-12}$；胜不弃权 `83.0%`，$P = 6.6 \times 10^{-10}$）与 **`90.0%`**（`0%` 旁路，中位 `-27.5 veh-h/班次`，$P = 2.2 \times 10^{-9}$；胜不弃权 `80.0%`，$P = 3.1 \times 10^{-9}$）；
+  - 重尾双稳态死锁倾覆（`>500 veh-h`）分离缓解机制：`20%` 旁路下共形 `{1}` 是唯一均值净省延误策略（`-11.4 veh-h/班次`，倾覆班次 `8 -> 5`），而 `0%` 旁路下长时 `420–480 s` 阻塞即便在完全先知 `Oracle` 下也有 `7/100` 班次倾覆（基准 `5/100`，均值 `+62.2`），证明空间旁路分流对多小时级尾风险韧性不可或缺。
+- **终稿、6 幅封面级主图与 100% 非抽样 Source Data**：`paper/manuscript_v9_nature_cities.{md,tex,pdf}`（Title `76` 字符、Abstract `143` 词、Main Text `3,409` 词、Methods `1,251` 词、`50/50` 核验文献、原生嵌图且 `right_margin_overflows = 0`）、`paper/supplementary_information_v9.{md,tex,pdf}`（Notes 1–7，`right_margin_overflows = 0`）、`paper/figures_v9/Fig1..6.{png,pdf}`、`paper/source_data_v9/Source_Data_Fig1..6.csv`、台账 `v9.0.0` 与溯源报告 `docs/audits/paper1_v8_to_v9_global_morphology_and_dynamic_closed_loop_report_20261205.md` 全部闭环。下节保留 v8.0 历史记录。
+
+## 首篇论文 v8.0 科学闭环、零调参第三城巴塞罗那迁移与 H2→H3 闭环共形耦合定稿（2026-12-05历史）
 
 针对 GPT-6 Astra 对提交 `9eb025e/11698ca` 的 42 页独立审稿报告（`docs/audits/paper1_v7_independent_review_and_revision_plan_20261205.md`），按方案 `docs/first_paper_v8_scientific_closure_and_transfer_plan_2026-12-05.md` 完整推进 **V8-0 至 V8-6**，从底层数学/代码/统计逐项关闭全部 **24 项审稿发现（`F01–F24`）**，并新增**零调参第三实景城 Barcelona Eixample 迁移**与 **H2→H3 闭环共形弃权耦合**两大统合支柱，全部产物经有界一致性门禁 `scripts/paper_v8/verify_v8_scientific_integrity.py`（`TOTAL_ERRORS=0`）与 `8/8` 项反例回归测试一次性验收通过：
 

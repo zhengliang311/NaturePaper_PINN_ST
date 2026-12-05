@@ -1,0 +1,206 @@
+{
+  "n_shards": 20,
+  "total_runs": 1000,
+  "shards": [
+    {
+      "shard_id": "v9_cl_bypass_s00",
+      "task_id": "t44494",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9001,
+        9010
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s00.json"
+    },
+    {
+      "shard_id": "v9_cl_bypass_s01",
+      "task_id": "t44495",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9011,
+        9020
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s01.json"
+    },
+    {
+      "shard_id": "v9_cl_bypass_s02",
+      "task_id": "t44496",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9021,
+        9030
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s02.json"
+    },
+    {
+      "shard_id": "v9_cl_bypass_s03",
+      "task_id": "t44497",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9031,
+        9040
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s03.json"
+    },
+    {
+      "shard_id": "v9_cl_bypass_s04",
+      "task_id": "t44498",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9041,
+        9050
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s04.json"
+    },
+    {
+      "shard_id": "v9_cl_bypass_s05",
+      "task_id": "t44499",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9051,
+        9060
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s05.json"
+    },
+    {
+      "shard_id": "v9_cl_bypass_s06",
+      "task_id": "t44500",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9061,
+        9070
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s06.json"
+    },
+    {
+      "shard_id": "v9_cl_bypass_s07",
+      "task_id": "t44501",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9071,
+        9080
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s07.json"
+    },
+    {
+      "shard_id": "v9_cl_bypass_s08",
+      "task_id": "t44502",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9081,
+        9090
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s08.json"
+    },
+    {
+      "shard_id": "v9_cl_bypass_s09",
+      "task_id": "t44503",
+      "mode": "bypass20_fixedhold",
+      "seeds": [
+        9091,
+        9100
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_bypass_s09.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s00",
+      "task_id": "t44504",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9001,
+        9010
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s00.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s01",
+      "task_id": "t44505",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9011,
+        9020
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s01.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s02",
+      "task_id": "t44506",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9021,
+        9030
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s02.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s03",
+      "task_id": "t44507",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9031,
+        9040
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s03.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s04",
+      "task_id": "t44508",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9041,
+        9050
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s04.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s05",
+      "task_id": "t44509",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9051,
+        9060
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s05.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s06",
+      "task_id": "t44510",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9061,
+        9070
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s06.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s07",
+      "task_id": "t44511",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9071,
+        9080
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s07.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s08",
+      "task_id": "t44512",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9081,
+        9090
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s08.json"
+    },
+    {
+      "shard_id": "v9_cl_nobypa_s09",
+      "task_id": "t44513",
+      "mode": "nobypass_dir_sawh",
+      "seeds": [
+        9091,
+        9100
+      ],
+      "out_json": "/home/zhengliang01/scheduleurm_work/v8_sumo_stage/v9_closed_loop_results_v2/v9_cl_nobypa_s09.json"
+    }
+  ]
+}

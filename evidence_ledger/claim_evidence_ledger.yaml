@@ -1,9 +1,9 @@
-schema_version: "8.0.0"
-document_id: "CLAIM-EVIDENCE-LEDGER-v8.0-PAPER1-NATURE-CITIES"
-status: "VERIFIED_V80_SCIENTIFIC_CLOSURE_AND_OOS_TRANSFER_COMPLETE"
+schema_version: "9.0.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v9.0-PAPER1-NATURE-CITIES"
+status: "VERIFIED_V90_GLOBAL_MORPHOLOGY_DYNAMIC_CLOSED_LOOP_AND_EDITORIAL_CLOSURE"
 target_journal: "Nature Cities"
 audit_date: "2026-12-05"
-baseline_audit_anchor: "commits 9eb025e/11698ca & docs/audits/paper1_v7_independent_review_and_revision_plan_20261205.md"
+baseline_audit_anchor: "commit ee28e29 (v8.0) & comprehensive 7-criterion Nature Cities self-audit"
 rules:
   protocol_is_not_empirical_evidence: true
   preserve_counterevidence_and_failures: true
@@ -12,48 +12,48 @@ rules:
     - "Tier 1: Machine-checked Lean 4.36.0 formal proofs (18 algebraic, sharp-AUROC, Eq.(5)-pressure, and movement-safe green-bound theorems; zero sorry, zero custom axioms; explicitly NOT PDE entropy or closed-loop stability proofs)"
     - "Tier 2: Official signal-timed 0.1-s physical measurements (NGSIM session-disambiguated v_length + Lane_ID=0 bridged + decomposed 6-m physical-body loop; UDOT Signal 7181 exact May 2018 relational join Ph2=2L / Ph6=3L + day & day-approach cluster inference + 5-model independent stepwise conservation)"
     - "Tier 3: Fixed-chronology stopping-time prospective & causal municipal archive cohorts (CA 5 months 72,348 issued with exact O(n log n) sharp AUROC bounds & stopping-time delayed-feedback Mondrian ACI; Paris 1:1 exact McNemar; Austin raw-incident-excluded clean N=50 null)"
-    - "Tier 4: Faithful original Varaiya (2013) & Gregoire et al. (2015) Eq.(5)/Alg.1 microscopic SUMO counterfactuals across 3 real OSM cities including zero-tuning out-of-sample Barcelona Eixample + H2->H3 normal-day false-alarm coupling (900 new v8 runs, 0 teleports, 0 safety violations, 0 max-green violations)"
+    - "Tier 4: Faithful original Varaiya (2013) & Gregoire et al. (2015) Eq.(5)/Alg.1 microscopic SUMO counterfactuals across 3 real OSM cities (SLC measured, Paris measured, zero-tuning Barcelona Eixample real OSM + synthetically calibrated peak demand; 900 canonical runs) PLUS 1,000 continuous 5,400-s multi-event closed-loop real-OSM SUMO operational shifts (3,000 alert episodes, 0 teleports/violations)"
+    - "Tier 5: Global 40-city real OpenStreetMap topological dual-scale arterial morphology atlas across 6 continents (12,803 interior L_all blocks & 6,669 major L_major blocks; explicitly framed as a geometric projection of the 3-city holding-horizon law, not 40 microsimulations)"
   exact_sharp_auroc_partial_id_bounds: true
   stopping_time_label_maturation_no_future_completeness_leakage: true
   faithful_original_varaiya_2013_and_gregoire_2015_eq5: true
   movement_safe_continuous_green_enforced: true
   zero_tuning_third_city_barcelona_eixample_transfer: true
-  h2_to_h3_closed_loop_conformal_coupling_quantified: true
+  barcelona_synthetic_demand_provenance_explicit: true
+  end_to_end_dynamic_multi_event_closed_loop_sumo_validated: true
+  global_40city_osm_geometric_projection_completed: true
   unsubsampled_source_data_csvs: true
   zero_pdf_right_margin_overflows: true
 
 provenance_chain:
-  stage_v8_0_formal_assets_and_contracts:
+  stage_v8_0_to_v8_3_foundation:
     - "formal_proofs/CascadeWaveTheorems.lean (18 Lean 4 theorems, exit code 0, zero sorry, zero custom axioms)"
-    - "tests/test_v8_scientific_contracts.py (8/8 regression & live Barcelona smoke tests covering all 6 audit synthetic counterexamples)"
-    - "artifacts/remote_evidence/v8_audit_20261205/v8_r0_stage_assets_report.json (session-disambiguated NGSIM v_length 4,779 rows & real OSM Barcelona Eixample network)"
-  stage_v8_1_physical_and_archives:
-    - "artifacts/remote_evidence/v8_audit_20261205/v8_r1a_udot_relational_cluster_summary.json (exact BIFF8 Signals x Approaches x Detectors VersionID=1923 May 2018 join: Ph2=2L [19,20]+shared [21], Ph6=3L [32,33,34]; day & day-approach cluster inference; 5-model independent stepwise conservation mass error <= 3.67e-10)"
-    - "artifacts/remote_evidence/v8_audit_20261205/v8_r1b_ngsim_session_lane0_loop_summary.json (session v_length disambiguation; Lane_ID=0 bridging 114,613+14,307 Peachtree & 3,708+194 Lankershim; Int5 alignment diagnosis; decomposed 6-m physical-body inductive loop FPR vs FNR)"
-    - "artifacts/remote_evidence/v8_audit_20261205/v8_r1c_paris_mcnemar_summary.json (N=149 1:1 paired exact two-sided McNemar P=0.00246 & day-clustered CI [+4.79, +23.45] pp)"
-    - "artifacts/remote_evidence/v8_audit_20261205/v8_r1d_austin_excluded_summary.json (187 incident-contaminated placebos removed -> N=50 clean pairs, 18.0% vs 20.0%, McNemar P=1.0)"
-  stage_v8_2_stopping_time_sharp_bounds:
-    - "artifacts/remote_evidence/v8_audit_20261205/v8_r2_ca_stopping_sharp_summary.json (fixed chronological replay train=2023-05, cal=2023-10, eval=2024-05/10/11; 15-min pre-window; stopping-time maturation rescuing 4 positives in 2024-11; exact O(n log n) sharp AUROC bounds; delayed-feedback Mondrian ACI gamma=0.01)"
-  stage_v8_3_faithful_3city_and_h2h3_coupling:
-    - "artifacts/remote_evidence/v8_audit_20261205/v8_r3_faithful_sumo_master_summary.json & v8_r3_spatial_maps.json (900 runs across 35/35 shards: 0 missing/unexpected/duplicate, 0 teleports, 0 safety violations, 0 max-green violations, decoupled demand RNG verified; SLC, Paris, zero-tuning Barcelona Eixample, normal-day false-alarm coupling)"
-    - "artifacts/remote_evidence/v8_audit_20261205/manifests/v8_scheduleurm_job_ledger.json (41 scheduleurm tasks t44407-t44447 complete provenance ledger)"
-  stage_v8_4_to_6_packaging:
-    - "paper/figures_v8/Fig1..5.{png,pdf} & paper/source_data_v8/Source_Data_Fig1..5.csv (pixel-inspected, faceted, 100% un-subsampled)"
-    - "paper/manuscript_v8_nature_cities.{md,tex,pdf} & paper/supplementary_information_v8.{md,tex,pdf} (0 right-margin overflows verified via PyMuPDF, 50/50 verified refs incl. TraffiDent DOI 10.52202/085713-2796, zero engineering jargon)"
-    - "scripts/paper_v8/verify_v8_scientific_integrity.py (bounded internal consistency & formatting gate)"
+    - "tests/test_v8_scientific_contracts.py & tests/test_v9_elevation_contracts.py (10/10 non-smoke + live Barcelona smoke tests passing)"
+    - "artifacts/remote_evidence/v8_audit_20261205/v8_r1{a,b,c,d}_*.json, v8_r2_ca_stopping_sharp_summary.json, v8_r3_faithful_sumo_master_summary.json"
+  stage_v9_e1_global_40city_osm_atlas:
+    - "scripts/remote/v9_elevation/run_v9_global_40city_osm_morphology.py & compute_v9_40city_dual_scale.py"
+    - "artifacts/remote_evidence/v9_elevation_20261205/v9_global_40city_osm_morphology.json (40 cities, 6 continents, 12,803 L_all & 6,669 L_major topologically stitched interior blocks)"
+  stage_v9_e2_dynamic_closed_loop_sumo:
+    - "scripts/remote/v9_elevation/run_v9_dynamic_closed_loop_worker.py, launch_v9_hpc_closed_loop.py & run_v9_merge_closed_loop.py"
+    - "artifacts/remote_evidence/v9_elevation_20261205/v9_dynamic_closed_loop_master_summary.json (1,000 exact-v8 continuous 5,400-s real-OSM SLC runs across 20/20 shards: 0 duplicates, 0 teleports, 0 safety violations, maxG=78/86 s, 100% decoupled demand invariance)"
+    - "artifacts/remote_evidence/v9_elevation_20261205/manifests/v9_scheduleurm_job_ledger.json (complete HPC scheduleurm provenance)"
+  stage_v9_e3_to_e5_packaging:
+    - "paper/figures_v9/Fig1..6.{png,pdf} & paper/source_data_v9/Source_Data_Fig1..6.csv (pixel-inspected, 100% un-subsampled)"
+    - "paper/manuscript_v9_nature_cities.{md,tex,pdf} & paper/supplementary_information_v9.{md,tex,pdf} (0 right-margin overflows, 50/50 verified refs incl. Wu & Liu [25], Liu [26], Han & Gayah [27, 28], Kouvelas [46], TraffiDent DOI 10.52202/085713-2796, Table 1 operating law, Methods >1,200 w)"
+    - "scripts/paper_v9/verify_v9_scientific_integrity.py (bounded scientific & formatting gate, TOTAL_ERRORS=0)"
 
 claims:
-  - id: "V8-H1"
+  - id: "V9-H1"
     evidence_tier: "formal_algebraic_proof + official_signal_timed_0.1s_field + multi_city_archives"
-    statement: "For arbitrary initial queue x0 >= 0, strict open-interval post-reopening obstruction requires L < (x0 + s*Delta)/(1 - s/w), with s = q_in/(k_b - k_in) and upstream-moving release wave w. Session-disambiguated, Lane_ID=0-bridged 0.1-s Peachtree trajectories aligned to official FHWA signal logs show post-green rear-bumper growth >=10 m in 18/148 lane-cycles (up to +44.7 m; 0/148 strict upstream Int_ID crossings in routine 15-min clips). Relationally joined May 2018 UDOT Signal 7181 tables resolve 2 strict through lanes on NB Ph2 and 3 strict through lanes on SB Ph6: under exact 2L/3L capacity, 0/5,471 routine evening cycles reach uniform-lane Psi >= 1 (retracting v7's unclustered 2L wedge contrast after day-approach clustering exposes NB/SB confounding), yet 43.5% (202/464) of advance-detector arrivals occur first after green onset (median +19.0 s) and 5-model independent stepwise conservation cleanly separates pulse gating (-24.4%) from finite-wave propagation (Newell-LTM -29.9%, Godunov-CTM -31.5%, r=0.634, mass error <=3.7e-10). Five California months replicate 2.39-2.77x propagation and 1.87-4.67x unconditional wedge shadow excess; Paris 1:1 paired propagation reaches 1.58x (exact McNemar P=0.0025); raw-incident-excluded Austin N=50 pairs yield null (P=1.0)."
+    statement: "Strict open-interval post-reopening obstruction requires L < (x0 + s*Delta)/(1 - s/w). Session-disambiguated, Lane_ID=0-bridged 0.1-s Peachtree trajectories aligned to official FHWA signal logs show post-green rear-bumper growth >=10 m in 18/148 lane-cycles (up to +44.7 m; 0/148 strict upstream crossings). Relationally joined May 2018 UDOT Signal 7181 tables resolve 2L NB Ph2 and 3L SB Ph6: 0/5,471 routine cycles reach uniform-lane Psi >= 1, yet 43.5% (202/464) of advance-detector arrivals occur first after green onset (median +19.0 s) and 5-model independent stepwise conservation separates pulse gating (-24.4%) from finite-wave propagation (Newell-LTM -29.9%, Godunov-CTM -31.5%, r=0.634, mass error <=3.7e-10). Five California months replicate 2.39-2.77x propagation and 1.87-4.67x unconditional wedge excess; Paris 1:1 paired propagation reaches 1.58x (McNemar P=0.0025); clean Austin N=50 pairs yield null (P=1.0)."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
 
-  - id: "V8-H2"
+  - id: "V9-H2"
     evidence_tier: "0.1s_physical_loop_decomposition + fixed_chronology_stopping_time_archive"
-    statement: "Decomposed physical-body 6-m inductive loops on NGSIM exhibit 10.7-18.4% platoon FPR at 10 s (0.0% matched-duration FNR) and 46.7-68.2% temporal-washout FNR at 300 s. Under fixed chronological California replay with causal stopping-time label maturation (2024-11: 13,969 issued, 13,940 observable, 29 censored = 0.21%, 4 positives rescued), strictly real-time detector kinematics (Info-2) achieve AUROC 0.7484 with exact O(n log n) sharp partial-identification bounds [0.7451, 0.7495] (ECE 0.0071; Info-3 0.7583 [0.7551, 0.7595]), remaining ~0.09-0.10 below hindsight ceilings (0.7842 duration / 0.8516 severity). Stopping-time delayed-feedback Mondrian ACI (gamma=0.01, median verification delay 20/60 min) empirically achieves 89.99% marginal and 89.58% positive coverage (0.0% empty sets, matching immediate oracle 89.58%, vs 1.2% static marginal and 12.8% delayed marginal ACI) by abstaining on 56.95% of issued alerts and lifting singleton {1} PPV to 26.69% (33.16% at alpha=0.05 to 20.92% at alpha=0.20)."
+    statement: "Physical-body 6-m inductive loops on NGSIM exhibit 10.7-18.4% platoon FPR at 10 s and 46.7-68.2% washout FNR at 300 s. Under fixed chronological California replay with stopping-time maturation (2024-11: 13,969 issued, 13,940 observable, 29 censored = 0.21%, 4 positives rescued), real-time detector kinematics (Info-2) achieve AUROC 0.7484 with exact O(n log n) sharp bounds [0.7451, 0.7495] (ECE 0.0071; Info-3 0.7583 [0.7551, 0.7595]), below hindsight ceilings (0.7842 / 0.8516). Stopping-time delayed-feedback Mondrian ACI (gamma=0.01) empirically maintains 89.99% marginal and 89.58% positive coverage (0.0% empty sets) by abstaining on 56.95% of alerts, tripling singleton {1} PPV to 26.69%."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
 
-  - id: "V8-H3-UNIFIED"
-    evidence_tier: "faithful_original_3city_real_osm_sumo + h2_h3_closed_loop_coupling"
-    statement: "Faithful original Varaiya (2013) and Gregoire et al. (2015) Eq.(5)/Alg.1 controllers worsen Common-OD delay at 0% bypass across all three real OSM cities (SLC +46.1% to +55.4%, Paris +12.1% to +21.3%, zero-tuning out-of-sample Barcelona Eixample +10.9% to +11.7%). Across the three-city morphological spectrum with 20% parallel-corridor bypass, optimal post-reopening holding scales with block clearance time L/w relative to cycle C: tight Paris blocks (86-140 m, 2L) cannot beat fixed timing (+1.4% to +5.7%); intermediate Barcelona Eixample blocks (151 m, T_clr=38 s, zero tuning) achieve statistically significant net savings via active metering without post-reopening hold (Upstream_NoHold -0.73% [-1.20, -0.21], 75% win; SA-WH beats Gregoire -8.94% on 20/20 seeds and cuts Passeig de Gracia delay -18.2%); wide Salt Lake City blocks (402 m, T_clr=89 s) require full wave-transit holding (Upstream_FixedHold -38.62% [-54.67, -14.56], 0.0 unentered vs 97.7, 5/6 movement classes strictly negative and bypass_diverted -8.1% [-28.0, +7.4] crossing zero). Movement-safe directional phasing at 0% bypass (maxG <= 86 s, 0 violations) cuts delay -11.6% (frozen) to -23.9% (calibrated, 80% win), beating faithful Gregoire_Dir (+46.8%) by -39.8% [-61.6, -3.3]. Finally, false-alarm metering on incident-free SLC days adds +6.57 to +7.10 veh-h (+10.3% to +11.1%, 0% win), establishing exact break-even PPVs of 8.7% (20% bypass) and 13.4% (0% bypass directional); coupling California delayed-feedback Mondrian ACI singleton {1} alerts (26.7% PPV) converts always-on directional harm (+2.35 veh-h/alert) into net savings (-0.87 to -2.10 veh-h/alert)."
+  - id: "V9-H3-DYNAMIC-AND-GLOBAL"
+    evidence_tier: "faithful_3city_sumo + 1000run_dynamic_closed_loop_sumo + 40city_global_osm_projection"
+    statement: "Across Salt Lake City (measured), Paris (measured), and zero-tuning Barcelona Eixample (real OSM + synthetically calibrated 1,350 vph peak demand), canonical Varaiya (2013) and Gregoire et al. (2015) Eq.(5) baselines worsen delay at 0% bypass (+10.9% to +55.4%). Under 20% bypass, optimal holding scales with block clearance T_clr = L/w vs cycle C: Paris (+1.4%..+5.7%), Barcelona active no-hold (-0.73% [-1.20, -0.21], 75% win; SA-WH -8.94% vs Gregoire), SLC full hold (-38.62% [-54.67, -14.56], 0.0 unentered). End-to-end 1,000-run dynamic multi-event 5,400-s real-OSM SLC validation (3,000 episodes sampled verbatim from CA 2024-11 Info-2 ACI; 0 teleports/violations, maxG=78/86 s) confirms conformal {1} cuts routine false-alarm delay by 91.3% (20% bypass) and 90.7% (0% bypass) across all 82 normal shifts (100% win vs always-meter) and beats always-on metering on 94.0% (20% bypass, median -43.4 veh-h/shift, Wilcoxon P=1.9e-12) and 90.0% (0% bypass, median -27.5 veh-h/shift, P=2.2e-9) of all 100 shifts; in the heavy tail (>500 veh-h gridlock tipping), 20% bypass conformal {1} achieves net mean savings (-11.4 veh-h/shift, tipping 8->5) whereas 0% bypass prolonged 420-480 s blockages tip 7/100 shifts even under oracle foresight (+62.2 veh-h/shift), proving spatial bypass relief is essential for multi-hour tail resilience. Projecting the 3-city holding-horizon thresholds geometrically onto 40 real OpenStreetMap districts across 6 continents (12,803 L_all & 6,669 L_major blocks) reveals both a sharp regional morphology divide (Europe 60.9% R-I all vs Asia 59.6% R-III major) and a 4x Regime III expansion from all-crossing (10.0%) to major-arterial (40.0%) signalization."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"

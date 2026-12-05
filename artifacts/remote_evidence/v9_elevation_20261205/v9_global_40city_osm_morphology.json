@@ -1,0 +1,2828 @@
+{
+  "stage": "V9_E1_global_40city_real_osm_topological_dual_scale_morphology",
+  "method_note": "Topologically simplified real OpenStreetMap arterial morphology across 40 global cities (4.0 km x 4.0 km = 16 km^2 urban cores, 6 continents, 25 m intersection consolidation, continuous chain traversal across OSM way-ID splits, 40 m <= L <= 1,500 m). Projects the 3-city SUMO holding-horizon law onto global street geometry; explicitly a geometric projection, not 40 microsimulations.",
+  "n_cities": 40,
+  "total_blocks_all": 12803,
+  "total_blocks_major": 6669,
+  "dominant_counts_all": {
+    "Regime_II_Intermediate": 14,
+    "Regime_I_ShortBlock": 22,
+    "Regime_III_WideBlock": 4
+  },
+  "dominant_counts_major": {
+    "Regime_III_WideBlock": 16,
+    "Regime_II_Intermediate": 19,
+    "Regime_I_ShortBlock": 5
+  },
+  "anchor_cities": {
+    "salt_lake_city": {
+      "all_median_L_m": 220.0,
+      "major_median_L_m": 473.2,
+      "all_n_blocks": 168,
+      "major_n_blocks": 53
+    },
+    "paris": {
+      "all_median_L_m": 107.0,
+      "major_median_L_m": 172.8,
+      "all_n_blocks": 397,
+      "major_n_blocks": 192
+    },
+    "barcelona": {
+      "all_median_L_m": 107.8,
+      "major_median_L_m": 195.8,
+      "all_n_blocks": 474,
+      "major_n_blocks": 185
+    }
+  },
+  "regional_summary": {
+    "Africa & ME": {
+      "n_cities": 3,
+      "all_median_L_m": 230.7,
+      "all_mean_R1": 0.2598,
+      "all_mean_R2": 0.2836,
+      "all_mean_R3": 0.4566,
+      "major_median_L_m": 308.7,
+      "major_mean_R1": 0.2228,
+      "major_mean_R2": 0.1015,
+      "major_mean_R3": 0.6757
+    },
+    "Asia": {
+      "n_cities": 10,
+      "all_median_L_m": 195.1,
+      "all_mean_R1": 0.3463,
+      "all_mean_R2": 0.3068,
+      "all_mean_R3": 0.347,
+      "major_median_L_m": 360.7,
+      "major_mean_R1": 0.2088,
+      "major_mean_R2": 0.1948,
+      "major_mean_R3": 0.5964
+    },
+    "Europe": {
+      "n_cities": 10,
+      "all_median_L_m": 123.9,
+      "all_mean_R1": 0.6088,
+      "all_mean_R2": 0.2469,
+      "all_mean_R3": 0.1443,
+      "major_median_L_m": 170.1,
+      "major_mean_R1": 0.4257,
+      "major_mean_R2": 0.2112,
+      "major_mean_R3": 0.3631
+    },
+    "Latin America": {
+      "n_cities": 4,
+      "all_median_L_m": 144.9,
+      "all_mean_R1": 0.5525,
+      "all_mean_R2": 0.2965,
+      "all_mean_R3": 0.151,
+      "major_median_L_m": 261.4,
+      "major_mean_R1": 0.3029,
+      "major_mean_R2": 0.188,
+      "major_mean_R3": 0.5091
+    },
+    "North America": {
+      "n_cities": 10,
+      "all_median_L_m": 147.1,
+      "all_mean_R1": 0.5069,
+      "all_mean_R2": 0.3307,
+      "all_mean_R3": 0.1624,
+      "major_median_L_m": 190.0,
+      "major_mean_R1": 0.3473,
+      "major_mean_R2": 0.2551,
+      "major_mean_R3": 0.3976
+    },
+    "Oceania": {
+      "n_cities": 3,
+      "all_median_L_m": 121.6,
+      "all_mean_R1": 0.5757,
+      "all_mean_R2": 0.3117,
+      "all_mean_R3": 0.1125,
+      "major_median_L_m": 177.5,
+      "major_mean_R1": 0.392,
+      "major_mean_R2": 0.2657,
+      "major_mean_R3": 0.3423
+    }
+  },
+  "cities": [
+    {
+      "city_id": "salt_lake_city",
+      "name": "Salt Lake City",
+      "region": "North America",
+      "lat": 40.755,
+      "lon": -111.871,
+      "bbox_s_w_n_e": [
+        40.73703,
+        -111.89472,
+        40.77297,
+        -111.84728
+      ],
+      "sumo_anchor": true,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 154,
+        "n_blocks": 168,
+        "median_L_m": 220.0,
+        "mean_L_m": 222.6,
+        "sd_L_m": 125.7,
+        "iqr_L_m": [
+          136.6,
+          241.6
+        ],
+        "p10_p90_L_m": [
+          80.5,
+          380.1
+        ],
+        "t_clr_s_w40": 55.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.786,
+          "w40_C90": 0.611,
+          "w45_C108": 0.453
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2679,
+          "regime_II_140_to_260m": 0.5595,
+          "regime_III_ge_260m": 0.1726
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 41,
+        "n_blocks": 53,
+        "median_L_m": 473.2,
+        "mean_L_m": 564.4,
+        "sd_L_m": 421.9,
+        "iqr_L_m": [
+          235.8,
+          736.3
+        ],
+        "p10_p90_L_m": [
+          175.2,
+          1396.1
+        ],
+        "t_clr_s_w40": 118.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.69,
+          "w40_C90": 1.314,
+          "w45_C108": 0.974
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.0566,
+          "regime_II_140_to_260m": 0.3396,
+          "regime_III_ge_260m": 0.6038
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "new_york",
+      "name": "New York",
+      "region": "North America",
+      "lat": 40.7549,
+      "lon": -73.984,
+      "bbox_s_w_n_e": [
+        40.73693,
+        -74.00772,
+        40.77287,
+        -73.96028
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 832,
+        "n_blocks": 1023,
+        "median_L_m": 79.9,
+        "mean_L_m": 105.9,
+        "sd_L_m": 62.3,
+        "iqr_L_m": [
+          78.4,
+          96.7
+        ],
+        "p10_p90_L_m": [
+          70.9,
+          193.0
+        ],
+        "t_clr_s_w40": 20.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.286,
+          "w40_C90": 0.222,
+          "w45_C108": 0.165
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.825,
+          "regime_II_140_to_260m": 0.1163,
+          "regime_III_ge_260m": 0.0587
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 270,
+        "n_blocks": 465,
+        "median_L_m": 166.7,
+        "mean_L_m": 211.3,
+        "sd_L_m": 138.7,
+        "iqr_L_m": [
+          119.0,
+          272.1
+        ],
+        "p10_p90_L_m": [
+          79.2,
+          318.8
+        ],
+        "t_clr_s_w40": 41.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.595,
+          "w40_C90": 0.463,
+          "w45_C108": 0.343
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2796,
+          "regime_II_140_to_260m": 0.4387,
+          "regime_III_ge_260m": 0.2817
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "chicago",
+      "name": "Chicago",
+      "region": "North America",
+      "lat": 41.8832,
+      "lon": -87.6324,
+      "bbox_s_w_n_e": [
+        41.86523,
+        -87.65653,
+        41.90117,
+        -87.60827
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 437,
+        "n_blocks": 627,
+        "median_L_m": 124.3,
+        "mean_L_m": 150.3,
+        "sd_L_m": 105.6,
+        "iqr_L_m": [
+          96.4,
+          143.0
+        ],
+        "p10_p90_L_m": [
+          77.7,
+          261.6
+        ],
+        "t_clr_s_w40": 31.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.444,
+          "w40_C90": 0.345,
+          "w45_C108": 0.256
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.6411,
+          "regime_II_140_to_260m": 0.2568,
+          "regime_III_ge_260m": 0.1021
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 285,
+        "n_blocks": 484,
+        "median_L_m": 138.1,
+        "mean_L_m": 178.1,
+        "sd_L_m": 127.9,
+        "iqr_L_m": [
+          119.9,
+          199.7
+        ],
+        "p10_p90_L_m": [
+          89.7,
+          294.5
+        ],
+        "t_clr_s_w40": 34.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.493,
+          "w40_C90": 0.384,
+          "w45_C108": 0.284
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5351,
+          "regime_II_140_to_260m": 0.3017,
+          "regime_III_ge_260m": 0.1632
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      }
+    },
+    {
+      "city_id": "los_angeles",
+      "name": "Los Angeles",
+      "region": "North America",
+      "lat": 34.0618,
+      "lon": -118.3086,
+      "bbox_s_w_n_e": [
+        34.04383,
+        -118.33029,
+        34.07977,
+        -118.28691
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 222,
+        "n_blocks": 237,
+        "median_L_m": 183.4,
+        "mean_L_m": 201.6,
+        "sd_L_m": 114.7,
+        "iqr_L_m": [
+          114.9,
+          241.1
+        ],
+        "p10_p90_L_m": [
+          86.8,
+          378.1
+        ],
+        "t_clr_s_w40": 45.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.655,
+          "w40_C90": 0.509,
+          "w45_C108": 0.377
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3797,
+          "regime_II_140_to_260m": 0.4008,
+          "regime_III_ge_260m": 0.2194
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 71,
+        "n_blocks": 94,
+        "median_L_m": 414.0,
+        "mean_L_m": 438.0,
+        "sd_L_m": 293.4,
+        "iqr_L_m": [
+          172.3,
+          606.6
+        ],
+        "p10_p90_L_m": [
+          76.2,
+          805.5
+        ],
+        "t_clr_s_w40": 103.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.478,
+          "w40_C90": 1.15,
+          "w45_C108": 0.852
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.234,
+          "regime_II_140_to_260m": 0.0851,
+          "regime_III_ge_260m": 0.6809
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "phoenix",
+      "name": "Phoenix",
+      "region": "North America",
+      "lat": 33.465,
+      "lon": -112.074,
+      "bbox_s_w_n_e": [
+        33.44703,
+        -112.09554,
+        33.48297,
+        -112.05246
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 121,
+        "n_blocks": 136,
+        "median_L_m": 218.2,
+        "mean_L_m": 264.5,
+        "sd_L_m": 200.5,
+        "iqr_L_m": [
+          117.9,
+          390.7
+        ],
+        "p10_p90_L_m": [
+          79.2,
+          439.9
+        ],
+        "t_clr_s_w40": 54.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.779,
+          "w40_C90": 0.606,
+          "w45_C108": 0.449
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3603,
+          "regime_II_140_to_260m": 0.2647,
+          "regime_III_ge_260m": 0.375
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 41,
+        "n_blocks": 46,
+        "median_L_m": 192.5,
+        "mean_L_m": 387.1,
+        "sd_L_m": 302.6,
+        "iqr_L_m": [
+          119.3,
+          692.0
+        ],
+        "p10_p90_L_m": [
+          79.2,
+          808.4
+        ],
+        "t_clr_s_w40": 48.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.688,
+          "w40_C90": 0.535,
+          "w45_C108": 0.396
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3696,
+          "regime_II_140_to_260m": 0.1522,
+          "regime_III_ge_260m": 0.4783
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "houston",
+      "name": "Houston",
+      "region": "North America",
+      "lat": 29.7499,
+      "lon": -95.3698,
+      "bbox_s_w_n_e": [
+        29.73193,
+        -95.39049,
+        29.76787,
+        -95.34911
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 362,
+        "n_blocks": 452,
+        "median_L_m": 101.0,
+        "mean_L_m": 155.5,
+        "sd_L_m": 132.2,
+        "iqr_L_m": [
+          99.0,
+          158.2
+        ],
+        "p10_p90_L_m": [
+          87.8,
+          307.4
+        ],
+        "t_clr_s_w40": 25.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.361,
+          "w40_C90": 0.281,
+          "w45_C108": 0.208
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.7323,
+          "regime_II_140_to_260m": 0.146,
+          "regime_III_ge_260m": 0.1217
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 173,
+        "n_blocks": 267,
+        "median_L_m": 102.3,
+        "mean_L_m": 219.7,
+        "sd_L_m": 222.1,
+        "iqr_L_m": [
+          99.3,
+          300.9
+        ],
+        "p10_p90_L_m": [
+          96.1,
+          559.3
+        ],
+        "t_clr_s_w40": 25.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.365,
+          "w40_C90": 0.284,
+          "w45_C108": 0.21
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.6442,
+          "regime_II_140_to_260m": 0.0824,
+          "regime_III_ge_260m": 0.2734
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      }
+    },
+    {
+      "city_id": "toronto",
+      "name": "Toronto",
+      "region": "North America",
+      "lat": 43.6629,
+      "lon": -79.3858,
+      "bbox_s_w_n_e": [
+        43.64493,
+        -79.41064,
+        43.68087,
+        -79.36096
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 310,
+        "n_blocks": 358,
+        "median_L_m": 176.1,
+        "mean_L_m": 182.6,
+        "sd_L_m": 86.0,
+        "iqr_L_m": [
+          114.1,
+          219.9
+        ],
+        "p10_p90_L_m": [
+          90.5,
+          298.1
+        ],
+        "t_clr_s_w40": 44.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.629,
+          "w40_C90": 0.489,
+          "w45_C108": 0.362
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3659,
+          "regime_II_140_to_260m": 0.4609,
+          "regime_III_ge_260m": 0.1732
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 107,
+        "n_blocks": 161,
+        "median_L_m": 268.9,
+        "mean_L_m": 351.0,
+        "sd_L_m": 257.0,
+        "iqr_L_m": [
+          145.9,
+          559.9
+        ],
+        "p10_p90_L_m": [
+          96.5,
+          742.2
+        ],
+        "t_clr_s_w40": 67.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.961,
+          "w40_C90": 0.747,
+          "w45_C108": 0.553
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2422,
+          "regime_II_140_to_260m": 0.2484,
+          "regime_III_ge_260m": 0.5093
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "san_francisco",
+      "name": "San Francisco",
+      "region": "North America",
+      "lat": 37.7815,
+      "lon": -122.416,
+      "bbox_s_w_n_e": [
+        37.76353,
+        -122.43873,
+        37.79947,
+        -122.39327
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 488,
+        "n_blocks": 602,
+        "median_L_m": 136.6,
+        "mean_L_m": 141.6,
+        "sd_L_m": 63.2,
+        "iqr_L_m": [
+          104.7,
+          151.2
+        ],
+        "p10_p90_L_m": [
+          85.0,
+          198.1
+        ],
+        "t_clr_s_w40": 34.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.488,
+          "w40_C90": 0.379,
+          "w45_C108": 0.281
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5449,
+          "regime_II_140_to_260m": 0.3821,
+          "regime_III_ge_260m": 0.0731
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 210,
+        "n_blocks": 326,
+        "median_L_m": 192.2,
+        "mean_L_m": 230.9,
+        "sd_L_m": 158.2,
+        "iqr_L_m": [
+          113.6,
+          282.2
+        ],
+        "p10_p90_L_m": [
+          86.5,
+          439.0
+        ],
+        "t_clr_s_w40": 48.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.686,
+          "w40_C90": 0.534,
+          "w45_C108": 0.395
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.316,
+          "regime_II_140_to_260m": 0.3497,
+          "regime_III_ge_260m": 0.3344
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "atlanta",
+      "name": "Atlanta",
+      "region": "North America",
+      "lat": 33.7815,
+      "lon": -84.3835,
+      "bbox_s_w_n_e": [
+        33.76353,
+        -84.40512,
+        33.79947,
+        -84.36188
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 174,
+        "n_blocks": 197,
+        "median_L_m": 157.5,
+        "mean_L_m": 210.9,
+        "sd_L_m": 159.2,
+        "iqr_L_m": [
+          126.6,
+          241.3
+        ],
+        "p10_p90_L_m": [
+          89.8,
+          406.1
+        ],
+        "t_clr_s_w40": 39.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.562,
+          "w40_C90": 0.437,
+          "w45_C108": 0.324
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.4112,
+          "regime_II_140_to_260m": 0.3909,
+          "regime_III_ge_260m": 0.198
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 68,
+        "n_blocks": 91,
+        "median_L_m": 187.8,
+        "mean_L_m": 360.7,
+        "sd_L_m": 321.3,
+        "iqr_L_m": [
+          132.4,
+          550.9
+        ],
+        "p10_p90_L_m": [
+          92.6,
+          930.2
+        ],
+        "t_clr_s_w40": 47.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.671,
+          "w40_C90": 0.522,
+          "w45_C108": 0.386
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3297,
+          "regime_II_140_to_260m": 0.2418,
+          "regime_III_ge_260m": 0.4286
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "boston",
+      "name": "Boston",
+      "region": "North America",
+      "lat": 42.3505,
+      "lon": -71.0765,
+      "bbox_s_w_n_e": [
+        42.33253,
+        -71.10081,
+        42.36847,
+        -71.05219
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 539,
+        "n_blocks": 693,
+        "median_L_m": 128.0,
+        "mean_L_m": 159.5,
+        "sd_L_m": 122.8,
+        "iqr_L_m": [
+          81.8,
+          192.7
+        ],
+        "p10_p90_L_m": [
+          57.1,
+          288.3
+        ],
+        "t_clr_s_w40": 32.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.457,
+          "w40_C90": 0.355,
+          "w45_C108": 0.263
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5411,
+          "regime_II_140_to_260m": 0.329,
+          "regime_III_ge_260m": 0.1299
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 369,
+        "n_blocks": 552,
+        "median_L_m": 152.9,
+        "mean_L_m": 191.1,
+        "sd_L_m": 147.6,
+        "iqr_L_m": [
+          92.1,
+          234.0
+        ],
+        "p10_p90_L_m": [
+          62.5,
+          377.1
+        ],
+        "t_clr_s_w40": 38.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.546,
+          "w40_C90": 0.425,
+          "w45_C108": 0.315
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.4656,
+          "regime_II_140_to_260m": 0.3116,
+          "regime_III_ge_260m": 0.2228
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "paris",
+      "name": "Paris",
+      "region": "Europe",
+      "lat": 48.852,
+      "lon": 2.344,
+      "bbox_s_w_n_e": [
+        48.83403,
+        2.3167,
+        48.86997,
+        2.3713
+      ],
+      "sumo_anchor": true,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 423,
+        "n_blocks": 397,
+        "median_L_m": 107.0,
+        "mean_L_m": 138.6,
+        "sd_L_m": 103.1,
+        "iqr_L_m": [
+          71.6,
+          167.1
+        ],
+        "p10_p90_L_m": [
+          55.1,
+          276.9
+        ],
+        "t_clr_s_w40": 26.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.382,
+          "w40_C90": 0.297,
+          "w45_C108": 0.22
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.6826,
+          "regime_II_140_to_260m": 0.204,
+          "regime_III_ge_260m": 0.1134
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 171,
+        "n_blocks": 192,
+        "median_L_m": 172.8,
+        "mean_L_m": 265.9,
+        "sd_L_m": 242.9,
+        "iqr_L_m": [
+          87.0,
+          367.7
+        ],
+        "p10_p90_L_m": [
+          60.2,
+          604.8
+        ],
+        "t_clr_s_w40": 43.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.617,
+          "w40_C90": 0.48,
+          "w45_C108": 0.356
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.4427,
+          "regime_II_140_to_260m": 0.1875,
+          "regime_III_ge_260m": 0.3698
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "barcelona",
+      "name": "Barcelona",
+      "region": "Europe",
+      "lat": 41.3917,
+      "lon": 2.1649,
+      "bbox_s_w_n_e": [
+        41.37373,
+        2.14095,
+        41.40967,
+        2.18885
+      ],
+      "sumo_anchor": true,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 581,
+        "n_blocks": 474,
+        "median_L_m": 107.8,
+        "mean_L_m": 111.5,
+        "sd_L_m": 42.3,
+        "iqr_L_m": [
+          86.0,
+          133.8
+        ],
+        "p10_p90_L_m": [
+          53.5,
+          152.7
+        ],
+        "t_clr_s_w40": 27.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.385,
+          "w40_C90": 0.299,
+          "w45_C108": 0.222
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.8608,
+          "regime_II_140_to_260m": 0.1287,
+          "regime_III_ge_260m": 0.0105
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 139,
+        "n_blocks": 185,
+        "median_L_m": 195.8,
+        "mean_L_m": 273.5,
+        "sd_L_m": 220.5,
+        "iqr_L_m": [
+          126.4,
+          386.2
+        ],
+        "p10_p90_L_m": [
+          71.3,
+          586.3
+        ],
+        "t_clr_s_w40": 48.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.699,
+          "w40_C90": 0.544,
+          "w45_C108": 0.403
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3838,
+          "regime_II_140_to_260m": 0.1946,
+          "regime_III_ge_260m": 0.4216
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "london",
+      "name": "London",
+      "region": "Europe",
+      "lat": 51.5145,
+      "lon": -0.1419,
+      "bbox_s_w_n_e": [
+        51.49653,
+        -0.17077,
+        51.53247,
+        -0.11303
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 520,
+        "n_blocks": 475,
+        "median_L_m": 90.9,
+        "mean_L_m": 122.1,
+        "sd_L_m": 95.4,
+        "iqr_L_m": [
+          62.9,
+          141.6
+        ],
+        "p10_p90_L_m": [
+          49.2,
+          229.5
+        ],
+        "t_clr_s_w40": 22.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.325,
+          "w40_C90": 0.253,
+          "w45_C108": 0.187
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.7453,
+          "regime_II_140_to_260m": 0.1874,
+          "regime_III_ge_260m": 0.0674
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 326,
+        "n_blocks": 346,
+        "median_L_m": 129.6,
+        "mean_L_m": 182.9,
+        "sd_L_m": 161.2,
+        "iqr_L_m": [
+          74.3,
+          231.6
+        ],
+        "p10_p90_L_m": [
+          51.6,
+          396.1
+        ],
+        "t_clr_s_w40": 32.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.463,
+          "w40_C90": 0.36,
+          "w45_C108": 0.267
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5289,
+          "regime_II_140_to_260m": 0.2659,
+          "regime_III_ge_260m": 0.2052
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      }
+    },
+    {
+      "city_id": "berlin",
+      "name": "Berlin",
+      "region": "Europe",
+      "lat": 52.517,
+      "lon": 13.3889,
+      "bbox_s_w_n_e": [
+        52.49903,
+        13.35938,
+        52.53497,
+        13.41842
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 249,
+        "n_blocks": 243,
+        "median_L_m": 138.1,
+        "mean_L_m": 188.2,
+        "sd_L_m": 157.2,
+        "iqr_L_m": [
+          95.5,
+          251.7
+        ],
+        "p10_p90_L_m": [
+          57.0,
+          338.0
+        ],
+        "t_clr_s_w40": 34.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.493,
+          "w40_C90": 0.384,
+          "w45_C108": 0.284
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5144,
+          "regime_II_140_to_260m": 0.2469,
+          "regime_III_ge_260m": 0.2387
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 116,
+        "n_blocks": 128,
+        "median_L_m": 237.6,
+        "mean_L_m": 304.7,
+        "sd_L_m": 253.9,
+        "iqr_L_m": [
+          125.6,
+          390.7
+        ],
+        "p10_p90_L_m": [
+          61.5,
+          637.7
+        ],
+        "t_clr_s_w40": 59.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.849,
+          "w40_C90": 0.66,
+          "w45_C108": 0.489
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2891,
+          "regime_II_140_to_260m": 0.2812,
+          "regime_III_ge_260m": 0.4297
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "madrid",
+      "name": "Madrid",
+      "region": "Europe",
+      "lat": 40.428,
+      "lon": -3.688,
+      "bbox_s_w_n_e": [
+        40.41003,
+        -3.7116,
+        40.44597,
+        -3.6644
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 289,
+        "n_blocks": 287,
+        "median_L_m": 127.7,
+        "mean_L_m": 159.7,
+        "sd_L_m": 125.5,
+        "iqr_L_m": [
+          87.1,
+          189.6
+        ],
+        "p10_p90_L_m": [
+          54.0,
+          298.2
+        ],
+        "t_clr_s_w40": 31.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.456,
+          "w40_C90": 0.355,
+          "w45_C108": 0.263
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5854,
+          "regime_II_140_to_260m": 0.2753,
+          "regime_III_ge_260m": 0.1394
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 104,
+        "n_blocks": 125,
+        "median_L_m": 263.6,
+        "mean_L_m": 334.8,
+        "sd_L_m": 299.7,
+        "iqr_L_m": [
+          91.0,
+          467.8
+        ],
+        "p10_p90_L_m": [
+          51.0,
+          808.4
+        ],
+        "t_clr_s_w40": 65.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.941,
+          "w40_C90": 0.732,
+          "w45_C108": 0.542
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.344,
+          "regime_II_140_to_260m": 0.136,
+          "regime_III_ge_260m": 0.52
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "rome",
+      "name": "Rome",
+      "region": "Europe",
+      "lat": 41.9028,
+      "lon": 12.482,
+      "bbox_s_w_n_e": [
+        41.88483,
+        12.45786,
+        41.92077,
+        12.50614
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 250,
+        "n_blocks": 237,
+        "median_L_m": 116.3,
+        "mean_L_m": 161.8,
+        "sd_L_m": 142.5,
+        "iqr_L_m": [
+          73.7,
+          199.8
+        ],
+        "p10_p90_L_m": [
+          50.0,
+          316.7
+        ],
+        "t_clr_s_w40": 29.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.415,
+          "w40_C90": 0.323,
+          "w45_C108": 0.239
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.616,
+          "regime_II_140_to_260m": 0.2236,
+          "regime_III_ge_260m": 0.1603
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 181,
+        "n_blocks": 189,
+        "median_L_m": 130.1,
+        "mean_L_m": 191.6,
+        "sd_L_m": 173.2,
+        "iqr_L_m": [
+          75.1,
+          238.3
+        ],
+        "p10_p90_L_m": [
+          55.8,
+          405.5
+        ],
+        "t_clr_s_w40": 32.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.465,
+          "w40_C90": 0.361,
+          "w45_C108": 0.268
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5397,
+          "regime_II_140_to_260m": 0.2328,
+          "regime_III_ge_260m": 0.2275
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      }
+    },
+    {
+      "city_id": "amsterdam",
+      "name": "Amsterdam",
+      "region": "Europe",
+      "lat": 52.362,
+      "lon": 4.888,
+      "bbox_s_w_n_e": [
+        52.34403,
+        4.85858,
+        52.37997,
+        4.91742
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 130,
+        "n_blocks": 124,
+        "median_L_m": 131.0,
+        "mean_L_m": 186.7,
+        "sd_L_m": 165.7,
+        "iqr_L_m": [
+          73.0,
+          245.4
+        ],
+        "p10_p90_L_m": [
+          49.7,
+          379.2
+        ],
+        "t_clr_s_w40": 32.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.468,
+          "w40_C90": 0.364,
+          "w45_C108": 0.269
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5323,
+          "regime_II_140_to_260m": 0.25,
+          "regime_III_ge_260m": 0.2177
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 68,
+        "n_blocks": 57,
+        "median_L_m": 130.1,
+        "mean_L_m": 250.5,
+        "sd_L_m": 262.0,
+        "iqr_L_m": [
+          74.7,
+          326.0
+        ],
+        "p10_p90_L_m": [
+          56.1,
+          597.9
+        ],
+        "t_clr_s_w40": 32.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.465,
+          "w40_C90": 0.361,
+          "w45_C108": 0.268
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5439,
+          "regime_II_140_to_260m": 0.1228,
+          "regime_III_ge_260m": 0.3333
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      }
+    },
+    {
+      "city_id": "milan",
+      "name": "Milan",
+      "region": "Europe",
+      "lat": 45.472,
+      "lon": 9.198,
+      "bbox_s_w_n_e": [
+        45.45403,
+        9.17238,
+        45.48997,
+        9.22362
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 179,
+        "n_blocks": 164,
+        "median_L_m": 120.1,
+        "mean_L_m": 146.4,
+        "sd_L_m": 88.8,
+        "iqr_L_m": [
+          75.1,
+          202.9
+        ],
+        "p10_p90_L_m": [
+          50.7,
+          283.4
+        ],
+        "t_clr_s_w40": 30.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.429,
+          "w40_C90": 0.333,
+          "w45_C108": 0.247
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5793,
+          "regime_II_140_to_260m": 0.2683,
+          "regime_III_ge_260m": 0.1524
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 126,
+        "n_blocks": 130,
+        "median_L_m": 144.6,
+        "mean_L_m": 198.4,
+        "sd_L_m": 156.6,
+        "iqr_L_m": [
+          68.8,
+          300.0
+        ],
+        "p10_p90_L_m": [
+          47.1,
+          376.7
+        ],
+        "t_clr_s_w40": 36.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.516,
+          "w40_C90": 0.402,
+          "w45_C108": 0.297
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.4769,
+          "regime_II_140_to_260m": 0.2,
+          "regime_III_ge_260m": 0.3231
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "munich",
+      "name": "Munich",
+      "region": "Europe",
+      "lat": 48.144,
+      "lon": 11.572,
+      "bbox_s_w_n_e": [
+        48.12603,
+        11.54507,
+        48.16197,
+        11.59893
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 245,
+        "n_blocks": 238,
+        "median_L_m": 178.0,
+        "mean_L_m": 194.3,
+        "sd_L_m": 124.2,
+        "iqr_L_m": [
+          102.6,
+          249.3
+        ],
+        "p10_p90_L_m": [
+          61.7,
+          352.6
+        ],
+        "t_clr_s_w40": 44.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.636,
+          "w40_C90": 0.495,
+          "w45_C108": 0.366
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.395,
+          "regime_II_140_to_260m": 0.3824,
+          "regime_III_ge_260m": 0.2227
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 120,
+        "n_blocks": 141,
+        "median_L_m": 214.2,
+        "mean_L_m": 277.8,
+        "sd_L_m": 211.9,
+        "iqr_L_m": [
+          124.3,
+          381.7
+        ],
+        "p10_p90_L_m": [
+          61.1,
+          541.3
+        ],
+        "t_clr_s_w40": 53.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.765,
+          "w40_C90": 0.595,
+          "w45_C108": 0.441
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2908,
+          "regime_II_140_to_260m": 0.2908,
+          "regime_III_ge_260m": 0.4184
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "vienna",
+      "name": "Vienna",
+      "region": "Europe",
+      "lat": 48.204,
+      "lon": 16.364,
+      "bbox_s_w_n_e": [
+        48.18603,
+        16.33704,
+        48.22197,
+        16.39096
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 357,
+        "n_blocks": 357,
+        "median_L_m": 129.0,
+        "mean_L_m": 148.4,
+        "sd_L_m": 86.4,
+        "iqr_L_m": [
+          83.7,
+          191.7
+        ],
+        "p10_p90_L_m": [
+          56.4,
+          281.2
+        ],
+        "t_clr_s_w40": 32.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.461,
+          "w40_C90": 0.358,
+          "w45_C108": 0.265
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.577,
+          "regime_II_140_to_260m": 0.3025,
+          "regime_III_ge_260m": 0.1204
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 147,
+        "n_blocks": 175,
+        "median_L_m": 167.3,
+        "mean_L_m": 258.5,
+        "sd_L_m": 244.2,
+        "iqr_L_m": [
+          84.1,
+          340.4
+        ],
+        "p10_p90_L_m": [
+          57.1,
+          572.5
+        ],
+        "t_clr_s_w40": 41.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.598,
+          "w40_C90": 0.465,
+          "w45_C108": 0.344
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.4171,
+          "regime_II_140_to_260m": 0.2,
+          "regime_III_ge_260m": 0.3829
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "tokyo",
+      "name": "Tokyo",
+      "region": "Asia",
+      "lat": 35.6762,
+      "lon": 139.765,
+      "bbox_s_w_n_e": [
+        35.65823,
+        139.74288,
+        35.69417,
+        139.78712
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 447,
+        "n_blocks": 512,
+        "median_L_m": 127.6,
+        "mean_L_m": 150.9,
+        "sd_L_m": 90.2,
+        "iqr_L_m": [
+          95.7,
+          186.2
+        ],
+        "p10_p90_L_m": [
+          62.0,
+          259.7
+        ],
+        "t_clr_s_w40": 31.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.456,
+          "w40_C90": 0.355,
+          "w45_C108": 0.263
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5938,
+          "regime_II_140_to_260m": 0.3066,
+          "regime_III_ge_260m": 0.0996
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 137,
+        "n_blocks": 203,
+        "median_L_m": 229.3,
+        "mean_L_m": 283.1,
+        "sd_L_m": 216.9,
+        "iqr_L_m": [
+          130.6,
+          373.2
+        ],
+        "p10_p90_L_m": [
+          64.0,
+          540.1
+        ],
+        "t_clr_s_w40": 57.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.819,
+          "w40_C90": 0.637,
+          "w45_C108": 0.472
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2759,
+          "regime_II_140_to_260m": 0.3054,
+          "regime_III_ge_260m": 0.4187
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "seoul",
+      "name": "Seoul",
+      "region": "Asia",
+      "lat": 37.5015,
+      "lon": 127.0396,
+      "bbox_s_w_n_e": [
+        37.48353,
+        127.01695,
+        37.51947,
+        127.06225
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 89,
+        "n_blocks": 110,
+        "median_L_m": 464.8,
+        "mean_L_m": 483.0,
+        "sd_L_m": 228.8,
+        "iqr_L_m": [
+          305.4,
+          648.1
+        ],
+        "p10_p90_L_m": [
+          176.7,
+          784.3
+        ],
+        "t_clr_s_w40": 116.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.66,
+          "w40_C90": 1.291,
+          "w45_C108": 0.956
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.0364,
+          "regime_II_140_to_260m": 0.1727,
+          "regime_III_ge_260m": 0.7909
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 55,
+        "n_blocks": 77,
+        "median_L_m": 592.1,
+        "mean_L_m": 591.5,
+        "sd_L_m": 240.8,
+        "iqr_L_m": [
+          439.4,
+          762.5
+        ],
+        "p10_p90_L_m": [
+          247.1,
+          826.2
+        ],
+        "t_clr_s_w40": 148.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 2.115,
+          "w40_C90": 1.645,
+          "w45_C108": 1.218
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.0,
+          "regime_II_140_to_260m": 0.1299,
+          "regime_III_ge_260m": 0.8701
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "beijing",
+      "name": "Beijing",
+      "region": "Asia",
+      "lat": 39.914,
+      "lon": 116.447,
+      "bbox_s_w_n_e": [
+        39.89603,
+        116.42358,
+        39.93197,
+        116.47042
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 104,
+        "n_blocks": 105,
+        "median_L_m": 304.4,
+        "mean_L_m": 339.3,
+        "sd_L_m": 215.3,
+        "iqr_L_m": [
+          167.9,
+          476.0
+        ],
+        "p10_p90_L_m": [
+          99.1,
+          652.0
+        ],
+        "t_clr_s_w40": 76.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.087,
+          "w40_C90": 0.846,
+          "w45_C108": 0.626
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.181,
+          "regime_II_140_to_260m": 0.2762,
+          "regime_III_ge_260m": 0.5429
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 25,
+        "n_blocks": 29,
+        "median_L_m": 410.8,
+        "mean_L_m": 428.4,
+        "sd_L_m": 292.9,
+        "iqr_L_m": [
+          170.9,
+          549.7
+        ],
+        "p10_p90_L_m": [
+          120.2,
+          894.4
+        ],
+        "t_clr_s_w40": 102.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.467,
+          "w40_C90": 1.141,
+          "w45_C108": 0.845
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2069,
+          "regime_II_140_to_260m": 0.1724,
+          "regime_III_ge_260m": 0.6207
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "shanghai",
+      "name": "Shanghai",
+      "region": "Asia",
+      "lat": 31.228,
+      "lon": 121.458,
+      "bbox_s_w_n_e": [
+        31.21003,
+        121.43699,
+        31.24597,
+        121.47901
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 254,
+        "n_blocks": 299,
+        "median_L_m": 199.3,
+        "mean_L_m": 228.7,
+        "sd_L_m": 153.3,
+        "iqr_L_m": [
+          124.4,
+          285.4
+        ],
+        "p10_p90_L_m": [
+          76.3,
+          409.1
+        ],
+        "t_clr_s_w40": 49.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.712,
+          "w40_C90": 0.554,
+          "w45_C108": 0.41
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2977,
+          "regime_II_140_to_260m": 0.3913,
+          "regime_III_ge_260m": 0.311
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 118,
+        "n_blocks": 157,
+        "median_L_m": 290.8,
+        "mean_L_m": 359.5,
+        "sd_L_m": 245.2,
+        "iqr_L_m": [
+          183.0,
+          500.8
+        ],
+        "p10_p90_L_m": [
+          84.1,
+          738.4
+        ],
+        "t_clr_s_w40": 72.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.039,
+          "w40_C90": 0.808,
+          "w45_C108": 0.598
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.1911,
+          "regime_II_140_to_260m": 0.2293,
+          "regime_III_ge_260m": 0.5796
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "singapore",
+      "name": "Singapore",
+      "region": "Asia",
+      "lat": 1.298,
+      "lon": 103.845,
+      "bbox_s_w_n_e": [
+        1.28003,
+        103.82703,
+        1.31597,
+        103.86297
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 223,
+        "n_blocks": 274,
+        "median_L_m": 190.8,
+        "mean_L_m": 227.7,
+        "sd_L_m": 152.2,
+        "iqr_L_m": [
+          114.3,
+          309.0
+        ],
+        "p10_p90_L_m": [
+          68.0,
+          411.0
+        ],
+        "t_clr_s_w40": 47.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.681,
+          "w40_C90": 0.53,
+          "w45_C108": 0.393
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3431,
+          "regime_II_140_to_260m": 0.3321,
+          "regime_III_ge_260m": 0.3248
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 132,
+        "n_blocks": 184,
+        "median_L_m": 227.1,
+        "mean_L_m": 297.6,
+        "sd_L_m": 215.3,
+        "iqr_L_m": [
+          144.5,
+          401.5
+        ],
+        "p10_p90_L_m": [
+          83.6,
+          564.6
+        ],
+        "t_clr_s_w40": 56.8,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.811,
+          "w40_C90": 0.631,
+          "w45_C108": 0.467
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2446,
+          "regime_II_140_to_260m": 0.2989,
+          "regime_III_ge_260m": 0.4565
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "hong_kong",
+      "name": "Hong Kong",
+      "region": "Asia",
+      "lat": 22.279,
+      "lon": 114.178,
+      "bbox_s_w_n_e": [
+        22.26103,
+        114.15858,
+        22.29697,
+        114.19742
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 220,
+        "n_blocks": 229,
+        "median_L_m": 134.1,
+        "mean_L_m": 178.6,
+        "sd_L_m": 166.0,
+        "iqr_L_m": [
+          83.9,
+          195.9
+        ],
+        "p10_p90_L_m": [
+          55.7,
+          340.6
+        ],
+        "t_clr_s_w40": 33.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.479,
+          "w40_C90": 0.373,
+          "w45_C108": 0.276
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.559,
+          "regime_II_140_to_260m": 0.2795,
+          "regime_III_ge_260m": 0.1616
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 121,
+        "n_blocks": 141,
+        "median_L_m": 167.5,
+        "mean_L_m": 247.1,
+        "sd_L_m": 216.5,
+        "iqr_L_m": [
+          104.9,
+          301.2
+        ],
+        "p10_p90_L_m": [
+          57.2,
+          563.4
+        ],
+        "t_clr_s_w40": 41.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.598,
+          "w40_C90": 0.465,
+          "w45_C108": 0.345
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3972,
+          "regime_II_140_to_260m": 0.305,
+          "regime_III_ge_260m": 0.2979
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "taipei",
+      "name": "Taipei",
+      "region": "Asia",
+      "lat": 25.0415,
+      "lon": 121.55,
+      "bbox_s_w_n_e": [
+        25.02353,
+        121.53017,
+        25.05947,
+        121.56983
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 284,
+        "n_blocks": 292,
+        "median_L_m": 164.4,
+        "mean_L_m": 179.2,
+        "sd_L_m": 101.3,
+        "iqr_L_m": [
+          118.5,
+          230.1
+        ],
+        "p10_p90_L_m": [
+          79.7,
+          279.1
+        ],
+        "t_clr_s_w40": 41.1,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.587,
+          "w40_C90": 0.457,
+          "w45_C108": 0.338
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3596,
+          "regime_II_140_to_260m": 0.5034,
+          "regime_III_ge_260m": 0.137
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 61,
+        "n_blocks": 85,
+        "median_L_m": 364.6,
+        "mean_L_m": 427.0,
+        "sd_L_m": 323.0,
+        "iqr_L_m": [
+          178.9,
+          673.2
+        ],
+        "p10_p90_L_m": [
+          51.9,
+          937.5
+        ],
+        "t_clr_s_w40": 91.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.302,
+          "w40_C90": 1.013,
+          "w45_C108": 0.75
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2353,
+          "regime_II_140_to_260m": 0.1176,
+          "regime_III_ge_260m": 0.6471
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "osaka",
+      "name": "Osaka",
+      "region": "Asia",
+      "lat": 34.6937,
+      "lon": 135.5023,
+      "bbox_s_w_n_e": [
+        34.67573,
+        135.48045,
+        34.71167,
+        135.52415
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 520,
+        "n_blocks": 543,
+        "median_L_m": 114.4,
+        "mean_L_m": 136.8,
+        "sd_L_m": 101.0,
+        "iqr_L_m": [
+          84.4,
+          158.5
+        ],
+        "p10_p90_L_m": [
+          62.3,
+          233.4
+        ],
+        "t_clr_s_w40": 28.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.408,
+          "w40_C90": 0.318,
+          "w45_C108": 0.235
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.674,
+          "regime_II_140_to_260m": 0.2634,
+          "regime_III_ge_260m": 0.0626
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 96,
+        "n_blocks": 141,
+        "median_L_m": 370.2,
+        "mean_L_m": 403.5,
+        "sd_L_m": 261.4,
+        "iqr_L_m": [
+          200.9,
+          532.0
+        ],
+        "p10_p90_L_m": [
+          94.4,
+          719.9
+        ],
+        "t_clr_s_w40": 92.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.322,
+          "w40_C90": 1.028,
+          "w45_C108": 0.762
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.1631,
+          "regime_II_140_to_260m": 0.1702,
+          "regime_III_ge_260m": 0.6667
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "bangkok",
+      "name": "Bangkok",
+      "region": "Asia",
+      "lat": 13.738,
+      "lon": 100.556,
+      "bbox_s_w_n_e": [
+        13.72003,
+        100.5375,
+        13.75597,
+        100.5745
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 63,
+        "n_blocks": 73,
+        "median_L_m": 344.0,
+        "mean_L_m": 406.5,
+        "sd_L_m": 308.1,
+        "iqr_L_m": [
+          174.7,
+          547.2
+        ],
+        "p10_p90_L_m": [
+          85.2,
+          857.0
+        ],
+        "t_clr_s_w40": 86.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.229,
+          "w40_C90": 0.956,
+          "w45_C108": 0.708
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2192,
+          "regime_II_140_to_260m": 0.1644,
+          "regime_III_ge_260m": 0.6164
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 40,
+        "n_blocks": 48,
+        "median_L_m": 356.8,
+        "mean_L_m": 462.7,
+        "sd_L_m": 354.7,
+        "iqr_L_m": [
+          235.1,
+          590.6
+        ],
+        "p10_p90_L_m": [
+          59.2,
+          896.6
+        ],
+        "t_clr_s_w40": 89.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.274,
+          "w40_C90": 0.991,
+          "w45_C108": 0.734
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.1667,
+          "regime_II_140_to_260m": 0.1458,
+          "regime_III_ge_260m": 0.6875
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "shenzhen",
+      "name": "Shenzhen",
+      "region": "Asia",
+      "lat": 22.5431,
+      "lon": 114.0579,
+      "bbox_s_w_n_e": [
+        22.52513,
+        114.03845,
+        22.56107,
+        114.07735
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 181,
+        "n_blocks": 201,
+        "median_L_m": 230.2,
+        "mean_L_m": 316.9,
+        "sd_L_m": 252.5,
+        "iqr_L_m": [
+          160.4,
+          397.0
+        ],
+        "p10_p90_L_m": [
+          89.6,
+          653.1
+        ],
+        "t_clr_s_w40": 57.6,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.822,
+          "w40_C90": 0.64,
+          "w45_C108": 0.474
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.199,
+          "regime_II_140_to_260m": 0.3781,
+          "regime_III_ge_260m": 0.4229
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 62,
+        "n_blocks": 82,
+        "median_L_m": 479.0,
+        "mean_L_m": 512.1,
+        "sd_L_m": 342.2,
+        "iqr_L_m": [
+          216.7,
+          707.1
+        ],
+        "p10_p90_L_m": [
+          88.9,
+          1078.0
+        ],
+        "t_clr_s_w40": 119.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.711,
+          "w40_C90": 1.33,
+          "w45_C108": 0.986
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2073,
+          "regime_II_140_to_260m": 0.0732,
+          "regime_III_ge_260m": 0.7195
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "mexico_city",
+      "name": "Mexico City",
+      "region": "Latin America",
+      "lat": 19.427,
+      "lon": -99.1677,
+      "bbox_s_w_n_e": [
+        19.40903,
+        -99.18675,
+        19.44497,
+        -99.14865
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 338,
+        "n_blocks": 372,
+        "median_L_m": 154.0,
+        "mean_L_m": 192.6,
+        "sd_L_m": 151.9,
+        "iqr_L_m": [
+          99.7,
+          220.9
+        ],
+        "p10_p90_L_m": [
+          65.4,
+          362.3
+        ],
+        "t_clr_s_w40": 38.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.55,
+          "w40_C90": 0.428,
+          "w45_C108": 0.317
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.4489,
+          "regime_II_140_to_260m": 0.3548,
+          "regime_III_ge_260m": 0.1962
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 117,
+        "n_blocks": 157,
+        "median_L_m": 268.2,
+        "mean_L_m": 344.1,
+        "sd_L_m": 295.4,
+        "iqr_L_m": [
+          121.0,
+          482.7
+        ],
+        "p10_p90_L_m": [
+          57.9,
+          710.4
+        ],
+        "t_clr_s_w40": 67.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.958,
+          "w40_C90": 0.745,
+          "w45_C108": 0.552
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.293,
+          "regime_II_140_to_260m": 0.1911,
+          "regime_III_ge_260m": 0.5159
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "buenos_aires",
+      "name": "Buenos Aires",
+      "region": "Latin America",
+      "lat": -34.6037,
+      "lon": -58.3816,
+      "bbox_s_w_n_e": [
+        -34.62167,
+        -58.40343,
+        -34.58573,
+        -58.35977
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 457,
+        "n_blocks": 473,
+        "median_L_m": 123.8,
+        "mean_L_m": 125.9,
+        "sd_L_m": 76.1,
+        "iqr_L_m": [
+          92.2,
+          136.0
+        ],
+        "p10_p90_L_m": [
+          61.4,
+          158.6
+        ],
+        "t_clr_s_w40": 30.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.442,
+          "w40_C90": 0.344,
+          "w45_C108": 0.255
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.8055,
+          "regime_II_140_to_260m": 0.1586,
+          "regime_III_ge_260m": 0.0359
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 130,
+        "n_blocks": 171,
+        "median_L_m": 173.6,
+        "mean_L_m": 288.6,
+        "sd_L_m": 271.3,
+        "iqr_L_m": [
+          69.4,
+          500.1
+        ],
+        "p10_p90_L_m": [
+          50.3,
+          650.3
+        ],
+        "t_clr_s_w40": 43.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.62,
+          "w40_C90": 0.482,
+          "w45_C108": 0.357
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.4561,
+          "regime_II_140_to_260m": 0.1404,
+          "regime_III_ge_260m": 0.4035
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "sao_paulo",
+      "name": "S\u00e3o Paulo",
+      "region": "Latin America",
+      "lat": -23.5614,
+      "lon": -46.6559,
+      "bbox_s_w_n_e": [
+        -23.57937,
+        -46.6755,
+        -23.54343,
+        -46.6363
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 339,
+        "n_blocks": 364,
+        "median_L_m": 139.8,
+        "mean_L_m": 186.9,
+        "sd_L_m": 165.7,
+        "iqr_L_m": [
+          91.8,
+          218.1
+        ],
+        "p10_p90_L_m": [
+          59.1,
+          358.2
+        ],
+        "t_clr_s_w40": 34.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.499,
+          "w40_C90": 0.388,
+          "w45_C108": 0.288
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5,
+          "regime_II_140_to_260m": 0.3269,
+          "regime_III_ge_260m": 0.1731
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 124,
+        "n_blocks": 148,
+        "median_L_m": 254.6,
+        "mean_L_m": 361.7,
+        "sd_L_m": 314.7,
+        "iqr_L_m": [
+          105.0,
+          472.4
+        ],
+        "p10_p90_L_m": [
+          59.1,
+          804.3
+        ],
+        "t_clr_s_w40": 63.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.909,
+          "w40_C90": 0.707,
+          "w45_C108": 0.524
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.2973,
+          "regime_II_140_to_260m": 0.2095,
+          "regime_III_ge_260m": 0.4932
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "bogota",
+      "name": "Bogot\u00e1",
+      "region": "Latin America",
+      "lat": 4.6486,
+      "lon": -74.063,
+      "bbox_s_w_n_e": [
+        4.63063,
+        -74.08103,
+        4.66657,
+        -74.04497
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 255,
+        "n_blocks": 292,
+        "median_L_m": 150.0,
+        "mean_L_m": 202.4,
+        "sd_L_m": 174.0,
+        "iqr_L_m": [
+          97.8,
+          230.7
+        ],
+        "p10_p90_L_m": [
+          71.7,
+          398.7
+        ],
+        "t_clr_s_w40": 37.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.536,
+          "w40_C90": 0.417,
+          "w45_C108": 0.309
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.4555,
+          "regime_II_140_to_260m": 0.3459,
+          "regime_III_ge_260m": 0.1986
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 83,
+        "n_blocks": 109,
+        "median_L_m": 405.2,
+        "mean_L_m": 414.0,
+        "sd_L_m": 269.6,
+        "iqr_L_m": [
+          216.4,
+          548.3
+        ],
+        "p10_p90_L_m": [
+          98.9,
+          766.0
+        ],
+        "t_clr_s_w40": 101.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.447,
+          "w40_C90": 1.125,
+          "w45_C108": 0.834
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.1651,
+          "regime_II_140_to_260m": 0.211,
+          "regime_III_ge_260m": 0.6239
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "cairo",
+      "name": "Cairo",
+      "region": "Africa & ME",
+      "lat": 30.048,
+      "lon": 31.236,
+      "bbox_s_w_n_e": [
+        30.03003,
+        31.21524,
+        30.06597,
+        31.25676
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 190,
+        "n_blocks": 213,
+        "median_L_m": 194.0,
+        "mean_L_m": 262.0,
+        "sd_L_m": 226.0,
+        "iqr_L_m": [
+          92.0,
+          318.1
+        ],
+        "p10_p90_L_m": [
+          54.5,
+          546.3
+        ],
+        "t_clr_s_w40": 48.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.693,
+          "w40_C90": 0.539,
+          "w45_C108": 0.399
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3521,
+          "regime_II_140_to_260m": 0.2629,
+          "regime_III_ge_260m": 0.385
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 126,
+        "n_blocks": 155,
+        "median_L_m": 260.7,
+        "mean_L_m": 327.1,
+        "sd_L_m": 267.0,
+        "iqr_L_m": [
+          97.6,
+          468.1
+        ],
+        "p10_p90_L_m": [
+          56.1,
+          771.6
+        ],
+        "t_clr_s_w40": 65.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.931,
+          "w40_C90": 0.724,
+          "w45_C108": 0.536
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3161,
+          "regime_II_140_to_260m": 0.1806,
+          "regime_III_ge_260m": 0.5032
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "nairobi",
+      "name": "Nairobi",
+      "region": "Africa & ME",
+      "lat": -1.288,
+      "lon": 36.8219,
+      "bbox_s_w_n_e": [
+        -1.30597,
+        36.80393,
+        -1.27003,
+        36.83987
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 109,
+        "n_blocks": 125,
+        "median_L_m": 230.7,
+        "mean_L_m": 341.3,
+        "sd_L_m": 277.0,
+        "iqr_L_m": [
+          100.6,
+          567.1
+        ],
+        "p10_p90_L_m": [
+          53.8,
+          790.5
+        ],
+        "t_clr_s_w40": 57.7,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.824,
+          "w40_C90": 0.641,
+          "w45_C108": 0.475
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.376,
+          "regime_II_140_to_260m": 0.152,
+          "regime_III_ge_260m": 0.472
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 91,
+        "n_blocks": 105,
+        "median_L_m": 308.7,
+        "mean_L_m": 388.3,
+        "sd_L_m": 305.6,
+        "iqr_L_m": [
+          81.9,
+          643.7
+        ],
+        "p10_p90_L_m": [
+          46.8,
+          838.8
+        ],
+        "t_clr_s_w40": 77.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 1.102,
+          "w40_C90": 0.857,
+          "w45_C108": 0.635
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3524,
+          "regime_II_140_to_260m": 0.1238,
+          "regime_III_ge_260m": 0.5238
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "johannesburg",
+      "name": "Johannesburg",
+      "region": "Africa & ME",
+      "lat": -26.1076,
+      "lon": 28.0567,
+      "bbox_s_w_n_e": [
+        -26.12557,
+        28.03669,
+        -26.08963,
+        28.07671
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 39,
+        "n_blocks": 39,
+        "median_L_m": 261.0,
+        "mean_L_m": 342.3,
+        "sd_L_m": 201.6,
+        "iqr_L_m": [
+          227.8,
+          406.0
+        ],
+        "p10_p90_L_m": [
+          196.6,
+          523.7
+        ],
+        "t_clr_s_w40": 65.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.932,
+          "w40_C90": 0.725,
+          "w45_C108": 0.537
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.0513,
+          "regime_II_140_to_260m": 0.4359,
+          "regime_III_ge_260m": 0.5128
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 4,
+        "n_blocks": 4,
+        "median_L_m": 1021.0,
+        "mean_L_m": 1084.5,
+        "sd_L_m": 219.7,
+        "iqr_L_m": [
+          948.9,
+          1156.7
+        ],
+        "p10_p90_L_m": [
+          891.6,
+          1328.3
+        ],
+        "t_clr_s_w40": 255.3,
+        "t_clr_over_C_sens": {
+          "w35_C80": 3.647,
+          "w40_C90": 2.836,
+          "w45_C108": 2.101
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.0,
+          "regime_II_140_to_260m": 0.0,
+          "regime_III_ge_260m": 1.0
+        },
+        "dominant_regime": "Regime_III_WideBlock"
+      }
+    },
+    {
+      "city_id": "melbourne",
+      "name": "Melbourne",
+      "region": "Oceania",
+      "lat": -37.8136,
+      "lon": 144.9631,
+      "bbox_s_w_n_e": [
+        -37.83157,
+        144.94036,
+        -37.79563,
+        144.98584
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 304,
+        "n_blocks": 339,
+        "median_L_m": 116.1,
+        "mean_L_m": 150.8,
+        "sd_L_m": 99.2,
+        "iqr_L_m": [
+          89.2,
+          194.0
+        ],
+        "p10_p90_L_m": [
+          60.5,
+          264.0
+        ],
+        "t_clr_s_w40": 29.0,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.415,
+          "w40_C90": 0.322,
+          "w45_C108": 0.239
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.6106,
+          "regime_II_140_to_260m": 0.2861,
+          "regime_III_ge_260m": 0.1032
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 146,
+        "n_blocks": 174,
+        "median_L_m": 177.5,
+        "mean_L_m": 240.8,
+        "sd_L_m": 201.6,
+        "iqr_L_m": [
+          86.3,
+          315.1
+        ],
+        "p10_p90_L_m": [
+          55.6,
+          511.4
+        ],
+        "t_clr_s_w40": 44.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.634,
+          "w40_C90": 0.493,
+          "w45_C108": 0.365
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.4368,
+          "regime_II_140_to_260m": 0.2299,
+          "regime_III_ge_260m": 0.3333
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "sydney",
+      "name": "Sydney",
+      "region": "Oceania",
+      "lat": -33.873,
+      "lon": 151.209,
+      "bbox_s_w_n_e": [
+        -33.89097,
+        151.18736,
+        -33.85503,
+        151.23064
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 227,
+        "n_blocks": 226,
+        "median_L_m": 121.6,
+        "mean_L_m": 141.0,
+        "sd_L_m": 87.0,
+        "iqr_L_m": [
+          79.6,
+          173.5
+        ],
+        "p10_p90_L_m": [
+          59.4,
+          241.9
+        ],
+        "t_clr_s_w40": 30.4,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.434,
+          "w40_C90": 0.338,
+          "w45_C108": 0.25
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5973,
+          "regime_II_140_to_260m": 0.3186,
+          "regime_III_ge_260m": 0.0841
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 101,
+        "n_blocks": 127,
+        "median_L_m": 175.8,
+        "mean_L_m": 238.2,
+        "sd_L_m": 183.1,
+        "iqr_L_m": [
+          102.2,
+          319.7
+        ],
+        "p10_p90_L_m": [
+          61.8,
+          486.2
+        ],
+        "t_clr_s_w40": 43.9,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.628,
+          "w40_C90": 0.488,
+          "w45_C108": 0.362
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3937,
+          "regime_II_140_to_260m": 0.252,
+          "regime_III_ge_260m": 0.3543
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    },
+    {
+      "city_id": "auckland",
+      "name": "Auckland",
+      "region": "Oceania",
+      "lat": -36.8509,
+      "lon": 174.7645,
+      "bbox_s_w_n_e": [
+        -36.86887,
+        174.74205,
+        -36.83293,
+        174.78695
+      ],
+      "sumo_anchor": false,
+      "all_arterial_crossings": {
+        "n_logical_intersections": 229,
+        "n_blocks": 233,
+        "median_L_m": 136.9,
+        "mean_L_m": 170.1,
+        "sd_L_m": 132.6,
+        "iqr_L_m": [
+          84.7,
+          206.6
+        ],
+        "p10_p90_L_m": [
+          57.2,
+          315.2
+        ],
+        "t_clr_s_w40": 34.2,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.489,
+          "w40_C90": 0.38,
+          "w45_C108": 0.282
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.5193,
+          "regime_II_140_to_260m": 0.3305,
+          "regime_III_ge_260m": 0.1502
+        },
+        "dominant_regime": "Regime_I_ShortBlock"
+      },
+      "major_arterial_crossings": {
+        "n_logical_intersections": 142,
+        "n_blocks": 165,
+        "median_L_m": 197.9,
+        "mean_L_m": 240.0,
+        "sd_L_m": 181.6,
+        "iqr_L_m": [
+          104.3,
+          320.9
+        ],
+        "p10_p90_L_m": [
+          63.5,
+          463.6
+        ],
+        "t_clr_s_w40": 49.5,
+        "t_clr_over_C_sens": {
+          "w35_C80": 0.707,
+          "w40_C90": 0.55,
+          "w45_C108": 0.407
+        },
+        "regime_shares": {
+          "regime_I_lt_140m": 0.3455,
+          "regime_II_140_to_260m": 0.3152,
+          "regime_III_ge_260m": 0.3394
+        },
+        "dominant_regime": "Regime_II_Intermediate"
+      }
+    }
+  ],
+  "elapsed_s": 1.89
+}
