@@ -1,6 +1,19 @@
 # Project working instructions
 
-## 首篇论文 v10.0 同目标同钟在线闭环、精确转向级压力基准、Boeing 2025 全球 40 城投影与 *Nature Cities* 终稿定稿（2026-12-05当前）
+## 首篇论文 v10.1 深度自查精修、IPW 留出探测修复与官方巴塞罗那 2024 线圈三城同钟迁移定稿（2026-12-06当前）
+
+在 `v10.0`（提交 `8f1f564`）基础上，按对抗式 *Nature Cities* 七维自查结果完成全部 **4 项微瑕疵修复（`BUG-1..4`）**、**`Introduction` (`375` w) & `Discussion` (`524` w) 扩容（`MainProse = 3,412 <= 3,500` w）** 与 **2 项高杠杆科学升级（`V10.1-A` + `V10.1-B`）**，全链路通过 `scripts/paper_v10/verify_v10_scientific_integrity.py`（**`TOTAL_ERRORS=0`**）：
+
+- **形式化与单测升级（Lean 4 `20/20` + `pytest 12/12`）**：`formal_proofs/CascadeWaveTheorems.lean` 新增第 20 条定理 `theorem_5e_ipw_holdout_probe_unbiased_step`（单步 Horvitz–Thompson IPW 留出探测无偏性及无权 $w=1$ 严格衰减，零警告/零 `sorry`/零自定义公理）；`tests/test_v10_scientific_contracts.py` 新增 `test_11`（IPW 无偏期望）与 `test_12`（Grégoire Eq. 5 转向存在指示符 $d_{a,b}$ 与饱和），`12/12` 通过。
+- **`BUG-1..4` 精准修复**：(1) `SI Note 2` 加州 2024-11 尖锐 AUROC 表直读 `h2_prospective.lead_10m.ladder` 全部 7 层（含精确 `k_min/k_max` 与 `ECE`）；(2) `Methods` + `SI Note 3 Algorithm S3` 逐符号对齐生产 Grégoire (2015) Eq. (5)/Alg. 1（含 $d_{a,b}=\mathbf{1}[x(a,b)>0]$、$m=2$ 与 `IncAware` $P_b=1$）；(3) `Methods` + `SI Note 5` 明确披露 90-min 连续班次 `Live_Conformal_1` 班内因果单侧 $\alpha_{0,\mathrm{live}}\in[0.005,0.50]$ 更新律；(4) 修正 `Abstract` 量纲措辞、移除修订痕迹词 `"new"`、补齐 SLC 0% 旁路 20-seed 置信区间（`SA-WH Dir [-117.9, +26.4]`、`FixedHold [-121.7, +12.0]` veh-h）。
+- **`V10.1-A` — SLC 随机留出探测与 IPW 动作删失修复（`v10_1_slc_holdout_probing_ipw_summary.json`, 1,000 MC seeds）**：无权探测（$w=1$）失败（`q=20%` 阴性覆盖仅 `83.3%`）；**Horvitz–Thompson IPW（$w=1/q$）在 `q=15%`（约 `6.6` 次探测）完全恢复 `90.0% [82.1, 95.7]` 阴性覆盖**（边际 `89.1%`、激增阳性 `88.2%`、`{1}` `22.2%`、PPV `74.7%`），且因抑制过度触发漂移，**`0%` 旁路 `SA-WH Dir` 净延误即便计入探测成本仍从 `-6.32` 改善至 `-7.41 veh-h`**（`20%` 旁路因 `PPV*=0%` 牺牲收益 `-19.45 → -13.51`）。
+- **`V10.1-B` — 官方巴塞罗那 2024 `aforaments` 线圈流量与三城同钟迁移（`3,120` 次新真 OSM SUMO，总主试验 **`8,540` 次** + `1,000` 次辅助 = `9,540` 次；`t44765–t44824` `60/60` HPC 分片，`0` 瞬移/`0` 碰撞/`0` 安全违例/`100%` XML 核验）**：
+  - 官方 2024 `aforaments`（`v10_1_barcelona_official_aforaments_2024.json`，CKAN 资源 `f24b813b` & `5b2c39d8` SHA-256 存证）：核心站 `4073` & `4063` 12 月工作日均值 `26,784.5 veh/day × K=0.070 → 1,874.9 veh/h`（显式声明 `IMD×K` 转换；下游 `4047` `19,388 × 0.070 = 1,357 veh/h` 吻合旧 `1,350` 合成峰）。
+  - **巴塞罗那核心 IMD 4 车道 360-s（`320` 次）**：硬切 `NoHold` 急剧反转至 **`+29.08%` (`0%`) / `+29.90%` (`20%`, `0%` 胜率)**，`SA-WH` `+16.64%/+13.02%`，未告知 Grégoire 接近持平（`+0.64%/+0.81%`）。
+  - **三城同钟在线闭环（`6,620` 次 = SLC `3,820` + Paris `1,400` + BCN `1,400`）**：**Paris**（`869.8 vph`, `th=0.45`）AUROC **`0.8273`**，`IPW-20%` 维持 `92.1%` 阴性覆盖并抑漂移 `42.0%→35.9%`，全截流策略净害（`+0.53%..+3.43%`）但 `{1}` **减半误伤**；**Barcelona core-IMD**（`1,874.9 vph`, `95%` 跨 `0.65`, 训练集 p70 `th=0.9737`）AUROC **`0.7359`**，`IPW-20%` 将阴性覆盖 `83.9% → 87.1%`，非全封闭 2–4 车道事故下**柔限流 `SA-WH` 显著省延误 `-11.85 veh-h (-6.39%, 0%)` 与 `-5.12 (-2.92%, 20%)`**（`y=0` 仅 `-0.06`，故 `Always_Meter` 持平先知 `-11.83`），而 `NoHold`（`+9.84%/+8.59%`）与 `FixedHold`（`+5.38%/+5.49%`）严重恶化（`660 s` 安全上限退出：`15–27%` Paris、`37–46%` BCN `SA-WH`）。
+- **终稿、6 面板 `Fig5 (a–f)` 与台账**：`paper/manuscript_v10_nature_cities.{md,tex,pdf}`（`0` 右溢，Title `74` 字符、Abstract `141` w、Intro `375` w、Discussion `524` w、MainProse `3,412` w `<= 3,500`、Methods `1,272` w、`54/54` 顺排文献）、`paper/supplementary_information_v10.{md,tex,pdf}`（`0` 右溢，Notes 1–7 补齐官方 BCN 线圈、IPW 前沿与双城迁移表）、`evidence_ledger/claim_evidence_ledger.yaml` (`v10.1.0`)。下节保留 v10.0 历史记录。
+
+## 首篇论文 v10.0 同目标同钟在线闭环、精确转向级压力基准、Boeing 2025 全球 40 城投影与 *Nature Cities* 终稿定稿（2026-12-05历史）
 
 针对 GPT-6 Astra 对 v9.0（提交 `ee28e29 / 40b2cf1 / 3c0960c`）的 34 页独立审稿报告（`docs/audits/paper1_v9_independent_review_and_revision_plan_20261205.md`），按预注册方案 `docs/first_paper_v10_same_clock_scientific_closure_plan_2026-12-05.md` 完整执行 **V10-0 至 V10-7**，逐项关闭全部 **`I9-01..I9-10` 与 `C01..C09`** 及附录 A–E 问题，全部产物经有界完整性门禁 `scripts/paper_v10/verify_v10_scientific_integrity.py`（`TOTAL_ERRORS=0`）一次性通过：
 

@@ -518,4 +518,33 @@ theorem theorem_5d_matched_policy_breakeven_ppv
   have h2 : p_num * (c_fp + g_tp) = p_num * c_fp + p_num * g_tp := Int.mul_add p_num c_fp g_tp
   omega
 
+/--
+  Theorem 5e (Horvitz-Thompson IPW Unbiasedness of Randomized Holdout-Probe ACI Step):
+  Under an action-censored feedback rule where a singleton `{1}` alert is randomly held out
+  (un-metered to observe counterfactual `Y(0)`) with strictly positive rational probability
+  `q = q_num / q_den` (`0 < q_num <= q_den`), scaling the ACI update step `gamma * (alpha - err)`
+  on a probed alert by `w = 1 / q = q_den / q_num` (and `0` on unprobed metered alerts) yields
+  expected scaled update numerator `q_num * (q_den * delta) + (q_den - q_num) * 0` identically
+  equal to the uncensored reference step denominator-scaled `q_num * q_den * delta`, while an
+  unweighted probe (`w = 1`) strictly attenuates negative drift corrections (`q_num < q_den`).
+  Note: Checks exact single-step algebraic expectation identity prior to `[0, 1]` clipping;
+  does not claim finite-sample distribution-free coverage under stopping-time delays.
+-/
+theorem theorem_5e_ipw_holdout_probe_unbiased_step
+    (q_num q_den delta_num : Int)
+    (_hq0 : 0 < q_num) (hqq : q_num < q_den) (hneg : delta_num < 0) :
+    q_num * (q_den * delta_num) + (q_den - q_num) * 0 = (q_num * q_den) * delta_num ∧
+    q_den * delta_num < q_num * delta_num := by
+  have h_eq : q_num * (q_den * delta_num) + (q_den - q_num) * 0 = (q_num * q_den) * delta_num := by
+    have hz : (q_den - q_num) * 0 = 0 := Int.mul_zero (q_den - q_num)
+    rw [hz, Int.add_zero, ← Int.mul_assoc]
+  have h_pos_d : 0 < q_den - q_num := by omega
+  have h_pos_neg : 0 < -delta_num := by omega
+  have h_prod : 0 < (q_den - q_num) * (-delta_num) := Int.mul_pos h_pos_d h_pos_neg
+  have h_exp : (q_den - q_num) * (-delta_num) = q_num * delta_num - q_den * delta_num := by
+    have ha : (q_den - q_num) * (-delta_num) = -((q_den - q_num) * delta_num) := Int.mul_neg (q_den - q_num) delta_num
+    have hb : (q_den - q_num) * delta_num = q_den * delta_num - q_num * delta_num := Int.sub_mul q_den q_num delta_num
+    omega
+  exact ⟨h_eq, by omega⟩
+
 end CascadeWaveTheorems

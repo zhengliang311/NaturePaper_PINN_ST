@@ -1,10 +1,10 @@
 {
-  "n_total_submitted_records": 162,
+  "n_total_submitted_records": 222,
   "status_counts_in_queue_snapshot": {
-    "done": 159,
+    "done": 219,
     "launching": 3
   },
-  "note": "Includes 3 orphaned pid=None launching tasks (t44573, t44594, t44633) superseded by completed retries (t44694, t44695, t44696), 2 V10-1 r1 tasks superseded by r2 (t44684, t44685), and 1 d0_fa_b1 baseline superseded by t44729. All 153 HPC shards (5,420 runs) and 3 gpu2 empirical summaries verified by exact set-equality manifest checks.",
+  "note": "Includes 3 orphaned pid=None launching tasks (t44573, t44594, t44633) superseded by completed retries (t44694, t44695, t44696), 2 V10-1 r1 tasks superseded by r2 (t44684, t44685), and 1 d0_fa_b1 baseline superseded by t44729. All 153 HPC shards (5,420 runs) and 3 gpu2 empirical summaries verified by exact set-equality manifest checks. Plus 60/60 v10.1 multicity shards (t44765-t44824, 3,120 runs: Paris 1,400 + BCN core-IMD 1,400 + BCN core-IMD fixed360 320; 0 teleports, 0 collisions, 0 safety violations, 100% summary.xml verified, 100% demand_hash invariant; grand total 8,540 primary runs + 1,000 auxiliary = 9,540 runs).",
   "tasks": [
     {
       "id": "t44568",
@@ -1301,6 +1301,548 @@
       "node": "node004",
       "exit_code": 0,
       "pid": null
+    },
+    {
+      "id": "t44765",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_001_050",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44766",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_051_100",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44767",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_101_150",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44768",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_151_200",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44769",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44770",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44771",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_base_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44772",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_base_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44773",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_nh_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44774",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_nh_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44775",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_fh_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44776",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_fh_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44777",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_sw_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44778",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_sw_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44779",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_var_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44780",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_var_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44781",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_grg_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44782",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_grg_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44783",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_nh_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44784",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_nh_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44785",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_fh_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44786",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_fh_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44787",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_sw_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44788",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_sw_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44789",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_var_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44790",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_var_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44791",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_grg_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44792",
+      "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_grg_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44793",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_001_050",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44794",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_051_100",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44795",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_101_150",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44796",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_151_200",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44797",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44798",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44799",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_base_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44800",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_base_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44801",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_nh_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44802",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_nh_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44803",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_fh_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44804",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_fh_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44805",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_sw_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44806",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_sw_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44807",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_var_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44808",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_var_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44809",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_grg_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44810",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_grg_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44811",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_nh_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44812",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_nh_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44813",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_fh_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44814",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_fh_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44815",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_sw_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44816",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_sw_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44817",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_var_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44818",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_var_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44819",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_grg_201_250",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44820",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_grg_251_300",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44821",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn1875_f360_b0_ctrl",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44822",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn1875_f360_b0_mp",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44823",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn1875_f360_b1_ctrl",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
+    },
+    {
+      "id": "t44824",
+      "signature": "NaturePaper_PINN_ST/v10_1_bcn1875_f360_b1_mp",
+      "status": "done",
+      "node": "hpc_node001_007",
+      "exit_code": 0,
+      "pid": null,
+      "phase": "v10_1_full_multicity"
     }
-  ]
+  ],
+  "v10_1_multicity_shards_verified": 60,
+  "v10_1_runs_verified": 3120
 }

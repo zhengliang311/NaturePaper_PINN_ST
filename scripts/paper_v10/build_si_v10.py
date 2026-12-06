@@ -41,6 +41,9 @@ def main() -> int:
     om = load_json(EV10 / "v10_r1_40city_boeing_morphology.json")
     st = load_json(EV10 / "v10_master_statistics.json")
     r2_ca = load_json(EV8 / "v8_r2_ca_stopping_sharp_summary.json")
+    bcn_af = load_json(EV10 / "v10_1_barcelona_official_aforaments_2024.json")
+    ipw_slc = load_json(EV10 / "v10_1_slc_holdout_probing_ipw_summary.json")
+    mc = load_json(EV10 / "v10_1_multicity_same_clock_summary.json")
 
     lines: list[str] = []
     add = lines.append
@@ -63,9 +66,9 @@ def main() -> int:
     add("")
     add("Across an intervening traffic signal with effective green ratio $\\gamma \\in (0, 1)$, an average-service-state secant slope satisfies $\\bar{w}_{\\mathrm{sec}} = \\gamma w / [1 + (1 - \\gamma)w/v_f] < \\gamma w$. When arrival flow scales with $\\gamma$ (demand-coupled saturation), the ratio $s/\\bar{w}_{\\mathrm{sec}}$ is not necessarily monotone in capacity parameters (verified by an explicit rational counterexample in Theorem 7 below).")
     add("")
-    add("### Complete 19-theorem Lean 4 correspondence table")
+    add("### Complete 20-theorem Lean 4 correspondence table")
     add("")
-    add("All 19 theorems in `formal_proofs/CascadeWaveTheorems.lean` compile cleanly in Lean 4 with no proof placeholders and no added custom axioms. Their verified scope is strictly finite-dimensional integer/rational algebraic inequalities and conservation identities—not continuum partial differential equation entropy solutions or closed-loop Lyapunov stability.")
+    add("All 20 theorems in `formal_proofs/CascadeWaveTheorems.lean` compile cleanly in Lean 4 with no proof placeholders and no added custom axioms. Their verified scope is strictly finite-dimensional integer/rational algebraic inequalities and conservation identities—not continuum partial differential equation entropy solutions or closed-loop Lyapunov stability.")
     add("")
     add("| # | Lean 4 identifier | Exact mathematical claim proved | Scope boundary |")
     add("|---:|---|---|---|")
@@ -89,6 +92,7 @@ def main() -> int:
         (17, "`theorem_5b_gregoire2015_eq5_full_capacity_saturation`", "Grégoire (2015) Eq. (5) saturation at $\\rho = 1$", "Point evaluation"),
         (18, "`theorem_5c_movement_continuous_green_bound`", "Inductive cap keeping continuous green $g \\le g_{\\max}$", "Scalar counter invariant"),
         (19, "`theorem_5d_matched_policy_breakeven_ppv`", "$p G_{\\mathrm{TP}} - (1-p)C_{\\mathrm{FP}} > 0 \\iff p > C_{\\mathrm{FP}}/(G_{\\mathrm{TP}}+C_{\\mathrm{FP}})$", "Matched $(G_{\\mathrm{TP}}, C_{\\mathrm{FP}})>0$"),
+        (20, "`theorem_5e_ipw_holdout_probe_unbiased_step`", "Expected Horvitz–Thompson IPW step equals uncensored step; unweighted $w=1$ strictly attenuates", "Pre-clip single-step identity"),
     ]
     for idx, ident, claim, scope in lean_rows:
         add(f"| {idx} | {ident} | {claim} | {scope} |")
@@ -107,41 +111,22 @@ def main() -> int:
     add("")
     add("| Feature tier (10-min issue time) | Point AUROC | Sharp min | $k_{\\min}$ | Sharp max | $k_{\\max}$ | ECE |")
     add("|---|---:|---:|---:|---:|---:|---:|")
-    nov_tiers = [
-        ("Geometry & clock", 0.5954, 0.5931, 17, 0.5988, 12, None),
-        ("Pre-incident volume", 0.6143, 0.6123, 17, 0.6166, 12, None),
-        ("Live detector only", 0.7484, 0.7451, 17, 0.7495, 12, 0.0071),
-        ("Plus catalog incident type", 0.7583, 0.7551, 17, 0.7595, 12, 0.0047),
-        ("Hindsight duration (ref.)", 0.7842, None, None, None, None, None),
-        ("Hindsight severity (ref.)", 0.8516, None, None, None, None, None),
+    lad = r2_ca["h2_prospective"]["lead_10m"]["ladder"]
+    tier_defs = [
+        ("Info-0_geom_clock", "Geometry & clock"),
+        ("Info-1_pre_volume", "Pre-incident volume"),
+        ("Info-2_realtime_detector_only", "Live detector only"),
+        ("Info-3_plus_archived_type", "Plus catalog incident type"),
+        ("Info-4a_hindsight_plus_dur", "Hindsight duration (ref.)"),
+        ("Info-4b_hindsight_plus_full_sev", "Hindsight severity (ref.)"),
+        ("Info-4c_hindsight_plus_wave", "Hindsight + wave ratios (ref.)"),
     ]
-    # Cross-check against r2_ca JSON when keys are available
-    hgb_nov = r2_ca.get("prospective_ladder_2024_11", {}).get("hgb") or r2_ca.get("models_2024_11", {})
-    _code_map = {
-        "Geometry & clock": "Info-0",
-        "Pre-incident volume": "Info-1",
-        "Live detector only": "Info-2",
-        "Plus catalog incident type": "Info-3",
-        "Hindsight duration (ref.)": "Info-4a",
-        "Hindsight severity (ref.)": "Info-4b",
-    }
-    for label, pt, lo, klo, hi, khi, ece in nov_tiers:
-        ck = _code_map[label]
-        if isinstance(hgb_nov, dict) and ck in hgb_nov and isinstance(hgb_nov[ck], dict):
-            d = hgb_nov[ck]
-            pt = d.get("auroc_observable", d.get("auroc", pt))
-            sb = d.get("exact_sharp_auroc_bounds", {})
-            lo = sb.get("min_auroc", lo)
-            hi = sb.get("max_auroc", hi)
-            klo = sb.get("argmin_k_pos", klo)
-            khi = sb.get("argmax_k_pos", khi)
-            ece = d.get("ece", ece)
-        lo_s = f"{lo:.4f}" if isinstance(lo, (int, float)) else "—"
-        hi_s = f"{hi:.4f}" if isinstance(hi, (int, float)) else "—"
-        klo_s = str(klo) if klo is not None else "—"
-        khi_s = str(khi) if khi is not None else "—"
-        ece_s = f"{ece:.4f}" if isinstance(ece, (int, float)) else "—"
-        add(f"| {label} | {pt:.4f} | {lo_s} | {klo_s} | {hi_s} | {khi_s} | {ece_s} |")
+    for tkey, label in tier_defs:
+        m_nov = lad[tkey]["by_eval_month"]["2024-11"]
+        pt = float(m_nov["hgb_auroc_observable"])
+        sd = m_nov["hgb_auroc_sharp_detail"]
+        ece = float(m_nov["hgb_ece_observable"])
+        add(f"| {label} | {pt:.4f} | {sd['sharp_min']:.4f} | {int(sd['k_unknown_pos_at_min'])} | {sd['sharp_max']:.4f} | {int(sd['k_unknown_pos_at_max'])} | {ece:.4f} |")
     add("")
 
     add("### Algorithm S1: Delayed-feedback Mondrian adaptive conformal inference")
@@ -190,12 +175,13 @@ def main() -> int:
     add("### Algorithm S3: Turn-level Capacity-Aware Backpressure (Grégoire et al. 2015, Eq. 5 & Alg. 1)")
     add("")
     add("```text")
-    add("Bounded saturation map psi(rho; beta) on [0, 1] with psi(0)=0, psi(1)=1.")
-    add("For each permitted turning movement (l, m):")
-    add("  rho_l <- min(1, x(l, m)/x_max(l, m)); rho_m <- min(1, x(m)/x_max(m))")
-    add("  w(l, m) <- max(0, psi(rho_l) - sum_p r(m, p) * psi(rho_m))")
-    add("  c_eff(l, m) <- 0 if (inc_aware AND link m blocked) else c(l, m)")
-    add("For each eligible phase S: P(S) <- sum_{(l, m) in S} c_eff(l, m) * w(l, m)")
+    add("Bounded Eq. (5) link pressure P_a(X_a; C_a, C_inf, m=2) on [0, 1] with P_a(0)=0, P_a(C_a)=1.")
+    add("For each permitted turning movement (a, b):")
+    add("  d_{a,b} <- 1 if x(a, b) > 0 else 0   # movement queue presence indicator")
+    add("  p_a <- P_a(X_a; C_a, C_inf, m=2)")
+    add("  p_b <- 1.0 if (inc_aware AND link b blocked) else P_b(X_b; C_b, C_inf, m=2)")
+    add("  w(a, b) <- d_{a,b} * max(0, p_a - p_b)")
+    add("For each eligible phase S: P(S) <- sum_{(a, b) in S} c(a, b) * w(a, b)")
     add("If max_S P(S) == 0: work-conserving tie-break over queued served movements.")
     add("```")
     add("")
@@ -248,6 +234,48 @@ def main() -> int:
                 ci_s = fmt_ci(rv.get("ppv_star_pct_boot_95ci"), 1, False)
                 stat_s = rv["ppv_star_status"].replace("_", " ").replace("dominates both tp and neg", "dominates")
                 add(f"| {bl} | {plab} | {gtp:+.2f} | {reg_short[rk]} | {rv['c_fp_mean_added_vehh']:+.2f} | {p_str} | {ci_s} | {stat_s} |")
+    add("")
+
+    add("### Official 2024 Ajuntament de Barcelona inductive-loop gauging (`aforaments`)")
+    add("")
+    p_desc = bcn_af["packages"]["aforaments_descriptiu"]
+    p_det = bcn_af["packages"]["aforaments_detall"]
+    add(f"Official annual-monthly weekday mean daily counts (`IMD`, `Codi_tipus_aforament = 1 Trànsit`, `Codi_tipus_dia = 2 laborables`, 12 months of 2024) were retrieved from `opendata-ajuntament.barcelona.cat`. Resource hashes: `{p_desc['resource_name']}` (ID `{p_desc['resource_id']}`, SHA-256 `{p_desc['sha256'][:16]}...{p_desc['sha256'][-8:]}`) and `{p_det['resource_name']}` (ID `{p_det['resource_id']}`, SHA-256 `{p_det['sha256'][:16]}...{p_det['sha256'][-8:]}`). Hourly peak flow is converted via standard urban arterial peak-hour factor $K = 0.070$ (`IMD × K`), rather than direct 1-h loop traces. Core stations `4073` and `4063` average 26,784.5 veh day$^{{-1}}$ $\\times 0.070 = 1,874.9$ veh h$^{{-1}}$, while downstream station `4047` yields $1,357.2$ veh h$^{{-1}}$ (aligning with our initial 1,350 veh h$^{{-1}}$ synthetic peak).")
+    add("")
+    add("| ID | Station (Eixample `Espira`) | Lanes | Mo. | Weekday IMD | $K=0.07$ | $K=0.08$ | $K=0.09$ |")
+    add("|---|---|---:|---:|---:|---:|---:|---:|")
+    for s in bcn_af["valencia_mainline_stations"]:
+        d_s = s["desc"].replace("RAMBLA DE CATALUNYA", "Rbla. Catalunya").replace("PAU CLARIS", "Pau Claris").replace("CASANOVA", "Casanova").replace("GIRONA", "Girona")
+        add(f"| `{s['id_aforament']}` | {d_s} (main) | {s['num_carrils']} | {s['n_months_laborables']} | {s['imd_laborables_mean']:,.1f} | {s['derived_peak_vph_K070']:,.1f} | {s['derived_peak_vph_K080']:,.1f} | {s['derived_peak_vph_K090']:,.1f} |")
+    cross_keep = {"4059", "4050", "4081", "4046"}
+    for s in sorted(bcn_af["all_nearby_eixample_stations"], key=lambda x: x["id_aforament"]):
+        if s["id_aforament"] in cross_keep:
+            d_s = s["desc"].split("(")[0].strip().title().replace("De ", "de ").replace("Pg.", "Pg.")
+            add(f"| `{s['id_aforament']}` | {d_s} | {s['num_carrils']} | {s['n_months_laborables']} | {s['imd_laborables_mean']:,.1f} | {s['derived_peak_vph_K070']:,.1f} | {s['derived_peak_vph_K080']:,.1f} | {s['derived_peak_vph_K090']:,.1f} |")
+    add("")
+
+    add("### Barcelona core-IMD (1,874.9 veh h$^{-1}$) fixed 360-s 4-lane benchmark (320 runs)")
+    add("")
+    f360 = mc["bcn_fixed360_imd"]
+    add(f"Full 4-lane, $\\Delta = 360$ s blockages across 20 paired seeds ($n = {f360['total_runs']}$ runs; {f360['teleports_total']} teleports, {f360['collisions_total']} collisions, {f360['safety_violations_total']} safety violations). Higher core-IMD demand reverses the post-hoc `NoHold` gain seen at 1,350 veh h$^{{-1}}$.")
+    add("")
+    add("| Mode | Policy | Base | $\\Delta$ % | 95% CI (%) | $\\Delta$ veh-h | Win | Wilcoxon $P$ |")
+    add("|---|---|---:|---:|---|---:|---:|---:|")
+    p_order_f360 = [
+        ("NoHold_Causal", "NoHold"),
+        ("FixedHold_Causal", "FixedHold"),
+        ("SA_WH_Causal", "SA-WH"),
+        ("Varaiya_Exact", "Var. Std"),
+        ("Varaiya_IncAware_Exact", "Var. IncAware"),
+        ("Gregoire_Exact", "Grég. Std"),
+        ("Gregoire_IncAware_Exact", "Grég. IncAware"),
+    ]
+    for mk, ml in (("barcelona_imd_1875_b0", "0% byp."), ("barcelona_imd_1875_b20", "20% byp.")):
+        mv = f360["by_city_bypass"][mk]
+        bm = mv["base_mean_vehh"]
+        for pk, pl in p_order_f360:
+            pv = mv["policies"][pk]
+            add(f"| {ml} | {pl} | {bm:.1f} | {pv['pct_mean']:+.2f}% | {fmt_ci(pv['pct_ci95'], 1, True)} | {pv['diff_mean']:+.2f} | {100*pv['win_rate_lt_base']:.0f}% | {pv['wilcoxon_p']:.2e} |")
     add("")
 
     # =========================================================================
@@ -387,6 +415,76 @@ def main() -> int:
             ps = a["per_shift_vs_base_vehh"]
             pi = a["per_incident_div3_vs_base_vehh"]
             add(f"| {ck.replace('_',' ')} | {tk.replace('_',' ')} | {a['n_acted_total']}/120 | {ps['diff_mean']:+.2f} | {fmt_ci(ps['diff_mean_pct_boot_95ci'], 1, True)} | {pi['diff_mean']:+.2f} | {a['n_gt_500_vehh']}/{a['base_n_gt_500_vehh']} | {a['mean_end_halted_zone']:.1f} | {a['mean_last_10min_arrived']:.0f} |")
+    add("")
+
+    add("**Exact within-shift `Live_Conformal_1` update rule.** Within each continuous 90-min shift (3 registered blockages), because singleton actuation `{1}` holds iff $0 \\notin \\hat{C}_i$ (i.e. $\\hat{p}_i > q_{0, \\mathrm{cur}}$), `Live_Conformal_1` maintains a one-sided negative nonconformity level $\\alpha_{0, \\mathrm{live}}$ initialized at $\\alpha = 0.10$ and bounded to $[0.005, 0.50]$ ($\\gamma = 0.02$). At each new blockage alert $t_{\\mathrm{issue}}$, matured **un-metered** prior events ($t \\ge t_0 + 1,200$ s) with observed $Y = 0$ trigger $\\alpha_{0, \\mathrm{live}} \\leftarrow \\mathrm{clip}(\\alpha_{0, \\mathrm{live}} + \\gamma(\\alpha - \\mathbf{1}[\\hat{p}_j > q_{0,j}]),\\, 0.005,\\, 0.50)$ before querying $q_{0, \\mathrm{cur}} = \\mathrm{Quantile}(S_{\\mathrm{cal}}[0],\\, 1 - \\alpha_{0, \\mathrm{live}})$. This is intentionally a causal, action-censored single-class update matching real single-shift deployment without counterfactual peeking.")
+    add("")
+
+    add("### Randomized holdout probing and IPW drift repair (Salt Lake City, 1,000 Monte Carlo seeds)")
+    add("")
+    add("Each `{1}` alert is independently held out un-metered with probability $q \\in [0, 1]$ to observe counterfactual $Y(0)$ while charging baseline unmitigated delay on probed events ($\\gamma = 0.02$, $\\alpha = 0.10$; reference-feedback anchor: 90.5% marg., 92.1% neg., 90.0% surge pos., 21.5% `{1}`, 0.0% empty, 0% Dir $-12.38$, 20% Dir $-14.42$ veh-h).")
+    add("")
+    add("| Weighting | $q$ | Probes | Marg. | Neg. [5–95%] | Srg+ | `{1}` | PPV | Emp. | 0% Dir | 20% Dir |")
+    add("|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|")
+    q_keep = {0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 1.0}
+    for wk, wl in (("unweighted_probe", "Unwt ($w=1$)"), ("ipw_unbiased", "IPW ($1/q$)"), ("ipw_clipped_5", "Clip ($\\le 5$)")):
+        for row in ipw_slc["frontier"][wk]:
+            qv = float(row["q_probe"])
+            if qv not in q_keep:
+                continue
+            if wk != "unweighted_probe" and qv in (0.0, 1.0):
+                continue
+            mt = row["metrics"]
+            dv = row["mean_delta_vehh"]
+            neg_s = f"{100*mt['neg_coverage']['mean']:.1f}% [{100*mt['neg_coverage']['p05']:.1f}, {100*mt['neg_coverage']['p95']:.1f}]"
+            ppv_s = f"{100*mt['ppv_single_1']['mean']:.1f}%"
+            add(f"| {wl} | {100*qv:.0f}% | {mt['n_probed']['mean']:.1f} | {100*mt['marginal_coverage']['mean']:.1f}% | {neg_s} | {100*mt['pos_coverage_surge']['mean']:.1f}% | {100*mt['frac_single_1']['mean']:.1f}% | {ppv_s} | {100*mt['frac_empty']['mean']:.2f}% | {dv['b0_SA_WH_Dir_Causal']['mean']:+.2f} | {dv['b20_SA_WH_Dir_Causal']['mean']:+.2f} |")
+    add("")
+
+    add("### Cross-city same-clock transfer: Paris and Barcelona core-IMD (2,800 runs, 0 collisions)")
+    add("")
+    add("Identical 20-feature causal 60-s protocol (120 train / 80 calibration / 50 nominal test / 50 $+15\\%$ surge test real blockages; 1,400 runs per city; 0 teleports, 0 collisions, 0 safety violations, 100% demand-hash invariance, 100% dual XML reconciliation). Fixed-ladder occupancy thresholds are reported across all four levels; primary threshold is selected strictly on training/calibration splits (Paris: 0.45; Barcelona core-IMD 1,874.9 veh h$^{-1}$: train-only 70th percentile 0.9737 because 95% of events cross 0.65).")
+    add("")
+    add("| City (runs) | Prev. @0.40 | @0.45 | @0.55 | @0.65 | Primary th. | AUROC (nom / srg) | ECE |")
+    add("|---|---:|---:|---:|---:|---|---:|---:|")
+    for ck, cl in (("paris_bsg_osm", "Paris 870"), ("barcelona_imd_1875", "BCN 1,875")):
+        cv = mc["cities"][ck]
+        pb = cv["prevalence_by_threshold"]
+        lg = cv["logreg_60s"]
+        add(f"| {cl} ({cv['total_runs']:,}) | {100*pb['0.40']['test_all']:.0f}% | {100*pb['0.45']['test_all']:.0f}% | {100*pb['0.55']['test_all']:.0f}% | {100*pb['0.65']['test_all']:.0f}% | `{cv['primary_spill_threshold']}` | {lg['overall']['auroc']:.4f} ({lg['test_nominal']['auroc']:.3f}/{lg['test_surge_15pct']['auroc']:.3f}) | {lg['overall']['ece']:.4f} |")
+    add("")
+    add("| City | Calibration variant | Marg. | Pos. | Neg. | Abst. | `{1}` | Acted | PPV | Emp. |")
+    add("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for ck, cl in (("paris_bsg_osm", "Paris"), ("barcelona_imd_1875", "BCN")):
+        cf = mc["cities"][ck]["conformal"]
+        for vk, vl in (
+            ("static_g00", "Static ($\\gamma=0$)"),
+            ("delayed_aci_ref_g02", "Ref. ACI ($\\gamma=0.02$)"),
+            ("action_censored_g02", "Act.-cens. ($q=0$)"),
+            ("ipw_probe20_g02_mc500", "IPW probe ($q=20\\%$)"),
+        ):
+            vv = cf[vk]
+            add(f"| {cl} | {vl} | {100*vv['marginal_coverage']:.1f}% | {100*vv['pos_coverage_all']:.1f}% | {100*vv['neg_coverage']:.1f}% | {100*vv['frac_abstain_01']:.1f}% | {100*vv['frac_single_1']:.1f}% | {100*vv['frac_actually_acted']:.1f}% | {100*vv['ppv_single_1']:.1f}% | {100*vv['frac_empty']:.1f}% |")
+    add("")
+    add("| City & byp. | Policy | Alw. $\\Delta$ (veh-h) | Alw. % [95% CI] | ACI `{1}` $\\Delta$ | Oracle $\\Delta$ | $Y=0$ | Cap/100 (lag) |")
+    add("|---|---|---:|---|---:|---:|---:|---|")
+    for ck, cl in (("paris_bsg_osm", "Paris"), ("barcelona_imd_1875", "BCN")):
+        ct = mc["cities"][ck]["counterfactuals_100_test"]
+        ex = mc["cities"][ck]["causal_exit_audit"]
+        for bp, bl in (("b0", "0%"), ("b20", "20%")):
+            for pk, pl in (("NoHold_Causal", "NoHold"), ("FixedHold_Causal", "FixedHold"), ("SA_WH_Causal", "SA-WH")):
+                key = f"{bp}_{pk}"
+                alw = ct[key]["Always_Meter"]
+                aci = ct[key]["Delayed_ACI_Ref_1"]
+                orc = ct[key]["Label_Oracle"]
+                y0d = ct[key]["y0_always_diff"]
+                einfo = ex[key]
+                cap_n = einfo["reasons"].get("safety_cap", 0)
+                add(f"| {cl} {bl} | {pl} | {alw['diff_mean']:+.2f} | {alw['pct_mean']:+.2f}% {fmt_ci(alw['pct_ci95'], 1, True)} | {aci['diff_mean']:+.2f} | {orc['diff_mean']:+.2f} | {y0d:+.2f} | {cap_n} ({einfo['median_lag_s']:+.0f}s) |")
+            for pk, pl in (("Varaiya_Exact", "Var. exact"), ("Gregoire_Exact", "Grég. exact")):
+                key = f"{bp}_{pk}"
+                alw = ct[key]["Always_Active"]
+                add(f"| {cl} {bl} | {pl} | {alw['diff_mean']:+.2f} | {alw['pct_mean']:+.2f}% {fmt_ci(alw['pct_ci95'], 1, True)} | — | — | — | — |")
     add("")
 
     # =========================================================================

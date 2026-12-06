@@ -782,49 +782,102 @@ def build_fig4() -> None:
 # ======================================================================================
 def build_fig5() -> None:
     st = load_json(EV10 / "v10_master_statistics.json")
+    ipw = load_json(EV10 / "v10_1_slc_holdout_probing_ipw_summary.json")
+    mc = load_json(EV10 / "v10_1_multicity_same_clock_summary.json")
     r3_v8 = load_json(EV8 / "v8_r3_faithful_sumo_master_summary.json")
     r3 = st["v10_r3_same_clock_bridge"]
     fc = r3["forecast_and_aci"]["conformal_variants_logreg"]
     f200 = r3["factorial_2x2_single_incident_200"]
     sh = r3["continuous_90min_live_shifts"]
 
-    fig = plt.figure(figsize=(7.25, 5.75))
-    gs = GridSpec(2, 2, figure=fig, height_ratios=[1.05, 1.08], width_ratios=[1.00, 1.12], wspace=0.32, hspace=0.47)
+    fig = plt.figure(figsize=(7.25, 7.60))
+    gs = GridSpec(3, 2, figure=fig, height_ratios=[1.02, 1.04, 1.02], width_ratios=[1.00, 1.12], wspace=0.33, hspace=0.49)
     rows5: list[list] = []
 
-    # 5a: Online Delayed Mondrian ACI Coverage under +15% Demand Surge & Action-Censoring Drift!
+    # 5a: Online Delayed Mondrian ACI Coverage incl. IPW q=15% Holdout Probe Recovery!
     ax = fig.add_subplot(gs[0, 0])
     panel_tag(ax, "a", dx=-0.14, dy=1.11)
-    c_vars = [
-        ("static_mondrian_g00", "Static\nMondrian\n(γ=0)"),
-        ("delayed_aci_ref_g02", "Delayed ACI\nRef. feedback\n(γ=0.02)"),
-        ("delayed_aci_ref_g05", "Delayed ACI\nRef. feedback\n(γ=0.05)"),
-        ("delayed_aci_action_censored_g02", "Delayed ACI\nAction-cens.\n(γ=0.02)"),
+    ipw15 = [r for r in ipw["frontier"]["ipw_unbiased"] if abs(r["q_probe"] - 0.15) < 1e-6][0]["metrics"]
+    labels_a = ["Static\n(γ=0)", "Ref. ACI\n(γ=0.02)", "Action-cens.\n(q=0%)", "IPW probe\n(q=15%)"]
+    nom_p = [
+        100 * fc["static_mondrian_g00"]["test_nominal"]["pos_coverage"],
+        100 * fc["delayed_aci_ref_g02"]["test_nominal"]["pos_coverage"],
+        100 * fc["delayed_aci_action_censored_g02"]["test_nominal"]["pos_coverage"],
+        100 * ipw15["pos_coverage_nom"]["mean"],
     ]
-    xc = np.arange(len(c_vars))
+    srg_p = [
+        100 * fc["static_mondrian_g00"]["test_surge_15pct"]["pos_coverage"],
+        100 * fc["delayed_aci_ref_g02"]["test_surge_15pct"]["pos_coverage"],
+        100 * fc["delayed_aci_action_censored_g02"]["test_surge_15pct"]["pos_coverage"],
+        100 * ipw15["pos_coverage_surge"]["mean"],
+    ]
+    all_n = [
+        100 * fc["static_mondrian_g00"]["overall"]["neg_coverage"],
+        100 * fc["delayed_aci_ref_g02"]["overall"]["neg_coverage"],
+        100 * fc["delayed_aci_action_censored_g02"]["overall"]["neg_coverage"],
+        100 * ipw15["neg_coverage"]["mean"],
+    ]
+    keys_a = ["static_mondrian_g00", "delayed_aci_ref_g02", "delayed_aci_action_censored_g02", "ipw_unbiased_q15_mc1000"]
+    xc = np.arange(len(labels_a))
     bw = 0.25
-    nom_p = [100 * fc[k]["test_nominal"]["pos_coverage"] for k, _ in c_vars]
-    srg_p = [100 * fc[k]["test_surge_15pct"]["pos_coverage"] for k, _ in c_vars]
-    all_n = [100 * fc[k]["overall"]["neg_coverage"] for k, _ in c_vars]
     ax.axhline(90.0, color=C_SLATE, lw=0.85, ls="--", label="Target (90%)")
-    ax.bar(xc - bw, nom_p, width=bw * 0.92, color=C_BLUE, alpha=0.88, label="Pos. cov. (nominal, n=100)")
-    ax.bar(xc, srg_p, width=bw * 0.92, color=C_TEAL, alpha=0.92, label="Pos. cov. (+15% surge, n=100)")
-    ax.bar(xc + bw, all_n, width=bw * 0.92, color=C_AMBER, alpha=0.88, label="Neg. cov. (overall, n=140)")
-    for i, (k, lb) in enumerate(c_vars):
-        ax.text(i - bw, nom_p[i] + 1.0, f"{nom_p[i]:.0f}%", ha="center", va="bottom", fontsize=4.2, color=C_BLUE)
-        ax.text(i, srg_p[i] + 1.0, f"{srg_p[i]:.0f}%", ha="center", va="bottom", fontsize=4.4, fontweight="bold", color=C_TEAL)
-        ax.text(i + bw, all_n[i] + 1.0, f"{all_n[i]:.0f}%", ha="center", va="bottom", fontsize=4.3, color="#92400E")
-        rows5.append(["5a", k, round(nom_p[i], 2), round(srg_p[i], 2), round(all_n[i], 2), round(100 * fc[k]["overall"]["ppv_single_1"], 2), round(100 * fc[k]["overall"]["frac_empty"], 2), "percent"])
+    ax.bar(xc - bw, nom_p, width=bw * 0.92, color=C_BLUE, alpha=0.88, label="Pos. cov. (nominal)")
+    ax.bar(xc, srg_p, width=bw * 0.92, color=C_TEAL, alpha=0.92, label="Pos. cov. (+15% surge)")
+    ax.bar(xc + bw, all_n, width=bw * 0.92, color=C_AMBER, alpha=0.88, label="Neg. cov. (overall)")
+    for i, ka in enumerate(keys_a):
+        ax.text(i - bw, nom_p[i] + 0.9, f"{nom_p[i]:.0f}%", ha="center", va="bottom", fontsize=4.0, color=C_BLUE)
+        ax.text(i, srg_p[i] + (2.1 if 87 <= srg_p[i] <= 89.2 else 0.9), f"{srg_p[i]:.0f}%", ha="center", va="bottom", fontsize=4.2, fontweight="bold", color=C_TEAL)
+        ax.text(i + bw, all_n[i] + 0.9, f"{all_n[i]:.0f}%", ha="center", va="bottom", fontsize=4.1, fontweight="bold" if i >= 2 else "normal", color="#92400E")
+        rows5.append(["5a", ka, round(nom_p[i], 2), round(srg_p[i], 2), round(all_n[i], 2), "", "", "percent"])
     ax.set_xticks(xc)
-    ax.set_xticklabels([lb for _, lb in c_vars], fontsize=4.8)
+    ax.set_xticklabels(labels_a, fontsize=4.7)
     ax.set_ylim(64, 104)
     ax.set_ylabel("Empirical coverage (%)")
-    ax.set_title("Same-clock 60-s live ACI (AUROC 0.906, +15% surge)", pad=5)
-    ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.93, edgecolor=C_LGRAY, fontsize=4.1, ncol=2)
+    ax.set_title("SLC 60-s live ACI (AUROC 0.906, +15% surge)", pad=5)
+    ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.93, edgecolor=C_LGRAY, fontsize=3.9, ncol=2)
 
-    # 5b: Pure 2x2 Bypass x Controller on 200 real registered physical incidents (causal detector exit!)
-    ax = fig.add_subplot(gs[0, 1])
-    panel_tag(ax, "b", dx=-0.12, dy=1.11)
+    # 5b: NEW! Randomized Holdout Probing & Horvitz-Thompson IPW Frontier (1,000 MC seeds)
+    gs_5b = gs[0, 1].subgridspec(2, 1, height_ratios=[1.22, 0.85], hspace=0.28)
+    ax_p1 = fig.add_subplot(gs_5b[0])
+    ax_p2 = fig.add_subplot(gs_5b[1], sharex=ax_p1)
+    panel_tag(ax_p1, "b", dx=-0.12, dy=1.18)
+    qs = [100 * r["q_probe"] for r in ipw["frontier"]["ipw_unbiased"] if r["q_probe"] <= 0.501]
+    unw_n = [100 * r["metrics"]["neg_coverage"]["mean"] for r in ipw["frontier"]["unweighted_probe"] if r["q_probe"] <= 0.501]
+    ipw_n = [100 * r["metrics"]["neg_coverage"]["mean"] for r in ipw["frontier"]["ipw_unbiased"] if r["q_probe"] <= 0.501]
+    ipw_lo = [100 * r["metrics"]["neg_coverage"]["p05"] for r in ipw["frontier"]["ipw_unbiased"] if r["q_probe"] <= 0.501]
+    ipw_hi = [100 * r["metrics"]["neg_coverage"]["p95"] for r in ipw["frontier"]["ipw_unbiased"] if r["q_probe"] <= 0.501]
+    clp_n = [100 * r["metrics"]["neg_coverage"]["mean"] for r in ipw["frontier"]["ipw_clipped_5"] if r["q_probe"] <= 0.501]
+    ax_p1.axhline(90.0, color=C_SLATE, lw=0.75, ls="--", label="Target 90%")
+    ax_p1.fill_between(qs, ipw_lo, ipw_hi, color=C_TEAL, alpha=0.14)
+    ax_p1.plot(qs, ipw_n, "o-", color=C_TEAL, lw=1.45, ms=3.5, label="IPW (w = 1/q, 5–95th pct.)")
+    ax_p1.plot(qs, clp_n, "s--", color=C_NAVY, lw=1.0, ms=2.8, label="Clipped IPW (w ≤ 5)")
+    ax_p1.plot(qs, unw_n, "^:", color=C_CORAL, lw=1.25, ms=3.4, label="Unweighted (w = 1)")
+    ax_p1.annotate("q=15%: 90.0% (6.6 probes)", xy=(15, 90.0), xytext=(28, 94.3), ha="center", fontsize=3.85, color="#115E59", fontweight="bold",
+                   bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.78),
+                   arrowprops=dict(arrowstyle="->", lw=0.65, color="#115E59"))
+    ax_p1.set_ylim(79.5, 97.5)
+    ax_p1.set_ylabel("Neg. cov. (%)", fontsize=5.1)
+    ax_p1.set_title("Holdout-probe IPW drift repair (1,000 MC seeds)", pad=4)
+    ax_p1.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92, edgecolor=C_LGRAY, fontsize=3.6, ncol=2)
+    plt.setp(ax_p1.get_xticklabels(), visible=False)
+
+    d_b0_ipw = [r["mean_delta_vehh"]["b0_SA_WH_Dir_Causal"]["mean"] for r in ipw["frontier"]["ipw_unbiased"] if r["q_probe"] <= 0.501]
+    d_b20_ipw = [r["mean_delta_vehh"]["b20_SA_WH_Dir_Causal"]["mean"] for r in ipw["frontier"]["ipw_unbiased"] if r["q_probe"] <= 0.501]
+    ax_p2.axhline(0, color=C_SLATE, lw=0.65, ls="--")
+    ax_p2.plot(qs, d_b0_ipw, "o-", color=C_NAVY, lw=1.25, ms=3.0, label="0% byp. Dir (q=15%: −7.41)")
+    ax_p2.plot(qs, d_b20_ipw, "D-", color=C_AMBER, lw=1.2, ms=2.8, label="20% byp. Dir (forgoes gain)")
+    ax_p2.set_ylim(-23, 2)
+    ax_p2.set_ylabel("Net Δ veh-h", fontsize=5.0)
+    ax_p2.set_xlabel("Random holdout probe probability q on {1} alerts (%)")
+    ax_p2.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92, edgecolor=C_LGRAY, fontsize=3.55)
+    for r in ipw["frontier"]["ipw_unbiased"]:
+        rows5.append(["5b_ipw", f"ipw_q{r['q_probe']:.2f}", r["q_probe"], round(100 * r["metrics"]["neg_coverage"]["mean"], 2), round(100 * r["metrics"]["pos_coverage_surge"]["mean"], 2), r["mean_delta_vehh"]["b0_SA_WH_Dir_Causal"]["mean"], r["mean_delta_vehh"]["b20_SA_WH_Dir_Causal"]["mean"], "pct_and_vehh"])
+    for r in ipw["frontier"]["unweighted_probe"]:
+        rows5.append(["5b_unw", f"unw_q{r['q_probe']:.2f}", r["q_probe"], round(100 * r["metrics"]["neg_coverage"]["mean"], 2), round(100 * r["metrics"]["pos_coverage_surge"]["mean"], 2), r["mean_delta_vehh"]["b0_SA_WH_Dir_Causal"]["mean"], r["mean_delta_vehh"]["b20_SA_WH_Dir_Causal"]["mean"], "pct_and_vehh"])
+
+    # 5c: Pure 2x2 Bypass x Controller on 200 real registered physical SLC incidents (causal exit!)
+    ax = fig.add_subplot(gs[1, 0])
+    panel_tag(ax, "c", dx=-0.14, dy=1.10)
     cells_2x2 = [
         ("b0_FixedHold_Causal", "0% byp.\nFixedHold"),
         ("b0_SA_WH_Dir_Causal", "0% byp.\nSA-WH Dir"),
@@ -832,8 +885,8 @@ def build_fig5() -> None:
         ("b20_SA_WH_Dir_Causal", "20% byp.\nSA-WH Dir"),
     ]
     trigs = [
-        ("Always_Meter", "Always meter (200/200)", C_CORAL),
-        ("NoAbstain_AllNonZero_ACI", "No-abstain {1}+{0,1} (73)", C_AMBER),
+        ("Always_Meter", "Always meter (200)", C_CORAL),
+        ("NoAbstain_AllNonZero_ACI", "No-abstain (73)", C_AMBER),
         ("EqualRate_Prob_MatchedTest", "Equal-rate prob. (43)", C_GRAY),
         ("Delayed_ACI_Ref_g02_1", "Delayed ACI {1} (43)", C_NAVY),
         ("LabelOracle_SameRule", "Label oracle (60)", C_TEAL),
@@ -848,18 +901,18 @@ def build_fig5() -> None:
             d = f200[ck][tk]["slices"]["all_200"]["vs_baseline_pos_vehh"]
             v, ci = d["diff_mean"], d["diff_mean_pct_boot_95ci"]
             vs.append(v); lo.append(v - ci[0]); hi.append(ci[1] - v)
-            rows5.append(["5b", f"{ck}__{tk}", round(v, 3), round(ci[0], 3), round(ci[1], 3), d["diff_median"], f200[ck][tk]["slices"]["all_200"]["n_acted"], "veh_h_per_incident"])
-        ax.bar(x2 + off, vs, width=w2 * 0.92, color=tc_col, alpha=0.90, label=tl, yerr=[lo, hi], error_kw=dict(lw=0.65, capsize=1.3, ecolor="#1E293B"))
+            rows5.append(["5c", f"{ck}__{tk}", round(v, 3), round(ci[0], 3), round(ci[1], 3), d["diff_median"], f200[ck][tk]["slices"]["all_200"]["n_acted"], "veh_h_per_incident"])
+        ax.bar(x2 + off, vs, width=w2 * 0.92, color=tc_col, alpha=0.90, label=tl, yerr=[lo, hi], error_kw=dict(lw=0.62, capsize=1.2, ecolor="#1E293B"))
     ax.set_xticks(x2)
-    ax.set_xticklabels([lb for _, lb in cells_2x2], fontsize=5.3)
+    ax.set_xticklabels([lb for _, lb in cells_2x2], fontsize=4.9)
     ax.set_ylim(-66, 36)
-    ax.set_ylabel("Mean Δ delay vs fixed (veh-h / incident)")
-    ax.set_title("Pure 2×2 factorial on 200 real blockages (causal exit)", pad=5)
-    ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.93, edgecolor=C_LGRAY, fontsize=4.0, ncol=2)
+    ax.set_ylabel("Mean Δ delay (veh-h / inc.)")
+    ax.set_title("SLC pure 2×2 factorial (200 real blockages)", pad=5)
+    ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.93, edgecolor=C_LGRAY, fontsize=3.7, ncol=2)
 
-    # 5c: Continuous 90-min (5,400-s) live-predictor multi-event shifts (720 runs, EXACT per-shift units!)
-    ax = fig.add_subplot(gs[1, 0])
-    panel_tag(ax, "c", dx=-0.14, dy=1.10)
+    # 5d: Continuous 90-min (5,400-s) live-predictor multi-event shifts (40 shifts, 720 runs)
+    ax = fig.add_subplot(gs[1, 1])
+    panel_tag(ax, "d", dx=-0.12, dy=1.10)
     sh_cells = [("b0_FixedHold", "0% byp.\nFixedHold"), ("b0_SA_WH_Dir", "0% byp.\nSA-WH Dir"), ("b20_FixedHold", "20% byp.\nFixedHold"), ("b20_SA_WH_Dir", "20% byp.\nSA-WH Dir")]
     sh_trigs = [
         ("Always_Meter", "Always meter", C_CORAL),
@@ -877,36 +930,66 @@ def build_fig5() -> None:
             d = sh["cells_2x2"][ck][tk]["all_40"]["per_shift_vs_base_vehh"]
             v, ci = d["diff_mean"], d["diff_mean_pct_boot_95ci"]
             vs.append(v); lo.append(v - ci[0]); hi.append(ci[1] - v)
-            rows5.append(["5c_agg", f"{ck}__{tk}", round(v, 2), round(ci[0], 2), round(ci[1], 2), round(d["diff_mean"] / 3.0, 2), sh["cells_2x2"][ck][tk]["all_40"]["n_acted_total"], "veh_h_per_shift"])
-        ax.bar(xs + off, vs, width=ws * 0.90, color=tc_col, alpha=0.90, label=tl, yerr=[lo, hi], error_kw=dict(lw=0.65, capsize=1.4, ecolor="#1E293B"))
+            rows5.append(["5d_agg", f"{ck}__{tk}", round(v, 2), round(ci[0], 2), round(ci[1], 2), round(d["diff_mean"] / 3.0, 2), sh["cells_2x2"][ck][tk]["all_40"]["n_acted_total"], "veh_h_per_shift"])
+        ax.bar(xs + off, vs, width=ws * 0.90, color=tc_col, alpha=0.90, label=tl, yerr=[lo, hi], error_kw=dict(lw=0.62, capsize=1.3, ecolor="#1E293B"))
     ax.set_xticks(xs)
-    ax.set_xticklabels([lb for _, lb in sh_cells], fontsize=5.2)
+    ax.set_xticklabels([lb for _, lb in sh_cells], fontsize=4.9)
     ax.set_ylim(-630, 340)
-    ax.set_ylabel("Mean Δ delay vs fixed (veh-h / 90-min shift)")
-    ax.set_title("Live online 90-min multi-event shifts (40 shifts, 720 runs)", pad=5)
-    ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.93, edgecolor=C_LGRAY, fontsize=4.0, ncol=2)
+    ax.set_ylabel("Mean Δ delay (veh-h / shift)")
+    ax.set_title("SLC live online 90-min shifts (40 shifts, 720 runs)", pad=5)
+    ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.93, edgecolor=C_LGRAY, fontsize=3.85, ncol=2)
 
-    # Also export 100% un-subsampled per-shift matrix (incl. oracle_vehh!) + 200 per-incident matrix!
     for srow in sh["per_shift_compact"]:
-        rows5.append(["5c_shift_raw", f"shift_{srow['shift_id']}_{srow['regime']}", srow["b0_base_vehh"], srow["b0_SA_WH_Dir_Always_Meter_vehh"], srow["b0_SA_WH_Dir_Live_Conformal_1_vehh"], srow["b0_SA_WH_Dir_Oracle_TrueLabel_vehh"], srow["b20_SA_WH_Dir_Live_Conformal_1_vehh"], "veh_h_per_shift_oracle_included"])
+        rows5.append(["5d_shift_raw", f"shift_{srow['shift_id']}_{srow['regime']}", srow["b0_base_vehh"], srow["b0_SA_WH_Dir_Always_Meter_vehh"], srow["b0_SA_WH_Dir_Live_Conformal_1_vehh"], srow["b0_SA_WH_Dir_Oracle_TrueLabel_vehh"], srow["b20_SA_WH_Dir_Live_Conformal_1_vehh"], "veh_h_per_shift_oracle_included"])
 
-    # 5d: 3-City Block Spacing Summary WITH 95% CIs — NEVER connecting frozen to calibrated!
-    ax = fig.add_subplot(gs[1, 1])
-    panel_tag(ax, "d", dx=-0.12, dy=1.10)
+    # 5e: NEW! Three-City Same-Target, Same-Clock 60-s Online Transfer (Paris 870 + BCN IMD 1,875 + SLC 1,397 vph!)
+    ax = fig.add_subplot(gs[2, 0])
+    panel_tag(ax, "e", dx=-0.14, dy=1.10)
+    par_cf = mc["cities"]["paris_bsg_osm"]["counterfactuals_100_test"]
+    bcn_cf = mc["cities"]["barcelona_imd_1875"]["counterfactuals_100_test"]
+    city_grps = [
+        ("Paris 0%\n(870 vph)", par_cf["b0_SA_WH_Causal"]["Always_Meter"], par_cf["b0_SA_WH_Causal"]["Delayed_ACI_Ref_1"], par_cf["b0_NoHold_Causal"]["Always_Meter"]),
+        ("Paris 20%\n(AUC 0.83)", par_cf["b20_SA_WH_Causal"]["Always_Meter"], par_cf["b20_SA_WH_Causal"]["Delayed_ACI_Ref_1"], par_cf["b20_NoHold_Causal"]["Always_Meter"]),
+        ("BCN 0%\n(1,875 IMD)", bcn_cf["b0_SA_WH_Causal"]["Always_Meter"], bcn_cf["b0_SA_WH_Causal"]["Delayed_ACI_Ref_1"], bcn_cf["b0_NoHold_Causal"]["Always_Meter"]),
+        ("BCN 20%\n(AUC 0.74)", bcn_cf["b20_SA_WH_Causal"]["Always_Meter"], bcn_cf["b20_SA_WH_Causal"]["Delayed_ACI_Ref_1"], bcn_cf["b20_NoHold_Causal"]["Always_Meter"]),
+        ("SLC 0%\n(1,397 vph)", f200["b0_SA_WH_Dir_Causal"]["Always_Meter"]["slices"]["all_200"]["vs_baseline_pos_vehh"], f200["b0_SA_WH_Dir_Causal"]["Delayed_ACI_Ref_g02_1"]["slices"]["all_200"]["vs_baseline_pos_vehh"], f200["b0_FixedHold_Causal"]["Always_Meter"]["slices"]["all_200"]["vs_baseline_pos_vehh"]),
+        ("SLC 20%\n(AUC 0.91)", f200["b20_SA_WH_Dir_Causal"]["Always_Meter"]["slices"]["all_200"]["vs_baseline_pos_vehh"], f200["b20_SA_WH_Dir_Causal"]["Delayed_ACI_Ref_g02_1"]["slices"]["all_200"]["vs_baseline_pos_vehh"], f200["b20_FixedHold_Causal"]["Always_Meter"]["slices"]["all_200"]["vs_baseline_pos_vehh"]),
+    ]
+    def _pct_and_ci(d: dict) -> tuple[float, float, float]:
+        if "pct_mean" in d:
+            return d["pct_mean"], d["pct_ci95"][0], d["pct_ci95"][1]
+        return d["pct_change_of_mean"], d["pct_change_pct_boot_95ci"][0], d["pct_change_pct_boot_95ci"][1]
+    xe = np.arange(len(city_grps))
+    we = 0.25
+    ax.axhline(0, color=C_SLATE, lw=0.8, ls="--")
+    for si, (sl, scol) in enumerate((("SA-WH Always", C_TEAL), ("SA-WH ACI {1}", C_NAVY), ("NoHold / FixedHold", C_CORAL))):
+        vs, lo, hi = [], [], []
+        for gi, g in enumerate(city_grps):
+            pm, p0, p1 = _pct_and_ci(g[si + 1])
+            vs.append(pm); lo.append(max(0.0, pm - p0)); hi.append(max(0.0, p1 - pm))
+            rows5.append(["5e", f"{g[0].splitlines()[0]}__{sl}", round(pm, 2), round(p0, 2), round(p1, 2), "", "", "pct_change_vs_fixed"])
+        ax.bar(xe + (si - 1) * we, vs, width=we * 0.90, color=scol, alpha=0.90, label=sl, yerr=[lo, hi], error_kw=dict(lw=0.58, capsize=1.1, ecolor="#1E293B"))
+    ax.set_xticks(xe)
+    ax.set_xticklabels([g[0] for g in city_grps], fontsize=4.2)
+    ax.set_ylim(-38, 22)
+    ax.set_ylabel("Mean Δ delay vs fixed (%)")
+    ax.set_title("Three-city same-clock transfer (6,620 runs)", pad=5)
+    ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, edgecolor=C_LGRAY, fontsize=3.7, ncol=2)
+
+    # 5f: Three-City Block Spacing Summary WITH 95% CIs (incl. BCN IMD 1,875!)
+    ax = fig.add_subplot(gs[2, 1])
+    panel_tag(ax, "f", dx=-0.12, dy=1.10)
     rb = r3_v8["results_by_bucket"]
     t2a = st["v10_r2"]["v10_2a_movement_level_pressure"]
     L_vals = np.array([113.0, 151.2, 402.0])
-    # Frozen SA-WH (identical parameter set across all 3 cities!)
     frz_y, frz_lo, frz_hi = [], [], []
     for bk in ("suite_b_faithful_osm__paris_bsg_osm__div_b1_20", "suite_barcelona_oos__barcelona_eixample_osm__div_b1_20", "suite_b_faithful_osm__slc_700e_sb_osm__div_b1_20"):
         pv = rb[bk]["policies"]["SA_WH"]["common_od_vs_baseline"]
         frz_y.append(pv["ens_pct"]); frz_lo.append(pv["ens_pct"] - pv["ens_pct_ci95"][0]); frz_hi.append(pv["ens_pct_ci95"][1] - pv["ens_pct"])
-    # FixedHold (identical rule across all 3 cities!)
     fh_y, fh_lo, fh_hi = [], [], []
     for bk in ("suite_b_faithful_osm__paris_bsg_osm__div_b1_20", "suite_barcelona_oos__barcelona_eixample_osm__div_b1_20", "suite_b_faithful_osm__slc_700e_sb_osm__div_b1_20"):
         pv = rb[bk]["policies"]["Upstream_FixedHold"]["common_od_vs_baseline"]
         fh_y.append(pv["ens_pct"]); fh_lo.append(pv["ens_pct"] - pv["ens_pct_ci95"][0]); fh_hi.append(pv["ens_pct_ci95"][1] - pv["ens_pct"])
-    # Exact Gregoire IncAware
     gr_y, gr_lo, gr_hi = [], [], []
     for sc in ("paris_bsg_osm", "barcelona_eixample_osm", "slc_700e_sb_osm"):
         px = t2a[sc]["div_b1_20"]["policies"]["Gregoire_2015_CA_BP_IncAware_Exact"]["pos_excess_vehh"]
@@ -916,28 +999,29 @@ def build_fig5() -> None:
     ax.axvspan(80, 140, color="#FEE2E2", alpha=0.35, zorder=0)
     ax.axvspan(140, 260, color="#FEF3C7", alpha=0.35, zorder=0)
     ax.axvspan(260, 440, color="#CCFBF1", alpha=0.32, zorder=0)
-    ax.errorbar(L_vals - 6, gr_y, yerr=[gr_lo, gr_hi], fmt="s:", color=C_AMBER, lw=1.0, ms=4.2, capsize=2.0, label="Grégoire exact inc-aware (20% byp.)")
-    ax.errorbar(L_vals, frz_y, yerr=[frz_lo, frz_hi], fmt="o-", color=C_NAVY, lw=1.25, ms=4.4, capsize=2.0, label="SA-WH frozen (same params, 20% byp.)")
-    ax.errorbar(L_vals + 6, fh_y, yerr=[fh_lo, fh_hi], fmt="D-", color=C_TEAL, lw=1.25, ms=4.4, capsize=2.0, label="FixedHold (same rule, 20% byp.)")
-    # Plot SLC DEV-cal SA-WH as an UNCONNECTED open star so distinct param sets are NEVER linked!
+    ax.errorbar(L_vals - 6, gr_y, yerr=[gr_lo, gr_hi], fmt="s:", color=C_AMBER, lw=1.0, ms=4.0, capsize=1.9, label="Grégoire exact inc-aware (20% byp.)")
+    ax.errorbar(L_vals, frz_y, yerr=[frz_lo, frz_hi], fmt="o-", color=C_NAVY, lw=1.2, ms=4.2, capsize=1.9, label="SA-WH frozen (360-s, 20% byp.)")
+    ax.errorbar(L_vals + 6, fh_y, yerr=[fh_lo, fh_hi], fmt="D-", color=C_TEAL, lw=1.2, ms=4.2, capsize=1.9, label="FixedHold (360-s, 20% byp.)")
     pv_cal = rb["suite_b_faithful_osm__slc_700e_sb_osm__div_b1_20_devcal"]["policies"]["SA_WH"]["common_od_vs_baseline"]
-    ax.errorbar([412], [pv_cal["ens_pct"]], yerr=[[pv_cal["ens_pct"] - pv_cal["ens_pct_ci95"][0]], [pv_cal["ens_pct_ci95"][1] - pv_cal["ens_pct"]]], fmt="*", color=C_PURPLE, ms=7.2, capsize=2.0, label="SLC SA-WH calibrated (unconnected)")
-    # Plot Barcelona post-hoc NoHold as unconnected triangle!
+    ax.errorbar([412], [pv_cal["ens_pct"]], yerr=[[pv_cal["ens_pct"] - pv_cal["ens_pct_ci95"][0]], [pv_cal["ens_pct_ci95"][1] - pv_cal["ens_pct"]]], fmt="*", color=C_PURPLE, ms=6.8, capsize=1.9, label="SLC SA-WH calibrated (unconnected)")
+    bcn_f3 = mc["bcn_fixed360_imd"]["by_city_bypass"]["barcelona_imd_1875_b20"]["policies"]["NoHold_Causal"]
+    ax.errorbar([162], [bcn_f3["pct_mean"]], yerr=[[bcn_f3["pct_mean"] - bcn_f3["pct_ci95"][0]], [bcn_f3["pct_ci95"][1] - bcn_f3["pct_mean"]]], fmt="v", color="#DC2626", ms=4.6, capsize=1.9, label="BCN IMD 1,875 NoHold (+29.9%)")
     pv_nh = rb["suite_barcelona_oos__barcelona_eixample_osm__div_b1_20"]["policies"]["Upstream_NoHold"]["common_od_vs_baseline"]
-    ax.errorbar([160], [pv_nh["ens_pct"]], yerr=[[pv_nh["ens_pct"] - pv_nh["ens_pct_ci95"][0]], [pv_nh["ens_pct_ci95"][1] - pv_nh["ens_pct"]]], fmt="^", color=C_CORAL, ms=5.0, capsize=2.0, label="BCN NoHold (post-hoc, −0.73%)")
-    ax.text(113, -57, "Paris\n(113 m)", ha="center", fontsize=4.6, color="#991B1B", fontweight="bold")
-    ax.text(155, -57, "Barcelona\n(151 m)", ha="center", fontsize=4.6, color="#92400E", fontweight="bold")
-    ax.text(402, -57, "SLC\n(402 m)", ha="center", fontsize=4.6, color="#115E59", fontweight="bold")
+    ax.errorbar([160], [pv_nh["ens_pct"]], yerr=[[pv_nh["ens_pct"] - pv_nh["ens_pct_ci95"][0]], [pv_nh["ens_pct_ci95"][1] - pv_nh["ens_pct"]]], fmt="^", color=C_CORAL, ms=4.6, capsize=1.9, label="BCN 1,350 NoHold (post-hoc, −0.73%)")
+    ax.text(113, -57, "Paris\n(113 m)", ha="center", fontsize=4.4, color="#991B1B", fontweight="bold")
+    ax.text(158, -57, "Barcelona\n(151 m)", ha="center", fontsize=4.4, color="#92400E", fontweight="bold")
+    ax.text(366, -57, "SLC\n(402 m)", ha="center", fontsize=4.4, color="#115E59", fontweight="bold")
     ax.set_xlim(82, 438)
     ax.set_ylim(-64, 92)
     ax.set_xlabel("Evaluated corridor block spacing $L$ (m)")
     ax.set_ylabel("Delay change vs fixed (%, 95% CI)")
-    ax.set_title("Three-city spacing summary (frozen vs calibrated separated)", pad=5)
-    ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.93, edgecolor=C_LGRAY, fontsize=3.95)
+    ax.set_title("Three-city spacing & demand-regime sensitivity", pad=5)
+    ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.93, edgecolor=C_LGRAY, fontsize=3.6)
     for city_n, lv, fy, fl, fh_e, hy, hl, hh in zip(("Paris", "Barcelona", "SLC"), L_vals, frz_y, frz_lo, frz_hi, fh_y, fh_lo, fh_hi):
-        rows5.append(["5d", f"{city_n}_SA_WH_frozen", lv, round(fy, 2), round(fy - fl, 2), round(fy + fh_e, 2), "", "m_and_pct"])
-        rows5.append(["5d", f"{city_n}_FixedHold", lv, round(hy, 2), round(hy - hl, 2), round(hy + hh, 2), "", "m_and_pct"])
-    rows5.append(["5d", "SLC_SA_WH_devcal_unconnected", 402.0, pv_cal["ens_pct"], pv_cal["ens_pct_ci95"][0], pv_cal["ens_pct_ci95"][1], "", "m_and_pct"])
+        rows5.append(["5f", f"{city_n}_SA_WH_frozen", lv, round(fy, 2), round(fy - fl, 2), round(fy + fh_e, 2), "", "m_and_pct"])
+        rows5.append(["5f", f"{city_n}_FixedHold", lv, round(hy, 2), round(hy - hl, 2), round(hy + hh, 2), "", "m_and_pct"])
+    rows5.append(["5f", "SLC_SA_WH_devcal_unconnected", 402.0, pv_cal["ens_pct"], pv_cal["ens_pct_ci95"][0], pv_cal["ens_pct_ci95"][1], "", "m_and_pct"])
+    rows5.append(["5f", "BCN_IMD1875_NoHold_360s", 151.2, bcn_f3["pct_mean"], bcn_f3["pct_ci95"][0], bcn_f3["pct_ci95"][1], "", "m_and_pct"])
     rows5.append(["5d", "Barcelona_NoHold_posthoc", 151.2, pv_nh["ens_pct"], pv_nh["ens_pct_ci95"][0], pv_nh["ens_pct_ci95"][1], "", "m_and_pct"])
 
     # Also export all 200 single-incident test records into Source_Data_Fig5.csv for 100% un-subsampled reproducibility!
@@ -1118,7 +1202,7 @@ def write_source_data_dictionary() -> None:
         ["Source_Data_Fig2.csv", "rate_ratio_or_shadow_pct", "Broad shadow rate % (`2a`) or real/placebo rate ratio (`2b_uncond`/`2c`) incl. Paris narrow-shadow reversal", "% or ratio"],
         ["Source_Data_Fig3.csv", "metric_1..metric_4", "Loop washout FNR / platoon FPR / matched FNR (`NA` when 0/0) / denominator (`3a_ngsim`); UDOT RMSE & Pearson r (`3a_udot`); AUROC & sharp bounds & ECE (`3b`); daily coverage & abstention (`3c`); abstention & PPV & pos cov & matched PPV* (`3d`)", "see `unit` col"],
         ["Source_Data_Fig4.csv", "point_estimate, ci95_low, ci95_high", "Peak edge occupancy 0-1 (`4a`) or paired % change in Common-OD excess travel time vs fixed with 10,000-resample percentile bootstrap 95% CI (`4b`, `4c`, `4d`)", "see `unit` col"],
-        ["Source_Data_Fig5.csv", "primary_value..count_or_prob_aux", "ACI coverage & PPV (`5a`); 200-incident 2x2 causal-exit mean delta veh-h/inc (`5b`); 40-shift 90-min mean delta veh-h/shift & per-inc (`5c_agg`); full un-subsampled 40 raw shifts incl. `oracle_vehh` (`5c_shift_raw`); 200 raw test incidents (`5b_inc_raw`); 3-city frozen vs unconnected calibrated summary (`5d`)", "see `unit` col"],
+        ["Source_Data_Fig5.csv", "primary_value..count_or_prob_aux", "ACI coverage incl. IPW q=15% (`5a`); 1,000-MC holdout-probing IPW & unweighted frontier (`5b_ipw`/`5b_unw`); SLC 200-incident 2x2 factorial (`5c`/`5b_inc_raw`); SLC 40-shift 90-min shifts (`5d_agg`/`5d_shift_raw`); 3-city same-clock transfer (`5e`); 3-city spacing & BCN IMD 1,875 sensitivity (`5f`)", "see `unit` col"],
         ["Source_Data_Fig6.csv", "L_all/L_sig/L_major_or_band*", "Median arterial spacing (m) across all crossings, mapped OSM traffic signals (`NA` if insufficient), and major crossings (`6a`/`6b`), or continental band shares % for equal-city & block-pooled (`6c`)", "m or %"],
     ]
     save_csv(OUT_SD / "Source_Data_Dictionary.csv", ["file", "column_group", "description", "unit_note"], dict_rows)
@@ -1134,7 +1218,7 @@ def main() -> int:
     build_fig5()
     build_fig6()
     write_source_data_dictionary()
-    print("ALL 6 v10.0 figures + un-subsampled Source Data + Dictionary generated cleanly!")
+    print("ALL 6 v10.1 figures + un-subsampled Source Data + Dictionary generated cleanly!")
     return 0
 
 

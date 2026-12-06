@@ -1,9 +1,9 @@
-schema_version: "10.0.0"
-document_id: "CLAIM-EVIDENCE-LEDGER-v10.0-PAPER1-NATURE-CITIES"
-status: "VERIFIED_V100_SAME_CLOCK_BRIDGE_MOVEMENT_PRESSURE_BOEING_OSM_CLOSURE"
+schema_version: "10.1.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v10.1-PAPER1-NATURE-CITIES"
+status: "VERIFIED_V101_MULTICITY_SAME_CLOCK_IPW_PROBING_OFFICIAL_BCN_IMD"
 target_journal: "Nature Cities"
-audit_date: "2026-12-05"
-baseline_audit_anchor: "commit 3c0960c (v9.0) & GPT-6 Astra 34-page independent review (2026-12-05)"
+audit_date: "2026-12-06"
+baseline_audit_anchor: "commit 8f1f564 (v10.0) & adversarial 7-criterion Nature Cities self-audit (2026-12-06)"
 rules:
   protocol_is_not_empirical_evidence: true
   preserve_counterevidence_and_failures: true
@@ -13,29 +13,33 @@ rules:
   no_universal_operating_law_overclaim: true
   bibliography_tiers_outside_submission_si: true
   evidence_tiers_strictly_separated:
-    - "Tier 1: Machine-checked Lean 4.36.0 formal proofs (19 finite-dimensional algebraic, sharp-AUROC rank-swap, Gregoire Eq. 5, movement continuous-green cap, and matched-policy PPV* theorems; zero sorry, zero custom axioms; explicitly NOT PDE entropy or closed-loop stability proofs)"
+    - "Tier 1: Machine-checked Lean 4 formal proofs (20 finite-dimensional algebraic, sharp-AUROC rank-swap, Gregoire Eq. 5, movement continuous-green cap, matched-policy PPV*, and single-step Horvitz-Thompson IPW holdout-probe unbiasedness theorems; zero sorry, zero custom axioms; explicitly NOT PDE entropy or closed-loop stability proofs)"
     - "Tier 2: High-resolution official signal-timed 0.1-s field data (NGSIM 542-entity v_length sensitivity envelope, 3 separated crossing endpoints, Int5 NB 100 frames = 25 distinct vehicles, strict-NA 6-m body loop; UDOT Signal 7181 exact May 2018 relational join VersionID=1923 + 5-model matched CTM-inflow stream with 0.0 veh extra unadmitted)"
-    - "Tier 3: Multi-city incident archives (CA 5-month TraffiDent 72,348 issued, reused chronologically held-out 2024-11 replay with exact O((N+M)log(N+M)) missing-label sensitivity bounds for fixed learner [not Bayes cap] & delayed Mondrian ACI with 16 pending callbacks; Paris 1-h N=149 incl. narrow-shadow reversal -8.72 pp P=0.0192; Austin 15-min clean N=50 sensor-chain-only exact McNemar P=1.0)"
-    - "Tier 4: Exact movement-level SUMO benchmarks & matched break-even PPV (640 V10-2A signed Varaiya 2013 Eq. 21 & turn-level Gregoire 2015 Alg. 1 runs across SLC/Paris/Barcelona + 960 V10-2B strictly matched-policy PPV* runs across dur={0,120,180,360}s; 100% summary.xml verified, 0 teleports, 0 safety violations)"
-    - "Tier 5: Primary same-target, same-clock online forecast-to-control SUMO loop (3,820 new SLC real-blockage runs: 500 causal feature dataset + 2,600 pure 2x2 factorial single-incident counterfactuals with CausalClearanceDetector exit + 720 continuous 90-min live-predictor multi-event shifts, 0 collisions in shifts, 0 teleports, 100% demand_hash pairing)"
+    - "Tier 3: Multi-city incident and official count archives (CA 5-month TraffiDent 72,348 issued, reused chronologically held-out 2024-11 replay with exact 7-tier O((N+M)log(N+M)) missing-label sensitivity bounds for fixed learner & delayed Mondrian ACI with 16 pending callbacks; Paris 1-h N=149 incl. narrow-shadow reversal -8.72 pp P=0.0192; Austin 15-min clean N=50 sensor-chain-only exact McNemar P=1.0; official 2024 Ajuntament de Barcelona aforaments 12-month weekday IMD Espira loop counts with SHA-256 receipts)"
+    - "Tier 4: Exact movement-level SUMO benchmarks & matched break-even PPV (640 V10-2A signed Varaiya 2013 Eq. 21 & turn-level Gregoire 2015 Eq. 5/Alg. 1 runs across SLC/Paris/Barcelona + 320 V10.1-B Barcelona official core-IMD 1,874.9 vph fixed 360-s 4-lane runs + 960 V10-2B strictly matched-policy PPV* runs across dur={0,120,180,360}s = 1,920 runs; 100% summary.xml verified, 0 teleports, 0 safety violations)"
+    - "Tier 5: Primary three-city same-target, same-clock online forecast-to-control SUMO loop (6,620 + 320 fixed360 accounted across 8,540 total primary runs: SLC 3,820 runs + Paris 1,400 runs + Barcelona official core-IMD 1,874.9 vph 1,400 runs = 6,620 same-clock runs; 0 collisions across all 720 continuous shifts and all 2,800 Paris/BCN runs, 0 teleports, 100% demand_hash pairing) plus 1,000-MC-seed randomized holdout probing & Horvitz-Thompson IPW drift repair on the 200 real SLC blockages"
     - "Tier 6: Auxiliary read-only audit of earlier 1,000-run exogenous-alert stress test (unit-corrected per-shift & per-alert bootstrap CIs; temp raw XMLs cleared during earlier run; explicitly not primary bridge)"
     - "Tier 7: Boeing (2025)-aligned 40-city global OSM triple-scale geometric projection (4x4 km Liang-Barsky clipped, 911 connected-component overpass splits, 40/40 complete cities, L_all=12,826 / L_sig=8,613 [39/40, Nairobi insuff.] / L_major=5,856 blocks; geometric projection only, not 40 microsimulations)"
 
 provenance_chain:
-  stage_v10_0_formal_and_contracts:
-    - "formal_proofs/CascadeWaveTheorems.lean (19 Lean 4 theorems, rc=0, zero sorry, zero custom axioms)"
-    - "tests/test_v10_scientific_contracts.py (10/10 passing production counterexample contracts)"
+  stage_v10_0_to_v10_1_formal_and_contracts:
+    - "formal_proofs/CascadeWaveTheorems.lean (20 Lean 4 theorems incl. theorem_5e_ipw_holdout_probe_unbiased_step, rc=0, zero warnings, zero sorry, zero custom axioms)"
+    - "tests/test_v10_scientific_contracts.py (12/12 passing production counterexample contracts incl. IPW unbiasedness & Gregoire Eq. 5 turn-presence)"
   stage_v10_1_empirical_and_boeing_osm:
     - "artifacts/remote_evidence/v10_closure_20261205/v10_r1_ngsim_ambiguity_summary.json"
     - "artifacts/remote_evidence/v10_closure_20261205/v10_r1_udot_matched_boundary_summary.json"
     - "artifacts/remote_evidence/v10_closure_20261205/v10_r1_40city_boeing_morphology.json"
-  stage_v10_2_to_v10_4_sumo_and_master_stats:
-    - "artifacts/remote_evidence/v10_closure_20261205/v10_master_statistics.json (5,420 new v10 runs + 1,000 v9 readonly audit = 6,420 runs; exact manifest set equality, 100% summary.xml verified on all 5,420 v10 runs, 0 teleports, 0 safety violations, 100% demand_hash pairing)"
+    - "artifacts/remote_evidence/v10_closure_20261205/v10_1_barcelona_official_aforaments_2024.json (CKAN IDs f24b813b & 5b2c39d8, SHA-256 verified)"
+  stage_v10_2_to_v10_1b_sumo_and_ipw:
+    - "artifacts/remote_evidence/v10_closure_20261205/v10_master_statistics.json (5,420 v10.0 primary runs + 1,000 v9 readonly audit)"
+    - "artifacts/remote_evidence/v10_closure_20261205/v10_1_slc_holdout_probing_ipw_summary.json (1,000 MC seeds on exact 200 real SLC blockages; anchors exact match)"
+    - "artifacts/remote_evidence/v10_closure_20261205/v10_1_multicity_same_clock_summary.json (3,120 new v10.1 primary runs: Paris 1,400 + BCN core-IMD 1,400 + BCN core-IMD fixed360 320; 0 teleports, 0 collisions, 0 safety violations, 100% summary.xml verified, 100% demand_hash invariant; grand total 8,540 primary + 1,000 auxiliary = 9,540 runs)"
     - "artifacts/remote_evidence/v10_closure_20261205/manifests/v10_scheduleurm_job_ledger.json"
+    - "artifacts/remote_evidence/v10_closure_20261205/manifests/v10_1_full_multicity_submitted.json (60/60 shards t44765-t44824 done)"
   stage_v10_5_to_v10_7_packaging:
-    - "paper/figures_v10/Fig1..6.{png,pdf} & paper/source_data_v10/Source_Data_Fig1..6.csv + Source_Data_Dictionary.csv"
-    - "paper/manuscript_v10_nature_cities.{md,tex,pdf} (13 pp, 0 right-margin overflows, Title 74 chars punctuation-free, Abstract 143 w, MainText 3,246 w, Methods 1,395 w, 54/54 strictly sequential citations)"
-    - "paper/supplementary_information_v10.{md,tex,pdf} (9 pp, 0 right-margin overflows, Notes 1-7, zero internal reading-tier tables)"
+    - "paper/figures_v10/Fig1..6.{png,pdf} (6-panel Fig5 a-f) & paper/source_data_v10/Source_Data_Fig1..6.csv + Source_Data_Dictionary.csv"
+    - "paper/manuscript_v10_nature_cities.{md,tex,pdf} (0 right-margin overflows, Title 74 chars punctuation-free, Abstract 141 w, Intro 375 w, Discussion 524 w, MainProse 3,412 w <= 3,500, MainInclCapsTable 3,973 w, Methods 1,272 w, 54/54 strictly sequential citations)"
+    - "paper/supplementary_information_v10.{md,tex,pdf} (0 right-margin overflows, Notes 1-7 incl. exact 7-tier CA sharp bounds, Gregoire Eq. 5 Algorithm S3, within-shift Live_Conformal_1 update rule, official BCN 2024 aforaments, IPW frontier, and Paris/BCN transfer tables)"
     - "paper/v10_verified_bibliography.json & docs/audits/v10_bibliography_verification_archive.md (54 verified entries)"
     - "scripts/paper_v10/verify_v10_scientific_integrity.py (TOTAL_ERRORS=0)"
     - "docs/audits/paper1_3c0960c_to_v10_comprehensive_traceability_report_20261205.md"
@@ -48,17 +52,17 @@ claims:
 
   - id: "V10-H2-INFORMATION"
     evidence_tier: "0.1s_body_loop_rule + reused_chronological_ca_replay + delayed_aci"
-    statement: "Under a fixed 25% occupancy rule (not an information-theoretic limit), 6-m loops yield 10.7%/18.4% platoon FPR at 10 s, matched FNR 0.0% (0/76) PT / 0.36% (1/274) LK at 10 s, 0.0%/0.89% at 30 s, and NA (0/0) PT / 0.0% (0/12) LK at 300 s, while washout FNR reaches 68.2% PT / 46.7% LK at 300 s. In the reused chronologically held-out CA 2024-11 replay (13,969 issued, 13,940 matured under >=75% valid negative bins, 29 censored = 0.21%), exact fixed-model missing-label sensitivity bounds across 2^29 completions are 0.7484 [0.7451, 0.7495] (k=17 min, k=12 max, ECE 0.0071) for live detectors (not a Bayes ceiling). Delayed Mondrian ACI (gamma=0.01; 13,924 updates, 16 pending after last alert, 0 past month end) maintains 89.99% marginal / 89.58% positive / 90.03% negative coverage (0.0% empty) with 56.95% abstention and 26.69% singleton {1} PPV."
+    statement: "Under a fixed 25% occupancy rule (not an information-theoretic limit), 6-m loops yield 10.7%/18.4% platoon FPR at 10 s, matched FNR 0.0% (0/76) PT / 0.36% (1/274) LK at 10 s, 0.0%/0.89% at 30 s, and NA (0/0) PT / 0.0% (0/12) LK at 300 s, while washout FNR reaches 68.2% PT / 46.7% LK at 300 s. In the reused chronologically held-out CA 2024-11 replay (13,969 issued, 13,940 matured under >=75% valid negative bins, 29 censored = 0.21%), exact 7-tier fixed-model missing-label sensitivity bounds across 2^29 completions span 0.5954 [0.5931, 0.5988] (k=11/18, Info-0) to 0.7484 [0.7451, 0.7495] (k=17/12, ECE 0.0071, Info-2 live detector) and 0.7583 [0.7551, 0.7595] (k=17/12, Info-3), vs retrospective Info-4b 0.8516 [0.8473, 0.8518] (not a Bayes ceiling). Delayed Mondrian ACI (gamma=0.01; 13,924 updates, 16 pending after last alert, 0 past month end) maintains 89.99% marginal / 89.58% positive / 90.03% negative coverage (0.0% empty) with 56.95% abstention and 26.69% singleton {1} PPV."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
 
   - id: "V10-H3-EXACT-PRESSURE-AND-PPV"
-    evidence_tier: "movement_level_3city_sumo_1600_runs"
-    statement: "Exact movement-level signed Varaiya (2013 Eq. 21) and turn-level Gregoire (2015 Alg. 1) degrade Paris (+4.48%..+19.11%); in Barcelona (synthetic 1,350 vph; pre-registered wave-hold unconfirmed +0.74%..+0.93%, post-hoc NoHold -0.73%), exact Gregoire degrades delay (+9.59%..+10.21%, 0% wins) while signed Varaiya nears parity (-0.12%..+3.22%). In SLC (402 m), uninformed exact signed Varaiya (-8.78%) and Gregoire (-8.84%, 70% wins) sharply outperform earlier truncated aggregate pressure (+46.1%..+55.4%) and locally incident-aware disabling (+36.81%/+35.83%), showing local disabling traps queues. Strictly matched-policy PPV* against incident-free false alarms (dur=0 vs 360 s) is 8.95% [4.91, 26.87] for FixedHold@20% (13.05% no-div), 15.70% for FixedHold@0%, 13.06% (cal.) / 24.13% (frz.) for SA_WH_Dir@0%, and never breaks even for symmetric frozen SA_WH@0%; against real short incidents (120/180 s), matched PPV* drops to 0.0-6.7%."
+    evidence_tier: "movement_level_3city_sumo_1920_runs"
+    statement: "Exact movement-level signed Varaiya (2013 Eq. 21) and turn-level Gregoire (2015 Eq. 5/Alg. 1 with presence indicator d_{a,b}=1[x(a,b)>0]) degrade Paris (+4.48%..+19.11%); in Barcelona synthetic peak 1,350 vph (matching downstream 2024 loop 4047 IMD 19,388 x 0.070 = 1,357 vph; pre-registered wave-hold unconfirmed +0.74%..+0.93%, post-hoc NoHold -0.73%), Gregoire degrades delay (+9.59%..+10.21%, 0% wins) while Varaiya nears parity (-0.12%..+3.22%). Under official 2024 core-loop IMD 1,874.9 vph (4073/4063 mean 26,784.5 x K=0.070; 320 runs, 0 col.), full 4-lane 360-s blockages reverse NoHold sharply to +29.08% (0% byp.) and +29.90% (20% byp., 0% wins) and SA-WH to +16.64%/+13.02%, while uninformed Gregoire stays near parity (+0.64%/+0.81%). In SLC (402 m), uninformed exact signed Varaiya (-8.78%) and Gregoire (-8.84%, 70% wins) sharply beat truncated aggregate variants (+46.1%..+55.4%) and local incident-aware disabling (+36.81%/+35.83%); 0%-bypass directional 20-seed point means are -23.9% (-45.9 veh-h, CI [-117.9, +26.4]) for SA-WH Dir and -28.8% (-55.3 veh-h, CI [-121.7, +12.0]) for FixedHold. Strictly matched-policy PPV* against incident-free false alarms (dur=0 vs 360 s) is 8.95% [4.91, 26.87] (FixedHold@20%, 13.05% no-div), 15.70% (FixedHold@0%), 13.06% cal. / 24.13% frz. (SA_WH_Dir@0%), dropping to 0.0-6.7% against real short incidents (120/180 s)."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
 
-  - id: "V10-H4-SAME-CLOCK-ONLINE-BRIDGE"
-    evidence_tier: "same_clock_real_blockage_sumo_3820_runs"
-    statement: "On 100% real registered SLC physical blockages (1-3 lanes, 60-540 s) with causal 60-s features and CausalClearanceDetector exit (200/200 recovery exits), L2 logistic regression achieves 0.9057 AUROC. Delayed Mondrian ACI with reference feedback (gamma=0.02) achieves 90.5% marginal / 86.7% positive / 92.1% negative coverage (0.0% empty, PPV 74.4%) and restores 90.0% positive coverage under +15% demand surge (vs 83.3% static); action-censored feedback causes selective-censoring drift (neg_cov 92.1% -> 81.4%). In the pure 2x2 factorial (N=200), 0%-bypass SA_WH_Dir (PPV*=13.5%) benefits from selective {1} (-12.38 veh-h [-23.76, -2.75], -7.82%, cuts Y=0 harm 98.6%), whereas 20%-bypass SA_WH_Dir (PPV*=0.0% << p0=30%) favors Always_Meter (-39.14 veh-h [-60.12, -18.83], -22.63%, matching Oracle -38.97, vs {1} -14.42). Equal-action-rate probability thresholds match conformal mean delay within 0.26-0.30 veh-h. In 40 live continuous 90-min multi-event shifts (720 runs, 0 collisions), 0%-bypass SA_WH_Dir live conformal {1} saves -164.54 veh-h/shift [-334.60, -30.52] (-18.4%, steady in nominal -161.3 & surge -167.8) and 20%-bypass saves -134.67 [-309.29, -6.99] (Always_Meter -236.94, >500 shifts 18->14)."
+  - id: "V10-H4-SAME-CLOCK-ONLINE-BRIDGE-AND-IPW"
+    evidence_tier: "same_clock_3city_sumo_6620_runs_plus_1000mc_ipw"
+    statement: "On 100% real registered SLC physical blockages (3,820 runs, 60-s features, CausalClearanceDetector 200/200 recovery exits), L2 logreg reaches 0.9057 AUROC. Delayed Mondrian ACI with reference feedback (gamma=0.02) achieves 90.5% marg. / 86.7% pos. / 92.1% neg. coverage (0.0% empty, PPV 74.4%) and restores 90.0% +15% surge positive coverage (vs 83.3% static); action-censored feedback drifts negative coverage 92.1% -> 81.4% (2.5% empty, 33.5% action rate). Across 1,000 MC seeds of randomized holdout probing on {1} alerts (theorem_5e), unweighted probing (w=1) fails (q=20%: 83.3% neg.), whereas Horvitz-Thompson IPW (w=1/q) restores 90.0% [82.1, 95.7] neg. coverage at q=15% (6.6 probes, 22.2% {1}, PPV 74.7%) and improves 0%-bypass SA_WH_Dir net delay from -6.32 to -7.41 veh-h even after charging baseline delay on probed episodes (while 20% bypass forgoes gains -19.45 -> -13.51). Across 40 live continuous 90-min SLC shifts (720 runs, 0 col., one-sided causal alpha_0_live update on matured un-metered Y=0 events), live {1} saves -164.54 veh-h/shift [-334.60, -30.52] (-18.4%) at 0% bypass and -134.67 [-309.29, -6.99] at 20% (Always_Meter -236.94, >500 shifts 18->14). Replicating the 60-s protocol on Paris (869.8 vph, 1,400 runs, 0 col., th=0.45) yields 0.8273 AUROC, 96.0%/91.4% ACI cov. (IPW-20%: 92.1% neg., drift 42.0%->35.9%), all metering net harmful (+0.53%..+3.43%; {1} halves harm, SA-WH +3.49->+1.57). On Barcelona official core-IMD 1,874.9 vph (1,400 runs, 0 col., 95% cross 0.65, train-p70 th=0.9737), AUROC is 0.7359, ACI 93.0%/83.9% (IPW-20% lifts neg. to 87.1%), and partial multi-lane blockages favor headroom-gated SA-WH (-11.85 veh-h / -6.39% at 0%, -5.12 / -2.92% at 20%, y0=-0.06 so Always_Meter matches oracle -11.83 vs {1} -3.34), while hard-cut NoHold (+9.84%/+8.59%) and FixedHold (+5.38%/+5.49%) degrade delay (660-s safety-cap exits: 15-27% Paris, 37-46% BCN SA-WH)."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
 
   - id: "V10-H5-GLOBAL-40CITY-PROJECTION"

@@ -1,0 +1,14 @@
+{
+  "phase": "probe_and_smoke",
+  "count": 2,
+  "tasks": [
+    {
+      "sig": "ipw",
+      "id": "t44734"
+    },
+    {
+      "sig": "smoke",
+      "id": "t44735"
+    }
+  ]
+}

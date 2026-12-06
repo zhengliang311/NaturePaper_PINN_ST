@@ -235,3 +235,30 @@ def test_10_max_green_regression_134s_fixture_still_holds():
         ctrl.step(desired_phase="MAIN_G", cut_aff_now=cut)
     assert ctrl.max_link_cont_green <= 86
     assert ctrl.safety_violations == 0
+
+
+def test_11_ipw_holdout_probe_unbiased_expectation():
+    """Verify Horvitz-Thompson IPW ACI step restores unbiased expected drift correction vs unweighted."""
+    import numpy as np
+    alpha, gamma, err = 0.10, 0.02, 1.0  # false-positive Y=0 in {1} -> delta = -0.90
+    true_step = gamma * (alpha - err)
+    rng = np.random.default_rng(12345)
+    for q in (0.10, 0.20, 0.30, 0.50):
+        probed = rng.random(200_000) < q
+        ipw_mean = float(np.mean(np.where(probed, (1.0 / q) * true_step, 0.0)))
+        unw_mean = float(np.mean(np.where(probed, true_step, 0.0)))
+        assert abs(ipw_mean - true_step) < 0.001, f"IPW biased for q={q}: {ipw_mean} vs {true_step}"
+        assert unw_mean > true_step * 0.9, f"Unweighted should strictly attenuate negative step for q={q}"
+
+
+def test_12_gregoire_eq5_presence_indicator_and_saturation():
+    """Verify exact code formula w_{a,b} = d_{a,b} * max(0, P_a(X_a) - P_b(X_b)) with P_b=1 when blocked."""
+    # Empty turning queue x_ab == 0 -> d_{a,b} == 0 even if link occupancy X_a is high!
+    w_empty = r2.gregoire_2015_alg1_movement_weight(x_ab=0.0, X_a=40.0, C_a=50.0, X_b=0.0, C_b=50.0, C_inf=50.0, m=2.0)
+    assert w_empty == 0.0
+    # Downstream blocked sets P_b = 1.0 -> max(0, P_a - 1.0) == 0.0
+    w_blk = r2.gregoire_2015_alg1_movement_weight(x_ab=10.0, X_a=45.0, C_a=50.0, X_b=0.0, C_b=50.0, C_inf=50.0, m=2.0, downstream_blocked=True)
+    assert w_blk == 0.0
+    # Unblocked with higher upstream pressure -> strictly positive
+    w_pos = r2.gregoire_2015_alg1_movement_weight(x_ab=10.0, X_a=40.0, C_a=50.0, X_b=5.0, C_b=50.0, C_inf=50.0, m=2.0, downstream_blocked=False)
+    assert 0.0 < w_pos <= 1.0

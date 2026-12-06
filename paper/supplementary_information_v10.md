@@ -12,9 +12,9 @@ Defining clearance-time reach $\Phi = (x_0 + s\Delta)/L$ and shadow index $\Psi 
 
 Across an intervening traffic signal with effective green ratio $\gamma \in (0, 1)$, an average-service-state secant slope satisfies $\bar{w}_{\mathrm{sec}} = \gamma w / [1 + (1 - \gamma)w/v_f] < \gamma w$. When arrival flow scales with $\gamma$ (demand-coupled saturation), the ratio $s/\bar{w}_{\mathrm{sec}}$ is not necessarily monotone in capacity parameters (verified by an explicit rational counterexample in Theorem 7 below).
 
-### Complete 19-theorem Lean 4 correspondence table
+### Complete 20-theorem Lean 4 correspondence table
 
-All 19 theorems in `formal_proofs/CascadeWaveTheorems.lean` compile cleanly in Lean 4 with no proof placeholders and no added custom axioms. Their verified scope is strictly finite-dimensional integer/rational algebraic inequalities and conservation identities—not continuum partial differential equation entropy solutions or closed-loop Lyapunov stability.
+All 20 theorems in `formal_proofs/CascadeWaveTheorems.lean` compile cleanly in Lean 4 with no proof placeholders and no added custom axioms. Their verified scope is strictly finite-dimensional integer/rational algebraic inequalities and conservation identities—not continuum partial differential equation entropy solutions or closed-loop Lyapunov stability.
 
 | # | Lean 4 identifier | Exact mathematical claim proved | Scope boundary |
 |---:|---|---|---|
@@ -37,6 +37,7 @@ All 19 theorems in `formal_proofs/CascadeWaveTheorems.lean` compile cleanly in L
 | 17 | `theorem_5b_gregoire2015_eq5_full_capacity_saturation` | Grégoire (2015) Eq. (5) saturation at $\rho = 1$ | Point evaluation |
 | 18 | `theorem_5c_movement_continuous_green_bound` | Inductive cap keeping continuous green $g \le g_{\max}$ | Scalar counter invariant |
 | 19 | `theorem_5d_matched_policy_breakeven_ppv` | $p G_{\mathrm{TP}} - (1-p)C_{\mathrm{FP}} > 0 \iff p > C_{\mathrm{FP}}/(G_{\mathrm{TP}}+C_{\mathrm{FP}})$ | Matched $(G_{\mathrm{TP}}, C_{\mathrm{FP}})>0$ |
+| 20 | `theorem_5e_ipw_holdout_probe_unbiased_step` | Expected Horvitz–Thompson IPW step equals uncensored step; unweighted $w=1$ strictly attenuates | Pre-clip single-step identity |
 
 ## Supplementary Note 2: California prospective replay, sharp AUROC and delayed ACI
 
@@ -48,12 +49,13 @@ By pairwise rank-swap extremality (`theorem_5a`), assigning $k \in \{0, \dots, M
 
 | Feature tier (10-min issue time) | Point AUROC | Sharp min | $k_{\min}$ | Sharp max | $k_{\max}$ | ECE |
 |---|---:|---:|---:|---:|---:|---:|
-| Geometry & clock | 0.5954 | 0.5931 | 17 | 0.5988 | 12 | — |
-| Pre-incident volume | 0.6143 | 0.6123 | 17 | 0.6166 | 12 | — |
+| Geometry & clock | 0.5954 | 0.5931 | 11 | 0.5988 | 18 | 0.0072 |
+| Pre-incident volume | 0.6143 | 0.6123 | 13 | 0.6166 | 16 | 0.0105 |
 | Live detector only | 0.7484 | 0.7451 | 17 | 0.7495 | 12 | 0.0071 |
 | Plus catalog incident type | 0.7583 | 0.7551 | 17 | 0.7595 | 12 | 0.0047 |
-| Hindsight duration (ref.) | 0.7842 | — | — | — | — | — |
-| Hindsight severity (ref.) | 0.8516 | — | — | — | — | — |
+| Hindsight duration (ref.) | 0.7842 | 0.7815 | 12 | 0.7854 | 17 | 0.0027 |
+| Hindsight severity (ref.) | 0.8516 | 0.8473 | 24 | 0.8518 | 5 | 0.0046 |
+| Hindsight + wave ratios (ref.) | 0.8556 | 0.8506 | 21 | 0.8559 | 8 | 0.0043 |
 
 ### Algorithm S1: Delayed-feedback Mondrian adaptive conformal inference
 
@@ -97,12 +99,13 @@ For each controlled junction and decision step (min-green & max-green <= g_max):
 ### Algorithm S3: Turn-level Capacity-Aware Backpressure (Grégoire et al. 2015, Eq. 5 & Alg. 1)
 
 ```text
-Bounded saturation map psi(rho; beta) on [0, 1] with psi(0)=0, psi(1)=1.
-For each permitted turning movement (l, m):
-  rho_l <- min(1, x(l, m)/x_max(l, m)); rho_m <- min(1, x(m)/x_max(m))
-  w(l, m) <- max(0, psi(rho_l) - sum_p r(m, p) * psi(rho_m))
-  c_eff(l, m) <- 0 if (inc_aware AND link m blocked) else c(l, m)
-For each eligible phase S: P(S) <- sum_{(l, m) in S} c_eff(l, m) * w(l, m)
+Bounded Eq. (5) link pressure P_a(X_a; C_a, C_inf, m=2) on [0, 1] with P_a(0)=0, P_a(C_a)=1.
+For each permitted turning movement (a, b):
+  d_{a,b} <- 1 if x(a, b) > 0 else 0   # movement queue presence indicator
+  p_a <- P_a(X_a; C_a, C_inf, m=2)
+  p_b <- 1.0 if (inc_aware AND link b blocked) else P_b(X_b; C_b, C_inf, m=2)
+  w(a, b) <- d_{a,b} * max(0, p_a - p_b)
+For each eligible phase S: P(S) <- sum_{(a, b) in S} c(a, b) * w(a, b)
 If max_S P(S) == 0: work-conserving tie-break over queued served movements.
 ```
 
@@ -183,6 +186,42 @@ Every entry matches controller, parameter state (frozen vs calibrated), bypass r
 | 20% | SA WH Dir (cal.) | +40.33 | 0 s (no div.) | +6.89 | 14.60% | [5.3, 65.1] | well defined |
 | 20% | SA WH Dir (cal.) | +40.33 | 120 s (real inc.) | +1.14 | 2.76% | [0.8, 24.1] | well defined |
 | 20% | SA WH Dir (cal.) | +40.33 | 180 s (real inc.) | +0.46 | 1.13% | [0.1, 17.7] | well defined |
+
+### Official 2024 Ajuntament de Barcelona inductive-loop gauging (`aforaments`)
+
+Official annual-monthly weekday mean daily counts (`IMD`, `Codi_tipus_aforament = 1 Trànsit`, `Codi_tipus_dia = 2 laborables`, 12 months of 2024) were retrieved from `opendata-ajuntament.barcelona.cat`. Resource hashes: `2024_aforament_descripcio.csv` (ID `f24b813b-f7ca-44fa-98e8-62efb35e72c5`, SHA-256 `c4e086f988fa3158...c9e7e73b`) and `2024_aforament_detall_valor.csv` (ID `5b2c39d8-2f51-4fc5-9478-a479b77f9a48`, SHA-256 `44bde20ed8e49ff9...a3370e1b`). Hourly peak flow is converted via standard urban arterial peak-hour factor $K = 0.070$ (`IMD × K`), rather than direct 1-h loop traces. Core stations `4073` and `4063` average 26,784.5 veh day$^{-1}$ $\times 0.070 = 1,874.9$ veh h$^{-1}$, while downstream station `4047` yields $1,357.2$ veh h$^{-1}$ (aligning with our initial 1,350 veh h$^{-1}$ synthetic peak).
+
+| ID | Station (Eixample `Espira`) | Lanes | Mo. | Weekday IMD | $K=0.07$ | $K=0.08$ | $K=0.09$ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `4028` | VALÈNCIA - Casanova (main) | 2 | 12 | 14,974.8 | 1,048.2 | 1,198.0 | 1,347.7 |
+| `4047` | VALÈNCIA - Girona (main) | 2 | 12 | 19,388.2 | 1,357.2 | 1,551.1 | 1,744.9 |
+| `4063` | VALÈNCIA - Pau Claris (main) | 2 | 12 | 26,555.6 | 1,858.9 | 2,124.4 | 2,390.0 |
+| `4073` | VALÈNCIA - Rbla. Catalunya (main) | 2 | 12 | 27,012.9 | 1,890.9 | 2,161.0 | 2,431.2 |
+| `4046` | Roger de Llúria - Mallorca | 2 | 12 | 15,802.2 | 1,106.2 | 1,264.2 | 1,422.2 |
+| `4050` | Passeig de Gràcia - Provença | 3 | 12 | 12,914.8 | 904.0 | 1,033.2 | 1,162.3 |
+| `4059` | Pau Claris - València | 2 | 12 | 16,782.6 | 1,174.8 | 1,342.6 | 1,510.4 |
+| `4081` | Rosselló - Pg. de Gràcia | 3 | 12 | 8,480.0 | 593.6 | 678.4 | 763.2 |
+
+### Barcelona core-IMD (1,874.9 veh h$^{-1}$) fixed 360-s 4-lane benchmark (320 runs)
+
+Full 4-lane, $\Delta = 360$ s blockages across 20 paired seeds ($n = 320$ runs; 0 teleports, 0 collisions, 0 safety violations). Higher core-IMD demand reverses the post-hoc `NoHold` gain seen at 1,350 veh h$^{-1}$.
+
+| Mode | Policy | Base | $\Delta$ % | 95% CI (%) | $\Delta$ veh-h | Win | Wilcoxon $P$ |
+|---|---|---:|---:|---|---:|---:|---:|
+| 0% byp. | NoHold | 184.9 | +29.08% | [+27.2, +31.0] | +53.76 | 0% | 1.91e-06 |
+| 0% byp. | FixedHold | 184.9 | +3.59% | [+2.0, +5.2] | +6.63 | 20% | 7.08e-04 |
+| 0% byp. | SA-WH | 184.9 | +16.64% | [+10.2, +23.2] | +30.76 | 20% | 3.95e-04 |
+| 0% byp. | Var. Std | 184.9 | +2.02% | [-0.4, +4.5] | +3.74 | 45% | 2.94e-01 |
+| 0% byp. | Var. IncAware | 184.9 | +6.13% | [+3.8, +8.6] | +11.33 | 15% | 2.10e-04 |
+| 0% byp. | Grég. Std | 184.9 | +0.64% | [-0.6, +1.9] | +1.18 | 45% | 4.98e-01 |
+| 0% byp. | Grég. IncAware | 184.9 | +1.32% | [-0.0, +2.6] | +2.45 | 35% | 7.59e-02 |
+| 20% byp. | NoHold | 171.0 | +29.90% | [+28.3, +31.5] | +51.13 | 0% | 1.91e-06 |
+| 20% byp. | FixedHold | 171.0 | +2.35% | [+1.2, +3.5] | +4.02 | 15% | 5.86e-04 |
+| 20% byp. | SA-WH | 171.0 | +13.02% | [+7.3, +19.0] | +22.26 | 25% | 1.02e-03 |
+| 20% byp. | Var. Std | 171.0 | +3.17% | [+1.1, +5.3] | +5.41 | 30% | 1.53e-02 |
+| 20% byp. | Var. IncAware | 171.0 | +5.37% | [+3.2, +7.6] | +9.19 | 15% | 8.20e-05 |
+| 20% byp. | Grég. Std | 171.0 | +0.81% | [-0.6, +2.4] | +1.38 | 50% | 6.22e-01 |
+| 20% byp. | Grég. IncAware | 171.0 | +1.76% | [+0.4, +3.2] | +3.01 | 30% | 2.96e-02 |
 
 ## Supplementary Note 4: NGSIM length-ambiguity envelope and UDOT matched-inflow tables
 
@@ -323,6 +362,78 @@ Every event is a real registered physical lane blockage in Salt Lake City 700 Ea
 | b20 SA WH Dir | EqualRate Prob | 29/120 | -134.67 | [-309.3, -7.0] | -44.89 | 18/18 | 167.7 | 350 |
 | b20 SA WH Dir | Live Conformal 1 | 30/120 | -134.67 | [-309.3, -7.0] | -44.89 | 18/18 | 167.7 | 350 |
 | b20 SA WH Dir | Oracle TrueLabel | 44/120 | -226.13 | [-483.2, -5.1] | -75.38 | 16/18 | 151.0 | 395 |
+
+**Exact within-shift `Live_Conformal_1` update rule.** Within each continuous 90-min shift (3 registered blockages), because singleton actuation `{1}` holds iff $0 \notin \hat{C}_i$ (i.e. $\hat{p}_i > q_{0, \mathrm{cur}}$), `Live_Conformal_1` maintains a one-sided negative nonconformity level $\alpha_{0, \mathrm{live}}$ initialized at $\alpha = 0.10$ and bounded to $[0.005, 0.50]$ ($\gamma = 0.02$). At each new blockage alert $t_{\mathrm{issue}}$, matured **un-metered** prior events ($t \ge t_0 + 1,200$ s) with observed $Y = 0$ trigger $\alpha_{0, \mathrm{live}} \leftarrow \mathrm{clip}(\alpha_{0, \mathrm{live}} + \gamma(\alpha - \mathbf{1}[\hat{p}_j > q_{0,j}]),\, 0.005,\, 0.50)$ before querying $q_{0, \mathrm{cur}} = \mathrm{Quantile}(S_{\mathrm{cal}}[0],\, 1 - \alpha_{0, \mathrm{live}})$. This is intentionally a causal, action-censored single-class update matching real single-shift deployment without counterfactual peeking.
+
+### Randomized holdout probing and IPW drift repair (Salt Lake City, 1,000 Monte Carlo seeds)
+
+Each `{1}` alert is independently held out un-metered with probability $q \in [0, 1]$ to observe counterfactual $Y(0)$ while charging baseline unmitigated delay on probed events ($\gamma = 0.02$, $\alpha = 0.10$; reference-feedback anchor: 90.5% marg., 92.1% neg., 90.0% surge pos., 21.5% `{1}`, 0.0% empty, 0% Dir $-12.38$, 20% Dir $-14.42$ veh-h).
+
+| Weighting | $q$ | Probes | Marg. | Neg. [5–95%] | Srg+ | `{1}` | PPV | Emp. | 0% Dir | 20% Dir |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| Unwt ($w=1$) | 0% | 0.0 | 83.5% | 81.4% [81.4, 81.4] | 90.0% | 33.5% | 68.7% | 2.50% | -6.32 | -19.45 |
+| Unwt ($w=1$) | 5% | 3.2 | 83.8% | 81.9% [81.4, 82.9] | 90.0% | 32.8% | 70.1% | 2.87% | -6.64 | -18.38 |
+| Unwt ($w=1$) | 10% | 6.3 | 84.1% | 82.4% [81.4, 83.6] | 90.0% | 32.3% | 70.9% | 2.96% | -6.67 | -17.31 |
+| Unwt ($w=1$) | 15% | 9.5 | 84.5% | 82.8% [81.4, 84.3] | 90.0% | 31.8% | 71.4% | 2.93% | -6.58 | -16.09 |
+| Unwt ($w=1$) | 20% | 12.5 | 84.8% | 83.3% [82.1, 85.0] | 90.0% | 31.5% | 71.6% | 2.75% | -6.38 | -15.05 |
+| Unwt ($w=1$) | 30% | 18.6 | 85.6% | 84.4% [82.9, 86.4] | 90.0% | 30.9% | 71.5% | 2.15% | -5.95 | -12.98 |
+| Unwt ($w=1$) | 50% | 29.2 | 87.2% | 86.7% [84.3, 89.3] | 90.0% | 29.1% | 71.3% | 1.01% | -5.00 | -8.94 |
+| Unwt ($w=1$) | 100% | 43.0 | 90.5% | 92.1% [92.1, 92.1] | 90.0% | 21.5% | 74.4% | 0.00% | +0.00 | +0.00 |
+| IPW ($1/q$) | 5% | 2.5 | 86.1% | 85.9% [81.4, 92.2] | 87.9% | 25.8% | 71.4% | 2.70% | -6.09 | -15.09 |
+| IPW ($1/q$) | 10% | 4.3 | 88.1% | 88.8% [81.4, 95.0] | 88.6% | 21.9% | 71.6% | 1.74% | -5.94 | -12.41 |
+| IPW ($1/q$) | 15% | 6.6 | 89.1% | 90.0% [82.1, 95.7] | 88.2% | 22.2% | 74.7% | 1.36% | -7.41 | -13.51 |
+| IPW ($1/q$) | 20% | 8.6 | 89.1% | 90.1% [84.3, 95.0] | 88.5% | 21.8% | 72.1% | 0.94% | -6.06 | -10.80 |
+| IPW ($1/q$) | 30% | 13.3 | 89.6% | 90.8% [85.7, 94.3] | 88.7% | 22.2% | 73.4% | 0.59% | -6.81 | -11.10 |
+| IPW ($1/q$) | 50% | 22.0 | 89.9% | 91.2% [87.9, 93.6] | 89.1% | 22.0% | 73.0% | 0.24% | -5.18 | -7.58 |
+| Clip ($\le 5$) | 5% | 2.9 | 85.4% | 84.2% [81.4, 90.7] | 90.0% | 29.8% | 71.4% | 2.52% | -6.85 | -16.90 |
+| Clip ($\le 5$) | 10% | 5.2 | 87.0% | 86.7% [81.4, 93.6] | 89.8% | 26.8% | 72.1% | 1.88% | -6.86 | -14.51 |
+| Clip ($\le 5$) | 15% | 7.2 | 88.3% | 88.7% [81.4, 94.3] | 89.3% | 24.1% | 72.1% | 1.30% | -6.56 | -12.37 |
+| Clip ($\le 5$) | 20% | 8.6 | 89.1% | 90.1% [84.3, 95.0] | 88.5% | 21.8% | 72.1% | 0.94% | -6.06 | -10.80 |
+| Clip ($\le 5$) | 30% | 13.3 | 89.6% | 90.8% [85.7, 94.3] | 88.7% | 22.2% | 73.4% | 0.59% | -6.81 | -11.10 |
+| Clip ($\le 5$) | 50% | 22.0 | 89.9% | 91.2% [87.9, 93.6] | 89.1% | 22.0% | 73.0% | 0.24% | -5.18 | -7.58 |
+
+### Cross-city same-clock transfer: Paris and Barcelona core-IMD (2,800 runs, 0 collisions)
+
+Identical 20-feature causal 60-s protocol (120 train / 80 calibration / 50 nominal test / 50 $+15\%$ surge test real blockages; 1,400 runs per city; 0 teleports, 0 collisions, 0 safety violations, 100% demand-hash invariance, 100% dual XML reconciliation). Fixed-ladder occupancy thresholds are reported across all four levels; primary threshold is selected strictly on training/calibration splits (Paris: 0.45; Barcelona core-IMD 1,874.9 veh h$^{-1}$: train-only 70th percentile 0.9737 because 95% of events cross 0.65).
+
+| City (runs) | Prev. @0.40 | @0.45 | @0.55 | @0.65 | Primary th. | AUROC (nom / srg) | ECE |
+|---|---:|---:|---:|---:|---|---:|---:|
+| Paris 870 (1,400) | 95% | 65% | 6% | 1% | `0.45` | 0.8273 (0.779/0.877) | 0.1149 |
+| BCN 1,875 (1,400) | 100% | 100% | 99% | 95% | `0.9737` | 0.7359 (0.774/0.702) | 0.0885 |
+
+| City | Calibration variant | Marg. | Pos. | Neg. | Abst. | `{1}` | Acted | PPV | Emp. |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Paris | Static ($\gamma=0$) | 97.0% | 100.0% | 91.4% | 58.0% | 38.0% | 38.0% | 92.1% | 0.0% |
+| Paris | Ref. ACI ($\gamma=0.02$) | 96.0% | 98.5% | 91.4% | 50.0% | 38.0% | 38.0% | 92.1% | 0.0% |
+| Paris | Act.-cens. ($q=0$) | 97.0% | 100.0% | 91.4% | 51.0% | 42.0% | 42.0% | 92.9% | 0.0% |
+| Paris | IPW probe ($q=20\%$) | 96.0% | 98.1% | 92.1% | 52.7% | 35.9% | 28.8% | 92.1% | 0.0% |
+| BCN | Static ($\gamma=0$) | 93.0% | 97.1% | 83.9% | 55.0% | 38.0% | 38.0% | 86.8% | 0.0% |
+| BCN | Ref. ACI ($\gamma=0.02$) | 93.0% | 97.1% | 83.9% | 60.0% | 33.0% | 33.0% | 84.9% | 0.0% |
+| BCN | Act.-cens. ($q=0$) | 93.0% | 97.1% | 83.9% | 54.0% | 39.0% | 39.0% | 87.2% | 0.0% |
+| BCN | IPW probe ($q=20\%$) | 94.0% | 97.1% | 87.1% | 63.5% | 29.5% | 23.6% | 86.0% | 0.0% |
+
+| City & byp. | Policy | Alw. $\Delta$ (veh-h) | Alw. % [95% CI] | ACI `{1}` $\Delta$ | Oracle $\Delta$ | $Y=0$ | Cap/100 (lag) |
+|---|---|---:|---|---:|---:|---:|---|
+| Paris 0% | NoHold | +0.93 | +0.53% [-1.7, +2.8] | +0.34 | +0.49 | +1.25 | 16 (+150s) |
+| Paris 0% | FixedHold | +2.10 | +1.20% [-1.0, +3.3] | +0.80 | +0.79 | +3.75 | 16 (+150s) |
+| Paris 0% | SA-WH | +3.49 | +2.00% [-0.7, +4.7] | +1.57 | +0.99 | +7.16 | 27 (+162s) |
+| Paris 0% | Var. exact | +17.57 | +10.05% [+7.2, +12.8] | — | — | — | — |
+| Paris 0% | Grég. exact | -0.68 | -0.39% [-2.9, +2.2] | — | — | — | — |
+| Paris 20% | NoHold | +2.55 | +1.54% [-0.5, +3.6] | +1.15 | +0.60 | +5.59 | 15 (+156s) |
+| Paris 20% | FixedHold | +3.75 | +2.26% [+0.5, +4.1] | +1.58 | +1.09 | +7.62 | 15 (+156s) |
+| Paris 20% | SA-WH | +5.70 | +3.43% [+1.4, +5.6] | +3.07 | +2.99 | +7.76 | 22 (+168s) |
+| Paris 20% | Var. exact | +19.66 | +11.84% [+9.0, +14.7] | — | — | — | — |
+| Paris 20% | Grég. exact | -0.69 | -0.42% [-2.6, +1.6] | — | — | — | — |
+| BCN 0% | NoHold | +18.24 | +9.84% [+6.7, +13.0] | +9.84 | +14.32 | +12.64 | 3 (+104s) |
+| BCN 0% | FixedHold | +9.98 | +5.38% [+2.6, +8.2] | +5.25 | +7.14 | +9.16 | 3 (+104s) |
+| BCN 0% | SA-WH | -11.85 | -6.39% [-8.6, -4.0] | -3.34 | -11.83 | -0.06 | 46 (+206s) |
+| BCN 0% | Var. exact | +1.55 | +0.83% [-0.4, +2.1] | — | — | — | — |
+| BCN 0% | Grég. exact | -0.54 | -0.29% [-1.5, +0.9] | — | — | — | — |
+| BCN 20% | NoHold | +15.05 | +8.59% [+5.4, +11.9] | +10.09 | +11.42 | +11.72 | 2 (+100s) |
+| BCN 20% | FixedHold | +9.62 | +5.49% [+2.7, +8.4] | +6.55 | +7.04 | +8.30 | 2 (+100s) |
+| BCN 20% | SA-WH | -5.12 | -2.92% [-4.8, -0.7] | -0.66 | -5.78 | +2.12 | 37 (+196s) |
+| BCN 20% | Var. exact | +3.55 | +2.02% [+1.0, +3.0] | — | — | — | — |
+| BCN 20% | Grég. exact | +0.73 | +0.41% [-0.7, +1.5] | — | — | — | — |
 
 ## Supplementary Note 6: Complete 40-city Boeing-aligned OpenStreetMap morphology projection
 

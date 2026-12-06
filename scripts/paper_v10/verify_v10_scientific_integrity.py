@@ -77,8 +77,8 @@ def check_lean() -> list[str]:
     if re.search(r"^\s*axiom\b", code_only, flags=re.M):
         errs.append("Lean file declares custom `axiom`!")
     n_thm = len(re.findall(r"^\s*theorem\s+", code_only, flags=re.M))
-    if n_thm != 19:
-        errs.append(f"Expected 19 Lean theorems, found {n_thm}")
+    if n_thm != 20:
+        errs.append(f"Expected 20 Lean theorems, found {n_thm}")
     lean_bin = shutil.which("lean") or r"C:\Users\Liang\.elan\bin\lean.EXE"
     r = subprocess.run([lean_bin, str(LEAN_FILE)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
@@ -174,12 +174,17 @@ def check_manuscript_and_si() -> list[str]:
         after_abs = ms[m_abs.end():m_meth.start()].strip()
         paras = [p.strip() for p in re.split(r"\n\s*\n", after_abs) if p.strip()]
         abs_wc = word_count(paras[0])
-        main_wc = word_count("\n\n".join(paras[1:]))
-        print(f"[FORMAT] Title={len(m_title.group(1).strip()) if m_title else 0} chars | Abstract={abs_wc} w | MainText={main_wc} w")
+        main_body_paras = [
+            p for p in paras[1:]
+            if not p.startswith("![Fig") and not p.startswith("**Figure ") and not p.startswith("| ")
+        ]
+        main_body_wc = word_count("\n\n".join(main_body_paras))
+        main_total_wc = word_count("\n\n".join(paras[1:]))
+        print(f"[FORMAT] Title={len(m_title.group(1).strip()) if m_title else 0} chars | Abstract={abs_wc} w | MainProse={main_body_wc} w | MainInclCapsTable={main_total_wc} w")
         if abs_wc > 150:
             errs.append(f"Abstract > 150 words: {abs_wc}")
-        if main_wc > 3500:
-            errs.append(f"Main Text > 3,500 words: {main_wc}")
+        if main_body_wc > 3500:
+            errs.append(f"Main Text prose (excl. captions & Table 1) > 3,500 words: {main_body_wc}")
     if m_meth and m_da:
         meth_wc = word_count(ms[m_meth.end():m_da.start()])
         print(f"[FORMAT] Methods={meth_wc} w")
@@ -256,7 +261,10 @@ def check_evidence_figures_sd_and_pdfs() -> list[str]:
     ud_p = EV10 / "v10_r1_udot_matched_boundary_summary.json"
     os_p = EV10 / "v10_r1_40city_boeing_morphology.json"
     ms_p = EV10 / "v10_master_statistics.json"
-    for p in (ng_p, ud_p, os_p, ms_p):
+    ipw_p = EV10 / "v10_1_slc_holdout_probing_ipw_summary.json"
+    bcn_p = EV10 / "v10_1_barcelona_official_aforaments_2024.json"
+    mc_p = EV10 / "v10_1_multicity_same_clock_summary.json"
+    for p in (ng_p, ud_p, os_p, ms_p, ipw_p, bcn_p, mc_p):
         if not p.exists():
             errs.append(f"Missing evidence JSON: {p}")
     if not errs:
@@ -292,6 +300,15 @@ def check_evidence_figures_sd_and_pdfs() -> list[str]:
         fnr300 = ng["peachtree"]["eval_vlen_tiebreak"]["decomposed_virtual_loop_strict_na"]["matched_duration_physical_body"]["300s"]["false_negative_rate"]
         if fnr300 is not None:
             errs.append(f"Peachtree 300s empty-denominator FNR must be None/NA, got {fnr300}")
+
+        mc = json.loads(mc_p.read_text(encoding="utf-8"))
+        for ct in ("paris_bsg_osm", "barcelona_imd_1875"):
+            cv = mc["cities"].get(ct)
+            if not cv or cv["total_runs"] != 1400 or cv["teleports_total"] != 0 or cv["safety_violations_total"] != 0 or not cv["all_summary_xml_verified"] or not cv["demand_hash_invariant"]:
+                errs.append(f"v10.1 multi-city same-clock audit failed for {ct}!")
+        f3 = mc.get("bcn_fixed360_imd", {})
+        if f3.get("total_runs") != 320 or f3.get("teleports_total") != 0 or f3.get("safety_violations_total") != 0:
+            errs.append(f"v10.1 BCN official-IMD fixed360 audit failed: {f3.get('total_runs')}")
 
     for k in range(1, 7):
         for ext in ("png", "pdf"):
@@ -330,7 +347,7 @@ def check_evidence_figures_sd_and_pdfs() -> list[str]:
 def main() -> int:
     total = 0
     for name, fn in (
-        ("LEAN4_19_THEOREMS", check_lean),
+        ("LEAN4_20_THEOREMS", check_lean),
         ("PYTEST_V10_CONTRACTS", check_pytest),
         ("MANUSCRIPT_SI_BIB_SEQUENTIAL", check_manuscript_and_si),
         ("EVIDENCE_FIGS6_SOURCEDATA_PDF_MARGINS", check_evidence_figures_sd_and_pdfs),

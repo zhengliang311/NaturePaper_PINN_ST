@@ -83,3 +83,19 @@
 2. **加州 `2024-11` 为跨轮次复用的时序留出回放月**，且仍基于公开 TraffiDent 事件目录；Paris 1-h 窄阴影反转（`-8.72 pp, P=0.0192`）在无亚小时数据时无法唯一归因；Austin 清洗后仅余 `N=50` 对单向检测器链。
 3. **无真实市政道路现场信号干预试验（field trial）**：同目标同钟闭环在 SUMO 内完成，假设 `60 s` 上游检测摘要即时可达且改道比例固定为 `0%` 或 `20%`（未建模动态导航博弈均衡）。
 4. **动作删失反馈仍是开放控制统计问题**：V10-3 明确暴露直接忽略 `{1}` 动作反事实标签会导致阴性覆盖从 `92.1%` 漂移至 `81.4%`，实网部署需配合随机留出探测或选择性推断加权。
+
+---
+
+## 五、v10.1 深度自查精修、IPW 留出探测与三城同钟迁移升级（`8f1f564` → `v10.1`, 2026-12-06）
+
+在 `v10.0`（本地提交 `8f1f564`）通过全部审稿项关闭后，按 *Nature Cities* 七维自查与 GPT-6 Astra 对标标准执行对抗式自审，发现 **4 处微瑕疵（`BUG-1..4`）** 及 **2 项高杠杆科学增量（`V10.1-A` 动作删失修复 + `V10.1-B` 巴塞罗那官方 2024 线圈流量与三城同钟迁移）**，并同步扩容 `Introduction`（`262 → 375` 词）与 `Discussion`（`221 → 524` 词），保持正文纯叙述严格满足 `MainProse = 3,412 <= 3,500` 词：
+
+| 编号 | 升级 / 缺陷修复 | 依据与核心产出 | 关键量化结果 |
+|---|---|---|---|
+| `BUG-1` | SI Note 2 加州 2024-11 尖锐 AUROC 表直读 `h2_prospective.lead_10m.ladder` | 移除旧回退值，完整输出全部 7 层特征、精确 `k_min/k_max` 与 `ECE` | `Info-0` `0.5954 [0.5931, 0.5988]` (`k=11/18`)；`Info-2` `0.7484 [0.7451, 0.7495]` (`k=17/12`, ECE `0.0071`)；`Info-4c` `0.8556` |
+| `BUG-2` | Methods 与 SI Note 3 `Algorithm S3` 逐符号对齐生产 Grégoire (2015) Eq. (5)/Alg. 1 | 增加转向存在指示符 $d_{a,b} = \mathbf{1}[x(a,b)>0]$、$P_a(X_a)$ 完整有界表达式（$m=2$）及 `IncAware` 下游封堵 $P_b=1$ | 新增契约单测 `test_12_gregoire_eq5_presence_indicator_and_saturation` 通过 |
+| `BUG-3` | Methods 与 SI Note 5 明确披露 90-min 连续班次 `Live_Conformal_1` 班内单侧更新律 | 对齐 `run_v10_r3_same_clock_worker.py`：仅在已成熟未截流 $Y=0$ 事件（$t \ge t_0+1,200\text{ s}$）更新 $\alpha_{0,\mathrm{live}} \in [0.005, 0.50]$（$\gamma=0.02$） | 消除与单事件双侧 Mondrian 更新规则的潜在歧义 |
+| `BUG-4` | Abstract 量纲措辞修正、删除修订痕迹词 `"new"`、补齐 SLC 0% 旁路 20-seed 区间 | 主文精准披露总仿真规模 `8,540` 主试验 + `1,000` 辅助压力测试 = `9,540` 次 | `SA-WH Dir` `-45.9 [-117.9, +26.4]` veh-h；`FixedHold` `-55.3 [-121.7, +12.0]` veh-h |
+| `V10.1-A` | 随机留出探测 + Horvitz–Thompson IPW 动作删失修复 + **Lean 4 第 20 条定理** | `theorem_5e_ipw_holdout_probe_unbiased_step`（零 `sorry`/警告）+ `test_11` + 1,000 次 MC（`v10_1_slc_holdout_probing_ipw_summary.json`） | 无权探测 `w=1` 失败（`q=20%` 仅 `83.3%`）；**IPW `w=1/q` 在 `q=15%`（`6.6` 次探测）恢复 `90.0% [82.1, 95.7]` 阴性覆盖**，且 `0%` 旁路净延误从 **`-6.32 → -7.41` veh-h**（`20%` 旁路牺牲收益 `-19.45 → -13.51`） |
+| `V10.1-B` | 官方巴塞罗那 2024 `aforaments` 12 月线圈 `IMD` + **Paris & BCN 3,120 次同钟迁移** | `t44765–t44824`（`60/60` HPC 分片，`0` 瞬移/`0` 碰撞/`0` 安全违例/`100%` XML 核验/`100%` `demand_hash` 不变）+ CKAN SHA-256 收据（`v10_1_barcelona_official_aforaments_2024.json`） | BCN `4073/4063` 均值 `26,784.5 × K=0.070 = 1,874.9 vph`（显式声明 `IMD×K` 转换）；BCN 4 车道 360-s `NoHold` 反转 **`+29.08%/+29.90%`**；同钟迁移 Paris (`1,400` 次, AUROC `0.8273`, `{1}` 减半误伤) 与 BCN (`1,400` 次, AUROC `0.7359`, `SA-WH` **`-6.39% / -2.92%`** 显著净省，安全上限退出 `37–46%`) |
+| 图文与门禁 | 6 面板 `Fig5 (a–f)`、双 PDF 零右溢、台账 `v10.1.0` | `generate_nature_v10_figures.py`、`build_manuscript_v10.py`、`build_si_v10.py`、`build_nature_v10_pdfs.py`、`verify_v10_scientific_integrity.py` | **Lean 4 `20/20`、`pytest 12/12`、`54/54` 顺排文献、双 PDF `right_margin_overflows = 0`、`TOTAL_ERRORS = 0`** |
