@@ -109,6 +109,7 @@ def run_cycle_eval_for_vlen_mode(
     up_int_to_secs: dict[tuple[int, int], list[tuple[int, int]]],
     peachtree_sigs: dict[tuple[str, int, str], list[tuple[int, int, int]]] | None,
     compute_loop_and_sig: bool = False,
+    return_cycles: bool = False,
 ) -> dict[str, Any]:
     mode_idx = {"tiebreak": 0, "min": 1, "max": 2}[vlen_mode]
 
@@ -386,6 +387,8 @@ def run_cycle_eval_for_vlen_mode(
                     "vehicle_median_min_dist_to_nearest_BG_or_BR_s": round(float(np.median(vd)), 1) if vd else None,
                 }
             out["signal_alignment_frames_vs_distinct_vehicles"] = sa_out
+    if return_cycles:
+        out["cycles"] = cycles
     return out
 
 
@@ -394,6 +397,7 @@ def audit_site(
     csv_path: Path,
     vlen_index: dict[tuple[str, int], list[dict[str, float]]],
     pt_sigs: dict[tuple[str, int, str], list[tuple[int, int, int]]] | None,
+    return_cycles: bool = False,
 ) -> dict[str, Any]:
     t0 = time.monotonic()
     veh_tracks: dict[tuple[str, int], list[tuple[int, float, float, float, int, int, int, int]]] = defaultdict(list)
@@ -505,13 +509,13 @@ def audit_site(
                 lane0_counts[row[8]] += 1
 
     eval_tb = run_cycle_eval_for_vlen_mode(
-        loc, "tiebreak", veh_tracks, vlen_env, rec_tracks, sec_geom, up_int_to_secs, pt_sigs, compute_loop_and_sig=True
+        loc, "tiebreak", veh_tracks, vlen_env, rec_tracks, sec_geom, up_int_to_secs, pt_sigs, compute_loop_and_sig=not return_cycles, return_cycles=return_cycles
     )
     eval_min = run_cycle_eval_for_vlen_mode(
-        loc, "min", veh_tracks, vlen_env, rec_tracks, sec_geom, up_int_to_secs, pt_sigs, compute_loop_and_sig=False
+        loc, "min", veh_tracks, vlen_env, rec_tracks, sec_geom, up_int_to_secs, pt_sigs, compute_loop_and_sig=False, return_cycles=return_cycles
     )
     eval_max = run_cycle_eval_for_vlen_mode(
-        loc, "max", veh_tracks, vlen_env, rec_tracks, sec_geom, up_int_to_secs, pt_sigs, compute_loop_and_sig=False
+        loc, "max", veh_tracks, vlen_env, rec_tracks, sec_geom, up_int_to_secs, pt_sigs, compute_loop_and_sig=False, return_cycles=return_cycles
     )
 
     return {

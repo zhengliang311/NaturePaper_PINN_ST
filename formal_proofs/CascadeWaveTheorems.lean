@@ -547,4 +547,71 @@ theorem theorem_5e_ipw_holdout_probe_unbiased_step
     omega
   exact ⟨h_eq, by omega⟩
 
+/--
+  Theorem 2d (Closed-Blockage Demand-Scaled Secant Ratio Strict Monotonicity):
+  For a complete blockage (`q_res = 0`) under a triangular fundamental diagram (`vf > 0, w > 0`)
+  with demand scaled proportionally to green ratio (`q_in = a * gamma * Q`, `a = a_n / a_d`,
+  `0 < a_n < a_d`), `s / w_sec(gamma) = a * (vf + w - gamma * w) / (vf + w - a * gamma * w)` is
+  STRICTLY DECREASING in `gamma = g / d` (`0 < g1 < g2 < d`). Cross-multiplying by positive
+  denominators yields exact difference `a_n * (a_d - a_n) * S * w * (g2 - g1) > 0` where
+  `S = d * (vf + w)`. Contrasts directly with the non-zero residual-supply example `theorem_2c`.
+-/
+theorem theorem_2d_closed_blockage_demand_scaled_monotone_decreasing
+    (vf w a_n a_d g1 g2 d : Int)
+    (hvf : 0 < vf) (hw : 0 < w)
+    (han : 0 < a_n) (ha : a_n < a_d)
+    (_hg1 : 0 < g1) (hg12 : g1 < g2) (hd : 0 < d) :
+    let S := d * (vf + w)
+    (a_n * (S - g2 * w)) * (a_d * S - a_n * g1 * w) <
+    (a_n * (S - g1 * w)) * (a_d * S - a_n * g2 * w) := by
+  intro S
+  have hS : 0 < S := Int.mul_pos hd (by omega)
+  have hda : 0 < a_d - a_n := by omega
+  have hdg : 0 < g2 - g1 := by omega
+  have hpos : 0 < a_n * (a_d - a_n) * S * w * (g2 - g1) :=
+    Int.mul_pos (Int.mul_pos (Int.mul_pos (Int.mul_pos han hda) hS) hw) hdg
+  have hdiff :
+      (a_n * (S - g1 * w)) * (a_d * S - a_n * g2 * w) -
+      (a_n * (S - g2 * w)) * (a_d * S - a_n * g1 * w) =
+      a_n * (a_d - a_n) * S * w * (g2 - g1) := by
+    have e1 : (a_n * (S - g1 * w)) * (a_d * S - a_n * g2 * w) =
+        a_n * (S * (a_d * S) - S * (a_n * g2 * w) - (g1 * w) * (a_d * S) + (g1 * w) * (a_n * g2 * w)) := by
+      simp [Int.mul_sub, Int.sub_mul, Int.mul_add, Int.mul_assoc]
+      omega
+    have e2 : (a_n * (S - g2 * w)) * (a_d * S - a_n * g1 * w) =
+        a_n * (S * (a_d * S) - S * (a_n * g1 * w) - (g2 * w) * (a_d * S) + (g2 * w) * (a_n * g1 * w)) := by
+      simp [Int.mul_sub, Int.sub_mul, Int.mul_add, Int.mul_assoc]
+      omega
+    have ec1 : (g1 * w) * (a_n * g2 * w) = (g2 * w) * (a_n * g1 * w) := by
+      simp [Int.mul_left_comm, Int.mul_comm]
+    have ec2 : S * (a_n * g1 * w) = a_n * S * w * g1 := by
+      simp [Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+    have ec3 : S * (a_n * g2 * w) = a_n * S * w * g2 := by
+      simp [Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+    have ec4 : (g2 * w) * (a_d * S) = a_d * S * w * g2 := by
+      simp [Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+    have ec5 : (g1 * w) * (a_d * S) = a_d * S * w * g1 := by
+      simp [Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+    rw [e1, e2, ec1, ec2, ec3, ec4, ec5]
+    simp [Int.mul_sub, Int.mul_add, Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+    omega
+  omega
+
+/--
+  Theorem 6a (Trigger-Conditional Net Benefit Decomposition & Selection Heterogeneity):
+  For a trigger `A` acting on `n1` true positives (conditional mean saving `g_a`) and `n0` false
+  positives (conditional mean cost `c_a`), total net saving differs from the pool-average formula
+  `n1 * g_all - n0 * c_all` by exact selection discrepancy
+  `n1 * (g_a - g_all) - n0 * (c_a - c_all)`. Hence exceeding the unconditional pool-average
+  break-even PPV does NOT guarantee positive net benefit under heterogeneous event selection.
+  Note: Finite-dimensional integer accounting identity; witnessed by an explicit counterexample.
+-/
+theorem theorem_6a_trigger_conditional_net_benefit
+    (n1 n0 g_a c_a g_all c_all : Int) :
+    (n1 * g_a - n0 * c_a) - (n1 * g_all - n0 * c_all) =
+    n1 * (g_a - g_all) - n0 * (c_a - c_all) := by
+  have h1 : n1 * (g_a - g_all) = n1 * g_a - n1 * g_all := Int.mul_sub n1 g_a g_all
+  have h2 : n0 * (c_a - c_all) = n0 * c_a - n0 * c_all := Int.mul_sub n0 c_a c_all
+  omega
+
 end CascadeWaveTheorems

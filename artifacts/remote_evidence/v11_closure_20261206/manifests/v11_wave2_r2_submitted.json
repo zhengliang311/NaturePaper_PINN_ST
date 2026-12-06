@@ -1,0 +1,179 @@
+{
+  "count": 25,
+  "note": "Clean post-fix r2 (--skip-launch-staging on shared NFS): B1 r4 + 24 C1-live trajectories",
+  "tasks": [
+    {
+      "group": "b1_r4",
+      "sig": "v11_b1_stats_r4",
+      "id": "t45029"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b0",
+      "traj_id": 1,
+      "sig": "v11_c1l_r2_slc_b0_t1_nfs",
+      "id": "t45030"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b0",
+      "traj_id": 2,
+      "sig": "v11_c1l_r2_slc_b0_t2_nfs",
+      "id": "t45031"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b0",
+      "traj_id": 3,
+      "sig": "v11_c1l_r2_slc_b0_t3_nfs",
+      "id": "t45032"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b0",
+      "traj_id": 4,
+      "sig": "v11_c1l_r2_slc_b0_t4_nfs",
+      "id": "t45033"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b0",
+      "traj_id": 5,
+      "sig": "v11_c1l_r2_slc_b0_t5_nfs",
+      "id": "t45034"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b0",
+      "traj_id": 6,
+      "sig": "v11_c1l_r2_slc_b0_t6_nfs",
+      "id": "t45035"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b20",
+      "traj_id": 1,
+      "sig": "v11_c1l_r2_slc_b20_t1_nfs",
+      "id": "t45036"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b20",
+      "traj_id": 2,
+      "sig": "v11_c1l_r2_slc_b20_t2_nfs",
+      "id": "t45037"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b20",
+      "traj_id": 3,
+      "sig": "v11_c1l_r2_slc_b20_t3_nfs",
+      "id": "t45038"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b20",
+      "traj_id": 4,
+      "sig": "v11_c1l_r2_slc_b20_t4_nfs",
+      "id": "t45039"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b20",
+      "traj_id": 5,
+      "sig": "v11_c1l_r2_slc_b20_t5_nfs",
+      "id": "t45040"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "slc_b20",
+      "traj_id": 6,
+      "sig": "v11_c1l_r2_slc_b20_t6_nfs",
+      "id": "t45041"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "bcn1875_b0",
+      "traj_id": 1,
+      "sig": "v11_c1l_r2_bcn1875_b0_t1_nfs",
+      "id": "t45042"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "bcn1875_b0",
+      "traj_id": 2,
+      "sig": "v11_c1l_r2_bcn1875_b0_t2_nfs",
+      "id": "t45043"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "bcn1875_b0",
+      "traj_id": 3,
+      "sig": "v11_c1l_r2_bcn1875_b0_t3_nfs",
+      "id": "t45044"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "bcn1875_b0",
+      "traj_id": 4,
+      "sig": "v11_c1l_r2_bcn1875_b0_t4_nfs",
+      "id": "t45045"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "bcn1875_b0",
+      "traj_id": 5,
+      "sig": "v11_c1l_r2_bcn1875_b0_t5_nfs",
+      "id": "t45046"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "bcn1875_b0",
+      "traj_id": 6,
+      "sig": "v11_c1l_r2_bcn1875_b0_t6_nfs",
+      "id": "t45047"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "paris_b0",
+      "traj_id": 1,
+      "sig": "v11_c1l_r2_paris_b0_t1_nfs",
+      "id": "t45048"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "paris_b0",
+      "traj_id": 2,
+      "sig": "v11_c1l_r2_paris_b0_t2_nfs",
+      "id": "t45049"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "paris_b0",
+      "traj_id": 3,
+      "sig": "v11_c1l_r2_paris_b0_t3_nfs",
+      "id": "t45050"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "paris_b0",
+      "traj_id": 4,
+      "sig": "v11_c1l_r2_paris_b0_t4_nfs",
+      "id": "t45051"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "paris_b0",
+      "traj_id": 5,
+      "sig": "v11_c1l_r2_paris_b0_t5_nfs",
+      "id": "t45052"
+    },
+    {
+      "group": "c1_live_r2",
+      "stratum": "paris_b0",
+      "traj_id": 6,
+      "sig": "v11_c1l_r2_paris_b0_t6_nfs",
+      "id": "t45053"
+    }
+  ]
+}

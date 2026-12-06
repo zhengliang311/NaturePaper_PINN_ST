@@ -1,0 +1,53 @@
+{
+  "stage": "v11_c3_ngsim_conservative_bounds",
+  "peachtree": {
+    "n_common_cycles": 147,
+    "n_union_cycles": 148,
+    "extra_admission_boundary_cycles": [
+      "1245-0100|sec3|SB|ln1|g3361"
+    ],
+    "three_global_scenarios": {
+      "min": {
+        "n_cycles": 147,
+        "ge_5m": 26,
+        "ge_10m": 16,
+        "max_growth_m": 44.72
+      },
+      "tiebreak": {
+        "n_cycles": 148,
+        "ge_5m": 27,
+        "ge_10m": 18,
+        "max_growth_m": 44.72
+      },
+      "max": {
+        "n_cycles": 148,
+        "ge_5m": 27,
+        "ge_10m": 18,
+        "max_growth_m": 43.86
+      }
+    },
+    "provable_mixed_assignment_bounds_common": {
+      "ge_5m_interval": [
+        26,
+        26
+      ],
+      "ge_10m_interval": [
+        16,
+        17
+      ],
+      "max_growth_ub_m": 44.72
+    },
+    "provable_mixed_assignment_bounds_union": {
+      "ge_5m_interval": [
+        26,
+        27
+      ],
+      "ge_10m_interval": [
+        16,
+        18
+      ]
+    },
+    "proof_basis": "Queue connectivity operator (df - prev_dr <= 15.0 m) and tail_dr = max(df + L_i) are monotone non-decreasing in every vehicle length L_i; thus q_tail(v_min, t) <= q_tail(v, t) <= q_tail(v_max, t) at every frame t for all mixed assignments v in [v_min, v_max]."
+  },
+  "elapsed_s": 10.55
+}

@@ -1,6 +1,19 @@
 # Project working instructions
 
-## 首篇论文 v10.1 深度自查精修、IPW 留出探测修复与官方巴塞罗那 2024 线圈三城同钟迁移定稿（2026-12-06当前）
+## 首篇论文 v11.0 三重耦合时钟统一闭环、单因素 BCN 析因、统一物理端点与连续双侧 Mondrian 班次定稿（2026-12-06当前）
+
+针对 GPT-6 Astra 对 `8f1f564/1111b6a/a6dd1eb` 的 17 页、30 项（`R01–R30`）独立审阅报告（`docs/audits/paper1_v10_1_independent_review_and_revision_plan_20261206.md`），按预注册方案 `docs/first_paper_v11_unified_clock_scientific_revision_plan_2026-12-06.md` 完整关闭全部 **`R01–R30`**（既有 `v10` 文件原样保留），经 `scripts/paper_v11/verify_v11_scientific_integrity.py` 通过 **`TOTAL_ERRORS=0`**（显式声明门禁为有界技术核验，不等同于独立同行评审）：
+
+- **形式化与回归单测（Lean 4 `22/22` + `pytest 22/22`）**：`formal_proofs/CascadeWaveTheorems.lean` 新增 `theorem_2d_closed_blockage_demand_scaled_monotone_decreasing`（修正 `R11`：$q_{\mathrm{res}}=0$ 时 $s/\bar{w}_{\mathrm{sec}}(\gamma)$ 严格递减）与 `theorem_6a_trigger_conditional_net_benefit`（`R07`：精确选择差），零警告/零 `sorry`/零自定义公理；SI Table S1 逐条披露 22 条引理“已证 vs 未证”边界；`tests/test_v10_scientific_contracts.py` (`12/12`) + `tests/test_v11_scientific_contracts.py` (`10/10`，含永久防回归 `test_10_conformal_quantile_alpha_direction`) = `22/22` 通过。
+- **服务端 1-to-1 键唯一性 & 统计补全（`v11_b1_identity_and_stats_closure.json`, `t45029`）**：既有 213 分片 **`8,540/8,540` 唯一键（0 重复）**；静态 IPW 文件 SHA-256 存证（`2fb3f166241f00d2...`, `86,856 B`，未重算）；40 格四象限 `PPV*` 完整披露短事故反例 **`80.34%`**（冻结对称 `SA_WH` 20% 旁路 180 s，`C=+23.45 veh-h`）；精确 $B_A = p_A G_A - (1-p_A)C_A$ 暴露 SLC 0% `FixedHold` **符号反转（朴素 `+5.31` vs 实际 `-29.54 veh-h/次`）**；SLC 分方向同时 max-$|t|$ 95% CI（`0% Dir. ACI {1}` `2/5` 同时负、`20% Always` `5/6` 同时负）；BCN 异质 2–4 车道分层（`2L -10.24%`, `3L -8.75%`, **`4L -2.88% [-7.17,+1.94]` 跨零**）。
+- **新增 `2,672` 次真 OSM SUMO（总主试验 `11,212` 次，`0` 重复/`0` 瞬移/`0` 安全违例/`10` 总碰撞告警 [新 `v11` 全为 `0`] + `1,000` 降级辅助）**：
+  - **BCN 受控单因素 $2\times 2$ 需求×协议（`800` 次, `t44889..t44904`）**：固定 `P_old` 纯需求效应（`0%`：`NoHold +4.83, FixedHold +38.86, SA-WH +39.32, Gregoire +15.79 veh-h`）；固定 `1,874.9` 纯协议效应（`P_old→P_new`：`-7.57 / -50.77 / -69.59 [20/20 cap] / -30.04 veh-h`）。
+  - **三城统一物理端点 `<=25 m` & 4 传感层级（`720` 次, `t44905..t44916`）**：SLC 持续 5-s 接触（`36.3%`）6-m 线圈 `0.7458` / 线圈+受损车道 `0.8107` vs 全街区+车道 `0.8438`；BCN `98.8%` 阳性（与 `rho>=0.65` 一致 `99.58%`）；**Paris `100.0% (240/240)` 退化原样保留**。
+  - **真双侧完整 Mondrian 连续 110-min 重叠班次（`1,152` 班次 / `5,760` 阻塞, `t45030..t45053` 修复后独立目录 `c1_live_r2`，排除旧 `t44917..t44961`）**：严格 `C_i={1}`（`0%` 空集触发）；SLC 滞留推高阳性率至 `82.9%/74.6%`，少负校准样本（`n0=17`）使双侧过保守（`-2.64%/-1.27%` vs `always-meter -43.83%/-31.23%`）；BCN `0%`（`100%` 阳性）`always-meter -18.79%`，15% 实时探测付出 **`1.61 pp` 真实物理代价（27 次探测 → `-16.35%`）**；Paris `0%` 全策略净害（`+2.30%..+4.52%`），滞留漂移致负覆盖 `40.5% / 42.9%`。
+- **NGSIM 可证混合界 & 40 城有向信号链（`t45027`, `t44887`）**：Peachtree 单调界 `[26,26]/[16,17]`（共同 `n=147`）与 `[26,27]/[16,18]`（并集 `n=148`）；40 城 `2,398` 裁剪操作 = `2,393` 唯一动脉段、`911` 改编 40-m 路径 vs `5,941` 精确 Boeing WCC 额外分量（均不称真实高架）、有向直行 $L_{\mathrm{sig,thru}}$ 覆盖 **`40/40` 城（`11,758` 链，城中位 `164.8 m`，`12 / 23 / 5`）**。
+- **终稿、图件、81 系列 1-to-1 Source Data 与溯源台账**：`paper/manuscript_v11_nature_cities.{md,tex,pdf}`（15 页，`0` 右溢，Title `68` ch，Abstract `134` w，Intro `386` w，Discussion `511` w，MainProse `3,489` w `<= 3,500`，Methods `959` w，`55/55` 顺排含 `horvitz1952` 与修正后 `wang2024_nc` 密度方向，28 条禁用术语清零）、`paper/supplementary_information_v11.{md,tex,pdf}`（11 页，`0` 右溢，Notes 1–8 / Tables S1–S14）、`paper/figures_v11/Fig1..6.{png,pdf}`、`paper/source_data_v11/`（`plotted_series_manifest.json` 81/81 系列对齐）、`manifests/v11_scheduleurm_job_ledger.json`（108 条纯 Paper 1 `v11` 记录：`55` 规范 `done` + `24` 排除旧批 + `1` 旧 B1 + `1` 失败 + `27` 排队取消）、`evidence_ledger/claim_evidence_ledger.yaml` (`v11.0.0`) 及总报 `docs/audits/paper1_a6dd1eb_to_v11_comprehensive_traceability_and_comparison_report_20261206.md`。下节保留 v10.1 历史记录。
+
+## 首篇论文 v10.1 深度自查精修、IPW 留出探测修复与官方巴塞罗那 2024 线圈三城同钟迁移定稿（2026-12-06历史）
 
 在 `v10.0`（提交 `8f1f564`）基础上，按对抗式 *Nature Cities* 七维自查结果完成全部 **4 项微瑕疵修复（`BUG-1..4`）**、**`Introduction` (`375` w) & `Discussion` (`524` w) 扩容（`MainProse = 3,412 <= 3,500` w）** 与 **2 项高杠杆科学升级（`V10.1-A` + `V10.1-B`）**，全链路通过 `scripts/paper_v10/verify_v10_scientific_integrity.py`（**`TOTAL_ERRORS=0`**）：
 

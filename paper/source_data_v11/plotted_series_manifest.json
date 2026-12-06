@@ -1,0 +1,338 @@
+{
+  "Source_Data_Fig1.csv": [
+    {
+      "panel": "1a",
+      "series": "queue_growth_front"
+    },
+    {
+      "panel": "1a",
+      "series": "upstream_release_wave"
+    },
+    {
+      "panel": "1a",
+      "series": "avg_service_secant"
+    },
+    {
+      "panel": "1a",
+      "series": "open_interval_contact"
+    },
+    {
+      "panel": "1b_trace",
+      "series": "peachtree_max_trace_05s"
+    },
+    {
+      "panel": "1b_cycles",
+      "series": "peachtree_tiebreak_cycles"
+    },
+    {
+      "panel": "1b_bounds",
+      "series": "peachtree_mixed_assignment_union"
+    },
+    {
+      "panel": "1c",
+      "series": "All reach (day cluster)"
+    },
+    {
+      "panel": "1c",
+      "series": "All reach (day\u00d7approach)"
+    },
+    {
+      "panel": "1c",
+      "series": "Post-green (day cluster)"
+    },
+    {
+      "panel": "1c",
+      "series": "Post-green (day\u00d7approach)"
+    },
+    {
+      "panel": "1c",
+      "series": "udot_rel_joined_arrivals"
+    },
+    {
+      "panel": "1d",
+      "series": "CycleAvg_4h_Const"
+    },
+    {
+      "panel": "1d",
+      "series": "CycleAvg_108s_Rolling"
+    },
+    {
+      "panel": "1d",
+      "series": "PointQueue"
+    },
+    {
+      "panel": "1d",
+      "series": "Newell_LTM"
+    },
+    {
+      "panel": "1d",
+      "series": "Godunov_CTM"
+    }
+  ],
+  "Source_Data_Fig2.csv": [
+    {
+      "panel": "2a",
+      "series": "ca_5m_phase_grid"
+    },
+    {
+      "panel": "2b",
+      "series": "wedge_unconditional"
+    },
+    {
+      "panel": "2b",
+      "series": "wedge_conditional"
+    },
+    {
+      "panel": "2c",
+      "series": "cross_city_matched_contrast"
+    }
+  ],
+  "Source_Data_Fig3.csv": [
+    {
+      "panel": "3a_ngsim",
+      "series": "peachtree_loop"
+    },
+    {
+      "panel": "3a_ngsim",
+      "series": "lankershim_loop"
+    },
+    {
+      "panel": "3a_udot",
+      "series": "udot_matched_inflow_r"
+    },
+    {
+      "panel": "3b",
+      "series": "hgb_2024-05"
+    },
+    {
+      "panel": "3b",
+      "series": "hgb_2024-10"
+    },
+    {
+      "panel": "3b",
+      "series": "hgb_2024-11"
+    },
+    {
+      "panel": "3c",
+      "series": "ca_2024_11_daily_trace"
+    },
+    {
+      "panel": "3d_ca",
+      "series": "ca_live_detector_frontier"
+    },
+    {
+      "panel": "3d_ca",
+      "series": "ca_plus_type_frontier"
+    },
+    {
+      "panel": "3d_slc_ba",
+      "series": "exact_B_A"
+    },
+    {
+      "panel": "3d_slc_ba",
+      "series": "naive_pool_B"
+    }
+  ],
+  "Source_Data_Fig4.csv": [
+    {
+      "panel": "4a",
+      "series": "slc_700e_main"
+    },
+    {
+      "panel": "4a",
+      "series": "paris_bsg_main"
+    },
+    {
+      "panel": "4a",
+      "series": "barcelona_div20"
+    },
+    {
+      "panel": "4b",
+      "series": "Varaiya_2013_MP_Exact"
+    },
+    {
+      "panel": "4b",
+      "series": "Varaiya_2013_MP_IncAware_Exact"
+    },
+    {
+      "panel": "4b",
+      "series": "Gregoire_2015_CA_BP_Exact"
+    },
+    {
+      "panel": "4b",
+      "series": "Gregoire_2015_CA_BP_IncAware_Exact"
+    },
+    {
+      "panel": "4b",
+      "series": "SA_WH"
+    },
+    {
+      "panel": "4b",
+      "series": "Upstream_FixedHold"
+    },
+    {
+      "panel": "4c",
+      "series": "Varaiya_uninf"
+    },
+    {
+      "panel": "4c",
+      "series": "Gregoire_uninf"
+    },
+    {
+      "panel": "4c",
+      "series": "Varaiya_dir_inc"
+    },
+    {
+      "panel": "4c",
+      "series": "Gregoire_dir_inc"
+    },
+    {
+      "panel": "4c",
+      "series": "SAWH_dir_frozen"
+    },
+    {
+      "panel": "4c",
+      "series": "SAWH_dir_cal"
+    },
+    {
+      "panel": "4c",
+      "series": "FixedHold_b0"
+    },
+    {
+      "panel": "4d",
+      "series": "b0_dir_aci_200_sim"
+    },
+    {
+      "panel": "4d",
+      "series": "b20_dir_always_200_sim"
+    }
+  ],
+  "Source_Data_Fig5.csv": [
+    {
+      "panel": "5a",
+      "series": "slc_y_phys_25m"
+    },
+    {
+      "panel": "5a",
+      "series": "slc_y_phys_sust5s"
+    },
+    {
+      "panel": "5a",
+      "series": "slc_y_recv_50"
+    },
+    {
+      "panel": "5a",
+      "series": "bcn_y_recv_50"
+    },
+    {
+      "panel": "5b",
+      "series": "ipw_unbiased_mc1000"
+    },
+    {
+      "panel": "5b",
+      "series": "unweighted_probe_mc1000"
+    },
+    {
+      "panel": "5c",
+      "series": "Always_Meter"
+    },
+    {
+      "panel": "5c",
+      "series": "PriorCal_Prob"
+    },
+    {
+      "panel": "5c",
+      "series": "FullMondrian_Censored"
+    },
+    {
+      "panel": "5c",
+      "series": "FullMondrian_IPW_Probe15"
+    },
+    {
+      "panel": "5c",
+      "series": "Oracle_TrueLabel"
+    },
+    {
+      "panel": "5d",
+      "series": "Always_Meter"
+    },
+    {
+      "panel": "5d",
+      "series": "PriorCal_Prob_p_gt_q90"
+    },
+    {
+      "panel": "5d",
+      "series": "Delayed_ACI_Ref_1"
+    },
+    {
+      "panel": "5d",
+      "series": "PostHoc_EqualRate_Prob"
+    },
+    {
+      "panel": "5d",
+      "series": "Gregoire_Exact"
+    },
+    {
+      "panel": "5e",
+      "series": "NoHold"
+    },
+    {
+      "panel": "5e",
+      "series": "FixedHold"
+    },
+    {
+      "panel": "5e",
+      "series": "SA_WH"
+    },
+    {
+      "panel": "5e",
+      "series": "Gregoire_Exact"
+    },
+    {
+      "panel": "5f",
+      "series": "NoHold_Causal"
+    },
+    {
+      "panel": "5f",
+      "series": "FixedHold_Causal"
+    },
+    {
+      "panel": "5f",
+      "series": "SA_WH_Causal"
+    },
+    {
+      "panel": "5f",
+      "series": "Varaiya_Exact"
+    },
+    {
+      "panel": "5f",
+      "series": "Gregoire_Exact"
+    },
+    {
+      "panel": "5d_raw200",
+      "series": "slc_single_incident_200"
+    }
+  ],
+  "Source_Data_Fig6.csv": [
+    {
+      "panel": "6a",
+      "series": "global_40_cities"
+    },
+    {
+      "panel": "6b",
+      "series": "quad_scale_dumbbell"
+    },
+    {
+      "panel": "6c",
+      "series": "regional_all_eq"
+    },
+    {
+      "panel": "6c",
+      "series": "regional_sig_thru_eq"
+    },
+    {
+      "panel": "6c",
+      "series": "regional_major_eq"
+    }
+  ]
+}

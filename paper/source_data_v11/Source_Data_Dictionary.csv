@@ -1,0 +1,13 @@
+file,column_group,description,unit_note
+Source_Data_Fig1.csv,"panel, series","Panel (`1a`, `1b_trace`, `1b_cycles`, `1b_bounds`, `1c`, `1d`) & plotted series key matching `plotted_series_manifest.json`",categorical
+Source_Data_Fig1.csv,x_or_dev_value..aux_metric_3,"Two-front lines (`1a`), Peachtree 0.5-s trace & all 148 lane-cycles + provable mixed-assignment union bounds (`1b`), UDOT arrivals & clustered 2L contrasts (`1c`), 5-model matched-inflow RMSE & Pearson r (`1d`)",see `unit`
+Source_Data_Fig2.csv,"panel, series","Panel (`2a`, `2b`, `2c`) & plotted series key",categorical
+Source_Data_Fig2.csv,incident_rate_or_phi..note_or_p_value,"California 5-month 2D phase grid (`2a`), monthly wedge excess (`2b`), cross-city matched contrasts incl. Paris narrow-shadow reversal -8.72 pp (`2c`)",% or ratio
+Source_Data_Fig3.csv,"panel, series","Panel (`3a_ngsim`, `3a_udot`, `3b`, `3c`, `3d_ca`, `3d_slc_ba`) & plotted series key",categorical
+Source_Data_Fig3.csv,metric_1..metric_4,"6-m loop washout FNR & occupancy FPR (`3a_ngsim`), UDOT matched-inflow r (`3a_udot`), CA 6-rung sharp AUROC bounds (`3b`), CA 2024-11 daily trace (`3c`), CA-only PPV frontier (`3d_ca`), same-corridor SLC exact B_A vs naive pool average (`3d_slc_ba`)",see `unit`
+Source_Data_Fig4.csv,"panel, series","Panel (`4a`, `4b`, `4c`, `4d`) & plotted series key",categorical
+Source_Data_Fig4.csv,point_estimate..sim_ci95_high,"OSM peak edge occupancy (`4a`), 3-city exact movement-level pressure vs wave-hold (`4b`), clean SLC 0%-bypass exact benchmarks & dir. phasing (`4c`), SLC 6-class marginal + simultaneous max-|t| 95% CIs + Holm P (`4d`)",see `unit_or_p`
+Source_Data_Fig5.csv,"panel, series","Panel (`5a`, `5b`, `5c`, `5d`, `5e`, `5f`, `5d_raw200`) & plotted series key",categorical
+Source_Data_Fig5.csv,primary_value..aux_3,"Unified physical endpoint & 4 sensing tiers AUROC (`5a`), 1,000-MC static IPW vs unweighted probing frontier with 5-95th MC band (`5b`), 1,152 live continuous two-sided Mondrian shifts (`5c`), SLC 200-blockage replay incl. Gregoire (`5d` + `5d_raw200`), 800-run Barcelona single-factor demand x protocol factorial (`5e`), Barcelona 2L/3L/4L lane stratification (`5f`)",see `unit_or_note`
+Source_Data_Fig6.csv,"panel, series","Panel (`6a`, `6b`, `6c`) & plotted series key",categorical
+Source_Data_Fig6.csv,L_all_or_lt140..unique_clipped_segs,"All 40 cities L_all, L_sig (unbranched), L_sig_thru (directed straight-through), L_major, path-40 vs Boeing induced-WCC extra disconnected components, and unique clipped segments (`6a`/`6b`), plus regional descriptive city shares (`6c`)","m, count, or %"

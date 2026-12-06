@@ -1,0 +1,788 @@
+{
+  "stage": "v11_c3_40city_topology_audit",
+  "elapsed_s": 3.39,
+  "n_cities": 40,
+  "projection_method": "local_equirectangular_cos_lat_metric_approximation",
+  "link_ramps_included": false,
+  "length_truncation_m": [
+    40.0,
+    1500.0
+  ],
+  "global_totals": {
+    "extra_components_path40_adapted": 911,
+    "extra_components_boeing_induced_wcc": 5941,
+    "raw_endpoint_clip_operations": 2398,
+    "unique_clipped_arterial_segments": 2393,
+    "sig_thru_cities_with_blocks": 40,
+    "sig_thru_total_blocks_pooled": 11758,
+    "sig_thru_city_median_of_medians_m": 164.8,
+    "sig_thru_pooled_median_m": 137.0,
+    "sig_thru_city_counts_lt140_140to260_ge260": [
+      12,
+      23,
+      5
+    ]
+  },
+  "cities": [
+    {
+      "name": "Salt Lake City",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 129,
+      "old_unbranched_L_sig_med_m": 220.9,
+      "L_all_med_m": 219.5,
+      "L_major_med_m": 473.2,
+      "n_spatial_clusters_all": 144,
+      "n_extra_components_path40": 3,
+      "n_extra_components_induced_wcc": 105,
+      "endpoint_clip_ops": 42,
+      "unique_clipped_segments": 42,
+      "sig_thru_n_blocks": 184,
+      "sig_thru_median_L_m": 237.1,
+      "sig_thru_iqr_L_m": [
+        136.0,
+        242.9
+      ]
+    },
+    {
+      "name": "New York",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 891,
+      "old_unbranched_L_sig_med_m": 80.0,
+      "L_all_med_m": 80.0,
+      "L_major_med_m": 200.0,
+      "n_spatial_clusters_all": 770,
+      "n_extra_components_path40": 29,
+      "n_extra_components_induced_wcc": 170,
+      "endpoint_clip_ops": 51,
+      "unique_clipped_segments": 51,
+      "sig_thru_n_blocks": 990,
+      "sig_thru_median_L_m": 80.1,
+      "sig_thru_iqr_L_m": [
+        78.6,
+        102.3
+      ]
+    },
+    {
+      "name": "Chicago",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 543,
+      "old_unbranched_L_sig_med_m": 126.4,
+      "L_all_med_m": 124.5,
+      "L_major_med_m": 137.9,
+      "n_spatial_clusters_all": 421,
+      "n_extra_components_path40": 22,
+      "n_extra_components_induced_wcc": 161,
+      "endpoint_clip_ops": 49,
+      "unique_clipped_segments": 49,
+      "sig_thru_n_blocks": 654,
+      "sig_thru_median_L_m": 130.3,
+      "sig_thru_iqr_L_m": [
+        111.0,
+        156.5
+      ]
+    },
+    {
+      "name": "Los Angeles",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 192,
+      "old_unbranched_L_sig_med_m": 201.7,
+      "L_all_med_m": 176.6,
+      "L_major_med_m": 458.1,
+      "n_spatial_clusters_all": 208,
+      "n_extra_components_path40": 1,
+      "n_extra_components_induced_wcc": 18,
+      "endpoint_clip_ops": 46,
+      "unique_clipped_segments": 46,
+      "sig_thru_n_blocks": 208,
+      "sig_thru_median_L_m": 201.7,
+      "sig_thru_iqr_L_m": [
+        116.6,
+        252.7
+      ]
+    },
+    {
+      "name": "Phoenix",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 113,
+      "old_unbranched_L_sig_med_m": 223.9,
+      "L_all_med_m": 200.7,
+      "L_major_med_m": 323.1,
+      "n_spatial_clusters_all": 114,
+      "n_extra_components_path40": 21,
+      "n_extra_components_induced_wcc": 32,
+      "endpoint_clip_ops": 38,
+      "unique_clipped_segments": 38,
+      "sig_thru_n_blocks": 137,
+      "sig_thru_median_L_m": 223.9,
+      "sig_thru_iqr_L_m": [
+        124.3,
+        394.9
+      ]
+    },
+    {
+      "name": "Houston",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 369,
+      "old_unbranched_L_sig_med_m": 101.3,
+      "L_all_med_m": 101.1,
+      "L_major_med_m": 102.2,
+      "n_spatial_clusters_all": 341,
+      "n_extra_components_path40": 2,
+      "n_extra_components_induced_wcc": 126,
+      "endpoint_clip_ops": 59,
+      "unique_clipped_segments": 59,
+      "sig_thru_n_blocks": 424,
+      "sig_thru_median_L_m": 101.6,
+      "sig_thru_iqr_L_m": [
+        99.9,
+        156.6
+      ]
+    },
+    {
+      "name": "Toronto",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 289,
+      "old_unbranched_L_sig_med_m": 190.3,
+      "L_all_med_m": 180.8,
+      "L_major_med_m": 293.7,
+      "n_spatial_clusters_all": 284,
+      "n_extra_components_path40": 2,
+      "n_extra_components_induced_wcc": 53,
+      "endpoint_clip_ops": 48,
+      "unique_clipped_segments": 48,
+      "sig_thru_n_blocks": 330,
+      "sig_thru_median_L_m": 190.0,
+      "sig_thru_iqr_L_m": [
+        126.7,
+        230.9
+      ]
+    },
+    {
+      "name": "San Francisco",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 560,
+      "old_unbranched_L_sig_med_m": 136.7,
+      "L_all_med_m": 132.7,
+      "L_major_med_m": 192.8,
+      "n_spatial_clusters_all": 465,
+      "n_extra_components_path40": 34,
+      "n_extra_components_induced_wcc": 122,
+      "endpoint_clip_ops": 74,
+      "unique_clipped_segments": 73,
+      "sig_thru_n_blocks": 611,
+      "sig_thru_median_L_m": 138.5,
+      "sig_thru_iqr_L_m": [
+        105.1,
+        179.8
+      ]
+    },
+    {
+      "name": "Atlanta",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 154,
+      "old_unbranched_L_sig_med_m": 166.4,
+      "L_all_med_m": 156.1,
+      "L_major_med_m": 190.1,
+      "n_spatial_clusters_all": 167,
+      "n_extra_components_path40": 4,
+      "n_extra_components_induced_wcc": 14,
+      "endpoint_clip_ops": 35,
+      "unique_clipped_segments": 34,
+      "sig_thru_n_blocks": 175,
+      "sig_thru_median_L_m": 172.3,
+      "sig_thru_iqr_L_m": [
+        134.8,
+        258.1
+      ]
+    },
+    {
+      "name": "Boston",
+      "region": "North America",
+      "old_unbranched_L_sig_n": 276,
+      "old_unbranched_L_sig_med_m": 135.1,
+      "L_all_med_m": 126.9,
+      "L_major_med_m": 154.5,
+      "n_spatial_clusters_all": 498,
+      "n_extra_components_path40": 20,
+      "n_extra_components_induced_wcc": 467,
+      "endpoint_clip_ops": 81,
+      "unique_clipped_segments": 81,
+      "sig_thru_n_blocks": 590,
+      "sig_thru_median_L_m": 144.8,
+      "sig_thru_iqr_L_m": [
+        95.0,
+        210.5
+      ]
+    },
+    {
+      "name": "Paris",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 268,
+      "old_unbranched_L_sig_med_m": 110.8,
+      "L_all_med_m": 107.2,
+      "L_major_med_m": 181.9,
+      "n_spatial_clusters_all": 386,
+      "n_extra_components_path40": 17,
+      "n_extra_components_induced_wcc": 154,
+      "endpoint_clip_ops": 62,
+      "unique_clipped_segments": 62,
+      "sig_thru_n_blocks": 362,
+      "sig_thru_median_L_m": 114.3,
+      "sig_thru_iqr_L_m": [
+        77.5,
+        184.4
+      ]
+    },
+    {
+      "name": "Barcelona",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 346,
+      "old_unbranched_L_sig_med_m": 129.4,
+      "L_all_med_m": 108.2,
+      "L_major_med_m": 185.6,
+      "n_spatial_clusters_all": 565,
+      "n_extra_components_path40": 28,
+      "n_extra_components_induced_wcc": 233,
+      "endpoint_clip_ops": 57,
+      "unique_clipped_segments": 57,
+      "sig_thru_n_blocks": 522,
+      "sig_thru_median_L_m": 129.3,
+      "sig_thru_iqr_L_m": [
+        83.6,
+        137.1
+      ]
+    },
+    {
+      "name": "London",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 246,
+      "old_unbranched_L_sig_med_m": 96.8,
+      "L_all_med_m": 95.1,
+      "L_major_med_m": 145.5,
+      "n_spatial_clusters_all": 470,
+      "n_extra_components_path40": 31,
+      "n_extra_components_induced_wcc": 594,
+      "endpoint_clip_ops": 53,
+      "unique_clipped_segments": 53,
+      "sig_thru_n_blocks": 490,
+      "sig_thru_median_L_m": 99.6,
+      "sig_thru_iqr_L_m": [
+        65.4,
+        159.0
+      ]
+    },
+    {
+      "name": "Berlin",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 130,
+      "old_unbranched_L_sig_med_m": 144.4,
+      "L_all_med_m": 149.7,
+      "L_major_med_m": 269.7,
+      "n_spatial_clusters_all": 217,
+      "n_extra_components_path40": 20,
+      "n_extra_components_induced_wcc": 223,
+      "endpoint_clip_ops": 47,
+      "unique_clipped_segments": 47,
+      "sig_thru_n_blocks": 238,
+      "sig_thru_median_L_m": 168.0,
+      "sig_thru_iqr_L_m": [
+        110.0,
+        279.1
+      ]
+    },
+    {
+      "name": "Madrid",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 239,
+      "old_unbranched_L_sig_med_m": 121.3,
+      "L_all_med_m": 126.8,
+      "L_major_med_m": 273.1,
+      "n_spatial_clusters_all": 275,
+      "n_extra_components_path40": 60,
+      "n_extra_components_induced_wcc": 223,
+      "endpoint_clip_ops": 57,
+      "unique_clipped_segments": 57,
+      "sig_thru_n_blocks": 346,
+      "sig_thru_median_L_m": 116.1,
+      "sig_thru_iqr_L_m": [
+        73.0,
+        189.9
+      ]
+    },
+    {
+      "name": "Rome",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 53,
+      "old_unbranched_L_sig_med_m": 156.8,
+      "L_all_med_m": 128.2,
+      "L_major_med_m": 152.7,
+      "n_spatial_clusters_all": 203,
+      "n_extra_components_path40": 14,
+      "n_extra_components_induced_wcc": 113,
+      "endpoint_clip_ops": 70,
+      "unique_clipped_segments": 70,
+      "sig_thru_n_blocks": 106,
+      "sig_thru_median_L_m": 173.5,
+      "sig_thru_iqr_L_m": [
+        99.4,
+        420.7
+      ]
+    },
+    {
+      "name": "Amsterdam",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 57,
+      "old_unbranched_L_sig_med_m": 218.0,
+      "L_all_med_m": 143.0,
+      "L_major_med_m": 168.4,
+      "n_spatial_clusters_all": 116,
+      "n_extra_components_path40": 8,
+      "n_extra_components_induced_wcc": 106,
+      "endpoint_clip_ops": 56,
+      "unique_clipped_segments": 56,
+      "sig_thru_n_blocks": 111,
+      "sig_thru_median_L_m": 238.7,
+      "sig_thru_iqr_L_m": [
+        121.8,
+        371.5
+      ]
+    },
+    {
+      "name": "Milan",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 108,
+      "old_unbranched_L_sig_med_m": 138.4,
+      "L_all_med_m": 140.9,
+      "L_major_med_m": 181.5,
+      "n_spatial_clusters_all": 148,
+      "n_extra_components_path40": 24,
+      "n_extra_components_induced_wcc": 165,
+      "endpoint_clip_ops": 51,
+      "unique_clipped_segments": 51,
+      "sig_thru_n_blocks": 179,
+      "sig_thru_median_L_m": 163.0,
+      "sig_thru_iqr_L_m": [
+        86.3,
+        250.6
+      ]
+    },
+    {
+      "name": "Munich",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 125,
+      "old_unbranched_L_sig_med_m": 194.3,
+      "L_all_med_m": 179.9,
+      "L_major_med_m": 312.6,
+      "n_spatial_clusters_all": 223,
+      "n_extra_components_path40": 11,
+      "n_extra_components_induced_wcc": 182,
+      "endpoint_clip_ops": 47,
+      "unique_clipped_segments": 46,
+      "sig_thru_n_blocks": 237,
+      "sig_thru_median_L_m": 207.2,
+      "sig_thru_iqr_L_m": [
+        125.6,
+        281.3
+      ]
+    },
+    {
+      "name": "Vienna",
+      "region": "Europe",
+      "old_unbranched_L_sig_n": 196,
+      "old_unbranched_L_sig_med_m": 144.2,
+      "L_all_med_m": 130.9,
+      "L_major_med_m": 169.9,
+      "n_spatial_clusters_all": 323,
+      "n_extra_components_path40": 15,
+      "n_extra_components_induced_wcc": 229,
+      "endpoint_clip_ops": 70,
+      "unique_clipped_segments": 70,
+      "sig_thru_n_blocks": 325,
+      "sig_thru_median_L_m": 151.0,
+      "sig_thru_iqr_L_m": [
+        106.2,
+        231.6
+      ]
+    },
+    {
+      "name": "Tokyo",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 392,
+      "old_unbranched_L_sig_med_m": 135.7,
+      "L_all_med_m": 127.9,
+      "L_major_med_m": 225.8,
+      "n_spatial_clusters_all": 407,
+      "n_extra_components_path40": 65,
+      "n_extra_components_induced_wcc": 237,
+      "endpoint_clip_ops": 118,
+      "unique_clipped_segments": 118,
+      "sig_thru_n_blocks": 541,
+      "sig_thru_median_L_m": 148.8,
+      "sig_thru_iqr_L_m": [
+        115.6,
+        220.6
+      ]
+    },
+    {
+      "name": "Seoul",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 8,
+      "old_unbranched_L_sig_med_m": 591.0,
+      "L_all_med_m": 452.7,
+      "L_major_med_m": 595.4,
+      "n_spatial_clusters_all": 62,
+      "n_extra_components_path40": 2,
+      "n_extra_components_induced_wcc": 17,
+      "endpoint_clip_ops": 62,
+      "unique_clipped_segments": 61,
+      "sig_thru_n_blocks": 15,
+      "sig_thru_median_L_m": 720.1,
+      "sig_thru_iqr_L_m": [
+        591.0,
+        943.6
+      ]
+    },
+    {
+      "name": "Beijing",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 23,
+      "old_unbranched_L_sig_med_m": 380.6,
+      "L_all_med_m": 262.9,
+      "L_major_med_m": 339.7,
+      "n_spatial_clusters_all": 87,
+      "n_extra_components_path40": 8,
+      "n_extra_components_induced_wcc": 24,
+      "endpoint_clip_ops": 68,
+      "unique_clipped_segments": 68,
+      "sig_thru_n_blocks": 42,
+      "sig_thru_median_L_m": 362.2,
+      "sig_thru_iqr_L_m": [
+        216.1,
+        482.7
+      ]
+    },
+    {
+      "name": "Shanghai",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 168,
+      "old_unbranched_L_sig_med_m": 189.5,
+      "L_all_med_m": 190.5,
+      "L_major_med_m": 311.5,
+      "n_spatial_clusters_all": 225,
+      "n_extra_components_path40": 29,
+      "n_extra_components_induced_wcc": 41,
+      "endpoint_clip_ops": 89,
+      "unique_clipped_segments": 89,
+      "sig_thru_n_blocks": 226,
+      "sig_thru_median_L_m": 209.4,
+      "sig_thru_iqr_L_m": [
+        138.7,
+        319.7
+      ]
+    },
+    {
+      "name": "Singapore",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 183,
+      "old_unbranched_L_sig_med_m": 215.8,
+      "L_all_med_m": 195.1,
+      "L_major_med_m": 228.5,
+      "n_spatial_clusters_all": 207,
+      "n_extra_components_path40": 10,
+      "n_extra_components_induced_wcc": 18,
+      "endpoint_clip_ops": 67,
+      "unique_clipped_segments": 67,
+      "sig_thru_n_blocks": 227,
+      "sig_thru_median_L_m": 246.8,
+      "sig_thru_iqr_L_m": [
+        135.6,
+        402.8
+      ]
+    },
+    {
+      "name": "Hong Kong",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 53,
+      "old_unbranched_L_sig_med_m": 133.1,
+      "L_all_med_m": 129.3,
+      "L_major_med_m": 170.9,
+      "n_spatial_clusters_all": 201,
+      "n_extra_components_path40": 17,
+      "n_extra_components_induced_wcc": 131,
+      "endpoint_clip_ops": 44,
+      "unique_clipped_segments": 44,
+      "sig_thru_n_blocks": 115,
+      "sig_thru_median_L_m": 177.9,
+      "sig_thru_iqr_L_m": [
+        111.8,
+        298.9
+      ]
+    },
+    {
+      "name": "Taipei",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 325,
+      "old_unbranched_L_sig_med_m": 169.1,
+      "L_all_med_m": 162.4,
+      "L_major_med_m": 401.5,
+      "n_spatial_clusters_all": 253,
+      "n_extra_components_path40": 63,
+      "n_extra_components_induced_wcc": 188,
+      "endpoint_clip_ops": 95,
+      "unique_clipped_segments": 95,
+      "sig_thru_n_blocks": 396,
+      "sig_thru_median_L_m": 169.7,
+      "sig_thru_iqr_L_m": [
+        120.7,
+        239.4
+      ]
+    },
+    {
+      "name": "Osaka",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 470,
+      "old_unbranched_L_sig_med_m": 122.2,
+      "L_all_med_m": 110.9,
+      "L_major_med_m": 372.2,
+      "n_spatial_clusters_all": 461,
+      "n_extra_components_path40": 57,
+      "n_extra_components_induced_wcc": 126,
+      "endpoint_clip_ops": 98,
+      "unique_clipped_segments": 98,
+      "sig_thru_n_blocks": 537,
+      "sig_thru_median_L_m": 125.9,
+      "sig_thru_iqr_L_m": [
+        88.8,
+        171.5
+      ]
+    },
+    {
+      "name": "Bangkok",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 16,
+      "old_unbranched_L_sig_med_m": 444.5,
+      "L_all_med_m": 321.8,
+      "L_major_med_m": 324.4,
+      "n_spatial_clusters_all": 58,
+      "n_extra_components_path40": 14,
+      "n_extra_components_induced_wcc": 28,
+      "endpoint_clip_ops": 60,
+      "unique_clipped_segments": 60,
+      "sig_thru_n_blocks": 28,
+      "sig_thru_median_L_m": 740.6,
+      "sig_thru_iqr_L_m": [
+        382.4,
+        1079.9
+      ]
+    },
+    {
+      "name": "Shenzhen",
+      "region": "Asia",
+      "old_unbranched_L_sig_n": 58,
+      "old_unbranched_L_sig_med_m": 228.4,
+      "L_all_med_m": 213.4,
+      "L_major_med_m": 461.7,
+      "n_spatial_clusters_all": 157,
+      "n_extra_components_path40": 14,
+      "n_extra_components_induced_wcc": 115,
+      "endpoint_clip_ops": 77,
+      "unique_clipped_segments": 77,
+      "sig_thru_n_blocks": 134,
+      "sig_thru_median_L_m": 260.1,
+      "sig_thru_iqr_L_m": [
+        212.8,
+        535.5
+      ]
+    },
+    {
+      "name": "Mexico City",
+      "region": "Latin America",
+      "old_unbranched_L_sig_n": 264,
+      "old_unbranched_L_sig_med_m": 149.9,
+      "L_all_med_m": 153.5,
+      "L_major_med_m": 281.0,
+      "n_spatial_clusters_all": 306,
+      "n_extra_components_path40": 57,
+      "n_extra_components_induced_wcc": 128,
+      "endpoint_clip_ops": 79,
+      "unique_clipped_segments": 79,
+      "sig_thru_n_blocks": 315,
+      "sig_thru_median_L_m": 156.8,
+      "sig_thru_iqr_L_m": [
+        108.7,
+        225.0
+      ]
+    },
+    {
+      "name": "Buenos Aires",
+      "region": "Latin America",
+      "old_unbranched_L_sig_n": 363,
+      "old_unbranched_L_sig_med_m": 127.6,
+      "L_all_med_m": 124.3,
+      "L_major_med_m": 177.0,
+      "n_spatial_clusters_all": 430,
+      "n_extra_components_path40": 18,
+      "n_extra_components_induced_wcc": 57,
+      "endpoint_clip_ops": 46,
+      "unique_clipped_segments": 45,
+      "sig_thru_n_blocks": 439,
+      "sig_thru_median_L_m": 128.4,
+      "sig_thru_iqr_L_m": [
+        109.1,
+        143.7
+      ]
+    },
+    {
+      "name": "S\u00e3o Paulo",
+      "region": "Latin America",
+      "old_unbranched_L_sig_n": 287,
+      "old_unbranched_L_sig_med_m": 143.6,
+      "L_all_med_m": 137.1,
+      "L_major_med_m": 332.5,
+      "n_spatial_clusters_all": 288,
+      "n_extra_components_path40": 64,
+      "n_extra_components_induced_wcc": 108,
+      "endpoint_clip_ops": 81,
+      "unique_clipped_segments": 81,
+      "sig_thru_n_blocks": 330,
+      "sig_thru_median_L_m": 143.9,
+      "sig_thru_iqr_L_m": [
+        96.5,
+        238.4
+      ]
+    },
+    {
+      "name": "Bogot\u00e1",
+      "region": "Latin America",
+      "old_unbranched_L_sig_n": 172,
+      "old_unbranched_L_sig_med_m": 147.4,
+      "L_all_med_m": 149.6,
+      "L_major_med_m": 446.6,
+      "n_spatial_clusters_all": 233,
+      "n_extra_components_path40": 24,
+      "n_extra_components_induced_wcc": 203,
+      "endpoint_clip_ops": 60,
+      "unique_clipped_segments": 60,
+      "sig_thru_n_blocks": 252,
+      "sig_thru_median_L_m": 166.7,
+      "sig_thru_iqr_L_m": [
+        105.5,
+        247.6
+      ]
+    },
+    {
+      "name": "Cairo",
+      "region": "Africa",
+      "old_unbranched_L_sig_n": 20,
+      "old_unbranched_L_sig_med_m": 179.9,
+      "L_all_med_m": 184.3,
+      "L_major_med_m": 277.3,
+      "n_spatial_clusters_all": 164,
+      "n_extra_components_path40": 6,
+      "n_extra_components_induced_wcc": 36,
+      "endpoint_clip_ops": 65,
+      "unique_clipped_segments": 65,
+      "sig_thru_n_blocks": 25,
+      "sig_thru_median_L_m": 208.3,
+      "sig_thru_iqr_L_m": [
+        99.3,
+        286.1
+      ]
+    },
+    {
+      "name": "Nairobi",
+      "region": "Africa",
+      "old_unbranched_L_sig_n": 0,
+      "old_unbranched_L_sig_med_m": null,
+      "L_all_med_m": 236.4,
+      "L_major_med_m": 279.9,
+      "n_spatial_clusters_all": 99,
+      "n_extra_components_path40": 1,
+      "n_extra_components_induced_wcc": 69,
+      "endpoint_clip_ops": 47,
+      "unique_clipped_segments": 47,
+      "sig_thru_n_blocks": 5,
+      "sig_thru_median_L_m": 66.1,
+      "sig_thru_iqr_L_m": [
+        49.5,
+        91.5
+      ]
+    },
+    {
+      "name": "Johannesburg",
+      "region": "Africa",
+      "old_unbranched_L_sig_n": 72,
+      "old_unbranched_L_sig_med_m": 261.9,
+      "L_all_med_m": 265.0,
+      "L_major_med_m": 1022.2,
+      "n_spatial_clusters_all": 38,
+      "n_extra_components_path40": 21,
+      "n_extra_components_induced_wcc": 24,
+      "endpoint_clip_ops": 18,
+      "unique_clipped_segments": 18,
+      "sig_thru_n_blocks": 72,
+      "sig_thru_median_L_m": 261.9,
+      "sig_thru_iqr_L_m": [
+        227.6,
+        408.4
+      ]
+    },
+    {
+      "name": "Melbourne",
+      "region": "Oceania",
+      "old_unbranched_L_sig_n": 207,
+      "old_unbranched_L_sig_med_m": 130.0,
+      "L_all_med_m": 113.0,
+      "L_major_med_m": 198.0,
+      "n_spatial_clusters_all": 290,
+      "n_extra_components_path40": 52,
+      "n_extra_components_induced_wcc": 423,
+      "endpoint_clip_ops": 71,
+      "unique_clipped_segments": 71,
+      "sig_thru_n_blocks": 386,
+      "sig_thru_median_L_m": 155.4,
+      "sig_thru_iqr_L_m": [
+        116.5,
+        232.2
+      ]
+    },
+    {
+      "name": "Sydney",
+      "region": "Oceania",
+      "old_unbranched_L_sig_n": 141,
+      "old_unbranched_L_sig_med_m": 125.1,
+      "L_all_med_m": 120.7,
+      "L_major_med_m": 187.7,
+      "n_spatial_clusters_all": 220,
+      "n_extra_components_path40": 13,
+      "n_extra_components_induced_wcc": 222,
+      "endpoint_clip_ops": 30,
+      "unique_clipped_segments": 30,
+      "sig_thru_n_blocks": 248,
+      "sig_thru_median_L_m": 133.7,
+      "sig_thru_iqr_L_m": [
+        87.7,
+        188.5
+      ]
+    },
+    {
+      "name": "Auckland",
+      "region": "Oceania",
+      "old_unbranched_L_sig_n": 107,
+      "old_unbranched_L_sig_med_m": 141.0,
+      "L_all_med_m": 137.5,
+      "L_major_med_m": 211.2,
+      "n_spatial_clusters_all": 221,
+      "n_extra_components_path40": 10,
+      "n_extra_components_induced_wcc": 256,
+      "endpoint_clip_ops": 30,
+      "unique_clipped_segments": 30,
+      "sig_thru_n_blocks": 206,
+      "sig_thru_median_L_m": 161.7,
+      "sig_thru_iqr_L_m": [
+        95.3,
+        253.8
+      ]
+    }
+  ]
+}

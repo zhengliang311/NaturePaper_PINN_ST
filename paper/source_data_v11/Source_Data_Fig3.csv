@@ -1,0 +1,82 @@
+panel,series,condition_or_day,metric_1,metric_2,metric_3,metric_4,unit
+3a_ngsim,peachtree_loop,0.1s,0.961,8.606,0.9611,5931,percent
+3a_ngsim,lankershim_loop,0.1s,0.595,12.916,0.5954,23345,percent
+3a_ngsim,peachtree_loop,10s,0.0,10.746,0.0,76,percent
+3a_ngsim,lankershim_loop,10s,0.932,18.361,0.365,274,percent
+3a_ngsim,peachtree_loop,30s,1.923,7.317,0.0,30,percent
+3a_ngsim,lankershim_loop,30s,2.41,16.081,0.8929,112,percent
+3a_ngsim,peachtree_loop,60s,7.692,5.47,0.0,15,percent
+3a_ngsim,lankershim_loop,60s,5.042,12.899,0.0,60,percent
+3a_ngsim,peachtree_loop,300s,68.182,6.604,NA,0,percent
+3a_ngsim,lankershim_loop,300s,46.667,11.852,0.0,12,percent
+3a_udot,udot_matched_inflow_r,CycleAvg_4h_Const,0.6573,-0.0495,0.0,18,rmse_and_pearson_r
+3a_udot,udot_matched_inflow_r,CycleAvg_108s_Rolling,0.6541,0.0274,0.0,18,rmse_and_pearson_r
+3a_udot,udot_matched_inflow_r,PointQueue,0.5,0.572,0.0,18,rmse_and_pearson_r
+3a_udot,udot_matched_inflow_r,Newell_LTM,0.459,0.6249,0.0,18,rmse_and_pearson_r
+3a_udot,udot_matched_inflow_r,Godunov_CTM,0.4484,0.6341,0.0,18,rmse_and_pearson_r
+3b,hgb_2024-05,Geom. & clock,0.6017,0.5999,0.6051,0.012,auroc_and_ece
+3b,hgb_2024-05,Pre-inc. volume,0.6262,0.6228,0.6285,0.0123,auroc_and_ece
+3b,hgb_2024-05,Live detector,0.7332,0.7295,0.735,0.0125,auroc_and_ece
+3b,hgb_2024-05,+Catalog type,0.7506,0.7477,0.752,0.0119,auroc_and_ece
+3b,hgb_2024-05,+Hindsight duration,0.7837,0.7812,0.7854,0.0121,auroc_and_ece
+3b,hgb_2024-05,+Hindsight severity,0.843,0.8374,0.8433,0.01,auroc_and_ece
+3b,hgb_2024-10,Geom. & clock,0.6089,0.6067,0.613,0.0054,auroc_and_ece
+3b,hgb_2024-10,Pre-inc. volume,0.6288,0.6255,0.6321,0.0055,auroc_and_ece
+3b,hgb_2024-10,Live detector,0.7428,0.7386,0.7447,0.0044,auroc_and_ece
+3b,hgb_2024-10,+Catalog type,0.7589,0.7553,0.76,0.0044,auroc_and_ece
+3b,hgb_2024-10,+Hindsight duration,0.7833,0.7799,0.7847,0.0046,auroc_and_ece
+3b,hgb_2024-10,+Hindsight severity,0.8453,0.8392,0.8457,0.0056,auroc_and_ece
+3b,hgb_2024-11,Geom. & clock,0.5954,0.5931,0.5988,0.0072,auroc_and_ece
+3b,hgb_2024-11,Pre-inc. volume,0.6143,0.6123,0.6166,0.0105,auroc_and_ece
+3b,hgb_2024-11,Live detector,0.7484,0.7451,0.7495,0.0071,auroc_and_ece
+3b,hgb_2024-11,+Catalog type,0.7583,0.7551,0.7595,0.0047,auroc_and_ece
+3b,hgb_2024-11,+Hindsight duration,0.7842,0.7815,0.7854,0.0027,auroc_and_ece
+3b,hgb_2024-11,+Hindsight severity,0.8516,0.8473,0.8518,0.0046,auroc_and_ece
+3c,ca_2024_11_daily_trace,day_1,552,90.73,93.75,52.9,count_and_percent
+3c,ca_2024_11_daily_trace,day_2,450,90.0,88.24,47.78,count_and_percent
+3c,ca_2024_11_daily_trace,day_3,350,90.57,77.78,45.14,count_and_percent
+3c,ca_2024_11_daily_trace,day_4,521,89.53,92.86,60.46,count_and_percent
+3c,ca_2024_11_daily_trace,day_5,500,90.34,90.32,59.0,count_and_percent
+3c,ca_2024_11_daily_trace,day_6,496,89.09,87.88,59.27,count_and_percent
+3c,ca_2024_11_daily_trace,day_7,539,90.17,96.36,58.63,count_and_percent
+3c,ca_2024_11_daily_trace,day_8,529,89.39,84.48,57.09,count_and_percent
+3c,ca_2024_11_daily_trace,day_9,430,90.0,80.65,55.81,count_and_percent
+3c,ca_2024_11_daily_trace,day_10,377,92.57,89.47,53.85,count_and_percent
+3c,ca_2024_11_daily_trace,day_11,426,88.26,97.14,57.04,count_and_percent
+3c,ca_2024_11_daily_trace,day_12,408,89.9,94.34,60.29,count_and_percent
+3c,ca_2024_11_daily_trace,day_13,489,90.14,91.23,56.24,count_and_percent
+3c,ca_2024_11_daily_trace,day_14,465,90.11,87.5,57.63,count_and_percent
+3c,ca_2024_11_daily_trace,day_15,520,89.23,89.66,56.92,count_and_percent
+3c,ca_2024_11_daily_trace,day_16,428,89.49,85.0,49.07,count_and_percent
+3c,ca_2024_11_daily_trace,day_17,398,92.71,85.0,50.25,count_and_percent
+3c,ca_2024_11_daily_trace,day_18,463,88.48,90.2,63.5,count_and_percent
+3c,ca_2024_11_daily_trace,day_19,469,89.29,87.76,68.44,count_and_percent
+3c,ca_2024_11_daily_trace,day_20,512,90.8,93.48,62.11,count_and_percent
+3c,ca_2024_11_daily_trace,day_21,528,89.58,92.42,63.64,count_and_percent
+3c,ca_2024_11_daily_trace,day_22,608,90.74,94.12,64.31,count_and_percent
+3c,ca_2024_11_daily_trace,day_23,473,89.64,88.1,41.23,count_and_percent
+3c,ca_2024_11_daily_trace,day_24,402,90.3,85.71,33.83,count_and_percent
+3c,ca_2024_11_daily_trace,day_25,506,89.9,89.13,58.7,count_and_percent
+3c,ca_2024_11_daily_trace,day_26,520,88.85,80.39,57.5,count_and_percent
+3c,ca_2024_11_daily_trace,day_27,515,90.08,87.88,68.54,count_and_percent
+3c,ca_2024_11_daily_trace,day_28,335,91.32,90.0,54.33,count_and_percent
+3c,ca_2024_11_daily_trace,day_29,359,89.39,93.75,55.71,count_and_percent
+3c,ca_2024_11_daily_trace,day_30,401,90.02,86.36,66.33,count_and_percent
+3d_ca,ca_live_detector_frontier,alpha_0.05,73.81,33.16,94.79,8.95,percent
+3d_ca,ca_live_detector_frontier,alpha_0.10,56.95,26.69,89.58,8.95,percent
+3d_ca,ca_live_detector_frontier,alpha_0.15,40.18,24.0,84.46,8.95,percent
+3d_ca,ca_live_detector_frontier,alpha_0.20,27.16,20.92,79.25,8.95,percent
+3d_ca,ca_plus_type_frontier,alpha_0.05,71.12,33.85,94.87,8.95,percent
+3d_ca,ca_plus_type_frontier,alpha_0.10,55.29,28.0,89.74,8.95,percent
+3d_ca,ca_plus_type_frontier,alpha_0.15,38.34,24.46,84.46,8.95,percent
+3d_ca,ca_plus_type_frontier,alpha_0.20,24.2,21.3,79.49,8.95,percent
+3d_slc_ba,exact_B_A,fh0_ref,0.7442,-21.0811,54.1612,-29.5434,veh_h_per_acted
+3d_slc_ba,naive_pool_B,fh0_ref,0.7442,14.013,20.0174,5.3075,veh_h_per_acted
+3d_slc_ba,exact_B_A,fh0_cen,0.6866,-42.5618,52.9644,-45.8223,veh_h_per_acted
+3d_slc_ba,naive_pool_B,fh0_cen,0.6866,14.013,20.0174,3.3467,veh_h_per_acted
+3d_slc_ba,exact_B_A,sd0_ref,0.7442,78.1746,2.294,57.5896,veh_h_per_acted
+3d_slc_ba,naive_pool_B,sd0_ref,0.7442,82.0211,12.8158,57.7605,veh_h_per_acted
+3d_slc_ba,exact_B_A,sd0_cen,0.6866,39.2676,25.833,18.863,veh_h_per_acted
+3d_slc_ba,naive_pool_B,sd0_cen,0.6866,82.0211,12.8158,52.2961,veh_h_per_acted
+3d_slc_ba,exact_B_A,sd20_ref,0.7442,102.4981,35.9646,67.0774,veh_h_per_acted
+3d_slc_ba,naive_pool_B,sd20_ref,0.7442,129.8936,-0.2422,96.7269,veh_h_per_acted
