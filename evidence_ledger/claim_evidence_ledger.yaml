@@ -43,6 +43,8 @@ provenance_chain:
     - "paper/v10_verified_bibliography.json & docs/audits/v10_bibliography_verification_archive.md (54 verified entries)"
     - "scripts/paper_v10/verify_v10_scientific_integrity.py (TOTAL_ERRORS=0)"
     - "docs/audits/paper1_3c0960c_to_v10_comprehensive_traceability_report_20261205.md"
+    - "docs/audits/paper1_ee28e29_to_v10_1_comprehensive_traceability_and_comparison_report_20261206.md"
+    - "artifacts/local_data/barcelona_aforaments_2024/{2024_desc.csv,2024_val.csv} (official CKAN CSVs for offline audit_barcelona_aforaments_2024.py)"
 
 claims:
   - id: "V10-H1-PROPAGATION"

@@ -1,5 +1,7 @@
 # Paper 1 全链路科学闭环与前后对照可追溯报告（`ee28e29 / 40b2cf1 / 3c0960c` v9.0 → v10.0）
 
+> **最新完整版总报告索引**：涵盖 `ee28e29 / 40b2cf1 / 3c0960c`（v8.0/v9.0）→ `8f1f564`（v10.0）→ `1111b6a`（v10.1）两轮全量修改、12 项零隐瞒自纠、四代对比、实时 `queue_dump` 226 条作业台账与 SHA-256 离线复现指纹的完整总报告，请查阅 [`paper1_ee28e29_to_v10_1_comprehensive_traceability_and_comparison_report_20261206.md`](paper1_ee28e29_to_v10_1_comprehensive_traceability_and_comparison_report_20261206.md)。
+
 - **日期**：2026-12-05
 - **分支**：`codex/v2.2-t1-integrated-v8`
 - **基线提交**：`ee28e29` (v8.0) / `40b2cf1` / `3c0960c` (v9.0)

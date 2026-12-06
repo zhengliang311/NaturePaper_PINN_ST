@@ -1,10 +1,33 @@
 {
-  "n_total_submitted_records": 222,
-  "status_counts_in_queue_snapshot": {
-    "done": 219,
-    "launching": 3
+  "snapshot_source": "live scheduleurm MCP queue_dump (2026-12-06)",
+  "n_total_submitted_records": 226,
+  "phase_counts": {
+    "v10_0_closure": 162,
+    "v10_1_diag_and_smoke": 4,
+    "v10_1_full_multicity": 60
   },
-  "note": "Includes 3 orphaned pid=None launching tasks (t44573, t44594, t44633) superseded by completed retries (t44694, t44695, t44696), 2 V10-1 r1 tasks superseded by r2 (t44684, t44685), and 1 d0_fa_b1 baseline superseded by t44729. All 153 HPC shards (5,420 runs) and 3 gpu2 empirical summaries verified by exact set-equality manifest checks. Plus 60/60 v10.1 multicity shards (t44765-t44824, 3,120 runs: Paris 1,400 + BCN core-IMD 1,400 + BCN core-IMD fixed360 320; 0 teleports, 0 collisions, 0 safety violations, 100% summary.xml verified, 100% demand_hash invariant; grand total 8,540 primary runs + 1,000 auxiliary = 9,540 runs).",
+  "status_counts_in_queue_snapshot": {
+    "done": 220,
+    "launching": 3,
+    "cancelled": 2,
+    "failed": 1
+  },
+  "v10_0_shards_verified": 153,
+  "v10_0_runs_verified": 5420,
+  "v10_1_multicity_shards_verified": 60,
+  "v10_1_multicity_node_distribution": {
+    "node001": 7,
+    "node002": 11,
+    "node003": 6,
+    "node004": 10,
+    "node005": 12,
+    "node006": 12,
+    "node007": 2
+  },
+  "v10_1_runs_verified": 3120,
+  "total_primary_runs_verified": 8540,
+  "auxiliary_v9_readonly_runs": 1000,
+  "note": "Complete authoritative scheduleurm job ledger for Paper 1 v10.0 + v10.1 (project=v10_closure, t44568..t44824; excludes unrelated ChicagoCordon-V100 jobs t44736..t44764). v10.0 (162 records: 159 done, 3 orphaned launching pid=None [t44573, t44594, t44633] superseded by retries [t44694, t44695, t44696]; 2 V10-1 r1 superseded by r2 [t44684, t44685]; 1 d0_fa_b1 baseline superseded by t44729) covers 153 active HPC shards (5,420 runs) + 3 gpu2 empirical summaries. v10.1 diag/smoke (4 records: t44732/t44733 cancelled early MCP tests lacking --skip-launch-staging/--allowed-node; t44734 failed rc=1 on KeyError:'logreg_l2', subsequently fixed and executed cleanly in 18.59 s producing v10_1_slc_holdout_probing_ipw_summary.json with exact anchor match; t44735 done rc=0 Paris/BCN smoke on node002). v10.1 full multicity (60/60 done rc=0 across node001..node007, t44765..t44824) covers 3,120 runs (Paris 1,400 + BCN core-IMD 1,400 + BCN core-IMD fixed360 320; 0 teleports, 0 collisions, 0 safety violations, 100% summary.xml verified, 100% demand_hash invariant; grand total 8,540 primary + 1,000 auxiliary = 9,540 runs).",
   "tasks": [
     {
       "id": "t44568",
@@ -12,7 +35,11 @@
       "status": "done",
       "node": "gpu2",
       "exit_code": 0,
-      "pid": null
+      "pid": 2169689,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478331.2733061,
+      "started_at": 1796478549.0821383,
+      "finished_at": 1796478869.0810187
     },
     {
       "id": "t44569",
@@ -20,7 +47,11 @@
       "status": "done",
       "node": "gpu2",
       "exit_code": 0,
-      "pid": null
+      "pid": 2169998,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478332.7346127,
+      "started_at": 1796478569.6570508,
+      "finished_at": 1796478877.9669337
     },
     {
       "id": "t44570",
@@ -28,7 +59,11 @@
       "status": "done",
       "node": "gpu2",
       "exit_code": 0,
-      "pid": null
+      "pid": 2170458,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478334.2632728,
+      "started_at": 1796478589.7706897,
+      "finished_at": 1796478891.238904
     },
     {
       "id": "t44571",
@@ -36,7 +71,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 540687,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478529.112672,
+      "started_at": 1796478559.2151432,
+      "finished_at": 1796478899.2419918
     },
     {
       "id": "t44572",
@@ -44,7 +83,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 641294,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478531.734309,
+      "started_at": 1796478566.3784919,
+      "finished_at": 1796478899.3783166
     },
     {
       "id": "t44573",
@@ -52,7 +95,11 @@
       "status": "launching",
       "node": "node004",
       "exit_code": null,
-      "pid": null
+      "pid": null,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478536.9228966,
+      "started_at": null,
+      "finished_at": null
     },
     {
       "id": "t44574",
@@ -60,7 +107,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 542533,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478539.287883,
+      "started_at": 1796478955.7718809,
+      "finished_at": 1796479347.9057531
     },
     {
       "id": "t44575",
@@ -68,7 +119,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 542680,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478541.4811206,
+      "started_at": 1796478969.93752,
+      "finished_at": 1796479347.9064262
     },
     {
       "id": "t44576",
@@ -76,7 +131,11 @@
       "status": "done",
       "node": "node007",
       "exit_code": 0,
-      "pid": null
+      "pid": 40549,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478543.6041198,
+      "started_at": 1796478928.495213,
+      "finished_at": 1796479347.906866
     },
     {
       "id": "t44577",
@@ -84,7 +143,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 287599,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478545.826215,
+      "started_at": 1796478954.9261465,
+      "finished_at": 1796479803.6648962
     },
     {
       "id": "t44578",
@@ -92,7 +155,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 455842,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478547.988511,
+      "started_at": 1796478988.5288565,
+      "finished_at": 1796479347.9073184
     },
     {
       "id": "t44579",
@@ -100,7 +167,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 287864,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478550.2693932,
+      "started_at": 1796478986.7947993,
+      "finished_at": 1796479803.7960083
     },
     {
       "id": "t44580",
@@ -108,7 +179,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 454492,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478552.5041978,
+      "started_at": 1796479020.6753824,
+      "finished_at": 1796479632.3698606
     },
     {
       "id": "t44581",
@@ -116,7 +191,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 455998,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478554.7448692,
+      "started_at": 1796479004.0448477,
+      "finished_at": 1796479347.9077227
     },
     {
       "id": "t44582",
@@ -124,7 +203,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 288184,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478557.0348334,
+      "started_at": 1796479037.6194093,
+      "finished_at": 1796479803.932057
     },
     {
       "id": "t44583",
@@ -132,7 +215,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 454656,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478559.2531924,
+      "started_at": 1796479037.0734189,
+      "finished_at": 1796479632.4945614
     },
     {
       "id": "t44584",
@@ -140,7 +227,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 456439,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478561.6264424,
+      "started_at": 1796479068.9446867,
+      "finished_at": 1796479347.908131
     },
     {
       "id": "t44585",
@@ -148,7 +239,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 454889,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478563.675629,
+      "started_at": 1796479047.6631975,
+      "finished_at": 1796479632.6364572
     },
     {
       "id": "t44586",
@@ -156,7 +251,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 543201,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478565.771104,
+      "started_at": 1796479078.861531,
+      "finished_at": 1796479347.9085097
     },
     {
       "id": "t44587",
@@ -164,7 +263,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 288486,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478568.0424786,
+      "started_at": 1796479079.9521546,
+      "finished_at": 1796479804.064124
     },
     {
       "id": "t44588",
@@ -172,7 +275,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 456610,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478571.0903535,
+      "started_at": 1796479094.589324,
+      "finished_at": 1796479347.9088027
     },
     {
       "id": "t44589",
@@ -180,7 +287,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 455279,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478574.0215893,
+      "started_at": 1796479101.9182327,
+      "finished_at": 1796479632.7718666
     },
     {
       "id": "t44590",
@@ -188,7 +299,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 543366,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478576.7498085,
+      "started_at": 1796479105.3821354,
+      "finished_at": 1796479347.9090924
     },
     {
       "id": "t44591",
@@ -196,7 +311,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 288813,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478579.3454661,
+      "started_at": 1796479127.486939,
+      "finished_at": 1796479804.1963103
     },
     {
       "id": "t44592",
@@ -204,7 +323,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 456832,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478582.3145251,
+      "started_at": 1796479118.7569895,
+      "finished_at": 1796479347.909379
     },
     {
       "id": "t44593",
@@ -212,7 +335,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 455512,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478585.33704,
+      "started_at": 1796479133.5894136,
+      "finished_at": 1796479632.9078507
     },
     {
       "id": "t44594",
@@ -220,7 +347,11 @@
       "status": "launching",
       "node": "node003",
       "exit_code": null,
-      "pid": null
+      "pid": null,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478588.154134,
+      "started_at": null,
+      "finished_at": null
     },
     {
       "id": "t44595",
@@ -228,7 +359,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 289022,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478590.8268976,
+      "started_at": 1796479143.4931858,
+      "finished_at": 1796479804.3123767
     },
     {
       "id": "t44596",
@@ -236,7 +371,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 457313,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478593.5861597,
+      "started_at": 1796479180.3966675,
+      "finished_at": 1796479347.9096513
     },
     {
       "id": "t44597",
@@ -244,7 +383,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 456051,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478596.4351594,
+      "started_at": 1796479209.8230045,
+      "finished_at": 1796479633.0409415
     },
     {
       "id": "t44598",
@@ -252,7 +395,11 @@
       "status": "done",
       "node": "node007",
       "exit_code": 0,
-      "pid": null
+      "pid": 42138,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478599.7153149,
+      "started_at": 1796479207.6513047,
+      "finished_at": 1796479347.9099324
     },
     {
       "id": "t44599",
@@ -260,7 +407,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 544124,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478602.5439782,
+      "started_at": 1796479235.2159877,
+      "finished_at": 1796479867.9597094
     },
     {
       "id": "t44600",
@@ -268,7 +419,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 289633,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478605.567719,
+      "started_at": 1796479264.3238292,
+      "finished_at": 1796479804.436079
     },
     {
       "id": "t44601",
@@ -276,7 +431,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 457694,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478608.161274,
+      "started_at": 1796479259.7850626,
+      "finished_at": 1796479867.9602008
     },
     {
       "id": "t44602",
@@ -284,7 +443,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 456390,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478610.6474538,
+      "started_at": 1796479282.9202862,
+      "finished_at": 1796479633.16925
     },
     {
       "id": "t44603",
@@ -292,7 +455,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 544357,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478613.0955014,
+      "started_at": 1796479274.4131064,
+      "finished_at": 1796479867.960543
     },
     {
       "id": "t44604",
@@ -300,7 +467,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 289900,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478615.5848784,
+      "started_at": 1796479289.8606708,
+      "finished_at": 1796479804.572966
     },
     {
       "id": "t44605",
@@ -308,7 +479,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 458090,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478618.2613738,
+      "started_at": 1796479298.9837947,
+      "finished_at": 1796479867.9608479
     },
     {
       "id": "t44606",
@@ -316,7 +491,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 456681,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478620.9443543,
+      "started_at": 1796479301.3251467,
+      "finished_at": 1796479633.2926598
     },
     {
       "id": "t44607",
@@ -324,7 +503,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 544810,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478623.8260818,
+      "started_at": 1796479330.9134524,
+      "finished_at": 1796479867.961169
     },
     {
       "id": "t44608",
@@ -332,7 +515,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 290192,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478626.5349627,
+      "started_at": 1796479330.2981899,
+      "finished_at": 1796479804.7068715
     },
     {
       "id": "t44609",
@@ -340,7 +527,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 458518,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478629.1015232,
+      "started_at": 1796479355.708768,
+      "finished_at": 1796479867.9614625
     },
     {
       "id": "t44610",
@@ -348,7 +539,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 457010,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478631.734904,
+      "started_at": 1796479345.1575813,
+      "finished_at": 1796479633.4260106
     },
     {
       "id": "t44611",
@@ -356,7 +551,11 @@
       "status": "done",
       "node": "node007",
       "exit_code": 0,
-      "pid": null
+      "pid": 43133,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478634.4231522,
+      "started_at": 1796479375.988145,
+      "finished_at": 1796479867.9617548
     },
     {
       "id": "t44612",
@@ -364,7 +563,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 642955,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478637.2687805,
+      "started_at": 1796478929.5960171,
+      "finished_at": 1796479633.5600233
     },
     {
       "id": "t44613",
@@ -372,7 +575,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 643185,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478640.0900583,
+      "started_at": 1796478941.6496704,
+      "finished_at": 1796479633.685457
     },
     {
       "id": "t44614",
@@ -380,7 +587,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 643340,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478643.3036888,
+      "started_at": 1796478956.0220256,
+      "finished_at": 1796479633.8112774
     },
     {
       "id": "t44615",
@@ -388,7 +599,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 648677,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478645.9350884,
+      "started_at": 1796478929.4296198,
+      "finished_at": 1796480449.862535
     },
     {
       "id": "t44616",
@@ -396,7 +611,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 648978,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478648.2705452,
+      "started_at": 1796478950.7111561,
+      "finished_at": 1796480587.931545
     },
     {
       "id": "t44617",
@@ -404,7 +623,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 649134,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478651.1532166,
+      "started_at": 1796478967.0887659,
+      "finished_at": 1796480588.0557034
     },
     {
       "id": "t44618",
@@ -412,7 +635,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 643530,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478654.2627516,
+      "started_at": 1796478976.13873,
+      "finished_at": 1796479633.9355013
     },
     {
       "id": "t44619",
@@ -420,7 +647,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 649319,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478656.9861495,
+      "started_at": 1796478985.9195483,
+      "finished_at": 1796480588.1980667
     },
     {
       "id": "t44620",
@@ -428,7 +659,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 643746,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478659.7660139,
+      "started_at": 1796478989.4322765,
+      "finished_at": 1796479634.06779
     },
     {
       "id": "t44621",
@@ -436,7 +671,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 649619,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796478662.450763,
+      "started_at": 1796479017.1392727,
+      "finished_at": 1796480588.3189182
     },
     {
       "id": "t44622",
@@ -444,7 +683,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 545287,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479215.421251,
+      "started_at": 1796479396.252937,
+      "finished_at": 1796479867.9620056
     },
     {
       "id": "t44623",
@@ -452,7 +695,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 459007,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479216.8833294,
+      "started_at": 1796479430.2518294,
+      "finished_at": 1796479867.9622846
     },
     {
       "id": "t44624",
@@ -460,7 +707,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 645328,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479218.3855007,
+      "started_at": 1796479382.4993582,
+      "finished_at": 1796479804.8466911
     },
     {
       "id": "t44625",
@@ -468,7 +719,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 545533,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479219.8919222,
+      "started_at": 1796479409.4230118,
+      "finished_at": 1796479867.9625635
     },
     {
       "id": "t44626",
@@ -476,7 +731,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 651132,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479221.3893256,
+      "started_at": 1796479396.6503663,
+      "finished_at": 1796480588.4393938
     },
     {
       "id": "t44627",
@@ -484,7 +743,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 459184,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479222.9897876,
+      "started_at": 1796479441.7753456,
+      "finished_at": 1796479867.9628274
     },
     {
       "id": "t44628",
@@ -492,7 +755,11 @@
       "status": "done",
       "node": "node007",
       "exit_code": 0,
-      "pid": null
+      "pid": 43414,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479224.4665053,
+      "started_at": 1796479408.1462407,
+      "finished_at": 1796479867.9631045
     },
     {
       "id": "t44629",
@@ -500,7 +767,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 645561,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479226.0631816,
+      "started_at": 1796479411.8957121,
+      "finished_at": 1796479804.9748986
     },
     {
       "id": "t44630",
@@ -508,7 +779,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 545806,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479227.514725,
+      "started_at": 1796479434.4661558,
+      "finished_at": 1796479867.9633243
     },
     {
       "id": "t44631",
@@ -516,7 +791,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 651440,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479229.0109,
+      "started_at": 1796479423.8855667,
+      "finished_at": 1796480588.5735214
     },
     {
       "id": "t44632",
@@ -524,7 +803,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 459350,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479230.8203802,
+      "started_at": 1796479459.1978369,
+      "finished_at": 1796479867.9635868
     },
     {
       "id": "t44633",
@@ -532,7 +815,11 @@
       "status": "launching",
       "node": "node002",
       "exit_code": null,
-      "pid": null
+      "pid": null,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479232.653857,
+      "started_at": null,
+      "finished_at": null
     },
     {
       "id": "t44634",
@@ -540,7 +827,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 545986,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479234.4816012,
+      "started_at": 1796479444.608992,
+      "finished_at": 1796479867.963858
     },
     {
       "id": "t44635",
@@ -548,7 +839,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 651592,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479236.4338706,
+      "started_at": 1796479434.2785008,
+      "finished_at": 1796480588.7101088
     },
     {
       "id": "t44636",
@@ -556,7 +851,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 459671,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479238.419235,
+      "started_at": 1796479486.5408578,
+      "finished_at": 1796479867.9641268
     },
     {
       "id": "t44637",
@@ -564,7 +863,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 645880,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479240.6591334,
+      "started_at": 1796479443.2680137,
+      "finished_at": 1796479805.0960548
     },
     {
       "id": "t44638",
@@ -572,7 +875,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 546168,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479243.2888696,
+      "started_at": 1796479463.5759463,
+      "finished_at": 1796479867.964397
     },
     {
       "id": "t44639",
@@ -580,7 +887,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 651788,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479245.1050544,
+      "started_at": 1796479445.2555408,
+      "finished_at": 1796480588.8446229
     },
     {
       "id": "t44640",
@@ -588,7 +899,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 459870,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479246.7081497,
+      "started_at": 1796479501.2930784,
+      "finished_at": 1796479867.964669
     },
     {
       "id": "t44641",
@@ -596,7 +911,11 @@
       "status": "done",
       "node": "node007",
       "exit_code": 0,
-      "pid": null
+      "pid": 43917,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479248.236035,
+      "started_at": 1796479454.890932,
+      "finished_at": 1796479867.9649575
     },
     {
       "id": "t44642",
@@ -604,7 +923,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 458886,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479250.8141747,
+      "started_at": 1796479665.4546726,
+      "finished_at": 1796480806.1242025
     },
     {
       "id": "t44643",
@@ -612,7 +935,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 459104,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479253.9747002,
+      "started_at": 1796479686.0562115,
+      "finished_at": 1796480806.2359564
     },
     {
       "id": "t44644",
@@ -620,7 +947,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 459317,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479257.4611416,
+      "started_at": 1796479703.6228716,
+      "finished_at": 1796480806.376811
     },
     {
       "id": "t44645",
@@ -628,7 +959,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 459539,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479262.4591148,
+      "started_at": 1796479721.3559546,
+      "finished_at": 1796480806.5110495
     },
     {
       "id": "t44646",
@@ -636,7 +971,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 647164,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479266.5239866,
+      "started_at": 1796479666.2274895,
+      "finished_at": 1796480806.6467552
     },
     {
       "id": "t44647",
@@ -644,7 +983,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 459828,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479270.8455205,
+      "started_at": 1796479742.7064645,
+      "finished_at": 1796480806.7812572
     },
     {
       "id": "t44648",
@@ -652,7 +995,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 647306,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479276.0454633,
+      "started_at": 1796479677.55585,
+      "finished_at": 1796480806.9170148
     },
     {
       "id": "t44649",
@@ -660,7 +1007,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 460003,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479281.0238552,
+      "started_at": 1796479757.8214529,
+      "finished_at": 1796480807.0420992
     },
     {
       "id": "t44650",
@@ -668,7 +1019,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 647459,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479286.0874763,
+      "started_at": 1796479689.0497665,
+      "finished_at": 1796480807.1657233
     },
     {
       "id": "t44651",
@@ -676,7 +1031,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 460184,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479289.3753176,
+      "started_at": 1796479768.7387593,
+      "finished_at": 1796480807.3033397
     },
     {
       "id": "t44652",
@@ -684,7 +1043,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 647633,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479292.5631585,
+      "started_at": 1796479704.9685087,
+      "finished_at": 1796480807.4364128
     },
     {
       "id": "t44653",
@@ -692,7 +1055,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 460484,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479296.798019,
+      "started_at": 1796479778.1747296,
+      "finished_at": 1796480807.565739
     },
     {
       "id": "t44654",
@@ -700,7 +1067,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 647928,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479300.0800896,
+      "started_at": 1796479717.527444,
+      "finished_at": 1796480807.6898565
     },
     {
       "id": "t44655",
@@ -708,7 +1079,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 460663,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479304.615254,
+      "started_at": 1796479789.6555586,
+      "finished_at": 1796480807.8230538
     },
     {
       "id": "t44656",
@@ -716,7 +1091,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 292512,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479310.2937293,
+      "started_at": 1796479832.0074537,
+      "finished_at": 1796480449.863018
     },
     {
       "id": "t44657",
@@ -724,7 +1103,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 292654,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479314.4108026,
+      "started_at": 1796479843.500171,
+      "finished_at": 1796480449.8632846
     },
     {
       "id": "t44658",
@@ -732,7 +1115,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 548420,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479317.6609259,
+      "started_at": 1796479893.3222845,
+      "finished_at": 1796480588.9708595
     },
     {
       "id": "t44659",
@@ -740,7 +1127,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 292844,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479321.317433,
+      "started_at": 1796479870.5667107,
+      "finished_at": 1796480449.8635428
     },
     {
       "id": "t44660",
@@ -748,7 +1139,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 293060,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479324.6706991,
+      "started_at": 1796479882.4912431,
+      "finished_at": 1796480449.8637414
     },
     {
       "id": "t44661",
@@ -756,7 +1151,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 293398,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479327.105957,
+      "started_at": 1796479913.0653508,
+      "finished_at": 1796480449.8639352
     },
     {
       "id": "t44662",
@@ -764,7 +1163,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 648765,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479330.2847936,
+      "started_at": 1796479837.3419716,
+      "finished_at": 1796480807.9620597
     },
     {
       "id": "t44663",
@@ -772,7 +1175,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 293597,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479333.114927,
+      "started_at": 1796479933.768679,
+      "finished_at": 1796480449.8641336
     },
     {
       "id": "t44664",
@@ -780,7 +1187,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 648917,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479335.8275964,
+      "started_at": 1796479850.589881,
+      "finished_at": 1796480808.0841198
     },
     {
       "id": "t44665",
@@ -788,7 +1199,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 293814,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479338.3461785,
+      "started_at": 1796479944.750432,
+      "finished_at": 1796480449.8643532
     },
     {
       "id": "t44666",
@@ -796,7 +1211,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 649079,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479340.8463004,
+      "started_at": 1796479868.9009366,
+      "finished_at": 1796480808.2191556
     },
     {
       "id": "t44667",
@@ -804,7 +1223,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 293996,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479343.139878,
+      "started_at": 1796479957.2599103,
+      "finished_at": 1796480449.8645577
     },
     {
       "id": "t44668",
@@ -812,7 +1235,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 548622,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479345.3642776,
+      "started_at": 1796479909.3541086,
+      "finished_at": 1796480589.09757
     },
     {
       "id": "t44669",
@@ -820,7 +1247,11 @@
       "status": "done",
       "node": "node007",
       "exit_code": 0,
-      "pid": null
+      "pid": 46428,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479352.7192647,
+      "started_at": 1796479896.257849,
+      "finished_at": 1796480589.2164583
     },
     {
       "id": "t44670",
@@ -828,7 +1259,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 461777,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479354.4911034,
+      "started_at": 1796479891.6281831,
+      "finished_at": 1796480808.3425233
     },
     {
       "id": "t44671",
@@ -836,7 +1271,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 462079,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479356.300871,
+      "started_at": 1796479918.4437475,
+      "finished_at": 1796480808.4754934
     },
     {
       "id": "t44672",
@@ -844,7 +1283,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 548787,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479358.151528,
+      "started_at": 1796479925.5321105,
+      "finished_at": 1796480589.3406665
     },
     {
       "id": "t44673",
@@ -852,7 +1295,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 462225,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479360.1551676,
+      "started_at": 1796479931.012034,
+      "finished_at": 1796480808.6135666
     },
     {
       "id": "t44674",
@@ -860,7 +1307,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 548955,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479361.9986875,
+      "started_at": 1796479942.1484158,
+      "finished_at": 1796480589.4641488
     },
     {
       "id": "t44675",
@@ -868,7 +1319,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 462395,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479364.2155676,
+      "started_at": 1796479944.0081985,
+      "finished_at": 1796480808.7425418
     },
     {
       "id": "t44676",
@@ -876,7 +1331,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 549373,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479366.2784925,
+      "started_at": 1796479970.5789917,
+      "finished_at": 1796480589.5946584
     },
     {
       "id": "t44677",
@@ -884,7 +1343,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 462678,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479368.1350245,
+      "started_at": 1796479969.4243722,
+      "finished_at": 1796480808.8803082
     },
     {
       "id": "t44678",
@@ -892,7 +1355,11 @@
       "status": "done",
       "node": "node007",
       "exit_code": 0,
-      "pid": null
+      "pid": 46646,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479370.027968,
+      "started_at": 1796479907.876603,
+      "finished_at": 1796480589.7186267
     },
     {
       "id": "t44679",
@@ -900,7 +1367,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 549560,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479371.953283,
+      "started_at": 1796479988.8689163,
+      "finished_at": 1796480589.8499703
     },
     {
       "id": "t44680",
@@ -908,7 +1379,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 462953,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479373.7470708,
+      "started_at": 1796479994.305702,
+      "finished_at": 1796480809.004854
     },
     {
       "id": "t44681",
@@ -916,7 +1391,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 549731,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479375.5386143,
+      "started_at": 1796479998.7586114,
+      "finished_at": 1796480589.9782095
     },
     {
       "id": "t44682",
@@ -924,7 +1403,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 463193,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479377.3065326,
+      "started_at": 1796480005.8956232,
+      "finished_at": 1796480809.1466532
     },
     {
       "id": "t44683",
@@ -932,7 +1415,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 294285,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479379.3319094,
+      "started_at": 1796479992.8162436,
+      "finished_at": 1796480449.8648214
     },
     {
       "id": "t44684",
@@ -940,7 +1427,11 @@
       "status": "done",
       "node": "gpu2",
       "exit_code": 0,
-      "pid": null
+      "pid": 2178875,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479440.7310112,
+      "started_at": 1796479888.276996,
+      "finished_at": 1796480590.1116805
     },
     {
       "id": "t44685",
@@ -948,7 +1439,11 @@
       "status": "done",
       "node": "gpu2",
       "exit_code": 0,
-      "pid": null
+      "pid": 2179207,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796479442.3554292,
+      "started_at": 1796479913.9268236,
+      "finished_at": 1796480596.2687607
     },
     {
       "id": "t44686",
@@ -956,7 +1451,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 296457,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480302.9986534,
+      "started_at": 1796480479.4716394,
+      "finished_at": 1796480976.7807224
     },
     {
       "id": "t44687",
@@ -964,7 +1463,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 296657,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480304.4161873,
+      "started_at": 1796480492.5907588,
+      "finished_at": 1796480976.7811651
     },
     {
       "id": "t44688",
@@ -972,7 +1475,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 296937,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480305.856234,
+      "started_at": 1796480509.7671099,
+      "finished_at": 1796480976.7814596
     },
     {
       "id": "t44689",
@@ -980,7 +1487,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 297080,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480307.2720926,
+      "started_at": 1796480520.522193,
+      "finished_at": 1796480976.7817235
     },
     {
       "id": "t44690",
@@ -988,7 +1499,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 297223,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480308.69745,
+      "started_at": 1796480533.3077137,
+      "finished_at": 1796480976.781989
     },
     {
       "id": "t44691",
@@ -996,7 +1511,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 297485,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480310.1550066,
+      "started_at": 1796480562.5982137,
+      "finished_at": 1796480976.7822802
     },
     {
       "id": "t44692",
@@ -1004,7 +1523,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 297637,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480311.6769767,
+      "started_at": 1796480574.7788327,
+      "finished_at": 1796480976.7825851
     },
     {
       "id": "t44693",
@@ -1012,7 +1535,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 297797,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480313.0811586,
+      "started_at": 1796480596.0432813,
+      "finished_at": 1796480976.7828505
     },
     {
       "id": "t44694",
@@ -1020,7 +1547,11 @@
       "status": "done",
       "node": "node007",
       "exit_code": 0,
-      "pid": null
+      "pid": 50335,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480537.0376115,
+      "started_at": 1796480634.2990704,
+      "finished_at": 1796481151.0225363
     },
     {
       "id": "t44695",
@@ -1028,7 +1559,11 @@
       "status": "done",
       "node": "node007",
       "exit_code": 0,
-      "pid": null
+      "pid": 50484,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480538.9909494,
+      "started_at": 1796480645.4190104,
+      "finished_at": 1796481151.1648028
     },
     {
       "id": "t44696",
@@ -1036,7 +1571,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 298183,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480540.8747532,
+      "started_at": 1796480633.9252567,
+      "finished_at": 1796480976.7831285
     },
     {
       "id": "t44697",
@@ -1044,7 +1583,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 553898,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480816.2067935,
+      "started_at": 1796481014.2538645,
+      "finished_at": 1796481514.5283828
     },
     {
       "id": "t44698",
@@ -1052,7 +1595,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 653648,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480817.6535187,
+      "started_at": 1796481002.6448598,
+      "finished_at": 1796481858.1155608
     },
     {
       "id": "t44699",
@@ -1060,7 +1607,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 554041,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480819.1042576,
+      "started_at": 1796481027.452688,
+      "finished_at": 1796481514.5291133
     },
     {
       "id": "t44700",
@@ -1068,7 +1619,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 653794,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480820.540863,
+      "started_at": 1796481014.6632383,
+      "finished_at": 1796481858.2335174
     },
     {
       "id": "t44701",
@@ -1076,7 +1631,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 300020,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480821.9841685,
+      "started_at": 1796481008.0933847,
+      "finished_at": 1796481864.3298752
     },
     {
       "id": "t44702",
@@ -1084,7 +1643,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 467183,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480823.4344118,
+      "started_at": 1796481004.3462873,
+      "finished_at": 1796481514.5294678
     },
     {
       "id": "t44703",
@@ -1092,7 +1655,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 3270,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480824.883222,
+      "started_at": 1796481035.1848083,
+      "finished_at": 1796481864.3303623
     },
     {
       "id": "t44704",
@@ -1100,7 +1667,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 300194,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480826.329458,
+      "started_at": 1796481019.0460193,
+      "finished_at": 1796481864.330678
     },
     {
       "id": "t44705",
@@ -1108,7 +1679,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 465482,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480827.7816246,
+      "started_at": 1796481043.6293497,
+      "finished_at": 1796481864.3309608
     },
     {
       "id": "t44706",
@@ -1116,7 +1691,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 467346,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480829.258434,
+      "started_at": 1796481030.4537082,
+      "finished_at": 1796481514.5297604
     },
     {
       "id": "t44707",
@@ -1124,7 +1703,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 3423,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480830.7071111,
+      "started_at": 1796481055.047327,
+      "finished_at": 1796481864.3312213
     },
     {
       "id": "t44708",
@@ -1132,7 +1715,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 300352,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480832.1518667,
+      "started_at": 1796481038.744927,
+      "finished_at": 1796481864.3314824
     },
     {
       "id": "t44709",
@@ -1140,7 +1727,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 465626,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480833.677216,
+      "started_at": 1796481054.452977,
+      "finished_at": 1796481864.331785
     },
     {
       "id": "t44710",
@@ -1148,7 +1739,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 3574,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480835.1265585,
+      "started_at": 1796481067.4693277,
+      "finished_at": 1796481864.3320458
     },
     {
       "id": "t44711",
@@ -1156,7 +1751,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 465840,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480836.6326132,
+      "started_at": 1796481077.8603134,
+      "finished_at": 1796481864.3323028
     },
     {
       "id": "t44712",
@@ -1164,7 +1763,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 554209,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480838.1791725,
+      "started_at": 1796481054.1339786,
+      "finished_at": 1796481514.5300722
     },
     {
       "id": "t44713",
@@ -1172,7 +1775,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 653990,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480839.6429858,
+      "started_at": 1796481055.5655956,
+      "finished_at": 1796481858.3756163
     },
     {
       "id": "t44714",
@@ -1180,7 +1787,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 467526,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480841.1923254,
+      "started_at": 1796481066.2055635,
+      "finished_at": 1796481514.5303724
     },
     {
       "id": "t44715",
@@ -1188,7 +1799,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 300687,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480844.177671,
+      "started_at": 1796481081.2048254,
+      "finished_at": 1796481864.332549
     },
     {
       "id": "t44716",
@@ -1196,7 +1811,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 3776,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480847.1698701,
+      "started_at": 1796481081.636855,
+      "finished_at": 1796481864.3328
     },
     {
       "id": "t44717",
@@ -1204,7 +1823,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 465997,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480850.1586492,
+      "started_at": 1796481089.0991695,
+      "finished_at": 1796481864.333036
     },
     {
       "id": "t44718",
@@ -1212,7 +1835,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 554527,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480852.3860412,
+      "started_at": 1796481088.7263918,
+      "finished_at": 1796481514.5306616
     },
     {
       "id": "t44719",
@@ -1220,7 +1847,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 654377,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480854.500252,
+      "started_at": 1796481105.2452426,
+      "finished_at": 1796481858.5086303
     },
     {
       "id": "t44720",
@@ -1228,7 +1859,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 467931,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480856.349895,
+      "started_at": 1796481108.9678264,
+      "finished_at": 1796481514.5309672
     },
     {
       "id": "t44721",
@@ -1236,7 +1871,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 300929,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480857.9904256,
+      "started_at": 1796481100.4558978,
+      "finished_at": 1796481864.3332732
     },
     {
       "id": "t44722",
@@ -1244,7 +1883,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 4125,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480859.609927,
+      "started_at": 1796481112.564915,
+      "finished_at": 1796481864.3335218
     },
     {
       "id": "t44723",
@@ -1252,7 +1895,11 @@
       "status": "done",
       "node": "node005",
       "exit_code": 0,
-      "pid": null
+      "pid": 466342,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480861.4334428,
+      "started_at": 1796481123.9603567,
+      "finished_at": 1796481864.3337996
     },
     {
       "id": "t44724",
@@ -1260,7 +1907,11 @@
       "status": "done",
       "node": "node003",
       "exit_code": 0,
-      "pid": null
+      "pid": 554778,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480863.247628,
+      "started_at": 1796481114.7445223,
+      "finished_at": 1796481514.5312414
     },
     {
       "id": "t44725",
@@ -1268,7 +1919,11 @@
       "status": "done",
       "node": "node002",
       "exit_code": 0,
-      "pid": null
+      "pid": 654545,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480864.9964445,
+      "started_at": 1796481123.154474,
+      "finished_at": 1796481858.6384933
     },
     {
       "id": "t44726",
@@ -1276,7 +1931,11 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 468094,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480866.721803,
+      "started_at": 1796481125.431908,
+      "finished_at": 1796481514.5315042
     },
     {
       "id": "t44727",
@@ -1284,7 +1943,11 @@
       "status": "done",
       "node": "node001",
       "exit_code": 0,
-      "pid": null
+      "pid": 301157,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480868.3279665,
+      "started_at": 1796481125.847528,
+      "finished_at": 1796481864.3340516
     },
     {
       "id": "t44728",
@@ -1292,7 +1955,11 @@
       "status": "done",
       "node": "node006",
       "exit_code": 0,
-      "pid": null
+      "pid": 4349,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796480869.974772,
+      "started_at": 1796481135.465166,
+      "finished_at": 1796481864.33432
     },
     {
       "id": "t44729",
@@ -1300,549 +1967,779 @@
       "status": "done",
       "node": "node004",
       "exit_code": 0,
-      "pid": null
+      "pid": 471274,
+      "phase": "v10_0_closure",
+      "submitted_at": 1796481562.09012,
+      "started_at": 1796481880.2915425,
+      "finished_at": 1796482985.3913684
+    },
+    {
+      "id": "t44732",
+      "signature": "v10_closure/v10_1_slc_holdout_ipw_mc1000",
+      "status": "cancelled",
+      "node": null,
+      "exit_code": null,
+      "pid": null,
+      "phase": "v10_1_diag_and_smoke",
+      "submitted_at": 1796520107.0389707,
+      "started_at": null,
+      "finished_at": 1796520569.8199456
+    },
+    {
+      "id": "t44733",
+      "signature": "v10_closure/v10_1_multicity_smoke",
+      "status": "cancelled",
+      "node": null,
+      "exit_code": null,
+      "pid": null,
+      "phase": "v10_1_diag_and_smoke",
+      "submitted_at": 1796520108.7479355,
+      "started_at": null,
+      "finished_at": 1796520569.8207452
+    },
+    {
+      "id": "t44734",
+      "signature": "NaturePaper_PINN_ST/v10_1_slc_holdout_ipw_r2",
+      "status": "failed",
+      "node": "node003",
+      "exit_code": 1,
+      "pid": 34188,
+      "phase": "v10_1_diag_and_smoke",
+      "submitted_at": 1796520615.267385,
+      "started_at": 1796520803.4887717,
+      "finished_at": 1796521133.6569116
+    },
+    {
+      "id": "t44735",
+      "signature": "NaturePaper_PINN_ST/v10_1_multicity_smoke_r2",
+      "status": "done",
+      "node": "node002",
+      "exit_code": 0,
+      "pid": 130997,
+      "phase": "v10_1_diag_and_smoke",
+      "submitted_at": 1796520616.766783,
+      "started_at": 1796520804.383168,
+      "finished_at": 1796521133.657082
     },
     {
       "id": "t44765",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_001_050",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node003",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 38032,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521150.9264216,
+      "started_at": 1796521668.7260654,
+      "finished_at": 1796523636.7339895
     },
     {
       "id": "t44766",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_051_100",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node001",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 437247,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521152.4220312,
+      "started_at": 1796521661.385205,
+      "finished_at": 1796523636.734333
     },
     {
       "id": "t44767",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_101_150",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node001",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 437464,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521153.9709916,
+      "started_at": 1796521676.3084064,
+      "finished_at": 1796523636.7346165
     },
     {
       "id": "t44768",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_151_200",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node003",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 38269,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521155.4512556,
+      "started_at": 1796521678.208851,
+      "finished_at": 1796523636.7349255
     },
     {
       "id": "t44769",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 137942,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521156.9244435,
+      "started_at": 1796521704.2982872,
+      "finished_at": 1796522184.2130065
     },
     {
       "id": "t44770",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c1_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 138222,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521158.4828541,
+      "started_at": 1796521719.427469,
+      "finished_at": 1796522184.2132754
     },
     {
       "id": "t44771",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_base_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 596456,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521159.9567883,
+      "started_at": 1796521707.1505399,
+      "finished_at": 1796522184.2135203
     },
     {
       "id": "t44772",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_base_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 596737,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521161.4492874,
+      "started_at": 1796521721.4114144,
+      "finished_at": 1796522184.2137647
     },
     {
       "id": "t44773",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_nh_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 596958,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521163.0189056,
+      "started_at": 1796521732.384096,
+      "finished_at": 1796522184.2140038
     },
     {
       "id": "t44774",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_nh_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 138445,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521164.5038593,
+      "started_at": 1796521732.45205,
+      "finished_at": 1796522184.2142727
     },
     {
       "id": "t44775",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_fh_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node001",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 437979,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521165.9895184,
+      "started_at": 1796521761.2622614,
+      "finished_at": 1796523636.7352011
     },
     {
       "id": "t44776",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_fh_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node003",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 38755,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521167.4664266,
+      "started_at": 1796521758.107216,
+      "finished_at": 1796523636.7354724
     },
     {
       "id": "t44777",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_sw_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 597492,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521168.941705,
+      "started_at": 1796521784.373724,
+      "finished_at": 1796522184.2145262
     },
     {
       "id": "t44778",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_sw_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 139022,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521170.5029783,
+      "started_at": 1796521788.7355745,
+      "finished_at": 1796522184.214765
     },
     {
       "id": "t44779",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_var_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node001",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 438380,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521171.9890428,
+      "started_at": 1796521795.0083458,
+      "finished_at": 1796523636.735754
     },
     {
       "id": "t44780",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_var_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node007",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 231088,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521173.4750075,
+      "started_at": 1796521819.8033955,
+      "finished_at": 1796522953.7184665
     },
     {
       "id": "t44781",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_grg_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node003",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 39193,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521174.9733326,
+      "started_at": 1796521809.3697562,
+      "finished_at": 1796523636.7360568
     },
     {
       "id": "t44782",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b0_grg_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 597776,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521176.5301595,
+      "started_at": 1796521824.5816228,
+      "finished_at": 1796522184.2150104
     },
     {
       "id": "t44783",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_nh_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 139348,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521178.0101244,
+      "started_at": 1796521832.9649947,
+      "finished_at": 1796522184.2152512
     },
     {
       "id": "t44784",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_nh_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node001",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 438783,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521179.474204,
+      "started_at": 1796521849.492527,
+      "finished_at": 1796523636.7363546
     },
     {
       "id": "t44785",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_fh_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node003",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 39557,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521181.0517104,
+      "started_at": 1796521857.9353127,
+      "finished_at": 1796523636.7366278
     },
     {
       "id": "t44786",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_fh_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 598192,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521182.7705817,
+      "started_at": 1796521876.3845885,
+      "finished_at": 1796522184.2155018
     },
     {
       "id": "t44787",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_sw_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 139767,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521184.3144536,
+      "started_at": 1796521886.4203815,
+      "finished_at": 1796522184.215747
     },
     {
       "id": "t44788",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_sw_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node001",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 439055,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521185.8075604,
+      "started_at": 1796521888.167691,
+      "finished_at": 1796523636.736925
     },
     {
       "id": "t44789",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_var_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node003",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 39980,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521187.2797258,
+      "started_at": 1796521897.494177,
+      "finished_at": 1796523636.7372031
     },
     {
       "id": "t44790",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_var_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 598596,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521188.8423648,
+      "started_at": 1796521898.9848645,
+      "finished_at": 1796522184.2159941
     },
     {
       "id": "t44791",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_grg_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 140149,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521190.3024337,
+      "started_at": 1796521910.861307,
+      "finished_at": 1796522184.2166622
     },
     {
       "id": "t44792",
       "signature": "NaturePaper_PINN_ST/v10_1_paris_c3_b1_grg_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node001",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 439441,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521191.8063343,
+      "started_at": 1796521912.1205027,
+      "finished_at": 1796523636.73748
     },
     {
       "id": "t44793",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_001_050",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 135573,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521193.294778,
+      "started_at": 1796521722.804956,
+      "finished_at": 1796522184.2181745
     },
     {
       "id": "t44794",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_051_100",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 135822,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521194.9356337,
+      "started_at": 1796521736.1613772,
+      "finished_at": 1796522184.2185247
     },
     {
       "id": "t44795",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_101_150",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 610323,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521196.6535506,
+      "started_at": 1796521719.5790386,
+      "finished_at": 1796522184.2187624
     },
     {
       "id": "t44796",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_151_200",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 610547,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521198.558229,
+      "started_at": 1796521732.0862002,
+      "finished_at": 1796522184.2189934
     },
     {
       "id": "t44797",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 136048,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521200.5715952,
+      "started_at": 1796521750.101209,
+      "finished_at": 1796522184.219222
     },
     {
       "id": "t44798",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c1_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 610771,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521202.6332386,
+      "started_at": 1796521745.572053,
+      "finished_at": 1796522184.2194529
     },
     {
       "id": "t44799",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_base_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 136292,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521205.741286,
+      "started_at": 1796521763.4057052,
+      "finished_at": 1796522184.2198534
     },
     {
       "id": "t44800",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_base_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 611017,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521208.9844325,
+      "started_at": 1796521759.460302,
+      "finished_at": 1796522184.2201025
     },
     {
       "id": "t44801",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_nh_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 136711,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521211.3519258,
+      "started_at": 1796521777.4879563,
+      "finished_at": 1796522184.2203214
     },
     {
       "id": "t44802",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_nh_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 611379,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521213.6025085,
+      "started_at": 1796521773.8881211,
+      "finished_at": 1796522184.2205257
     },
     {
       "id": "t44803",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_fh_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 137055,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521215.4830546,
+      "started_at": 1796521805.4025226,
+      "finished_at": 1796522184.2207236
     },
     {
       "id": "t44804",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_fh_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 611745,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521217.2358189,
+      "started_at": 1796521796.3387089,
+      "finished_at": 1796522184.2209258
     },
     {
       "id": "t44805",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_sw_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node007",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 230282,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521218.9897869,
+      "started_at": 1796521722.2083418,
+      "finished_at": 1796522953.8561826
     },
     {
       "id": "t44806",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_sw_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 138903,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521220.7861974,
+      "started_at": 1796522209.4221063,
+      "finished_at": 1796523636.7377596
     },
     {
       "id": "t44807",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_var_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 139114,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521222.5901527,
+      "started_at": 1796522220.8460333,
+      "finished_at": 1796523636.7380564
     },
     {
       "id": "t44808",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_var_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 141594,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521224.3427339,
+      "started_at": 1796522212.8109307,
+      "finished_at": 1796523198.6625867
     },
     {
       "id": "t44809",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_grg_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 613741,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521226.082613,
+      "started_at": 1796522206.7615666,
+      "finished_at": 1796524108.1175435
     },
     {
       "id": "t44810",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b0_grg_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 600129,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521227.7982075,
+      "started_at": 1796522209.1864178,
+      "finished_at": 1796523636.7383587
     },
     {
       "id": "t44811",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_nh_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 141814,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521229.6142323,
+      "started_at": 1796522225.0092366,
+      "finished_at": 1796523198.6629333
     },
     {
       "id": "t44812",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_nh_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 614007,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521231.2658896,
+      "started_at": 1796522218.4531124,
+      "finished_at": 1796524108.1180642
     },
     {
       "id": "t44813",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_fh_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 600395,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521232.8892756,
+      "started_at": 1796522220.7347467,
+      "finished_at": 1796523636.7386513
     },
     {
       "id": "t44814",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_fh_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 142025,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521234.5772877,
+      "started_at": 1796522234.748074,
+      "finished_at": 1796523198.6632311
     },
     {
       "id": "t44815",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_sw_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 600607,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521236.3003175,
+      "started_at": 1796522233.2666922,
+      "finished_at": 1796523636.7389612
     },
     {
       "id": "t44816",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_sw_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 139401,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521237.960394,
+      "started_at": 1796522233.3657286,
+      "finished_at": 1796523636.7392473
     },
     {
       "id": "t44817",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_var_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 614221,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521239.5810635,
+      "started_at": 1796522232.0524554,
+      "finished_at": 1796524108.118508
     },
     {
       "id": "t44818",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_var_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 142264,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521241.3672066,
+      "started_at": 1796522248.864705,
+      "finished_at": 1796523198.663518
     },
     {
       "id": "t44819",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_grg_201_250",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 600850,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521243.1209912,
+      "started_at": 1796522246.0093153,
+      "finished_at": 1796523636.7396674
     },
     {
       "id": "t44820",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn_1875_c3_b1_grg_251_300",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 139670,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521244.9374948,
+      "started_at": 1796522247.3905165,
+      "finished_at": 1796523636.7400565
     },
     {
       "id": "t44821",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn1875_f360_b0_ctrl",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node004",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 614465,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521246.6449077,
+      "started_at": 1796522245.2243478,
+      "finished_at": 1796524108.1188796
     },
     {
       "id": "t44822",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn1875_f360_b0_mp",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node006",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 142572,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521248.3149586,
+      "started_at": 1796522258.7275155,
+      "finished_at": 1796523198.6638255
     },
     {
       "id": "t44823",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn1875_f360_b1_ctrl",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node005",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 601154,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521249.9534936,
+      "started_at": 1796522255.8531415,
+      "finished_at": 1796523636.7404232
     },
     {
       "id": "t44824",
       "signature": "NaturePaper_PINN_ST/v10_1_bcn1875_f360_b1_mp",
       "status": "done",
-      "node": "hpc_node001_007",
+      "node": "node002",
       "exit_code": 0,
-      "pid": null,
-      "phase": "v10_1_full_multicity"
+      "pid": 139981,
+      "phase": "v10_1_full_multicity",
+      "submitted_at": 1796521251.636741,
+      "started_at": 1796522258.5721898,
+      "finished_at": 1796523636.7408361
     }
-  ],
-  "v10_1_multicity_shards_verified": 60,
-  "v10_1_runs_verified": 3120
+  ]
 }
