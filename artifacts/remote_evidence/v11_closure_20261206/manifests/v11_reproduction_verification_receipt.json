@@ -1,0 +1,40 @@
+{
+  "verified_utc": "2026-12-06T13:52:39.173039+00:00",
+  "baseline_commits": [
+    "8f1f564",
+    "1111b6a",
+    "a6dd1eb"
+  ],
+  "v11_core_commit": "145d5a1410b15ea52afd8a03d01d735a3de4d4df",
+  "pytest_rc": 0,
+  "pytest_summary": "============================= 22 passed in 1.00s ==============================",
+  "verify_v11_rc": 0,
+  "verify_v11_stdout": [
+    "[LEAN4_22_THEOREMS_ZERO_WARN] PASS",
+    "[PYTEST_V10_AND_V11_CONTRACTS] PASS",
+    "[FORMAT] Title=68 ch | Abstract=134 w | MainProse=3489 w | MainInclCapsTables=4264 w | Methods=959 w | Refs=55",
+    "[MANUSCRIPT_SI_BIB_JARGON] PASS",
+    "[EVIDENCE_FIGS_PARITY_PDF] PASS",
+    "TOTAL_ERRORS=0"
+  ],
+  "cross_version_helpers_all_tracked_and_clean": true,
+  "artifact_sha256": {
+    "manuscript_v11_pdf": "c6e41479a94fbb5d9c8fd653c3201661b010ead69fd64e1d7fcd1f333ebcf1cf",
+    "supplementary_v11_pdf": "33b3ae78f932e925c5281ad6045523576becdeab44c60fe020ae8d38d012ebe6",
+    "manuscript_v11_md": "70aebc32433e01d8f3d4cee3347b183199ff9becc5ed4a778d6544a30177918e",
+    "supplementary_v11_md": "5d07ea5f10cf14c720998f1144f4e2f623268b3ecfb3ea61612237d588261523",
+    "bibliography_v11_json": "4ecf76611484c70e66ff796c035c3cc0626f3852499e00d6eb63c18d393d4bf0",
+    "plotted_series_manifest_json": "1fe6d49ff513496efc4b4b007094078468501cfba2345b1d73148f31aefcb6a2",
+    "lean4_theorems": "71565d702e862009afa67d60cd01fc92d1d1c30fc32ab6b73ab6a7393cdec93a",
+    "osm_40city_snapshot_manifest": "467e0a79d4b657dfec72b911cf52806709f421dd95163c767d6a2bd815efbd51"
+  },
+  "deterministic_rebuild_check": {
+    "manuscript_v11_md_bit_identical": true,
+    "manuscript_v11_md_sha256": "70aebc32433e01d8f3d4cee3347b183199ff9becc5ed4a778d6544a30177918e",
+    "supplementary_v11_md_bit_identical": true,
+    "supplementary_v11_md_sha256": "5d07ea5f10cf14c720998f1144f4e2f623268b3ecfb3ea61612237d588261523",
+    "bibliography_archive_md_bit_identical": true,
+    "bibliography_archive_md_sha256": "9183639b35a75e7674a3a56fbb57b24d52ea2ecb03a915b7a9daaddf6c918ed2",
+    "plotted_series_count": 6
+  }
+}

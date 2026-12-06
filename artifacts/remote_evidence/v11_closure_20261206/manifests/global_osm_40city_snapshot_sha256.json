@@ -1,0 +1,208 @@
+{
+  "generated_utc": "2026-12-06T13:52:31.370224+00:00",
+  "note": "Cryptographic SHA-256 snapshot pins for the 40 raw Overpass 4x4 km JSON files (59.39 MB total, intentionally kept outside Git to avoid repository bloat).",
+  "count": 40,
+  "total_bytes": 59393028,
+  "files": [
+    {
+      "file": "amsterdam_4km.json",
+      "bytes": 1208436,
+      "sha256": "e1204b39eaa589b0dbbe56e90c2a3870db537dfe57d2b97ba8e7457434f8c007"
+    },
+    {
+      "file": "atlanta_4km.json",
+      "bytes": 751747,
+      "sha256": "b53d2f908c4a0032fa9a9a04e8053fcfbff16a5c6ec79f9de20e534ec7360da6"
+    },
+    {
+      "file": "auckland_4km.json",
+      "bytes": 1357087,
+      "sha256": "1dfd56126c5663ac16a9cd843f55e24ee670f07e758e024f1bf53aca7028a920"
+    },
+    {
+      "file": "bangkok_4km.json",
+      "bytes": 576220,
+      "sha256": "0a19c0d35b27106fdbe16da232e004c07d5fcf5aa93ee53cf0c8dbb4ed459a50"
+    },
+    {
+      "file": "barcelona_4km.json",
+      "bytes": 2237722,
+      "sha256": "07e5de2d0aac5d8335951a7d53a6e0c5082af2e37eb3e4a7c1077bb73034ac4b"
+    },
+    {
+      "file": "beijing_4km.json",
+      "bytes": 429756,
+      "sha256": "f381de4a0746c44897284ca3390b7fd5120eebc4b68ea591c441f5b6f31ffa8b"
+    },
+    {
+      "file": "berlin_4km.json",
+      "bytes": 2849981,
+      "sha256": "fad80944e799fad7c30bb964e8591f8a838f2fa038321758fcaad58e21c03be0"
+    },
+    {
+      "file": "bogota_4km.json",
+      "bytes": 1237558,
+      "sha256": "cf052ef539a627e937680f33e85289fbd2346bbe97514cbeb0e0256cab0077ab"
+    },
+    {
+      "file": "boston_4km.json",
+      "bytes": 2471065,
+      "sha256": "d40621c54838745f46a2b90faeceecd875a5fe5a105819a8e6d8556f7da26eb4"
+    },
+    {
+      "file": "buenos_aires_4km.json",
+      "bytes": 1005699,
+      "sha256": "21b9c6391cd92198fdb36399101039d455fb79a0988bd66ffc4042658c473d87"
+    },
+    {
+      "file": "cairo_4km.json",
+      "bytes": 732918,
+      "sha256": "222a83adc9742b5d7f02bb89a8bbcdd7a8b0e473d8255e37e2066475c07f1e24"
+    },
+    {
+      "file": "chicago_4km.json",
+      "bytes": 2526810,
+      "sha256": "495001b79de9c65d01f55fcbf01da5a342d08619ecdee2d90ccc099f74a3d635"
+    },
+    {
+      "file": "hong_kong_4km.json",
+      "bytes": 2041216,
+      "sha256": "c65f355bcd596527aca67d5850b0f3376758d41b9b4aec20079e28797e34af08"
+    },
+    {
+      "file": "houston_4km.json",
+      "bytes": 1555906,
+      "sha256": "df85a18037b5ab2fe7e0a07a0a1d44260b90d2ab8a288f63b596e2e656b1b847"
+    },
+    {
+      "file": "johannesburg_4km.json",
+      "bytes": 284422,
+      "sha256": "26c492f2d8baebf96eca75515c308605a268147142d5e6a6d4343a1f56aa63c9"
+    },
+    {
+      "file": "london_4km.json",
+      "bytes": 2954874,
+      "sha256": "2f88ed1cf94633a17af92bad2e56f99f25087957eab36745fa0f2b4ef204ad20"
+    },
+    {
+      "file": "los_angeles_4km.json",
+      "bytes": 919874,
+      "sha256": "39e03d271e52c2b5e772bd74ee45e2822a728e0c01f95bf6a5394a461a268334"
+    },
+    {
+      "file": "madrid_4km.json",
+      "bytes": 1383436,
+      "sha256": "116d34f54e65fb2a8931b3413f5e877a15aad5c0c458d4fdc1a480f1222008cf"
+    },
+    {
+      "file": "melbourne_4km.json",
+      "bytes": 2980907,
+      "sha256": "218c39603245baf7f3e628a21123754cfc64cfb8af8201e2feaf37ed458bc9da"
+    },
+    {
+      "file": "mexico_city_4km.json",
+      "bytes": 1190242,
+      "sha256": "299687d8bf6d77c2d8111e707c8244c435d4eea68265622179f79a7b86425c95"
+    },
+    {
+      "file": "milan_4km.json",
+      "bytes": 1514157,
+      "sha256": "93f7c3c16b22c9cb010c78d4bc64e02185989b901230e15216b2a77970b290f6"
+    },
+    {
+      "file": "munich_4km.json",
+      "bytes": 1441928,
+      "sha256": "8b472aa26e3ed7025d57612e048c9f757dbf0b379ba6fbda541bf3de5e0a65ea"
+    },
+    {
+      "file": "nairobi_4km.json",
+      "bytes": 533220,
+      "sha256": "1113d5f794b4343532d70b205f626c9fae71056930af02cdebceeb2ed51300a3"
+    },
+    {
+      "file": "new_york_4km.json",
+      "bytes": 1979087,
+      "sha256": "ef26298d753f21ac3aca9e8c0e7537a0490462a9d9d296f0439dd5add1faf8f3"
+    },
+    {
+      "file": "osaka_4km.json",
+      "bytes": 1639246,
+      "sha256": "36410f8a324b70eab2d20a2e27f49770ca91f68bb03ddb5c72591e17f5e120a6"
+    },
+    {
+      "file": "paris_4km.json",
+      "bytes": 1993810,
+      "sha256": "8d58749b430fc94523442296ebd2f0c2c15588e8ed73f62167b1ef5ca50e7b2f"
+    },
+    {
+      "file": "phoenix_4km.json",
+      "bytes": 875995,
+      "sha256": "e43faca8e8fc17636c8cf9a5a1dd09a974065adb0b9f30c185166d1f7db361a2"
+    },
+    {
+      "file": "rome_4km.json",
+      "bytes": 1662814,
+      "sha256": "141b405396719c4f4f25cc5f5850a5ca9ad8d80db002026a2a540b6fbe28c34b"
+    },
+    {
+      "file": "salt_lake_city_4km.json",
+      "bytes": 1331864,
+      "sha256": "43485e3021ba51eaae59d8eb36eb29c9a11ff0f3e21863a350c95074508b8883"
+    },
+    {
+      "file": "san_francisco_4km.json",
+      "bytes": 2788945,
+      "sha256": "03fcccb2f0eb28f7d8aea608ee64bd2655da6a3ad2316eba30b3e2ac4851c365"
+    },
+    {
+      "file": "sao_paulo_4km.json",
+      "bytes": 1208499,
+      "sha256": "be53f9b2e345612ab5af8882a1d97f666a6420c88add1d219ff021cce1ef0867"
+    },
+    {
+      "file": "seoul_4km.json",
+      "bytes": 401446,
+      "sha256": "4a0cf19cd3cc3d8ed7c9e5ddfc596b76173133635756158e5da45c9e2df4cc94"
+    },
+    {
+      "file": "shanghai_4km.json",
+      "bytes": 741132,
+      "sha256": "ef7f959b28b9c2406923ab1694bea31e4e832781660dd58eb67c7863a5b3ba93"
+    },
+    {
+      "file": "shenzhen_4km.json",
+      "bytes": 703849,
+      "sha256": "e7d53e5a61efc7e7fb117f3dd29843b31f13e9abbf4d686d1862e7a6178a198d"
+    },
+    {
+      "file": "singapore_4km.json",
+      "bytes": 1783080,
+      "sha256": "6f93b790024a8859e1fe31eaf7a7a125d7ea1176164b5854d2e6ff1b96f89198"
+    },
+    {
+      "file": "sydney_4km.json",
+      "bytes": 1450583,
+      "sha256": "765489df0c49322e17766fa632018b72cb1958b849ec6f7691e8aebfbb88a067"
+    },
+    {
+      "file": "taipei_4km.json",
+      "bytes": 1722371,
+      "sha256": "226a9523165aea87bb0aee5520ceb223e3c8c4e0295672f5a79cc5117b83b44d"
+    },
+    {
+      "file": "tokyo_4km.json",
+      "bytes": 1796707,
+      "sha256": "a885e53a85400e199cf75cb6b424456cae231baba180870811c61c209fb6a77b"
+    },
+    {
+      "file": "toronto_4km.json",
+      "bytes": 1265464,
+      "sha256": "4518c0714208175b39f2495225efef1231926421151c4d9da720dd15de5baf48"
+    },
+    {
+      "file": "vienna_4km.json",
+      "bytes": 1862955,
+      "sha256": "91eb44a745e6cee1125759a26dab800e91c8a8b6d72bb67e3cbe6f7274a35dc8"
+    }
+  ]
+}

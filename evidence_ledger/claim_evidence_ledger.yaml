@@ -36,6 +36,8 @@ provenance_chain:
     - "artifacts/remote_evidence/v11_closure_20261206/v11_c3_ngsim_conservative_bounds.json (sha256:3cc3f9d6bbd793f7..., t45027)"
     - "artifacts/remote_evidence/v11_closure_20261206/v11_c3_40city_topology_audit.json (sha256:3fa686cacd8844cc..., t44887)"
     - "artifacts/remote_evidence/v11_closure_20261206/manifests/v11_scheduleurm_job_ledger.json (108 Paper 1 v11 records: 55 canonical done, 24 pre-fix excluded, 1 initial B1 superseded, 1 failed t44886, 27 cancelled-queued)"
+    - "artifacts/remote_evidence/v11_closure_20261206/manifests/global_osm_40city_snapshot_sha256.json (40 raw 4x4 km Overpass JSON SHA-256 pins; 59.39 MB kept outside Git)"
+    - "artifacts/remote_evidence/v11_closure_20261206/manifests/v11_reproduction_verification_receipt.json (pytest 22/22, TOTAL_ERRORS=0, bit-identical deterministic Markdown rebuild receipt)"
   packaging_and_gate:
     - "paper/figures_v11/Fig1..6.{png,pdf} & paper/source_data_v11/Source_Data_Fig1..6.csv + Source_Data_Dictionary.csv + plotted_series_manifest.json (81/81 series 1-to-1 CSV parity, sha256:1fe6d49ff513496e...)"
     - "paper/manuscript_v11_nature_cities.{md,tex,pdf} (15 pp, sha256:c6e41479a94fbb5d..., 0 right-margin overflows, Title 68 ch, Abstract 134 w, Intro 386 w, Discussion 511 w, MainProse 3,489 w <= 3,500, Methods 959 w, 55/55 sequential citations)"
