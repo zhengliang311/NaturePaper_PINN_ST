@@ -614,4 +614,43 @@ theorem theorem_6a_trigger_conditional_net_benefit
   have h2 : n0 * (c_a - c_all) = n0 * c_a - n0 * c_all := Int.mul_sub n0 c_a c_all
   omega
 
+/--
+  Theorem 6b (Standard Finite-Sample Augmented Conformal Quantile Threshold):
+  For a class-conditional calibration pool of size `n >= 0` and rational miscoverage level
+  `alpha = a_n / a_d` (`0 < a_n < a_d`), the unrounded rank `(n + 1) * (1 - alpha)` strictly
+  exceeds `n` (so `ceil((n + 1) * (1 - alpha)) = n + 1 > n`, requiring the augmented upper
+  bound `+inf` / `1.0` rather than a capped maximum-rank score) if and only if
+  `(n + 1) * a_n < a_d`, i.e., `alpha < 1 / (n + 1)`.
+  For example, `n = 5, alpha = 1/10` gives `6 * 1 = 6 < 10`, triggering the augmented bound.
+  Note: Checks the exact integer rank boundary only; does not prove long-run adaptive coverage.
+-/
+theorem theorem_6b_standard_augmented_quantile_threshold
+    (n a_n a_d : Int)
+    (_hn : 0 ≤ n) (_ha0 : 0 < a_n) (_ha1 : a_n < a_d) :
+    n * a_d < (n + 1) * (a_d - a_n) ↔ (n + 1) * a_n < a_d := by
+  have h1 : (n + 1) * (a_d - a_n) = (n + 1) * a_d - (n + 1) * a_n :=
+    Int.mul_sub (n + 1) a_d a_n
+  have h2 : (n + 1) * a_d = n * a_d + a_d := by
+    have := Int.add_mul n 1 a_d
+    omega
+  omega
+
+/--
+  Theorem 6c (Two-World Single-Step Horvitz-Thompson Target Discrepancy):
+  When holdout probing selects an alerted episode with fixed rational probability `q = q_n / q_d`
+  (`0 < q_n <= q_d`) and observes the history-conditional error `e_hist` (rather than the
+  all-baseline counterfactual error `e_base`), the denominator-scaled single-step IPW expected
+  discrepancy against `e_base` is identically `(q_n * q_d) * (e_hist - e_base)`.
+  Thus single-step inverse-probability weighting eliminates missingness bias relative to
+  `e_hist`, but does NOT eliminate structural two-world carryover divergence `e_hist - e_base`.
+-/
+theorem theorem_6c_two_world_ht_gap_identity
+    (q_n q_d e_hist e_base : Int) :
+    (q_n * (q_d * e_hist) + (q_d - q_n) * 0) - (q_n * q_d) * e_base =
+    (q_n * q_d) * (e_hist - e_base) := by
+  have hz : (q_d - q_n) * 0 = 0 := Int.mul_zero (q_d - q_n)
+  have hm : (q_n * q_d) * (e_hist - e_base) = (q_n * q_d) * e_hist - (q_n * q_d) * e_base :=
+    Int.mul_sub (q_n * q_d) e_hist e_base
+  rw [hz, Int.add_zero, ← Int.mul_assoc, hm]
+
 end CascadeWaveTheorems

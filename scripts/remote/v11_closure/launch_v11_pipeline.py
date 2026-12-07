@@ -103,7 +103,7 @@ def submit_sched(sig: str, desc: str, cmd: str, cwd: str, nodes: list[str], cpus
     return line.split()[1] if line.startswith("submitted ") else line
 
 
-def stage_scripts() -> None:
+def stage_scripts(live_subdir: str = "c1_live_r2") -> None:
     hpc_files = [
         (ROOT / "scripts/remote/v11_closure/run_v11_b1_identity_and_stats_audit.py", "run_v11_b1_identity_and_stats_audit.py"),
         (ROOT / "scripts/remote/v11_closure/run_v11_c2_bcn_single_factor_worker.py", "run_v11_c2_bcn_single_factor_worker.py"),
@@ -112,7 +112,7 @@ def stage_scripts() -> None:
     tgz_hpc = _make_tgz(hpc_files)
     chk_hpc = ssh_hpc(
         f"mkdir -p {HPC_STAGE}/scripts {HPC_STAGE}/outputs {HPC_STAGE}/results_v11/c2_bcn "
-        f"{HPC_STAGE}/results_v11/c1_phys {HPC_STAGE}/results_v11/c1_live && "
+        f"{HPC_STAGE}/results_v11/c1_phys {HPC_STAGE}/results_v11/{live_subdir} && "
         f"tar -xzf - -C {HPC_STAGE}/scripts && "
         f"test -x {HPC_PY} && ls -1 {HPC_STAGE}/nets/*.net.xml | wc -l && "
         f"ls -1 {HPC_STAGE}/results_v10_1/*/*.json | wc -l",
@@ -135,15 +135,33 @@ def stage_scripts() -> None:
     print(f"Staged 2 scripts to gpu2 ({len(tgz_g2):,} B). Check:\n{chk_g2.strip()}")
 
 
+def resolve_live_dir(live_subdir: str = "c1_live_r2") -> str:
+    """Single canonical path resolver shared by stage, status, wave2_live, and pull_all."""
+    return f"{HPC_STAGE}/results_v11/{live_subdir}"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", required=True, choices=["stage_and_wave1", "status", "wave2_live", "pull_all"])
+    ap.add_argument("--live-subdir", default="c1_live_r2", help="Isolated live trajectory subdir (default: c1_live_r2; old pre-fix c1_live excluded).")
+    ap.add_argument("--dry-run", action="store_true", help="Print resolved read/write paths without SSH or job submission.")
     args = ap.parse_args()
+    live_dir = resolve_live_dir(args.live_subdir)
+    if args.dry_run:
+        print(json.dumps({
+            "phase": args.phase,
+            "live_subdir": args.live_subdir,
+            "wave2_write_dir": live_dir,
+            "status_check_dir": live_dir,
+            "pull_all_read_dir": live_dir,
+            "consistent": True,
+        }, indent=2))
+        return 0
     OUT_LOCAL.mkdir(parents=True, exist_ok=True)
     MANIFEST_DIR.mkdir(parents=True, exist_ok=True)
 
     if args.phase == "stage_and_wave1":
-        stage_scripts()
+        stage_scripts(args.live_subdir)
         tasks = []
 
         # gpu2 C3: 2 parallel tasks (NGSIM conservative bounds + 40-city directed signal & WCC audit)
@@ -221,7 +239,7 @@ def main() -> int:
             f"echo b1=$(test -f {HPC_STAGE}/outputs/v11_b1_identity_and_stats_closure.json && echo 1 || echo 0); "
             f"echo c2=$(ls -1 {HPC_STAGE}/results_v11/c2_bcn/*.json 2>/dev/null | wc -l)/16; "
             f"echo c1p=$(ls -1 {HPC_STAGE}/results_v11/c1_phys/*.json 2>/dev/null | wc -l)/12; "
-            f"echo c1l=$(ls -1 {HPC_STAGE}/results_v11/c1_live/*.json 2>/dev/null | wc -l)/24"
+            f"echo c1l=$(ls -1 {live_dir}/*.json 2>/dev/null | wc -l)/24"
         )
         g2_s = ssh_gpu2(
             f"echo ngsim=$(test -f {GPU2_BASE}/outputs/v11_c3_ngsim_conservative_bounds.json && echo 1 || echo 0); "
@@ -261,7 +279,7 @@ def main() -> int:
         for stratum in ("slc_b0", "slc_b20", "bcn1875_b0", "paris_b0"):
             for tidx in range(1, 7):
                 sig = f"v11_c1l_{stratum}_t{tidx}"
-                oj = f"{HPC_STAGE}/results_v11/c1_live/{sig}.json"
+                oj = f"{live_dir}/{sig}.json"
                 tid = submit_sched(
                     sig, f"v11.0 C1-live {stratum} traj {tidx} (48 continuous shifts, 240 live blockages)",
                     f"{c1_py} --mode live_traj --stratum {stratum} --traj-id {tidx} --workers 6 "
@@ -276,7 +294,7 @@ def main() -> int:
     elif args.phase == "pull_all":
         out_an = ssh_hpc(
             f"{HPC_PY} {HPC_STAGE}/scripts/run_v11_c1_unified_and_live_worker.py --mode analyze_live "
-            f"--res-dir {HPC_STAGE}/results_v11/c1_live_r2 "
+            f"--res-dir {live_dir} "
             f"--bundle-json {HPC_STAGE}/outputs/v11_c1_model_bundles.json "
             f"--out-json {HPC_STAGE}/outputs/v11_c1_unified_endpoint_and_live_mondrian.json",
             timeout=180,
