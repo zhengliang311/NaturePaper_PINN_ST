@@ -172,20 +172,24 @@ def _eval_unrounded_lane_tails(
         down_int = int(g["downstream_int_id"])
         dl = str(g["dir_label"])
         sig_list = pt_sigs.get((sess, down_int, dl), [])
-        for f_red, f_g, f_nr in sig_list:
-            i_red = int(f_red) - f_min
-            i_g = int(f_g) - f_min
-            i_nr = int(f_nr) - f_min
-            if i_red < 0 or i_g <= i_red or i_nr > n_f or (i_nr - i_g) < 20:
+        for pi in range(1, len(sig_list)):
+            _, _, prev_br = sig_list[pi - 1]
+            cur_bg, _, cur_br = sig_list[pi]
+            if prev_br < f_min or cur_bg <= prev_br or cur_br > f_max or (cur_br - cur_bg) <= 20:
+                continue
+            i_red = int(prev_br) - f_min
+            i_g = int(cur_bg) - f_min
+            i_nr = int(cur_br) - f_min
+            if (i_nr - i_g) < 20:
                 continue
             q_at_g = float(np.max(q_tail[max(i_red, i_g - 5) : i_g + 1]))
             q_pre = float(np.max(q_tail[i_red : i_g + 1]))
             q_post = float(np.max(q_tail[i_g:i_nr]))
-            key = f"{sess}|sec{sec}|{dl}|ln{lane}|g{f_g}"
+            key = f"{sess}|sec{sec}|{dl}|ln{lane}|g{cur_bg}"
             out_cycles[key] = {
                 "key": key,
                 "sess": sess, "sec": int(sec), "d": int(d), "lane": int(lane),
-                "f_red": int(f_red), "f_g": int(f_g), "f_nr": int(f_nr),
+                "f_red": int(prev_br), "f_g": int(cur_bg), "f_nr": int(cur_br),
                 "admitted": bool(q_at_g >= 10.0),
                 "q_at_g_f64": q_at_g,
                 "q_pre_max_f64": q_pre,
@@ -197,39 +201,103 @@ def _eval_unrounded_lane_tails(
 
 def run_audit(ngsim_csv: Path, pt_sig_dir: Path, vlen_csv: Path, out_json: Path) -> dict[str, Any]:
     import run_v8_r1b_ngsim_session_lane0_and_loop as r1b
+    import run_v10_ngsim_ambiguity_audit as n10
+    from collections import Counter
     import csv
 
     t0 = time.time()
+    loc = "peachtree"
     vlen_index = r1b.load_session_vehicle_lengths(vlen_csv)
     pt_sigs = r1b.load_peachtree_signal_logs(pt_sig_dir)
     veh_tracks: dict[tuple[str, int], list[tuple]] = defaultdict(list)
-    with ngsim_csv.open("r", encoding="utf-8", errors="replace", newline="") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            sess = r1b.infer_ngsim_session("peachtree", row)
-            vid = int(float(row["Vehicle_ID"]))
-            fr = int(float(row["Frame_ID"]))
-            xm = float(row["Local_X"]) * 0.3048
-            ym = float(row["Local_Y"]) * 0.3048
-            vm = float(row["v_Vel"]) * 0.3048
-            ln = int(float(row["Lane_ID"]))
-            iid = int(float(row["Int_ID"]))
-            sid = int(float(row["Section_ID"]))
-            d = int(float(row["Direction"]))
-            veh_tracks[(sess, vid)].append((fr, xm, ym, vm, ln, iid, sid, d))
+    veh_gt_bounds: dict[tuple[str, int], list[int]] = {}
+    with ngsim_csv.open("r", encoding="utf-8-sig", errors="replace", newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                vid = int(float(r["vehicle_id"]))
+                fr = int(float(r["frame_id"]))
+                gt = int(float(r["global_time"]))
+                xm = float(r["local_x"]) * r1b.FT_TO_M
+                ym = float(r["local_y"]) * r1b.FT_TO_M
+                vm = float(r["v_vel"]) * r1b.FT_TO_M
+                ln = int(float(r["lane_id"]))
+                iid = int(float(r["int_id"]))
+                sid = int(float(r["section_id"]))
+                d = int(float(r["direction"]))
+                mov = int(float(r["movement"]))
+            except (ValueError, KeyError):
+                continue
+            if mov != 1:
+                continue
+            sess = r1b.session_label(loc, gt, fr)
+            key = (sess, vid)
+            veh_tracks[key].append((fr, xm, ym, vm, ln, iid, sid, d))
+            if key not in veh_gt_bounds:
+                veh_gt_bounds[key] = [gt, gt]
+            else:
+                veh_gt_bounds[key][0] = min(veh_gt_bounds[key][0], gt)
+                veh_gt_bounds[key][1] = max(veh_gt_bounds[key][1], gt)
 
-    sec_geom = r1b.build_official_section_geometry("peachtree")
-    up_int_to_secs: dict[tuple[int, int], list[tuple[int, int]]] = defaultdict(list)
-    for (s, d), g in sec_geom.items():
-        up_int_to_secs[(int(g["upstream_int_id"]), d)].append((s, d))
-
-    import run_v10_ngsim_ambiguity_audit as n10
     vlen_env: dict[tuple[str, int], tuple[float, float, float, str]] = {}
-    rec_tracks: dict[tuple[str, int], list[tuple]] = {}
+    dir_dy: dict[int, list[float]] = defaultdict(list)
+    sec_entry_y: dict[tuple[int, int], list[float]] = defaultdict(list)
+    sec_exit_y: dict[tuple[int, int], list[float]] = defaultdict(list)
+    sec_up_int: dict[tuple[int, int], Counter] = defaultdict(Counter)
+    sec_dn_int: dict[tuple[int, int], Counter] = defaultdict(Counter)
+    sec_all_y: dict[tuple[int, int], list[float]] = defaultdict(list)
+    lane_x_samples: dict[tuple[int, int, int], list[float]] = defaultdict(list)
     for (sess, vid), tr in veh_tracks.items():
         tr.sort(key=lambda x: x[0])
-        vlen_env[(sess, vid)] = n10.resolve_vehicle_length_envelope(sess, vid, tr[0][0], tr[-1][0], vlen_index)
-        rec_tracks[(sess, vid)] = r1b.bridge_lane0_rows(tr)
+        mng, mxg = veh_gt_bounds[(sess, vid)]
+        vlen_env[(sess, vid)] = n10.match_session_vlength_envelope(loc, vid, float(mng), float(mxg), len(tr), vlen_index)
+        for k in range(len(tr) - 1):
+            fr0, _, y0, _, _, i0, s0, d0 = tr[k]
+            fr1, _, y1, _, _, i1, s1, d1 = tr[k + 1]
+            if fr1 - fr0 == 1 and d0 == d1:
+                if abs(y1 - y0) > 0.2:
+                    dir_dy[d0].append(y1 - y0)
+                if i0 > 0 and s1 > 0:
+                    sec_entry_y[(s1, d1)].append(0.5 * (y0 + y1))
+                    sec_up_int[(s1, d1)][i0] += 1
+                elif s0 > 0 and i1 > 0:
+                    sec_exit_y[(s0, d0)].append(0.5 * (y0 + y1))
+                    sec_dn_int[(s0, d0)][i1] += 1
+        for _, x0, y0, _, ln0, _, s0, d0 in tr:
+            if s0 > 0:
+                sec_all_y[(s0, d0)].append(y0)
+                if ln0 > 0:
+                    lane_x_samples[(s0, d0, ln0)].append(x0)
+
+    dir_sign = {d: (1 if float(np.median(dys)) > 0 else -1) for d, dys in dir_dy.items() if len(dys) >= 50}
+    lane_x_medians = {k: float(np.median(xs)) for k, xs in lane_x_samples.items() if len(xs) >= 30}
+    sec_geom: dict[tuple[int, int], dict[str, Any]] = {}
+    for (sec, d), ys in sorted(sec_all_y.items()):
+        if d not in dir_sign or len(ys) < 2000:
+            continue
+        en = sec_entry_y.get((sec, d), [])
+        ex = sec_exit_y.get((sec, d), [])
+        if len(en) < 15 or len(ex) < 15:
+            continue
+        sgn = dir_sign[d]
+        y_up = float(np.median(en))
+        y_st = float(np.median(ex))
+        L_off = (y_st - y_up) * sgn
+        if L_off < 35.0:
+            continue
+        sec_geom[(sec, d)] = {
+            "section_id": sec, "direction": d,
+            "dir_label": "NB" if sgn > 0 else "SB",
+            "travel_sign": sgn,
+            "upstream_int_id": sec_up_int[(sec, d)].most_common(1)[0][0],
+            "downstream_int_id": sec_dn_int[(sec, d)].most_common(1)[0][0],
+            "y_upstream_int_boundary_m": round(y_up, 2),
+            "y_downstream_stopline_m": round(y_st, 2),
+            "L_official_m": round(L_off, 2),
+        }
+    up_int_to_secs: dict[tuple[int, int], list[tuple[int, int]]] = defaultdict(list)
+    for (sec, d), g in sec_geom.items():
+        up_int_to_secs[(int(g["upstream_int_id"]), d)].append((sec, d))
+    rec_tracks = {k: r1b.reconstruct_lane0_continuity(tr, lane_x_medians, up_int_to_secs) for k, tr in veh_tracks.items()}
 
     gate_info = detect_gate_crossing_frames(rec_tracks, vlen_env, sec_geom, up_int_to_secs)
     c_min = _eval_unrounded_lane_tails(rec_tracks, vlen_env, sec_geom, up_int_to_secs, pt_sigs, "min")

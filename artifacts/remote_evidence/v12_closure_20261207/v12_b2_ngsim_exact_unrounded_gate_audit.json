@@ -1,0 +1,85 @@
+{
+  "stage": "v12_b2_ngsim_exact_unrounded_gate_audit",
+  "elapsed_s": 10.32,
+  "outward_float64_eps_m": 1e-09,
+  "gate_crossing_summary": {
+    "n_amb_vehicles_seen": 542,
+    "n_lower_gate_cross_rows_all_speed": 0,
+    "n_lower_gate_cross_rows_slow": 0,
+    "n_upper_gate_cross_rows_all_speed": 0,
+    "n_upper_gate_cross_rows_slow": 0,
+    "n_cycles_any_gate_cross_all_signal_windows": 0,
+    "n_common_cycles_upper_gate_cross": 0,
+    "upper_gate_examples": [],
+    "monotonicity_violations_among_gate_invariant": 0,
+    "note": "Lower-gate crossing (dr_min < L-10 <= dr_max) adds a vehicle as length increases (monotone non-decreasing). Only upper-gate crossing (dr_min <= L+60 < dr_max) drops a vehicle and breaks monotonicity."
+  },
+  "three_global_scenarios_unrounded": {
+    "min": {
+      "n_admitted": 147,
+      "ge_5m": 26,
+      "ge_10m": 16,
+      "max_growth_f64_m": 44.718122
+    },
+    "tiebreak": {
+      "n_admitted": 148,
+      "ge_5m": 27,
+      "ge_10m": 18,
+      "max_growth_f64_m": 44.718122
+    },
+    "max": {
+      "n_admitted": 148,
+      "ge_5m": 27,
+      "ge_10m": 18,
+      "max_growth_f64_m": 43.864682
+    }
+  },
+  "common_universe": {
+    "n_total": 147,
+    "n_provably_upper_gate_invariant": 147,
+    "n_upper_gate_crossing_unknown": 0,
+    "ge_5m_outward_bound": [
+      26,
+      26
+    ],
+    "ge_10m_outward_bound": [
+      16,
+      17
+    ],
+    "min_margin_to_5m_m": 0.202143,
+    "min_margin_to_10m_m": 0.071202,
+    "max_growth_ub_outward_m": 44.7182
+  },
+  "union_universe": {
+    "n_total": 148,
+    "n_admission_boundary_cycles": 1,
+    "admission_boundary_details": [
+      {
+        "key": "1245-0100|sec3|SB|ln1|g3361",
+        "upper_hit": false,
+        "q_at_g_min_f64": 9.12395,
+        "q_at_g_max_f64": 10.28219,
+        "growth_lb_f64": 19.645884,
+        "growth_ub_f64": 20.834604
+      }
+    ],
+    "ge_5m_outward_bound": [
+      26,
+      27
+    ],
+    "ge_10m_outward_bound": [
+      16,
+      18
+    ],
+    "ge_5m_naive_add_boundary_bound": [
+      26,
+      27
+    ],
+    "ge_10m_naive_add_boundary_bound": [
+      16,
+      18
+    ],
+    "max_growth_ub_outward_m": 44.7182,
+    "union_max_provable": true
+  }
+}

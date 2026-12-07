@@ -1,0 +1,121 @@
+{
+  "count": 23,
+  "run_tag": "v12_r1",
+  "tasks": [
+    {
+      "group": "b1",
+      "sig": "v12_b1_existing_audit",
+      "id": "t45311"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b0_base_001_050",
+      "id": "t45312"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b0_base_051_100",
+      "id": "t45313"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b0_base_101_150",
+      "id": "t45314"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b0_base_151_200",
+      "id": "t45315"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_paris_b0_base_001_050",
+      "id": "t45316"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_paris_b0_base_051_100",
+      "id": "t45317"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_paris_b0_base_101_150",
+      "id": "t45318"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_paris_b0_base_151_200",
+      "id": "t45319"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_bcn_b0_base_001_050",
+      "id": "t45320"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_bcn_b0_base_051_100",
+      "id": "t45321"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_bcn_b0_base_101_150",
+      "id": "t45322"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_bcn_b0_base_151_200",
+      "id": "t45323"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b20_base_101_150",
+      "id": "t45324"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b20_base_151_200",
+      "id": "t45325"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b0_meter_101_150",
+      "id": "t45326"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b0_meter_151_200",
+      "id": "t45327"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b20_meter_101_150",
+      "id": "t45328"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_slc_b20_meter_151_200",
+      "id": "t45329"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_paris_b0_meter_101_150",
+      "id": "t45330"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_paris_b0_meter_151_200",
+      "id": "t45331"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_bcn_b0_meter_101_150",
+      "id": "t45332"
+    },
+    {
+      "group": "c1a",
+      "sig": "v12_c1a_bcn_b0_meter_151_200",
+      "id": "t45333"
+    }
+  ]
+}

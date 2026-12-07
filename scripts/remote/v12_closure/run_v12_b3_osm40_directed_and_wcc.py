@@ -148,8 +148,8 @@ def compute_true_directed_and_simplified(
         elif el.get("type") == "way" and el.get("nodes"):
             ways.append(el)
 
-    arterial_types = {"trunk", "primary", "secondary", "tertiary"}
-    all_types = arterial_types | {"unclassified", "residential", "living_street"}
+    arterial_types = {"trunk", "primary", "secondary"}
+    all_types = arterial_types | {"tertiary"}
 
     node_xy: dict[int, tuple[float, float]] = {}
     node_is_sig: dict[int, bool] = {}

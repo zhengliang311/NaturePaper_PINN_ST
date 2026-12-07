@@ -1,73 +1,65 @@
-schema_version: "11.0.0"
-document_id: "CLAIM-EVIDENCE-LEDGER-v11.0-PAPER1-NATURE-CITIES"
-status: "VERIFIED_V11_UNIFIED_CLOCK_CLOSURE_R01_TO_R30"
+schema_version: "12.0.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v12.0-PAPER1-NATURE-CITIES"
+status: "VERIFIED_V12_PRE_REGISTERED_CAUSAL_BIFURCATION_CLOSURE_F01_TO_F11"
 target_journal: "Nature Cities"
-audit_date: "2026-12-06"
-baseline_audit_anchor: "commits 8f1f564 / 1111b6a / a6dd1eb (v10.0-v10.1) & GPT-6 Astra 17-page 30-item independent review (R01-R30, 2026-12-06)"
+audit_date: "2026-12-07"
+baseline_audit_anchor: "commits 145d5a1 / 5ef0e93 (v11.0) & GPT-6 Astra 14-page audit (F01-F11, R01-R30, 2026-12-07)"
+pre_registration_commit: "daa9ec9 (2026-12-07 16:17:59 +0800; strictly predates every v12 scheduleurm task)"
+
 rules:
   protocol_is_not_empirical_evidence: true
   preserve_counterevidence_and_failures: true
   bounded_gate_scope_explicit: true
-  no_silent_dict_overwrite_asserted: true
-  separate_observational_replay_and_live_shifts: true
-  trigger_conditional_net_benefit_primary: true
-  no_universal_operating_law_overclaim: true
+  no_backfilled_pre_registration: true
+  pointwise_source_data_parity_verified: true
+  cluster_by_independent_adaptive_history: true
+  separate_same_state_twin_and_all_baseline: true
+  internal_audit_logs_outside_submission_si: true
   bibliography_tiers_outside_submission_si: true
-  evidence_tiers_strictly_separated:
-    - "Tier 1: Machine-checked Lean 4 algebraic lemmas (22 theorems incl. theorem_2d closed-blockage secant ratio monotone decreasing and theorem_6a trigger-conditional net benefit gap; zero sorry, zero custom axioms, zero warnings; explicitly NOT PDE entropy, stochastic queue, or clipped long-run ACI stability proofs)"
-    - "Tier 2: High-resolution official signal-timed 0.1-s field data (NGSIM Peachtree 3 global v_length scenarios + provable mixed-assignment monotonicity bounds [26,26]/[16,17] common n=147 & [26,27]/[16,18] union n=148; Lankershim 20/246 pre-red, 16/246 post-resumption, 0/246 strict first crossing; Int5 NB 100 frames = 25 vehicles; UDOT Signal 7181 exact May 2018 relational join + 5-model matched CTM-admitted inflow with explicit distinct native state-to-occupancy mappings)"
-    - "Tier 3: Multi-city incident archives & official count records (CA 5-month retrospective catalog replay 72,348 issued, reused 2024-11 slice with exact 7-tier O((N+M)log(N+M)) missing-label sensitivity bounds for fixed learner + delayed Mondrian ACI; Paris 1-h N=149 incl. narrow-shadow reversal -8.72 pp P=0.0192; Austin 15-min clean N=50 exact McNemar P=1.0; official 2024 Ajuntament de Barcelona 2-lane weekday IMD Espira counts projected via assumed K=0.070 onto 4-lane corridor)"
-    - "Tier 4: Fixed-event movement-level pressure, Barcelona 2x2 factorial & 4-quadrant PPV* (1,600 prior pressure+PPV* + 320 prior BCN fixed-360s + 800 new controlled single-factor BCN 2x2 demand x protocol runs = 2,720 runs; 100% duplicate-rejected; includes 80.34% short-incident PPV* outlier)"
-    - "Tier 5: Unified physical endpoint sensing tiers & static counterfactual replays (720 new 3-city 4-sensing-tier runs + 3,100 SLC + 1,400 Paris + 1,400 BCN core-IMD = 6,620 runs; plus 1,000-MC-seed randomized holdout probing & HT-IPW on the fixed 200 SLC test events; 5-95th MC band distinguished from population CI)"
-    - "Tier 6: Live continuous two-sided full Mondrian ACI & in-the-loop 15% IPW probing shifts (1,152 new 110-min continuous shifts = 5,760 live overlapping blockages across 4 strata x 6 un-sliced trajectories x 8 shifts; 0 teleports, 0 collisions, 0 safety violations, 0 empty-set triggers; supersedes prior 720-run one-sided 40-shift SLC audit)"
-    - "Tier 7: Demoted read-only audit of earlier 1,000-run exogenous-alert stress test (unit-corrected per-shift & per-alert CIs; explicitly auxiliary only)"
-    - "Tier 8: Quad-scale 40-city OSM geometric spacing audit (4x4 km local cos(lat), *_link excluded, 40-1,500 m truncation, 2,398 clip ops on 2,393 unique arterial segments, 911 adapted 40-m path vs 5,941 exact Boeing induced-WCC extra components, L_all/L_sig/L_sig_thru[40/40, 11,758 links]/L_major; static spacing only)"
 
 provenance_chain:
+  pre_registration:
+    - "docs/first_paper_v12_decisive_causal_closure_plan_2026-12-07.md (commit daa9ec9, sha256:e1cd3ecfac374a12...)"
   formal_and_contracts:
-    - "formal_proofs/CascadeWaveTheorems.lean (22 Lean 4 theorems, sha256:71565d702e862009..., rc=0, 0 warnings, 0 sorry, 0 axioms)"
+    - "formal_proofs/CascadeWaveTheorems.lean (24 Lean 4 algebraic lemmas incl. theorem_6b & theorem_6c, sha256:9f021ccd5d725882..., rc=0, 0 warnings, 0 sorry, 0 axioms)"
     - "tests/test_v10_scientific_contracts.py (12/12 passing)"
-    - "tests/test_v11_scientific_contracts.py (10/10 passing incl. test_10_conformal_quantile_alpha_direction)"
-  v11_remote_summaries:
-    - "artifacts/remote_evidence/v11_closure_20261206/v11_b1_identity_and_stats_closure.json (sha256:0205591705e611f2..., t45029, 8,540/8,540 exact prior keys, 0 duplicates)"
-    - "artifacts/remote_evidence/v11_closure_20261206/v11_c2_bcn_single_factor_demand.json (sha256:b145183c023310d4..., t44889..t44904, 800/800 runs, 0 collisions)"
-    - "artifacts/remote_evidence/v11_closure_20261206/v11_c1_model_bundles.json (sha256:0a98e447cba2e0e9..., t44905..t44916, 720/720 runs, 0 collisions)"
-    - "artifacts/remote_evidence/v11_closure_20261206/v11_c1_unified_endpoint_and_live_mondrian.json (sha256:8f701fb5a0277910..., t45030..t45053 post-fix c1_live_r2, 1,152 shifts / 5,760 live blockages, 0 collisions)"
-    - "artifacts/remote_evidence/v11_closure_20261206/v11_c3_ngsim_conservative_bounds.json (sha256:3cc3f9d6bbd793f7..., t45027)"
-    - "artifacts/remote_evidence/v11_closure_20261206/v11_c3_40city_topology_audit.json (sha256:3fa686cacd8844cc..., t44887)"
-    - "artifacts/remote_evidence/v11_closure_20261206/manifests/v11_scheduleurm_job_ledger.json (108 Paper 1 v11 records: 55 canonical done, 24 pre-fix excluded, 1 initial B1 superseded, 1 failed t44886, 27 cancelled-queued)"
-    - "artifacts/remote_evidence/v11_closure_20261206/manifests/global_osm_40city_snapshot_sha256.json (40 raw 4x4 km Overpass JSON SHA-256 pins; 59.39 MB kept outside Git)"
-    - "artifacts/remote_evidence/v11_closure_20261206/manifests/v11_reproduction_verification_receipt.json (pytest 22/22, TOTAL_ERRORS=0, bit-identical deterministic Markdown rebuild receipt)"
-  packaging_and_gate:
-    - "paper/figures_v11/Fig1..6.{png,pdf} & paper/source_data_v11/Source_Data_Fig1..6.csv + Source_Data_Dictionary.csv + plotted_series_manifest.json (81/81 series 1-to-1 CSV parity, sha256:1fe6d49ff513496e...)"
-    - "paper/manuscript_v11_nature_cities.{md,tex,pdf} (15 pp, sha256:c6e41479a94fbb5d..., 0 right-margin overflows, Title 68 ch, Abstract 134 w, Intro 386 w, Discussion 511 w, MainProse 3,489 w <= 3,500, Methods 959 w, 55/55 sequential citations)"
-    - "paper/supplementary_information_v11.{md,tex,pdf} (11 pp, sha256:33b3ae78f932e925..., 0 right-margin overflows, Notes 1-8, Tables S1-S14)"
-    - "paper/v11_verified_bibliography.json (55 entries, sha256:4ecf76611484c70e...) & docs/audits/v11_bibliography_verification_archive.md (internal non-submission archive)"
-    - "scripts/paper_v11/verify_v11_scientific_integrity.py (TOTAL_ERRORS=0)"
-    - "docs/audits/paper1_a6dd1eb_to_v11_comprehensive_traceability_and_comparison_report_20261206.md"
+    - "tests/test_v11_scientific_contracts.py (10/10 passing)"
+    - "tests/test_v12_scientific_contracts.py (9/9 passing, regressing all Astra v11 fixtures)"
+  v12_evidence_summaries:
+    - "artifacts/remote_evidence/v12_closure_20261207/v12_b1_existing_live_and_paired_audit.json (sha256:dddc6c832097cc5e..., 5,760/5,760 unique event keys, n=6 t_5 CIs, Paris two-world gap, SLC n=200 direct paired contrasts)"
+    - "artifacts/remote_evidence/v12_closure_20261207/v12_b2_ngsim_exact_unrounded_gate_audit.json (sha256:540b1c733e758aee..., 0/542 upper/lower gate crossings, unrounded float64 outward bounds)"
+    - "artifacts/remote_evidence/v12_closure_20261207/v12_b3_40city_true_directed_and_simplified_wcc.json (sha256:4e30c2c5a3e143e5..., 40/40 SHA-256 verified, 14,204 oneway-directed links, simplified Boeing WCC 902 vs 911 path-40 vs 5,941 raw)"
+    - "artifacts/remote_evidence/v12_closure_20261207/v12_c1a_connected_endpoint_bundles.json (sha256:e414b17ffc37dd72..., 22/22 shards, 1,100/1,100 unique runs, 0 dup/tel/col/sv)"
+    - "artifacts/remote_evidence/v12_closure_20261207/v12_c1b_decisive_causal_bifurcation.json (sha256:a33355665d5c6310..., 60/60 shards, 1,680/1,680 unique shifts, 6,720/6,720 unique event records, 960 exogenous slots, n=20 histories/stratum, 0 dup/tel/col/sv)"
+    - "artifacts/remote_evidence/v12_closure_20261207/manifests/v12_scheduleurm_job_ledger.json (112 pure v12 records: 83 canonical + 23 failed pre-SUMO typo + 5 cancelled uncertain launch ack + 1 failed transient TraCI port race)"
+    - "artifacts/remote_evidence/v12_closure_20261207/manifests/v12_sha256_receipts.json"
+  deliverables_and_gate:
+    - "paper/manuscript_v12_nature_cities.{md,tex,pdf} (15 pp, 0 overflows, Title 66 ch no active verb, Abstract 145 w, MainProse 3,384 w <= 3,500, Methods 865 w, 55/55 sequential citations, DETERMINISTIC_MS=True)"
+    - "paper/supplementary_information_v12.{md,tex,pdf} (13 pp, 0 overflows, Notes 1-7, Tables S1-S15, Supplementary Fig. S1, zero raw audit logs, DETERMINISTIC_SI=True)"
+    - "paper/figures_v12/Fig1..5.{png,pdf} & FigS1_osm40.{png,pdf}"
+    - "paper/source_data_v12/Source_Data_Fig1..5.csv, Source_Data_FigS1_osm40.csv, Source_Data_Dictionary.csv & plotted_series_manifest.json (79 series, 991 points, 2,217 exact numeric cells verified pointwise)"
+    - "scripts/paper_v12/verify_v12_scientific_integrity.py (TOTAL_ERRORS=0)"
+    - "docs/audits/paper1_v11_to_v12_comprehensive_traceability_and_comparison_report_20261207.md"
 
 claims:
-  - id: "V11-C1-KINEMATICS-AND-MONOTONICITY"
-    evidence_tier: "lean4_algebra_22 + 0.1s_trajectories + signal_event_logs + multi_city_archives"
-    statement: "Under full blockage (q_res=0) with x0 >= 0 < L, exact meeting distance is x* = w(x0+s*Delta)/(w-s) (Taylor et al. 2017). Across an intervening signal with green ratio gamma in (0,1), when arrival scales as q_in = a*gamma*q_cap under q_res=0, s/w_sec(gamma) = a(v_f+w-gamma*w)/(v_f+w-a*gamma*w) is strictly decreasing in gamma (Theorem 21); non-zero residual supply (q_res=15/8 > 0) is required for the two-point comparison in Theorem 7. On NGSIM Peachtree (542 overlapping v_length ambiguities), 3 global scenarios yield 26-27 (>=5 m) / 16-18 (>=10 m) and monotonicity provably bounds all mixed assignments inside [26,26] / [16,17] (common n=147, max <=44.72 m) and [26,27] / [16,18] (union n=148); Lankershim gives 20/246 pre-red, 16/246 post-resumption, 0/246 strict first crossing. UDOT Signal 7181 matched CTM-inflow (3.864% cap, 0.0 veh extra discrepancy) reduces 10-s stop-zone RMSE 0.6573 -> 0.6541 -> 0.5000 -> 0.4590 -> 0.4484 (r=0.634), explicitly reflecting combined dynamics and native state-to-occupancy mappings. California shows 2.39-2.77x propagation, Paris 1-h N=149 shows 1.58x (P=0.0025) with narrow-shadow reversal -8.72 pp (6.04% vs 14.77%, P=0.0192), clean Austin N=50 is null (18.0% vs 20.0%, P=1.0)."
+  - id: "V12-C1-UNROUNDED-KINEMATICS-AND-GATE-BOUNDS"
+    statement: "Two-front reach x* = w(x_0+s*Delta)/(w-s) under q_res=0 gives s/w_sec(gamma) strictly decreasing in gamma. On NGSIM Peachtree (542 ambiguous-length entities), exhaustive unrounded float64 inspection records 0 lower-gate (L-10) and 0 upper-gate (L+60) crossings; outward bounds [26,26] (margin 0.202 m) / [16,17] (0.071 m) on n=147 common cycles and [26,27] / [16,18] on n=148 union (max <= 44.72 m proved for both). Lankershim gives 20/246 pre-red, 16/246 post-resumption, 0/246 strict first crossing."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
-
-  - id: "V11-C2-OBSERVATIONAL-CLOCK-AND-SENSING-TIERS"
-    evidence_tier: "0.1s_body_loop + ca_retrospective_replay + 720_run_unified_physical_endpoint"
-    statement: "Fixed 25% occupancy 6-m body loops show 10.7% (PT) / 18.4% (LK) occupancy FPR relative to the queue-duration target at 10 s and 68.2% / 46.7% washout FNR at 300 s (matched FNR 0.0%/0.36% at 10 s, undefined 0/0 PT at 300 s). California Nov 2024 retrospective catalog replay (13,940 labeled, 29 censored) yields fixed-model HGB AUROC 0.5954 [0.5931,0.5988] (k=11/18) to 0.7484 [0.7451,0.7495] (k=17/12, ECE 0.0071, live 5-min detectors), and delayed two-sided Mondrian ACI (gamma=0.01, clip [0.001,0.999]) holds 89.99%/89.58%/90.03% coverage (26.69% PPV vs 8.95% CA base rate, evaluated strictly within CA). On the unified physical rear-bumper endpoint <=25 m (720 runs, 0 collisions): SLC (402 m) 6-m loops + lane counts attain 0.8107 AUROC on sustained 5-s contact (36.3% prev.) vs 0.8438 full-link (0.7458 loops-only; entry occ >=50%: 0.7669/0.8266/0.8381/0.8427); BCN-1875 (151 m) is 98.8% positive (99.58% agreement with rho>=0.65; entry occ >=50% loop+lanes 0.6937 vs full-link 0.6306); Paris (201.9 m) is 100.0% (240/240) degenerate due to routine red-phase stops."
+  - id: "V12-C2-CONNECTED-SPILLBACK-ENDPOINT"
+    statement: "Pre-registered 15-m connected queue spillback y_conn_25m (n=1,100, 0 collisions) eliminates 79/200 (39.5%) disconnected local contacts on Salt Lake City (rho=0.9496 vs density, cal AUROC 0.9144) and 7/200 on Barcelona (rho=0.6762, cal AUROC 0.7303, cal n_0=11), while triggering the locked degeneracy stop on Paris (199/200 = 99.5% positive)."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
-
-  - id: "V11-C3-PRESSURE-BCN-FACTORIAL-AND-TRIGGER-CONDITIONAL-BA"
-    evidence_tier: "2720_fixed_event_sumo_runs + 40_cell_ppv_audit + slc_200_event_ba_decomp"
-    statement: "Exact signed Varaiya (Eq. 21) and turn-level Gregoire (Alg. 1) shift uninformed SLC delay from +46..+55% (truncated artifact) to -8.78%/-8.84%, while local incident-aware disabling worsens delay (+36.81%/+35.83%). The controlled 800-run single-factor Barcelona 2x2 factorial separates pure demand under P_old (1,350->1,874.9 vph, 0% bypass: NoHold +4.83, FixedHold +38.86, SA-WH +39.32, Gregoire +15.79 veh-h) from pure protocol switching at 1,874.9 vph (P_old->P_new: NoHold -7.57, FixedHold -50.77, SA-WH -69.59 [20/20 cap], Gregoire -30.04 veh-h). Four-quadrant bootstrap across all 40 SLC matched-policy PPV* cells discloses 0.0-6.72% short-incident PPV* for FixedHold, directional SA-WH and calibrated symmetric SA-WH, PLUS 80.34% (G=+5.74, C=+23.45 veh-h, Q++=0.49) for frozen symmetric SA-WH @ 20% bypass 180 s. Exact trigger-conditional B_A = p_A*G_A - (1-p_A)*C_A (Theorem 22) reveals a sign flip for SLC 0%-bypass FixedHold under reference ACI {1} (p_A=74.4% > pool PPV*=58.8%, naive +5.31 vs actual B_A = -29.54 veh-h/acted, gap -34.85). Simultaneous max-|t| 95% CIs on SLC N=200 movement classes are strictly negative for 2/5 classes under 0%-bypass Dir. ACI {1} (3/5 marginal, 2/5 Holm P<0.05) and 5/6 under 20%-bypass Always-Meter (4/6 Holm P<0.05; diverted [-0.40,+0.36] veh-h). BCN heterogeneous N=100 soft-hold gains concentrate in 2L (-10.24% 0% / -5.30% 20%) and 3L (-8.75% / -4.54%), while 4L spans zero (-2.88% [-7.17,+1.94] / -0.59% [-4.12,+3.79])."
+  - id: "V12-C3-TWO-WORLD-FEEDBACK-DISCREPANCY"
+    statement: "Pre-decision state-saved twin forks prove 15.5% (27/174, SLC 0%) and 21.2% (33/156, SLC 20%) of {1} alerts flip label between same-state twin Y_i(H_i,0;pi_0) and all-baseline Y_i(0_bar), plus 9.1% (3/33) and 3.8% (1/26) downstream pi_{>i} interference on probed episodes. Twin negative coverage exceeds baseline scoring by +3.3 to +4.1 pp (71.5% vs 68.2%; 76.4% vs 73.0%). Prior developmental Paris shifts (n=6 histories) show 28/105 (26.7%) unmetered disagreement: 85.1% unweighted realized, 46.2% IPW-reweighted realized, and 42.9% external baseline neg. cov."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
-
-  - id: "V11-C4-IPW-STATIC-REPLAY-AND-LIVE-2SIDED-MONDRIAN-SHIFTS"
-    evidence_tier: "1000_mc_fixed_replay + 1152_live_continuous_2sided_shifts"
-    statement: "On fixed SLC 200-event static replay (1,000 MC seeds; sha256:2fb3f166241f00d2..., 86,856 B), HT-IPW (w=1/q) lifts mean negative coverage from 81.4% (censored) to 90.0% at q=15% (5-95th MC band 82.1-95.7%, NOT a population CI; alert rate 22.2% vs actual actuation rate 18.8%, ~6.6 probes), improving 0% Dir. soft hold -6.32 -> -7.41 veh-h while forgoing 20%-bypass gains -19.45 -> -13.51 veh-h. In 1,152 new live continuous 110-min two-sided full Mondrian shifts (5,760 overlapping blockages, 900-s gap < 1,200-s maturity, strict C_i={1}, 0% empty-set triggers, gamma=0.04, clip [0.001,0.999], 0 collisions): (1) SLC 0%/20% carryover raises 1-s contact prevalence to 82.9%/74.6%; scarce calibration negatives (n0=17, q0=0.988) keep 2-sided Mondrian conservative (-2.64%/-1.27% at 0%, -8.19%/-7.42% at 20%; neg. cov. 95.1-97.6%) vs always-meter -43.83% (-740.1 veh-h/shift, 5/6 traj.) / -31.23% (6/6 traj.); (2) BCN-1875 0% (100.0% prev.) saves -18.79% always, -17.96% censored, and -16.35% with live 15% IPW (forfeiting 1.61 pp to 27 real unmitigated probes); (3) Paris 0% (rho>=0.45, 82.5% prev.) worsens delay on every arm (+2.30% always, +4.52% censored, +3.95% IPW with 30 probes) and carryover shift depresses finite-horizon negative coverage to 40.5% (censored) and 42.9% (IPW)."
+  - id: "V12-C4-DIRECT-PROBE-VS-CASCADE"
+    statement: "Exact twin bifurcation separates direct in-window probe cost (+1.25 to +3.04 veh-h/shift) from dominant downstream policy cascade: BCN 0% total +13.96 [+6.42,+21.49] (P=0.00079) = +2.65 direct (19.0%) + +11.31 cascade (81.0%); SLC 0% +48.52 = +1.25 direct + +47.27 cascade; SLC 20% -54.49 = +3.04 direct + -57.54 opposite-sign cascade."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
-
-  - id: "V11-C5-GLOBAL-40CITY-QUAD-SCALE-SPACING"
-    evidence_tier: "40_city_osm_static_geometric_audit"
-    statement: "Across 40 complete 4x4 km cores (local cos(lat), *_link excluded, 40-1,500 m truncation), Liang-Barsky executes 2,398 clip ops on 2,393 unique arterial edge segments. Splitting 25-m clusters gives 911 adapted 40-m full-graph path vs 5,941 exact Boeing (2025) cluster-induced subgraph WCC extra components (neither confirms physical overpasses). Directed straight-through signal chaining (L_sig_thru, deflection <=45 deg) covers 40/40 cities (11,758 links, city median 164.8 m, pooled 137.0 m; 12/23/5 in <140/140-260/>=260 m), alongside L_all (12,826; 141.9 m; 4/40 >=260 m), unbranched L_sig (8,613; 39/40; 144.4 m) and L_major (5,856; 249.1 m; 20/40 >=260 m; Johannesburg 1,022.2 m outlier). Static geometric audit only; no emissions/transit/investment claims."
+  - id: "V12-C5-AUGMENTED-VS-CAPPED-MONDRIAN"
+    statement: "Under IPW-20% (w=5, gamma*w=0.20), SLC (n_0=59) crosses alpha_0 < 1/(n_0+1), so standard augmented quantile (q=1.0) lowers alert rates 57.8%->54.4% (0%) and 52.8%->48.8% (20%) vs capped max-rank, raising twin neg. cov. +1.4 to +1.9 pp. BCN (n_0=11) had zero probed negatives so augmented and capped coincided identically (65.0%, 0.00 diff)."
+    status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
+  - id: "V12-C6-EX-ANTE-NET-BENEFIT-AND-CARRYOVER-FAILURE"
+    statement: "On single-event SLC replay (n=200), pool averages flip the sign of 0% FixedHold B_A (+5.31 naive vs -29.54 veh-h/acted actual); short-incident PPV* reaches 80.34% (frozen sym. soft hold 20%, 180 s). In pre-registered n=20 shifts, decision-time ExAnte_NetBenefit matches Always_Meter on BCN (-14.52%, P=2e-6, 20/20 wins) and SLC 0% (-21.86%, P=0.0296 vs -22.70%), but fails on SLC 20% where isolated C_cal=+23.79 under-triggers under carryover (+6.85% vs Always -13.30%, paired diff -180.86 [-313.58,-48.14], P=0.0042, 15/20 wins)."
+    status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
+  - id: "V12-C7-OSM40-ONEWAY-AND-SIMPLIFIED-WCC"
+    statement: "Across 40 static 4x4 km OSM cores (40/40 SHA-256 verified, 78.38% oneway arterial segments, 2,393 unique clipped segments), legal oneway-directed signal chains span 40/40 cities (14,204 ordered links, city median 162.1 m, bins 12/23/5). Degree-2 simplification reduces extra cluster-induced WCC components by 84.8% from 5,941 to 902, matching 911 under the 40-m full-graph path rule."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"

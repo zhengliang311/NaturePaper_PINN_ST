@@ -365,38 +365,48 @@ def audit_slc_static_paired_contrasts(stage_dir: Path) -> dict[str, Any]:
     c1_map = {}
     for fp in sorted(r3_c1_dir.glob("*.json")):
         d = json.loads(fp.read_text(encoding="utf-8"))
-        for r in (d if isinstance(d, list) else d.get("records", d.get("results", []))):
+        for r in d.get("runs", d.get("records", d.get("results", []))):
             c1_map[int(r["inc_id"])] = r
     c3_map = {}
     for fp in sorted(r3_c3_dir.glob("*.json")):
         d = json.loads(fp.read_text(encoding="utf-8"))
-        for r in (d if isinstance(d, list) else d.get("records", d.get("results", []))):
-            c3_map[(int(r["inc_id"]), str(r.get("policy", r.get("arm"))))] = r
+        for r in d.get("runs", d.get("records", d.get("results", []))):
+            ck = (f"b{int(round(100*float(r['bypass_frac'])))}__{r['arm']}", int(r["inc_id"]))
+            c3_map[ck] = r
 
     bnd = json.loads(bundle_p.read_text(encoding="utf-8"))
+    test_ids = list(range(301, 501))
+    ys = np.array([int(c1_map[i].get("y_065", c1_map[i].get("y_true_065", c1_map[i].get("y_spill_065", 0)))) for i in test_ids], dtype=int)
     lr = bnd["logreg"]
     mu = np.asarray(lr["scaler_mean"], dtype=np.float64)
     sc = np.asarray(lr["scaler_scale"], dtype=np.float64)
-    w = np.asarray(lr["coef"], dtype=np.float64)
-    b0 = float(lr["intercept"])
-    s0 = np.asarray(bnd["cal_s0_sorted"], dtype=np.float64)
-    s1 = np.asarray(bnd["cal_s1_sorted"], dtype=np.float64)
-    prior_thr = float(bnd["prior_cal_q90_thr"]) if "prior_cal_q90_thr" in bnd else float(fitmod.conformal_quantile(s0, 0.10))
+    w = np.asarray(lr["coef"], dtype=np.float64).ravel()
+    b0 = float(np.asarray(lr["intercept"]).ravel()[0])
+    if isinstance(c1_map[301].get("features_at_issue"), list):
+        feats = np.asarray([c1_map[i]["features_at_issue"] for i in test_ids], dtype=np.float64)
+    else:
+        feats = np.asarray([c1_map[i]["features_60s"] for i in test_ids], dtype=np.float64)
+    probs = 1.0 / (1.0 + np.exp(-np.clip(((feats - mu) / np.where(sc > 1e-12, sc, 1.0)) @ w + b0, -40.0, 40.0)))
+    s0 = np.asarray(bnd.get("cal_scores_y0_sorted") or bnd["cal_s0_sorted"], dtype=np.float64)
+    s1 = np.asarray(bnd.get("cal_scores_y1_sorted") or bnd["cal_s1_sorted"], dtype=np.float64)
+    prior_thr = float(bnd.get("q0_single_1_prob_thresh", fitmod.conformal_quantile(s0, 0.10)))
+    t_iss_arr = np.array([
+        (float(c1_map[i]["dispatch_clock_s"]) if float(c1_map[i].get("dispatch_clock_s", -1)) >= 0 else float(k) * 1800.0 + float(c1_map[i]["t_0"])) + 60.0
+        for k, i in enumerate(test_ids)
+    ], dtype=np.float64)
+    t_av_arr = np.array([
+        (float(c1_map[i]["dispatch_clock_s"]) if float(c1_map[i].get("dispatch_clock_s", -1)) >= 0 else float(k) * 1800.0 + float(c1_map[i]["t_0"]))
+        + (float(c1_map[i]["t_hit_065"]) - float(c1_map[i]["t_0"]) if (ys[k] == 1 and c1_map[i].get("t_hit_065") is not None) else 1200.0)
+        for k, i in enumerate(test_ids)
+    ], dtype=np.float64)
 
-    test_ids = list(range(301, 501))
-    feats = np.array([c1_map[i]["features_60s"] for i in test_ids], dtype=np.float64)
-    probs = 1.0 / (1.0 + np.exp(-np.clip(((feats - mu) / np.where(sc > 1e-12, sc, 1.0)) @ w + b0, -35.0, 35.0)))
-    ys = np.array([int(c1_map[i]["y_spill_065"]) for i in test_ids], dtype=int)
-    thits = [c1_map[i].get("t_hit_065") for i in test_ids]
-    t0s = [float(c1_map[i]["t_0"]) for i in test_ids]
-
-    # Exact replay triggers matching run_v10_r3_fit_and_aci.py
+    # Exact replay triggers matching run_v10_r3_fit_and_aci.py & run_v11_b1
     import heapq
     def run_aci(censored: bool) -> np.ndarray:
         a0 = a1 = 0.10; gamma = 0.02; hp = []; acted = np.zeros(len(test_ids), dtype=bool)
-        for k, (p, y, th, t0) in enumerate(zip(probs, ys, thits, t0s)):
-            t_iss = k * 300.0 + 60.0
-            while hp and hp[0][0] <= t_iss:
+        for k in range(len(test_ids)):
+            p, y = float(probs[k]), int(ys[k])
+            while hp and hp[0][0] <= t_iss_arr[k]:
                 _, yy, err = heapq.heappop(hp)
                 if yy == 0:
                     a0 = float(np.clip(a0 + gamma * (0.10 - err), 0.0, 1.0))
@@ -408,9 +418,8 @@ def audit_slc_static_paired_contrasts(stage_dir: Path) -> dict[str, Any]:
             s1_flag = (in1 and not in0)
             acted[k] = s1_flag
             err = 0.0 if ((y == 0 and in0) or (y == 1 and in1)) else 1.0
-            t_av = k * 300.0 + ((float(th) - t0) if (y == 1 and th is not None) else 1200.0)
             if (not censored) or (not s1_flag):
-                heapq.heappush(hp, (t_av, int(y), err))
+                heapq.heappush(hp, (float(t_av_arr[k]), y, err))
         return acted
 
     trigs = {
@@ -420,17 +429,23 @@ def audit_slc_static_paired_contrasts(stage_dir: Path) -> dict[str, Any]:
         "ActionCensored_ACI_1": run_aci(True),
         "Label_Oracle": ys == 1,
     }
-    out = {"available": True, "n_events": 200, "cells": {}}
-    for cell, base_k in (
-        ("b0_SA_WH_Dir_Causal", "b0_Baseline_Fixed"),
-        ("b0_FixedHold_Causal", "b0_Baseline_Fixed"),
-        ("b20_SA_WH_Dir_Causal", "b20_Baseline_Fixed"),
-        ("b20_FixedHold_Causal", "b20_Baseline_Fixed"),
+    def _get_d(rec: dict) -> float:
+        if "metrics" in rec and isinstance(rec["metrics"], dict):
+            return float(rec["metrics"]["common_od_delay_vehh"])
+        return float(rec["common_od_delay_vehh"])
+    b0_base_vec = np.array([_get_d(c1_map[i]) for i in test_ids])
+    b20_base_vec = np.array([_get_d(c3_map[("b20__Baseline_Fixed", i)]) for i in test_ids]) if ("b20__Baseline_Fixed", 301) in c3_map else None
+    out = {"available": True, "n_events": 200, "trigger_counts": {k: int(v.sum()) for k, v in trigs.items()}, "cells": {}}
+    for cell_lbl, ck_m, bd in (
+        ("b0_SA_WH_Dir_Causal", "b0__SA_WH_Dir_Causal", b0_base_vec),
+        ("b0_FixedHold_Causal", "b0__FixedHold_Causal", b0_base_vec),
+        ("b20_SA_WH_Dir_Causal", "b20__SA_WH_Dir_Causal", b20_base_vec),
+        ("b20_FixedHold_Causal", "b20__FixedHold_Causal", b20_base_vec),
     ):
-        if (301, cell) not in c3_map or (301, base_k) not in c3_map:
+        if bd is None or (ck_m, 301) not in c3_map:
             continue
-        bd = np.array([float(c3_map[(i, base_k)]["metrics"]["common_od_delay_vehh"]) for i in test_ids])
-        md = np.array([float(c3_map[(i, cell)]["metrics"]["common_od_delay_vehh"]) for i in test_ids])
+        md = np.array([_get_d(c3_map[(ck_m, i)]) for i in test_ids])
+        cell = cell_lbl
         delays = {tk: np.where(mask, md, bd) for tk, mask in trigs.items()}
         delays["Baseline_Fixed"] = bd
         pairs = [

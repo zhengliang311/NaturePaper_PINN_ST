@@ -306,13 +306,11 @@ def scale_spec(base_spec: dict[str, Any], main_vph: float, lf: float, t_0: int, 
 
 def _prepare_static(stage_dir: Path, city_tag: str) -> dict[str, Any]:
     cfg = CITY_CFGS[city_tag]
-    corrs = v8.build_corridor_specs_v8(stage_dir / "nets")
-    base_spec = corrs[cfg["base_key"]]
-    net_path = Path(base_spec["net_path"])
-    elen, elan, _, _, _ = v8.parse_net_xml_v8(net_path)
-    byp, trs = v8.build_routes_from_net_v8(base_spec, net_path)
-    rff = v8.compute_route_freeflow_s_v8(base_spec, byp, trs, elen, net_path)
-    masks = {tid: v8.build_tls_masks_v8(net_path, tid, base_spec["main_aff_edges"], base_spec.get("main_opp_edges", [])) for _, tid, _ in base_spec["tls_ordered"]}
+    base_spec = dict(v8.REAL_OSM_SPECS[cfg["base_key"]])
+    base_spec["main_aff_vph"] = float(cfg["main_vph"])
+    net_path = stage_dir / "nets" / base_spec["net_file"]
+    v8.configure_sumo_runtime("", "", "")
+    byp, trs, masks, rff, elen, elan = v8.prepare_city_runtime_v8(base_spec, net_path)
     return {
         "base_spec": base_spec, "net_path": str(net_path),
         "edge_len_m": elen, "edge_lanes_net": elan,

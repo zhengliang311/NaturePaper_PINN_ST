@@ -67,7 +67,29 @@ def ssh_hpc(cmd: str, stdin_bytes: bytes | None = None, timeout: int = 180) -> s
     return r.stdout.decode("utf-8", "replace")
 
 
+def _active_sigs() -> dict[str, str]:
+    qp = Path(r"C:\Users\Liang\Documents\Codex\tools\scheduleurm\state\queue.json")
+    if not qp.exists():
+        return {}
+    d = json.loads(qp.read_text(encoding="utf-8"))
+    ts = d if isinstance(d, list) else d.get("tasks", list(d.values()))
+    if isinstance(ts, dict):
+        ts = list(ts.values())
+    out: dict[str, str] = {}
+    for t in ts:
+        if isinstance(t, dict) and t.get("status") in ("queued", "launching", "running", "done"):
+            s = str(t.get("signature", ""))
+            if s.startswith("NaturePaper_PINN_ST/v12_"):
+                out[s] = str(t.get("id", ""))
+    return out
+
+
 def submit_sched(sig: str, desc: str, cmd: str, cpus: int, ram_mb: int) -> str:
+    import time
+    full_sig = f"NaturePaper_PINN_ST/{sig}"
+    act = _active_sigs()
+    if full_sig in act:
+        return act[full_sig]
     args = [
         SCHED_CMD, "submit",
         "--skip-launch-staging",
@@ -76,16 +98,27 @@ def submit_sched(sig: str, desc: str, cmd: str, cpus: int, ram_mb: int) -> str:
         "--cpu", str(cpus),
         "--ram-mb", str(ram_mb),
         "--project", "v12_closure",
-        "--signature", f"NaturePaper_PINN_ST/{sig}",
+        "--signature", full_sig,
         "--description", desc,
         "--cwd", HPC_STAGE,
         "--cmd", cmd,
     ]
     for nd in HPC_NODES:
         args += ["--allowed-node", nd]
-    r = subprocess.run(args, capture_output=True, text=True, check=True)
-    line = (r.stdout or "").strip().splitlines()[0]
-    return line.split()[1] if line.startswith("submitted ") else line
+    last_err = ""
+    for attempt in range(6):
+        try:
+            r = subprocess.run(args, capture_output=True, text=True, timeout=45)
+        except subprocess.TimeoutExpired:
+            last_err = "timeout=45s"
+            time.sleep(2.0 * (attempt + 1))
+            continue
+        if r.returncode == 0:
+            line = (r.stdout or "").strip().splitlines()[0]
+            return line.split()[1] if line.startswith("submitted ") else line
+        last_err = f"rc={r.returncode} out={r.stdout.strip()[:160]} err={r.stderr.strip()[:240]}"
+        time.sleep(2.0 * (attempt + 1))
+    raise RuntimeError(f"submit_sched failed for {sig}: {last_err}")
 
 
 def build_c1a_specs() -> list[tuple[str, float, str, int, int, str]]:
@@ -116,6 +149,7 @@ def main() -> int:
     ap.add_argument("--phase", required=True, choices=["stage_and_wave1", "wave2_c1b", "status", "pull_all"])
     ap.add_argument("--run-tag", default="v12_r1")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-dispatch", action="store_true")
     args = ap.parse_args()
     dirs = resolve_dirs(args.run_tag)
     if args.dry_run:
@@ -160,8 +194,10 @@ def main() -> int:
             )
             tasks.append({"group": "c1a", "sig": sig, "id": tid})
         (MANIFEST_DIR / "v12_wave1_submitted.json").write_text(json.dumps({"count": len(tasks), "run_tag": args.run_tag, "tasks": tasks}, indent=2), encoding="utf-8")
-        print(f"Submitted {len(tasks)} Wave-1 tasks ({tasks[0]['id']}..{tasks[-1]['id']})!")
-        subprocess.run([SCHED_CMD, "dispatch"], check=False)
+        if tasks:
+            print(f"Submitted {len(tasks)} Wave-1 tasks ({tasks[0]['id']}..{tasks[-1]['id']})!")
+        if not args.no_dispatch:
+            subprocess.Popen([SCHED_CMD, "dispatch"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     elif args.phase == "wave2_c1b":
         c1_py = f"{HPC_PY} {HPC_STAGE}/scripts/run_v12_c1_causal_bifurcation_worker.py"
@@ -192,8 +228,10 @@ def main() -> int:
                 )
                 tasks.append({"group": "c1b", "stratum": st, "traj_id": tidx, "sig": sig, "id": tid})
         (MANIFEST_DIR / "v12_wave2_submitted.json").write_text(json.dumps({"count": len(tasks), "run_tag": args.run_tag, "eligible_strata": eligible, "tasks": tasks}, indent=2), encoding="utf-8")
-        print(f"Submitted {len(tasks)} Wave-2 shards ({tasks[0]['id']}..{tasks[-1]['id']})!")
-        subprocess.run([SCHED_CMD, "dispatch"], check=False)
+        if tasks:
+            print(f"Submitted {len(tasks)} Wave-2 shards ({tasks[0]['id']}..{tasks[-1]['id']})!")
+        if not args.no_dispatch:
+            subprocess.Popen([SCHED_CMD, "dispatch"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     elif args.phase == "status":
         s = ssh_hpc(

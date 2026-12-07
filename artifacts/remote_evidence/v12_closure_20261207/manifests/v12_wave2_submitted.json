@@ -1,0 +1,431 @@
+{
+  "count": 60,
+  "run_tag": "v12_r1",
+  "eligible_strata": [
+    "slc_b0",
+    "slc_b20",
+    "bcn1875_b0"
+  ],
+  "tasks": [
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 1,
+      "sig": "v12_c1b_slc_b0_t01",
+      "id": "t45340"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 2,
+      "sig": "v12_c1b_slc_b0_t02",
+      "id": "t45341"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 3,
+      "sig": "v12_c1b_slc_b0_t03",
+      "id": "t45342"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 4,
+      "sig": "v12_c1b_slc_b0_t04",
+      "id": "t45343"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 5,
+      "sig": "v12_c1b_slc_b0_t05",
+      "id": "t45344"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 6,
+      "sig": "v12_c1b_slc_b0_t06",
+      "id": "t45345"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 7,
+      "sig": "v12_c1b_slc_b0_t07",
+      "id": "t45346"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 8,
+      "sig": "v12_c1b_slc_b0_t08",
+      "id": "t45347"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 9,
+      "sig": "v12_c1b_slc_b0_t09",
+      "id": "t45348"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 10,
+      "sig": "v12_c1b_slc_b0_t10",
+      "id": "t45349"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 11,
+      "sig": "v12_c1b_slc_b0_t11",
+      "id": "t45350"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 12,
+      "sig": "v12_c1b_slc_b0_t12",
+      "id": "t45351"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 13,
+      "sig": "v12_c1b_slc_b0_t13",
+      "id": "t45352"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 14,
+      "sig": "v12_c1b_slc_b0_t14",
+      "id": "t45353"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 15,
+      "sig": "v12_c1b_slc_b0_t15",
+      "id": "t45354"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 16,
+      "sig": "v12_c1b_slc_b0_t16",
+      "id": "t45355"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 17,
+      "sig": "v12_c1b_slc_b0_t17",
+      "id": "t45356"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 18,
+      "sig": "v12_c1b_slc_b0_t18",
+      "id": "t45357"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 19,
+      "sig": "v12_c1b_slc_b0_t19",
+      "id": "t45358"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b0",
+      "traj_id": 20,
+      "sig": "v12_c1b_slc_b0_t20",
+      "id": "t45359"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 1,
+      "sig": "v12_c1b_slc_b20_t01",
+      "id": "t45360"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 2,
+      "sig": "v12_c1b_slc_b20_t02",
+      "id": "t45361"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 3,
+      "sig": "v12_c1b_slc_b20_t03",
+      "id": "t45362"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 4,
+      "sig": "v12_c1b_slc_b20_t04",
+      "id": "t45363"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 5,
+      "sig": "v12_c1b_slc_b20_t05",
+      "id": "t45364"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 6,
+      "sig": "v12_c1b_slc_b20_t06",
+      "id": "t45365"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 7,
+      "sig": "v12_c1b_slc_b20_t07",
+      "id": "t45366"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 8,
+      "sig": "v12_c1b_slc_b20_t08",
+      "id": "t45367"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 9,
+      "sig": "v12_c1b_slc_b20_t09",
+      "id": "t45368"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 10,
+      "sig": "v12_c1b_slc_b20_t10",
+      "id": "t45369"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 11,
+      "sig": "v12_c1b_slc_b20_t11",
+      "id": "t45370"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 12,
+      "sig": "v12_c1b_slc_b20_t12",
+      "id": "t45371"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 13,
+      "sig": "v12_c1b_slc_b20_t13",
+      "id": "t45372"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 14,
+      "sig": "v12_c1b_slc_b20_t14",
+      "id": "t45373"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 15,
+      "sig": "v12_c1b_slc_b20_t15",
+      "id": "t45374"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 16,
+      "sig": "v12_c1b_slc_b20_t16",
+      "id": "t45375"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 17,
+      "sig": "v12_c1b_slc_b20_t17",
+      "id": "t45376"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 18,
+      "sig": "v12_c1b_slc_b20_t18",
+      "id": "t45377"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 19,
+      "sig": "v12_c1b_slc_b20_t19",
+      "id": "t45378"
+    },
+    {
+      "group": "c1b",
+      "stratum": "slc_b20",
+      "traj_id": 20,
+      "sig": "v12_c1b_slc_b20_t20",
+      "id": "t45379"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 1,
+      "sig": "v12_c1b_bcn1875_b0_t01",
+      "id": "t45380"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 2,
+      "sig": "v12_c1b_bcn1875_b0_t02",
+      "id": "t45381"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 3,
+      "sig": "v12_c1b_bcn1875_b0_t03",
+      "id": "t45382"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 4,
+      "sig": "v12_c1b_bcn1875_b0_t04",
+      "id": "t45383"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 5,
+      "sig": "v12_c1b_bcn1875_b0_t05",
+      "id": "t45384"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 6,
+      "sig": "v12_c1b_bcn1875_b0_t06",
+      "id": "t45385"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 7,
+      "sig": "v12_c1b_bcn1875_b0_t07",
+      "id": "t45386"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 8,
+      "sig": "v12_c1b_bcn1875_b0_t08",
+      "id": "t45387"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 9,
+      "sig": "v12_c1b_bcn1875_b0_t09",
+      "id": "t45388"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 10,
+      "sig": "v12_c1b_bcn1875_b0_t10",
+      "id": "t45389"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 11,
+      "sig": "v12_c1b_bcn1875_b0_t11",
+      "id": "t45390"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 12,
+      "sig": "v12_c1b_bcn1875_b0_t12",
+      "id": "t45391"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 13,
+      "sig": "v12_c1b_bcn1875_b0_t13",
+      "id": "t45392"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 14,
+      "sig": "v12_c1b_bcn1875_b0_t14",
+      "id": "t45394"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 15,
+      "sig": "v12_c1b_bcn1875_b0_t15",
+      "id": "t45396"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 16,
+      "sig": "v12_c1b_bcn1875_b0_t16",
+      "id": "t45399"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 17,
+      "sig": "v12_c1b_bcn1875_b0_t17",
+      "id": "t45400"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 18,
+      "sig": "v12_c1b_bcn1875_b0_t18",
+      "id": "t45401"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 19,
+      "sig": "v12_c1b_bcn1875_b0_t19",
+      "id": "t45402"
+    },
+    {
+      "group": "c1b",
+      "stratum": "bcn1875_b0",
+      "traj_id": 20,
+      "sig": "v12_c1b_bcn1875_b0_t20",
+      "id": "t45403"
+    }
+  ]
+}
