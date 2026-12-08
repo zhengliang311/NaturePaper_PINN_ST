@@ -107,12 +107,12 @@ def submit_sched(sig: str, desc: str, cmd: str, cpus: int = 1, ram_mb: int = 350
     wrapped = f"{ENV_1T} {cmd}" if not cmd.startswith("env ") else cmd
     args = [
         SCHED_CMD, "submit",
-        "--project", "NaturePaper_PINN_ST",
-        "--resource-family", "cpu",
-        "--cpu-cores", str(cpus),
-        "--ram-mb", str(ram_mb),
-        "--priority", "80",
         "--skip-launch-staging",
+        "--max-auto-retry", "0",
+        "--vram", "0",
+        "--cpu", str(cpus),
+        "--ram-mb", str(ram_mb),
+        "--project", "v14_closure",
         "--signature", full_sig,
         "--description", desc,
         "--cwd", HPC_STAGE,
