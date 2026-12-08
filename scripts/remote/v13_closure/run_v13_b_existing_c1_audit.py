@@ -64,7 +64,7 @@ def audit_slc_n200_unrounded_p(stage_dir: Path) -> dict[str, Any]:
 
     r3_c1_dir = stage_dir / "results_r3_c1"
     r3_c3_dir = stage_dir / "results_r3_c3"
-    bundle_p = stage_dir / "outputs" / "v10_r3_slc_model_bundle.json"
+    bundle_p = stage_dir / "outputs" / "v10_r3_model_bundle.json"
     if not (r3_c1_dir.exists() and r3_c3_dir.exists() and bundle_p.exists()):
         return {"available": False}
 

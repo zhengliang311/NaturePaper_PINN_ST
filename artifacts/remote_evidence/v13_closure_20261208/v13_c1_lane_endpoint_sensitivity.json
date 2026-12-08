@@ -1,0 +1,137 @@
+{
+  "stage": "v13_c1_lane_endpoint_sensitivity",
+  "total_runs": 600,
+  "unique_keys": 600,
+  "duplicates": 0,
+  "collisions": 0,
+  "teleports": 0,
+  "safety_violations": 0,
+  "cities": {
+    "slc_700e_sb_osm": {
+      "n_episodes": 200,
+      "n_crit_edges": 5,
+      "n_directed_lane_tracks": 5,
+      "v12_primary_y_chain_parity_exact": true,
+      "counts_of_200": {
+        "y_local_25m": 142,
+        "y_chain_25m_pooled_primary": 63,
+        "y_chain_sust5s": 61,
+        "y_lane_chain_25m_same_lane": 63,
+        "y_lane_chain_sust5s": 60,
+        "y_chain_plus_blk_slow": 50,
+        "y_chain_plus_blk_entry_slow": 49,
+        "y_chain_plus_blk_span_strict": 13,
+        "y_lane_plus_blk_slow": 49,
+        "y_lane_plus_blk_span_strict": 13
+      },
+      "local_only_not_chain": {
+        "count": 79,
+        "share_of_all_200": 0.395,
+        "share_of_local_positives": 0.5563
+      },
+      "cross_lane_stitched_only_pooled_not_same_lane": {
+        "count": 0,
+        "share_of_all_200": 0.0,
+        "share_of_pooled_positives": 0.0
+      },
+      "pooled_positive_without_blk_slow": {
+        "count": 13,
+        "of_which_hit_post_clearance_only": 13
+      },
+      "same_lane_train_cal_split": {
+        "train_pos": 22,
+        "train_neg": 78,
+        "cal_pos": 41,
+        "cal_neg": 59
+      },
+      "spearman_same_lane_tail_vs_crit_rho": [
+        0.9571,
+        1.617e-108
+      ]
+    },
+    "barcelona_imd_1875": {
+      "n_episodes": 200,
+      "n_crit_edges": 2,
+      "n_directed_lane_tracks": 4,
+      "v12_primary_y_chain_parity_exact": true,
+      "counts_of_200": {
+        "y_local_25m": 184,
+        "y_chain_25m_pooled_primary": 177,
+        "y_chain_sust5s": 174,
+        "y_lane_chain_25m_same_lane": 177,
+        "y_lane_chain_sust5s": 174,
+        "y_chain_plus_blk_slow": 177,
+        "y_chain_plus_blk_entry_slow": 174,
+        "y_chain_plus_blk_span_strict": 170,
+        "y_lane_plus_blk_slow": 177,
+        "y_lane_plus_blk_span_strict": 170
+      },
+      "local_only_not_chain": {
+        "count": 7,
+        "share_of_all_200": 0.035,
+        "share_of_local_positives": 0.038
+      },
+      "cross_lane_stitched_only_pooled_not_same_lane": {
+        "count": 0,
+        "share_of_all_200": 0.0,
+        "share_of_pooled_positives": 0.0
+      },
+      "pooled_positive_without_blk_slow": {
+        "count": 0,
+        "of_which_hit_post_clearance_only": 0
+      },
+      "same_lane_train_cal_split": {
+        "train_pos": 88,
+        "train_neg": 12,
+        "cal_pos": 89,
+        "cal_neg": 11
+      },
+      "spearman_same_lane_tail_vs_crit_rho": [
+        0.6532,
+        1.038e-25
+      ]
+    },
+    "paris_bsg_osm": {
+      "n_episodes": 200,
+      "n_crit_edges": 2,
+      "n_directed_lane_tracks": 3,
+      "v12_primary_y_chain_parity_exact": true,
+      "counts_of_200": {
+        "y_local_25m": 200,
+        "y_chain_25m_pooled_primary": 199,
+        "y_chain_sust5s": 199,
+        "y_lane_chain_25m_same_lane": 199,
+        "y_lane_chain_sust5s": 199,
+        "y_chain_plus_blk_slow": 199,
+        "y_chain_plus_blk_entry_slow": 199,
+        "y_chain_plus_blk_span_strict": 129,
+        "y_lane_plus_blk_slow": 199,
+        "y_lane_plus_blk_span_strict": 129
+      },
+      "local_only_not_chain": {
+        "count": 1,
+        "share_of_all_200": 0.005,
+        "share_of_local_positives": 0.005
+      },
+      "cross_lane_stitched_only_pooled_not_same_lane": {
+        "count": 0,
+        "share_of_all_200": 0.0,
+        "share_of_pooled_positives": 0.0
+      },
+      "pooled_positive_without_blk_slow": {
+        "count": 0,
+        "of_which_hit_post_clearance_only": 0
+      },
+      "same_lane_train_cal_split": {
+        "train_pos": 99,
+        "train_neg": 1,
+        "cal_pos": 100,
+        "cal_neg": 0
+      },
+      "spearman_same_lane_tail_vs_crit_rho": [
+        0.4888,
+        2.073e-13
+      ]
+    }
+  }
+}

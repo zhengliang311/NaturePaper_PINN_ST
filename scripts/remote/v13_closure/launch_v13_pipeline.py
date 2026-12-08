@@ -33,6 +33,7 @@ SSH_OPTS = ["-o", "ConnectTimeout=25", "-o", "BatchMode=yes", "-o", "IdentitiesO
 HPC_HOST = "zhengliang01@202.197.46.16"
 PROXY_CMD = "ssh -o ConnectTimeout=25 -o BatchMode=yes -W %h:%p scheduleurm-gpu1"
 HPC_PY = "/home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python"
+ENV_1T = "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1"
 HPC_STAGE = "/home/zhengliang01/scheduleurm_work/v10_sumo_stage"
 HPC_NODES = ["node001", "node002", "node003", "node004", "node005", "node006", "node007"]
 
@@ -120,7 +121,7 @@ def submit_sched(sig: str, desc: str, cmd: str, cpus: int, ram_mb: int, allow_du
         "--signature", full_sig,
         "--description", desc,
         "--cwd", HPC_STAGE,
-        "--cmd", cmd,
+        "--cmd", f"{ENV_1T} {cmd}" if not cmd.startswith("env ") else cmd,
     ]
     if allow_dup:
         args.append("--allow-duplicate")
