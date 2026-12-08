@@ -1,0 +1,207 @@
+{
+  "schema": "ngsim_peachtree_input_snapshot_sha256_v12",
+  "generated_utc": "2026-12-08T03:10:42Z",
+  "source_doi": "10.21949/1504477",
+  "file_count": 33,
+  "total_bytes": 68419059,
+  "files": [
+    {
+      "rel_path": "artifacts/local_data/ngsim_v6/ngsim_peachtree.csv",
+      "role": "raw_01s_trajectory_csv_outside_git",
+      "bytes": 68405401,
+      "sha256": "a927680ad4f6ef368f41650ca0b38e5ae241f3a7bff7990df8e0928ce90bbe05"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_10th_EB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 539,
+      "sha256": "118692cf7b740cd8919269cad24cd9361c6da9027d45f1d16c507b2a58b7cc50"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_10th_EB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 555,
+      "sha256": "a33895d7404e77caa980c712a5ee63479d16147a8e28d95703afec4fc232dc98"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_10th_NB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 684,
+      "sha256": "945bd1db6311e6972e58afea55dea7c6b1fabb35fdf7c96ba4c31128d5b1d2d3"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_10th_NB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 684,
+      "sha256": "9a911a2055407d316948b5fbf78b857159a9208966f03c8e855220e7ff44ff29"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_10th_SB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 684,
+      "sha256": "945bd1db6311e6972e58afea55dea7c6b1fabb35fdf7c96ba4c31128d5b1d2d3"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_10th_SB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 684,
+      "sha256": "9a911a2055407d316948b5fbf78b857159a9208966f03c8e855220e7ff44ff29"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_10th_WB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 543,
+      "sha256": "77bacd31b5de387d1181cdd192d0a8ec03fae7ab0581e46eca9c9b6815c02f61"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_10th_WB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 555,
+      "sha256": "4a6e7bf2ce04e4043a38baf1dbf6e34b2ef0b101a7342b132231b2fb3da40ff6"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_11th_EB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 276,
+      "sha256": "5b2b1be31bb2fc30cb672faa7ec2e047d1ca6b5140c65ffc1f804d2250e1da33"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_11th_EB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 293,
+      "sha256": "f9548cec3bdd3f6247d908be46bbd8964d4627b4caf973474489c74a0bc71322"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_11th_NB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 277,
+      "sha256": "5d422d76d60d131df9dc5fa825279bb3230552d33ec2e336770c1819fa8f7fce"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_11th_NB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 286,
+      "sha256": "92e15b4a0110f9de469f4dc9f013c277457667447c4bb815c47313941695126e"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_11th_SB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 277,
+      "sha256": "5d422d76d60d131df9dc5fa825279bb3230552d33ec2e336770c1819fa8f7fce"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_11th_SB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 286,
+      "sha256": "92e15b4a0110f9de469f4dc9f013c277457667447c4bb815c47313941695126e"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_11th_WB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 346,
+      "sha256": "a0ec2d5cef521ce2b75c4a4ff9cc2ebb60c5aa65eea172815f1f42da8fc6df93"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_11th_WB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 251,
+      "sha256": "921c3df4b983dadbd8b0f94131cdb64d9f187f1294ed50cb4035813fb830a9ed"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_12th_EB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 277,
+      "sha256": "8d0013b360f87bad3dc27a286ba54fb74c29e278d6dbe0439e11cd4b7995ab2e"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_12th_EB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 290,
+      "sha256": "7b244f784dc0f164738a01a87c5215a02b2ba96ce7ab9ebc5043d29b614bfb72"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_12th_NB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 281,
+      "sha256": "943ebedb0ba3ce4badaa23ee7c866dd3a2efa7be3270f503448f96314f549bfb"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_12th_NB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 285,
+      "sha256": "d5f0597f02a48a606ec9197934495aeddfa6a3836d09f44dfd36289e8960e16f"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_12th_SB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 319,
+      "sha256": "63b7df59cd7077b190ce7143f9645e429ce4c1dcb5a5cc3a09dfca5b04c8c926"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_12th_SB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 295,
+      "sha256": "a98b6c3ed69b9335aa639d97faddeb1e85c002db387be0324bb8cb61d720d0f5"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_12th_WB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 239,
+      "sha256": "d2e60e28e1122f02c422476edf375a6b185ad3f1105b4f357651b9644bdd2795"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_12th_WB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 365,
+      "sha256": "8286d667978fe62cfe052aaa396aaaa732409882cd674bfa54f71cd101b47a3b"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_14th_EB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 647,
+      "sha256": "5be5831571f1e72bcacdcf9cd06b16a0da9033036f2b759b04a8225133153577"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_14th_EB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 689,
+      "sha256": "2a95aac078ed331a581b723041d8fcbc002582e4c521e77ff23c4e6a5386fad5"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_14th_NB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 517,
+      "sha256": "ff01ce38fdf258d30368517f7ed1e015ef287f6c869a10735435414aa2e72d30"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_14th_NB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 559,
+      "sha256": "e01eeaa3e64062350369e9a58a4abbd8985fc21e797bd2c5673a51cfe6982028"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_14th_SB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 538,
+      "sha256": "fc13180cbfa146aedf51817b178513c3d2609ebe0cd7a8925e810396d2bbc104"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_14th_SB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 571,
+      "sha256": "4228ac5683f3f49bde9b2831372cf782b56b288d7d40cae357032eb91cc72c3a"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_14th_WB_0400-0415.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 277,
+      "sha256": "ad479692f9d4be6502694a38510b9b875b6bc7611a3c3149660af45bde4afe89"
+    },
+    {
+      "rel_path": "artifacts/local_data/ngsim_v7_official/peachtree_signal_timing/signal-timing/signal-change/Converted CSV files/Peachtree_14th_WB_1245-0100.csv",
+      "role": "official_fhwa_signal_change_csv",
+      "bytes": 289,
+      "sha256": "11a81184924eb9cd5abf3f3d0dd836c26c1f7716d2796bd71a5b367d00891d55"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "v12_reproduction_verification_receipt",
+  "verified_at_cn": "2026-12-08 11:10:42 +08:00",
+  "verified_at_utc": "2026-12-08T03:10:42Z",
+  "git_head_before_audit_commit": "4012f558cf50fd5475fef43cf1e66c6b68dede97",
+  "pre_registration_commit": "daa9ec9b6a80bd5b3f42c2226d9624e9f9fe51c0",
+  "deterministic_markdown_rebuild": {
+    "manuscript_v12_sha256_committed": "52e0b42705cf98aa1f2ba09c69d7e642eab2bbf8a5ffd2694eaff2284829bb99",
+    "manuscript_v12_sha256_build1": "52e0b42705cf98aa1f2ba09c69d7e642eab2bbf8a5ffd2694eaff2284829bb99",
+    "manuscript_v12_sha256_build2": "52e0b42705cf98aa1f2ba09c69d7e642eab2bbf8a5ffd2694eaff2284829bb99",
+    "manuscript_bit_identical": true,
+    "si_v12_sha256_committed": "2ec1b7ef63565d4ee971425e7d1f2bc47d1fb7522f89c6ff73abfb20d7ccdb37",
+    "si_v12_sha256_build1": "2ec1b7ef63565d4ee971425e7d1f2bc47d1fb7522f89c6ff73abfb20d7ccdb37",
+    "si_v12_sha256_build2": "2ec1b7ef63565d4ee971425e7d1f2bc47d1fb7522f89c6ff73abfb20d7ccdb37",
+    "si_bit_identical": true
+  },
+  "launcher_dry_runs": {
+    "v11_rc": 0,
+    "v11_stdout": "{\n  \"phase\": \"pull_all\",\n  \"live_subdir\": \"c1_live_r2\",\n  \"wave2_write_dir\": \"/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v11/c1_live_r2\",\n  \"status_check_dir\": \"/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v11/c1_live_r2\",\n  \"pull_all_read_dir\": \"/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v11/c1_live_r2\",\n  \"consistent\": true\n}",
+    "v12_rc": 0,
+    "v12_stdout": "{\n  \"phase\": \"pull_all\",\n  \"run_tag\": \"v12_r1\",\n  \"c1a_shards\": 22,\n  \"c1a_dir\": \"/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v12/v12_r1/c1a_cal\",\n  \"c1b_dir\": \"/home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v12/v12_r1/c1b_live\",\n  \"b1_out\": \"/home/zhengliang01/scheduleurm_work/v10_sumo_stage/outputs/v12_b1_existing_live_and_paired_audit.json\",\n  \"c1a_bundle\": \"/home/zhengliang01/scheduleurm_work/v10_sumo_stage/outputs/v12_c1a_connected_endpoint_bundles.json\",\n  \"c1b_out\": \"/home/zhengliang01/scheduleurm_work/v10_sumo_stage/outputs/v12_c1b_decisive_causal_bifurcation.json\"\n}"
+  },
+  "pytest_31_contracts": {
+    "rc": 0,
+    "elapsed_s": 4.73,
+    "summary_line": "31 passed in 4.19s"
+  },
+  "verify_v12_scientific_integrity": {
+    "rc": 0,
+    "elapsed_s": 30.89,
+    "stdout_lines": [
+      "[LEAN4_24_THEOREMS_ZERO_WARN] PASS",
+      "[PYTEST_31_CONTRACTS] PASS",
+      "[FORMAT] Title=66 ch | Abstract=145 w | MainProse=3384 w | MainInclCapsTables=4232 w | Methods=865 w | Refs=55",
+      "[MANUSCRIPT_SI_BIB_JARGON] PASS",
+      "[SOURCE_DATA] Verified exact pointwise parity on 2,217 numeric cells across 6 CSV files.",
+      "[EVIDENCE_FIGS_POINTWISE_PDF] PASS",
+      "TOTAL_ERRORS=0"
+    ]
+  },
+  "scope_note": "Bounded technical verification (Lean 4 24/24, pytest 31/31, 2,217-cell pointwise Source Data parity, format/jargon/SI-log checks, deterministic Markdown rebuild, PDF right-margin=0). Not a substitute for independent peer review or municipal field trial."
+}

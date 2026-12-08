@@ -32,7 +32,9 @@ provenance_chain:
     - "artifacts/remote_evidence/v12_closure_20261207/v12_c1a_connected_endpoint_bundles.json (sha256:e414b17ffc37dd72..., 22/22 shards, 1,100/1,100 unique runs, 0 dup/tel/col/sv)"
     - "artifacts/remote_evidence/v12_closure_20261207/v12_c1b_decisive_causal_bifurcation.json (sha256:a33355665d5c6310..., 60/60 shards, 1,680/1,680 unique shifts, 6,720/6,720 unique event records, 960 exogenous slots, n=20 histories/stratum, 0 dup/tel/col/sv)"
     - "artifacts/remote_evidence/v12_closure_20261207/manifests/v12_scheduleurm_job_ledger.json (112 pure v12 records: 83 canonical + 23 failed pre-SUMO typo + 5 cancelled uncertain launch ack + 1 failed transient TraCI port race)"
-    - "artifacts/remote_evidence/v12_closure_20261207/manifests/v12_sha256_receipts.json"
+    - "artifacts/remote_evidence/v12_closure_20261207/manifests/ngsim_peachtree_snapshot_sha256.json (33 pinned raw Peachtree files, 68,419,059 B, sha256:476c773f3d195023...)"
+    - "artifacts/remote_evidence/v12_closure_20261207/manifests/v12_reproduction_verification_receipt.json (2026-12-08 live deterministic rebuild, dry-run, pytest 31/31, verify_v12 TOTAL_ERRORS=0, sha256:c3725e8ebbdf80ad...)"
+    - "artifacts/remote_evidence/v12_closure_20261207/manifests/v12_sha256_receipts.json (58 tracked core v12 files incl. deliverables, figures, Source Data, scripts, review MD/PDF, and manifests)"
   deliverables_and_gate:
     - "paper/manuscript_v12_nature_cities.{md,tex,pdf} (15 pp, 0 overflows, Title 66 ch no active verb, Abstract 145 w, MainProse 3,384 w <= 3,500, Methods 865 w, 55/55 sequential citations, DETERMINISTIC_MS=True)"
     - "paper/supplementary_information_v12.{md,tex,pdf} (13 pp, 0 overflows, Notes 1-7, Tables S1-S15, Supplementary Fig. S1, zero raw audit logs, DETERMINISTIC_SI=True)"

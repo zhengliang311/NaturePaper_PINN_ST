@@ -1,137 +1,439 @@
-# Paper 1 Comprehensive Traceability, Closure & Comparison Report (`145d5a1 / 5ef0e93 → v12.0`)
+# Paper 1 `145d5a1 / 5ef0e93` → `v12.0` 完整推进、修改、科学依据与前后复现对比可追溯报告（2026-12-07 / 2026-12-08 归档）
 
-- **Date:** 2026-12-07
-- **Branch:** `codex/v2.2-t1-integrated-v8` (**local commits only; never pushed**)
-- **Baseline anchor:** `145d5a1` (`v11.0` core) & `5ef0e93` (`v11.0` traceability archive + 40-city OSM SHA-256 snapshot)
-- **Independent review addressed:** GPT-6 Astra 14-page audit of `145d5a1 / 5ef0e93` (`docs/audits/paper1_v11_independent_review_and_revision_plan_20261207.md`, 11 finding groups `F01–F11` + 30-item adjudication of `R01–R30` + artificial regression fixtures `docs/audits/paper1_v11_review_assets_20261207/`)
-- **Genuine pre-launch pre-registration commit (`v12.0`):** **`daa9ec9`** (`2026-12-07 16:17:59 +0800`), locking `docs/first_paper_v12_decisive_causal_closure_plan_2026-12-07.md` (`sha256:e1cd3ecfac374a12...`) **strictly prior to every `v12` `scheduleurm` job submission**.
-- **Scope disclaimer:** Passing `scripts/paper_v12/verify_v12_scientific_integrity.py` (`TOTAL_ERRORS=0`) verifies bounded technical assertions (Lean 4 compilation, 31 unit contract tests, JSON safety/uniqueness fields, format/word limits, sequential citation numbering, expanded jargon & SI audit-log filters, exact pointwise numeric parity on `2,217` Source Data cells, and zero PDF right-margin overflows). It does **not** substitute for independent peer review, sentence-by-sentence full-text reading of all 55 cited papers, or a real municipal field signal switchback trial.
-
----
-
-## 1. Executive Summary of `v12.0` Scientific & Editorial Advances
-
-1. **Pre-registered connected queue-spillback endpoint & stopping rule (`V12-C1a`, `n = 1,100` runs; closes `F04`):** Requiring a continuous 15-m headway chain among vehicles at `<= 1.5 m/s` originating from the downstream blockage (`y_conn_25m`) removed **`79/200` (`39.5%`)** disconnected local entry contacts on Salt Lake City (`402 m`), raising Spearman correlation with critical-block density from `0.686` to **`0.9496`** ($P = 1.05 \times 10^{-101}$, 60-s cal AUROC **`0.9144`**, prevalence `31.5%`). Barcelona showed `7/200` false local contacts (`rho = 0.6762`, AUROC **`0.7303`**, prevalence `88.5%`, `cal n_0 = 11`). On Paris, connected spillback reached **`199/200` (`99.5%`)**, triggering the locked pre-registered stopping rule and excluding Paris from `V12-C1b` live adaptive trials without post-hoc threshold substitution.
-2. **Pre-registered closed-loop causal-bifurcation trial (`V12-C1b`, `1,680` shifts / `6,720` policy-replicated events / `960` exogenous slots, **`n = 20` independent adaptive histories per eligible stratum**, `0` dup/`0` tel/`0` col/`0` safety viol.; closes `F01/F02/F03/F05/F10`):**
-   - **Two-world target discrepancy & future-action interference (`F01`):** Exact pre-decision state-saved (`traci.simulation.saveState` at `t_0 + 69 s`) branch twins prove **`15.5%` (`27/174`, SLC 0%)** and **`21.2%` (`33/156`, SLC 20%)** of alerted `{1}` episodes flip label between same-state twin $Y_i(\mathcal{H}_i, 0; \pi_0)$ and external all-baseline $Y_i(\bar{0})$, while **`9.1%` (`3/33`)** and **`3.8%` (`1/26`)** of probed episodes further diverge between realized $Y_i(\mathcal{H}_i, 0; \pi_{>i})$ and twin $Y_i(\mathcal{H}_i, 0; \pi_0)$ due to overlapping future actions. Same-state twin negative coverage exceeds external all-baseline coverage by **+3.3 to +4.1 pp** (`71.5% vs 68.2%` SLC 0%; `76.4% vs 73.0%` SLC 20%; IPW20 lifts neg. cov. `+6.6 pp` over censored `66.5%`).
-   - **Direct twin probe cost vs downstream policy cascade (`F05`):** On Barcelona 0%, total `Aug_IPW20 − Aug_Censored` = **`+13.96 veh-h/shift`** ($t_{19}$ `[+6.42, +21.49]`, $P = 0.00079$, 2.17 pp across 44 probes): only **`+2.65 veh-h/shift` (`19.0%`, `+4.82/probe`)** is direct in-window twin cost, while **`+11.31` (`81.0%`)** is residual downstream cascade. On SLC 0%, direct cost is **`+1.25`** (`+3.03/probe`) out of **`+48.52`** (`[-58.85, +155.88]`). On SLC 20%, direct cost is positive (**`+3.04`**, `+9.36/probe`) while residual downstream cascade swings negative (**`−57.54`**), giving total `−54.49` (`[-175.41, +66.42]`).
-   - **Standard augmented vs capped finite-sample Mondrian quantiles (`F02`):** On SLC (`n_0 = 59`), IPW steps (`w = 5`, `gamma*w = 0.20`) drive `alpha_0 < 1/60`, activating the augmented upper bound `q_0 = 1.0`: alert rates fall `57.8% → 54.4%` (0%) and `52.8% → 48.8%` (20%) with higher twin negative coverage (`70.1% → 71.5%`, `74.5% → 76.4%`). On Barcelona (`n_0 = 11`), zero probed negative miscoverages occurred, so augmented and capped rules coincided identically (`65.0%`, `0.00` diff).
-   - **Decision-time `ExAnte_NetBenefit` transfer & honest carryover failure (`F10`):** Calibrated solely on prior single-event `cal` pairs (`n = 100`/stratum): matches `Always_Meter` on Barcelona (**`−93.16 veh-h/shift`, `−14.52%`, $P = 2 \times 10^{-6}$, 20/20 wins**, beating IPW20 by `−50.76 veh-h`) and SLC 0% (**`−225.09`, `−21.86%`, $P = 0.0296$** vs Always `−233.77`, paired diff `−8.68`, $P = 0.938$), **but fails under multi-event carryover on SLC 20%** where isolated `C_cal = +23.79` (`p_thr = 0.404`) withheld 46.9% of shift actions (`+61.50` vs Always `−119.36`, paired diff **`−180.86`, `t19 [−313.58, −48.14]`, $P = 0.0042$, 15/20 wins**).
-3. **Three existing-asset audits (`V12-B1`, `V12-B2`, `V12-B3`; zero new traffic):**
-   - `V12-B1`: Verified `5,760/5,760` unique event keys (`0` duplicates, `960` exogenous slots) in developmental `c1_live_r2`; re-clustered strictly at `n = 6` histories (`t_5` CIs — Paris adaptive arms & SLC 20% `PriorCal` now span zero; Barcelona `IPW15 − Cens` `+13.11 [−4.60, +30.82], P = 0.156`); uncovered Paris `28/105 (26.7%)` unmetered label disagreement (`2/44` slot 0 vs `26/61` slots ≥1), showing **`85.1%` unweighted realized unmetered neg. cov., `46.2%` IPW-reweighted realized, `42.9%` external all-baseline**; computed all 4 SLC `n = 200` direct paired contrast cells (`b0` & `b20`).
-   - `V12-B2`: Unrounded IEEE-754 `float64` audit (`eps = 1e-9 m`) across all `542/542` Peachtree ambiguous-length entities proved **`0` lower-gate (`L−10`) and `0` upper-gate (`L+60`) crossings**, `0` monotonicity violations, common `n = 147` bounds `[26, 26]` (min margin `0.202143 m`) / `[16, 17]` (`0.071202 m`), union `n = 148` bounds `[26, 27]` / `[16, 18]`, and independently proved `union max <= 44.7182 m`.
-   - `V12-B3`: 40-city OSM audit (`40/40` Overpass SHA-256 verified against `global_osm_40city_snapshot_sha256.json`) enforced legal `oneway` travel tags (`103,929 / 132,590 = 78.38%` one-way arterial segments) → **`14,204` ordered directed signal links (`40/40` cities, city median `162.1 m`, pooled `137.1 m`, bins `12/23/5`)**, and showed degree-2 vertex simplification cuts cluster-induced WCC by **84.8%** from **`5,941`** to **`902`**, matching **`911`** (`40-m` full-graph path rule, diff 0.99%).
-4. **Editorial elevation (zero jargon, zero historical bug-fix bragging, 5 focused main figures + `FigS1_osm40`):**
-   - Title shortened to punctuation-free, active-verb-free 66 chars: **`Physical recovery and selective feedback in urban arterial control`**.
-   - Moved static 40-city OSM atlas to **Supplementary Fig. S1** so main `Fig1–5` stay laser-focused on the causal chain.
-   - Purged all internal audit-log tokens (`zero proof placeholders`, `zero warnings`, `zero custom axioms`, `duplicate-rejecting`, `verified primary runs`, `demoted auxiliary`, `superseding prior audit`, raw byte/hash/UTC/job-ID logs in SI) strictly into this non-submission traceability archive.
-   - Replaced `"Best-performing"` in Table 2 with explicit same-regime paired trade-offs; organized Discussion under 3 thematic subheadings + single concise `Scope and limitations` paragraph.
+- **审阅基线版本**：**`145d5a1`**（`145d5a1410b15ea52afd8a03d01d735a3de4d4df`，`v11.0` 核心提交）→ **`5ef0e93`**（`5ef0e938b5c5c993e2c2d0e0043225c5f67e2069`，`v11.0` 溯源归档与 40 城 OSM SHA-256 快照提交），分支 `codex/v2.2-t1-integrated-v8`
+- **真实事前预注册提交（严格早于全部 `v12` 作业）**：**`daa9ec9`**（`daa9ec9b6a80bd5b3f42c2226d9624e9f9fe51c0`，`2026-12-07 16:17:59 +0800`，21 文件，`+4,295 / −6` 行）
+- **终稿核心交付提交**：**`4012f55`**（`4012f558cf50fd5475fef43cf1e66c6b68dede97`，`2026-12-07 21:07:54 +0800`，51 文件，`+31,521 / −135` 行；本扩展报告、NGSIM 原始快照引脚与实时复现回执随紧接的本地审计提交归档，**严格本地 commit，从未执行 `git push`**）
+- **触发独立审稿来源**：GPT-6 Astra 14 页、11 组问题（`F01–F11`）+ `R01–R30` 逐项复核裁定报告（Markdown：[`paper1_v11_independent_review_and_revision_plan_20261207.md`](paper1_v11_independent_review_and_revision_plan_20261207.md)；PDF：[`paper1_v11_independent_review_and_revision_plan_20261207.pdf`](../../output/pdf/paper1_v11_independent_review_and_revision_plan_20261207.pdf)；反例夹具与分领域审阅目录：[`paper1_v11_review_assets_20261207/`](paper1_v11_review_assets_20261207/)，均已追踪入库）
+- **事前锁定预注册方案**：[`first_paper_v12_decisive_causal_closure_plan_2026-12-07.md`](../first_paper_v12_decisive_causal_closure_plan_2026-12-07.md)（`sha256:e1cd3ecfac374a12...`）
+- **历史版本保全核验**：经 `git diff --name-status 5ef0e93..4012f55` 核实，全部既有 `v10` / `v11` 论文交付物（`paper/manuscript_v10*`、`manuscript_v11*`、`supplementary_information_v10*`、`supplementary_information_v11*`、`figures_v10/`、`figures_v11/`、`source_data_v10/`、`source_data_v11/`、`first_paper_v11_*.md`）**零改动原样保留**；仅 `scripts/remote/v11_closure/launch_v11_pipeline.py` 接受了 `F11` 读写目录一致性最小修复（`+30/−6` 行）。
+- **门禁有界范围声明**：`scripts/paper_v12/verify_v12_scientific_integrity.py` 输出 `TOTAL_ERRORS=0` 仅证明脚本编码的有界内部断言全部通过（Lean 4 `24/24` 编译零警告、`pytest 31/31`、JSON 键唯一与安全字段、体例字数与顺排引文、禁用工程行话与 SI 审计日志过滤、`2,217` 个 Source Data 数值格精确逐点一致、PDF 零右溢），**不等同于独立人类同行评审、全部 55 篇文献逐句全文核验或真实市政现场信号 switchback 试验**。
+- **报告生成原则**：本报告所有数值、作业 ID、行数、字节数与 SHA-256 摘要均由脚本直接读取不可变 JSON、Git 提交历史与 `2026-12-08` 本地实测复现回执生成；**所有正向、零结果、保守退化与失败结果原样保留，零选择性汇报、零阈值追逐、零回填日期**。
 
 ---
 
-## 2. Finding-by-Finding Closure Matrix (`F01–F11` from Astra 2026-12-07 Review)
+## 一、总览与推进动因：`145d5a1 / 5ef0e93` → `daa9ec9` → `4012f55`（`v12.0`）
 
-| ID | Priority | Astra `v11` finding | `v12.0` resolution & evidence path | Residual caveat / status |
-|---|---|---|---|---|
-| **F01** | P0/P1 | Dynamic feedback label $Y_i(\mathcal{H}_i,0;\pi_{>i})$ mismatched external evaluation $Y_i(\bar{0})$ | Proved Lean `theorem_6c`; audited `c1_live_r2` (`V12-B1`: Paris `28/105` disagree, `85.1%` real. / `46.2%` IPW / `42.9%` base); executed exact `saveState` twin forks in `V12-C1b` (`15.5–21.2%` `{1}` twin vs base disagree; `3.8–9.1%` `pi_{>i}` interference; `+3.3..+4.1 pp` twin vs base neg. cov.). | Closed — both targets reported explicitly side-by-side (`Table 1`, `Fig. 5b`, `Table S13`). |
-| **F02** | P1 | Small-pool quantile clamped to `s_(n)` altered standard Mondrian rule | Proved Lean `theorem_6b` (`k > n <=> (n+1)a_n < a_d`); tested fixture in `test_v12_scientific_contracts.py`; implemented & ran BOTH `Mondrian_Aug_IPW20` (`q=1.0` when `k>n`) and `Mondrian_Cap_IPW20` in `V12-C1b` (`-3.4/-4.0 pp` alert drop on SLC; identical on BCN with 0 probed neg.). | Closed — algorithm pseudocode (`Algorithm S2`) matches code 1-to-1. |
-| **F03** | P1 | 48 live shifts treated as independent despite sharing 6 calibration histories | Re-clustered all developmental `c1_live_r2` shifts at `n = 6` (`t_5` CIs, exact Wilcoxon; Paris & SLC20 `PriorCal` now span 0) in `V12-B1`; ran **`n = 20` independent histories/stratum** (`t_19` CIs) in `V12-C1b`. | Closed — `Table 1` states exact independent unit for every tier. |
-| **F04** | P1 | Local `<=25 m` contact missed queue connectivity & varied across live strata | Defined `y_conn_25m` (15-m chain seeded at blockage/stop bar) in `Algorithm S1`; eliminated `79/200` SLC & `7/200` BCN false local contacts (`V12-C1a`); stopped Paris at `199/200 (99.5%)` with zero threshold substitution. | Closed — local vs connected clearly separated (`Fig. 5a`, `Table S7`). |
-| **F05** | P2 | `1.61 pp` attributed solely to 27 direct probes rather than full policy contrast | Reframed developmental `1.61 pp` (`+13.11 [-4.60, +30.82] veh-h, P=0.156`) as full-policy contrast AND executed exact twin probe-cost decomposition in `V12-C1b` (`Fig. 5c`, `Table S13`), proving residual downstream cascades dominate direct in-window probe costs. | Closed. |
-| **F06** | P1/P2 | `"Directed chains"` ignored `oneway`; `"exact Boeing WCC"` lacked degree-2 simplification | Rebuilt 40-city OSM audit (`V12-B3`, 40/40 SHA-256 verified) with legal `oneway` graph (`14,204` ordered links, `162.1 m`) and degree-2 simplification (`5,941 → 902`, −84.8%, vs `911` path-40); moved map to **Supplementary Fig. S1**. Regressed both Astra fixtures in `test_v12`. | Closed. |
-| **F07** | P1 | `v11` pre-registration plan parameters differed from executed batch without pre-launch commit | Honestly classified `v11` `c1_live_r2` as *revised developmental validation* (see §3 timeline; zero backfilling of `first_paper_v11_*.md`!). Locked `v12` plan in **pre-launch commit `daa9ec9` (`16:17:59 +0800`)** before any `v12` job; zero parameter drift across `V12-C1a`/`V12-C1b`. | Closed. |
-| **F08** | P1/P2 | NGSIM `[L-10, L+60]` upper gate could drop vehicles; union max uncomputed; rounding | Exhaustive unrounded `float64` audit (`V12-B2`, `eps=1e-9 m`) across all 542 entities: `0` lower-gate, `0` upper-gate crossings, `0` violations; exact min margins `0.2021 / 0.0712 m`; independently proved `union max <= 44.7182 m`. Removed unproved "nonmonotonic" claim for 2-point residual-supply check. | Closed. |
-| **F09** | P2 | 4 Lean rows in Table S1 overstated algebraic scope; count treated as novelty | Fixed all 4 mappings in `Table S1` (`theorem_2b` 2 corners; `theorem_4a` 3-ledger identity; `theorem_4d` finite cohort sum regrouping; `theorem_5c` scalar residual green budget) + added `theorem_6b/6c`. Moved raw Lean code identifiers from SI to §4 below; dropped `"22 theorems"` triumphalism in main text. | Closed. |
-| **F10** | P1/P2 | Ex-post `B_A` identity is not a decision rule; Table 2 `"Best-performing"` conflated regimes | Replaced Table 2 `"Best-performing"` with explicit same-regime paired trade-offs; added direct paired contrasts on SLC `n=200` (`V12-B1`, `Table S8`); tested pre-registered decision-time `ExAnte_NetBenefit` in `V12-C1b` (reporting both wins on BCN/SLC0% & carryover failure on SLC20%). | Closed. |
-| **F11** | P2 | `launch_v11_pipeline.py` write/read mismatch; event-key overwrite risk; non-pointwise CSV gate; IPW receipt | Fixed `launch_v11_pipeline.py` (`--live-subdir c1_live_r2` + `--dry-run`) and built single-entry `launch_v12_pipeline.py` (`resolve_dirs` + `--dry-run`, regressed in `test_v12`). Audited `5,760/5,760` unique `v11` event keys (`0` dup) + `6,720/6,720` unique `v12` event keys (`0` dup). Upgraded `verify_v12` to **exact pointwise `x/y/ci_lo/ci_hi/row_count` parity on `2,217` cells across 6 CSVs**. Documented historical `v10_1` IPW receipt honestly (§5). | Closed. |
+### 1.1 完整本地 Git 提交链（严格本地提交，从未 `git push`）
 
----
+| 提交哈希 | 本地提交时间（+08:00） | 里程碑 | 相对上一步核心内容 |
+| :--- | :--- | :--- | :--- |
+| `11698ca` | 2026-12-05 08:16:59 | v7.0 审计归档 | `96966bd/1938d93 → v7.0` 溯源报告与 64 页审稿 PDF |
+| `ee28e29` | 2026-12-05 12:06:32 | v8.0 科学闭环 | 关闭 `F01–F24`、巴塞罗那零调参迁移与 H2→H3 共形耦合 |
+| `40b2cf1` | 2026-12-05 15:04:20 | v9.0 跃迁定稿 | 全球 40 城 OSM 形态学图谱 + 1,000 次动态多事件 SUMO |
+| `3c0960c` | 2026-12-05 17:04:07 | v9.0 审计归档 | `9eb025e/11698ca → v9.0` 溯源报告与 40/40 作业台账 |
+| `8f1f564` | 2026-12-05 23:55:08 | v10.0 基线 | 同钟在线回放、精确转向级压力基准、Boeing 40 城 OSM（`5,420` 次） |
+| `1111b6a` | 2026-12-06 10:30:48 | v10.1 基线 | `BUG-1..4`、IPW 静态探测、官方 BCN 2024 线圈与 3,120 次迁移（`8,540` 次） |
+| `a6dd1eb` | 2026-12-06 17:16:18 | v10.1 审计归档 | `ee28e29 → v10.1` 溯源总报、226 条作业台账、离线 BCN 2024 CSV/OSM |
+| **`145d5a1`** | **2026-12-06 21:11:08** | **v11.0 审阅基线** | `R01–R30` 修订、Lean `22/22`、新增 `2,672` 次 SUMO（`11,212` 次）、v11 主文/SI |
+| **`5ef0e93`** | **2026-12-06 22:05:08** | **v11.0 审计基线** | 455 行 `v11` 溯源总报、40 城 Overpass 快照 SHA-256 清单与复现回执 |
+| **`daa9ec9`** | **2026-12-07 16:17:59** | **v12.0 事前预注册** | 归档 Astra 14 页审阅/反例夹具；**作业派发前锁定** `v12` 方案、Lean `24/24`、pytest `31/31` 与冻结 worker |
+| **`4012f55`** | **2026-12-07 21:07:54** | **v12.0 终稿提交** | 完成 `V12-B1/B2/B3` + `V12-C1a` (`1,100`) + `V12-C1b` (`1,680` 班次+孪生)；5 主图 + SI Fig. S1；`2,217` 格逐点校验；双 PDF 0 右溢 |
+| *本轮审计提交* | 2026-12-08 11:10 | v12.0 审计增强 | 扩充本完整中文溯源对比报告、新增 NGSIM Peachtree 原始快照 SHA-256 引脚、更新 58 文件指纹与 `2026-12-08` 实时离线复现回执 |
 
-## 3. Pre-Registration Timeline Classification (`v11` vs `v12`, Addressing `F07`)
+- **跨基线净增量核验**：`5ef0e93..daa9ec9` = `21` 文件（`+4,295 / −6` 行）；`daa9ec9..4012f55` = `51` 文件（`+31,521 / −135` 行）；合并 `5ef0e93..4012f55` = **`67` 文件（`+35,738 / −63` 行）**；相对 `145d5a1`（`145d5a1..4012f55`）= **`70` 文件（`+36,419 / −152` 行）**。
 
-- **`v11` `c1_live_r2` (classified as *developmental validation* — zero backfilling!):**
-  - `docs/first_paper_v11_unified_clock_scientific_revision_plan_2026-12-06.md` filesystem `mtime` = `2026-12-06T11:06:05Z` (18 min before first `v11` job `t44886` at `11:24:03Z`), **not** committed separately prior to launch (first committed in `145d5a1` at `13:11:08Z`).
-  - Documented parameter deltas vs initial draft: `gamma: 0.02 → 0.04`, live runs `864 → 1,152`, shift length `130 → 110 min`, events/shift `6 → 5`, strata `5 → 4` (omitting `BCN 20%`). Preserved untouched; downgraded strictly to *developmental validation* in `v12` Table 1 & Table S12.
-- **`v12.0` `V12-C1a` + `V12-C1b` (genuine *pre-registered* study):**
-  - Pre-launch Git commit: **`daa9ec9` (`2026-12-07 16:17:59 +0800`)**, freezing `docs/first_paper_v12_decisive_causal_closure_plan_2026-12-07.md` (`sha256:e1cd3ecfac374a12...`), all parameter constants (`N_traj=20`, `4 shifts/traj`, `5400 s`, `4 events/shift`, `900 s` spacing, `1200 s` horizon, `alpha=0.10`, `gamma=0.04`, `clip=[0.001,0.999]`, `q_probe=0.20`, exact seeds `91001..96000`, 7 arms, stopping rule `n_pos>=10 & n_neg>=10`).
-  - All subsequent `v12` commits contain **zero scientific parameter changes** — only pure technical bug fixes (below) that failed strictly before running SUMO.
+### 1.2 本轮推进的科学动因与中心可证伪命题（为什么要改？）
 
----
+GPT-6 Astra 对 `145d5a1 / 5ef0e93` 的 14 页独立审阅明确认可 6 项真实进步（两波操作条件与观测分离、Barcelona 单因素 2×2 析因纠正旧归因、选择条件净收益 $B_A$ 符号反转 `+5.31 → −29.54`、不利结果全面回归 [`80.34%` / Paris 净害 / BCN `4L` 跨零 / 方向同时区间]、真实在线不行动探测、6-m 线圈+车道信息增量），认定**未发现故意造假、故意隐瞒或恶意作弊证据**，但指出 **11 组必须闭合的客观缺口（`F01–F11`）**，给出四维评分 **`8.0 / 7.0 / 6.5 / 7.5 = 7.25`**，最核心的四个机制/统计断点为：
+1. 动态闭环中用于反馈的**实得历史标签** $Y_i(\mathcal{H}_i, 0; \pi_{>i})$ 与用于评价覆盖率的**全程无控制反事实** $Y_i(\bar{0})$ 并非同一目标（`F01`）；
+2. 小校准池（BCN $n_0=5$、SLC $n_0=17$）将分位数秩 $k=\lceil(n+1)(1-\alpha)\rceil$ 截断至 $n$，偏离标准有限样本增广 Mondrian 规则（`F02`）；
+3. 自适应试验仅有 `6` 条独立校准历史，却把 `48` 个班次当作独立行做主要收益与方向自助重采样（`F03`）；
+4. 40 城“有向信号链”未用 `oneway` 标签、“exact Boeing WCC”未简化度-2 几何点（`F06`）；外加 `v11` 方案无执行前提交（`F07`）、NGSIM `[L-10, L+60]` 上门控单调缺口（`F08`）、`Table S1` 4 处 Lean 范围过宽（`F09`）、`B_A` 缺决策时前瞻规则与 Table 2 `Best-performing` 混称（`F10`）、主文/SI 残留工程审计行话与历史修 bug 炫耀（Astra §5.3），以及 `launch_v11_pipeline.py` 读写目录不一致（`F11`）。
 
-## 4. Internal Engineering & Provenance Items Moved Out of Submission Manuscript / SI
+因此，`v12.0` 彻底放弃“堆城市/堆定理/写审计日志”的旧习惯，将标题精简为无标点、无主动动词的 66 字符 **`Physical recovery and selective feedback in urban arterial control`**，围绕**单一锋利的科学命题**组织全文与 5 幅主图：
 
-### 4.1 Historical Benchmark Bug Fix (Removed from Discussion Lead)
-In early `v8` exploratory scripts, truncating movement-level pressure differences at zero and aggregating occupancy inflated uninformed Salt Lake City 0%-bypass max-pressure/backpressure delay to **`+46.1%..+55.4%`**. Implementing faithful signed Varaiya (2013, Eq. 21) and capacity-aware Grégoire et al. (2015, Eq. 5 / Alg. 1) in `v10.0` yielded **`-8.78%`** and **`-8.84%`** (`70%` wins). Per editorial discipline, this benchmark implementation correction is archived here rather than framed as a scientific discovery in the Discussion lead.
+> **城市干道上游限流改变的不只是交通延误，也改变用于判断限流是否必要的反事实证据。** 我们在同一事前锁定的物理连通队列回溢端点与 `t_0 + 69 s` 状态保存精确孪生分叉下检验：控制引发的滞留如何使实得标签与外部全基准分离、直接探测代价与下游策略级联谁占主导、标准增广与截断 Mondrian 在小/中校准池下何时分叉，以及基于单事件校准的决策时净收益规则在何种条件下成立或失效。
 
-### 4.2 Exact Lean 4 Identifier Mapping (`formal_proofs/CascadeWaveTheorems.lean`, 24 theorems, `rc=0`, 0 `sorry`, 0 `axiom`, 0 warnings)
+### 1.3 `v12.0` 事前锁定分阶段执行管线总表（`V12-0` → `V12-6`）
 
-| SI Table S1 # | Lean 4 declaration identifier |
-|---:|---|
-| 1 | `theorem_1a_two_front_exact_meeting` |
-| 2 | `theorem_1b_open_contact_positive_duration` |
-| 3 | `theorem_1b_grazing_equality_zero_duration` |
-| 4 | `theorem_1c_lag_ordering` |
-| 5 | `theorem_2a_secant_strictly_below_linear` |
-| 6 | `theorem_2b_exact_secant_corner_bounds` *(scope fixed: 2 corners)* |
-| 7 | `theorem_2c_green_ratio_non_monotonicity_counterexample` |
-| 8 | `theorem_3_horizon_inversion_monotone` |
-| 9 | `theorem_4a_exact_vehicle_conservation` *(scope fixed: 3-ledger identity)* |
-| 10 | `theorem_4b_upstream_storage_phase_boundary` |
-| 11 | `theorem_1d_initial_queue_two_front` |
-| 12 | `theorem_4c_normalized_gregoire_pressure_bounds` |
-| 13 | `theorem_4c_normalized_gregoire_pressure_endpoints` |
-| 14 | `theorem_4c_normalized_gregoire_pressure_monotone` |
-| 15 | `theorem_4d_common_od_finite_horizon_conservation` *(scope fixed: finite cohort regrouping)* |
-| 16 | `theorem_5a_auroc_rank_swap_extremality` |
-| 17 | `theorem_5b_gregoire2015_eq5_full_capacity_saturation` |
-| 18 | `theorem_5c_movement_continuous_green_bound` *(scope fixed: scalar residual budget)* |
-| 19 | `theorem_5d_matched_policy_breakeven_ppv` |
-| 20 | `theorem_5e_ipw_holdout_probe_unbiased_step` |
-| 21 | `theorem_2d_closed_blockage_demand_scaled_monotone_decreasing` |
-| 22 | `theorem_6a_trigger_conditional_net_benefit` |
-| 23 | `theorem_6b_standard_augmented_quantile_threshold` *(new `v12.0`)* |
-| 24 | `theorem_6c_two_world_ht_gap_identity` *(new `v12.0`)* |
+| 阶段 | 目标与闭合的 `F` 项 | 计算位置 / 作业 ID | 关键产物与核验状态 |
+| :--- | :--- | :--- | :--- | 
+| **V12-0** | **事前预注册提交 `daa9ec9`**；新增 Lean 4 `theorem_6b` / `6c`（`F01/F02`）；修复 `launch_v11_pipeline.py`（`F11`）；新增 9 项回归 Astra 夹具单测 | 本地 `lean` + `pytest` + `git commit` | Lean **`24/24`**（0 警告/0 `sorry`/0 公理）；pytest **`31/31`**；严格早于所有 `v12` HPC 提交 |
+| **V12-B1** | 零新仿真核查既有 24 片 `c1_live_r2` 事件键、`n=6` `t_5` 聚类 CI、Paris 双世界三口径覆盖、SLC `n=200` 4 格直接配对对比（`F01/F03/F10/F11`） | HPC `t45311`（1.38 s；补 `b0` 映射复跑 1.97 s） | `5,760/5,760` 唯一事件键（`0` 重复）；Paris `28/105` 分歧（`85.1% / 46.2% / 42.9%`）；SLC 4 格全齐 |
+| **V12-B2** | 零新仿真未舍入 `float64`（$\varepsilon=10^{-9}$ m）穷举 Peachtree 542 歧义实体上下门控穿越与并集最大值（`F08`） | 本地（10.32 s） | **`0` 下门 / `0` 上门穿越**；共同 `147` `[26,26]/[16,17]`；并集 `148` `[26,27]/[16,18]`，`≤44.7182 m` |
+| **V12-B3** | 零新仿真重建 40 城合法 `oneway` 有向信号链与度-2 简化 Boeing WCC（`F06`） | 本地（4.26 s；40/40 SHA-256 核验） | `14,204` 有向链（`162.1 m`, `12/23/5`）；WCC **`5,941 → 902 (−84.8%)`** vs 40-m 路径 **`911`** |
+| **V12-C1a** | 事前预注册 15-m 连通队列端点 `y_conn_25m` 校准与退化停止规则（`F04/F07`） | HPC `22/22` 分片（`t45312..t45337`） | **`1,100/1,100`** 唯一运行（`0` 碰撞/瞬移/违例）；SLC 剔除 `79/200` 假局部；Paris `199/200` 自动停测 |
+| **V12-C1b** | 事前预注册 **`n=20` 独立 4 班次历史/层** + `t_0+69 s` `saveState` 精确孪生分叉（`F01/F02/F03/F05/F10`） | HPC `60/60` 分片（`t45340..t45405`） | **`1,680/1,680`** 唯一班次 / **`6,720`** 事件 / `960` 外生槽（`0` 重复/瞬移/碰撞/违例/需求失配） |
+| **V12-4–5** | 5 幅主图 + SI Fig. S1；逐点校验 Source Data；零行话主文 & SI v12；双 PDF 零右溢；逐图逐页像素复核 | 本地 Python + XeLaTeX + PyMuPDF | `TOTAL_ERRORS=0`；**`2,217` 数值格逐点一致**；主文 15 pp / SI 13 pp 均 `0` 右溢；确定性双建一致 |
+| **V12-6** | 112 条纯 `v12` 作业台账、NGSIM/OSM 快照引脚、58 文件 SHA-256、本扩展总报、`claim_evidence_ledger` v12、本地 Git 提交 | 本地 Git | `4012f55` + 本审计提交，从未 `git push` |
 
-### 4.3 `v12.0` `scheduleurm` Job Ledger (`manifests/v12_scheduleurm_job_ledger.json`, 112 records)
-- **`canonical_v12_b1`: 1** (`t45311`, `1.38 s`; refreshed once after adding `b0` `c1_map[i]` paired baseline lookup, zero traffic).
-- **`canonical_v12_c1a`: 22** (`t45312..t45322, t45327..t45333, t45334..t45337`; `22/22` on disk, `1,100/1,100` unique, `0` dup/tel/col/sv).
-- **`canonical_v12_c1b`: 60** (`t45340..t45362, t45365..t45405`; `60/60` on disk, `1,680/1,680` unique shifts, `6,720/6,720` unique event records, `960` exogenous slots, `0` dup/tel/col/sv, `0` demand mismatches).
-- **`failed_pre_sumo_typo_batch`: 23** (`t45288..t45310`; failed immediately before SUMO launch due to `cal_s0_sorted → cal_scores_y0_sorted` and `build_corridor_specs_v8 → REAL_OSM_SPECS`; zero parameter change).
-- **`cancelled_uncertain_launch_ack_c1a`: 4** (`t45323..t45326`; zero live process/log after scheduler launch-ack timeout; relaunched identically as `t45334..t45337`).
-- **`cancelled_uncertain_launch_ack_c1b`: 1** (`t45364`; zero live process; relaunched identically as `t45404`).
-- **`failed_transient_traci_port_race`: 1** (`t45363` on `node006`; localhost TraCI TCP `getVersion` port collision `struct.error: unpack requires a buffer of 3 bytes` during 56-way parallel burst; relaunched identically as `t45405`).
+### 1.4 全系列精确仿真次数、键唯一性与安全核验算术总账（零重复、零虚计）
 
-### 4.4 Historical Static IPW Receipt & `v12.0` SHA-256 Checksums
-- **Historical `v10_1_slc_holdout_probing_ipw_summary.json`:** `sha256:2fb3f166241f00d2...`, `86,856 B` (unmodified since `v10.1`). **Explicit transparency note (`F11`):** no separate `scheduleurm` exit-status log survives for this historical direct-host run; historical process exit is therefore recorded as *not independently verified by scheduler log*.
-- **Deterministic Markdown rebuild (`v12.0`):** `DETERMINISTIC_MS=True`, `DETERMINISTIC_SI=True` (identical SHA-256 across consecutive builds).
-- Full SHA-256 table stored in `artifacts/remote_evidence/v12_closure_20261207/manifests/v12_sha256_receipts.json`:
-  - `docs/first_paper_v12_decisive_causal_closure_plan_2026-12-07.md`: `16,577 B` (`e1cd3ecfac374a12...`)
-  - `formal_proofs/CascadeWaveTheorems.lean`: `35,999 B` (`9f021ccd5d725882...`)
-  - `v12_b1_existing_live_and_paired_audit.json`: `236,217 B` (`dddc6c832097cc5e...`)
-  - `v12_b2_ngsim_exact_unrounded_gate_audit.json`: `2,263 B` (`540b1c733e758aee...`)
-  - `v12_b3_40city_true_directed_and_simplified_wcc.json`: `29,670 B` (`4e30c2c5a3e143e5...`)
-  - `v12_c1a_connected_endpoint_bundles.json`: `23,379 B` (`e414b17ffc37dd72...`)
-  - `v12_c1b_decisive_causal_bifurcation.json`: `237,070 B` (`a33355665d5c6310...`)
-  - `paper/manuscript_v12_nature_cities.md`: `52,216 B` (`52e0b42705cf98aa...`)
-  - `paper/manuscript_v12_nature_cities.pdf`: `667,267 B` (`8ac93d3c13db4497...`, 15 pp, `0` right overflows)
-  - `paper/supplementary_information_v12.md`: `54,275 B` (`2ec1b7ef63565d4e...`)
-  - `paper/supplementary_information_v12.pdf`: `355,287 B` (`9308955f023d10b1...`, 13 pp, `0` right overflows)
-  - `paper/source_data_v12/plotted_series_manifest.json`: `86,588 B` (`f5a869edad54d161...`, 79 series, 991 points, 2,217 exact numeric cells)
+| 套件 | 版本 | 证据角色 | 预期运行数 | 唯一键数 | 重复 | 需求失配 | 瞬移 | 微观碰撞告警 | 安全违例 |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 压力基准 & 同策略 `PPV*` (`r2_1600`) | v10.0 | 主静态固定事件 | 1,600 | 1,600 | 0 | 0 | 0 | **6** | 0 |
+| SLC 同钟基线 + 200 事反事实 (`r3_c1_c3`) | v10.0 | 主静态回放 | 3,100 | 3,100 | 0 | 0 | 0 | **4** | 0 |
+| SLC 旧单侧 40 班次敏感性 (`r3_shifts`) | v10.0 | 敏感性（SI Note 7） | 720 | 720 | 0 | 0 | 0 | 0 | 0 |
+| Paris 同钟迁移回放 (`v10_1_paris`) | v10.1 | 主静态回放 | 1,400 | 1,400 | 0 | 0 | 0 | 0 | 0 |
+| BCN-1875 异质 2–4 车道回放 (`v10_1_bcn`) | v10.1 | 主静态回放 | 1,400 | 1,400 | 0 | 0 | 0 | 0 | 0 |
+| BCN-1875 固定 360-s 4 车道 | v10.1 | 主静态固定事件 | 320 | 320 | 0 | 0 | 0 | 0 | 0 |
+| BCN 受控单因素 2×2 需求×协议 (`C2`) | v11.0 | 主静态析因 | 800 | 800 | 0 | 0 | 0 | 0 | 0 |
+| 三城局部接触 ≤25 m & 4 传感 (`C1-phys`) | v11.0 | 主静态传感层级 | 720 | 720 | 0 | 0 | 0 | 0 | 0 |
+| 双侧截断 110-min 重叠班次 (`c1_live_r2`, `n=6`) | v11.0 | **修订后开发验证** | 1,152 | 1,152 | 0 | 0 | 0 | 0 | 0 |
+| **新增连通队列端点校准 (`V12-C1a`)** | **v12.0** | **事前预注册 (`daa9ec9`)** | **1,100** | **1,100** | **0** | **0** | **0** | **0** | **0** |
+| **新增精确孪生因果分叉班次 (`V12-C1b`, `n=20`)** | **v12.0** | **事前预注册 (`daa9ec9`)** | **1,680** | **1,680** | **0** | **0** | **0** | **0** | **0** |
+| **合计（不含外生警报辅助与内部孪生子回放）** | **v10–v12** | — | **13,992** | **13,992** | **0** | **0** | **0** | **10** | **0** |
+| 辅助：旧外生警报压力测试（SI Note 7） | v9.0 | 辅助敏感性 | 1,000 | — | 0 | 0 | 0 | 0 | 0 |
+
+- **算术核对**：`v11` 累计 `11,212` + `V12-C1a` `1,100` + `V12-C1b` `1,680` = **`13,992`** 次（精确匹配主文与 SI `Table S15`；此外 `V12-C1b` 在 IPW 臂每次 `{1}` 警报执行的 `t_0+69 s` `saveState` 双分支评估孪生子回放不重复计入 `13,992` 主班次数，事件级记录 `6,720 = 1,680 × 4` 且独立外生槽 = `960 = 3 × 20 × 16`，`1,000` 次静态 IPW MC 亦不计入 SUMO 次数）。
 
 ---
 
-## 5. Honest, Uninflated Four-Dimension Comparison vs Three Published *Nature Cities* Papers
+## 二、事前预注册时间线与零参数漂移核验（响应 `F07`）
 
-Using Astra's exact 10-point editorial rubric (`±0.5` resolution; self-assessment — **not** an official journal score or guaranteed acceptance probability):
+| 试验批次 | 方案文件与时点证据 | 相对首次作业派发时间 | 实际执行 vs 方案差异 | 本版诚实分类 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`v11` `c1_live_r2`**（`t45030..t45053`） | `first_paper_v11_*.md` 文件系统 `mtime = 2026-12-06T11:06:05Z`，但**未单独提前 commit**（随 `145d5a1` 于 `13:11:08Z` 首次提交） | 仅文件系统 mtime 早于 `t44886`（`11:24:03Z`）18 分钟，缺乏独立不可篡改 Git 事前锚点 | `gamma: 0.02→0.04`、运行 `864→1,152`、班长 `130→110 min`、每班 `6→5` 事、层 `5→4`（无 BCN 20%） | **修订后开发验证（Developmental validation）**；原文件零回填、零覆盖 |
+| **`v12` `V12-C1a` + `V12-C1b`**（`t45312..t45405`） | `first_paper_v12_*.md` 随 **Git commit `daa9ec9`（`2026-12-07 16:17:59 +0800`）** 独立提交锁定（`sha256:e1cd3ecfac374a12...`） | **严格早于全部 `v12` `scheduleurm` 提交**（首批 `t45288` 晚于 `daa9ec9` 提交之后发起） | **零科学参数改动**：`N_traj=20`, `4 shifts/traj`, `5,400 s`, `4 events/shift`, `900 s` 间距, `1,200 s` 标签窗, `alpha=0.10`, `gamma=0.04`, `clip=[0.001,0.999]`, `q=0.20`, 种子 `91001..96000`, 7 臂与停止规则（`n_pos>=10 & n_neg>=10`）100% 一致 | **事前预注册确认性仿真试验（Pre-registered causal-bifurcation trial）** |
 
-| Paper | Importance & depth | Novelty | Readability & narrative | *Nature Cities* fit | Mean | Primary basis & honest structural distinction |
-|---|---:|---:|---:|---:|---:|---|
-| **Arora et al. (2026)**, *Nat. Cities* **3**, 591–598 | 9.0 | 8.5 | 8.5 | 9.5 | **8.88** | **Real-world 10-city switchback field routing experiment** connecting live action & measured speed/time (emissions modeled). **Ahead of `v12.0` on field causal authority.** |
-| **Wang, Saiz & Li (2024)**, *Nat. Cities* **1**, 642–653 | 8.5 | 8.5 | 8.5 | 9.0 | **8.63** | Global cross-city associative framework linking natural fragmentation → higher density & impeded transport/growth. Broad empirical scale (associational, not signal control). |
-| **Fang et al. (2026)**, *Nat. Cities* **3**, 89–101 | 8.5 | 8.0 | 8.0 | 9.0 | **8.38** | Model-based cascading flood economic stress-test across 306 Chinese cities (no field trial). Shows rigorous model-driven urban mechanisms are publishable in *Nature Cities*. |
-| *Prior `v11.0` (Astra external baseline)* | *8.0* | *7.0* | *6.5* | *7.5* | *7.25* | Blocked by F01/F02/F03/F06/F07, audit-log prose clutter, unclustered `n=6` CIs, and missing direct twin bifurcation. |
-| **Current `v12.0` (self-assessed projection)** | **8.5** | **8.2** | **8.2** | **8.4** | **8.33** | **Major jump (`+1.08`)**: pre-registered commit `daa9ec9`, `n=20` histories, connected spillback (`79/200` false-local discovery), exact `saveState` twin two-world gap & probe-cost cascade decomposition (`81%–97%` cascade vs direct cost, opposite sign on SLC 20%), honest ex-ante net-benefit carryover failure (`−180.86`, `P=0.0042`), clean active-verb-free prose & 5 focused figures (`FigS1` in SI). |
+**`daa9ec9..4012f55` 期间 `scripts/remote/v12_closure/` 仅有的纯技术 bug 修复（零参数漂移证据）**：
+1. `run_v12_c1_causal_bifurcation_worker.py`（仅 `−7 / +5` 行，全部位于 `_prepare_static()`）：`v8.build_corridor_specs_v8(...)` 改为既有真实函数 `v8.REAL_OSM_SPECS` + `v8.prepare_city_runtime_v8(...)`（修复首批 `t45288..t45310` 在启动 SUMO 前即报 `AttributeError` 退出）。
+2. `run_v12_b3_osm40_directed_and_wcc.py`（仅 `−2 / +2` 行）：道路集合从误含 `unclassified/residential/living_street` 改回与 `v10/v11` 完全一致的 `arterial_types = {trunk, primary, secondary}`、`all_types = arterial_types | {tertiary}`，从而精确复现 `2,398 / 2,393 / 911 / 5,941` 整数基线。
+3. `run_v12_b2_ngsim_exact_gate_audit.py`：修复辅助加载器函数名、信号目录子路径 `Converted CSV files` 与 `(bg, by, br)` 元组索引顺序，精确复现 `147 / 148` Peachtree 周期宇宙。
+4. `run_v12_b1_existing_live_audit.py`：修复 JSON 键名 `cal_scores_y0_sorted` 及 `common_od_delay_vehh` 回退，并补齐 SLC `b0` 基线 `c1_map[i]` 映射以输出全部 4 格直接配对对比。
+5. `launch_v12_pipeline.py`：增加幂等 `_active_sigs()` 防重、6 次退避重试、`timeout=45s` 与 `--no-dispatch` 非阻塞选项。
 
-### Candid Assessment: Where `v12.0` Leads, Matches, or Trails
-- **Where `v12.0` genuinely advances beyond `v11.0` and is competitive with Fang et al. (2026):** Rigorous pre-registered causal separation (`saveState` twin counterfactuals), multi-layer verification (`24` Lean algebraic lemmas + `31` regression fixtures + `2,217`-cell pointwise Source Data parity), discovery that *downstream policy cascades dominate direct probing penalties* and *single-event cost calibration breaks under carryover*, plus transparent reporting of every unfavorable/null/degenerate result.
-- **Where `v12.0` does NOT claim superiority over Arora et al. (2026) or Wang et al. (2024):** Closed-loop signal interventions remain microscopic simulations across **three corridors** with exogenous diversion (`0%/20%`), not a live municipal switchback signal trial across ten cities (Arora et al.) or a global multi-hundred-city empirical outcome regression (Wang et al.). **We explicitly avoid inflating our self-score above Arora (8.88) or Wang (8.63);** independent external re-review is required to judge whether the editorial score crosses *Nature Cities*' acceptance threshold.
+---
+
+## 三、逐项推进与修改记录及其科学依据矩阵（`F01–F11` + `R01–R30` 继承复核）
+
+### 3.1 `F01–F11` 全部 11 组独立审阅问题闭环矩阵
+
+| 编号 | 级别 | Astra `v11` 审阅问题 | `v11.0` 具体缺陷 | `v12.0` 具体修改与证据 | 修改依据与理由 | 定位 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **F01** | P1 | 动态反馈标签与评价反事实不一致 | 反馈用实得 $Y_i(\mathcal{H}_i,0;\pi_{>i})$，评价用全基准 $Y_i(\bar{0})$，单步 IPW 不抹除历史滞留差 | (a) Lean 新增 `theorem_6c` 证得单步 HT 相对 $e_{\mathrm{base}}$ 残余 $e_{\mathrm{hist}}-e_{\mathrm{base}}$；(b) `V12-B1` 揭示 Paris `28/105 (26.7%)` 未限流分歧（`85.1%` 未加权实得 / `46.2%` IPW 实得 / `42.9%` 外基准）；(c) `V12-C1b` 在每次 `{1}` 警报以 `saveState` 分叉 $\pi_{>i}=0$ 精确孪生，实测 **`15.5% / 21.2%`** 孪生 vs 全基准分歧、**`9.1% / 3.8%`** $\pi_{>i}$ 干扰及 **`+3.3–+4.1 pp`** 负覆盖差。 | 只有在同一决策前状态分叉并固定后续动作，才能把历史滞留、未来动作干扰与当前动作效应从数学和物理上拆干净。 | Table 1, Fig. 5b, SI Alg. S2 / Table S12–S13 |
+| **F02** | P1 | 小校准池分位数截断偏离标准 Mondrian | $k=\lceil(n+1)(1-\alpha)\rceil$ 夹紧至 $n$，BCN $n_0=5$ 第一步即截断 | (a) Lean 新增 `theorem_6b` 证得 $k>n \iff (n+1)a_n<a_d$；(b) `test_v12` 回归 Astra 人工反例；(c) `V12-C1b` **并列运行**标准增广（`k>n` 返 `1.0`）与截断最大秩两臂：SLC `n_0=59` 在 IPW-20% 步长下实发分叉（警报降 `57.8%→54.4%` / `52.8%→48.8%`），BCN 零负探测故一致（`65.0%`）。 | 如实命名并同场对照两种有限样本规则，避免把截断规则冒充标准有限样本保证。 | Main Results, Fig. 5c–d, SI Alg. S2 / Table S13 |
+| **F03** | P1 | 独立推断单位与跨班连续性不一致 | 48 班共享 6 条校准历史却按 48 行 bootstrap；跨班连续性表述易被误解为车辆连续 | (a) 明确声明“**班内 4/5 次阻塞车辆与信号连续；跨班仅校准状态延续、车辆重置**”；(b) `V12-B1` 将 `c1_live_r2` 严格按 `n=6` 历史重聚 `t_5` CI（Paris 与 SLC20 `PriorCal` 均跨零）；(c) `V12-C1b` 扩展至 **`n=20` 条完全独立自适应历史/层**（`t_19` CI + 精确双侧 Wilcoxon）。 | 自适应策略的后班动作依赖前班反馈，独立随机化单位必须是完整校准历史而非共享历史的单个班次。 | Table 1, Fig. 5d, SI Table S12–S13 |
+| **F04** | P1/P2 | 局部停车接触 ≤25 m 不等于下游连通回溢 | 常规红灯队列或孤立停车满足 `y_local_25m`；live 跨城目标不统一 | 新增 15-m 车头间距连通队列端点 `y_conn_25m`（从阻塞段/下游停车线种子逆流追踪，SI Alg. S1）：`V12-C1a` 剔除 SLC **`79/200 (39.5%)`** 与 BCN `7/200` 孤立假局部接触（SLC $\rho: 0.686→0.9496$）；**Paris `199/200 (99.5%)` 自动触发事前停止规则停测，零事后换阈值**。 | 只有要求队列从下游受损点连续延伸至上游入口，才能区分真实事故回溢与上游路口常规孤立停车。 | Main Results, Fig. 5a, SI Alg. S1 / Table S7 |
+| **F05** | P2 | `1.61 pp` 归因为 27 次探测直接成本过强 | 将完整策略差（含权重、$\alpha$、后续动作级联）全归为直接探测物理代价 | (a) 开发验证 `1.61 pp`（`+13.11 [-4.60, +30.82]`）准确改述为完整策略差；(b) `V12-C1b` 用 `saveState` 双分支精确分解总差 = 窗口内直接探测代价 + 下游策略级联：**BCN `+13.96 = +2.65 (19.0%) + +11.31 (81.0%)`；SLC 0% `+48.52 = +1.25 + +47.27`；SLC 20% `-54.49 = +3.04 + -57.54`**。 | 揭示“下游策略级联主导（甚至反转）直接探测代价”反而成为全篇最具原创性的因果机制发现之一。 | Main Results/Disc., Fig. 5c, SI Table S13 |
+| **F06** | P1/P2 | 40 城“有向链”忽略 `oneway`、“exact Boeing WCC”未做度-2 简化 | 双向建邻接、无序端点去重；原始未简化图含大量度-2 几何点导致 `5,941` 虚假分裂 | `V12-B3` 严格遵循 OSM `oneway`/环岛合法方向（`14,204` 有向链、`40/40` 城、中位 `162.1 m`）并在 WCC 前折叠冗余度-2 顶点（**`5,941 → 902`, `−84.8%`**，与 40-m 路径 **`911`** 仅差 `0.99%`）；用 `test_v12` 回归 Astra 对撞 T 口与度-2 顶点夹具；静态地图移入 **SI Fig. S1**。 | 消除实现与术语错配，并避免主文放置静态全球地图制造“40 城控制已验证”的视觉暗示。 | Main Results, SI Note 6 / Fig. S1 / Table S14 |
+| **F07** | P1 | `v11` 方案参数与实跑不一致且缺事前提交证据 | 无独立运行前 commit；`gamma`/班长/事件数/层数有改动 | 诚实将 `v11` `c1_live_r2` 归为*修订后开发验证*（绝不回填旧计划）；`v12` 先以真实事前 commit **`daa9ec9`（`16:17:59 +0800`）** 锁定方案再派发全部 HPC 作业，且后续 zero scientific parameter drift（见第二节）。 | 预注册是可核验的时点证据而非事后修辞。 | §二, Main Table 1 / Methods, SI Table S12–S13 |
+| **F08** | P1/P2 | NGSIM `[L-10, L+60]` 上门控可删车破坏单调性；并集最大值缺计算；舍入外包不足 | 用两位小数反推；未检查 `dr > L+60` 穿越；未独立计算 `union148` 上界；残余容量两点例措辞易混 | `V12-B2` 以未舍入 `float64`（$\varepsilon=10^{-9}$ m）穷举全部 `542/542` 实体逐帧记录：**`0` 下门 / `0` 上门穿越**；共同 `147` `[26,26]`（余量 `0.202 m`）/`[16,17]`（`0.071 m`）；并集 `148` `[26,27]/[16,18]` 独立证得 `≤44.7182 m`；删除残余供给两点例“非单调转折”过强措辞。 | 只有实证排除上门控穿越并以未舍入精度向外包络，完整预处理路径的严格界才真正成立。 | Main Results, Fig. 1b, SI Note 4 / Table S6 |
+| **F09** | P2 | `Table S1` 4 处 Lean 映射范围过宽；以定理数代替新颖性 | `2b` 写成参数盒、`4a` 写成单元动力学、`4d` 写成连续积分、`5c` 写成状态机不变量 | 逐条修正 `Table S1` 全部 4 处映射（两角点求值 / 三账本恒等 / 有限乘积和重排 / 单步标量余量不等式）并补齐 Prop. 23–24；原始 Lean 函数名移出 SI 至本档案 §5.2；主文撤除“22 条定理”炫耀式表述。 | 形式化证明的价值在于精确代数防错与边界诚实，而非数量堆砌。 | SI Table S1, 本报告 §5.2 |
+| **F10** | P1/P2 | 事后 `B_A` 恒等式非可执行规则；Table 2 `Best-performing` 混称 | 单靠事后分解无法在决策时定动作；跨不同目标把赢家称“统一最优”；缺直接配对对比 | (a) Table 2 撤除 `Best-performing`，改为同制度直接配对策略取舍表；(b) `V12-B1` 补齐 SLC `n=200` 4 格直接配对 CI；(c) `V12-C1b` 事前预注册检验决策时 `ExAnte_NetBenefit`（诚实报告 BCN/SLC 0% 追平 `Always` **及 SLC 20% 滞留失败 `-180.86, P=0.0042`**）。 | 可操作的决策规则必须在决策时仅凭可见特征与先验校准独立检验，并同等呈现其失效边界。 | Table 2, Fig. 5d, SI Table S8 / S13 |
+| **F11** | P2 | `launch_v11` 目录错配；事件级键缺拒重；CSV 门禁未核每点数值；IPW 缺退出日志 | `wave2_live` 写 `c1_live/` 而 `pull_all` 读 `c1_live_r2/`；只核 `(panel,series)` 存在性 | (a) 修复 `launch_v11_pipeline.py`（`--live-subdir c1_live_r2` + `--dry-run`）与 `launch_v12_pipeline.py`（`resolve_dirs` + `--dry-run`），纳入 `test_v12`；(b) 核验 `v11` `5,760/5,760` 与 `v12` `6,720/6,720` 唯一事件键；(c) `verify_v12` 升级为 **`2,217` 数值格精确逐点校验**（`x/y/ci_lo/ci_hi/row_count`）；(d) 原始 `v10_1` IPW 明确记录“无独立调度退出日志”。 | 确保干净目录复现路径闭合、图件与 Source Data 逐数一致、历史凭据不夸大。 | `launch_v11/v12`, `verify_v12`, 本报告 §9 |
+
+### 3.2 `R01–R30` 继承问题跨轮总状态速查（对照 Astra §3 裁定）
+
+- **已在 `v11.0` 获 Astra 确认修复/说明边界并原样保留（15 项）**：`R06`（`80.34%` 完整披露）、`R08`（BCN 800 次 2×2 单因素析因；协议明确作组合因子）、`R09`（IMD×0.070 情景身份）、`R11`（`q_res=0` 严格递减 `theorem_2d`）、`R12`（描述性间距箱，无全球操作律）、`R13`（UDOT 共同入流 + 原生观测算子）、`R16`（线圈占有率 FPR vs 冲刷 FNR）、`R19`（`10` 次历史碰撞与作业台账）、`R21`（Wang 2024 **增加**密度方向）、`R22`（HT 1952 / CAP / Wang–Simeone 区分）、`R24`（CA 回顾目录回放）、`R27`（4 传感层级边界）、`R28`（BCN 2L/3L/4L 分层，`4L` 跨零）、`R29`（状态退出、660-s 上限与共享车道近似）、`R03`（证据层级隔离，已进一步补齐跨班物理重置说明）。
+- **在 `v11.0` 被裁定“未闭合 / 部分修复”、本轮 `v12.0` 通过 `F01–F11` 实质收口（15 项）**：`R01`（→`F04` 连通队列 `y_conn_25m`）、`R02`（→`F07` 事前 `daa9ec9` 锁定 + `v11` 归开发验证）、`R04`（→`F02` 标准增广 vs 截断并列验证）、`R05`（→`F01/F05` 双世界孪生 + 探测代价分解）、`R07`（→`F10` 前瞻 `ExAnte_NetBenefit` + 直接配对表）、`R10`（→`F08` 未舍入上下门控穷举 + 并集最大值）、`R14`（→`F06` 合法 `oneway` 有向链 + 度-2 简化 WCC）、`R15`（→`F09` 修正 4 处 `Table S1` 范围）、`R17`（→`F03` 班次改按独立历史聚类）、`R18`（→`F11` launcher 统一 + 事件键拒重）、`R20`（→`F11` `2,217` 格逐点校验）、`R23`（→Astra §5.3 / 本报告 §5.5 清除工程行话/历史修 bug/SI 原始日志）、`R25`（→`F01/F04` 统一 `y_conn_25m` 与反事实定义）、`R26`（→`F07` 事前锁定参数）、`R30`（→`F11` 诚实标注历史 IPW 缺独立调度退出日志）。
+
+---
+
+## 四、本轮全部新增定量结果速查快照（100% 直读不可变 JSON）
+
+### 4.1 `V12-B1`：既有 `c1_live_r2` 按 `n = 6` 独立历史重聚（`t_5` 95% CI vs 旧 48 行 bootstrap）与双世界分歧
+
+- **事件键完整性**：预期 `5,760` | 实读 `5,760` | 唯一 **`5,760`** | 重复 **`0`** | `exact_1to1 = True` | 外生阻塞槽 **`960`** | 独立校准历史/层 **`6`**。
+
+| 层 | 策略臂 | 班均 Δveh-h | 班均 % | 旧 48 行 CI | **新 `n=6` `t_5` 95% CI** | 精确 Wilc. P | 未限流标签分歧 | 负覆盖（实得 / IPW实得 / 外基准） |
+| :--- | :--- | ---: | ---: | :--- | :--- | ---: | ---: | :--- |
+| SLC 0% | Always | -740.1 | -43.83% | `[-1181.0, -319.0]` | **`[-1480.1, -0.2]`** | 0.0625 | 0/0 | NA / NA / 100.0% |
+| SLC 0% | PriorCal | -70.3 | -4.16% | `[-142.0, -14.3]` | **`[-129.4, -11.3]`** | 0.0625 | 11/222 | 100.0% / 100.0% / 97.6% |
+| SLC 0% | Censored | -44.5 | -2.64% | `[-265.3, +189.6]` | **`[-380.4, +291.4]`** | 0.6875 | 14/213 | 100.0% / 100.0% / 95.1% |
+| SLC 0% | IPW-15% | -21.5 | -1.27% | `[-238.1, +212.6]` | **`[-353.9, +310.9]`** | 1.0000 | 11/218 | 100.0% / 100.0% / 97.6% |
+| SLC 0% | Oracle | -702.7 | -41.62% | `[-1151.3, -257.8]` | **`[-1446.5, +41.2]`** | 0.0625 | 24/41 | 100.0% / 100.0% / 95.1% |
+| SLC 20% | Always | -605.2 | -31.23% | `[-1182.8, -37.7]` | **`[-1026.5, -183.8]`** | 0.0312 | 0/0 | NA / NA / 95.1% |
+| SLC 20% | PriorCal | -226.7 | -11.70% | `[-494.5, -19.8]` | **`[-545.0, +91.7]`** | 0.1562 | 18/210 | 100.0% / 100.0% / 98.4% |
+| SLC 20% | Censored | -158.8 | -8.20% | `[-461.6, +118.5]` | **`[-619.4, +301.8]`** | 0.3125 | 29/199 | 100.0% / 100.0% / 96.7% |
+| SLC 20% | IPW-15% | -143.7 | -7.42% | `[-445.8, +131.4]` | **`[-607.4, +319.9]`** | 0.5625 | 26/203 | 100.0% / 100.0% / 96.7% |
+| SLC 20% | Oracle | -536.6 | -27.69% | `[-1090.2, +8.9]` | **`[-928.1, -145.0]`** | 0.0312 | 26/61 | 100.0% / 100.0% / 98.4% |
+| BCN 0% | Always | -153.5 | -18.79% | `[-173.2, -132.2]` | **`[-172.9, -134.1]`** | 0.0312 | 0/0 | NA / NA / NA |
+| BCN 0% | PriorCal | -146.7 | -17.96% | `[-167.2, -125.0]` | **`[-167.6, -125.9]`** | 0.0312 | 0/28 | NA / NA / NA |
+| BCN 0% | Censored | -146.7 | -17.96% | `[-167.2, -125.0]` | **`[-167.6, -125.9]`** | 0.0312 | 0/28 | NA / NA / NA |
+| BCN 0% | IPW-15% | -133.6 | -16.36% | `[-155.1, -111.7]` | **`[-170.5, -96.8]`** | 0.0312 | 0/54 | NA / NA / NA |
+| BCN 0% | Oracle | -153.5 | -18.79% | `[-173.2, -132.2]` | **`[-172.9, -134.1]`** | 0.0312 | 0/0 | NA / NA / NA |
+| Paris 0% | Always | +22.9 | +2.30% | `[-10.4, +57.5]` | **`[-6.1, +52.0]`** | 0.1562 | 0/0 | NA / NA / 40.5% |
+| Paris 0% | PriorCal | +45.0 | +4.52% | `[+5.5, +85.5]` | **`[-12.0, +102.1]`** | 0.0938 | 16/56 | 100.0% / 100.0% / 40.5% |
+| Paris 0% | Censored | +45.0 | +4.52% | `[+5.5, +85.5]` | **`[-12.0, +102.1]`** | 0.0938 | 16/56 | 100.0% / 100.0% / 40.5% |
+| Paris 0% | IPW-15% | +39.4 | +3.95% | `[+4.9, +76.3]` | **`[-12.6, +91.3]`** | 0.0938 | 28/105 | 85.1% / 46.2% / 42.9% |
+| Paris 0% | Oracle | +34.5 | +3.46% | `[+4.2, +67.3]` | **`[+4.5, +64.5]`** | 0.0625 | 12/42 | 63.3% / 100.0% / 45.2% |
+
+**SLC `n = 200` 单事件回放 4 格直接配对对比（`veh-h/事件`，10,000 次配对自助 95% CI；括号内为双侧配对 Wilcoxon 符号秩 `P` 值，JSON 保留 6 位小数故 `<5e-7` 存为 `0.0`，重尾分布下均值 CI 跨零与秩检验显著可并存）：**
+
+| 单元 | Always − Ref. ACI `{1}` | Always − Cens. ACI `{1}` | Always − PriorCal | Ref. − Cens. ACI `{1}` |
+| :--- | :--- | :--- | :--- | :--- |
+| 0% 定向柔限流 | -3.25 `[-21.08, +14.23]` (P=0.003951) | -9.32 `[-24.50, +5.08]` (P=0.000687) | -5.71 `[-22.78, +11.29]` (P=0.009049) | -6.06 `[-16.41, +2.51]` (P=0.811536) |
+| 0% 固定保持 | +3.46 `[-11.65, +18.39]` (P<1e-6) | -5.54 `[-18.25, +6.61]` (P<1e-6) | +0.98 `[-13.40, +15.44]` (P<1e-6) | -9.00 `[-18.86, -1.23]` (P=0.083920) |
+| 20% 定向柔限流 | -24.72 `[-43.30, -7.35]` (P=0.096804) | -19.69 `[-35.80, -5.00]` (P=0.007016) | -25.43 `[-43.79, -8.21]` (P=0.179337) | +5.02 `[-4.01, +14.55]` (P=0.207617) |
+| 20% 固定保持 | -1.84 `[-18.87, +14.46]` (P<1e-6) | -4.19 `[-19.56, +10.27]` (P<1e-6) | -2.60 `[-19.53, +13.76]` (P=2e-06) | -2.35 `[-10.58, +5.40]` (P=0.438931) |
+
+### 4.2 `V12-B2`：NGSIM Peachtree 未舍入 `float64` 上下门控与严格外向界（$\varepsilon = 10^{-9}$ m）
+
+- 歧义车长实体检查：**`542 / 542`**；下门（`L-10`）穿越行 **`0`**；上门（`L+60`）穿越行 **`0`**；单调性违例 **`0`**；耗时 `10.32 s`。
+- 三全局情景（未舍入）：`min` (`n=147`): `≥5 m = 26`, `≥10 m = 16`, `max = 44.718122 m`；`tiebreak` (`n=148`): `27 / 18 / 44.718122 m`；`max` (`n=148`): `27 / 18 / 43.864682 m`。
+- 严格外向混合界：共同 **`n = 147`** → `≥5 m` **`[26, 26]`**（最小余量 **`0.202143 m`**），`≥10 m` **`[16, 17]`**（最小余量 **`0.071202 m`**），`max ≤ 44.7182 m`；并集 **`n = 148`**（唯一准入边界周期 `1245-0100|sec3|SB|ln1|g3361`：`upper_hit=False`，`growth ∈ [19.6459, 20.8346] m`）→ `≥5 m` **`[26, 27]`**，`≥10 m` **`[16, 18]`**，**独立证得 `union_max_provable = True`、`max ≤ 44.7182 m`**。
+
+### 4.3 `V12-B3`：全球 40 城 OSM 合法 `oneway` 有向信号链与度-2 简化 Boeing WCC
+
+- 原始 Overpass 快照 SHA-256 核验：**`40 / 40` 城通过**；动脉段总数 `132,590`，其中单行/环岛段 **`103,929`（`78.38%`）**；边界裁剪操作 `2,398` = **`2,393` 唯一动脉段**。
+- 信号链对比：合法 `oneway` 有向信号链 `L_sig,dir` = **`40/40` 城、`14,204` 条有序链、城中位 `162.1 m`、汇总中位 `137.1 m`、分箱 `[12, 23, 5]`**（vs 无向几何链 `11,761` 链、城中位 `164.8 m`）。
+- 簇合并 WCC 对比：原始未简化顶点诱导 WCC = **`5,941`** → 度-2 几何点简化后 Boeing WCC = **`902`（骤降 `−84.8%`、`−5,039` 个虚假分裂）** vs 40-m 全图最短路规则 **`911`**（仅差 `9` 个 = `0.99%`）。
+
+### 4.4 `V12-C1a`：事前预注册连通队列端点 `y_conn_25m` 校准与退化停测（`1,100` 次）
+
+| 城市（临界街区） | 局部接触 `≤25 m` | 连通 `y_conn_25m` | 持续 5-s 连通 | 孤立假局部 (/200) | Spearman ρ vs ρ_crit | cal AUROC (`n0/n1`) | 准入裁定 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| SLC (402.0 m) | 71.0% | 31.5% | 30.5% | **79/200** | 0.9496 | 0.9144 (59/41) | 合格 (`y_conn_25m`) |
+| BCN-1875 (151.2 m) | 92.0% | 88.5% | 87.0% | **7/200** | 0.6762 | 0.7303 (11/89) | 合格 (`y_conn_25m`) |
+| Paris (201.9 m) | 100.0% | 99.5% | 99.5% | **1/200** | 0.4932 | 停测 | **事前终止规则停测** |
+
+- 事前 `ExAnte_NetBenefit` 校准阈值（仅用 `cal 101..200` 配对反事实，零接触 `C1b`）：
+  - `slc_b0`：$G_{\mathrm{cal}} = +53.61$ veh-h，$C_{\mathrm{cal}} = +1.09$ veh-h → 阈值 $p_{\mathrm{thr}} = 0.0200$（`selective_threshold`）。
+  - `slc_b20`：$G_{\mathrm{cal}} = +35.04$ veh-h，$C_{\mathrm{cal}} = +23.79$ veh-h → 阈值 $p_{\mathrm{thr}} = 0.4043$（`selective_threshold`）。
+  - `bcn1875_b0`：$G_{\mathrm{cal}} = +2.24$ veh-h，$C_{\mathrm{cal}} = -5.30$ veh-h → 阈值 $p_{\mathrm{thr}} = 0.0000$（`always_act_cal_dominates`）。
+
+### 4.5 `V12-C1b`：事前预注册精确孪生因果分叉完整成绩表（`1,680` 班次 / `n = 20` 独立历史/层）
+
+| 层 (`cal n0`) | 策略臂 | 警报 / 实执行 % (探测数) | 空集 % | 负覆盖（孪生 / 外基准） | 孪生分歧 (`{1}` / 探测 `π_{>i}`) | 班均 Δveh-h (`t_19` 95% CI) | 班均 % | Wilc. P | 胜率 |
+| :--- | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: |
+| SLC 0% (59) | `Always_Meter` | 58.8 / 100.0 (0) | 0.0% | — / 66.2% | — | -233.77 `[-436.49, -31.04]` | -22.70% | 0.02664 | 14/20 |
+| SLC 0% (59) | `ExAnte_NetBenefit` | 59.1 / 97.8 (0) | 0.0% | — / 66.2% | — | -225.09 `[-426.57, -23.59]` | -21.86% | 0.02958 | 14/20 |
+| SLC 0% (59) | `PriorCal_Prob` | 59.1 / 59.1 (0) | 0.0% | — / 66.2% | — | -203.08 `[-364.28, -41.88]` | -19.72% | 0.02148 | 15/20 |
+| SLC 0% (59) | `Mondrian_Aug_Censored` | 59.1 / 59.1 (0) | 0.0% | — / 66.2% | — | -203.08 `[-364.28, -41.88]` | -19.72% | 0.02148 | 15/20 |
+| SLC 0% (59) | `Mondrian_Aug_IPW20` | 54.4 / 44.1 (33) | 0.0% | 71.5% / 68.2% | 27/174 / 3/33 | -154.56 `[-272.12, -37.01]` | -15.01% | 0.008308 | 15/20 |
+| SLC 0% (59) | `Mondrian_Cap_IPW20` | 57.8 / 47.5 (33) | 0.0% | 70.1% / 67.5% | 29/185 / 3/33 | -156.07 `[-272.71, -39.42]` | -15.15% | 0.00639 | 15/20 |
+| SLC 20% (59) | `Always_Meter` | 54.7 / 100.0 (0) | 0.0% | — / 63.8% | — | -119.36 `[-315.33, +76.61]` | -13.30% | 0.1769 | 14/20 |
+| SLC 20% (59) | `ExAnte_NetBenefit` | 55.6 / 53.1 (0) | 0.0% | — / 66.5% | — | +61.50 `[-118.85, +241.84]` | +6.85% | 0.7012 | 11/20 |
+| SLC 20% (59) | `PriorCal_Prob` | 55.9 / 55.9 (0) | 0.0% | — / 66.5% | — | +78.66 `[-93.88, +251.20]` | +8.76% | 0.5459 | 11/20 |
+| SLC 20% (59) | `Mondrian_Aug_Censored` | 55.9 / 55.9 (0) | 0.0% | — / 66.5% | — | +78.66 `[-93.88, +251.20]` | +8.76% | 0.5459 | 11/20 |
+| SLC 20% (59) | `Mondrian_Aug_IPW20` | 48.8 / 40.6 (26) | 0.0% | 76.4% / 73.0% | 33/156 / 1/26 | +24.17 `[-115.39, +163.72]` | +2.69% | 0.8695 | 11/20 |
+| SLC 20% (59) | `Mondrian_Cap_IPW20` | 52.8 / 43.8 (29) | 0.0% | 74.5% / 70.4% | 34/169 / 1/29 | +13.86 `[-123.76, +151.49]` | +1.54% | 1 | 10/20 |
+| BCN 0% (11) | `Always_Meter` | 65.6 / 100.0 (0) | 0.0% | — / 100.0% | — | -93.16 `[-106.71, -79.60]` | -14.52% | 2e-06 | 20/20 |
+| BCN 0% (11) | `ExAnte_NetBenefit` | 65.6 / 100.0 (0) | 0.0% | — / 100.0% | — | -93.16 `[-106.71, -79.60]` | -14.52% | 2e-06 | 20/20 |
+| BCN 0% (11) | `PriorCal_Prob` | 64.7 / 64.7 (0) | 0.0% | — / 100.0% | — | -56.35 `[-73.29, -39.41]` | -8.78% | 2.7e-05 | 18/20 |
+| BCN 0% (11) | `Mondrian_Aug_Censored` | 64.7 / 64.7 (0) | 0.0% | — / 100.0% | — | -56.35 `[-73.29, -39.41]` | -8.78% | 2.7e-05 | 18/20 |
+| BCN 0% (11) | `Mondrian_Aug_IPW20` | 65.0 / 51.2 (44) | 0.0% | 100.0% / 100.0% | 0/208 / 0/44 | -42.40 `[-57.42, -27.38]` | -6.61% | 0.00021 | 19/20 |
+| BCN 0% (11) | `Mondrian_Cap_IPW20` | 65.0 / 51.2 (44) | 0.0% | 100.0% / 100.0% | 0/208 / 0/44 | -42.40 `[-57.42, -27.38]` | -6.61% | 0.00021 | 19/20 |
+
+**精确探测代价分解与关键直接配对对比（`n = 20` 独立历史，单位 `veh-h/班次`）：**
+
+| 层 | 总差 `Aug_IPW20 − Cens` (`t_19` CI, P) | **直接窗口孪生探测代价** | **残余下游策略级联** | `Aug − Cap IPW20` | `Always − ExAnte` (`t_19` CI, P) |
+| :--- | :--- | ---: | ---: | :--- | :--- |
+| SLC 0% | +48.52 `[-58.85, +155.88]` (P=0.1297) | **+1.25** | **+47.27** | +1.50 `[-0.67, +3.67]` | -8.68 `[-34.62, +17.26]` (P=0.9375) |
+| SLC 20% | -54.49 `[-175.41, +66.42]` (P=0.5771) | **+3.04** | **-57.54** | +10.30 `[-14.41, +35.02]` | -180.86 `[-313.58, -48.14]` (P=0.004221) |
+| BCN 0% | +13.96 `[+6.42, +21.49]` (P=0.00079) | **+2.65** | **+11.31** | +0.00 `[+0.00, +0.00]` | +0.00 `[+0.00, +0.00]` (P=1) |
+
+---
+
+## 五、代码、形式化命题、单测、图件与零行话体例改动明细（含移出投稿 SI 的内部档案）
+
+### 5.1 历史基准 Bug 修复归档（已从 Discussion 首段移出）
+
+早期 `v8` 探索脚本因将转向级压力差截断于零并按占有率聚合，导致盐湖城 0% 旁路未告知压力基准延误虚高至 **`+46.1%..+55.4%`**；在 `v10.0` 纠正为忠实有符号 Varaiya (2013, Eq. 21) 与容量感知 Grégoire (2015, Eq. 5 / Alg. 1) 后降至 **`-8.78%`** 与 **`-8.84%`**（70% 胜率）。遵照 *Nature Cities* 编辑规范（聚焦最终正确算法之间的科学发现，不将历史修 bug 渲染为科学反转），该纠错记录仅保留于本内部档案，主文仅呈现最终正确算法比较。
+
+### 5.2 Lean 4 原始标识符完整映射表（`22 → 24` 定理，已从投稿 SI `Table S1` 移出）
+
+源文件：[`formal_proofs/CascadeWaveTheorems.lean`](../../formal_proofs/CascadeWaveTheorems.lean)（`rc=0`，`0` 警告，`0` `sorry`，`0` 自定义 `axiom`）。
+
+| SI Table S1 # | Lean 4 声明标识符 | `v12.0` 变更说明 |
+| ---: | :--- | :--- |
+| 1 | `theorem_1a_two_front_exact_meeting` | 保留 |
+| 2 | `theorem_1b_open_contact_positive_duration` | 保留 |
+| 3 | `theorem_1b_grazing_equality_zero_duration` | 保留 |
+| 4 | `theorem_1c_lag_ordering` | 保留 |
+| 5 | `theorem_2a_secant_strictly_below_linear` | 保留 |
+| 6 | `theorem_2b_exact_secant_corner_bounds` | **修正 `F09`**：明确为两角点精确求值，非全参数盒极值证明 |
+| 7 | `theorem_2c_green_ratio_non_monotonicity_counterexample` | 明确为 `q_res=15/8` 两点对比，不外推为曲线转折 |
+| 8 | `theorem_3_horizon_inversion_monotone` | 保留 |
+| 9 | `theorem_4a_exact_vehicle_conservation` | **修正 `F09`**：明确为三账本恒等式 `(A-Nin)+(Nin-Nout)+Nout=A` |
+| 10 | `theorem_4b_upstream_storage_phase_boundary` | 保留 |
+| 11 | `theorem_1d_initial_queue_two_front` | 保留 |
+| 12 | `theorem_4c_normalized_gregoire_pressure_bounds` | 保留 |
+| 13 | `theorem_4c_normalized_gregoire_pressure_endpoints` | 保留 |
+| 14 | `theorem_4c_normalized_gregoire_pressure_monotone` | 保留 |
+| 15 | `theorem_4d_common_od_finite_horizon_conservation` | **修正 `F09`**：明确为有限乘积和代数重排，非连续时间积分映射 |
+| 16 | `theorem_5a_auroc_rank_swap_extremality` | 保留 |
+| 17 | `theorem_5b_gregoire2015_eq5_full_capacity_saturation` | 保留 |
+| 18 | `theorem_5c_movement_continuous_green_bound` | **修正 `F09`**：明确为单步标量余量不等式，非全状态机归纳不变量 |
+| 19 | `theorem_5d_matched_policy_breakeven_ppv` | 保留 |
+| 20 | `theorem_5e_ipw_holdout_probe_unbiased_step` | 保留 |
+| 21 | `theorem_2d_closed_blockage_demand_scaled_monotone_decreasing` | 保留 |
+| 22 | `theorem_6a_trigger_conditional_net_benefit` | 保留 |
+| 23 | `theorem_6b_standard_augmented_quantile_threshold` | **新增 `v12.0` (`F02`)**：`n*ad < (n+1)*(ad-an) <=> (n+1)*an < ad` |
+| 24 | `theorem_6c_two_world_ht_gap_identity` | **新增 `v12.0` (`F01`)**：`q(e_hist/q) - e_base = e_hist - e_base` |
+
+### 5.3 契约回归单测升级（`22 → 31` 项，全面回归 Astra `v11` 人工反例夹具）
+
+- 继承通过：`tests/test_v10_scientific_contracts.py`（`12/12`）+ `tests/test_v11_scientific_contracts.py`（`10/10`）。
+- 新增 **`tests/test_v12_scientific_contracts.py`（`9/9`）**：逐一锁定小校准池增广 vs 截断分位数（`F02`）、双世界单步 HT 差距恒等（`F01`）、OSM 单行对撞 T 口拒绝伪链（`F06`）、度-2 冗余几何顶点 WCC 不变性（`F06`）、孤立上游入口停车排除出连通队列（`F04`）、NGSIM `L+60` 上门控后保险杠删车反例（`F08`）、轨迹聚类推断单位（`F03`）、`ExAnte_NetBenefit` 决策时阈值（`F10`）以及 `launch_v11` / `launch_v12` `--dry-run` 读写目录一致性（`F11`）。
+
+### 5.4 新增与修改脚本清单（1 个最小修复 + 11 个全新 `v12` 脚本）
+
+| 文件 | 类型 | 职责 |
+| :--- | :--- | :--- |
+| `scripts/remote/v11_closure/launch_v11_pipeline.py` | 最小修改 | 修复 `wave2_live` / `pull_all` 目录错配（默认 `--live-subdir c1_live_r2`），新增 `--dry-run`（`F11`） |
+| `scripts/remote/v12_closure/run_v12_b1_existing_live_audit.py` | 新增 | `V12-B1` 既有 24 片事件键拒重、`n=6` `t_5` CI、Paris 双世界三口径、SLC 4 格配对对比 |
+| `scripts/remote/v12_closure/run_v12_b2_ngsim_exact_gate_audit.py` | 新增 | `V12-B2` Peachtree 未舍入 `float64` `[L-10, L+60]` 门控穿越与并集最大值证明 |
+| `scripts/remote/v12_closure/run_v12_b3_osm40_directed_and_wcc.py` | 新增 | `V12-B3` 40 城 OSM `oneway` 合法有向信号链 + 度-2 简化 Boeing WCC（带 SHA-256 核验） |
+| `scripts/remote/v12_closure/run_v12_c1_causal_bifurcation_worker.py` | 新增 | `V12-C1a` 连通端点校准/`fit_c1a` 停止规则 + `V12-C1b` 独立历史 + `saveState` 孪生分叉 |
+| `scripts/remote/v12_closure/launch_v12_pipeline.py` | 新增 | 单入口 `scheduleurm` 派发与拉取器（`resolve_dirs` 严格一致 + `--dry-run` + `--no-dispatch`） |
+| `scripts/paper_v12/build_v12_bibliography_and_archive.py` | 新增 | 构建 55 篇文献 `v12_verified_bibliography.json` 与内部非投稿阅读层级档案 |
+| `scripts/paper_v12/generate_nature_v12_figures.py` | 新增 | 生成 5 主图 `Fig1..5` + `FigS1_osm40`、标准化 Source Data CSV 与逐点向量 `plotted_series_manifest.json` |
+| `scripts/paper_v12/build_manuscript_v12.py` | 新增 | 零行话、结论先行、55/55 顺排 `manuscript_v12_nature_cities.md` 生成器 |
+| `scripts/paper_v12/build_si_v12.py` | 新增 | 无原始审计日志、含 `Table S1` 修正与 `FigS1_osm40` 嵌图的 `supplementary_information_v12.md` 生成器 |
+| `scripts/paper_v12/build_nature_v12_pdfs.py` | 新增 | XeLaTeX 双遍编译（支持 `<!-- SIFIG:S1|... -->` 嵌图）与 PyMuPDF 右边界溢出检测 |
+| `scripts/paper_v12/verify_v12_scientific_integrity.py` | 新增 | Lean `24/24` + pytest `31/31` + 扩展禁用词/SI 审计日志正则 + **`2,217` 格逐点校验** + PDF 溢出门禁 |
+
+### 5.5 四项编辑精修铁律落实对照
+
+1. **清零内部工程行话与审计日志**：主文 `## Code availability` 之前通过扩展正则屏蔽 `zero proof placeholders`、`zero warnings`、`zero custom axioms`、`duplicate-rejecting`、`verified primary runs`、`demoted auxiliary`、`superseding prior`、`best-performing`、`saveState`、`traci`、`scheduleurm`、`c1_live_r2` 等；投稿 SI 通过正则屏蔽 16+ 位原始十六进制哈希、原始作业号 `t44xxx/t45xxx`、UTC 墙钟日志、`86,856 B` 字节数与内部阅读层级标签。
+2. **消除过度防御与修 bug 炫耀**：删除段段重复的“这不是现场验证”，集中为 `Discussion` 末单段 `Scope and limitations`；旧截断压力 bug（`+46%→−8.8%`）移至本档案 §5.1。
+3. **结论 → 机制 → 精确条件**：题名去除主动动词 `govern`；`Discussion` 按 3 个机制主题小节展开；`Table 1` 显式列出各层估计目标/信息时钟/评价反事实/连续性/独立单位；`Table 2` 撤除 `Best-performing` 改为同制度直接配对取舍；`Fig. 2c` 按时间粒度分三子图；`Fig. 4c` 将 `Old/New proto` 改为领域名 `Fixed exit / State exit`。
+4. **数学、Lean 与代码 1-to-1 对齐**：SI `Algorithm S1`（`y_conn_25m`）与 `Algorithm S2`（增广 vs 截断 Mondrian + `t_0+69 s` 孪生分叉）逐行对应 `run_v12_c1_causal_bifurcation_worker.py`；`Table S1` 4 处范围全部收紧。
+
+---
+
+## 六、开发期真实故障拦截、不利发现与零隐瞒自纠记录（共 12 项）
+
+| # | 类别 | 发现现象 | 根因与处置 | 是否改变科学参数 |
+| ---: | :--- | :--- | :--- | :--- |
+| 1 | 故障拦截 | `gpu2` SSH 瞬时断连（`port 23035`） | 本地已有完整 `ngsim_peachtree.csv`、FHWA 信号 CSV 与 40 城 OSM 快照，改本地直跑 `V12-B2` (10.3 s) & `V12-B3` (4.3 s) | 否 |
+| 2 | 故障拦截 | `V12-B3` 初跑 WCC `8,380 ≠ 5,941` | 道路过滤误含支路；对齐 `v10/v11` `trunk/primary/secondary + tertiary` 后精确复现 `2,398/2,393/911/5,941` | 否 |
+| 3 | 故障拦截 | `V12-B2` 初跑报 `AttributeError` 与元组索引错 | 对齐 `n10.audit_site`、`Converted CSV files` 与 `(bg, by, br)` 顺序后精确复现 `147/148` 周期 | 否 |
+| 4 | 故障拦截 | Wave-1 首批 **`t45288..t45310`（23 作业）启动前全失败** | 2 处纯键名/函数名笔误（`cal_scores_y0_sorted`、`REAL_OSM_SPECS`）；修复并冒烟 `rc=0` 后重提为 `t45311..t45333` | 否 |
+| 5 | 故障拦截 | `scheduleurm submit` 锁竞争退出码 2 & `dispatch` 同步阻塞 | 增加幂等 `_active_sigs()`、6 次退避重试、`timeout=45s` 与 `--no-dispatch`（由 watcher 自动派发） | 否 |
+| 6 | 故障拦截 | `V12-B1` `t45311` 漏出 SLC `b0` 配对对比 | `b0` 基线存于 `results_r3_c1`（`c1_map[i]`）；补齐后复跑 `1.97 s`（零新仿真）刷新 4 格全齐 | 否 |
+| 7 | 故障拦截 | `C1a` `t45323..t45326`（4 片）与 `C1b` `t45364`（1 片）卡滞 `launching` | `scheduleurm` 报 `launch_ack_uncertain` 且远端无进程无日志；经 `cancel_tasks` 取消后原样重提 `t45334..t45337` 与 `t45404` | 否 |
+| 8 | 故障拦截 | `C1b` **`t45363`（`slc_b20_t04`）在 `node006` 失败** | 56 路高并发下 `localhost` TraCI TCP `getVersion` 临时端口竞争（`struct.error: unpack requires a buffer of 3 bytes`）；原样重提 `t45405` 成功 | 否 |
+| 9 | 排版目检 | `Fig. 2c` `-8.72 pp` 偏高、`Fig. 3d` 标注压柱、`Fig. 5a/5b/5c` 局部贴边、`Table 2` `diag.` 笔误 | 逐图逐页渲染目检全部修复；`Table 1` 去除千分位数学逗号空隙；清理临时 `pdf_preview_v12/` | 否 |
+| 10 | 不利发现 | **Paris `y_conn_25m` 达 `199/200 (99.5%)`** | 严格执行事前终止规则停测，不更换阈值或重造端点 | 否 |
+| 11 | 不利发现 | **SLC 20% `ExAnte_NetBenefit` 滞留失败（`+6.85%` vs `Always -13.30%`, `P=0.0042`）** | 原样保留为主文核心发现与 Discussion 主题：孤立单事件 `C_cal=+23.79` 在多事件滞留下漏触发 `46.9%` | 否 |
+| 12 | 不利发现 | **`n=6` 重聚后 Paris 增害与 SLC20 `PriorCal` 均跨零；`V12-C1b` 负覆盖 71.5%/76.4% < 90%** | 全部原样写入主文、Fig. 5 与 SI Table S12–S13，明示 16 事件有限轨迹下裁剪 ACI 覆盖为实证而非免分布保证 | 否 |
+
+---
+
+## 七、`145d5a1 / 5ef0e93`（`v11.0`）vs `4012f55`（`v12.0`）前后复现量化对比与四维对标
+
+### 7.1 两代版本核心指标与科学严谨度前后对比
+
+| 维度 / 指标 | `145d5a1 / 5ef0e93`（`v11.0`） | `4012f55`（`v12.0`） | 变化与意义 |
+| :--- | :--- | :--- | :--- |
+| 论文题名（字符 / 主动动词） | `Three coupled clocks govern urban arterial metering under disruption` (68 ch, 含 `govern`) | `Physical recovery and selective feedback in urban arterial control` (**66 ch, 无主动动词/无标点**) | 符合 *Nature Cities* 官方 Article 体例 |
+| 主文篇幅 / Methods / Refs | Abstract `134 w`, MainProse `3,489 w`, Methods `959 w`, Refs `55/55`, 15 pp | Abstract **`145 w`**, MainProse **`3,384 w`** (`≤3,500`), Methods **`865 w`**, Refs **`55/55`**, 15 pp | 净省 105 词行话，信息密度更高 |
+| 补充材料 | 11 pp, Notes 1–8（含原始哈希/字节/UTC 日志）, Tables S1–S14, 无图 | **13 pp**, Notes 1–7（**零原始审计日志**）, Tables S1–S15, **嵌图 Fig. S1** | 严格区分投稿 SI 与内部溯源档案 |
+| 主图数量与聚焦度 | 6 幅主图（含静态全球 40 城地图 `Fig. 6`） | **5 幅主图 + SI Fig. S1**（`Fig. 5` 专注因果分叉反馈链） | 消除全球地图制造普适性错觉 |
+| 事前预注册证据 | 仅文件系统 mtime，无提前独立 commit | **真实事前 Git commit `daa9ec9`（`16:17:59 +0800`）** | 满足可核验预注册时点标准 |
+| 累计 SUMO 试验（主+辅助） | `11,212 + 1,000`（`10` 历史碰撞告警） | **`13,992 + 1,000`**（新 `v12` `2,780` 次全 `0` 碰撞） | 新增 `1,100` 连通校准 + `1,680` 孪生班次 |
+| 实时自适应独立历史数 / 统计 | `n = 6`（但误用 48 行 bootstrap） | 开发集重聚 `n = 6` (`t_5`) + **预注册 `n = 20` (`t_19`)** | 独立随机化单位彻底纠正 |
+| 实时反事实评价 | 仅外部全基准 $Y_i(\bar{0})$ | **同状态 `saveState` 孪生 $Y_i(\mathcal{H}_i,0;\pi_0)$ + 实得 + 外基准三方并列** | 直接实测双世界差距与 $\pi_{>i}$ 干扰 |
+| 探测代价归因 | 整策略差 `1.61 pp` | **精确分解：直接窗口孪生代价 vs 下游策略级联** | 证明级联占 `81%–97%`（甚至反向） |
+| 有限样本 Mondrian 规则 | 仅截断最大秩 | **标准增广 (`q=1.0`) 与截断最大秩同场对照** | 实证 SLC 下 IPW 触发真实分叉 |
+| 跨城物理端点 | 局部停车 ≤25 m（含孤立停车） | **15-m 连通队列 `y_conn_25m`**（SLC 剔除 `39.5%` 假局部） | Paris `99.5%` 触发停测不换阈值 |
+| NGSIM 混合赋值界 | 两位小数反推；未核上门控；缺并集上界 | **未舍入 `float64`、`0/542` 上下门控穿越、独立证得并集 `≤44.7182 m`** | 完整预处理路径严格界闭合 |
+| 40 城 OSM 拓扑 | 无向几何链 `11,758`；未简化 WCC `5,941` | **合法 `oneway` 有向链 `14,204` (`162.1 m`)；度-2 简化 WCC `902` (`−84.8%`)** | 修复两项实现错配 |
+| Lean 4 / `pytest` | `22/22` / `22/22`（`Table S1` 有 4 处过宽） | **`24/24` / `31/31`**（4 处全修，函数名移出 SI） | 全部 Astra 人工夹具永久防回归 |
+| Source Data 自动化核验 | 81 系列 `(panel, series)` 存在性 | **79 系列 / 991 点 / `2,217` 数值格精确逐点校验** | 关闭 `F11` 非逐点核验缺口 |
+
+### 7.2 实时离线确定性前后复现核验记录（`2026-12-08` 本地实测）
+
+完整机读回执见 [`v12_reproduction_verification_receipt.json`](../../artifacts/remote_evidence/v12_closure_20261207/manifests/v12_reproduction_verification_receipt.json)（核验时间 `2026-12-08 11:10:42 +08:00`）：
+- **主文 Markdown 确定性双次重建**：`4012f55` 已提交 SHA-256 = `52e0b42705cf98aa...` | 重建 #1 = `52e0b42705cf98aa...` | 重建 #2 = `52e0b42705cf98aa...` → **`bit_identical = True`**。
+- **补充材料 Markdown 确定性双次重建**：`4012f55` 已提交 SHA-256 = `2ec1b7ef63565d4e...` | 重建 #1 = `2ec1b7ef63565d4e...` | 重建 #2 = `2ec1b7ef63565d4e...` → **`bit_identical = True`**。
+- **`launch_v11_pipeline.py --dry-run`**：`rc = 0`（读写目录统一指向 `c1_live_r2`）；**`launch_v12_pipeline.py --dry-run`**：`rc = 0`（统一指向 `results_v12/v12_r1`）。
+- **契约回归单测**：`rc = 0`，耗时 `4.73 s`，输出 **`31 passed in 4.19s`**。
+- **有界科学完整性门禁（`verify_v12_scientific_integrity.py`）**：`rc = 0`，耗时 `30.89 s` → **`TOTAL_ERRORS=0`**（含 Lean 4 `24/24` 零警告、`2,217` 格逐点 Source Data 校验、双 PDF 零右溢）。
+
+### 7.3 与三篇已发表 *Nature Cities* 论文的诚实四维自评（不虚高，分辨率 `±0.5`）
+
+| 论文 | 重要性与深度 | 创新性 | 可读性与叙事 | *Nature Cities* 匹配度 | 均分 | 诚实依据与结构性差距 |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **Arora et al. (2026)**, *Nat. Cities* **3**, 591–598 | 9.0 | 8.5 | 8.5 | 9.5 | **8.88** | **10 座美国城市真实导航 switchback 现场试验**（实地因果权威仍领先 `v12.0`） |
+| **Wang, Saiz & Li (2024)**, *Nat. Cities* **1**, 642–653 | 8.5 | 8.5 | 8.5 | 9.0 | **8.63** | 全球跨城地形分割实证关联（密度方向为增加；非信号控制试验） |
+| **Fang et al. (2026)**, *Nat. Cities* **3**, 89–101 | 8.5 | 8.0 | 8.0 | 9.0 | **8.38** | 306 城洪涝级联经济模型压力测试（无现场干预；证明严谨模型机制具录用可行性） |
+| *旧版 `v11.0`（Astra 外部基线）* | *8.0* | *7.0* | *6.5* | *7.5* | *7.25* | 受 F01–F03/F06/F07 与审计行话拖累 |
+| **当前 `v12.0`（自评预测）** | **8.5** | **8.2** | **8.2** | **8.4** | **8.33** | 较 `v11.0` 提升 `+1.08`，与 Fang et al. 模型严谨度持平；**未宣称超越 Arora/Wang**（仍为三城微观仿真、非市政现场 switchback 试验）；最终判断须待独立外部复审 |
+
+---
+
+## 八、远端 `scheduleurm` 权威作业台账总表（`t45288–t45405`，共 `112` 条纯 `v12` 记录）
+
+完整逐条 JSON 台账见 [`v12_scheduleurm_job_ledger.json`](../../artifacts/remote_evidence/v12_closure_20261207/manifests/v12_scheduleurm_job_ledger.json)（严格按 `NaturePaper_PINN_ST/v12_` 过滤，**零混入无关项目**；终态统计：`done = 83`, `failed = 24`, `cancelled = 5`）：
+
+| 角色分类 | 数量 | 作业 ID 范围 / 列表 | 队列终态 | 说明与替代映射 |
+| :--- | ---: | :--- | :--- | :--- |
+| `canonical_v12_b1` | 1 | `t45311` | `done` | 既有 24 片审计（1.38 s；补 `b0` 映射复跑 1.97 s，零新仿真） |
+| `canonical_v12_c1a` | 22 | `t45312–t45322, t45327–t45333, t45334–t45337` | `done` | 22/22 分片落盘，合并为 `1,100` 唯一运行（`0` 重复/碰撞） |
+| `canonical_v12_c1b` | 60 | `t45340–t45362, t45365–t45405` | `done` | 60/60 分片落盘，合并为 `1,680` 班次 / `6,720` 事件（`0` 重复/碰撞） |
+| `failed_pre_sumo_typo_batch` | 23 | `t45288–t45310` | `failed` | 启动 SUMO 前因键名/函数名笔误即退出；修复后由 `t45311–t45333` 替代（零参数变化） |
+| `cancelled_uncertain_launch_ack_c1a` | 4 | `t45323, t45324, t45325, t45326` | `cancelled` | `launch_ack_uncertain` 且零远端进程；由 `t45334–t45337` 原样替代 |
+| `cancelled_uncertain_launch_ack_c1b` | 1 | `t45364` (`slc_b20_t05`) | `cancelled` | `launch_ack_uncertain` 且零远端进程；由 `t45404` 原样替代 |
+| `failed_transient_traci_port_race` | 1 | `t45363` (`slc_b20_t04`, `node006`) | `failed` | 并发 `localhost` TraCI 端口竞争；由 `t45405` 原样替代 |
+| **总计** | **112** | `t45288–t45405` | `83 done / 24 failed / 5 cancelled` | 全部终态已结清，零悬挂作业 |
+
+---
+
+## 九、保障全内容可复现的完整依赖清单、SHA-256 指纹与一键离线复现命令
+
+### 9.1 分层复现边界与历史凭据声明（响应 `F11`）
+
+1. **Level 1（纯离线本地 100% 确定性重建）**：基于已入 Git 的不可变 JSON 摘要、OSM `.net.xml` 与陆地底图，可离线重生成全部 6 幅图、Source Data CSV、主文/SI `.md/.tex/.pdf`、Lean 4 `24/24` 编译与 `pytest 31/31`（约 35 s）。
+2. **Level 2（本地原始实证输入重算）**：`V12-B2`（NGSIM）与 `V12-B3`（40 城 OSM）依赖两类未入 Git 的大型公开原始文件，均已提供逐文件 SHA-256 快照引脚：[`global_osm_40city_snapshot_sha256.json`](../../artifacts/remote_evidence/v11_closure_20261206/manifests/global_osm_40city_snapshot_sha256.json)（40 个 Overpass JSON，`59.39 MB`）与新增 **[`ngsim_peachtree_snapshot_sha256.json`](../../artifacts/remote_evidence/v12_closure_20261207/manifests/ngsim_peachtree_snapshot_sha256.json)**（`ngsim_peachtree.csv` + 32 个官方 FHWA 信号 CSV，`68.42 MB`）。
+3. **Level 3（远端 HPC SUMO 完整重跑）**：需 SUMO `1.25.0` 环境与 `scripts/remote/v12_closure/launch_v12_pipeline.py`（所有 8 个跨版本被导入的远端脚本均已核验 `tracked=True, dirty=False`）。
+4. **历史 `v10_1` 静态 IPW 文件透明声明**：`v10_1_slc_holdout_probing_ipw_summary.json`（`86,856 B`，`sha256:2fb3f166241f00d2...`）自 `v10.1` 原样保留未重算；**无独立 `scheduleurm` 退出状态日志留存**，故历史进程退出诚实记为*未获独立调度日志复核*。
+
+### 9.2 核心交付物、审稿档案、证据 JSON、图件与 Source Data 指纹表（节选；完整 58 文件见 `v12_sha256_receipts.json`）
+
+| 文件相对路径 | 字节数 | SHA-256（前 16 位） |
+| :--- | ---: | :--- |
+| `docs/first_paper_v12_decisive_causal_closure_plan_2026-12-07.md` | 16,577 | `e1cd3ecfac374a12...` |
+| `docs/audits/paper1_v11_independent_review_and_revision_plan_20261207.md` | 51,492 | `8fecc90bcc2c0527...` |
+| `output/pdf/paper1_v11_independent_review_and_revision_plan_20261207.pdf` | 485,597 | `731dcd37d52c613d...` |
+| `docs/audits/v12_bibliography_verification_archive.md` | 11,052 | `2a304faa09eaf763...` |
+| `formal_proofs/CascadeWaveTheorems.lean` | 35,999 | `9f021ccd5d725882...` |
+| `tests/test_v12_scientific_contracts.py` | 9,934 | `abed470a00b8af6c...` |
+| `artifacts/remote_evidence/v12_closure_20261207/v12_b1_existing_live_and_paired_audit.json` | 236,217 | `dddc6c832097cc5e...` |
+| `artifacts/remote_evidence/v12_closure_20261207/v12_b2_ngsim_exact_unrounded_gate_audit.json` | 2,263 | `540b1c733e758aee...` |
+| `artifacts/remote_evidence/v12_closure_20261207/v12_b3_40city_true_directed_and_simplified_wcc.json` | 29,670 | `4e30c2c5a3e143e5...` |
+| `artifacts/remote_evidence/v12_closure_20261207/v12_c1a_connected_endpoint_bundles.json` | 23,379 | `e414b17ffc37dd72...` |
+| `artifacts/remote_evidence/v12_closure_20261207/v12_c1b_decisive_causal_bifurcation.json` | 237,070 | `a33355665d5c6310...` |
+| `artifacts/remote_evidence/v12_closure_20261207/manifests/v12_scheduleurm_job_ledger.json` | 60,864 | `868521dcd80fafdd...` |
+| `artifacts/remote_evidence/v12_closure_20261207/manifests/ngsim_peachtree_snapshot_sha256.json` | 11,182 | `476c773f3d195023...` |
+| `artifacts/remote_evidence/v12_closure_20261207/manifests/v12_reproduction_verification_receipt.json` | 3,115 | `c3725e8ebbdf80ad...` |
+| `paper/manuscript_v12_nature_cities.md` | 52,216 | `52e0b42705cf98aa...` |
+| `paper/manuscript_v12_nature_cities.tex` | 58,792 | `6b66dd76b2ba6a1b...` |
+| `paper/manuscript_v12_nature_cities.pdf` | 667,267 | `8ac93d3c13db4497...` |
+| `paper/supplementary_information_v12.md` | 54,275 | `2ec1b7ef63565d4e...` |
+| `paper/supplementary_information_v12.tex` | 63,406 | `58809b0341e4125e...` |
+| `paper/supplementary_information_v12.pdf` | 355,287 | `9308955f023d10b1...` |
+| `paper/v12_verified_bibliography.json` | 28,874 | `639aeb778f8404fc...` |
+| `paper/source_data_v12/Source_Data_Fig1.csv` | 22,323 | `d8f1b77a16e27cf9...` |
+| `paper/source_data_v12/Source_Data_Fig2.csv` | 4,418 | `b10c26120fe89607...` |
+| `paper/source_data_v12/Source_Data_Fig3.csv` | 7,222 | `16a003db0c88a572...` |
+| `paper/source_data_v12/Source_Data_Fig4.csv` | 16,492 | `0244b2f192fab38c...` |
+| `paper/source_data_v12/Source_Data_Fig5.csv` | 3,688 | `5315b14dc4d2ecd7...` |
+| `paper/source_data_v12/Source_Data_FigS1_osm40.csv` | 8,169 | `9051f27c430bb1e5...` |
+| `paper/source_data_v12/Source_Data_Dictionary.csv` | 1,958 | `ba09197e248a511b...` |
+| `paper/source_data_v12/plotted_series_manifest.json` | 86,588 | `f5a869edad54d161...` |
+| `paper/figures_v12/Fig1.pdf` | 81,235 | `981bbddd8691071d...` |
+| `paper/figures_v12/Fig2.pdf` | 73,461 | `8d27e4da06a86127...` |
+| `paper/figures_v12/Fig3.pdf` | 85,655 | `52e9044e6b205a6e...` |
+| `paper/figures_v12/Fig4.pdf` | 144,840 | `4afab851d212636f...` |
+| `paper/figures_v12/Fig5.pdf` | 75,847 | `721cb1b26cb4408a...` |
+| `paper/figures_v12/FigS1_osm40.pdf` | 146,711 | `049edd0ceb7185d6...` |
+
+### 9.3 跨版本复用已追踪依赖核验（全部 `tracked = True, dirty = False`）
+
+- 制图/排版复用：`scripts/paper_v8/generate_nature_v8_figures.py`、`scripts/paper_v9/build_nature_v9_pdfs.py`、`paper/v11_verified_bibliography.json`。
+- 路网与底图：`artifacts/local_data/real_osm_v4/{slc_700e_central_real,paris_bsg_real,barcelona_eixample_real}.net.xml`、`artifacts/local_data/global_osm_v9/ne_110m_land.geojson`。
+- 历史不可变证据 JSON：`v8_audit_20261205/*.json`（7 份）、`v10_closure_20261205/*.json`（5 份）、`v11_closure_20261206/*.json`（3 份）。
+- 远端导入模块（8/8 已追踪）：`run_v8_r1b_ngsim_session_lane0_and_loop.py`、`run_v8_r3_faithful_sumo_worker.py`、`run_v10_ngsim_ambiguity_audit.py`、`run_v10_40city_boeing_topology.py`、`run_v10_r2_movement_and_ppv_worker.py`、`run_v10_r3_same_clock_worker.py`、`run_v10_r3_fit_and_aci.py`、`run_v11_b1_identity_and_stats_audit.py`。
+- 审稿记录与反例夹具：`docs/audits/paper1_v11_independent_review_and_revision_plan_20261207.md`、`output/pdf/paper1_v11_independent_review_and_revision_plan_20261207.pdf`、`docs/audits/paper1_v11_review_assets_20261207/*`（10 文件，已随 `daa9ec9` 追踪）。
+
+### 9.4 一键离线本地复现与验收命令（PowerShell 5）
+
+```powershell
+# 1. 重建 5 幅主图 + SI Fig. S1 + 6 份 Source Data CSV + 逐点校验清单（79 系列 / 991 点）
+python scripts/paper_v12/generate_nature_v12_figures.py
+# 2. 确定性重建主文与补充材料 Markdown（两次运行 SHA-256 逐字节一致）
+python scripts/paper_v12/build_v12_bibliography_and_archive.py
+python scripts/paper_v12/build_manuscript_v12.py
+python scripts/paper_v12/build_si_v12.py
+# 3. XeLaTeX 双遍编译双 PDF + 右边界溢出检测（预期均为 0）
+python scripts/paper_v12/build_nature_v12_pdfs.py
+# 4. 运行 31 项契约回归单测 + launcher 路径干跑 + 有界科学完整性门禁（含 Lean 4 24/24 与 2,217 格逐点校验）
+$env:PYTHONPATH='src'; python -m pytest -q tests/test_v10_scientific_contracts.py tests/test_v11_scientific_contracts.py tests/test_v12_scientific_contracts.py -p no:cacheprovider
+python scripts/remote/v11_closure/launch_v11_pipeline.py --phase pull_all --dry-run
+python scripts/remote/v12_closure/launch_v12_pipeline.py --phase pull_all --dry-run
+python scripts/paper_v12/verify_v12_scientific_integrity.py
+```
