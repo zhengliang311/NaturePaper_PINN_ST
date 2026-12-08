@@ -1,11 +1,15 @@
 {
   "schema": "paper1_v13_reproduction_verification_receipt",
-  "verified_at_local": "2026-12-08T14:16:22+0800",
+  "verified_at_local": "2026-12-08T16:43:55+0800",
   "preregistration_commit": "ff5e27b",
+  "delivery_commit_compared": "830e15f",
   "deterministic_ms_md": true,
   "deterministic_ms_sha256": "eff723b46820acb95c1803a4e8bbfff125226d16bff56bf04284db9b6d84c923",
+  "matches_830e15f_ms_md": true,
   "deterministic_si_md": true,
   "deterministic_si_sha256": "3d4c1f8c9e029f1356ca375ac1e3a717bc3735a158455d36235befc35ea6f30f",
+  "matches_830e15f_si_md": true,
+  "matches_830e15f_source_data": true,
   "launcher_dry_run_ok": true,
   "lean4_theorems": 26,
   "lean4_warnings": 0,
@@ -18,5 +22,5 @@
   "si_pdf_right_overflows": 0,
   "si_pdf_sparse_interior_pages": 0,
   "verify_v13_total_errors": 0,
-  "bounded_scope_statement": "Automated technical verification checks internal consistency, formal compilation, unit contracts, zero-residual parity, pointwise source data, and layout checks; it does not substitute for independent peer review or real municipal field trials."
+  "bounded_scope_statement": "Automated technical verification checks internal consistency, formal compilation, unit contracts, zero-residual parity, pointwise source data, and layout checks; it does not substitute for independent peer review, full-text verification of all 58 references, or real municipal field trials."
 }

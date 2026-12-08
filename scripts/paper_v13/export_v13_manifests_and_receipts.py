@@ -89,9 +89,11 @@ def export_job_ledger() -> dict:
 
 def export_sha256_receipts() -> dict:
     rel_paths = [
-        # Pre-registration plan & Astra v12 review
+        # Pre-registration plan & Astra v12 review package
         "docs/first_paper_v13_exact_causal_and_target_closure_plan_2026-12-08.md",
+        "docs/first_paper_v12_decisive_causal_closure_plan_2026-12-07.md",
         "docs/audits/paper1_v12_independent_review_and_revision_plan_20261208.md",
+        "output/pdf/paper1_v12_independent_review_and_revision_plan_20261208.pdf",
         "docs/audits/v13_bibliography_verification_archive.md",
         # Formal proofs & contract tests
         "formal_proofs/CascadeWaveTheorems.lean",
@@ -103,7 +105,7 @@ def export_sha256_receipts() -> dict:
         "scripts/remote/v13_closure/run_v13_b_existing_c1_audit.py",
         "scripts/remote/v13_closure/run_v13_c_exact_causal_worker.py",
         "scripts/remote/v13_closure/launch_v13_pipeline.py",
-        # Local v13 builders & verifier
+        # Local v13 builders, verifier & traceability report builder
         "scripts/paper_v13/build_v13_bibliography_and_archive.py",
         "scripts/paper_v13/generate_nature_v13_figures.py",
         "scripts/paper_v13/build_si_v13.py",
@@ -111,6 +113,10 @@ def export_sha256_receipts() -> dict:
         "scripts/paper_v13/build_nature_v13_pdfs.py",
         "scripts/paper_v13/verify_v13_scientific_integrity.py",
         "scripts/paper_v13/export_v13_manifests_and_receipts.py",
+        "scripts/paper_v13/build_v12_to_v13_traceability_report.py",
+        # Upstream raw-data snapshot pins reused by v13
+        "artifacts/remote_evidence/v11_closure_20261206/manifests/global_osm_40city_snapshot_sha256.json",
+        "artifacts/remote_evidence/v12_closure_20261207/manifests/ngsim_peachtree_snapshot_sha256.json",
         # Evidence JSONs
         "artifacts/remote_evidence/v13_closure_20261208/v13_b_existing_c1_and_stats_audit.json",
         "artifacts/remote_evidence/v13_closure_20261208/v13_c0_restoration_fidelity_gate.json",
@@ -129,6 +135,10 @@ def export_sha256_receipts() -> dict:
         # Claim evidence ledger
         "evidence_ledger/claim_evidence_ledger.yaml",
     ]
+    # Add Astra v12 review asset files
+    for ap in sorted((ROOT / "docs/audits/paper1_v12_review_assets_20261208").glob("*")):
+        if ap.is_file():
+            rel_paths.append(ap.relative_to(ROOT).as_posix())
     # Add figures & source data
     for stem in ("Fig1", "Fig2", "Fig3", "Fig4", "Fig5", "FigS1_osm40"):
         rel_paths.append(f"paper/figures_v13/{stem}.png")
