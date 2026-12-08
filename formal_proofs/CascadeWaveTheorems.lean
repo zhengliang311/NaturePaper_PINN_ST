@@ -697,4 +697,26 @@ theorem theorem_6e_exact_shapley_hybrid_policy_decomposition
     ((j_i - j_h) - (j_hp - j_c) = (j_i - j_hp) - (j_h - j_c)) := by
   omega
 
+/--
+  Theorem 6f (Same-Ledger Cumulative Cutoff Telescoping & Common-Prefix Zero Identity):
+  Given one common cumulative loss function evaluated at three ordered horizons
+  `t_1 < t_2 < H` under two policies `a` and `b` (`ja1, ja2, jaH` and `jb1, jb2, jbH`),
+  define the three independently computed interval increment differences:
+    `d_pre  = ja1 - jb1`
+    `d_in   = (ja2 - ja1) - (jb2 - jb1)`
+    `d_post = (jaH - ja2) - (jbH - jb2)`.
+  Then:
+    (1) `d_pre + d_in + d_post = jaH - jbH` unconditionally.
+    (2) Under a common pre-decision prefix (`ja1 = jb1`), `d_pre = 0` and
+        `d_in + d_post = jaH - jbH`.
+  Note: Pure finite algebraic identity; holds only when `j(t_1), j(t_2), j(H)` share
+  the identical loss definition (e.g., per-vehicle positive-part excess travel time).
+  Does NOT prove physical queue recovery or attribute post-window delay to a single wave.
+-/
+theorem theorem_6f_cumulative_cutoff_telescoping
+    (ja1 ja2 jaH jb1 jb2 jbH : Int) :
+    ((ja1 - jb1) + ((ja2 - ja1) - (jb2 - jb1)) + ((jaH - ja2) - (jbH - jb2)) = jaH - jbH) ∧
+    (ja1 = jb1 → ((ja2 - ja1) - (jb2 - jb1)) + ((jaH - ja2) - (jbH - jb2)) = jaH - jbH) := by
+  omega
+
 end CascadeWaveTheorems
