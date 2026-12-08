@@ -653,4 +653,48 @@ theorem theorem_6c_two_world_ht_gap_identity
     Int.mul_sub (q_n * q_d) e_hist e_base
   rw [hz, Int.add_zero, ← Int.mul_assoc, hm]
 
+/--
+  Theorem 6d (Per-Actuation Average Selection-Bias Identity, Denominator-Scaled):
+  For `n_1` actuated positives and `n_0` actuated negatives (`n_A = n_1 + n_0 > 0`),
+  the average per-actuation benefit `B_A = (n_1 * g_a - n_0 * c_a) / n_A` differs from
+  the pool-average plug-in `(n_1 * g_all - n_0 * c_all) / n_A` by
+  `p_A * (g_a - g_all) - (1 - p_A) * (c_a - c_all)` (where `p_A = n_1 / n_A`).
+  Cleared of the common positive denominator `n_A` (`n_A * avg_gap = count_gap`),
+  scaling any integer `avg_num` is equivalent to the exact average difference relation.
+  Note: Algebraic division-clearing identity; links SI average formula to Theorem 6a.
+-/
+theorem theorem_6d_average_selection_bias_identity
+    (n1 n0 g_a c_a g_all c_all : Int)
+    (hna : 0 < n1 + n0) :
+    (n1 + n0) * ((n1 * g_a - n0 * c_a) - (n1 * g_all - n0 * c_all)) =
+    (n1 + n0) * (n1 * (g_a - g_all) - n0 * (c_a - c_all)) ∧
+    ((n1 * g_a - n0 * c_a) - (n1 * g_all - n0 * c_all) =
+      n1 * (g_a - g_all) - n0 * (c_a - c_all)) := by
+  have hbase : (n1 * g_a - n0 * c_a) - (n1 * g_all - n0 * c_all) =
+      n1 * (g_a - g_all) - n0 * (c_a - c_all) :=
+    theorem_6a_trigger_conditional_net_benefit n1 n0 g_a c_a g_all c_all
+  have _ : 0 < n1 + n0 := hna
+  exact ⟨congrArg (fun x => (n1 + n0) * x) hbase, hbase⟩
+
+/--
+  Theorem 6e (Exact Common-Horizon Hybrid-Policy Telescoping, Shapley & Interaction Identity):
+  For any four common-horizon shift delay values `j_c` (censored baseline policy),
+  `j_h` (probe-only hybrid), `j_hp` (adapt-only hybrid), and `j_i` (full probing policy):
+    (1) Forward telescoping:  (j_h - j_c) + (j_i - j_h) = j_i - j_c.
+    (2) Reverse telescoping:  (j_hp - j_c) + (j_i - j_hp) = j_i - j_c.
+    (3) Symmetric 2-player Shapley sum (factor 2 cleared):
+          ((j_h - j_c) + (j_i - j_hp)) + ((j_hp - j_c) + (j_i - j_h)) = 2 * (j_i - j_c).
+    (4) Symmetric interaction equality:
+          (j_i - j_h) - (j_hp - j_c) = (j_i - j_hp) - (j_h - j_c).
+  Note: Pure finite algebraic identity; causal validity requires common-horizon
+  deterministic or identically-coupled evaluation of `(j_c, j_h, j_hp, j_i)`.
+-/
+theorem theorem_6e_exact_shapley_hybrid_policy_decomposition
+    (j_c j_h j_hp j_i : Int) :
+    ((j_h - j_c) + (j_i - j_h) = j_i - j_c) ∧
+    ((j_hp - j_c) + (j_i - j_hp) = j_i - j_c) ∧
+    (((j_h - j_c) + (j_i - j_hp)) + ((j_hp - j_c) + (j_i - j_h)) = 2 * (j_i - j_c)) ∧
+    ((j_i - j_h) - (j_hp - j_c) = (j_i - j_hp) - (j_h - j_c)) := by
+  omega
+
 end CascadeWaveTheorems
