@@ -16,6 +16,7 @@ for _p in (
     ROOT / "scripts/remote/v14_closure",
     ROOT / "scripts/remote/v13_closure",
     ROOT / "scripts/remote/v12_closure",
+    ROOT / "scripts/remote/v11_closure",
     ROOT / "scripts/remote/v10_closure",
     ROOT / "scripts/remote/v8_audit",
 ):

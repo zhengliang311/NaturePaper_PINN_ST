@@ -108,7 +108,6 @@ def submit_sched(sig: str, desc: str, cmd: str, cpus: int = 1, ram_mb: int = 350
     args = [
         SCHED_CMD, "submit",
         "--skip-launch-staging",
-        "--max-auto-retry", "0",
         "--vram", "0",
         "--cpu", str(cpus),
         "--ram-mb", str(ram_mb),

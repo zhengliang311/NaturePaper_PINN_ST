@@ -1,0 +1,72 @@
+panel,series,x,y,ci_lo,ci_hi,aux,unit
+2a,ca_5m_phase_grid,0.0-0.25|0.0-0.2,1.18,,,n=9227;rr=2.910,percent
+2a,ca_5m_phase_grid,0.0-0.25|0.2-0.35,0.79,,,n=126;rr=79.365,percent
+2a,ca_5m_phase_grid,0.25-0.5|0.0-0.2,2.84,,,n=5782;rr=2.565,percent
+2a,ca_5m_phase_grid,0.25-0.5|0.2-0.35,2.94,,,n=647;rr=2.357,percent
+2a,ca_5m_phase_grid,0.25-0.5|0.35-0.5,2.56,,,n=117;rr=256.410,percent
+2a,ca_5m_phase_grid,0.25-0.5|0.5-0.7,0.0,,,n=37;rr=0.000,percent
+2a,ca_5m_phase_grid,0.5-0.75|0.0-0.2,3.29,,,n=3499;rr=1.504,percent
+2a,ca_5m_phase_grid,0.5-0.75|0.2-0.35,3.65,,,n=904;rr=3.222,percent
+2a,ca_5m_phase_grid,0.5-0.75|0.35-0.5,5.72,,,n=297;rr=8.071,percent
+2a,ca_5m_phase_grid,0.5-0.75|0.5-0.7,1.77,,,n=113;rr=1.982,percent
+2a,ca_5m_phase_grid,0.5-0.75|0.7-1.01,6.12,,,n=49;rr=612.245,percent
+2a,ca_5m_phase_grid,0.75-1.0|0.0-0.2,4.07,,,n=2283;rr=1.659,percent
+2a,ca_5m_phase_grid,0.75-1.0|0.2-0.35,4.99,,,n=961;rr=3.343,percent
+2a,ca_5m_phase_grid,0.75-1.0|0.35-0.5,3.0,,,n=433;rr=2.294,percent
+2a,ca_5m_phase_grid,0.75-1.0|0.5-0.7,3.45,,,n=203;rr=344.828,percent
+2a,ca_5m_phase_grid,0.75-1.0|0.7-1.01,5.43,,,n=129;rr=3.609,percent
+2a,ca_5m_phase_grid,1.0-1.5|0.0-0.2,4.39,,,n=2736;rr=1.689,percent
+2a,ca_5m_phase_grid,1.0-1.5|0.2-0.35,5.26,,,n=1674;rr=2.335,percent
+2a,ca_5m_phase_grid,1.0-1.5|0.35-0.5,6.01,,,n=915;rr=4.596,percent
+2a,ca_5m_phase_grid,1.0-1.5|0.5-0.7,7.09,,,n=522;rr=3.486,percent
+2a,ca_5m_phase_grid,1.0-1.5|0.7-1.01,8.26,,,n=472;rr=4.115,percent
+2a,ca_5m_phase_grid,1.5-3.0|0.0-0.2,5.25,,,n=3124;rr=1.579,percent
+2a,ca_5m_phase_grid,1.5-3.0|0.2-0.35,5.77,,,n=2944;rr=1.832,percent
+2a,ca_5m_phase_grid,1.5-3.0|0.35-0.5,5.9,,,n=2135;rr=2.657,percent
+2a,ca_5m_phase_grid,1.5-3.0|0.5-0.7,8.71,,,n=1815;rr=3.008,percent
+2a,ca_5m_phase_grid,1.5-3.0|0.7-1.01,8.68,,,n=2108;rr=2.897,percent
+2a,ca_5m_phase_grid,3.0-100.0|0.0-0.2,4.62,,,n=1492;rr=1.093,percent
+2a,ca_5m_phase_grid,3.0-100.0|0.2-0.35,4.75,,,n=3013;rr=0.999,percent
+2a,ca_5m_phase_grid,3.0-100.0|0.35-0.5,6.52,,,n=3650;rr=1.494,percent
+2a,ca_5m_phase_grid,3.0-100.0|0.5-0.7,6.6,,,n=5211;rr=1.647,percent
+2a,ca_5m_phase_grid,3.0-100.0|0.7-1.01,7.83,,,n=10610;rr=1.709,percent
+2b,wedge_uncond_incident,2023-05,3.39,,,,percent
+2b,wedge_uncond_incident,2023-10,4.42,,,,percent
+2b,wedge_uncond_incident,2024-05,4.03,,,,percent
+2b,wedge_uncond_incident,2024-10,5.0,,,,percent
+2b,wedge_uncond_incident,2024-11,5.03,,,,percent
+2b,wedge_uncond_comparison,2023-05,1.28,,,,percent
+2b,wedge_uncond_comparison,2023-10,2.02,,,,percent
+2b,wedge_uncond_comparison,2024-05,2.15,,,,percent
+2b,wedge_uncond_comparison,2024-10,1.07,,,,percent
+2b,wedge_uncond_comparison,2024-11,1.72,,,,percent
+2b,wedge_cond_incident,2023-05,53.66,,,,percent
+2b,wedge_cond_incident,2023-10,80.0,,,,percent
+2b,wedge_cond_incident,2024-05,61.54,,,,percent
+2b,wedge_cond_incident,2024-10,68.75,,,,percent
+2b,wedge_cond_incident,2024-11,81.08,,,,percent
+2b,wedge_cond_comparison,2023-05,61.54,,,,percent
+2b,wedge_cond_comparison,2023-10,65.0,,,,percent
+2b,wedge_cond_comparison,2024-05,92.86,,,,percent
+2b,wedge_cond_comparison,2024-10,58.33,,,,percent
+2b,wedge_cond_comparison,2024-11,90.91,,,,percent
+2c_ca_5min,incident,Prop. 23-05,11.04,,,"rr=2.719;n=13,087",percent
+2c_ca_5min,incident,Prop. 23-10,12.56,,,"rr=2.773;n=13,388",percent
+2c_ca_5min,incident,Prop. 24-05,12.53,,,"rr=2.666;n=13,295",percent
+2c_ca_5min,incident,Prop. 24-10,11.4,,,"rr=2.395;n=14,157",percent
+2c_ca_5min,incident,Prop. 24-11,10.81,,,"rr=2.676;n=13,322",percent
+2c_ca_5min,incident,Shadow 24-11,4.71,,,"rr=1.954;n=13,322",percent
+2c_ca_5min,comparison,Prop. 23-05,4.06,,,,percent
+2c_ca_5min,comparison,Prop. 23-10,4.53,,,,percent
+2c_ca_5min,comparison,Prop. 24-05,4.7,,,,percent
+2c_ca_5min,comparison,Prop. 24-10,4.76,,,,percent
+2c_ca_5min,comparison,Prop. 24-11,4.04,,,,percent
+2c_ca_5min,comparison,Shadow 24-11,2.41,,,,percent
+2c_paris_1h,incident,Upstream prop.,38.26,,,rr=1.583;P=0.0025,percent
+2c_paris_1h,incident,Broad shadow,20.13,,,rr=1.111;P=0.74,percent
+2c_paris_1h,incident,Narrow shadow,6.04,,,rr=0.409;−8.72 pp P=0.0192,percent
+2c_paris_1h,comparison,Upstream prop.,24.16,,,,percent
+2c_paris_1h,comparison,Broad shadow,18.12,,,,percent
+2c_paris_1h,comparison,Narrow shadow,14.77,,,,percent
+2c_austin_15m,incident,Upstream prop.,18.0,,,rr=0.900;n=50 P=1.0,percent
+2c_austin_15m,comparison,Upstream prop.,20.0,,,,percent

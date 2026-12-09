@@ -1,0 +1,60 @@
+{
+  "schema": "paper1_v14_reproduction_verification_receipt",
+  "verified_at_local": "2026-12-09T11:47:16+0800",
+  "scope_boundary": "Bounded internal technical & consistency receipt; does NOT substitute for independent peer review, sentence-by-sentence verification of all 61 references, or real municipal field deployment.",
+  "preregistration_commits": {
+    "core": "e7096e2 (2026-12-08T19:05:56+0800)",
+    "launcher_cli_alignment": "e2cb2f3 (2026-12-08T19:08:32+0800)"
+  },
+  "post_prereg_technical_only_edits": [
+    "scripts/remote/v14_closure/run_v14_c_same_ledger_and_lane_worker.py: round(...,4) tolerance on r2 common_od_delay_vehh + use unrounded j_end_exact",
+    "scripts/remote/v14_closure/run_v14_c_same_ledger_and_lane_worker.py: analyze_c2 filter mode_arm (not mode) against v12_c1a baseline shards (0/600 mismatches)",
+    "scripts/remote/v14_closure/launch_v14_pipeline.py: remove deprecated --max-auto-retry 0 flag",
+    "tests/test_v14_scientific_contracts.py: add scripts/remote/v11_closure to sys.path for standalone execution"
+  ],
+  "lean4_theorems": 27,
+  "lean4_rc": 0,
+  "lean4_warnings": 0,
+  "lean4_code_sorry": 0,
+  "lean4_custom_axioms": 0,
+  "pytest_total_passed": 51,
+  "pytest_v14_standalone_passed": 10,
+  "bibliography_total_sequential": 61,
+  "manuscript_pdf_pages": 15,
+  "manuscript_right_overflows": 0,
+  "manuscript_sparse_interior_pages": [],
+  "manuscript_format": {
+    "title_chars": 66,
+    "abstract_words": 147,
+    "intro_words": 294,
+    "discussion_words": 388,
+    "main_prose_words": 3411,
+    "methods_words": 989
+  },
+  "si_pdf_pages": 21,
+  "si_right_overflows": 0,
+  "si_sparse_interior_pages": [],
+  "markdown_table_col_mismatches": 0,
+  "deterministic_ms_md": true,
+  "deterministic_si_md": true,
+  "ms_md_sha256": "0defad239ce710530c4d70c114a67002b01eda7bb353ed9333c52c341d70e5c8",
+  "si_md_sha256": "45a87b95ca14a881f67c0a9188ad2fc6a4de115da6be4aa3d60b8bcd13a7f7e6",
+  "source_data_manifest_consistency": {
+    "csv_files": 7,
+    "series": 97,
+    "rows": 2286,
+    "numeric_cells": 4295,
+    "string_x_labels": 742,
+    "total_checked_entries": 5037
+  },
+  "v14_hpc_shards": {
+    "v14_b": "1/1",
+    "v14_c0": "9/9 (8 r1 + 1 r2, overlap=0, 45 rollouts)",
+    "v14_c2": "12/12 (7 r1 + 5 r2, overlap=0, 600 runs, fallback=0, v12_ep_bad=0/600)",
+    "v14_c1": "60/60 (26 r1 + 34 r2, overlap=0, 480 pair-shifts, 256 distinct 5400-s runs, hard_gate_passed=True)",
+    "collisions": 0,
+    "teleports": 0,
+    "safety_violations": 0
+  },
+  "verify_v14_total_errors": 0
+}

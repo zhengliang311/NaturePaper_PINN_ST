@@ -855,7 +855,7 @@ def analyze_c2(res_dir: Path, stage_dir: Path, out_json: Path) -> None:
         for sp in sorted(c1a_dir.glob("*.json")):
             sd = json.loads(sp.read_text(encoding="utf-8"))
             for r in sd.get("records", sd.get("episodes", [])):
-                if isinstance(r, dict) and str(r.get("mode", "baseline")) in ("baseline", "base") and float(r.get("bypass_frac", 0.0)) == 0.0 and "inc_id" in r:
+                if isinstance(r, dict) and str(r.get("mode_arm", r.get("mode", "baseline"))) in ("baseline", "base") and float(r.get("bypass_frac", 0.0)) == 0.0 and "inc_id" in r:
                     ct_k = str(r.get("city_tag", sd.get("city_tag", "")))
                     if ct_k in CITIES_LANE and "y_conn_25m" in r:
                         v12_ep_map[(ct_k, int(r["inc_id"]))] = int(r["y_conn_25m"])
@@ -1052,7 +1052,9 @@ def _run_5400s_with_j_and_spatial(
         c_idx = {h: i for i, h in enumerate(all_cuts)}
         j_end = float(ja["j_pos"][c_idx[float(c12.SHIFT_END_S)]])
         j_cls_err = float(np.max(np.abs(np.sum(ja["j_pos_cls"], axis=0) - ja["j_pos"])))
-        assert abs(j_end - delay_od) <= 1e-8, f"J(5400) mismatch: {j_end} vs {delay_od}"
+        j_end_round4_err = abs(round(j_end, 4) - delay_od)
+        assert abs(j_end - delay_od) <= 5.01e-5, f"J(5400) mismatch vs rounded delay_od: {j_end} vs {delay_od}"
+        assert j_end_round4_err <= 1e-4, f"J(5400) round4 mismatch: {round(j_end, 4)} vs {delay_od}"
         assert j_cls_err <= 1e-8, f"Class sum mismatch: {j_cls_err}"
         run_10, wait_10 = _parse_summary_10s(summ_p, n_bins)
         # Also keep per-vehicle 5,400-s positive excess for exact departure-cohort split!
@@ -1061,9 +1063,11 @@ def _run_5400s_with_j_and_spatial(
         occ_f = np.maximum(0.0, t_out_f - dep)
         ref_f = np.minimum(np.maximum(0.0, rff), np.maximum(0.0, float(c12.SHIFT_END_S) - dep))
         exc_f_vehh = np.maximum(0.0, occ_f - ref_f) / 3600.0
+        assert abs(float(np.sum(exc_f_vehh)) - j_end) <= 1e-10, "Per-vehicle exc_f sum != J(5400)"
         return {
-            "delay_od": delay_od, "xml_ok": bool(metrics["summary_xml_verified"]),
-            "j_end_err": abs(j_end - delay_od), "j_cls_err": j_cls_err,
+            "delay_od": delay_od, "j_end_exact": j_end, "xml_ok": bool(metrics["summary_xml_verified"]),
+            "j_end_err": abs(float(np.sum(exc_f_vehh)) - j_end), "j_end_round4_err": j_end_round4_err,
+            "j_cls_err": j_cls_err,
             "c_idx": c_idx, "ja": ja, "dep": dep, "exc_f_vehh": exc_f_vehh,
             "n_exp_curve": n_exp_curve, "run_10": run_10, "wait_10": wait_10,
             "sp_halt": sp_halt, "sp_occ": sp_occ, "upcr_edges": upcr_es,
@@ -1171,7 +1175,7 @@ def run_mode_c1_same_ledger(stage_dir: Path, stratum: str, traj_id: int, out_jso
             g_idx = [rc["c_idx"][h] for h in GRID_60]
             H_f = float(c12.SHIFT_END_S); hi_H = rc["c_idx"][H_f]
 
-            jc, ji, jh, jhp = rc["delay_od"], ri["delay_od"], rh["delay_od"], rhp["delay_od"]
+            jc, ji, jh, jhp = rc["j_end_exact"], ri["j_end_exact"], rh["j_end_exact"], rhp["j_end_exact"]
             tot_d = ji - jc
             sh_p = 0.5 * ((jh - jc) + (ji - jhp))
             sh_e = 0.5 * ((jhp - jc) + (ji - jh))

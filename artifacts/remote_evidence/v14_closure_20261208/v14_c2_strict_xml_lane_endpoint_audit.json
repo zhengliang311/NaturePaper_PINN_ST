@@ -1,0 +1,163 @@
+{
+  "stage": "v14_c2_strict_xml_lane_endpoint_audit",
+  "fallback_links_added": 0,
+  "total_runs": 600,
+  "unique_keys": 600,
+  "duplicates": 0,
+  "collisions": 0,
+  "teleports": 0,
+  "safety_violations": 0,
+  "cities": {
+    "slc_700e_sb_osm": {
+      "n_episodes": 200,
+      "xml_through_tracks": [
+        "T0_0>0>0>0>0",
+        "T1_1>1>1>1>1",
+        "T2_2>2>2>2>2",
+        "T3_2>2>2>3>3",
+        "T4_2>2>2>3>4"
+      ],
+      "n_xml_through_tracks": 5,
+      "xml_dead_end_lanes": [],
+      "fallback_links_added": 0,
+      "v12_city_total_parity_exact": true,
+      "v12_per_episode_ids_checked": 200,
+      "v12_per_episode_id_mismatches": 0,
+      "counts_of_200": {
+        "y_local_25m": 142,
+        "y_chain_25m_pooled": 63,
+        "y_chain_sust5s_pooled": 61,
+        "y_strict_lane_25m": 63,
+        "y_strict_lane_sust5s": 60,
+        "y_chain_plus_simult_blk_slow": 50,
+        "y_strict_lane_plus_simult_blk_slow": 49,
+        "y_chain_plus_simult_blk_entry": 49,
+        "y_chain_plus_simult_blk_span": 13,
+        "y_strict_lane_plus_simult_blk_span": 13
+      },
+      "local_only_not_chain": {
+        "count": 79,
+        "share_of_200": 0.395,
+        "share_of_local_pos": 0.5563
+      },
+      "pooled_1s_not_strict_lane_1s": {
+        "count": 0,
+        "inc_ids": []
+      },
+      "pooled_sust5s_not_strict_lane_sust5s": 1,
+      "pooled_pos_without_simult_blk_slow_timing": {
+        "total": 13,
+        "first_hit_during_blockage_lt_tc": 0,
+        "first_hit_at_clearance_eq_tc": 0,
+        "first_hit_strictly_after_gt_tc": 13,
+        "first_hit_at_or_after_ge_tc": 13,
+        "min_t_minus_tc_s": 3,
+        "max_t_minus_tc_s": 261
+      },
+      "spearman_strict_lane_tail_vs_crit_rho": [
+        0.9571,
+        1.617e-108
+      ]
+    },
+    "barcelona_imd_1875": {
+      "n_episodes": 200,
+      "xml_through_tracks": [
+        "T0_0>0",
+        "T1_1>1",
+        "T2_2>2",
+        "T3_2>3"
+      ],
+      "n_xml_through_tracks": 4,
+      "xml_dead_end_lanes": [],
+      "fallback_links_added": 0,
+      "v12_city_total_parity_exact": true,
+      "v12_per_episode_ids_checked": 200,
+      "v12_per_episode_id_mismatches": 0,
+      "counts_of_200": {
+        "y_local_25m": 184,
+        "y_chain_25m_pooled": 177,
+        "y_chain_sust5s_pooled": 174,
+        "y_strict_lane_25m": 177,
+        "y_strict_lane_sust5s": 174,
+        "y_chain_plus_simult_blk_slow": 177,
+        "y_strict_lane_plus_simult_blk_slow": 177,
+        "y_chain_plus_simult_blk_entry": 174,
+        "y_chain_plus_simult_blk_span": 170,
+        "y_strict_lane_plus_simult_blk_span": 170
+      },
+      "local_only_not_chain": {
+        "count": 7,
+        "share_of_200": 0.035,
+        "share_of_local_pos": 0.038
+      },
+      "pooled_1s_not_strict_lane_1s": {
+        "count": 0,
+        "inc_ids": []
+      },
+      "pooled_sust5s_not_strict_lane_sust5s": 0,
+      "pooled_pos_without_simult_blk_slow_timing": {
+        "total": 0,
+        "first_hit_during_blockage_lt_tc": 0,
+        "first_hit_at_clearance_eq_tc": 0,
+        "first_hit_strictly_after_gt_tc": 0,
+        "first_hit_at_or_after_ge_tc": 0,
+        "min_t_minus_tc_s": null,
+        "max_t_minus_tc_s": null
+      },
+      "spearman_strict_lane_tail_vs_crit_rho": [
+        0.6532,
+        1.038e-25
+      ]
+    },
+    "paris_bsg_osm": {
+      "n_episodes": 200,
+      "xml_through_tracks": [
+        "T0_1>0",
+        "T1_2>1"
+      ],
+      "n_xml_through_tracks": 2,
+      "xml_dead_end_lanes": [
+        "204056329#4_0"
+      ],
+      "fallback_links_added": 0,
+      "v12_city_total_parity_exact": true,
+      "v12_per_episode_ids_checked": 200,
+      "v12_per_episode_id_mismatches": 0,
+      "counts_of_200": {
+        "y_local_25m": 200,
+        "y_chain_25m_pooled": 199,
+        "y_chain_sust5s_pooled": 199,
+        "y_strict_lane_25m": 199,
+        "y_strict_lane_sust5s": 199,
+        "y_chain_plus_simult_blk_slow": 199,
+        "y_strict_lane_plus_simult_blk_slow": 199,
+        "y_chain_plus_simult_blk_entry": 199,
+        "y_chain_plus_simult_blk_span": 129,
+        "y_strict_lane_plus_simult_blk_span": 129
+      },
+      "local_only_not_chain": {
+        "count": 1,
+        "share_of_200": 0.005,
+        "share_of_local_pos": 0.005
+      },
+      "pooled_1s_not_strict_lane_1s": {
+        "count": 0,
+        "inc_ids": []
+      },
+      "pooled_sust5s_not_strict_lane_sust5s": 0,
+      "pooled_pos_without_simult_blk_slow_timing": {
+        "total": 0,
+        "first_hit_during_blockage_lt_tc": 0,
+        "first_hit_at_clearance_eq_tc": 0,
+        "first_hit_strictly_after_gt_tc": 0,
+        "first_hit_at_or_after_ge_tc": 0,
+        "min_t_minus_tc_s": null,
+        "max_t_minus_tc_s": null
+      },
+      "spearman_strict_lane_tail_vs_crit_rho": [
+        0.4888,
+        2.073e-13
+      ]
+    }
+  }
+}

@@ -1,68 +1,72 @@
-schema_version: "13.0.0"
-document_id: "CLAIM-EVIDENCE-LEDGER-v13.0-PAPER1-NATURE-CITIES"
-status: "VERIFIED_V13_EXACT_CAUSAL_AND_TARGET_CLOSURE_D01_TO_D11"
+schema_version: "14.0.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v14.0-PAPER1-NATURE-CITIES"
+status: "VERIFIED_V14_SAME_LEDGER_AND_CLARITY_CLOSURE_E01_TO_E10"
 target_journal: "Nature Cities"
-audit_date: "2026-12-08"
-baseline_audit_anchor: "commits daa9ec9 / 4012f55 / 2b6122d (v12.0) & GPT-6 Astra 14-page audit (D01-D11, R01-R30, 2026-12-08)"
-pre_registration_commit: "ff5e27b (2026-12-08 12:09:21 +0800; strictly predates every v13 scheduleurm task)"
+audit_date: "2026-12-09"
+baseline_audit_anchor: "commits ff5e27b / 830e15f / a2bcf07 (v13.0) & GPT-6 Astra independent review (E01-E10, 2026-12-08)"
+pre_registration_commits:
+  core: "e7096e2 (2026-12-08 19:05:56 +0800; strictly predates every v14 scheduleurm task)"
+  launcher_cli_alignment: "e2cb2f3 (2026-12-08 19:08:32 +0800; 73 s before first task t45728)"
+reanalysis_scope_note: "Pre-locked reanalysis on previously generated v12 histories (same seeds, 3 OSM corridors, n=20 independent 4-shift histories/stratum); NOT an unseen traffic dataset and NOT an external timestamped registry."
 
 rules:
   protocol_is_not_empirical_evidence: true
   preserve_counterevidence_and_failures: true
   bounded_gate_scope_explicit: true
   no_backfilled_pre_registration: true
-  pointwise_source_data_parity_verified: true
+  separate_numeric_cells_from_x_labels: true
   cluster_by_independent_adaptive_history: true
   exact_homogeneous_all_event_worlds_no_hybrid_mixing: true
   exact_pathwise_restoration_gate_before_counterfactuals: true
-  zero_residual_common_horizon_decomposition: true
+  identical_per_vehicle_ledger_across_all_cutoffs: true
+  zero_fallback_xml_lane_connections: true
   no_double_counting_same_seed_replays: true
+  fixed_four_column_benchmark_schema: true
   internal_audit_logs_outside_submission_si: true
   bibliography_tiers_outside_submission_si: true
 
 provenance_chain:
   pre_registration:
-    - "docs/first_paper_v13_exact_causal_and_target_closure_plan_2026-12-08.md (commit ff5e27b)"
-    - "scripts/remote/v13_closure/run_v13_c_exact_causal_worker.py (zero edits since commit ff5e27b)"
+    - "docs/first_paper_v14_same_ledger_and_clarity_closure_plan_2026-12-08.md (commit e7096e2)"
+    - "scripts/remote/v14_closure/run_v14_b_zero_sumo_audit.py (zero edits since commit e7096e2)"
+    - "scripts/remote/v14_closure/run_v14_c_same_ledger_and_lane_worker.py (2 post-e7096e2 technical-only edits disclosed verbatim in traceability report: round(...,4) tolerance on r2 common_od_delay_vehh + analyze_c2 mode_arm baseline filter; zero formula/endpoint/seed/threshold changes)"
+    - "scripts/remote/v14_closure/launch_v14_pipeline.py (removed deprecated --max-auto-retry 0 after scheduler upgrade)"
   formal_and_contracts:
-    - "formal_proofs/CascadeWaveTheorems.lean (26 Lean 4 algebraic lemmas incl. theorem_6d & theorem_6e, rc=0, 0 warnings, 0 sorry, 0 axioms)"
+    - "formal_proofs/CascadeWaveTheorems.lean (27 Lean 4 algebraic propositions incl. theorem_6f_cumulative_cutoff_telescoping, rc=0, 0 warnings, 0 code sorry, 0 custom axioms)"
     - "tests/test_v10_scientific_contracts.py (12/12 passing)"
     - "tests/test_v11_scientific_contracts.py (10/10 passing)"
     - "tests/test_v12_scientific_contracts.py (9/9 passing)"
-    - "tests/test_v13_scientific_contracts.py (10/10 passing; total 41/41)"
-  v13_evidence_summaries:
-    - "artifacts/remote_evidence/v13_closure_20261208/v13_b_existing_c1_and_stats_audit.json (exact unrounded SLC n=200 Wilcoxon P-values, n=20 simultaneous max-|t| movement equity, SLC 20% shared 0%-bypass model shift diagnostic, v12 hybrid missingness)"
-    - "artifacts/remote_evidence/v13_closure_20261208/v13_c0_restoration_fidelity_gate.json (9 forks x 3 methods on SUMO 1.25.0: default saveState 0/9, rng+prec8 0/9, common_prefix_replay_t0 9/9 with 0.0 drift)"
-    - "artifacts/remote_evidence/v13_closure_20261208/v13_c1_lane_endpoint_sensitivity.json (12/12 shards, 600/600 baseline runs, 0/600 cross-lane stitched, 13/13 SLC unblocked-link chain hits strictly post-clearance, 0 dup/col/tel/sv)"
-    - "artifacts/remote_evidence/v13_closure_20261208/v13_c1_homogeneous_all_event_targets.json (60/60 shards, 2,880/2,880 arm-events, 1,922 pi0 + 1,466 pi_cont = 3,388 explicit t=0 replays, 0 missing/hybrid/dup/col/tel/sv)"
-    - "artifacts/remote_evidence/v13_closure_20261208/v13_c2_exact_telescoping_hybrid_decomposition.json (60/60 shards, 480/480 pair-shifts, 276 distinct 5,400-s runs, max residual 0.0 veh-h, max v12 delay parity err 0.0 veh-h, 0 dup/col/tel/sv)"
-    - "artifacts/remote_evidence/v13_closure_20261208/manifests/v13_scheduleurm_job_ledger.json"
-    - "artifacts/remote_evidence/v13_closure_20261208/manifests/v13_reproduction_verification_receipt.json"
-    - "artifacts/remote_evidence/v13_closure_20261208/manifests/v13_sha256_receipts.json"
+    - "tests/test_v13_scientific_contracts.py (10/10 passing)"
+    - "tests/test_v14_scientific_contracts.py (10/10 passing, standalone and full suite; total 51/51)"
+  v14_evidence_summaries:
+    - "artifacts/remote_evidence/v14_closure_20261208/v14_b_zero_sumo_audit.json (direct 303/480 identical-action archive check max_diff=0.0; order-dependent coverage step-down w/ integer fractions; exact stored p_thr=0.404339 single-factor sensitivity & 0/100 cal, 0/320 live between; direct BCN upstream_cross paired contrasts n=20; canonical v11_c1 4-tier sensing AUROCs)"
+    - "artifacts/remote_evidence/v14_closure_20261208/v14_c0_expanded_restoration_fidelity_gate.json (9/9 shards, 45 rollouts, slots 0-1: saveState default passed 0/9 [max 55.85 veh-h obs.-window count diff], rng+prec8 passed 0/9 [max 146.12], common_prefix_replay_t0 passed 9/9 incl. extended TLS nextSwitch, controller timers, queue tails, clearance detector, buffers & end continuous green)"
+    - "artifacts/remote_evidence/v14_closure_20261208/v14_c2_strict_xml_lane_endpoint_audit.json (12/12 shards, 600/600 baseline runs, fallback_links_added=0, 600/600 exact per-episode inc_id parity vs v12_c1a [bad=0], Paris 2 legal XML tracks 199/200 w/ dead-end lane 0 excluded, SLC 3-way clearance timing 0/0/13 [+3 to +261 s], 0 col/tel/sv)"
+    - "artifacts/remote_evidence/v14_closure_20261208/v14_c1_same_ledger_time_and_spatial_decomp.json (60/60 shards, 480/480 pair-shifts, 256 distinct de-duplicated 5,400-s simulator calls, max_pre_issue=0.0, max_telescoping=4.55e-13, max_class_sum=9.09e-13, hard_gate_passed=True, 60-s ΔJ(h) curves, 30-s spatial halted queues, 0 dup/col/tel/sv)"
+    - "artifacts/remote_evidence/v14_closure_20261208/manifests/v14_scheduleurm_job_ledger.json"
+    - "artifacts/remote_evidence/v14_closure_20261208/manifests/v14_reproduction_verification_receipt.json"
+    - "artifacts/remote_evidence/v14_closure_20261208/manifests/v14_sha256_receipts.json"
   deliverables_and_gate:
-    - "paper/manuscript_v13_nature_cities.{md,tex,pdf} (14 pp, 0 overflows, 0 sparse interior pages, Title 66 ch no active verb, Abstract 143 w, Intro 365 w, Discussion 450 w, MainProse 3,391 w <= 3,500, Methods 1,007 w, 58/58 sequential citations)"
-    - "paper/supplementary_information_v13.{md,tex,pdf} (18 pp, 0 overflows, 0 sparse interior pages, Notes 1-7, Tables S1-S20, Supplementary Fig. S1, zero raw audit logs)"
-    - "paper/figures_v13/Fig1..5.{png,pdf} & FigS1_osm40.{png,pdf}"
-    - "paper/source_data_v13/Source_Data_Fig1..5.csv, Source_Data_FigS1_osm40.csv, Source_Data_Dictionary.csv & plotted_series_manifest.json (84 series, 1,007 points, 2,279 exact numeric cells verified pointwise)"
-    - "scripts/paper_v13/verify_v13_scientific_integrity.py (TOTAL_ERRORS=0; bounded technical check, not peer review)"
-    - "docs/audits/paper1_v12_to_v13_comprehensive_traceability_and_comparison_report_20261208.md"
+    - "paper/manuscript_v14_nature_cities.{md,tex,pdf} (15 pp, 0 overflows, 0 sparse interior pages, Title 66 ch no active verb, Abstract 147 w <= 150, Intro 294 w, Discussion 388 w, MainProse 3,411 w <= 3,500, Methods 989 w <= 3,000, 61/61 sequential citations)"
+    - "paper/supplementary_information_v14.{md,tex,pdf} (21 pp, 0 overflows, 0 sparse interior pages, Notes 1-7, Algorithms S1-S3, Tables S1-S20 incl. dynamic Table S7b, S15b, S16a-c, S17a-b, Supplementary Fig. S1, zero raw audit logs)"
+    - "paper/figures_v14/Fig1..6.{png,pdf} & FigS1_osm40.{png,pdf} (8 main display items w/ Tables 1-2; zero matplotlib glyph warnings)"
+    - "paper/source_data_v14/Source_Data_Fig1..6.csv, Source_Data_FigS1_osm40.csv, Source_Data_Dictionary.csv & plotted_series_manifest.json (97 series, 2,286 rows, 4,295 numeric cells + 742 string x-labels = 5,037 checked entries)"
+    - "scripts/paper_v14/verify_v14_scientific_integrity.py (TOTAL_ERRORS=0; bounded internal technical check, not peer review)"
+    - "docs/audits/paper1_v13_to_v14_comprehensive_traceability_and_comparison_report_20261208.md"
 
 claims:
-  - id: "V13-C0-PATHWISE-RESTORATION-GATE"
-    statement: "On Eclipse SUMO 1.25.0 (sigma=0.4), neither default saveState (0/9 exact, 1/9 label flip, max 55.85 veh-h occ. drift) nor --save-state.rng true --save-state.precision 8 (0/9 exact, 1/9 flip, max 146.12 veh-h drift) satisfies pathwise same-policy equivalence. Independent common_prefix_replay_t0 passes 9/9 with 0.0 drift across state, labels, occupancy and 5,400-s delay (0.0 vs archived v12 full-shift delays)."
+  - id: "V14-C1-SAME-LEDGER-PROBING-DECOMPOSITION"
+    statement: "Evaluating the identical cumulative positive-part per-vehicle excess-delay ledger J(h; a) independently at t_1, t_2 = min(5399, t_0+1200) and H = 5400 s across 480/480 pair-shifts (303/480 directly verified identical-action pairs with 0.0 archived diff; 256 distinct de-duplicated 5,400-s simulator calls; hard_gate_passed=True; res=4.55e-13) separates Barcelona 0% Aug. IPW20 - Cens. (+13.96 [+6.42,+21.49] veh-h/shift, P=7.90e-4; Shapley probe +14.49 [+7.46,+21.51], other -0.53 [-1.59,+0.53]; clamp diff -0.00009) into single-probe in-window +1.51 [+0.77,+2.25] (signed +1.51059 matching legacy count integral +1.51059) and post-window +9.86 [+4.02,+15.70] (70.6%; +7.00 [61.6%] on departures after t_2), plus exploratory time-split multi-probe interaction M(h) = +3.08 [+0.33,+5.83] (P=0.0425; in-any-window +0.02, after-all-windows +3.06, P=0.0210) and forward other|probe -0.49 (distinct from Shapley -0.53). Late-shift 30-s queues persist on critical cross (+3.13), upstream link (+1.98), upstream cross (+1.41), critical link (+0.58) and unentered (+4.18), representing carryover compounded across later 900-s blockages and signal cycles rather than one unobstructed wave (v13's '92.7% physical recovery wake' label withdrawn). SLC 0% (+48.52) and SLC 20% (-54.49) t_19 CIs span zero."
+    status: "VERIFIED_AND_WITHDRAWS_V13_92P7_LABEL"
+  - id: "V14-C2-ZERO-FALLBACK-XML-LANE-AUDIT"
+    statement: "Single-seed downstream-anchored critical-link queue chaining (Algorithm S1 corrected to match single downstream-most slow vehicle within 25 m) evaluated with zero lane-index fallback across 600/600 baseline runs (600/600 exact per-episode inc_id parity vs archived v12_c1a baseline, bad=0) confirms SLC 5 XML tracks 63=63 (5-s sustained 61 pooled vs 60 lane, rho=0.9571), BCN 4 XML tracks 177=177 (sust. 174=174, rho=0.6532), and Paris 2 legal XML through tracks (1->0, 2->1; dead-end lane 204056329#4_0 excluded) 199=199 (sust. 199=199, rho=0.4888, stopped by pre-specified rule). On SLC, the 13 pooled chain positives without simultaneous blocked-edge slow vehicles first reached upstream entry 0 during blockage (t<t_c), 0 at clearance (t==t_c) and 13 after clearance (t>t_c, +3 to +261 s) — reported as co-occurrence timing, not cross-junction vehicle tracking."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
-  - id: "V13-C1-QUEUE-CHAIN-TAXONOMY"
-    statement: "Downstream-anchored critical-link queue chaining y_chain_25m on E_crit over (t_0+60, t_0+1200] s removes 79/200 (39.5% of episodes; 79/142 = 55.6% of local positives) on SLC and 7/200 (3.5%; 7/184 = 3.8%) on BCN, while stopping Paris at 199/200 (99.5%). Strict directed single-lane chaining gives 0/600 cross-lane stitched episodes across all 3 cities (SLC 63=63, rho=0.9571; BCN 177=177, rho=0.6532; Paris 199=199), and 13/13 SLC chain positives without simultaneous blocked-link slow vehicles first reached upstream entry strictly post-clearance."
+  - id: "V14-B-SENSING-STEPDOWN-THRESHOLD-EQUITY"
+    statement: "Frozen v11_c1 dynamic Table S7b corrects v13 SI's reversed Barcelona y_recv_50 sensing AUROC ordering to 0.6486 / 0.6937 / 0.5653 / 0.6306 (6-m loops + known blocked-lane count 0.6937 > full-link + known blocked lanes 0.6306). Coverage step-down decomposes legacy unseeded hybrid -> common-prefix hybrid -> unmixed fixed pi_0 with integer fractions: SLC 0% 118/165 (71.52%) -> 118/169 (69.82%, -1.69 pp reload) -> 104/155 (67.10%, -2.73 pp unify); SLC 20% 123/161 (76.40%) -> 123/167 (73.65%, -2.74 pp) -> 110/154 (71.43%, -2.22 pp). Exact stored SLC 20% ex-ante threshold is 0.404339 (swap C only: 0.3073 vs G only: 0.0303; 0/100 cal and 0/320 live scores between approximate and exact values). Direct paired Barcelona upstream cross-street contrasts (n=20): IPW20 - Always = +5.73 (sim. [+0.79,+10.66], marg. [+1.47,+9.99], P=0.0049); IPW20 - Censored = +3.03 (sim. [-2.40,+8.46], marg. [-1.69,+7.75], P=0.0602); Always vs fixed +1.16 [-3.49,+5.81] reported as no change detected."
+    status: "VERIFIED_AND_CORRECTS_V13_SENSING_REVERSAL"
+  - id: "V14-C0-EXPANDED-RESTORATION-GATE"
+    statement: "On Eclipse SUMO 1.25.0 (sigma=0.4), serialized saveState modes passed 0/9 pre-specified same-policy controls (slots 0-1; 1/9 label flip each; max obs.-window vehicle-count integral diff 55.85 and 146.12 veh-h). Common-prefix replay from t=0 passed 9/9 including extended micro-state fields (TLS nextSwitch, controller timers, queue tails, clearance detector, observation buffers, end continuous green, 0.0 full-shift delay diff vs archived v12)."
     status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
-  - id: "V13-C2-HOMOGENEOUS-THREE-WORLD-COVERAGE"
-    statement: "Bit-exact all-event t=0 replay across 2,880/2,880 adaptive arm-events eliminates v12's unseeded reload noise (14/174 SLC 0%, 10/156 SLC 20% alert flips) and alert-only hybrid mixing (13-23 hidden non-alerted future-action flips), correcting v12's spurious +4.4 to +5.0 pp negative-coverage boost (71.5%->67.1% SLC 0%, 76.4%->71.4% SLC 20%) and reducing RNG-free probed interference from 3/33->1/33 and 1/26->0/26. In pure worlds, carryover + future metering flip 15.9%-19.7% (SLC 0%) and 12.2%-17.2% (SLC 20%) of all labels between pi_{>i} and 0_bar; same-world IPW20 minus censored neg. cov. is +6.49 pp under pi_0 on SLC 20% (traj. +5.60 [+0.20,+11.00] pp, P=0.0469), while subsequent metering lifts class-1 positive coverage by +5.2 to +9.5 pp from pi_0 to pi_{>i}. BCN has 3-6 negatives/320 across worlds, all covered (100.0%)."
-    status: "VERIFIED_AND_CORRECTS_V12_HYBRID"
-  - id: "V13-C3-ZERO-RESIDUAL-5400S-PROBING-DECOMPOSITION"
-    statement: "Exact 5,400-s common-demand hybrid-policy decomposition (480/480 pair-shifts, 276 distinct runs, max residual 0.0 veh-h) corrects v12's 81% 'policy cascade' label: on BCN 0% (Aug. IPW20 - Cens. = +13.96 [+6.42,+21.49], P=7.90e-4; P=44, E=3), Shapley assigns +14.49 [+7.46,+21.51] (P=4.20e-4) to forced probes and -0.53 [-1.59,+0.53] (P=0.50) to endogenous adaptation. Four-term forward telescoping yields +1.51 (10.8%) in-window, +9.86 (70.6%, 6.5x in-window) post-window physical recovery tail, +3.08 (22.1%, P=0.0425) multi-probe physical queue interaction, and -0.49 adapt|probe. On SLC 0% (+48.52) and SLC 20% (-54.49, E=23), all t_19 CIs span zero."
-    status: "VERIFIED_AND_CORRECTS_V12_CASCADE_LABEL"
-  - id: "V13-C4-DYNAMIC-EQUITY-AND-TAIL-COST-SHIFT"
-    statement: "At n=20 independent histories, selective arms yield 5/5 simultaneously strictly negative movement classes on SLC 0% (Always/ExAnte 3/5) and 0/6 on SLC 20%, but inflict strictly positive upstream cross-street harm on BCN 0% (+3.86 [+0.47,+7.24] cens.; +6.89 [+0.67,+13.10] IPW20 vs neutral +1.16 Always). SLC 20% reused the locked 0%-bypass logistic model (7/100 label flips, AUROC 0.9144->0.9053, Brier 0.1534->0.1460), yet right-tail outliers inflated mean C_cal 22-fold (+23.79 mean vs +0.67 median, 35x ratio), driving 46.9% withholding and -180.86 [-313.58,-48.14] veh-h/shift (P=0.0042) shortfall vs Always-meter."
-    status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
-  - id: "V13-C5-OUTWARD-NGSIM-UNROUNDED-WILCOXON-AND-OSM"
-    statement: "Peachtree mixed-assignment boundary cycle growth is strictly outward-rounded to [19.64, 20.84] m (2 dec) / [19.645, 20.835] m (3 dec), tail [9.123, 10.283] m (0/542 gate crossings). SLC n=200 Table S8 reports exact unrounded Wilcoxon P-values (zero P=0) and documents mean bootstrap CI vs rank-symmetry estimands. 40-city OSM audit documents <=45 deg deflection strictly at multi-successor branching nodes (14,204 oneway-directed links, city median 162.1 m, 902 simplified WCC vs 911 path-40)."
-    status: "VERIFIED_WITH_EXPLICIT_BOUNDARIES"
+  - id: "V14-PRIOR-LIMITATIONS-RETAINED"
+    statement: "Retains all prior field and simulation boundaries: zero strict post-green first arterial crossings (Peachtree 0/148, Lankershim 0/246 w/ 20/246 pre-red), Paris 1-h narrow-shadow reversal (-8.72 pp), Austin n=50, SLC <90% all-event negative coverage, SLC 20% ex-ante shortfall (-180.86 veh-h vs Always, P=0.0042), short-incident frozen sym. PPV* = 80.34%, SLC 0% FixedHold B_A sign reversal (+5.31 -> -29.54), 10 legacy single-event collision warnings, and v10_1 static IPW Monte Carlo (86,856 B) lacking independent scheduler exit log."
+    status: "VERIFIED_AND_RETAINED"
