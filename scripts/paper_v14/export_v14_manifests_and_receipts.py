@@ -115,7 +115,9 @@ def export_sha256_receipts() -> dict:
         "scripts/remote/v14_closure/run_v14_b_zero_sumo_audit.py",
         "scripts/remote/v14_closure/run_v14_c_same_ledger_and_lane_worker.py",
         "scripts/remote/v14_closure/launch_v14_pipeline.py",
-        # Local v14 builders, verifier & traceability report builder
+        # Local v14 builders, verifier, traceability report builder & reused v8/v9 helpers
+        "scripts/paper_v8/generate_nature_v8_figures.py",
+        "scripts/paper_v9/build_nature_v9_pdfs.py",
         "scripts/paper_v14/build_v14_bibliography_and_archive.py",
         "scripts/paper_v14/generate_nature_v14_figures.py",
         "scripts/paper_v14/v14_fig56_panels.py",
@@ -125,14 +127,40 @@ def export_sha256_receipts() -> dict:
         "scripts/paper_v14/verify_v14_scientific_integrity.py",
         "scripts/paper_v14/export_v14_manifests_and_receipts.py",
         "scripts/paper_v14/build_v13_to_v14_traceability_report.py",
-        # Upstream raw-data snapshot pins
+        # Upstream raw-data snapshot pins & frozen v8/v10/v11/v12/v13 evidence JSONs read by v14 builders
         "artifacts/remote_evidence/v11_closure_20261206/manifests/global_osm_40city_snapshot_sha256.json",
         "artifacts/remote_evidence/v12_closure_20261207/manifests/ngsim_peachtree_snapshot_sha256.json",
-        # v14 Evidence JSONs & ledger
+        "artifacts/remote_evidence/v8_audit_20261205/v8_r1a_udot_relational_cluster_summary.json",
+        "artifacts/remote_evidence/v8_audit_20261205/v8_r1b_ngsim_session_lane0_loop_summary.json",
+        "artifacts/remote_evidence/v8_audit_20261205/v8_r1c_paris_mcnemar_summary.json",
+        "artifacts/remote_evidence/v8_audit_20261205/v8_r1d_austin_excluded_summary.json",
+        "artifacts/remote_evidence/v8_audit_20261205/v8_r2_ca_stopping_sharp_summary.json",
+        "artifacts/remote_evidence/v8_audit_20261205/v8_r3_faithful_sumo_master_summary.json",
+        "artifacts/remote_evidence/v8_audit_20261205/v8_r3_spatial_maps.json",
+        "artifacts/remote_evidence/v10_closure_20261205/v10_1_slc_holdout_probing_ipw_summary.json",
+        "artifacts/remote_evidence/v10_closure_20261205/v10_master_statistics.json",
+        "artifacts/remote_evidence/v10_closure_20261205/v10_r1_40city_boeing_morphology.json",
+        "artifacts/remote_evidence/v10_closure_20261205/v10_r1_ngsim_ambiguity_summary.json",
+        "artifacts/remote_evidence/v10_closure_20261205/v10_r1_udot_matched_boundary_summary.json",
+        "artifacts/remote_evidence/v11_closure_20261206/v11_b1_identity_and_stats_closure.json",
+        "artifacts/remote_evidence/v11_closure_20261206/v11_c1_unified_endpoint_and_live_mondrian.json",
+        "artifacts/remote_evidence/v11_closure_20261206/v11_c2_bcn_single_factor_demand.json",
+        "artifacts/remote_evidence/v12_closure_20261207/v12_b1_existing_live_and_paired_audit.json",
+        "artifacts/remote_evidence/v12_closure_20261207/v12_b2_ngsim_exact_unrounded_gate_audit.json",
+        "artifacts/remote_evidence/v12_closure_20261207/v12_b3_40city_true_directed_and_simplified_wcc.json",
+        "artifacts/remote_evidence/v12_closure_20261207/v12_c1a_connected_endpoint_bundles.json",
+        "artifacts/remote_evidence/v12_closure_20261207/v12_c1b_decisive_causal_bifurcation.json",
+        "artifacts/remote_evidence/v13_closure_20261208/v13_b_existing_c1_and_stats_audit.json",
+        "artifacts/remote_evidence/v13_closure_20261208/v13_c0_restoration_fidelity_gate.json",
+        "artifacts/remote_evidence/v13_closure_20261208/v13_c1_homogeneous_all_event_targets.json",
+        "artifacts/remote_evidence/v13_closure_20261208/v13_c1_lane_endpoint_sensitivity.json",
+        "artifacts/remote_evidence/v13_closure_20261208/v13_c2_exact_telescoping_hybrid_decomposition.json",
+        # v14 Evidence JSONs & manifests
         "artifacts/remote_evidence/v14_closure_20261208/v14_b_zero_sumo_audit.json",
         "artifacts/remote_evidence/v14_closure_20261208/v14_c0_expanded_restoration_fidelity_gate.json",
         "artifacts/remote_evidence/v14_closure_20261208/v14_c2_strict_xml_lane_endpoint_audit.json",
         "artifacts/remote_evidence/v14_closure_20261208/v14_c1_same_ledger_time_and_spatial_decomp.json",
+        "artifacts/remote_evidence/v14_closure_20261208/manifests/v14_submitted_all.json",
         "artifacts/remote_evidence/v14_closure_20261208/manifests/v14_scheduleurm_job_ledger.json",
         # Paper deliverables
         "paper/v14_verified_bibliography.json",
@@ -142,8 +170,9 @@ def export_sha256_receipts() -> dict:
         "paper/supplementary_information_v14.md",
         "paper/supplementary_information_v14.tex",
         "paper/supplementary_information_v14.pdf",
-        # Claim evidence ledger
+        # Claim evidence ledger & project instructions
         "evidence_ledger/claim_evidence_ledger.yaml",
+        "AGENTS.md",
     ]
     for stem in ("Fig1", "Fig2", "Fig3", "Fig4", "Fig5", "Fig6", "FigS1_osm40"):
         rel_paths.append(f"paper/figures_v14/{stem}.png")

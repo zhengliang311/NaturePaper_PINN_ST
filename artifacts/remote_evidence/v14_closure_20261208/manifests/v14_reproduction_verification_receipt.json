@@ -56,5 +56,67 @@
     "teleports": 0,
     "safety_violations": 0
   },
-  "verify_v14_total_errors": 0
+  "verify_v14_total_errors": 0,
+  "live_offline_reproduction_vs_22f859d": {
+    "executed_at_local": "2026-12-09T15:02:04+0800",
+    "baseline_commit": "22f859d",
+    "steps": {
+      "lean4_27": {
+        "rc": 0,
+        "elapsed_s": 2.82
+      },
+      "pytest_51": {
+        "rc": 0,
+        "elapsed_s": 2.13
+      },
+      "pytest_v14_standalone": {
+        "rc": 0,
+        "elapsed_s": 1.99
+      },
+      "launcher_dry_run": {
+        "rc": 0,
+        "elapsed_s": 0.07
+      },
+      "build_figures_and_source_data": {
+        "rc": 0,
+        "elapsed_s": 18.61
+      },
+      "build_si_md": {
+        "rc": 0,
+        "elapsed_s": 0.09
+      },
+      "build_ms_md": {
+        "rc": 0,
+        "elapsed_s": 0.1
+      },
+      "build_pdfs_xelatex": {
+        "rc": 0,
+        "elapsed_s": 17.17
+      },
+      "verify_v14_gate": {
+        "rc": 0,
+        "elapsed_s": 7.0
+      }
+    },
+    "total_offline_elapsed_s": 49.98,
+    "exact_byte_parity_files_checked": 15,
+    "exact_byte_parity_mismatches": 0,
+    "figure_png_byte_parity_checked": 7,
+    "figure_png_byte_parity_mismatches": 0,
+    "pdf_text_and_page_parity": {
+      "paper/manuscript_v14_nature_cities.pdf": {
+        "pages_before": 15,
+        "pages_after": 15,
+        "text_sha_identical": true,
+        "text_sha256": "caec5e90498dae4f6aa8f6ff9dcbe0a70a878d9a2072d4c1652dc07932218d1a"
+      },
+      "paper/supplementary_information_v14.pdf": {
+        "pages_before": 21,
+        "pages_after": 21,
+        "text_sha_identical": true,
+        "text_sha256": "80215ed784c8add0676ec5b5ecabf4bd059b5b050a7f10afe2a2e7d9415d1dd6"
+      }
+    },
+    "note": "All 15 text/TeX/CSV/JSON deliverables and all 7 PNG figures reproduced bit-for-bit identically to commit 22f859d; both compiled PDFs reproduced identical page counts and extracted text SHA-256 (differing only in PDF CreationDate/ModDate metadata headers; 22f859d PDF binaries restored to prevent timestamp-only git churn)."
+  }
 }

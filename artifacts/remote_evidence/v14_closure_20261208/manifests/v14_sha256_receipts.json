@@ -1,8 +1,8 @@
 {
   "schema": "paper1_v14_sha256_receipts",
-  "generated_at_local": "2026-12-09T11:47:18+0800",
+  "generated_at_local": "2026-12-09T15:07:35+0800",
   "scope_note": "Archive integrity hashes only; distinguishes saved deliverables from external raw-city replication.",
-  "total_files": 63,
+  "total_files": 92,
   "missing_files": [],
   "files": [
     {
@@ -76,6 +76,16 @@
       "sha256": "b292dba7b1fc02ffa67f196b1e62e0efc28a08af6feac63dd687797c8c9a4705"
     },
     {
+      "path": "scripts/paper_v8/generate_nature_v8_figures.py",
+      "bytes": 65782,
+      "sha256": "18de4fd4856b778fc4c947e594c185f42cae4f873e9c3f21e322bd18761997fa"
+    },
+    {
+      "path": "scripts/paper_v9/build_nature_v9_pdfs.py",
+      "bytes": 22466,
+      "sha256": "9c18fe0279358bcaba64efe4f7ddc92daabfce073fb284e4ead85f6aeb124f4f"
+    },
+    {
       "path": "scripts/paper_v14/build_v14_bibliography_and_archive.py",
       "bytes": 9338,
       "sha256": "d39a547099e0461631d15f8e7fa1aac6242fcc64f21afae71f18ed0e7466b794"
@@ -112,13 +122,13 @@
     },
     {
       "path": "scripts/paper_v14/export_v14_manifests_and_receipts.py",
-      "bytes": 8484,
-      "sha256": "72e356d7c67cc66d4f704cb3cc4ff4974147af27ac0e949ff933d56bba03367c"
+      "bytes": 11244,
+      "sha256": "f48cd0479783800a2ce485081c7485c5f08099f88b8c9d9007ad2c1562a033cd"
     },
     {
       "path": "scripts/paper_v14/build_v13_to_v14_traceability_report.py",
-      "bytes": 27013,
-      "sha256": "049eb1d1445150b42aa9cf19a6bda1987dadaf02c088e9f421baa1840f54e75c"
+      "bytes": 79501,
+      "sha256": "1e000b614857604b3649a345e186e4f2f854293b51e5161dfa8512972962e60d"
     },
     {
       "path": "artifacts/remote_evidence/v11_closure_20261206/manifests/global_osm_40city_snapshot_sha256.json",
@@ -129,6 +139,131 @@
       "path": "artifacts/remote_evidence/v12_closure_20261207/manifests/ngsim_peachtree_snapshot_sha256.json",
       "bytes": 11182,
       "sha256": "476c773f3d19502329c7042f17f65ee3dbaec582d5cc8e97ee7f152528f9d617"
+    },
+    {
+      "path": "artifacts/remote_evidence/v8_audit_20261205/v8_r1a_udot_relational_cluster_summary.json",
+      "bytes": 32461,
+      "sha256": "1c2f034cd1872cf987fecee3668220b9edc60a9bc17fca10e54874d546fc5354"
+    },
+    {
+      "path": "artifacts/remote_evidence/v8_audit_20261205/v8_r1b_ngsim_session_lane0_loop_summary.json",
+      "bytes": 245502,
+      "sha256": "6f9b660f157c01a1504d529e29b205cf1e92baaaabe9042d271bdba776690f81"
+    },
+    {
+      "path": "artifacts/remote_evidence/v8_audit_20261205/v8_r1c_paris_mcnemar_summary.json",
+      "bytes": 7958,
+      "sha256": "0e175385d800d39268dceaf44a0cebcbde13dc92411fadfea44703237db6039b"
+    },
+    {
+      "path": "artifacts/remote_evidence/v8_audit_20261205/v8_r1d_austin_excluded_summary.json",
+      "bytes": 863,
+      "sha256": "bbcce6d1c3484fd302d066be3b358b06ce7695968e2ceb0682ad3269bc8ed7e4"
+    },
+    {
+      "path": "artifacts/remote_evidence/v8_audit_20261205/v8_r2_ca_stopping_sharp_summary.json",
+      "bytes": 369654,
+      "sha256": "3acf6083b3a9228feb99241a19fae577aefba2abc5202f9b1677b524bbcc252e"
+    },
+    {
+      "path": "artifacts/remote_evidence/v8_audit_20261205/v8_r3_faithful_sumo_master_summary.json",
+      "bytes": 269865,
+      "sha256": "6d6a745647b6ee2325172a87b4238c600d8d0ca9149be6d53cd49a85cec0c044"
+    },
+    {
+      "path": "artifacts/remote_evidence/v8_audit_20261205/v8_r3_spatial_maps.json",
+      "bytes": 29869,
+      "sha256": "e0261cfe550911edb11943fe27e1543217baaa7f8d2e98817b00a6b7e3b9891d"
+    },
+    {
+      "path": "artifacts/remote_evidence/v10_closure_20261205/v10_1_slc_holdout_probing_ipw_summary.json",
+      "bytes": 86856,
+      "sha256": "2fb3f166241f00d2f8903dcca7f73632a479a532cdeeb404b2a0a2dd71039816"
+    },
+    {
+      "path": "artifacts/remote_evidence/v10_closure_20261205/v10_master_statistics.json",
+      "bytes": 2942476,
+      "sha256": "a9a0e23d559d9bb87e5f14b86b42a81539e3e1e1e33aed4a21c13dc5eb49e3f7"
+    },
+    {
+      "path": "artifacts/remote_evidence/v10_closure_20261205/v10_r1_40city_boeing_morphology.json",
+      "bytes": 153688,
+      "sha256": "0870d16118f319a6c3cc13b16ef99800b8e23460d7538d03418f991e68f4c231"
+    },
+    {
+      "path": "artifacts/remote_evidence/v10_closure_20261205/v10_r1_ngsim_ambiguity_summary.json",
+      "bytes": 34584,
+      "sha256": "847f8142bee541280a3f0adb9a97310fd6eec0c8812a1def944cdab269b72238"
+    },
+    {
+      "path": "artifacts/remote_evidence/v10_closure_20261205/v10_r1_udot_matched_boundary_summary.json",
+      "bytes": 26688,
+      "sha256": "9df187a384f162fa1fd36e7ec9bd1bf6bf9faf26eae19ae236bf56d2d5c39e0d"
+    },
+    {
+      "path": "artifacts/remote_evidence/v11_closure_20261206/v11_b1_identity_and_stats_closure.json",
+      "bytes": 137670,
+      "sha256": "0205591705e611f2508be827b46409a0f8b0f2d55062a2153da52b946660bd3d"
+    },
+    {
+      "path": "artifacts/remote_evidence/v11_closure_20261206/v11_c1_unified_endpoint_and_live_mondrian.json",
+      "bytes": 163317,
+      "sha256": "8f701fb5a02779103d8d12915c6aabf89ceea0c8c1b2881428ebff1cd9051ab9"
+    },
+    {
+      "path": "artifacts/remote_evidence/v11_closure_20261206/v11_c2_bcn_single_factor_demand.json",
+      "bytes": 22168,
+      "sha256": "b145183c023310d440562a73d5ff59fffec318f733aa99f0dc8373189feb9d7b"
+    },
+    {
+      "path": "artifacts/remote_evidence/v12_closure_20261207/v12_b1_existing_live_and_paired_audit.json",
+      "bytes": 236217,
+      "sha256": "dddc6c832097cc5e36480d47700c80a1ff39146989720ddb10cc29407d4c93da"
+    },
+    {
+      "path": "artifacts/remote_evidence/v12_closure_20261207/v12_b2_ngsim_exact_unrounded_gate_audit.json",
+      "bytes": 2263,
+      "sha256": "540b1c733e758aee700c51de988df28654d3a9eda6d89e378aacc26170bb6706"
+    },
+    {
+      "path": "artifacts/remote_evidence/v12_closure_20261207/v12_b3_40city_true_directed_and_simplified_wcc.json",
+      "bytes": 29670,
+      "sha256": "4e30c2c5a3e143e5405a4f324218d145bb83c9ff41588591e188b58d0c1675ba"
+    },
+    {
+      "path": "artifacts/remote_evidence/v12_closure_20261207/v12_c1a_connected_endpoint_bundles.json",
+      "bytes": 23379,
+      "sha256": "e414b17ffc37dd72b5cb30e1ea67f685dac6fa9428a775d2190a8b74d31f1cc5"
+    },
+    {
+      "path": "artifacts/remote_evidence/v12_closure_20261207/v12_c1b_decisive_causal_bifurcation.json",
+      "bytes": 237070,
+      "sha256": "a33355665d5c63108f411a1ef5b894e431ea4363723cedf24e5ad96b4c2e808d"
+    },
+    {
+      "path": "artifacts/remote_evidence/v13_closure_20261208/v13_b_existing_c1_and_stats_audit.json",
+      "bytes": 174135,
+      "sha256": "9a29a3db695be579f7c60883528d35c35f28df27952c3d087a2d1f92d231ffa1"
+    },
+    {
+      "path": "artifacts/remote_evidence/v13_closure_20261208/v13_c0_restoration_fidelity_gate.json",
+      "bytes": 20380,
+      "sha256": "20b35befb5b42a2343375d3dcbf973e213f6ac5aaa947330f7c37854c859f199"
+    },
+    {
+      "path": "artifacts/remote_evidence/v13_closure_20261208/v13_c1_homogeneous_all_event_targets.json",
+      "bytes": 77624,
+      "sha256": "581f824e9ad2641416b5f8562982f435bc904cb4aed1f316cb0965d5f011d12d"
+    },
+    {
+      "path": "artifacts/remote_evidence/v13_closure_20261208/v13_c1_lane_endpoint_sensitivity.json",
+      "bytes": 3890,
+      "sha256": "e0ddd3875696cc7aa33200c0e513e64286d02f356fd8201eb58b45085dfe619e"
+    },
+    {
+      "path": "artifacts/remote_evidence/v13_closure_20261208/v13_c2_exact_telescoping_hybrid_decomposition.json",
+      "bytes": 121893,
+      "sha256": "e91b700f13385d38537f3466dcd3e0efef0f5dc19f48457cc06e69d9ad6a2770"
     },
     {
       "path": "artifacts/remote_evidence/v14_closure_20261208/v14_b_zero_sumo_audit.json",
@@ -151,9 +286,14 @@
       "sha256": "30f1dd40292c63f48b6a4f3bf78bf9e86210bdf0f0aeea50a6ac3a63548454bf"
     },
     {
+      "path": "artifacts/remote_evidence/v14_closure_20261208/manifests/v14_submitted_all.json",
+      "bytes": 3976,
+      "sha256": "378d83441cc9ea69f80c90e9c3e6e876ea7dfce49ef651b633082274d3b539fe"
+    },
+    {
       "path": "artifacts/remote_evidence/v14_closure_20261208/manifests/v14_scheduleurm_job_ledger.json",
       "bytes": 75871,
-      "sha256": "d8c84abf603dd69e305d902bf1878284000cab3c7ddebbf73a29710f27a90367"
+      "sha256": "ded6f2c96fcad659b31332e593359dfd89be18796043835ae516b05f6099fc9e"
     },
     {
       "path": "paper/v14_verified_bibliography.json",
@@ -194,6 +334,11 @@
       "path": "evidence_ledger/claim_evidence_ledger.yaml",
       "bytes": 10260,
       "sha256": "108af43f6a319b1c34d1d09ad4fbf217328b26d2bfc37705eb8d138b85c404bb"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 135117,
+      "sha256": "780db052e39c6b8045f516d15a42901051f092725b2ed881e02884d533e134fd"
     },
     {
       "path": "paper/figures_v14/Fig1.png",
@@ -312,13 +457,13 @@
     },
     {
       "path": "artifacts/remote_evidence/v14_closure_20261208/manifests/v14_reproduction_verification_receipt.json",
-      "bytes": 2590,
-      "sha256": "da64dcf30b6e2b1944931a2f9a42ea7deada95b62d9ca971fee2c63ec570852b"
+      "bytes": 4586,
+      "sha256": "394c269aaa080244bcf6789ae931ffe3ce09430ae2235abbf998ea91a4c070fc"
     },
     {
       "path": "docs/audits/paper1_v13_to_v14_comprehensive_traceability_and_comparison_report_20261208.md",
-      "bytes": 19374,
-      "sha256": "589362283fc2f599df649d33e513fe477b964da59a1590b3a66da2ccc5c1a03f"
+      "bytes": 66869,
+      "sha256": "f7b4310dfd7f2b87c66d63f2b24b4a0c75cc81311a4816990f977b286caa8765"
     }
   ]
 }
