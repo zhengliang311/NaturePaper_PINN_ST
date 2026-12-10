@@ -1,0 +1,23 @@
+{
+  "version": "v16.0",
+  "mode": "live_offline_end_to_end_before_vs_after_rebuild",
+  "zero_new_simulations": true,
+  "post_blind_reader_micro_polish_included": true,
+  "algorithm2e_math_pseudocode_s1_s2": true,
+  "commands_executed": [
+    "python scripts/paper_v16/compute_v16_unrounded_s15_audit.py",
+    "python scripts/paper_v16/build_v16_bibliography_and_archive.py",
+    "python scripts/paper_v16/generate_nature_v16_figures.py",
+    "python scripts/paper_v16/build_si_v16.py",
+    "python scripts/paper_v16/build_manuscript_v16.py",
+    "python scripts/paper_v16/build_nature_v16_pdfs.py"
+  ],
+  "text_csv_json_byte_identical": "16/16",
+  "png_byte_identical": "7/7",
+  "pdf_extracted_text_and_pages_identical": "2/2",
+  "det_ms_pdf_text_match": true,
+  "det_si_pdf_text_match": true,
+  "manuscript_pages": 15,
+  "si_pages": 25,
+  "all_identical": true
+}

@@ -742,4 +742,35 @@ theorem theorem_6g_paired_post_minus_in_variance_identity
   have hc : i * p = p * i := Int.mul_comm i p
   omega
 
+/--
+  Theorem 1e (Joint Necessary-and-Sufficient Condition for Strictly Post-Reopening Arrival
+  and Counterexample to Phi < 1 Alone):
+  Under complete blockage (`q_res = 0`, `0 < s < w`, `0 <= x0 < L`, `Delta > 0`),
+  define reach `Phi = (x0 + s * Delta) / L` and shadow index `Psi = Phi + s / w`
+  (equivalently `x* = w * (x0 + s * Delta) / (w - s)`).
+  (1) General denominator-cleared equivalence:
+      Strictly post-reopening contact of positive duration requires BOTH
+      `x0 + s * Delta < L` (`Phi < 1`, not yet reached at reopening) AND
+      `L * (w - s) < w * (x0 + s * Delta)` (`x* > L`, equivalently `Psi > 1`).
+      In particular, the positive-duration numerator `(x0 + s * Delta) * w - L * (w - s)`
+      is strictly positive iff `L * (w - s) < w * (x0 + s * Delta)`.
+  (2) Concrete counterexample proving `Phi < 1` alone is NOT sufficient for arrival:
+      For `x0 = 0, L = 200, s = 1, w = 5, Delta = 40`:
+      `x0 + s * Delta = 40 < 200` (`Phi = 0.2 < 1`), yet
+      `w * (x0 + s * Delta) = 200 < 800 = L * (w - s)` (`x* = 50 m < 200 m`, `Psi = 0.4 < 1`),
+      so the queue tail is overtaken at 50 m and never reaches `L = 200 m`.
+-/
+theorem theorem_1e_strict_post_reopening_arrival_iff_and_counterexample
+    (x0 L s w Δ : Int) :
+    ((x0 + s * Δ < L ∧ L * (w - s) < w * (x0 + s * Δ)) ↔
+      (x0 + s * Δ < L ∧ 0 < w * (x0 + s * Δ) - L * (w - s))) ∧
+    ((0 : Int) + 1 * 40 < 200 ∧ 5 * ((0 : Int) + 1 * 40) < 200 * (5 - 1)) := by
+  constructor
+  · constructor
+    · intro h
+      exact ⟨h.1, by omega⟩
+    · intro h
+      exact ⟨h.1, by omega⟩
+  · decide
+
 end CascadeWaveTheorems

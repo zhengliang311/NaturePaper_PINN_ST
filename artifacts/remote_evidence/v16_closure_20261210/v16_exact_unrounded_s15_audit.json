@@ -1,0 +1,1288 @@
+{
+  "schema": "paper1_v16_exact_unrounded_s15_audit",
+  "audit_version": "v16.0",
+  "method": "exact_farey16_rational_recovery_from_archived_5dec_per_history_neg_cov",
+  "farey16_size": 81,
+  "farey16_min_gap": 0.00416667,
+  "input_5dec_max_rounding_error": 5e-06,
+  "separation_safety_factor": 833.3,
+  "contrasts_verified_against_v13_3dec": 18,
+  "contrasts_verified_against_v15_exact_p": 18,
+  "zero_new_sumo_runs": true,
+  "strata": {
+    "slc_b0": {
+      "external_baseline": {
+        "Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 1.99,
+          "traj_mean_diff_pp": 3.017677,
+          "traj_sd_pp": 11.683138,
+          "traj_t_ci95_pp": [
+            -2.4502,
+            8.485553
+          ],
+          "traj_mean_1dec_pp": 3.0,
+          "traj_t_ci95_1dec_pp": [
+            -2.5,
+            8.5
+          ],
+          "traj_mean_2dec_pp": 3.02,
+          "traj_t_ci95_2dec_pp": [
+            -2.45,
+            8.49
+          ],
+          "exact_rational_diffs": [
+            "1/12",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/9",
+            "-1/11",
+            "1/2",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 4,
+            "n_zeros_dropped": 16,
+            "n_pos": 3,
+            "n_neg": 1,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.375,
+            "exact_sign_flip_p": 0.375,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        },
+        "Mondrian_Aug_IPW20__minus__Mondrian_Cap_IPW20": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 0.66,
+          "traj_mean_diff_pp": 1.25,
+          "traj_sd_pp": 5.59017,
+          "traj_t_ci95_pp": [
+            -1.36628,
+            3.86628
+          ],
+          "traj_mean_1dec_pp": 1.2,
+          "traj_t_ci95_1dec_pp": [
+            -1.4,
+            3.9
+          ],
+          "traj_mean_2dec_pp": 1.25,
+          "traj_t_ci95_2dec_pp": [
+            -1.37,
+            3.87
+          ],
+          "exact_rational_diffs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/4",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 1,
+            "n_zeros_dropped": 19,
+            "n_pos": 1,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 1.0,
+            "exact_sign_flip_p": 1.0,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        }
+      },
+      "homogeneous_pi0": {
+        "Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 1.08,
+          "traj_mean_diff_pp": 2.326479,
+          "traj_sd_pp": 14.57646,
+          "traj_t_ci95_pp": [
+            -4.495514,
+            9.148472
+          ],
+          "traj_mean_1dec_pp": 2.3,
+          "traj_t_ci95_1dec_pp": [
+            -4.5,
+            9.1
+          ],
+          "traj_mean_2dec_pp": 2.33,
+          "traj_t_ci95_2dec_pp": [
+            -4.5,
+            9.15
+          ],
+          "exact_rational_diffs": [
+            "1/12",
+            "-14/99",
+            "1/14",
+            "-2/63",
+            "-5/42",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/3",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-8/35",
+            "0",
+            "17/90",
+            "-1/11",
+            "2/5",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 10,
+            "n_zeros_dropped": 10,
+            "n_pos": 5,
+            "n_neg": 5,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.76953125,
+            "exact_sign_flip_p": 0.76953125,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        },
+        "Mondrian_Aug_IPW20__minus__Mondrian_Cap_IPW20": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 1.07,
+          "traj_mean_diff_pp": 1.444444,
+          "traj_sd_pp": 4.797389,
+          "traj_t_ci95_pp": [
+            -0.800803,
+            3.689692
+          ],
+          "traj_mean_1dec_pp": 1.4,
+          "traj_t_ci95_1dec_pp": [
+            -0.8,
+            3.7
+          ],
+          "traj_mean_2dec_pp": 1.44,
+          "traj_t_ci95_2dec_pp": [
+            -0.8,
+            3.69
+          ],
+          "exact_rational_diffs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "4/45",
+            "0",
+            "1/5",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 2,
+            "n_zeros_dropped": 18,
+            "n_pos": 2,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.5,
+            "exact_sign_flip_p": 0.5,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        }
+      },
+      "homogeneous_pi_cont": {
+        "Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 0.38,
+          "traj_mean_diff_pp": 1.132215,
+          "traj_sd_pp": 12.86446,
+          "traj_t_ci95_pp": [
+            -4.888537,
+            7.152967
+          ],
+          "traj_mean_1dec_pp": 1.1,
+          "traj_t_ci95_1dec_pp": [
+            -4.9,
+            7.2
+          ],
+          "traj_mean_2dec_pp": 1.13,
+          "traj_t_ci95_2dec_pp": [
+            -4.89,
+            7.15
+          ],
+          "exact_rational_diffs": [
+            "1/12",
+            "-7/132",
+            "-1/18",
+            "-2/63",
+            "-1/7",
+            "0",
+            "-3/56",
+            "0",
+            "0",
+            "3/10",
+            "0",
+            "0",
+            "-1/56",
+            "0",
+            "-5/24",
+            "0",
+            "9/55",
+            "-1/11",
+            "1/3",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 12,
+            "n_zeros_dropped": 8,
+            "n_pos": 4,
+            "n_neg": 8,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.9697265625,
+            "exact_sign_flip_p": 0.9697265625,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        },
+        "Mondrian_Aug_IPW20__minus__Mondrian_Cap_IPW20": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 0.94,
+          "traj_mean_diff_pp": 1.19697,
+          "traj_sd_pp": 3.986923,
+          "traj_t_ci95_pp": [
+            -0.668968,
+            3.062907
+          ],
+          "traj_mean_1dec_pp": 1.2,
+          "traj_t_ci95_1dec_pp": [
+            -0.7,
+            3.1
+          ],
+          "traj_mean_2dec_pp": 1.2,
+          "traj_t_ci95_2dec_pp": [
+            -0.67,
+            3.06
+          ],
+          "exact_rational_diffs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "4/55",
+            "0",
+            "1/6",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 2,
+            "n_zeros_dropped": 18,
+            "n_pos": 2,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.5,
+            "exact_sign_flip_p": 0.5,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        }
+      }
+    },
+    "slc_b20": {
+      "external_baseline": {
+        "Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 6.58,
+          "traj_mean_diff_pp": 5.697802,
+          "traj_sd_pp": 10.396644,
+          "traj_t_ci95_pp": [
+            0.832023,
+            10.563581
+          ],
+          "traj_mean_1dec_pp": 5.7,
+          "traj_t_ci95_1dec_pp": [
+            0.8,
+            10.6
+          ],
+          "traj_mean_2dec_pp": 5.7,
+          "traj_t_ci95_2dec_pp": [
+            0.83,
+            10.56
+          ],
+          "exact_rational_diffs": [
+            "1/4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2/7",
+            "1/5",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2/13",
+            "0",
+            "1/4"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 5,
+            "n_zeros_dropped": 15,
+            "n_pos": 5,
+            "n_neg": 0,
+            "n_ties": 1,
+            "n_tied_groups": 1,
+            "has_ties": true,
+            "wilcoxon_method": "asymptotic_normal",
+            "wilcoxon_p": 0.04216819709715596,
+            "exact_sign_flip_p": 0.0625,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        },
+        "Mondrian_Aug_IPW20__minus__Mondrian_Cap_IPW20": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 2.63,
+          "traj_mean_diff_pp": 2.470238,
+          "traj_sd_pp": 6.958446,
+          "traj_t_ci95_pp": [
+            -0.786415,
+            5.726891
+          ],
+          "traj_mean_1dec_pp": 2.5,
+          "traj_t_ci95_1dec_pp": [
+            -0.8,
+            5.7
+          ],
+          "traj_mean_2dec_pp": 2.47,
+          "traj_t_ci95_2dec_pp": [
+            -0.79,
+            5.73
+          ],
+          "exact_rational_diffs": [
+            "1/12",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2/7",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/8"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 3,
+            "n_zeros_dropped": 17,
+            "n_pos": 3,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.25,
+            "exact_sign_flip_p": 0.25,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        }
+      },
+      "homogeneous_pi0": {
+        "Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 6.49,
+          "traj_mean_diff_pp": 5.601732,
+          "traj_sd_pp": 11.570989,
+          "traj_t_ci95_pp": [
+            0.186342,
+            11.017121
+          ],
+          "traj_mean_1dec_pp": 5.6,
+          "traj_t_ci95_1dec_pp": [
+            0.2,
+            11.0
+          ],
+          "traj_mean_2dec_pp": 5.6,
+          "traj_t_ci95_2dec_pp": [
+            0.19,
+            11.02
+          ],
+          "exact_rational_diffs": [
+            "25/132",
+            "-2/15",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3/10",
+            "11/35",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/12",
+            "0",
+            "0",
+            "1/6",
+            "0",
+            "1/5"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 7,
+            "n_zeros_dropped": 13,
+            "n_pos": 6,
+            "n_neg": 1,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.046875,
+            "exact_sign_flip_p": 0.046875,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        },
+        "Mondrian_Aug_IPW20__minus__Mondrian_Cap_IPW20": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 2.15,
+          "traj_mean_diff_pp": 2.416667,
+          "traj_sd_pp": 7.080882,
+          "traj_t_ci95_pp": [
+            -0.897288,
+            5.730621
+          ],
+          "traj_mean_1dec_pp": 2.4,
+          "traj_t_ci95_1dec_pp": [
+            -0.9,
+            5.7
+          ],
+          "traj_mean_2dec_pp": 2.42,
+          "traj_t_ci95_2dec_pp": [
+            -0.9,
+            5.73
+          ],
+          "exact_rational_diffs": [
+            "1/12",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3/10",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/10"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 3,
+            "n_zeros_dropped": 17,
+            "n_pos": 3,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.25,
+            "exact_sign_flip_p": 0.25,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        }
+      },
+      "homogeneous_pi_cont": {
+        "Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 4.07,
+          "traj_mean_diff_pp": 2.973665,
+          "traj_sd_pp": 10.746761,
+          "traj_t_ci95_pp": [
+            -2.055974,
+            8.003304
+          ],
+          "traj_mean_1dec_pp": 3.0,
+          "traj_t_ci95_1dec_pp": [
+            -2.1,
+            8.0
+          ],
+          "traj_mean_2dec_pp": 2.97,
+          "traj_t_ci95_2dec_pp": [
+            -2.06,
+            8.0
+          ],
+          "exact_rational_diffs": [
+            "25/132",
+            "-1/7",
+            "-1/22",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3/10",
+            "7/45",
+            "-2/21",
+            "-1/55",
+            "0",
+            "0",
+            "0",
+            "-1/15",
+            "0",
+            "0",
+            "1/6",
+            "0",
+            "5/33"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 10,
+            "n_zeros_dropped": 10,
+            "n_pos": 5,
+            "n_neg": 5,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.232421875,
+            "exact_sign_flip_p": 0.232421875,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        },
+        "Mondrian_Aug_IPW20__minus__Mondrian_Cap_IPW20": {
+          "n_valid_paired_histories": 20,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 20,
+          "n_arm2_histories_with_neg": 20,
+          "paired_history_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "pooled_diff_pp": 1.78,
+          "traj_mean_diff_pp": 2.257576,
+          "traj_sd_pp": 6.935792,
+          "traj_t_ci95_pp": [
+            -0.988475,
+            5.503626
+          ],
+          "traj_mean_1dec_pp": 2.3,
+          "traj_t_ci95_1dec_pp": [
+            -1.0,
+            5.5
+          ],
+          "traj_mean_2dec_pp": 2.26,
+          "traj_t_ci95_2dec_pp": [
+            -0.99,
+            5.5
+          ],
+          "exact_rational_diffs": [
+            "1/12",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3/10",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "3/44"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 20,
+            "n_nonzero": 3,
+            "n_zeros_dropped": 17,
+            "n_pos": 3,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "exact",
+            "wilcoxon_p": 0.25,
+            "exact_sign_flip_p": 0.25,
+            "exact_sign_flip_method": "exact_sign_flip_midrank_enum_exact_rational"
+          }
+        }
+      }
+    },
+    "bcn1875_b0": {
+      "external_baseline": {
+        "Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored": {
+          "n_valid_paired_histories": 2,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 2,
+          "n_arm2_histories_with_neg": 2,
+          "paired_history_ids": [
+            4,
+            17
+          ],
+          "pooled_diff_pp": 0.0,
+          "traj_mean_diff_pp": 0.0,
+          "traj_sd_pp": 0.0,
+          "traj_t_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_1dec_pp": 0.0,
+          "traj_t_ci95_1dec_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_2dec_pp": 0.0,
+          "traj_t_ci95_2dec_pp": [
+            0.0,
+            0.0
+          ],
+          "exact_rational_diffs": [
+            "0",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 2,
+            "n_nonzero": 0,
+            "n_zeros_dropped": 2,
+            "n_pos": 0,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "degenerate_all_zero",
+            "wilcoxon_p": 1.0,
+            "exact_sign_flip_p": 1.0,
+            "exact_sign_flip_method": "degenerate_all_zero"
+          }
+        },
+        "Mondrian_Aug_IPW20__minus__Mondrian_Cap_IPW20": {
+          "n_valid_paired_histories": 2,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 2,
+          "n_arm2_histories_with_neg": 2,
+          "paired_history_ids": [
+            4,
+            17
+          ],
+          "pooled_diff_pp": 0.0,
+          "traj_mean_diff_pp": 0.0,
+          "traj_sd_pp": 0.0,
+          "traj_t_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_1dec_pp": 0.0,
+          "traj_t_ci95_1dec_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_2dec_pp": 0.0,
+          "traj_t_ci95_2dec_pp": [
+            0.0,
+            0.0
+          ],
+          "exact_rational_diffs": [
+            "0",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 2,
+            "n_nonzero": 0,
+            "n_zeros_dropped": 2,
+            "n_pos": 0,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "degenerate_all_zero",
+            "wilcoxon_p": 1.0,
+            "exact_sign_flip_p": 1.0,
+            "exact_sign_flip_method": "degenerate_all_zero"
+          }
+        }
+      },
+      "homogeneous_pi0": {
+        "Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored": {
+          "n_valid_paired_histories": 3,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 3,
+          "n_arm2_histories_with_neg": 4,
+          "paired_history_ids": [
+            4,
+            17,
+            19
+          ],
+          "pooled_diff_pp": 0.0,
+          "traj_mean_diff_pp": 0.0,
+          "traj_sd_pp": 0.0,
+          "traj_t_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_1dec_pp": 0.0,
+          "traj_t_ci95_1dec_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_2dec_pp": 0.0,
+          "traj_t_ci95_2dec_pp": [
+            0.0,
+            0.0
+          ],
+          "exact_rational_diffs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 3,
+            "n_nonzero": 0,
+            "n_zeros_dropped": 3,
+            "n_pos": 0,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "degenerate_all_zero",
+            "wilcoxon_p": 1.0,
+            "exact_sign_flip_p": 1.0,
+            "exact_sign_flip_method": "degenerate_all_zero"
+          }
+        },
+        "Mondrian_Aug_IPW20__minus__Mondrian_Cap_IPW20": {
+          "n_valid_paired_histories": 3,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 3,
+          "n_arm2_histories_with_neg": 3,
+          "paired_history_ids": [
+            4,
+            17,
+            19
+          ],
+          "pooled_diff_pp": 0.0,
+          "traj_mean_diff_pp": 0.0,
+          "traj_sd_pp": 0.0,
+          "traj_t_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_1dec_pp": 0.0,
+          "traj_t_ci95_1dec_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_2dec_pp": 0.0,
+          "traj_t_ci95_2dec_pp": [
+            0.0,
+            0.0
+          ],
+          "exact_rational_diffs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 3,
+            "n_nonzero": 0,
+            "n_zeros_dropped": 3,
+            "n_pos": 0,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "degenerate_all_zero",
+            "wilcoxon_p": 1.0,
+            "exact_sign_flip_p": 1.0,
+            "exact_sign_flip_method": "degenerate_all_zero"
+          }
+        }
+      },
+      "homogeneous_pi_cont": {
+        "Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored": {
+          "n_valid_paired_histories": 3,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 3,
+          "n_arm2_histories_with_neg": 4,
+          "paired_history_ids": [
+            4,
+            17,
+            19
+          ],
+          "pooled_diff_pp": 0.0,
+          "traj_mean_diff_pp": 0.0,
+          "traj_sd_pp": 0.0,
+          "traj_t_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_1dec_pp": 0.0,
+          "traj_t_ci95_1dec_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_2dec_pp": 0.0,
+          "traj_t_ci95_2dec_pp": [
+            0.0,
+            0.0
+          ],
+          "exact_rational_diffs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 3,
+            "n_nonzero": 0,
+            "n_zeros_dropped": 3,
+            "n_pos": 0,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "degenerate_all_zero",
+            "wilcoxon_p": 1.0,
+            "exact_sign_flip_p": 1.0,
+            "exact_sign_flip_method": "degenerate_all_zero"
+          }
+        },
+        "Mondrian_Aug_IPW20__minus__Mondrian_Cap_IPW20": {
+          "n_valid_paired_histories": 3,
+          "n_total_histories": 20,
+          "n_arm1_histories_with_neg": 3,
+          "n_arm2_histories_with_neg": 3,
+          "paired_history_ids": [
+            4,
+            17,
+            19
+          ],
+          "pooled_diff_pp": 0.0,
+          "traj_mean_diff_pp": 0.0,
+          "traj_sd_pp": 0.0,
+          "traj_t_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_1dec_pp": 0.0,
+          "traj_t_ci95_1dec_pp": [
+            0.0,
+            0.0
+          ],
+          "traj_mean_2dec_pp": 0.0,
+          "traj_t_ci95_2dec_pp": [
+            0.0,
+            0.0
+          ],
+          "exact_rational_diffs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "exact_sign_flip_detail": {
+            "n_valid_paired_histories": 3,
+            "n_nonzero": 0,
+            "n_zeros_dropped": 3,
+            "n_pos": 0,
+            "n_neg": 0,
+            "n_ties": 0,
+            "n_tied_groups": 0,
+            "has_ties": false,
+            "wilcoxon_method": "degenerate_all_zero",
+            "wilcoxon_p": 1.0,
+            "exact_sign_flip_p": 1.0,
+            "exact_sign_flip_method": "degenerate_all_zero"
+          }
+        }
+      }
+    }
+  }
+}
