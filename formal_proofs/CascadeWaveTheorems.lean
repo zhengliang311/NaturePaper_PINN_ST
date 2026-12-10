@@ -719,4 +719,27 @@ theorem theorem_6f_cumulative_cutoff_telescoping
     (ja1 = jb1 → ((ja2 - ja1) - (jb2 - jb1)) + ((jaH - ja2) - (jbH - jb2)) = jaH - jbH) := by
   omega
 
+/--
+  Theorem 6g (Parallelogram / Paired Post-minus-In Variance Recovery Identity):
+  When per-history full-shift single-probe increment `f` satisfies exact zero-pre-issue
+  additivity `f = i + p` (in-window `i` plus post-window `p`), every mean-centered term
+  satisfies the exact algebraic parallelogram identity:
+    `(p - i) * (p - i) = 2 * (p * p + i * i) - (i + p) * (i + p)`.
+  Summing over `n` independent histories and dividing by `n - 1` yields
+    `Var(P - I) = 2 * (Var(P) + Var(I)) - Var(F)`.
+  Note: Pure finite algebraic identity; does not imply equal window durations, per-minute
+  rate dominance, or a pre-registered confirmatory hypothesis test.
+-/
+theorem theorem_6g_paired_post_minus_in_variance_identity
+    (i p : Int) :
+    (p - i) * (p - i) = 2 * (p * p + i * i) - (i + p) * (i + p) := by
+  have h1 : (p - i) * (p - i) = p * p - p * i - i * p + i * i := by
+    simp [Int.sub_mul, Int.mul_sub]
+    omega
+  have h2 : (i + p) * (i + p) = i * i + i * p + p * i + p * p := by
+    simp [Int.add_mul, Int.mul_add]
+    omega
+  have hc : i * p = p * i := Int.mul_comm i p
+  omega
+
 end CascadeWaveTheorems
