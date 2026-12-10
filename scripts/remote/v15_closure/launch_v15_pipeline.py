@@ -72,19 +72,23 @@ def stage_scripts() -> None:
     print("STAGE_V15_OK")
 
 
-def submit_one(sig: str, desc: str, cmd: str, node: str | None = None, cpu: int = 1, ram_gb: int = 2) -> str:
+def submit_one(sig: str, desc: str, cmd: str, node: str | None = None, cpu: int = 1, ram_mb: int = 2500) -> str:
     cli = [
         SCHED_CMD, "submit",
+        "--skip-launch-staging",
+        "--vram", "0",
+        "--cpu", str(cpu),
+        "--ram-mb", str(ram_mb),
         "--project", "v15_closure",
         "--signature", sig,
         "--description", desc,
-        "--cpu", str(cpu),
-        "--ram", str(ram_gb),
-        "--vram", "0",
+        "--cwd", HPC_STAGE,
         "--cmd", cmd,
     ]
+    for nd in HPC_FREE_NODES:
+        cli.extend(["--allowed-node", nd])
     if node:
-        cli.extend(["--node", node])
+        cli.extend(["--preferred-node", node])
     r = subprocess.run(cli, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise RuntimeError(f"submit failed {sig}: {r.stdout}\n{r.stderr}")
@@ -120,7 +124,7 @@ def main() -> int:
         tid_b = submit_one(
             f"NaturePaper_PINN_ST/v15_b_audit_{args.run_tag}",
             f"Paper1 v15.0 V15-B surgical zero-SUMO audit ({args.run_tag})",
-            b_cmd, node=HPC_FREE_NODES[0], cpu=1, ram_gb=2,
+            b_cmd, node=HPC_FREE_NODES[0], cpu=1, ram_mb=2000,
         )
         submitted.append(["v15_b", tid_b])
         time.sleep(0.35)
@@ -141,7 +145,7 @@ def main() -> int:
                 tid = submit_one(
                     f"NaturePaper_PINN_ST/v15_c2_{city}_{s0:03d}_{s1:03d}_{args.run_tag}",
                     f"Paper1 v15.0 V15-C2 through+internal {city} {s0}..{s1} ({args.run_tag})",
-                    c2_cmd, node=node, cpu=1, ram_gb=2,
+                    c2_cmd, node=node, cpu=1, ram_mb=2500,
                 )
                 submitted.append([f"c2_{city}_{s0:03d}_{s1:03d}", tid])
                 time.sleep(0.35)
