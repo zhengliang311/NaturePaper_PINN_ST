@@ -1,0 +1,12 @@
+{
+  "schema": "paper1_v15_reproduction_verification_receipt",
+  "executed_at_local": "2026-12-10T11:50:57+0800",
+  "repro_script": "live_offline_v15_rebuild_and_compare",
+  "text_csv_json_exact_matches": "15/15",
+  "png_exact_matches": "7/7",
+  "pdf_text_exact_matches": "2/2",
+  "deterministic_ms": true,
+  "deterministic_si": true,
+  "verify_total_errors": 0,
+  "mismatches": []
+}

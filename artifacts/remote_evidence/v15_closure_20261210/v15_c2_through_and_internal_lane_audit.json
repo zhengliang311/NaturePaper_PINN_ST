@@ -1,0 +1,204 @@
+{
+  "stage": "v15_c2_through_and_internal_lane_audit",
+  "generated_at_utc": "2026-12-10T03:42:48Z",
+  "total_runs": 600,
+  "unique_keys": 600,
+  "duplicates": 0,
+  "fallback_links_added": 0,
+  "dead_end_lanes_excluded_from_strict_through": true,
+  "collisions": 0,
+  "teleports": 0,
+  "safety_violations": 0,
+  "cities": {
+    "slc_700e_sb_osm": {
+      "n_episodes": 200,
+      "track_meta": {
+        "through_tracks": [
+          "T0_0>0>0>0>0",
+          "T1_1>1>1>1>1",
+          "T2_2>2>2>2>2",
+          "T3_2>2>2>3>3",
+          "T4_2>2>2>3>4"
+        ],
+        "dead_end_lanes": [],
+        "L_ext_m": 402.07,
+        "L_phys_m": 452.06,
+        "step_int_len_m": [
+          21.05,
+          12.52,
+          8.21,
+          8.21
+        ],
+        "fallback_links_added": 0
+      },
+      "v12_primary_ids_checked": 200,
+      "v12_primary_mismatches": 0,
+      "counts_of_200": {
+        "y_local_25m": 142,
+        "y_primary_ext_pool_25m": 63,
+        "y_primary_ext_pool_sust5s": 61,
+        "y_v14_strict_with_dead_25m": 63,
+        "y_v15_strict_through_ext_25m": 63,
+        "y_v15_strict_through_ext_sust5s": 60,
+        "y_v15_phys_int_pool_25m": 63,
+        "y_v15_phys_int_pool_sust5s": 61,
+        "y_v15_phys_int_through_25m": 63,
+        "y_v15_phys_int_through_sust5s": 59,
+        "y_primary_plus_simult_blk_slow": 50
+      },
+      "diffs_summary": {
+        "v14_with_dead_vs_v15_through_only_changed": 0,
+        "primary_ext_vs_v15_through_only_diff": 0,
+        "primary_ext_pool_vs_phys_int_pool_diff": 0,
+        "primary_ext_pool_pos_to_phys_neg": 0,
+        "primary_ext_pool_neg_to_phys_pos": 0,
+        "v15_through_ext_vs_phys_int_through_diff": 0,
+        "v15_through_ext_pos_to_phys_neg": 0,
+        "v15_through_ext_neg_to_phys_pos": 0
+      },
+      "spearman_ext_through_vs_rho": [
+        0.9571,
+        1.616788310352145e-108
+      ],
+      "spearman_phys_through_vs_rho": [
+        0.9553,
+        9.305753045836526e-107
+      ],
+      "noblk_pos_timing_and_pre60s": {
+        "total": 13,
+        "post_issue_lt_tc": 0,
+        "post_issue_eq_tc": 0,
+        "post_issue_gt_tc": 13,
+        "min_t_minus_tc_s": 3,
+        "max_t_minus_tc_s": 261,
+        "n_also_hit_in_first_60s": 0,
+        "first_60s_hit_inc_ids": []
+      },
+      "episode_diff_ledger": []
+    },
+    "barcelona_imd_1875": {
+      "n_episodes": 200,
+      "track_meta": {
+        "through_tracks": [
+          "T0_0>0",
+          "T1_1>1",
+          "T2_2>2",
+          "T3_2>3"
+        ],
+        "dead_end_lanes": [],
+        "L_ext_m": 151.14,
+        "L_phys_m": 154.14,
+        "step_int_len_m": [
+          3.0
+        ],
+        "fallback_links_added": 0
+      },
+      "v12_primary_ids_checked": 200,
+      "v12_primary_mismatches": 0,
+      "counts_of_200": {
+        "y_local_25m": 184,
+        "y_primary_ext_pool_25m": 177,
+        "y_primary_ext_pool_sust5s": 174,
+        "y_v14_strict_with_dead_25m": 177,
+        "y_v15_strict_through_ext_25m": 177,
+        "y_v15_strict_through_ext_sust5s": 174,
+        "y_v15_phys_int_pool_25m": 177,
+        "y_v15_phys_int_pool_sust5s": 174,
+        "y_v15_phys_int_through_25m": 177,
+        "y_v15_phys_int_through_sust5s": 174,
+        "y_primary_plus_simult_blk_slow": 177
+      },
+      "diffs_summary": {
+        "v14_with_dead_vs_v15_through_only_changed": 0,
+        "primary_ext_vs_v15_through_only_diff": 0,
+        "primary_ext_pool_vs_phys_int_pool_diff": 0,
+        "primary_ext_pool_pos_to_phys_neg": 0,
+        "primary_ext_pool_neg_to_phys_pos": 0,
+        "v15_through_ext_vs_phys_int_through_diff": 0,
+        "v15_through_ext_pos_to_phys_neg": 0,
+        "v15_through_ext_neg_to_phys_pos": 0
+      },
+      "spearman_ext_through_vs_rho": [
+        0.6532,
+        1.037600359052837e-25
+      ],
+      "spearman_phys_through_vs_rho": [
+        0.6504,
+        1.9507479222066915e-25
+      ],
+      "noblk_pos_timing_and_pre60s": {
+        "total": 0,
+        "post_issue_lt_tc": 0,
+        "post_issue_eq_tc": 0,
+        "post_issue_gt_tc": 0,
+        "min_t_minus_tc_s": null,
+        "max_t_minus_tc_s": null,
+        "n_also_hit_in_first_60s": 0,
+        "first_60s_hit_inc_ids": []
+      },
+      "episode_diff_ledger": []
+    },
+    "paris_bsg_osm": {
+      "n_episodes": 200,
+      "track_meta": {
+        "through_tracks": [
+          "T0_1>0",
+          "T1_2>1"
+        ],
+        "dead_end_lanes": [
+          "204056329#4_0"
+        ],
+        "L_ext_m": 201.86,
+        "L_phys_m": 208.18,
+        "step_int_len_m": [
+          6.32
+        ],
+        "fallback_links_added": 0
+      },
+      "v12_primary_ids_checked": 200,
+      "v12_primary_mismatches": 0,
+      "counts_of_200": {
+        "y_local_25m": 200,
+        "y_primary_ext_pool_25m": 199,
+        "y_primary_ext_pool_sust5s": 199,
+        "y_v14_strict_with_dead_25m": 199,
+        "y_v15_strict_through_ext_25m": 199,
+        "y_v15_strict_through_ext_sust5s": 199,
+        "y_v15_phys_int_pool_25m": 199,
+        "y_v15_phys_int_pool_sust5s": 194,
+        "y_v15_phys_int_through_25m": 199,
+        "y_v15_phys_int_through_sust5s": 194,
+        "y_primary_plus_simult_blk_slow": 199
+      },
+      "diffs_summary": {
+        "v14_with_dead_vs_v15_through_only_changed": 0,
+        "primary_ext_vs_v15_through_only_diff": 0,
+        "primary_ext_pool_vs_phys_int_pool_diff": 0,
+        "primary_ext_pool_pos_to_phys_neg": 0,
+        "primary_ext_pool_neg_to_phys_pos": 0,
+        "v15_through_ext_vs_phys_int_through_diff": 0,
+        "v15_through_ext_pos_to_phys_neg": 0,
+        "v15_through_ext_neg_to_phys_pos": 0
+      },
+      "spearman_ext_through_vs_rho": [
+        0.4888,
+        2.072833929013237e-13
+      ],
+      "spearman_phys_through_vs_rho": [
+        0.4899,
+        1.809439851653127e-13
+      ],
+      "noblk_pos_timing_and_pre60s": {
+        "total": 0,
+        "post_issue_lt_tc": 0,
+        "post_issue_eq_tc": 0,
+        "post_issue_gt_tc": 0,
+        "min_t_minus_tc_s": null,
+        "max_t_minus_tc_s": null,
+        "n_also_hit_in_first_60s": 0,
+        "first_60s_hit_inc_ids": []
+      },
+      "episode_diff_ledger": []
+    }
+  }
+}

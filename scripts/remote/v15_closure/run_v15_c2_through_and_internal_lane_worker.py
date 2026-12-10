@@ -307,58 +307,67 @@ def measure_v15_endpoints(
 
 
 def run_shard(stage_dir: Path, city_tag: str, start_id: int, end_id: int, out_json: Path) -> None:
-    import traci
+    from collections import deque
     import run_v8_r3_faithful_sumo_worker as v8
-    import run_v10_r3_same_clock_worker as r3
+    import run_v13_c_exact_causal_worker as c13
+
+    sumo_bin, _ = v8.configure_sumo_runtime("", "", "")
+    import traci
 
     t0_w = time.time()
-    spec = c12.CITY_SPECS_V12[city_tag]
-    net_xml = stage_dir / spec["net_rel"]
-    cfg = v8.load_network_config_v8(net_xml, spec["city_key"])
-    elen, elan = v8.parse_net_edge_meta_v8(net_xml)
-    crit_es = list(cfg["critical_edges"])
-    up_es = list(cfg["upstream_edges"])
-    blk_e = cfg["blockage_edge"]
-    all_mon = sorted(set(up_es + crit_es + [blk_e]))
-    all_lanes = list(range(int(elan.get(blk_e, 3))))
-    zone_tids = list(cfg["zone_tids"])
-    meter_list = list(cfg["meter_tids"])
-    local_tid = cfg["local_tid"]
-    track_info = build_strict_through_and_internal_tracks(net_xml, crit_es)
-    cat = c12.build_calibration_catalog(city_tag)
-    evs = [e for e in cat if start_id <= int(e["inc_id"]) <= end_id]
-    params = c12.build_policy_params(city_tag, 0.0)
-    sumo_bin = v8.find_sumo_binary()
+    cfg = c12.CITY_CFGS[city_tag]
+    st = c12._prepare_static(stage_dir, city_tag)
+    elen, elan = st["edge_len_m"], st["edge_lanes_net"]
+    params = dict(v8.FROZEN_OPERATING_LAW_PARAMS)
+    cat = {int(e["inc_id"]): e for e in c12.build_c1a_catalog(city_tag)}
+    crit_base = list(st["base_spec"]["crit_block_edges"])
+    track_info = build_strict_through_and_internal_tracks(Path(st["net_path"]), crit_base)
+    assert track_info["fallback_links_added"] == 0
 
     recs = []
-    for ev in evs:
-        inc_id = int(ev["inc_id"])
-        seed = int(ev["seed"])
+    for inc_id in range(start_id, end_id + 1):
+        ev = cat[inc_id]
         t_0 = int(ev["t_0"])
+        t_issue = int(ev["t_issue"])
         dur_s = int(ev["dur_s"])
         t_clear = t_0 + dur_s
         n_blk = int(ev["n_blk"])
         load_f = float(ev["load_factor"])
-        t_issue = t_0 + c12.ISSUE_DELAY_S
-        hor = min(c12.EP_END_S - 1, t_0 + c12.LABEL_HORIZON_S)
+        seed = int(ev["seed"])
+        sim_end_s = 2700
+        hor = min(sim_end_s - 1, t_0 + c12.LABEL_HORIZON_S)
+        spec = c12.scale_spec(st["base_spec"], cfg["main_vph"], load_f, t_0, dur_s, sim_end_s)
 
         tmpdir = Path(tempfile.mkdtemp(prefix=f"v15c2_{city_tag[:3]}_{inc_id}_"))
         try:
-            rou = tmpdir / "ep.rou.xml"
-            v8.generate_decoupled_routes_v8(
-                rou, cfg, seed, load_f, 0.0, t_0, t_0 + dur_s,
-                t_end=c12.EP_END_S, main_peak_vph=spec["main_peak_vph"], cross_vph=spec["cross_vph"],
-            )
-            sumo_cmd = [
-                sumo_bin, "-n", str(net_xml), "-r", str(rou),
-                "--seed", str(seed), "--step-length", "1.0",
-                "--time-to-teleport", "-1", "--no-warnings", "true", "--no-step-log", "true",
-            ]
-            traci.start(sumo_cmd)
+            rou = tmpdir / "r.rou.xml"
+            vehs = c12._gen_multi_demand(spec, st["byp"], st["trs"], seed, 0.0, [ev], sim_end_s)
+            v8.write_routes_xml_v8(rou, spec, st["byp"], st["trs"], vehs)
+            c13._traci_start_safe(traci, [
+                sumo_bin, "-n", st["net_path"], "-r", str(rou),
+                "--step-length", "1.0", "--time-to-teleport", "-1",
+                "--collision.action", "warn", "--seed", str(seed),
+                "--no-warnings", "true", "--no-step-log", "true",
+            ])
             try:
+                ctrls = {
+                    tid: v8.FairNEMAControllerV8(
+                        tid, st["masks"][tid], spec["cycle_s"], spec["g_main"],
+                        spec["g_cross"], spec["yellow_s"], spec["allred_s"], spec["g_min"],
+                    )
+                    for _, tid, _ in spec["tls_ordered"]
+                }
+                valid_e = set(traci.edge.getIDList())
+                blk_e = spec["block_edge"]
+                crit_es = [e for e in spec["crit_block_edges"] if e in valid_e]
+                up_es = [e for e in spec["upstream_guard_edges"] if e in valid_e]
+                all_mon = set(crit_es) | set(up_es) | {blk_e}
+                zone_tids = set(spec["tls_mp_edges"].keys())
+                meter_list = list(spec["meter_tls"])
+                local_tid = spec["local_tls"]
+                all_lanes = list(spec["block_lanes"])
                 orig_spds = {f"{blk_e}_{li}": float(traci.lane.getMaxSpeed(f"{blk_e}_{li}")) for li in all_lanes}
-                ctrls = {tid: r3.build_safe_controller_for_tls(traci, tid) for tid in zone_tids}
-                buf = [{"up_rho": 0.0, "crit_rho": 0.0, "blk_spd": 15.0, "blk_rho": 0.0, "blk_halt": 0.0}] * 10
+                buf: deque[dict[str, float]] = deque(maxlen=11)
                 y_loc = y_ep = y_ep5 = y_et = y_et5 = y_pp = y_pp5 = y_pt = y_pt5 = y_ep_blk = 0
                 c_ep = c_et = c_pp = c_pt = 0
                 first_t_ep_post: int | None = None
@@ -368,7 +377,7 @@ def run_shard(stage_dir: Path, city_tag: str, start_id: int, end_id: int, out_js
                 max_rho = max_ep_tail = max_et_tail = max_pp_tail = max_pt_tail = 0.0
                 tot_int_slow_obs = 0
                 col = tel = 0
-                for t in range(c12.EP_END_S):
+                for t in range(hor + 1):
                     if t == t_0:
                         for li in all_lanes[:n_blk]:
                             traci.lane.setMaxSpeed(f"{blk_e}_{li}", 0.001)

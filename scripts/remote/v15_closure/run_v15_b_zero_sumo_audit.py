@@ -161,29 +161,31 @@ def audit_slc_b20_own_cal_pool(stage_dir: Path) -> dict[str, Any]:
     p_approx = 0.404281
     lo_thr, hi_thr = min(p_stored, p_approx), max(p_stored, p_approx)
 
-    feat_names = list(bnd["cities"]["slc_700e_sb_osm"]["model"]["features"])
-    mu = np.asarray(bnd["cities"]["slc_700e_sb_osm"]["model"]["mu"], dtype=np.float64)
-    sd = np.asarray(bnd["cities"]["slc_700e_sb_osm"]["model"]["sd"], dtype=np.float64)
-    w = np.asarray(bnd["cities"]["slc_700e_sb_osm"]["model"]["w"], dtype=np.float64)
-    b = float(bnd["cities"]["slc_700e_sb_osm"]["model"]["b"])
+    lr = bnd["cities"]["slc_700e_sb_osm"]["logreg"]
+    mu = np.asarray(lr["scaler_mean"], dtype=np.float64)
+    sc = np.asarray(lr["scaler_scale"], dtype=np.float64)
+    w = np.asarray(lr["coef"], dtype=np.float64)
+    b = float(lr["intercept"])
 
     def _score_recs(recs: list[dict[str, Any]]) -> list[float]:
         ps = []
         for r in recs:
-            fv = r["features_60s"]
-            x = np.asarray([float(fv[fn]) for fn in feat_names], dtype=np.float64)
-            z = (x - mu) / np.where(sd > 1e-12, sd, 1.0)
-            logit = float(np.dot(w, z) + b)
-            p = 1.0 / (1.0 + math.exp(-max(-50.0, min(50.0, logit))))
+            x = np.asarray(r["features_60s"], dtype=np.float64)
+            z = float(np.dot((x - mu) / np.where(sc > 1e-12, sc, 1.0), w) + b)
+            p = 1.0 / (1.0 + math.exp(-max(-35.0, min(35.0, z))))
             ps.append(p)
         return ps
 
     c1a_dir = stage_dir / "results_v12" / "v12_r1" / "c1a_cal"
     b0_recs, b20_recs = [], []
-    for sp in sorted(c1a_dir.glob("v12_c1a_slc_*_base_*.json")):
+    for sp in sorted(c1a_dir.glob("*.json")):
         sd_j = json.loads(sp.read_text(encoding="utf-8"))
         for r in sd_j.get("records", []):
-            if str(r.get("split")) != "cal":
+            if str(r.get("city_tag")) != "slc_700e_sb_osm":
+                continue
+            if str(r.get("mode_arm")) != "base":
+                continue
+            if not (101 <= int(r.get("inc_id", 0)) <= 200):
                 continue
             if abs(float(r.get("bypass_frac", 0.0)) - 0.0) < 1e-9:
                 b0_recs.append(r)
@@ -265,8 +267,8 @@ def audit_post_minus_in_and_spatial_bins(stage_dir: Path) -> dict[str, Any]:
                 sp = shard_dir / f"v14_c1_{sk}_t{tid:02d}.json"
                 if sp.exists():
                     sj = json.loads(sp.read_text(encoding="utf-8"))
-                    shs = [r for r in sj["pair_shifts"] if r["pair_key"] == pk]
-                    assert len(shs) == 4
+                    shs = sj.get("pairs", {}).get("Mondrian_Aug_IPW20", [])
+                    assert len(shs) == 4, f"Expected 4 shifts in {sp.name}, got {len(shs)}"
                     in_t = float(np.mean([float(r["sp_jpos_in"]) for r in shs]))
                     po_t = float(np.mean([float(r["sp_jpos_post"]) for r in shs]))
                     traj_diffs.append(po_t - in_t)
@@ -380,7 +382,9 @@ def audit_internal_link_geometry(stage_dir: Path) -> dict[str, Any]:
     """Parse exact external and junction-internal lane lengths from the 3 real `.net.xml` files."""
     out = {}
     for ck, (net_fn, crit_es) in CITY_NET_CRIT.items():
-        net_p = stage_dir / "real_osm_v4" / net_fn
+        net_p = stage_dir / "nets" / net_fn
+        if not net_p.exists():
+            net_p = stage_dir / "real_osm_v4" / net_fn
         if not net_p.exists():
             net_p = Path("artifacts/local_data/real_osm_v4") / net_fn
         root = ET.parse(net_p).getroot()
