@@ -112,10 +112,19 @@ def export_sha256_receipts() -> dict:
         "tests/test_v13_scientific_contracts.py",
         "tests/test_v14_scientific_contracts.py",
         "tests/test_v15_scientific_contracts.py",
-        # Remote v15 workers & launcher
+        # Remote v15 workers, launcher & upstream imported v8..v14 worker/network dependencies
         "scripts/remote/v15_closure/run_v15_b_zero_sumo_audit.py",
         "scripts/remote/v15_closure/run_v15_c2_through_and_internal_lane_worker.py",
         "scripts/remote/v15_closure/launch_v15_pipeline.py",
+        "scripts/remote/v8_audit/run_v8_r3_faithful_sumo_worker.py",
+        "scripts/remote/v10_closure/run_v10_r2_movement_and_ppv_worker.py",
+        "scripts/remote/v10_closure/run_v10_r3_same_clock_worker.py",
+        "scripts/remote/v12_closure/run_v12_c1_causal_bifurcation_worker.py",
+        "scripts/remote/v13_closure/run_v13_c_exact_causal_worker.py",
+        "scripts/remote/v14_closure/run_v14_c_same_ledger_and_lane_worker.py",
+        "artifacts/local_data/real_osm_v4/slc_700e_central_real.net.xml",
+        "artifacts/local_data/real_osm_v4/barcelona_eixample_real.net.xml",
+        "artifacts/local_data/real_osm_v4/paris_bsg_real.net.xml",
         # Local v15 builders, verifier, traceability report builder & reused v8/v9 helpers
         "scripts/paper_v8/generate_nature_v8_figures.py",
         "scripts/paper_v9/build_nature_v9_pdfs.py",

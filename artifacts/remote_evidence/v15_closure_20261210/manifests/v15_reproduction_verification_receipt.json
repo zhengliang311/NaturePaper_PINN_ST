@@ -1,6 +1,6 @@
 {
   "schema": "paper1_v15_reproduction_verification_receipt",
-  "executed_at_local": "2026-12-10T11:50:57+0800",
+  "executed_at_local": "2026-12-10T12:01:07+0800",
   "repro_script": "live_offline_v15_rebuild_and_compare",
   "text_csv_json_exact_matches": "15/15",
   "png_exact_matches": "7/7",
@@ -8,5 +8,175 @@
   "deterministic_ms": true,
   "deterministic_si": true,
   "verify_total_errors": 0,
-  "mismatches": []
+  "mismatches": [],
+  "per_file_comparison": [
+    {
+      "path": "paper/v15_verified_bibliography.json",
+      "mode": "sha256_bytes",
+      "before_sha256": "48b6a6443fe66e8559e91bb93a393e0f609059e98d3b6539091d27fc51fd4596",
+      "after_sha256": "48b6a6443fe66e8559e91bb93a393e0f609059e98d3b6539091d27fc51fd4596",
+      "match": true
+    },
+    {
+      "path": "docs/audits/v15_bibliography_verification_archive.md",
+      "mode": "sha256_bytes",
+      "before_sha256": "2d82f161115d55ef611ef997f0367dc462523554e72508cf42442c5434876c75",
+      "after_sha256": "2d82f161115d55ef611ef997f0367dc462523554e72508cf42442c5434876c75",
+      "match": true
+    },
+    {
+      "path": "paper/source_data_v15/Source_Data_Dictionary.csv",
+      "mode": "sha256_bytes",
+      "before_sha256": "c8406d2d3f13434ee439b51e88cab70605564f84dde523b6db44167eb65e4b7e",
+      "after_sha256": "c8406d2d3f13434ee439b51e88cab70605564f84dde523b6db44167eb65e4b7e",
+      "match": true
+    },
+    {
+      "path": "paper/source_data_v15/Source_Data_Fig1.csv",
+      "mode": "sha256_bytes",
+      "before_sha256": "d8f1b77a16e27cf982341926d6cfe3e5c253c1cd8e77e4870e0c4dfea7870fd0",
+      "after_sha256": "d8f1b77a16e27cf982341926d6cfe3e5c253c1cd8e77e4870e0c4dfea7870fd0",
+      "match": true
+    },
+    {
+      "path": "paper/source_data_v15/Source_Data_Fig2.csv",
+      "mode": "sha256_bytes",
+      "before_sha256": "b10c26120fe8960737a1d32c5df1ffde4879606d392d32211865edf2b405b4fa",
+      "after_sha256": "b10c26120fe8960737a1d32c5df1ffde4879606d392d32211865edf2b405b4fa",
+      "match": true
+    },
+    {
+      "path": "paper/source_data_v15/Source_Data_Fig3.csv",
+      "mode": "sha256_bytes",
+      "before_sha256": "16a003db0c88a572b3eca104570865460944ac0b503b3b1006295819825a1012",
+      "after_sha256": "16a003db0c88a572b3eca104570865460944ac0b503b3b1006295819825a1012",
+      "match": true
+    },
+    {
+      "path": "paper/source_data_v15/Source_Data_Fig4.csv",
+      "mode": "sha256_bytes",
+      "before_sha256": "0244b2f192fab38ceae5ed16e19e9768eea859d1dc68cf4e8314e5894962292e",
+      "after_sha256": "0244b2f192fab38ceae5ed16e19e9768eea859d1dc68cf4e8314e5894962292e",
+      "match": true
+    },
+    {
+      "path": "paper/source_data_v15/Source_Data_Fig5.csv",
+      "mode": "sha256_bytes",
+      "before_sha256": "5ed217dcb7fc423eb533d5a09541073f5090a10c97ed548a6da68d02a045fed2",
+      "after_sha256": "5ed217dcb7fc423eb533d5a09541073f5090a10c97ed548a6da68d02a045fed2",
+      "match": true
+    },
+    {
+      "path": "paper/source_data_v15/Source_Data_Fig6.csv",
+      "mode": "sha256_bytes",
+      "before_sha256": "02e4a058e0dcdc703bf5f9e40f3fb2d210edcdecbdb0aa03e5a5ef5dcd5cea8a",
+      "after_sha256": "02e4a058e0dcdc703bf5f9e40f3fb2d210edcdecbdb0aa03e5a5ef5dcd5cea8a",
+      "match": true
+    },
+    {
+      "path": "paper/source_data_v15/Source_Data_FigS1_osm40.csv",
+      "mode": "sha256_bytes",
+      "before_sha256": "9051f27c430bb1e55729ed078a714cb74b83ccffae89a32a26deb50af55c827b",
+      "after_sha256": "9051f27c430bb1e55729ed078a714cb74b83ccffae89a32a26deb50af55c827b",
+      "match": true
+    },
+    {
+      "path": "paper/source_data_v15/plotted_series_manifest.json",
+      "mode": "sha256_bytes",
+      "before_sha256": "d408e164ec6407d3c726e39d163b68478a5788c5fcbc5def6d105910d14d97d0",
+      "after_sha256": "d408e164ec6407d3c726e39d163b68478a5788c5fcbc5def6d105910d14d97d0",
+      "match": true
+    },
+    {
+      "path": "paper/manuscript_v15_nature_cities.md",
+      "mode": "sha256_bytes",
+      "before_sha256": "82237985093d4225b2b836f214aea4c2097970d759f2ee7b33bdb03b016b6111",
+      "after_sha256": "82237985093d4225b2b836f214aea4c2097970d759f2ee7b33bdb03b016b6111",
+      "match": true
+    },
+    {
+      "path": "paper/manuscript_v15_nature_cities.tex",
+      "mode": "sha256_bytes",
+      "before_sha256": "6380a5770702646ab7a17f567927814658fd03468db4f7cbc7cc223a10d75af9",
+      "after_sha256": "6380a5770702646ab7a17f567927814658fd03468db4f7cbc7cc223a10d75af9",
+      "match": true
+    },
+    {
+      "path": "paper/supplementary_information_v15.md",
+      "mode": "sha256_bytes",
+      "before_sha256": "d6e0c30a7f189ae95a58f9af3a37b00c3ecacc2caf25ee7e82584a795e9f23e0",
+      "after_sha256": "d6e0c30a7f189ae95a58f9af3a37b00c3ecacc2caf25ee7e82584a795e9f23e0",
+      "match": true
+    },
+    {
+      "path": "paper/supplementary_information_v15.tex",
+      "mode": "sha256_bytes",
+      "before_sha256": "329e94d4da1bf2aa4e223595250fd80924da24a3a232b51c7130e14ee9310bdb",
+      "after_sha256": "329e94d4da1bf2aa4e223595250fd80924da24a3a232b51c7130e14ee9310bdb",
+      "match": true
+    },
+    {
+      "path": "paper/figures_v15/Fig1.png",
+      "mode": "sha256_bytes",
+      "before_sha256": "d6c9fe2a1bc06c641ae239e046009acea968108a3608c20f5d2fbdb6a92d52d4",
+      "after_sha256": "d6c9fe2a1bc06c641ae239e046009acea968108a3608c20f5d2fbdb6a92d52d4",
+      "match": true
+    },
+    {
+      "path": "paper/figures_v15/Fig2.png",
+      "mode": "sha256_bytes",
+      "before_sha256": "a24644ee51a16f66fb1b137e8341cbcfecb2b2af81220fb25925a9319a5b4ca6",
+      "after_sha256": "a24644ee51a16f66fb1b137e8341cbcfecb2b2af81220fb25925a9319a5b4ca6",
+      "match": true
+    },
+    {
+      "path": "paper/figures_v15/Fig3.png",
+      "mode": "sha256_bytes",
+      "before_sha256": "65c0047d8b5e17ea3bc2883a460694ae963bb47929d76b8c3d897b9d033ca4cb",
+      "after_sha256": "65c0047d8b5e17ea3bc2883a460694ae963bb47929d76b8c3d897b9d033ca4cb",
+      "match": true
+    },
+    {
+      "path": "paper/figures_v15/Fig4.png",
+      "mode": "sha256_bytes",
+      "before_sha256": "a8b8a07b2c6e9bbae72d0f8653f1f7abaf599b35acaa6e52ab954e60e425d62f",
+      "after_sha256": "a8b8a07b2c6e9bbae72d0f8653f1f7abaf599b35acaa6e52ab954e60e425d62f",
+      "match": true
+    },
+    {
+      "path": "paper/figures_v15/Fig5.png",
+      "mode": "sha256_bytes",
+      "before_sha256": "e2b0d852945b67c1a294293922caa15da1f617d156fd1493047fbd4f76cac958",
+      "after_sha256": "e2b0d852945b67c1a294293922caa15da1f617d156fd1493047fbd4f76cac958",
+      "match": true
+    },
+    {
+      "path": "paper/figures_v15/Fig6.png",
+      "mode": "sha256_bytes",
+      "before_sha256": "463c87dcee37b98b46ea8e8197f6e860053de102b76eb5f4c5bbfd03759d89b7",
+      "after_sha256": "463c87dcee37b98b46ea8e8197f6e860053de102b76eb5f4c5bbfd03759d89b7",
+      "match": true
+    },
+    {
+      "path": "paper/figures_v15/FigS1_osm40.png",
+      "mode": "sha256_bytes",
+      "before_sha256": "295778bcc1ea7c2d46784986cd90506f0730770bc745c69bd9de4e9b740c7357",
+      "after_sha256": "295778bcc1ea7c2d46784986cd90506f0730770bc745c69bd9de4e9b740c7357",
+      "match": true
+    },
+    {
+      "path": "paper/manuscript_v15_nature_cities.pdf",
+      "mode": "sha256_pdf_text",
+      "before_sha256": "6917533df43679401b9e7dc3a2d5cff5ebd3c9662b739e49a0251edd7ea57289",
+      "after_sha256": "6917533df43679401b9e7dc3a2d5cff5ebd3c9662b739e49a0251edd7ea57289",
+      "match": true
+    },
+    {
+      "path": "paper/supplementary_information_v15.pdf",
+      "mode": "sha256_pdf_text",
+      "before_sha256": "48189269d8c7fd79a2117f93e0125767ea6a1a15448f4a2b6301a4700993199a",
+      "after_sha256": "48189269d8c7fd79a2117f93e0125767ea6a1a15448f4a2b6301a4700993199a",
+      "match": true
+    }
+  ]
 }
