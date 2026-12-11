@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""v17.0 Bounded Technical, Editorial, Deliverable & Source-Data Consistency Check.
+
+Explicit scope boundary: Passing this script verifies the specific internal assertions
+coded below (Lean 4 compilation of 29 finite algebraic propositions with zero warnings,
+81 contract unit tests across v10..v17 [12+10+9+10+10+10+10+10], exact unrounded
+Farey(16) Table S15 audit, V15-B/C2 invariants, Nature Cities format/word limits,
+52/52 sequential references incl. Huang, Viti & Tampere (2016), Geroliminis &
+Skabardonis (2011), Wu, Liu & Gettman (2010), Lei & Candes (2021) and Arora et al.
+(2026), J01-J10 clock/window/control/feedback disclosures, banned jargon & v15/v16
+regression filters, pointwise manifest-to-CSV Source Data parity, independent Source
+Data Fig. 6 t_19/Wilcoxon & Fig. S1b 4-series checks, PyMuPDF verification of embedded
+Fig. S1 vector/map objects with zero placeholder text, zero PDF right-margin overflows,
+and zero sparse interior pages). It does NOT substitute for independent peer review,
+sentence-by-sentence verification of all 52 references, or municipal field trials.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+EV11 = ROOT / "artifacts/remote_evidence/v11_closure_20261206"
+EV12 = ROOT / "artifacts/remote_evidence/v12_closure_20261207"
+EV13 = ROOT / "artifacts/remote_evidence/v13_closure_20261208"
+EV14 = ROOT / "artifacts/remote_evidence/v14_closure_20261208"
+EV15 = ROOT / "artifacts/remote_evidence/v15_closure_20261210"
+EV16 = ROOT / "artifacts/remote_evidence/v16_closure_20261210"
+MS_MD = ROOT / "paper/manuscript_v17_nature_cities.md"
+SI_MD = ROOT / "paper/supplementary_information_v17.md"
+MS_PDF = ROOT / "paper/manuscript_v17_nature_cities.pdf"
+SI_PDF = ROOT / "paper/supplementary_information_v17.pdf"
+BIB_JSON = ROOT / "paper/v17_verified_bibliography.json"
+BIB_ARCH = ROOT / "docs/audits/v17_bibliography_verification_archive.md"
+FIG_DIR = ROOT / "paper/figures_v17"
+SD_DIR = ROOT / "paper/source_data_v17"
+LEAN_FILE = ROOT / "formal_proofs/CascadeWaveTheorems.lean"
+
+
+def word_count(text: str) -> int:
+    clean = re.sub(r"```.*?```", " ", text, flags=re.S)
+    clean = re.sub(r"!\[[^\]]*\]\([^\)]*\)", " ", clean)
+    clean = re.sub(r"\[[^\]]*\]\([^\)]*\)", " ", clean)
+    clean = re.sub(r"\$\$?[^\$]+\$\$?", " MATH ", clean)
+    clean = re.sub(r"[#*_`|]", " ", clean)
+    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-–—]*", clean))
+
+
+def check_lean() -> list[str]:
+    errs = []
+    txt = LEAN_FILE.read_text(encoding="utf-8")
+    code = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+    code = re.sub(r"--[^\n]*", "", code)
+    if re.search(r"\bsorry\b", code):
+        errs.append("Lean file contains `sorry`")
+    if re.search(r"^\s*axiom\b", code, flags=re.M):
+        errs.append("Lean file declares custom `axiom`")
+    n_thm = len(re.findall(r"^\s*theorem\s+", code, flags=re.M))
+    if n_thm != 29:
+        errs.append(f"Expected 29 Lean theorems, found {n_thm}")
+    lean_bin = shutil.which("lean") or r"C:\Users\Liang\.elan\bin\lean.EXE"
+    r = subprocess.run([lean_bin, str(LEAN_FILE)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        errs.append(f"Lean compile failed rc={r.returncode}: {r.stderr[:400]}")
+    if "warning:" in (r.stdout + r.stderr).lower():
+        errs.append(f"Lean produced warnings: {(r.stdout + r.stderr)[:300]}")
+    return errs
+
+
+def check_pytest() -> list[str]:
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(ROOT / "src")
+    r = subprocess.run(
+        [
+            sys.executable, "-m", "pytest", "-q",
+            "tests/test_v10_scientific_contracts.py",
+            "tests/test_v11_scientific_contracts.py",
+            "tests/test_v12_scientific_contracts.py",
+            "tests/test_v13_scientific_contracts.py",
+            "tests/test_v14_scientific_contracts.py",
+            "tests/test_v15_scientific_contracts.py",
+            "tests/test_v16_scientific_contracts.py",
+            "tests/test_v17_scientific_contracts.py",
+            "-p", "no:cacheprovider",
+        ],
+        cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if r.returncode != 0:
+        return [f"pytest failed:\n{r.stdout}\n{r.stderr}"]
+    if "81 passed" not in r.stdout:
+        return [f"Expected 81 passed in pytest output, got: {r.stdout.strip()}"]
+    return []
+
+
+def check_manuscript_and_si() -> list[str]:
+    errs = []
+    if not MS_MD.exists():
+        return [f"Missing manuscript: {MS_MD}"]
+    if not SI_MD.exists():
+        return [f"Missing SI: {SI_MD}"]
+    ms = MS_MD.read_text(encoding="utf-8")
+    si = SI_MD.read_text(encoding="utf-8")
+
+    # 1. Title check
+    m_t = re.match(r"^#\s+(.+)$", ms, flags=re.M)
+    if not m_t:
+        errs.append("Missing H1 title")
+        title = ""
+    else:
+        title = m_t.group(1).strip()
+        if len(title) > 75:
+            errs.append(f"Title too long: {len(title)} > 75")
+        if re.search(r"[,;:.!?—–()\[\]]", title):
+            errs.append(f"Title contains punctuation: {title}")
+
+    # 2. Word-count compliance
+    m_abs = re.search(r"^##\s+Abstract\s*$", ms, flags=re.M)
+    m_meth = re.search(r"^##\s+Methods\s*$", ms, flags=re.M)
+    m_da = re.search(r"^##\s+Data availability\s*$", ms, flags=re.M)
+    m_refs = re.search(r"^##\s+References\s*$", ms, flags=re.M)
+    if not (m_abs and m_meth and m_da and m_refs):
+        errs.append("Missing required manuscript headings")
+        return errs
+
+    after_abs = ms[m_abs.end():m_meth.start()].strip()
+    paras = [p.strip() for p in re.split(r"\n\s*\n", after_abs) if p.strip()]
+    abs_txt = paras[0]
+    abs_wc = word_count(abs_txt)
+    body_paras = [p for p in paras[1:] if not p.startswith(("![Fig", "**Fig", "| ", "**Table "))]
+    prose_wc = word_count("\n\n".join(body_paras))
+    tot_wc = word_count("\n\n".join(paras[1:]))
+    meth_wc = word_count(ms[m_meth.end():m_da.start()])
+    if abs_wc > 150:
+        errs.append(f"Abstract exceeds 150 words: {abs_wc}")
+    if prose_wc > 3500:
+        errs.append(f"MainProse exceeds 3,500 words: {prose_wc}")
+    if meth_wc > 3000:
+        errs.append(f"Methods exceeds 3,000 words: {meth_wc}")
+    if "13,992" in abs_txt:
+        errs.append("Abstract must not cite cumulative 13,992 runs")
+    if "downstream delay" in abs_txt.lower():
+        errs.append("Abstract must use `subsequent network-wide delay`, not `downstream delay`")
+
+    # 3. Sequential citations 1..52
+    if "[@" in ms or "[@" in si:
+        errs.append("Unresolved [@key] token found")
+    ref_blk = ms[m_refs.end():].strip()
+    ref_nums = [int(m.group(1)) for m in re.finditer(r"^(\d+)\.\s+", ref_blk, flags=re.M)]
+    if ref_nums != list(range(1, 53)):
+        errs.append(f"References not sequential 1..52: count={len(ref_nums)}")
+    if BIB_JSON.exists():
+        bib = json.loads(BIB_JSON.read_text(encoding="utf-8"))
+        if len(bib) != 52:
+            errs.append(f"Expected 52 bibliography JSON entries, got {len(bib)}")
+    if not BIB_ARCH.exists():
+        errs.append("Missing v17_bibliography_verification_archive.md")
+
+    print(
+        f"[FORMAT] Title={len(title)} ch | Abstract={abs_wc} w | MainProse={prose_wc} w | "
+        f"MainInclCapsTables={tot_wc} w | Methods={meth_wc} w | Refs={len(ref_nums)}"
+    )
+
+    # 4. Banned jargon & v14/v15/v16 regressions
+    prose_check = ms[:m_refs.start()]
+    banned_main = [
+        r"\bscheduleurm\b", r"\bhard_gate_passed\b", r"\bhard\s+(?:accounting\s+)?gate\b",
+        r"\bIDs\s+chk/bad\b", r"\bStatic_Mondrian_1\b", r"\b204056329#4\b", r"\b668237354\b",
+        r"\bfallback\b", r"\bbounded-mixing\b", r"is worth its traffic cost",
+        r"When a brief street blockage clears", r"4\.5\s*(?:e-|\\times\s*10\^\{-)13",
+        r"9\.0\s*(?:e-|\\times\s*10\^\{-)13", r"travel-time drop", r"61 to 59 through",
+        r"P\s*>\s*0\.75", r"900-s blockages", r"(?<!non-)overlapping blockages",
+        r"Across three corridors,\s*we show", r"Legacy hybrid", r"strict zero-fallback XML",
+        r"California post-clearance", r"92\.7%", r"81\.0%\s+policy\s+cascade",
+        r"before red onset", r"remained crossed", r"20-city representative subset",
+        r"reserved for ground-truth endpoint evaluation", r"Execution-plan note:",
+    ]
+    for pat in banned_main:
+        m = re.search(pat, prose_check, flags=re.I)
+        if m:
+            errs.append(f"Banned jargon/regression in main text: `{m.group(0)}` (pattern `{pat}`)")
+
+    banned_si = [
+        r"official_metadata_and_abstract", r"carried_forward_not_fulltext_audited",
+        r"\bt4[45]\d{3}\b", r"\b[0-9a-f]{16,}\b", r"2026-12-0[56789]T\d{2}:\d{2}",
+        r"\bscheduleurm\b", r"\bhard_gate_passed\b", r"\bhard\s+(?:accounting\s+)?gate\b",
+        r"\bIDs\s+chk/bad\b", r"\bStatic_Mondrian_1\b", r"\b204056329#4\b", r"\b668237354\b",
+        r"\bfallback\b", r"\$P\s*=\s*0\$", r"4\.5\s*(?:e-|\\times\s*10\^\{-)13",
+        r"9\.0\s*(?:e-|\\times\s*10\^\{-)13", r"900-s blockages", r"(?<!non-)overlapping blockages",
+        r"Legacy unseeded hybrid", r"SIFIG:",
+        r"strictly after reopening if and only if \$\\Phi < 1\$",
+        r"before red onset", r"remained crossed", r"20-city representative subset",
+        r"Execution-plan note:",
+    ]
+    si_no_comments = re.sub(r"<!--.*?-->", "", si, flags=re.S)
+    if "ALGO_BLOCK" in si_no_comments:
+        errs.append("Visible non-comment ALGO_BLOCK token in submission SI Markdown")
+    for pat in banned_si:
+        m = re.search(pat, si, flags=re.I)
+        if m:
+            errs.append(f"Banned audit/regression token in submission SI: `{m.group(0)}` (pattern `{pat}`)")
+
+    # 5. Required v17 disclosures
+    for req_si in (
+        "240/240", "239/240", "4/240", "0.0625", "67.0%–73.0%", "60 → 59", "199 → 194",
+        "2/20", "3/20", "Proposition 29", "+5.60", "10–470 min", "75%", "0.001", "60 s",
+        "28 s", "24 s", "stop-to-move", "$L_{\\mathrm{sig}}$ (m)", "scheduled to depart",
+    ):
+        if req_si not in si:
+            errs.append(f"Missing required v17 SI disclosure `{req_si}`")
+
+    required_main = [
+        ("Huang, W., Viti, F. & Tampère, C. M. J.", "Direct traffic dual-control predecessor"),
+        ("Geroliminis, N. & Skabardonis, A.", "Nearest-neighbor spillover paper"),
+        ("Wu, X., Liu, H. X. & Gettman, D.", "Nearest-neighbor oversaturation paper"),
+        ("Lei, L. & Candès, E. J.", "Counterfactual conformal inference"),
+        ("Bojinov", "Switchback carryover"),
+        ("Murphy", "Dynamic treatment regimes"),
+        ("Shapley", "Shapley value"),
+        ("80.34%", "Short-incident PPV* upper value"),
+        ("8.72", "Paris narrow-shadow reversal"),
+        ("20/246", "Lankershim pre-release crossed"),
+        ("16/246", "Lankershim post-release crossed"),
+        ("stop-to-move", "Lankershim stop-to-move clock"),
+        ("10–470 min", "California variable 2*Delta follow-up window"),
+        ("75%", "California negative completeness threshold"),
+        ("post-recovery hold", "Post-recovery hold phase disclosure"),
+        ("scheduled to depart", "Scheduled-departure cohort attribution"),
+        ("subsequent network-wide delay", "Corrected Abstract delay scope"),
+        ("29.54", "SLC 0% FixedHold sign reversal"),
+        ("162.1", "40-city directed signal chain median"),
+        ("60 → 59", "SLC same-definition through-lane 5-s count"),
+        ("199 → 194", "Paris same-definition 5-s count"),
+        ("0.3750, 0.7695, 0.9697", "Exact SLC 0% P-values"),
+        ("+5.6", "Unrounded SLC 20% fixed-pi0 history mean"),
+        ("5.73", "BCN upstream cross vs Always"),
+        ("3.03", "BCN upstream cross vs Censored"),
+        ("13.96", "BCN shift probing cost"),
+        ("14.49", "BCN Shapley probe allocation"),
+        ("8.35", "Exploratory post-minus-in contrast"),
+        ("67.0%–73.0%", "Full 3-world SLC negative coverage range"),
+        ("0.0625", "Exact sign-flip P on SLC 20% external"),
+        ("average-speed", "Austin Bluetooth average-speed drop"),
+    ]
+    for tok, msg in required_main:
+        if tok.lower() not in ms.lower():
+            errs.append(f"Missing required disclosure in main text: {msg} (`{tok}`)")
+
+    return errs
+
+
+def _flt(val: str | float | int | None) -> float | None:
+    if val is None:
+        return None
+    s = str(val).strip()
+    if s == "" or s.lower() in ("na", "nan", "none"):
+        return None
+    return float(s)
+
+
+def check_evidence_figs_and_pdfs() -> list[str]:
+    errs = []
+    req_json = [
+        EV11 / "v11_b1_identity_and_stats_closure.json",
+        EV11 / "v11_c1_unified_endpoint_and_live_mondrian.json",
+        EV11 / "v11_c2_bcn_single_factor_demand.json",
+        EV12 / "v12_b1_existing_live_and_paired_audit.json",
+        EV12 / "v12_b2_ngsim_exact_unrounded_gate_audit.json",
+        EV12 / "v12_b3_40city_true_directed_and_simplified_wcc.json",
+        EV12 / "v12_c1a_connected_endpoint_bundles.json",
+        EV12 / "v12_c1b_decisive_causal_bifurcation.json",
+        EV13 / "v13_b_existing_c1_and_stats_audit.json",
+        EV13 / "v13_c1_homogeneous_all_event_targets.json",
+        EV14 / "v14_b_zero_sumo_audit.json",
+        EV14 / "v14_c0_expanded_restoration_fidelity_gate.json",
+        EV14 / "v14_c2_strict_xml_lane_endpoint_audit.json",
+        EV14 / "v14_c1_same_ledger_time_and_spatial_decomp.json",
+        EV15 / "v15_b_surgical_audit.json",
+        EV15 / "v15_c2_through_and_internal_lane_audit.json",
+        EV16 / "v16_exact_unrounded_s15_audit.json",
+    ]
+    for jp in req_json:
+        if not jp.exists():
+            errs.append(f"Missing required evidence JSON: {jp.name}")
+
+    fig_stems = [f"Fig{i}" for i in range(1, 7)] + ["FigS1_osm40"]
+    for st in fig_stems:
+        for ext in ("png", "pdf"):
+            fp = FIG_DIR / f"{st}.{ext}"
+            if not fp.exists() or fp.stat().st_size < 5000:
+                errs.append(f"Missing/tiny figure: {fp.name}")
+        sdp = SD_DIR / f"Source_Data_{st}.csv"
+        if not sdp.exists() or sdp.stat().st_size < 150:
+            errs.append(f"Missing/tiny Source Data: {sdp.name}")
+
+    manifest_p = SD_DIR / "plotted_series_manifest.json"
+    if manifest_p.exists():
+        mf = json.loads(manifest_p.read_text(encoding="utf-8"))
+        n_series = 0
+        n_points = 0
+        n_x_labels = 0
+        n_numeric_cells = 0
+        for fname, req_series in mf.items():
+            sdp = SD_DIR / fname
+            with sdp.open("r", encoding="utf-8", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            by_key: dict[tuple[str, str], list[dict[str, str]]] = {}
+            for r in rows:
+                by_key.setdefault((r.get("panel", ""), r.get("series", "")), []).append(r)
+            for item in req_series:
+                n_series += 1
+                pk = (item["panel"], item["series"])
+                grp = by_key.get(pk)
+                if grp is None or len(grp) != item.get("row_count"):
+                    errs.append(f"Series/row mismatch {fname} {pk}")
+                    continue
+                n_points += len(grp)
+                for idx, (ev, row) in enumerate(zip(item.get("x_vals", []), grp)):
+                    raw_csv_x = str(row.get("x", "")).strip()
+                    if isinstance(ev, (int, float)) and not isinstance(ev, bool):
+                        cv_x = _flt(raw_csv_x)
+                        if cv_x is None or not math.isclose(float(ev), cv_x, rel_tol=1e-6, abs_tol=1e-5):
+                            errs.append(f"Pointwise numeric x mismatch {fname} {pk}[{idx}]")
+                            return errs
+                        n_numeric_cells += 1
+                    else:
+                        if str(ev).strip() != raw_csv_x:
+                            errs.append(f"Pointwise x label mismatch {fname} {pk}[{idx}]")
+                            return errs
+                        n_x_labels += 1
+                for col_key, csv_col in (("y_vals", "y"), ("ci_lo_vals", "ci_lo"), ("ci_hi_vals", "ci_hi")):
+                    exp_vec = item.get(col_key)
+                    if exp_vec is None:
+                        continue
+                    for idx, (ev, row) in enumerate(zip(exp_vec, grp)):
+                        cv, ev_f = _flt(row.get(csv_col)), _flt(ev)
+                        if ev_f is None and cv is None:
+                            continue
+                        if ev_f is None or cv is None or not math.isclose(ev_f, cv, rel_tol=1e-6, abs_tol=1e-5):
+                            errs.append(f"Pointwise mismatch {fname} {pk}[{idx}].{csv_col}: {cv} != {ev_f}")
+                            return errs
+                        n_numeric_cells += 1
+        print(
+            f"[SOURCE_DATA] Verified manifest-to-CSV consistency across {len(mf)} CSV files: "
+            f"{n_series} series, {n_points:,} rows, {n_numeric_cells:,} numeric cells, {n_x_labels:,} string x-labels "
+            f"(total checked entries={n_numeric_cells + n_x_labels:,})."
+        )
+    else:
+        errs.append("Missing plotted_series_manifest.json")
+
+    sys.path.insert(0, str(ROOT / "scripts/paper_v9"))
+    sys.path.insert(0, str(ROOT / "scripts/paper_v17"))
+    import build_nature_v9_pdfs as v9pdf
+    import build_nature_v17_pdfs as v17pdf
+    import fitz
+
+    for pdfp in (MS_PDF, SI_PDF):
+        if not pdfp.exists():
+            errs.append(f"Missing compiled PDF: {pdfp.name}")
+        else:
+            ovs = v9pdf.check_pdf_right_margin_overflow(pdfp)
+            if ovs:
+                errs.append(f"{pdfp.name} has {len(ovs)} right-margin overflow(s): {ovs[0]}")
+            sp = v17pdf.check_pdf_sparse_pages(pdfp)
+            if sp:
+                errs.append(f"{pdfp.name} has sparse interior orphan page(s): {sp}")
+
+    if SI_PDF.exists():
+        doc = fitz.open(str(SI_PDF))
+        full_txt = "\n".join(pg.get_text("text") for pg in doc)
+        if "SIFIG:" in full_txt or "SIFIGTOKEN" in full_txt or "ALGO_BLOCK" in full_txt:
+            errs.append("SI PDF contains raw placeholder text!")
+        s1_hits = [
+            (i + 1, len(doc[i].get_drawings()), len(doc[i].get_images()), doc[i].get_text("text"))
+            for i in range(len(doc))
+            if "Supplementary Fig. S1 |" in doc[i].get_text("text")
+        ]
+        if len(s1_hits) != 1 or not (s1_hits[0][1] > 200 or s1_hits[0][2] > 0):
+            errs.append(f"SI PDF Fig. S1 graphical embedding check failed: {[(a, b, c) for a, b, c, _ in s1_hits]}")
+        elif "Salt Lake City" not in s1_hits[0][3] or "Barcelona" not in s1_hits[0][3]:
+            errs.append("SI PDF Fig. S1 page missing expected map labels")
+        doc.close()
+
+    return errs
+
+
+def main() -> int:
+    total = 0
+    for name, fn in (
+        ("LEAN4_29_THEOREMS_ZERO_WARN", check_lean),
+        ("PYTEST_81_CONTRACTS", check_pytest),
+        ("MANUSCRIPT_SI_BIB_SENSING_JARGON", check_manuscript_and_si),
+        ("EVIDENCE_FIGS_POINTWISE_PDF_S1", check_evidence_figs_and_pdfs),
+    ):
+        es = fn()
+        if es:
+            print(f"[{name}] FAIL ({len(es)})")
+            for e in es:
+                print(f"  - {e}")
+            total += len(es)
+        else:
+            print(f"[{name}] PASS")
+    print(f"TOTAL_ERRORS={total}")
+    return 0 if total == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

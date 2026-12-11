@@ -1,0 +1,72 @@
+{
+  "schema": "v17_offline_reproduction_receipt",
+  "generated_utc": "2026-12-10T09:47:42Z",
+  "scope_note": "Full repository checkout offline rebuild of all v17.0 manuscript, SI, bibliography, figure, and Source Data outputs from frozen v8..v16 evidence JSONs; zero new SUMO/HPC simulations.",
+  "steps": [
+    {
+      "cmd": "scripts/paper_v17/build_v17_bibliography_and_archive.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v17/generate_nature_v17_figures.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v17/build_si_v17.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v17/build_manuscript_v17.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v17/build_nature_v17_pdfs.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v17/verify_v17_scientific_integrity.py",
+      "returncode": 0
+    }
+  ],
+  "text_and_csv_byte_identical": "15/15",
+  "png_byte_identical": "7/7",
+  "pdf_text_and_layout_identical": "2/2",
+  "text_and_csv_sha256": {
+    "paper/v17_verified_bibliography.json": "20516f2219319e5db8e5eb13cfe80bff5353cf33ab0cbf3818c0b51e94235c74",
+    "docs/audits/v17_bibliography_verification_archive.md": "fd87a3285fa5f810ea6a6abfbc624b4aba9484862fea35c8ac0a1cc7e67e9973",
+    "paper/manuscript_v17_nature_cities.md": "1b48f3d74d7efd6fb0b510d2e93ed654c1297e7497ad65876d725ba2c1816c13",
+    "paper/manuscript_v17_nature_cities.tex": "3c9c2051bb33b765a893efdcc9b8cbf61a9d54c936cc69c48f1286e2a42705cf",
+    "paper/supplementary_information_v17.md": "cd33ba1f04475f196e62bc95e7b3236d579f5a0842a3919e8e87e340d597fdb2",
+    "paper/supplementary_information_v17.tex": "c60f6dfb06bb4b988a03594bd9d5b31b4de6c3e726f0a4a88b1a7884c7a88d1b",
+    "paper/source_data_v17/plotted_series_manifest.json": "c9ec74125c074595840c20b4625d8148c9f8ff66b683b462b1b70ac7d0dd544a",
+    "paper/source_data_v17/Source_Data_Dictionary.csv": "608ba3472e5ac650d063624dd634f7ca2b57750f09f4ac59d5e7e7e60477c8d8",
+    "paper/source_data_v17/Source_Data_Fig1.csv": "d8f1b77a16e27cf982341926d6cfe3e5c253c1cd8e77e4870e0c4dfea7870fd0",
+    "paper/source_data_v17/Source_Data_Fig2.csv": "b10c26120fe8960737a1d32c5df1ffde4879606d392d32211865edf2b405b4fa",
+    "paper/source_data_v17/Source_Data_Fig3.csv": "16a003db0c88a572b3eca104570865460944ac0b503b3b1006295819825a1012",
+    "paper/source_data_v17/Source_Data_Fig4.csv": "0244b2f192fab38ceae5ed16e19e9768eea859d1dc68cf4e8314e5894962292e",
+    "paper/source_data_v17/Source_Data_Fig5.csv": "f7202242dab795a7e06473e8da7906736416645ed6790e6aa2f6f5d2f35963f3",
+    "paper/source_data_v17/Source_Data_Fig6.csv": "19306f4a911dcbf18efb59254c179cac0bdc321154e64d994b0e16c4694e3e53",
+    "paper/source_data_v17/Source_Data_FigS1_osm40.csv": "f6952bac3e977eee77c5902e8a271e879da8eb516433fc696dcdaf8c4db0a353"
+  },
+  "png_sha256": {
+    "paper/figures_v17/Fig1.png": "e7658dacd5b66390f72b4943687a1bc0f717e2d74f729a7d69843d547893ff12",
+    "paper/figures_v17/Fig2.png": "44e5ba234bb8295227978553d142932728750d0ca8929e8fbcfa86036a3dd99e",
+    "paper/figures_v17/Fig3.png": "65c0047d8b5e17ea3bc2883a460694ae963bb47929d76b8c3d897b9d033ca4cb",
+    "paper/figures_v17/Fig4.png": "6f4de672c9a7f464b117cde6763780e2fac09d51ef269652206d35b404cd4b69",
+    "paper/figures_v17/Fig5.png": "d3df4d13e820fc3c31e9e1a55d7857b0c4d8d264d5035f650eea84ff37b43bfe",
+    "paper/figures_v17/Fig6.png": "a5e747c908121656f3e923bbd676b377bb9556abacf2f0d941126b02173c1d20",
+    "paper/figures_v17/FigS1_osm40.png": "295778bcc1ea7c2d46784986cd90506f0730770bc745c69bd9de4e9b740c7357"
+  },
+  "pdf_fingerprints": {
+    "paper/manuscript_v17_nature_cities.pdf": {
+      "pages": 15,
+      "text_sha256": "9fd6a42b1fe5ebdd57c7e0f440824e6b87288cf92a9e96f7f6a249a2a302da60",
+      "drawings_total": 2560
+    },
+    "paper/supplementary_information_v17.pdf": {
+      "pages": 26,
+      "text_sha256": "5017cde444f637eab8d266cd9d3c1e77069c0c2891091ede7f799823e4d4fbd9",
+      "drawings_total": 631
+    }
+  }
+}
