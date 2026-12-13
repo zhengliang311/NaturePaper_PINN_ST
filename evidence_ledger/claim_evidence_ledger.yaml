@@ -1,14 +1,14 @@
-schema_version: "17.0.0"
-document_id: "CLAIM-EVIDENCE-LEDGER-v17.0-PAPER1-NATURE-CITIES"
-status: "VERIFIED_V17_FINAL_ALIGNMENT_CLOSURE_J01_TO_J10"
+schema_version: "18.0.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v18.0-PAPER1-NATURE-CITIES"
+status: "VERIFIED_V18_FINAL_SCIENTIFIC_ALIGNMENT_K01_TO_K10"
 target_journal: "Nature Cities"
-audit_date: "2026-12-10"
-baseline_audit_anchor: "commit fa2274c (v16.0) & GPT-6.2 Astra independent review (2026-12-10, 8.5/8.0/8.5/8.0 = 8.25)"
+audit_date: "2026-12-13"
+baseline_audit_anchor: "commit 15e6a0d (v17.0) & GPT-6.2 Astra independent review (2026-12-11, 8.5/8.0/8.5/8.0 = 8.25)"
 pre_registration_commits:
   v15_core: "f113386 (2026-12-10 10:46:52 +0800; strictly predates every v15 scheduleurm task)"
   v15_launcher_cli_alignment: "6883caf (2026-12-10 10:48:21 +0800; strictly predates first v15 task t45974)"
-  v16_v17_zero_new_simulations: "v16.0 and v17.0 launch zero new HPC/SUMO simulations; v17.0 follows docs/first_paper_v17_final_alignment_closure_plan_2026-12-10.md (J01-J10)"
-reanalysis_scope_note: "Urban arterial mechanism manuscript with empirical propagation components and locked-history microscopic counterfactuals across three corridors (Salt Lake City, Paris, Barcelona; n=20 independent 4-shift histories/stratum). Zero new simulations in v17.0; does not claim a multi-city field deployment of a universally harmless signal rule."
+  v16_v17_v18_zero_new_simulations: "v16.0, v17.0 and v18.0 launch zero new HPC/SUMO simulations; v18.0 follows docs/first_paper_v18_final_scientific_alignment_plan_2026-12-13.md (K01-K10)"
+reanalysis_scope_note: "Urban arterial mechanism manuscript with empirical propagation components and locked-history microscopic counterfactuals across three corridors (Salt Lake City, Paris, Barcelona; n=20 independent 4-shift histories/stratum). Zero new simulations in v18.0; does not claim a multi-city field deployment of a universally harmless signal rule."
 
 rules:
   protocol_is_not_empirical_evidence: true
@@ -16,11 +16,16 @@ rules:
   bounded_gate_scope_explicit: true
   no_backfilled_pre_registration: true
   separate_numeric_cells_from_x_labels: true
+  separate_barcelona_1350_fixed_soft_nohold_arms_no_overwrite: true
+  symmetric_ci_reporting_across_all_controllers: true
+  separate_california_warning_rate_ppv_prevalence_and_abstention: true
+  split_table1_california_propagation_and_forecasting_clocks: true
+  exact_unrounded_california_wedge_crude_ratios_separate_denominators: true
+  document_production_20s_trailing_mean_recovery_and_onset_timeout: true
+  direct_production_code_unit_tests_for_recovery_and_cross_shift_updates: true
   separate_peachtree_official_logs_from_lankershim_stop_to_move: true
   explicit_california_variable_2delta_outcome_window: true
   separate_withholding_metering_from_ground_truth_queue_observation: true
-  document_blockage_recovery_and_post_recovery_hold_phases: true
-  executable_cross_shift_algorithm_s2_contract_verified: true
   cluster_by_independent_adaptive_history: true
   exact_homogeneous_all_event_worlds_no_hybrid_mixing: true
   exact_pathwise_restoration_verification_before_counterfactuals: true
@@ -33,35 +38,35 @@ rules:
   upward_rounded_error_bounds_only: true
   no_double_counting_same_seed_replays: true
   si_pdf_graphical_object_embedding_verified: true
-  source_data_all_four_figs1b_series_and_fig6_hist20_raw_diffs: true
+  source_data_all_40_cities_4_scales_and_fig6_hist20_0p001_diffs: true
+  honest_pdf_text_page_drawing_parity_not_raw_byte_identity: true
   fixed_four_column_benchmark_schema_exact_astra_subscores: true
   internal_audit_logs_outside_submission_si: true
   bibliography_tiers_outside_submission_si: true
 
 provenance_chain:
   plans_and_reviews:
-    - "docs/first_paper_v17_final_alignment_closure_plan_2026-12-10.md (J01-J10 zero-new-simulation final pre-submission alignment closure)"
-    - "docs/audits/paper1_v16_independent_review_and_revision_plan_20261210.md (GPT-6.2 Astra independent review of fa2274c)"
-    - "docs/audits/paper1_v16_to_v17_comprehensive_traceability_and_comparison_report_20261211.md (comprehensive v16->v17 traceability, rationale, benchmark & offline-reproduction report)"
+    - "docs/first_paper_v18_final_scientific_alignment_plan_2026-12-13.md (K01-K10 zero-new-simulation final pre-submission scientific alignment plan)"
+    - "docs/audits/paper1_v17_independent_review_and_revision_plan_20261211.md (GPT-6.2 Astra independent review of 15e6a0d)"
   formal_and_contracts:
     - "formal_proofs/CascadeWaveTheorems.lean (29 Lean 4 integer/rational algebraic propositions incl. theorem_1e_strict_post_reopening_arrival_iff_and_counterexample, rc=0, 0 warnings, 0 code sorry, 0 custom axioms; Table S1 row 29 strictly scoped to integer algebraic equivalence + numerical check)"
-    - "tests/test_v10..v17_scientific_contracts.py (81/81 passing: 12+10+9+10+10+10+10+10; incl. NGSIM two-clock separation, California 10-470 min variable 2*Delta window & 75% rule, synthetic two-event cross-shift Algorithm S2 & post-recovery hold walkthrough, blockage/storage-density contract, Fig. S1b 4-series & Table S19 Nairobi NA check, independent Fig. 6 t_19/Wilcoxon recomputation from 20 raw paired history diffs, Huang et al. 2016 dual-control & Arora et al. 2026 Intro+Discussion checks)"
-  v17_reproduction_receipt:
-    - "artifacts/remote_evidence/v17_closure_20261210/manifests/v17_reproduction_verification_receipt.json (full repository checkout deterministic offline rebuild receipt; zero new SUMO/HPC simulations)"
+    - "tests/test_v10..v18_scientific_contracts.py (91/91 passing: 12+10+9+10+10+10+10+10+10; incl. Barcelona 4b 7-series non-overwrite check, California 12.38%/26.69%/8.95%/56.95% separation, Table 1 California 2-row split & exact 2.91 / 1.88-4.67 wedge ratios, direct import & execution of production CausalClearanceDetector 20-s trailing mean vs instantaneous divergence + onset timeout t_0+660, direct import & execution of production v12 cross-shift conformal update constants GAMMA_LOCKED=0.04 / CLIP=[0.001,0.999] / Q_PROBE_LOCKED=0.20, 40-city 4-scale S1a export, Fig. 4a saturation & Fig. 6 explicit comparators, and Heydecker 2004 + FHWA 2016 + Kaggle portal checks)"
+  v18_reproduction_receipt:
+    - "artifacts/remote_evidence/v18_closure_20261213/manifests/v18_reproduction_verification_receipt.json (full repository checkout deterministic offline rebuild receipt: text/csv byte-identical 15/15, PNG byte-identical 7/7, PDF extracted-text + page-count + PyMuPDF drawing-count parity 2/2; zero new SUMO/HPC simulations)"
   deliverables_and_gate:
-    - "paper/manuscript_v17_nature_cities.{md,tex,pdf} (15 pp, 0 overflows, 0 sparse interior pages, Title 66 ch, Abstract 149 w <= 150, Intro 309 w with 4 direct strands incl. Huang et al. 2016 & Arora et al. 2026, Discussion 422 w, MainProse 3,395 w <= 3,500, Methods 1,538 w <= 3,000, 52/52 focused sequential citations)"
-    - "paper/supplementary_information_v17.{md,tex,pdf} (26 pp, 0 overflows, 0 sparse interior pages, honest Table S1 row 29, California 10-470 min Note 2 / Tables S2-S3, executable algorithm2e Algorithms S1-S2 + blockage/recovery/post-recovery hold specification, embedded Fig. S1 p. 24, complete 4-column Table S19 p. 25)"
-    - "paper/figures_v17/Fig1..6.{png,pdf} & FigS1_osm40.{png,pdf} (Fig. 1b two-clock labels, Fig. 4a simulated fixed-timing peak & per-city bypass labels, Fig. 6 explicit n=20 / t_19 / max-|t| CI labels)"
-    - "paper/source_data_v17/Source_Data_Fig1..6.csv, Source_Data_FigS1_osm40.csv, Source_Data_Dictionary.csv & plotted_series_manifest.json (106 series, 2,383 rows, 4,401 numeric cells + 839 string x-labels = 5,240 checked entries; adds L_sig_unbranched_m in S1a/S1b and 20 raw paired history diffs 6a_hist20_paired in Source_Data_Fig6.csv)"
-    - "scripts/paper_v17/verify_v17_scientific_integrity.py (TOTAL_ERRORS=0; bounded internal technical check, not peer review)"
+    - "paper/manuscript_v18_nature_cities.{md,tex,pdf} (16 pp, 0 right overflows, 0 sparse interior pages, Title 66 ch, Abstract 143 w <= 150, Intro 293 w following Astra 3-move arc incl. Huang et al. 2016 & Heydecker 2004, Discussion 422 w, MainProse 3,462 w <= 3,500, MainInclCapsTables 4,730 w, Methods 1,632 w <= 3,000, 53/53 sequential citations)"
+    - "paper/supplementary_information_v18.{md,tex,pdf} (26 pp, 0 right overflows, 0 sparse interior pages, production 20-s trailing mean + instantaneous halted <= 2 + onset-indexed 660-s timeout in Note 2 / Algorithm S2 / Table S14, independent +/-30 s jitter 840-960 s spacing in Table S3, retrospectively admitted California wording, embedded Fig. S1 p. 24, complete 4-column Table S19 p. 25)"
+    - "paper/figures_v18/Fig1..6.{png,pdf} & FigS1_osm40.{png,pdf} (Fig. 2b exact integer 2.91x ratio, Fig. 3b issue-time vs catalog vs hindsight bands, Fig. 4a >=0.65 saturated colorbar + grey context label, Fig. 4b 7 strictly separated arms without overwriting Upstream_FixedHold, Fig. 6 explicit comparator labels)"
+    - "paper/source_data_v18/Source_Data_Fig1..6.csv, Source_Data_FigS1_osm40.csv, Source_Data_Dictionary.csv & plotted_series_manifest.json (109 series, 2,464 rows, 4,484 numeric cells + 920 string x-labels = 5,404 checked entries; Fig. 4b 7 distinct series, Fig. S1a all 40 cities x all 4 spacing scales, Fig. 6 archived 0.001-res 20-history paired diffs)"
+    - "scripts/paper_v18/verify_v18_scientific_integrity.py (TOTAL_ERRORS=0; bounded internal technical check, not peer review)"
 
 claims:
-  - id: "V17-J01-J04-CLOCKS-WINDOWS-FEEDBACK-ALGORITHMS"
-    statement: "Aligns all empirical and simulation observation/control clocks 1-to-1 with source code: (1) Peachtree (official FHWA signal logs: 0/148 strict post-green first crossings) strictly separated from Lankershim (stop-to-move release inference: 20/246 pre-release, 16/246 post-release, 0/246 first strictly post-release); (2) California variable outcome window [t_0+10, t_0+2*Delta) (10-470 min post-issue), stopping-time positive confirmation, and >=75% valid-slot negative completeness rule (M=29 censored) explicitly documented; (3) withholding metering (A_i=0) separated from obtaining simulator-confirmed vehicle-level queue-extension feedback, with 3-tier information taxonomy and full physical sequence (0.001 m/s blockage cap, ~10-s lagged recovery buffer with 30-s min active / 15-s confirm or 660-s cap using 7 m/veh storage-ratio density, post-recovery hold 60 s SLC / 28 s BCN / 24 s configured Paris); (4) Algorithms S1-S2 updated in algorithm2e and verified by a synthetic 2-event cross-shift walkthrough test."
-    status: "VERIFIED_AND_CLOSES_J01_TO_J04"
-  - id: "V17-J05-J09-COHORT-DELIVERABLES-LITERATURE-SCOPE"
-    statement: "Tightens statistical/cohort definitions (J(h;a) scheduled-departure partition including unentered vehicles; same-world contrasts as full-policy target-definition comparisons; Farey(16) reduced rational value recovery), scopes Table S1 row 29 strictly to the Lean integer algebraic equivalence and numerical check, adds L_sig_unbranched_m to Source_Data_FigS1_osm40.csv & Table S19 (Nairobi NA), adds 20 raw paired history diffs to Source_Data_Fig6.csv enabling direct t_19 & Wilcoxon recomputation (+13.96 [+6.42, +21.49], P=7.90e-4), labels Fig. 4a as simulated fixed-timing peak occupancy with per-city bypass (SLC 0%, Paris 0%, BCN 20%), adds direct traffic dual-control predecessor Huang, Viti & Tampère (2016) (DOI 10.1002/atr.1407) within a focused 52/52 bibliography citing Arora et al. (2026) in Introduction & Discussion (with 2026 Author Correction logged in archive), removes revision-history logs from Methods/SI, and states full-checkout offline reproducibility boundaries honestly."
-    status: "VERIFIED_AND_CLOSES_J05_TO_J09"
-  - id: "V15-V16-V17-PRIOR-LIMITATIONS-RETAINED"
-    statement: "Retains all prior empirical and simulation boundaries honestly: field archives verify propagation components (not a field switchback control trial); closed-loop counterfactuals are 3-corridor SUMO simulations (n=20 histories/stratum) with Paris exiting dynamic testing under pre-specified class-balance screening, SLC <90% all-event negative coverage across all three unmixed targets (67.0%-73.0%), Barcelona probing raising shift delay +13.96 veh-h vs censored and upstream cross-street delay +5.73 vs always (+3.03 spanning zero vs censored), SLC 20% ex-ante shortfall (-180.86 veh-h vs Always, P=0.0042), short-incident frozen sym. PPV* = 80.34%, SLC 0% FixedHold sign reversal (+5.31 -> -29.54), Paris narrow-shadow 1-h reversal (-8.72 pp), Austin n=50 average-speed drop, 10 legacy single-event collision warnings, and v10_1 static IPW Monte Carlo lacking an independent scheduler exit log."
+  - id: "V18-K01-K03-STRATEGY-DENOMINATORS-TABLE1-WEDGE"
+    statement: "Resolves all three decision-changing scientific misattributions flagged in Astra's v17 review: (1) separates Barcelona 1,350 360-s arms across Fig. 4b (7 bars / 7 CSV series, no overwrite), Results §4 and Table 2: Fixed hold +0.74% [+0.08, +1.44]% (20%), Soft hold +0.93% [-0.25, +2.35]% (20%) & +6.64% [+5.02, +8.17]% (0%), Post-hoc no-hold -0.73% [-1.20, -0.21]% (20%), with symmetric CI reporting for Paris and SLC 0%; (2) separates California positive-only {1} warning rate (12.38%, 1,730/13,969; 56.95% abstention) from positive-only PPV among observed outcomes (26.69%, 1,727 warnings) vs 8.95% observed prevalence (1,248/13,940); (3) splits Table 1 California into onset-indexed propagation (Fig. 2, 67,249 matched pairs) and t_0+10 min variable-window forecasting (Fig. 3, 13,969 issued / 13,940 obs.), computes exact integer wedge crude rate ratios (1.88-4.67; Nov 2024 30/597 vs 10/580 = 2.91), and distinguishes catalog type (0.7583, unverified arrival timestamp) from real-time inputs."
+    status: "VERIFIED_AND_CLOSES_K01_TO_K03"
+  - id: "V18-K04-K08-PRODUCTION-RULES-TESTS-VISUALS-BIB"
+    statement: "Aligns physical recovery detection and cross-shift feedback rules 1-to-1 with production workers and directly imports production code in tests/test_v18_scientific_contracts.py: (1) CausalClearanceDetector 20-s trailing mean of ~10-s lagged speed (>=0.50 v_ff) & storage-ratio density (<=0.25) plus instantaneous lagged halted <=2, 30-s min active lock, 15 consecutive ticks (inclusive), and onset-indexed t_0+660 s timeout across three distinct timestamps; (2) v12 cross-shift conformal update using actual production GAMMA_LOCKED=0.04, CLIP=[0.001, 0.999], Q_PROBE_LOCKED=0.20 on a legal Shift-1 slot-3 event maturing within Shift 1; (3) Table S3 independent +/-30 s jitter (840-960 s inter-onset spacing); (4) Fig. 4a >=0.65 saturation + grey street legend, Fig. 6 explicit comparator labels, Source_Data_FigS1_osm40.csv full 40-city 4-scale S1a export, and post-release / accurate Lankershim phrasing; (5) verified 53/53 bibliography adding Heydecker (2004) (DOI 10.1080/15472450490437762), FHWA 2016 recommended NGSIM citation, California Kaggle portal link, and transparent v17 Huang title typo erratum in docs/audits/v18_bibliography_verification_archive.md; (6) honest offline rebuild receipt separating SHA-256 byte checks (text/CSV 15/15, PNG 7/7) from PDF extracted-text + page-count + drawing-count parity (2/2)."
+    status: "VERIFIED_AND_CLOSES_K04_TO_K08"
+  - id: "V15-V18-PRIOR-LIMITATIONS-RETAINED"
+    statement: "Retains all empirical and simulation boundaries honestly: field archives verify propagation components (not a field switchback control trial); closed-loop counterfactuals are 3-corridor SUMO simulations (n=20 histories/stratum) with Paris exiting dynamic testing under pre-specified class-balance screening, SLC <90% all-event negative coverage across all three unmixed targets (67.0%-73.0%), Barcelona probing raising shift delay +13.96 veh-h vs censored and upstream cross-street delay +5.73 vs always (+3.03 spanning zero vs censored), SLC 20% ex-ante shortfall (-180.86 veh-h vs Always, P=0.0042), short-incident frozen sym. PPV* = 80.34%, SLC 0% FixedHold sign reversal (+5.31 -> -29.54), Paris narrow-shadow 1-h reversal (-8.72 pp), Austin n=50 average-speed drop, 10 legacy single-event collision warnings, and v10_1 static IPW Monte Carlo lacking an independent scheduler exit log."
     status: "VERIFIED_AND_RETAINED"
