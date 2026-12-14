@@ -1,0 +1,72 @@
+{
+  "schema": "v19_offline_reproduction_receipt",
+  "generated_utc": "2026-12-13T06:01:23Z",
+  "scope_note": "Full repository checkout offline rebuild of all v19.0 manuscript, SI, bibliography, figure, and Source Data outputs from frozen v8..v16 evidence JSONs; zero new SUMO/HPC simulations. Text/CSV/JSON and PNG comparisons are SHA-256 byte-identical checks; PDF comparisons check extracted text SHA-256, page count, and PyMuPDF vector-drawing count (NOT raw PDF byte or pixel identity).",
+  "steps": [
+    {
+      "cmd": "scripts/paper_v19/build_v19_bibliography_and_archive.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v19/generate_nature_v19_figures.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v19/build_si_v19.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v19/build_manuscript_v19.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v19/build_nature_v19_pdfs.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v19/verify_v19_scientific_integrity.py",
+      "returncode": 0
+    }
+  ],
+  "text_and_csv_byte_identical": "15/15",
+  "png_byte_identical": "7/7",
+  "pdf_text_page_and_drawing_count_identical": "2/2",
+  "text_and_csv_sha256": {
+    "paper/v19_verified_bibliography.json": "3662129ef5a9ab2048e4e64d78f080776b3c9dd21e2049fc0e24283f81cc719c",
+    "docs/audits/v19_bibliography_verification_archive.md": "04b02feb811199788625d12b1ea9279fabdb8ea9bc80697260d28835180845f2",
+    "paper/manuscript_v19_nature_cities.md": "481df3400ae73eb42a64b2339099b32bad6baed1bd4aea9ba527b32bc4d20065",
+    "paper/manuscript_v19_nature_cities.tex": "339db1a2465225259a158ffe11ed3197c069ee97f3331df1b87de89d845e070c",
+    "paper/supplementary_information_v19.md": "739286bd145025bf0a603d6aab71af749390ec8d6c20c04957bcfbe7585fd009",
+    "paper/supplementary_information_v19.tex": "89293a0e8bea5b0445bcaf8c5eacb4727a9fa61aa575fd8bd3f939472e676240",
+    "paper/source_data_v19/plotted_series_manifest.json": "71ffcddf2793c3b63e62022cff5bde49bfe720da66c8d821c1de553279f0f418",
+    "paper/source_data_v19/Source_Data_Dictionary.csv": "0936acd31d8edab7e40471812910345ccf123b7ffabd170a525c8b0752d372bb",
+    "paper/source_data_v19/Source_Data_Fig1.csv": "a66a40d37f29fd4112e4df72765e8627466e2d3d19ce3770a0e1bf4c150f8fcb",
+    "paper/source_data_v19/Source_Data_Fig2.csv": "b1938b566932bfcc85006aae36654cf56318d4dc457b252b184ae009d91c27ae",
+    "paper/source_data_v19/Source_Data_Fig3.csv": "6cebfc343a35b9ba2e4a8b2fa0f062da33f486992b1358f854005efcb24dc015",
+    "paper/source_data_v19/Source_Data_Fig4.csv": "d0da03a0b7cec9104ddec68853518d7bc2097d9c857b21a2b6177b1b85e5375b",
+    "paper/source_data_v19/Source_Data_Fig5.csv": "f7202242dab795a7e06473e8da7906736416645ed6790e6aa2f6f5d2f35963f3",
+    "paper/source_data_v19/Source_Data_Fig6.csv": "1b173b8c9bd09a78ab4c20a1152c2a6a9479723f43f88b2be95fca73fae04739",
+    "paper/source_data_v19/Source_Data_FigS1_osm40.csv": "8c0faf4fae4eb556e918787844cdcdf2599a7ac1cd908e41b7b996883946bfac"
+  },
+  "png_sha256": {
+    "paper/figures_v19/Fig1.png": "197bfeb397edf3ee875e4b97d60ddb99a9cfe2d7e78b874862f20a92d4c2f37f",
+    "paper/figures_v19/Fig2.png": "5f480db78de9cf81e745faae9dca44b1551f9ca9a63b14cb5a4028168f511a68",
+    "paper/figures_v19/Fig3.png": "48901e2500408cdabae76b537b194b46f0933ae44863a0b275fc85304e31ed0b",
+    "paper/figures_v19/Fig4.png": "ddbeda91b56542fe2b33d9dc682d88313a4ba7811d6eaacb77333e3ee7f3fc86",
+    "paper/figures_v19/Fig5.png": "d3df4d13e820fc3c31e9e1a55d7857b0c4d8d264d5035f650eea84ff37b43bfe",
+    "paper/figures_v19/Fig6.png": "a6e31e1f2ccab34cc63c72a8eb73f1cf0819052a8a166d15e4a0c9ea2ec4ad8e",
+    "paper/figures_v19/FigS1_osm40.png": "295778bcc1ea7c2d46784986cd90506f0730770bc745c69bd9de4e9b740c7357"
+  },
+  "pdf_fingerprints": {
+    "paper/manuscript_v19_nature_cities.pdf": {
+      "pages": 16,
+      "extracted_text_sha256": "5c5bc970d43040c1decce42081eafb7e2659bcda70cb0a142548e9c22b0a883a",
+      "drawings_total": 2602
+    },
+    "paper/supplementary_information_v19.pdf": {
+      "pages": 28,
+      "extracted_text_sha256": "c34a96a8b4f5bc2e8d2899b43864656f5899829b304b99f2caf175a068a62771",
+      "drawings_total": 633
+    }
+  }
+}

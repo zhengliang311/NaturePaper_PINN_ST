@@ -2,13 +2,15 @@
   CascadeWaveTheorems.lean
   Machine-checked Lean 4 (v4.36.0) formal proofs of the analytical theorems
   and counterexamples in:
-    "Upstream congestion after road incidents and the timing of signal control"
+    "Physical recovery and selective feedback in urban arterial control"
 
   Zero external dependencies (pure Lean 4 core + exact `Rat`/`Int` arithmetic),
   zero `sorry`, zero axioms beyond Lean's standard core.
 
-  Verified theorems (15 `theorem` declarations, pure algebraic/rational kinematics,
-  boundedness, and conservation identities — NOT PDE entropy solutions or closed-loop
+  Verified theorems (29 `theorem` declarations, pure finite-dimensional
+  algebraic/rational/integer kinematics, boundedness, rank/threshold, selection
+  bias, Shapley/telescoping decomposition, and conservation identities — NOT
+  continuum PDE entropy solutions, coverage guarantees, or closed-loop
   multi-intersection stability proofs):
     1. Two-front intersection, exact junction first-reach criterion (crediting
        Taylor et al. 2017 Eq. (10) for maximum reach x*), strict separation of

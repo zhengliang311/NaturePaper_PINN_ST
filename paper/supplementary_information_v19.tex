@@ -1,0 +1,1078 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=2.0cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Georgia}
+\setsansfont{Arial}
+\setmonofont[Scale=0.80]{Consolas}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\urlstyle{same}
+
+\definecolor{ncaccent}{HTML}{1F4E79}
+\definecolor{ncbg}{HTML}{F4F7FA}
+\definecolor{ncmuted}{HTML}{55606E}
+
+\titleformat{\section}{\large\sffamily\bfseries\color{ncaccent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{black}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\titleformat{\paragraph}[runin]{\small\sffamily\bfseries}{}{0pt}{}[.\ ]
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ncmuted} Nature Cities | Supplementary Information}
+\fancyhead[R]{\footnotesize\sffamily\color{ncmuted} Page \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\emergencystretch=2em
+
+\usepackage[ruled,lined,linesnumbered]{algorithm2e}
+\renewcommand{\thealgocf}{S\arabic{algocf}}
+\SetKwComment{tcc}{// }{}
+\SetCommentSty{ttfamily}
+\SetKwInput{KwIn}{Input}
+\SetKwInput{KwOut}{Output}
+\SetKw{KwBreak}{break}
+\SetKw{KwReturn}{return}
+\SetAlgoNlRelativeSize{-1}
+\SetNlSty{textbf}{}{}
+\SetAlgoCaptionSeparator{:}
+\SetAlCapNameFnt{\normalsize\bfseries}
+\SetAlCapFnt{\normalsize\bfseries}
+\SetAlFnt{\small}
+\SetInd{0.45em}{0.85em}
+\setlength{\algomargin}{1.5em}
+\setlength{\interspacetitleruled}{4pt}
+\setlength{\interspacealgoruled}{5pt}
+\makeatletter
+\newcommand{\myneedspace}[1]{\par\penalty-100\begingroup\setlength{\dimen@}{#1}\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal\ifdim\dimen@ii<\dimen@\ifdim\dimen@ii>0pt\vfil\break\fi\fi\endgroup}
+\makeatother
+\begin{document}
+{\LARGE\sffamily\bfseries\color{black} Supplementary Information: Physical recovery and selective feedback in urban arterial control\par}
+\vspace{6pt}
+
+This document provides kinematic and selective-feedback derivations, scope boundaries for all 29 formally checked algebraic propositions (Supplementary Table S1), exact algorithm specifications aligned with the simulation implementation (Supplementary Algorithms S1--S2), Supplementary Fig. S1, and complete empirical and microscopic simulation tables (Supplementary Notes 1--7; Supplementary Tables S1--S20).
+
+\section*{Supplementary Note 1: Two-front kinematics, selective-feedback identities and formal scope}
+Under a triangular fundamental diagram with free-flow speed $v_f$, backward release wave speed $w > 0$, jam density $k_b$, critical density $k_c$, and capacity flow $q_{\mathrm{cap}} = w(k_b - k_c)$, consider a complete downstream blockage ($q_{\mathrm{res}} = 0$) of duration $\Delta = t_c - t_0 > 0$ starting from initial queue $x_0 \ge 0$ strictly downstream of an upstream intersection at distance $L > x_0$. Constant arriving flow $(q_{\mathrm{in}}, k_{\mathrm{in}})$ pushes the queue tail upstream at $s = q_{\mathrm{in}} / (k_b - k_{\mathrm{in}}) < w$. Reopening at $t_c$ emits an upstream release wave at speed $w$ whose meeting point with the growing tail is
+
+\begin{equation*}
+t^* = t_c + \frac{x_0 + s\Delta}{w - s}, \qquad x^* = \frac{w(x_0 + s\Delta)}{w - s}.
+\end{equation*}
+With reach $\Phi = (x_0 + s\Delta)/L$ and shadow index $\Psi = \Phi + s/w$, the queue tail has not yet reached $L$ by reopening if and only if $\Phi < 1$, and reaches $L$ strictly after reopening for positive duration $\tau_{\mathrm{obs}} = (L/s)(\Psi - 1) > 0$ \textbf{if and only if both $\Phi < 1$ and $\Psi > 1$} (equivalently $x_0 + s\Delta < L < x^*$). When $\Phi < 1$ and $\Psi = 1$, contact is zero-duration grazing at $x^* = L$; when $\Psi < 1$, $x^* < L$ so the release wave overtakes the tail before it reaches $L$ and the unconstrained crossing time $(L - x_0)/s$ does not represent a realized arrival (for example, $x_0 = 0$, $L = 200$ m, $s = 1$ m s$^{-1}$, $w = 5$ m s$^{-1}$ and $\Delta = 40$ s give $\Phi = 0.2 < 1$ yet $\Psi = 0.4 < 1$ and $x^* = 50$ m $< 200$ m; Proposition 29).
+
+\textbf{Closed-blockage secant ratio monotonicity.} Across an intervening signal with effective green ratio $\gamma \in (0, 1)$, the average-service-state secant slope is $\bar{w}_{\mathrm{sec}}(\gamma) = \gamma w / [1 + (1 - \gamma)w / v_f] < \gamma w$. For a complete blockage ($q_{\mathrm{res}} = 0$) with demand scaled proportionally to green share $q_{\mathrm{in}} = a \gamma q_{\mathrm{cap}}$ ($a \in (0, 1)$),
+
+\begin{equation*}
+\frac{s(\gamma)}{\bar{w}_{\mathrm{sec}}(\gamma)} = \frac{a\,(v_f + w - \gamma w)}{v_f + w - a\gamma w},
+\end{equation*}
+whose difference between $0 < \gamma_1 < \gamma_2 < 1$ has strictly positive numerator $a(1 - a)(v_f + w)w(\gamma_2 - \gamma_1) > 0$. Thus $s/\bar{w}_{\mathrm{sec}}$ is strictly decreasing in $\gamma$ under $q_{\mathrm{res}} = 0$ (Proposition 21). The separate two-point check in Proposition 7 ($9/17$ vs $67/1287$) assumes nonzero residual discharge ($q_{\mathrm{res}} = 15/8 > 0$) and shows that closed-blockage ordering does not extrapolate to partial-capacity models without checking residual supply.
+
+\textbf{Four-regime break-even precision classification.} For a binary trigger with precision $p \in [0, 1]$, true-positive mean saving $G$, and false-positive mean added delay $C$, linear expected net benefit $B(p) = (G + C)p - C$ has endpoints $B(0) = -C$ and $B(1) = G$. Comparing both endpoints separates four algebraic regimes rather than a single threshold or a blanket ``None'': (i) \textit{standard lower threshold} ($B(0) < 0 < B(1)$, i.e. $G > 0, C > 0$): $B(p) > 0 \iff p > C/(G+C)$; (ii) \textit{beneficial across all precisions} ($B(0) \ge 0, B(1) > 0$, i.e. $G > 0, C \le 0$): $B(p) > 0$ for all $p \in (0, 1]$; (iii) \textit{no beneficial precision region} ($B(0) < 0, B(1) < 0$, i.e. $G < 0, C > 0$): $B(p) < 0$ for all $p \in [0, 1]$; and (iv) \textit{inverted upper threshold} ($B(0) > 0 > B(1)$, i.e. $G < 0, C < 0$): $B(p) > 0 \iff p < (-C)/(-(G+C))$, where higher precision reduces net benefit because the policy harms true positives while slightly helping short-blockage negatives (e.g., 0\%-bypass frozen symmetric soft hold on 120-s short blockages in Table S5: $G = -36.57$, $C = -23.41 \implies B(p) = 23.41 - 59.98p > 0 \iff p < 39.03\%$, yielding $+5.42$ $[-29.02, +49.13]$ veh-h at $p = 0.30$; this is an algebraic consequence of negative point estimates, not a field-proven anomaly).
+
+\textbf{Trigger-conditional net benefit (total and per-actuation forms).} For any binary trigger $A$ selecting $n_A = n_1 + n_0 > 0$ episodes with precision $p_A = n_1 / n_A$, conditional true-positive saving $G_A$, and conditional false-positive cost $C_A$, total selection discrepancy relative to substituting pool averages $(G_{\mathrm{all}}, C_{\mathrm{all}})$ is $n_1(G_A - G_{\mathrm{all}}) - n_0(C_A - C_{\mathrm{all}})$ (Proposition 22). Dividing by $n_A$ gives the exact per-actuation discrepancy for $B_A = p_A G_A - (1 - p_A) C_A$ (Proposition 25):
+
+\begin{equation*}
+B_A - \big[p_A G_{\mathrm{all}} - (1 - p_A) C_{\mathrm{all}}\big] = p_A(G_A - G_{\mathrm{all}}) - (1 - p_A)(C_A - C_{\mathrm{all}}).
+\end{equation*}
+\textbf{Augmented conformal rank, two-world gap, Shapley allocation and paired window contrast.} For finite class-conditional calibration pool size $n$ and rational level $\alpha = a_n / a_d$, the standard split-conformal unrounded rank $(n+1)(1 - \alpha)$ strictly exceeds $n$ (requiring the augmented bound $1.0$ / $+\infty$ rather than capping at the maximum score) if and only if $(n+1)a_n < a_d$, i.e. $\alpha < 1/(n+1)$ (Proposition 23). When holdout probing selects an alerted episode with probability $q = q_n/q_d$ and observes history-conditional error $e_{\mathrm{hist}}$ rather than external all-baseline error $e_{\mathrm{base}}$, inverse-probability weighting eliminates missingness bias relative to $e_{\mathrm{hist}}$ while leaving exact structural carryover discrepancy $e_{\mathrm{hist}} - e_{\mathrm{base}}$ (Proposition 24). Comparing two shift action vectors $a^C$ (censored) and $a^I$ (probing) across a fixed horizon $H = 5,400$ s with partition $\{k : a^I_k \ne a^C_k\} = P \sqcup E$ (where $P$ are forced probe-coin overrides and $E$ are other differing action slots), letting $D_{00} = D(a^C)$, $D_{10} = D(a^{(P)})$, $D_{01} = D(a^{(E)})$, and $D_{11} = D(a^I)$ denote full-horizon common-demand delays gives the zero-residual two-factor Shapley identity (Proposition 26):
+
+\begin{equation*}
+\phi_P = \frac{(D_{10} - D_{00}) + (D_{11} - D_{01})}{2}, \qquad \phi_E = \frac{(D_{01} - D_{00}) + (D_{11} - D_{10})}{2}, \qquad \phi_P + \phi_E = D_{11} - D_{00},
+\end{equation*}
+with interaction term $I_{PE} = (D_{11} - D_{10}) - (D_{01} - D_{00})$. Breaking $D_{10} - D_{00}$ into single-probe perturbations $a^{(p)}$ ($p \in P$) on the uniform cumulative excess-delay ledger $J(h; a)$ separates each probe's in-window increment $I_k = \Delta J_{\mathrm{in}, k}$ on $(t_1, t_2]$ from its post-window increment $P_k = \Delta J_{\mathrm{post}, k}$ on $(t_2, H]$ (Proposition 27). Since $F_k = I_k + P_k$, the sample variance of the paired difference $P_k - I_k$ satisfies the exact parallelogram identity $\mathrm{Var}(P - I) = 2[\mathrm{Var}(P) + \mathrm{Var}(I)] - \mathrm{Var}(F)$ (Proposition 28).
+
+\myneedspace{22\baselineskip}
+\subsection*{Table S1 | Scope boundary of the 29 formally checked algebraic propositions}
+The underlying algebraic statements were verified in Lean 4 without unproved placeholders; internal code identifiers are mapped in the repository reproducibility documentation. Each row states strictly what the formalized integer or rational expression establishes and what requires separate analytical or empirical verification.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\#} & \textbf{Mathematical proposition} & \textbf{What the formal expression proves} & \textbf{What is not proved} \\
+\midrule
+1 & Two-front meeting ($x_0=0$) & Integer identity $sw\Delta = w(w\Delta - \Delta(w-s))$ & Continuum PDE entropy solution \\
+2 & Open-interval post-reopening contact & $s\Delta < L$ and $L(w-s) < sw\Delta \Rightarrow \tau_{\mathrm{obs}} > 0$ & Stochastic or discrete vehicle queues \\
+3 & Grazing equality & $L(w-s) = sw\Delta \Rightarrow \tau_{\mathrm{obs}} = 0$ & Empirical detector hit probability \\
+4 & Arrival-lag ordering & Scaled lag ordering $(L-s\Delta)/s$ in $L$ and $\Delta$ & Signal-offset interactions \\
+5 & Secant strictly below linear rate & $\bar{w}_{\mathrm{sec}} < \gamma w$ for $\gamma \in (0,1)$ & Multi-signal trajectory stability \\
+6 & Secant evaluation at two corners & Exact rational values $115/59 \in (1.9491, 1.9492)$ at $(15,5,0.46)$ and $252/101 \in (2.4950, 2.4951)$ at $(18,5,0.56)$ & Global extremum over the full parameter box; field validity \\
+7 & Residual-supply two-point contrast & Exact evaluation at $q_{\mathrm{res}}=15/8$: $s/\bar{w}_{\mathrm{sec}}$ falls from $9/17$ to $67/1287$ as $\gamma: 1 \to 0.65$ & Shape of the full curve or closed-blockage ordering \\
+8 & Lead-window inversion & Longer arrival lag shrinks remaining pre-arrival lead window & Loop temporal washout probability \\
+9 & Three-ledger cumulative conservation & Algebraic identity $(A - N_{\mathrm{in}}) + (N_{\mathrm{in}} - N_{\mathrm{out}}) + N_{\mathrm{out}} = A$ & Single-step discrete cell dynamics or CFL convergence \\
+10 & Upstream storage phase boundary & Linear buffer inequality $(q_{\mathrm{up}} - c_{\mathrm{hold}})H \le K_{\mathrm{up}} - I_0$ & Closed-loop spillover prevention in networks \\
+11 & Initial-queue two-front meeting & General $x_0 \ge 0$ meeting distance $x^* = w(x_0+s\Delta)/(w-s)$ & Non-uniform initial density profiles \\
+12 & Normalized pressure bounds & Boundedness $\tilde{\psi}(\rho) \in [0,1]$ on $[0,1]$ & Network throughput optimality \\
+13 & Normalized pressure endpoints & Endpoint values $\tilde{\psi}(0)=0$ and $\tilde{\psi}(1)=1$ & Microscopic controller delay \\
+14 & Normalized pressure monotonicity & Strict monotonicity of $\tilde{\psi}$ in density ratio $\rho$ & Multi-phase Lyapunov stability \\
+15 & Finite-horizon cohort sum regrouping & Finite product-sum regrouping over arrived, unfinished, and unentered vehicle counts at $T_{\mathrm{end}}$ & Mapping from microscopic trajectories to continuous-time integrals \\
+16 & Pairwise rank-swap step & Additive integer inequality $R_{\mathrm{base}} + r_{\mathrm{lo}} < R_{\mathrm{base}} + r_{\mathrm{hi}}$ for $r_{\mathrm{lo}} < r_{\mathrm{hi}}$ & Tied mid-ranks, full sorting algorithm, or subset uniqueness \\
+17 & Full-capacity pressure saturation & At $X_a = C_a$, scaled Gr\'{e}goire Eq. (5) numerator ($m=2$) exceeds $2C_\infty$, so clamping yields $1$ & Full algorithm equivalence or gridlock avoidance \\
+18 & Residual green-budget arithmetic & Single-step scalar inequality $d_{\mathrm{opp}} \le g_{\max} - c_{\mathrm{opp}} \Rightarrow c_{\mathrm{opp}} + d_{\mathrm{opp}} \le g_{\max}$ & Inductive invariant over the full controller state machine \\
+19 & Homogeneous break-even precision & $pG - (1-p)C > 0 \iff p > C/(G+C)$ for $G, C > 0$ & Heterogeneous event selection effects \\
+20 & Pre-clip single-step IPW expectation & Weighted probe step ($w=1/q$) matches uncensored step in expectation; unweighted ($w=1$) attenuates when $q < 1$ & Long-run clipped adaptive coverage guarantee \\
+21 & Closed-blockage demand-scaled monotonicity & At $q_{\mathrm{res}}=0$, $s/\bar{w}_{\mathrm{sec}}(\gamma)$ is strictly decreasing in $\gamma$ & Partial-capacity ($q_{\mathrm{res}} > 0$) blockages \\
+22 & Total trigger-conditional net-benefit gap & Exact discrepancy $(n_1 g_A - n_0 c_A) - (n_1 g_{\mathrm{all}} - n_0 c_{\mathrm{all}}) = n_1(g_A - g_{\mathrm{all}}) - n_0(c_A - c_{\mathrm{all}})$ & Causal identification from observational records \\
+23 & Augmented conformal rank boundary & Integer equivalence $n a_d < (n+1)(a_d - a_n) \iff (n+1)a_n < a_d$ (i.e. $\alpha < 1/(n+1)$) & Long-run adaptive finite-sample coverage \\
+24 & Two-world single-step HT discrepancy & Exact identity $q(e_{\mathrm{hist}}/q) - e_{\mathrm{base}} = e_{\mathrm{hist}} - e_{\mathrm{base}}$ (integer denominator-scaled) & Magnitude of dynamic carryover $e_{\mathrm{hist}} - e_{\mathrm{base}}$ \\
+25 & Per-actuation average selection-bias gap & Denominator-cleared form of $B_A - [p_A G_{\mathrm{all}} - (1-p_A)C_{\mathrm{all}}] = p_A(G_A-G_{\mathrm{all}}) - (1-p_A)(C_A-C_{\mathrm{all}})$ for $n_A > 0$ & Out-of-sample transfer of $(G_A, C_A)$ \\
+26 & Two-factor Shapley hybrid-policy sum & Integer-scaled exact identity $2(\phi_P + \phi_E) = 2(D_{11} - D_{00})$ and $I_{PE}$ difference across $D_{00}, D_{10}, D_{01}, D_{11}$ & Sign or magnitude of traffic interaction $I_{PE}$ \\
+27 & Cumulative cutoff telescoping identity & Exact integer identity $(J_1^a - J_1^c) + [(J_2^a - J_1^a) - (J_2^c - J_1^c)] + [(J_H^a - J_2^a) - (J_H^c - J_2^c)] = J_H^a - J_H^c$ and zero pre-issue prefix under $J_1^a = J_1^c$ & Whether post-window delay arises from one isolated wave versus subsequent blockages \\
+28 & Paired post-minus-in variance identity & Exact parallelogram identity $\mathrm{Var}(P - I) = 2[\mathrm{Var}(P) + \mathrm{Var}(I)] - \mathrm{Var}(P + I)$ (integer-scaled numerator across finite paired samples) & Equal window length, per-minute intensity, or confirmatory test power \\
+29 & Joint post-reopening algebraic rewrite \& counterexample & Integer-domain equivalence $(x_0+s\Delta < L \land L(w-s) < w(x_0+s\Delta)) \iff (x_0+s\Delta < L \land 0 < w(x_0+s\Delta) - L(w-s))$ plus numerical check $(0, 200, 1, 5, 40)$ giving $40 < 200$ yet $200 < 800$ & Continuous-time wave trajectories, first-hitting predicates, continuum PDE entropy solution, or field arrivals (physical two-front derivation is given in Note 1) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section*{Supplementary Note 2: California replay, sharp bounds and exact algorithm specifications}
+The California freeway archive spans five months (May and October 2023; May, October and November 2024; 72,348 retrospectively admitted mother incidents, 99.69\% observable, 67,249 matched pairs for onset-indexed propagation; 13,969 held-out November 2024 alerts at $t_0+10$ min for forecasting replay). \textbf{Reproducible upstream detector and outcome-label definition:} each incident maps to the second upstream same-direction loop station subject to first-station distance $\le 2.4$ km, inter-station spacing $\ge 350$ m, and second-station distance $\le 6.5$ km. Baselines use the prior month's same weekday/weekend class and 5-min slot median speed $v_0$ and 90th-percentile occupancy $o_{90}$ (speeds in mph). A 5-min slot is valid when $v > 0.5$ mph and $v_0 > 15$ mph; a speed-drop hit requires $v < \min(0.75\,v_0,\, 45)$ mph, $v_0 - v \ge 12$ mph, and at least one of three confirmation clauses---occupancy $> \max(o_{90},\, 0.08)$, speed $< 35$ mph, or occupancy comparison unavailable (note that missing occupancy relaxes the third clause). In November 2024, \textbf{14,333} retrospectively admitted mother incidents yield \textbf{13,969} issued alerts at $t_{\mathrm{issue}} = t_0 + 10$ min after excluding \textbf{364} incidents with already-observed pre-issue speed drops (retaining \textbf{9} incidents with partial pre-issue detector missingness), splitting into \textbf{13,940} observable outcomes and \textbf{29} censored alerts (across the three evaluated 2024 months, censored counts are $M = 37$ in May, $M = 44$ in October and $M = 29$ in November, defining per-month completion spaces $2^M$ solved exactly via rank-swap sweeping without brute-force enumeration). Although issue-time prediction features at $t_0 + 10$ min use only contemporaneous detector and pre-incident records (catalog incident type in tier 0.7583 lacks a verified arrival timestamp and is not treated as a guaranteed real-time feed), \textbf{both cohort admission and the outcome follow-up window depend on the archived final incident duration $\Delta \in [10, 240]$ min}: raw records are filtered to 10--240 min, clustered by union-find using final archived end times on the 5-min grid (archive-derived incident end, not an independent field road-reopening timestamp), re-filtered to 10--240 min, and evaluated over the \textbf{variable target window $[t_0 + 10\text{ min},\; t_0 + 2\Delta)$}---a post-issue follow-up opportunity spanning \textbf{10 to 470 min} rather than a fixed forecast horizon. Within $[t_0 + 10,\; t_0 + 2\Delta)$, the first valid 5-min slot meeting the speed-drop rule irrevocably confirms $Y = 1$ at slot end ($t_{\mathrm{hit}} + 1$); if no drop occurs, $Y = 0$ is confirmed at $t_0 + 2\Delta$ \textbf{only when valid slot coverage is $\ge 75\%$}, and otherwise remains censored. Onset-indexed propagation comparisons (Fig. 2) separately run from $t_0$ with completeness checked through $t_c + \max(60\text{ min},\, \Delta)$, where narrow California shadow requires first drop at or after recorded end $t_c$ and broad shadow also includes events whose peak speed drop occurs at or after $t_c$ with a post-end hit (distinct from Paris's 1-h broad/narrow definitions). The hindsight-duration tier (AUROC 0.7842) reflects both archived duration and follow-up window length, and California's November 2024 online calibration used empirical ``higher'' quantiles ($1 + \lceil(n-1)(1-\alpha)\rceil$ 1-indexed, $\gamma = 0.01$, no probing), distinct from the SUMO split-conformal rule ($\lceil(n+1)(1-\alpha)\rceil$, $\gamma = 0.04$, 20\% singleton probing; Table S3).
+
+\myneedspace{22\baselineskip}
+\subsection*{Table S2 | California November 2024 (fixed $t_0+10$ min clock, variable $[t_0+10, t_0+2\Delta)$ = 10--470 min window) sharp AUROC bounds ($M=29$ censored)}
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r l@{}}
+\toprule
+\textbf{Information tier} & \textbf{HGB AUROC (obs.)} & \textbf{Sharp min ($k_{\min}$)} & \textbf{Sharp max ($k_{\max}$)} & \textbf{ECE} & \textbf{Availability} \\
+\midrule
+Geometry and clock & 0.5954 & 0.5931 (11) & 0.5988 (18) & 0.0072 & Issue time \\
++ Pre-incident flow & 0.6143 & 0.6123 (13) & 0.6166 (16) & 0.0105 & Issue time \\
++ Live detector (5-min) & 0.7484 & 0.7451 (17) & 0.7495 (12) & 0.0071 & Issue time \\
++ Catalog incident type & 0.7583 & 0.7551 (17) & 0.7595 (12) & 0.0047 & Catalog field \\
++ Hindsight duration & 0.7842 & 0.7815 (12) & 0.7854 (17) & 0.0027 & Retrospective \\
++ Hindsight severity & 0.8516 & 0.8473 (24) & 0.8518 (5) & 0.0046 & Retrospective \\
++ Hindsight wave proxy & 0.8556 & 0.8506 (21) & 0.8559 (8) & 0.0043 & Retrospective \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{algorithm}[H]
+\caption{Downstream-anchored critical-approach queue-extension operator, strict through-lane check and internal-link sensitivity}
+\KwIn{Ordered critical-approach external edges $\mathcal{E}_{\mathrm{crit}} = (e_1, \dots, e_M)$ (upstream $\to$ downstream; offsets $\mathrm{off}(e)$; total length $L_{\mathrm{ext}} = \sum_{e \in \mathcal{E}_{\mathrm{crit}}} \ell(e)$; blocked edge $e_{\mathrm{blk}} \notin \mathcal{E}_{\mathrm{crit}}$); thresholds $v_{\mathrm{thr}} = 1.5\,\mathrm{m\,s^{-1}}$, $\delta_{\mathrm{end}} = 25.0\,\mathrm{m}$, $\delta_{\mathrm{gap}} = 15.0\,\mathrm{m}$; onset $t_0$, horizon $T_{\mathrm{end}}$, post-issue window $\mathcal{T}_{\mathrm{post}} = (t_0 + 60,\, \min(T_{\mathrm{end}} - 1,\, t_0 + 1200)] \cap \mathbb{Z}$ ($19\,\mathrm{min}$, ending $20\,\mathrm{min}$ after onset), pre-issue window $\mathcal{T}_{\mathrm{pre}} = [t_0, t_0 + 60] \cap \mathbb{Z}$; legal connection graph $\mathcal{G}_{\mathrm{conn}}$ and internal lane set $\mathcal{E}_{\mathrm{int}}$ of length $L_{\mathrm{int}}$ (SLC $+49.99$, Barcelona $+3.00$, Paris $+6.32\,\mathrm{m}$)}
+\KwOut{Primary pooled labels $(y_{\mathrm{chain},25}, y_{\mathrm{chain,5s}})$, pre-issue flag $y_{\mathrm{pre}}$, strict through-lane labels $(y_{\mathrm{thr,ext}}, y_{\mathrm{thr,ext,5s}})$, and internal-link labels $(y_{\mathrm{int,pool}}, y_{\mathrm{int,pool,5s}}, y_{\mathrm{int,thr}}, y_{\mathrm{int,thr,5s}})$}
+\tcc{Stage 1: Single-Seed Queue-Extension Sub-Operator $\mathrm{ChainHit}(\mathcal{V}_t, L_{\mathrm{tot}})$}
+For each slow vehicle $v \in \mathcal{V}_t$ ($v(t) \le v_{\mathrm{thr}}$), set $d_f(v) \leftarrow \max\!\big(0,\, L_{\mathrm{tot}} - [\mathrm{off}(e_v) + x_v(t)]\big)$ and unclamped rear-bumper distance $d_r(v) \leftarrow d_f(v) + \ell_v$\;
+Sort $\mathcal{V}_t$ in ascending order of $d_f(v)$ as $(v_0, v_1, \dots, v_{m-1})$\;
+\If{$m = 0$ \textbf{or} $d_f(v_0) > \delta_{\mathrm{end}}$}{
+  \KwReturn $0$ \emph{(no downstream seed within $25.0\,\mathrm{m}$ of stop line)}\;
+}
+Seed chain exclusively from the single downstream-most slow vehicle: $\mathcal{Q} \leftarrow \{v_0\}$ and $d_{\mathrm{tail}} \leftarrow d_r(v_0)$\;
+\For{$k \leftarrow 1$ \KwTo $m - 1$}{
+  \eIf{$d_f(v_k) - d_{\mathrm{tail}} \le \delta_{\mathrm{gap}}$}{
+    $\mathcal{Q} \leftarrow \mathcal{Q} \cup \{v_k\}$;\quad $d_{\mathrm{tail}} \leftarrow \max\!\big(d_{\mathrm{tail}},\, d_r(v_k)\big)$\;
+  }{
+    \KwBreak \emph{(e.g., $[1, 6]\,\mathrm{m}$ and $[24, 29]\,\mathrm{m}$ leave an $18\,\mathrm{m} > 15\,\mathrm{m}$ gap cutting the chain)}\;
+  }
+}
+\KwReturn $\mathbf{1}\!\left[d_{\mathrm{tail}} \ge L_{\mathrm{tot}} - \delta_{\mathrm{end}}\right]$ \emph{(rear bumper reaches $\le 25.0\,\mathrm{m}$ of upstream entry)}\;
+\tcc{Stage 2: Primary External-Edge Pooled-Lane Labels}
+\For{each integer second $t \in \mathcal{T}_{\mathrm{pre}} \cup \mathcal{T}_{\mathrm{post}}$}{
+  Collect slow vehicles $\mathcal{V}_t^{\mathrm{ext}}$ on $\mathcal{E}_{\mathrm{crit}}$ ($e_{\mathrm{blk}}$ excluded; simultaneous slow traffic on $e_{\mathrm{blk}}$ logged separately) and set $h_t^{\mathrm{pool}} \leftarrow \mathrm{ChainHit}(\mathcal{V}_t^{\mathrm{ext}},\, L_{\mathrm{ext}})$\;
+}
+Set $y_{\mathrm{chain},25} \leftarrow \mathbf{1}\!\left[\max_{t \in \mathcal{T}_{\mathrm{post}}} h_t^{\mathrm{pool}} = 1\right]$, $y_{\mathrm{pre}} \leftarrow \mathbf{1}\!\left[\max_{t \in \mathcal{T}_{\mathrm{pre}}} h_t^{\mathrm{pool}} = 1\right]$, and $y_{\mathrm{chain,5s}} \leftarrow \mathbf{1}\!\left[\exists\, t : \{t, \dots, t+4\} \subseteq \mathcal{T}_{\mathrm{post}} \land \prod_{r=0}^{4} h_{t+r}^{\mathrm{pool}} = 1\right]$\;
+\tcc{Stage 3: Strict Legal Through-Lane and Junction Internal-Link Sensitivities}
+Build end-to-end legal through-track set $\mathcal{P}_{\mathrm{thr}}$ strictly via explicit road-network connections in $\mathcal{G}_{\mathrm{conn}}$ across consecutive edges of $\mathcal{E}_{\mathrm{crit}}$ (no lane-index stitching; dead-end drop lanes such as Paris's curb drop lane are excluded from $\mathcal{P}_{\mathrm{thr}}$ and cannot trigger a hit)\;
+Form physical corridor $\mathcal{E}_{\mathrm{phys}} \leftarrow \mathcal{E}_{\mathrm{crit}} \cup \mathcal{E}_{\mathrm{int}}$ of length $L_{\mathrm{phys}} \leftarrow L_{\mathrm{ext}} + L_{\mathrm{int}}$\;
+\For{each integer second $t \in \mathcal{T}_{\mathrm{post}}$}{
+  $h_t^{\mathrm{thr}} \leftarrow \max_{\pi \in \mathcal{P}_{\mathrm{thr}}} \mathrm{ChainHit}(\mathcal{V}_{t,\pi}^{\mathrm{ext}},\, L_{\mathrm{ext}})$\;
+  $h_t^{\mathrm{int,pool}} \leftarrow \mathrm{ChainHit}(\mathcal{V}_t^{\mathrm{phys}},\, L_{\mathrm{phys}})$;\quad $h_t^{\mathrm{int,thr}} \leftarrow \max_{\pi \in \mathcal{P}_{\mathrm{thr}}} \mathrm{ChainHit}(\mathcal{V}_{t,\pi}^{\mathrm{phys}},\, L_{\mathrm{phys}})$\;
+}
+Aggregate $1\text{-s}$ indicators $\mathbf{1}\!\left[\max_{t \in \mathcal{T}_{\mathrm{post}}} h_t = 1\right]$ and $5\text{-s}$ sustained indicators $\mathbf{1}\!\left[\exists\, t : \{t, \dots, t+4\} \subseteq \mathcal{T}_{\mathrm{post}} \land \prod_{r=0}^{4} h_{t+r} = 1\right]$ (all 5 consecutive seconds inside $\mathcal{T}_{\mathrm{post}}$ with $\ge 1$ legal track hit per second, without requiring identical tracks or vehicles) across $h^{\mathrm{thr}}$, $h^{\mathrm{int,pool}}$, and $h^{\mathrm{int,thr}}$\;
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Standard augmented versus capped Mondrian ACI across four-shift histories and exact common-prefix counterfactual replay}
+\KwIn{Target miscoverage $\alpha = 0.10$, step size $\gamma = 0.04$, clip bounds $[\alpha_{\min}, \alpha_{\max}] = [0.001, 0.999]$, probe probability $q = 0.20$, quantile mode $\mathsf{mode} \in \{\mathrm{augmented}, \mathrm{capped}\}$; sorted class-conditional calibration pools $\mathbf{s}^{(y)} = (s^{(y)}_{(1)} \le \dots \le s^{(y)}_{(n_y)})$ for $y \in \{0, 1\}$; $4$-shift history $s \in \{1, 2, 3, 4\}$ (shift horizon $H = 5{,}400\,\mathrm{s}$; cumulative clock $T_{\mathrm{abs}} = (s-1)H + t$) with 4 non-overlapping disruptions per shift (nominal onsets $t_i = 600 + 900k \pm 30\,\mathrm{s}$, $k \in \{0,1,2,3\}$, so every label matures within shift $s$ by $\le 4{,}530\,\mathrm{s} < H$, issue times $t_{\mathrm{issue},i} = t_i + 60\,\mathrm{s}$, actuation times $t_{\mathrm{act},i} = t_i + 70\,\mathrm{s}$, label cutoffs $\tau_{\mathrm{hor},i} = \min(H-1, t_i+1200\,\mathrm{s})$, scores $\hat{p}_i$, pre-assigned probe uniforms $U_i \sim \mathrm{Uniform}(0, 1)$)}
+\KwOut{Online action sequence $(A_1, \dots, A_{16})$ and unmixed counterfactual labels $Y_i(\mathcal{H}_i, 0; \pi_0)$ and $Y_i(\mathcal{H}_i, 0; \pi_{>i})$ for every slot $i$}
+\tcc{Stage 1: Class-Conditional Split-Conformal Quantile Operator $Q(\mathbf{s}^{(y)}, \alpha_y; \mathsf{mode})$}
+\If{$n_y = 0$ \textbf{or} $\alpha_y \le 0$}{
+  \KwReturn $1$\;
+}
+Set $1$-indexed split-conformal rank $k \leftarrow \lceil (n_y + 1)(1 - \alpha_y) \rceil$\;
+\eIf{$\mathsf{mode} = \mathrm{augmented}$}{
+  \KwReturn $1$ if $k > n_y$, else $s^{(y)}_{(\max(1, k))}$\;
+}{
+  \KwReturn $s^{(y)}_{(\min(\max(1, k),\, n_y))}$ \emph{(capped mode)}\;
+}
+\tcc{Stage 2: Cross-Shift Delayed Feedback and Singleton-Alert Holdout Probing (1 History = 4 Shifts)}
+Initialize feedback queue $\mathcal{Q}_{\mathrm{fb}} \leftarrow \emptyset$ and class levels $(\alpha_0, \alpha_1) \leftarrow (\alpha, \alpha)$ \emph{once at history start ($s = 1, t = 0$)}\;
+\For{each shift $s \in \{1, 2, 3, 4\}$ (reinitializing traffic; carrying $(\alpha_0, \alpha_1, \mathcal{Q}_{\mathrm{fb}})$)}{
+  \For{each disruption slot $i$ at cumulative time $T_{\mathrm{issue},i} = (s - 1)H + t_{\mathrm{issue},i}$}{
+    \For{each matured record $(y, \mathrm{err}, w, T_{\mathrm{avail}}) \in \mathcal{Q}_{\mathrm{fb}}$ with $T_{\mathrm{avail}} \le T_{\mathrm{issue},i}$}{
+      Pop record from $\mathcal{Q}_{\mathrm{fb}}$ and update $\alpha_y \leftarrow \mathrm{clip}\!\big(\alpha_y + \gamma\, w\, (\alpha - \mathrm{err}),\, \alpha_{\min},\, \alpha_{\max}\big)$\;
+    }
+    Form $\hat{C}_i \leftarrow \{0 : \hat{p}_i \le Q(\mathbf{s}^{(0)}, \alpha_0)\} \cup \{1 : 1 - \hat{p}_i \le Q(\mathbf{s}^{(1)}, \alpha_1)\}$ and alert $I_{\mathrm{alert},i} \leftarrow \mathbf{1}[\hat{C}_i = \{1\}]$ \emph{(never actuate on $\emptyset$)}\;
+    \uIf{$I_{\mathrm{alert},i} = 1$ \textbf{and} probing enabled \textbf{and} $U_i < q$}{
+      Withhold metering $A_i \leftarrow 0$ \emph{(holdout probe)} and set Horvitz--Thompson weight $w_i \leftarrow 1 / q$\;
+    }\uElseIf{$I_{\mathrm{alert},i} = 1$}{
+      Actuate metering $A_i \leftarrow 1$ at $t_{\mathrm{act},i} = t_i + 70\,\mathrm{s}$ (outcome censored; no feedback push): every $1\,\mathrm{s}$ during active or hold phases, set $h_d \leftarrow \mathrm{clip}\!\big((0.65 - \rho_{\mathrm{up}})/0.40,\, 0,\, 1\big)$ (multiplied by $0.35$ during hold when $\rho_{\mathrm{crit}} < 0.22$); if $h_d > 0.02$, cut upstream hops $1,2$ ($w_h \in \{1.0, 0.72\}$) toward $\max(g_{\min}, \mathrm{round}(0.20\,G_{\mathrm{tot}}))$ and local signal ($0.75\,h_d$ when active or $\rho_{\mathrm{crit}} > 0.35$) toward $\max(g_{\min}, \mathrm{round}(0.45\,G_{\mathrm{tot}}))$ (directional on SLC, symmetric on BCN/Paris). Exit active phase when $t \ge t_{\mathrm{act},i} + 30\,\mathrm{s}$ and $20\text{-s}$ trailing means of $10\text{-s}$ lagged speed ($\ge 0.50\,v_{\mathrm{ff}}$) and storage ratio ($\rho \le 0.25$) plus instantaneous lagged halted count ($\le 2$) hold for $15$ consecutive seconds, OR at safety cap $t_i + 660\,\mathrm{s}$ from onset; enter post-recovery hold ($60\,\mathrm{s}$ SLC, $28\,\mathrm{s}$ BCN, $24\,\mathrm{s}$ Paris) before nominal timing\;
+    }\Else{
+      Set $A_i \leftarrow 0$ and weight $w_i \leftarrow 1$\;
+    }
+    \If{$A_i = 0$}{
+      Read simulator-confirmed vehicle-level queue label $y_{\mathrm{obs},i}$ (Alg. S1) at $T_{\mathrm{avail},i} = (s-1)H + \min(t_{\mathrm{hit},i},\, \tau_{\mathrm{hor},i})$ and push $\big(y_{\mathrm{obs},i},\, \mathbf{1}[y_{\mathrm{obs},i} \notin \hat{C}_i],\, w_i,\, T_{\mathrm{avail},i}\big)$ into $\mathcal{Q}_{\mathrm{fb}}$\;
+    }
+  }
+}
+\tcc{Stage 3: Exact Unmixed All-Event Counterfactual Replay (Verified on 9 Controls, Table S13)}
+\For{every disruption slot $i$ in shift $s$ (both alerted and non-alerted; zero hybrid mixing)}{
+  Replay shift $s$ from $t = 0$ with identical random seed, demand file, shift-start $(\alpha_0, \alpha_1, \mathcal{Q}_{\mathrm{fb}})$, and realized prefix actions $A_{<i}$ (verifying $\hat{p}_i, \alpha_{0,i}, \alpha_{1,i}$ at $t_{\mathrm{issue},i}$)\;
+  Force $A_i \leftarrow 0$ at slot $i$ and evaluate through $\tau_{\mathrm{hor},i} = \min(H-1, t_i+1200\,\mathrm{s})$: (i) \emph{fixed-holdout} $Y_i(\mathcal{H}_i, 0; \pi_0)$ with $A_{>i} \leftarrow 0$ (reusing the parent label whenever realized parent actions equal $0$ for slot $i$ and all $j > i$ with $t_{\mathrm{act},j} \le \tau_{\mathrm{hor},i}$); (ii) \emph{live-continuation} $Y_i(\mathcal{H}_i, 0; \pi_{>i})$ where slots $j > i$ evolve freely under the live arm policy---under forced holdout of an alerted target slot $i$, probing arms push its matured error with $w_i = 1/q$ whereas the censored arm skips ($w_i = 0$); reuse the parent label whenever the parent already had $A_i = 0$\;
+}
+\end{algorithm}
+
+\clearpage
+\textbf{Physical blockage, recovery detection, green-time actuation mapping and hand-checkable worked trace.} Algorithm S2 provides a concise methods specification alongside the archived recovery-detector, signal-controller and continuous-shift simulation modules. Dynamic SUMO shifts distinguish three separate timestamps: (i) \textbf{blockage speed-cap release}, capping affected lanes to $0.001\,\mathrm{m\,s^{-1}}$ over $[t_0, t_0 + \Delta)$ and restoring nominal speed limits at $t_0 + \Delta$; (ii) \textbf{detector recovery confirmation or safety timeout} (ending active metering), reading a \textasciitilde{}10-s lagged observation buffer, suppressing recovery exit during the first 30 s of actuation ($t < t_{\mathrm{act}} + 30$ s), and requiring the \textbf{20-s trailing mean} of lagged incident-link speed ($\ge 0.50\,v_{\mathrm{ff}}$), the \textbf{20-s trailing mean} of lagged \textbf{storage-ratio density} ($\rho \le 0.25$, vehicle count divided by $7\,\mathrm{m/veh}$ estimated link storage, not loop time occupancy), and the \textbf{instantaneous} lagged halted count ($\le 2$) to persist jointly for 15 consecutive seconds (inclusive of the first satisfying second), OR reaching the safety timeout $t \ge t_0 + 660$ s measured from \textbf{incident onset $t_0$} (timeout indicates cap expiration, not confirmed physical clearance; events that already reach the queue-extension threshold between issue $t_0 + 60$ s and actuation $t_0 + 70$ s are not post-actuation arrivals); and (iii) \textbf{post-recovery hold expiration} (60 s SLC, 28 s Barcelona; 24 s configured on Paris) before full return to nominal timing. \textbf{Exact green-time actuation mapping (evaluated every 1 s):} nominal cycle/green/clearance plans $(C, g_{\mathrm{main}}, g_{\mathrm{cross}}, y, a_r, g_{\min})$ are $(108, 62, 36, 3, 2, 12)$ s on SLC ($g_{\max} = 86$ s), $(80, 50, 20, 3, 2, 12)$ s on Paris ($g_{\max} = 58$ s), and $(90, 52, 28, 3, 2, 12)$ s on Barcelona ($g_{\max} = 68$ s), with total green $G_{\mathrm{tot}} = g_{\mathrm{main}} + g_{\mathrm{cross}}$. During active or hold phases ($A_i = 1$), upstream metering intensity is $h_d = \mathrm{clip}((0.65 - \rho_{\mathrm{up}}) / 0.40,\, 0,\, 1)$, attenuated by $0.35\times$ during post-recovery hold whenever $\rho_{\mathrm{crit}} < 0.22$. When $h_d > 0.02$ (note that alert trigger rate does not equal actual green-trimming rate when $h_d \le 0.02$), upstream signals use hop weights $w_{\mathrm{hop}} = 1.0$ (1st upstream) and $0.72$ (2nd upstream) toward floor $t_{\mathrm{gm}} = \max(g_{\min},\, \mathrm{round}(0.20\,G_{\mathrm{tot}}))$, giving $g_{\mathrm{cut}} = \max(g_{\min},\, \mathrm{round}(g_{\mathrm{main}} - h_d w_{\mathrm{hop}}(g_{\mathrm{main}} - t_{\mathrm{gm}})))$; the local signal (when active or $\rho_{\mathrm{crit}} > 0.35$) uses floor $t_{\mathrm{loc}} = \max(g_{\min},\, \mathrm{round}(0.45\,G_{\mathrm{tot}}))$ and $g_{\mathrm{cut}} = \max(g_{\min},\, \mathrm{round}(g_{\mathrm{main}} - 0.75\,h_d(g_{\mathrm{main}} - t_{\mathrm{loc}})))$. On two-way SLC (directional mode), only the affected main direction is capped at $g_{\mathrm{aff}} = g_{\mathrm{cut}}$ (transitioning through affected-yellow/opposing-green into opposing-only green bounded by $g_{\max}$ while keeping $g_{\mathrm{cross}}$ nominal); on one-way Barcelona and Paris (symmetric mode), $g_{\mathrm{main}} \leftarrow g_{\mathrm{cut}}$ and $g_{\mathrm{cross}} \leftarrow G_{\mathrm{tot}} - g_{\mathrm{cut}}$. Targets update every 1-s tick and take effect within the NEMA phase state machine subject to $g_{\min}$, $g_{\max}$, yellow $y$ and all-red $a_r$. \textbf{Hand-checkable worked trace (Barcelona):} for nominal $52/28$ s ($G_{\mathrm{tot}} = 80$, $g_{\min} = 12$) with lagged $\rho_{\mathrm{up}} = 0.35$, active intensity is $h_d = (0.65 - 0.35)/0.40 = 0.75 > 0.02$; upstream floor $t_{\mathrm{gm}} = \max(12, \mathrm{round}(0.20 \times 80)) = 16$ s gives 1st-hop $g_{\mathrm{cut}} = \mathrm{round}(52 - 0.75 \times 1.0 \times 36) = 25$ s ($g_{\mathrm{cross}} = 55$ s) and 2nd-hop $g_{\mathrm{cut}} = \mathrm{round}(52 - 0.75 \times 0.72 \times 36) = 33$ s ($g_{\mathrm{cross}} = 47$ s), while local floor $t_{\mathrm{loc}} = \mathrm{round}(0.45 \times 80) = 36$ s gives $g_{\mathrm{cut}} = \mathrm{round}(52 - 0.75 \times 0.75 \times 16) = 43$ s ($g_{\mathrm{cross}} = 37$ s). Once 20-s lagged means pass recovery for 15 consecutive ticks (e.g., exiting active phase at $t = 727$ s; or at onset safety cap $t = 600 + 660 = 1{,}260$ s if unrecovered for nominal $t_0 = 600$ s), the 28-s hold runs through $t = 755$ s; if $\rho_{\mathrm{crit}} = 0.18 < 0.22$ and $\rho_{\mathrm{up}} = 0.35$, $h_d$ drops to $0.75 \times 0.35 = 0.2625$, relaxing 1st-hop $g_{\mathrm{cut}}$ to $\mathrm{round}(52 - 0.2625 \times 36) = 43$ s ($g_{\mathrm{cross}} = 37$ s), 2nd-hop to $\mathrm{round}(52 - 0.2625 \times 0.72 \times 36) = 45$ s ($g_{\mathrm{cross}} = 35$ s), and local to nominal $52/28$ s (since $\rho_{\mathrm{crit}} \le 0.35$) before full return to $52/28$ s after $t = 755$ s. Because nominal disruption onsets follow $t_0 = 600 + 900k \pm 30$ s ($k \in \{0,1,2,3\}$), every slot matures by $\le 4{,}530$ s inside its own 5,400-s shift; cross-shift persistence therefore carries already-matured feedback records from shift $s$ to drain before the first alert of shift $s+1$ (not traffic propagating across shifts).
+
+\myneedspace{22\baselineskip}
+\subsection*{Table S3 | Explicit adaptive conformal inference hyperparameters across study regimes}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Study regime} & \textbf{Quantile \& update rule} & \textbf{Step $\gamma$} & \textbf{Clip range} & \textbf{Feedback clock} & \textbf{Action rule} \\
+\midrule
+California 2024-11 replay & Two-sided empirical ``higher'' $1+\lceil(n-1)(1-\alpha)\rceil$; no probing & 0.01 & $[0.001, 0.999]$ & Stopping time in $[t_0+10, t_0+2\Delta)$ (10--470 min; $\ge 75\%$ valid for $Y=0$) & Singleton $\{1\}$ \\
+Static single-event replays (SLC/Paris/BCN) & Two-sided split-conformal ($\alpha_0, \alpha_1$) & 0.02 & $[0.0, 1.0]$ & Stopping time ($t_{\mathrm{avail}} \le t_{\mathrm{issue}}$) & Singleton $\{1\}$ \\
+Developmental 1,152-shift suite ($n=6$ histories) & Two-sided capped $\lceil(n+1)(1-\alpha)\rceil$ & 0.04 & $[0.001, 0.999]$ & Overlapping 1,200-s windows (non-overlapping blockages) & Strict $\hat{C}_i = \{1\}$ \\
+Pre-specified continuous-shift suite ($n=20$ histories) & Two-sided augmented \& capped $\lceil(n+1)(1-\alpha)\rceil$; 20\% singleton probing & 0.04 & $[0.001, 0.999]$ & Overlapping 1,200-s windows (independent $\pm 30$ s jitter on nominal $600+900k$ s onsets; 840--960 s inter-onset) & Strict $\hat{C}_i = \{1\}$ \\
+Earlier one-sided 40-shift sensitivity (Note 7) & One-sided ($\alpha_{0,\mathrm{live}}$) & 0.02 & $[0.005, 0.50]$ & Matured un-metered $Y=0$ only & $\hat{p} > q_{0,\mathrm{live}}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section*{Supplementary Note 3: Pressure control specifications, Barcelona factorial and break-even precision}
+\textbf{Signed max-pressure (Varaiya 2013, Eq. 21).} For each turn movement $(l, m)$ with queue $x(l, m)$, downstream turning fractions $r(m, p)$, and usable lane count $c_{\mathrm{eff}}(l, m)$, signed pressure is $w(l, m) = x(l, m) - \sum_p r(m, p) x(m, p)$ without truncation at zero. Phase pressure sums $c_{\mathrm{eff}}(l, m) w(l, m)$ over movements served by the phase. Under incident-aware local disabling, $c_{\mathrm{eff}} = 0$ on movements entering a fully blocked link. On shared through-turn approaches, usable lane counts approximate independent discharge channels rather than explicit shared-lane queue blocking.
+
+\textbf{Capacity-aware backpressure (Gr\'{e}goire et al. 2015, Eq. 5 and Alg. 1).} With link vehicle count $X_a$, jam storage $C_a$, zone maximum $C_\infty$, and exponent $m = 2$, normalized pressure is
+
+\begin{equation*}
+P_a(X_a) = \min\!\left(1,\; \frac{X_a}{C_\infty} + \left(2 - \frac{C_a}{C_\infty}\right)\frac{(X_a/C_a)^m}{1 + (X_a/C_a)^{m-1}}\right),
+\end{equation*}
+and movement weight is $w(a, b) = d_{a,b} \max(0, P_a(X_a) - P_b(X_b))$ with turn-presence indicator $d_{a,b} = \mathbf{1}[x(a, b) > 0]$ (setting $P_b = 1$ under downstream-blocked incident-aware mode). When all phase pressures tie at zero, a work-conserving rule selects a phase with queued demand (retaining the active phase on ties).
+
+\textbf{Municipal 2024 Barcelona gauging inputs.} Weekday counts (December 2024) on Carrer de Val\`{e}ncia report 27,013 veh day$^{-1}$ at station 4073 (Rambla de Catalunya) and 26,556 veh day$^{-1}$ at station 4063 (Pau Claris), mean 26,784.5 veh day$^{-1}$. Scaling by an assumed peak-hour factor $K = 0.070$ yields 1,874.9 veh h$^{-1}$ (both records correspond to 2-lane gauge installations projected onto the simulated 4-lane OSM corridor; downstream station 4047 records 19,388 veh day$^{-1} \times 0.070 = 1,357.2$ veh h$^{-1}$, close to the 1,350 veh h$^{-1}$ synthetic peak).
+
+\myneedspace{22\baselineskip}
+\subsection*{Table S4 | Controlled single-factor Barcelona $2 \times 2$ demand $\times$ protocol-bundle factorial (800 runs, 4-lane 360-s closure)}
+Fixed-exit bundle: minor feeder split 68/12 s, 30-s observation buffer, actuation at $t_0+30$ s, fixed clearance-time exit. State-exit bundle: uniform 52/28 s split, 10-s buffer, actuation at $t_0+70$ s, state-based recovery exit (capped at $t_0+660$ s).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Scenario (bypass)} & \textbf{Base (veh-h)} & \textbf{No-hold \% [95\% CI]} & \textbf{Fixed hold \% [95\% CI]} & \textbf{Soft hold \% [95\% CI] (cap)} & \textbf{Gr\'{e}goire exact \% [95\% CI]} \\
+\midrule
+1,350 / Fixed exit (0\%) & 102.38 & +0.04\% $[-0.93, +1.13]$ & +6.88\% $[+4.58, +9.56]$ & +8.53\% $[+6.52, +10.54]$ (0/20) & +10.07\% $[+8.59, +11.36]$ \\
+1,875 / Fixed exit (0\%) & 174.41 & +2.79\% $[+1.08, +4.45]$ & +26.32\% $[+24.36, +28.43]$ & +27.55\% $[+25.50, +29.59]$ (0/20) & +14.96\% $[+11.93, +18.04]$ \\
+1,350 / State exit (0\%) & 107.60 & -2.31\% $[-3.01, -1.65]$ & -3.60\% $[-4.37, -2.79]$ & -7.01\% $[-7.47, -6.55]$ (19/20) & -5.08\% $[-5.90, -4.17]$ \\
+1,875 / State exit (0\%) & 184.39 & -1.46\% $[-3.31, +0.44]$ & -2.64\% $[-4.57, -0.70]$ & -11.69\% $[-12.37, -11.00]$ (20/20) & -2.14\% $[-3.43, -0.84]$ \\
+1,350 / Fixed exit (20\%) & 100.13 & -0.03\% $[-0.99, +1.13]$ & +1.81\% $[+0.65, +3.08]$ & +2.23\% $[+0.67, +4.05]$ (0/20) & +9.94\% $[+8.69, +11.10]$ \\
+1,875 / Fixed exit (20\%) & 160.46 & +0.13\% $[-0.78, +1.06]$ & +26.88\% $[+24.79, +29.01]$ & +27.14\% $[+25.55, +28.77]$ (0/20) & +13.76\% $[+10.85, +16.74]$ \\
+1,350 / State exit (20\%) & 105.40 & -2.48\% $[-2.99, -1.97]$ & -2.87\% $[-3.30, -2.38]$ & -5.67\% $[-6.47, -4.83]$ (12/20) & -4.71\% $[-5.32, -4.09]$ \\
+1,875 / State exit (20\%) & 170.32 & -0.39\% $[-2.28, +1.68]$ & -0.40\% $[-2.45, +1.73]$ & -3.67\% $[-4.50, -2.87]$ (20/20) & +0.17\% $[-0.88, +1.14]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Pure factor contrasts (0\% bypass, veh-h vs fixed timing):} Holding the fixed-exit bundle constant and raising demand from 1,350 to 1,874.9 veh h$^{-1}$ shifts delay change by $+4.83$ (No-hold), $+38.86$ (Fixed hold), $+39.32$ (Soft hold) and $+15.79$ veh-h (Gr\'{e}goire). Holding demand at 1,874.9 veh h$^{-1}$ and switching from fixed-exit to state-exit shifts delay change by $-7.57$ (No-hold), $-50.77$ (Fixed hold), $-69.59$ (Soft hold; 20/20 safety-cap exits at $+300$ s past clearance vs median $+176$ s on No-hold/Fixed hold) and $-30.04$ veh-h (Gr\'{e}goire); the resulting state-exit bundle delay levels relative to its own fixed-timing baseline are $-2.64\%$ (Fixed hold) and $-11.69\%$ (Soft hold) (percentages of baseline, not percentages of $-50.77$ / $-69.59$).
+
+\clearpage
+\subsection*{Table S5 | Four-regime break-even precision \& bootstrap decomposition for Salt Lake City (40 matched-policy cells, 960 runs)}
+Linear net benefit $B(p) = (G + C)p - C$ has endpoints $B(0) = -C$ and $B(1) = G$ (Supplementary Note 1). Across the 20 incident-free cells (comparison cells, not independent samples), 18 have a standard interior lower threshold spanning \textbf{8.95\%--53.40\%} (including 26.39\%, 28.19\%, 48.46\% and 53.40\%), while 2 cells (0\%-bypass frozen symmetric soft hold) have no beneficial precision region ($G < 0, C > 0$). Across the 20 real short-blockage cells, 10 dominate across all $p \in (0, 1]$ ($G > 0, C \le 0$), 8 have standard lower thresholds (0.81\%--6.72\% plus 80.34\% at 20\% bypass, 180 s where $Q_{++} = 0.49$, i.e. 48.8\% of bootstrap draws have $G > 0, C > 0$), and \textbf{2 cells have inverted upper thresholds} ($G < 0, C < 0$: 0\%-bypass frozen symmetric soft hold at 120 s [$B(p) > 0 \iff p < 39.03\%$] and 180 s [$B(p) > 0 \iff p < 0.17\%$, or 0.16\% from 2-decimal rounded values]). Quadrant shares over 10,000 paired bootstrap draws: $Q_{++}/Q_{+-}/Q_{-+}/Q_{--}$. Conditional 95\% intervals are computed only inside $Q_{++}$ when $Q_{++} \ge 0.50$. Note that Table S5 compares fixed 360-s vs 0/120/180-s closures---distinct from Table S8/S10 density-proxy labels and dynamic $y_{\mathrm{chain},25}$ endpoints.
+
+\begin{table}[H]\vspace{-4pt}
+\centering
+\fontsize{5.9}{6.9}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.80}
+\begin{tabularx}{\textwidth}{@{}l l l r r l l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Bypass} & \textbf{Policy} & \textbf{Negative regime} & \textbf{$G_{\mathrm{TP}}$} & \textbf{$C_{\mathrm{FP}}$} & \textbf{Beneficial $p$ rule} & \textbf{Quad. (++ / +- / -+ / --)} & \textbf{Cond. 95\% int.} & \textbf{Net @ $p=0.30$ [95\% CI]} \\
+\midrule
+0\% & Fixed hold (frz.) & 0 s (matched div.) & +55.31 & +10.30 & $p > 15.70\%$ & 0.94/0.00/0.06/0.00 & $[7.49, 58.53]$ & +9.38 $[-11.86, +29.26]$ \\
+0\% & Fixed hold (frz.) & 0 s (no div.) & +55.31 & +10.30 & $p > 15.70\%$ & 0.95/0.00/0.05/0.00 & $[7.39, 59.73]$ & +9.38 $[-10.56, +29.32]$ \\
+0\% & Fixed hold (frz.) & 120 s blockage & +55.31 & -22.13 & All $p \ge 0$ & 0.34/0.61/0.02/0.03 & --- & +32.09 $[-0.28, +72.61]$ \\
+0\% & Fixed hold (frz.) & 180 s blockage & +55.31 & -0.77 & All $p \ge 0$ & 0.10/0.85/0.01/0.04 & --- & +17.14 $[-2.90, +37.35]$ \\
+0\% & Soft hold sym. (frz.) & 0 s (matched div.) & -36.57 & +6.57 & None ($B < 0$) & 0.17/0.00/0.83/0.00 & --- & -15.57 $[-37.17, +6.26]$ \\
+0\% & Soft hold sym. (frz.) & 0 s (no div.) & -36.57 & +6.57 & None ($B < 0$) & 0.15/0.00/0.85/0.00 & --- & -15.57 $[-37.43, +6.12]$ \\
+0\% & Soft hold sym. (frz.) & 120 s blockage & -36.57 & -23.41 & Inv. $p < 39.03\%$ & 0.02/0.14/0.16/0.68 & --- & +5.42 $[-29.02, +49.13]$ \\
+0\% & Soft hold sym. (frz.) & 180 s blockage & -36.57 & -0.06 & Inv. $p < 0.17\%$ & 0.09/0.06/0.36/0.48 & --- & -10.93 $[-32.66, +10.11]$ \\
+0\% & Soft hold sym. (cal.) & 0 s (matched div.) & +17.13 & +6.73 & $p > 28.19\%$ & 0.67/0.00/0.33/0.00 & $[6.17, 78.06]$ & +0.43 $[-22.02, +23.09]$ \\
+0\% & Soft hold sym. (cal.) & 0 s (no div.) & +17.13 & +6.73 & $p > 28.19\%$ & 0.68/0.00/0.32/0.00 & $[6.31, 79.31]$ & +0.43 $[-22.67, +22.48]$ \\
+0\% & Soft hold sym. (cal.) & 120 s blockage & +17.13 & -21.89 & All $p \ge 0$ & 0.24/0.43/0.12/0.21 & --- & +20.46 $[-14.01, +62.70]$ \\
+0\% & Soft hold sym. (cal.) & 180 s blockage & +17.13 & -0.61 & All $p \ge 0$ & 0.17/0.50/0.06/0.27 & --- & +5.56 $[-16.82, +27.97]$ \\
+0\% & Soft hold dir. (frz.) & 0 s (matched div.) & +22.31 & +7.10 & $p > 24.13\%$ & 0.72/0.00/0.28/0.00 & $[6.29, 76.47]$ & +1.73 $[-21.48, +24.12]$ \\
+0\% & Soft hold dir. (frz.) & 0 s (no div.) & +22.31 & +7.10 & $p > 24.13\%$ & 0.72/0.00/0.28/0.00 & $[6.23, 76.53]$ & +1.73 $[-21.45, +24.43]$ \\
+0\% & Soft hold dir. (frz.) & 120 s blockage & +22.31 & -1.18 & All $p \ge 0$ & 0.34/0.38/0.13/0.15 & --- & +7.52 $[-41.64, +56.02]$ \\
+0\% & Soft hold dir. (frz.) & 180 s blockage & +22.31 & -0.54 & All $p \ge 0$ & 0.14/0.58/0.09/0.19 & --- & +7.07 $[-16.39, +29.61]$ \\
+0\% & Soft hold dir. (cal.) & 0 s (matched div.) & +45.88 & +6.89 & $p > 13.06\%$ & 0.89/0.00/0.11/0.00 & $[5.23, 64.06]$ & +8.94 $[-13.65, +30.72]$ \\
+0\% & Soft hold dir. (cal.) & 0 s (no div.) & +45.88 & +6.89 & $p > 13.06\%$ & 0.88/0.00/0.12/0.00 & $[5.19, 62.64]$ & +8.94 $[-14.23, +30.91]$ \\
+0\% & Soft hold dir. (cal.) & 120 s blockage & +45.88 & -1.10 & All $p \ge 0$ & 0.42/0.47/0.05/0.05 & --- & +14.54 $[-33.93, +64.36]$ \\
+0\% & Soft hold dir. (cal.) & 180 s blockage & +45.88 & +0.38 & $p > 0.81\%$ & 0.58/0.31/0.10/0.01 & $[0.05, 25.64]$ & +13.50 $[-8.91, +35.69]$ \\
+20\% & Fixed hold (frz.) & 0 s (matched div.) & +68.65 & +6.75 & $p > 8.95\%$ & 1.00/0.00/0.00/0.00 & $[4.91, 26.87]$ & +15.87 $[+0.79, +34.21]$ \\
+20\% & Fixed hold (frz.) & 0 s (no div.) & +68.65 & +10.30 & $p > 13.05\%$ & 1.00/0.00/0.00/0.00 & $[7.21, 35.52]$ & +13.38 $[-1.66, +31.71]$ \\
+20\% & Fixed hold (frz.) & 120 s blockage & +68.65 & +1.14 & $p > 1.64\%$ & 1.00/0.00/0.00/0.00 & $[0.62, 6.35]$ & +19.79 $[+4.84, +37.84]$ \\
+20\% & Fixed hold (frz.) & 180 s blockage & +68.65 & -1.42 & All $p \ge 0$ & 0.02/0.98/0.00/0.00 & --- & +21.59 $[+6.32, +39.80]$ \\
+20\% & Soft hold sym. (frz.) & 0 s (matched div.) & +5.74 & +5.40 & $p > 48.46\%$ & 0.57/0.00/0.43/0.00 & $[5.46, 76.71]$ & -2.06 $[-26.18, +21.67]$ \\
+20\% & Soft hold sym. (frz.) & 0 s (no div.) & +5.74 & +6.57 & $p > 53.40\%$ & 0.57/0.00/0.43/0.00 & $[6.40, 77.65]$ & -2.88 $[-26.87, +21.23]$ \\
+20\% & Soft hold sym. (frz.) & 120 s blockage & +5.74 & -0.37 & All $p \ge 0$ & 0.07/0.50/0.05/0.37 & --- & +1.98 $[-22.11, +26.04]$ \\
+20\% & Soft hold sym. (frz.) & 180 s blockage & +5.74 & +23.45 & $p > 80.34\%$ & 0.49/0.09/0.39/0.03 & --- & -14.69 $[-56.19, +20.54]$ \\
+20\% & Soft hold sym. (cal.) & 0 s (matched div.) & +18.76 & +4.95 & $p > 20.87\%$ & 0.67/0.00/0.33/0.00 & $[4.18, 77.37]$ & +2.16 $[-23.55, +27.29]$ \\
+20\% & Soft hold sym. (cal.) & 0 s (no div.) & +18.76 & +6.73 & $p > 26.39\%$ & 0.68/0.00/0.32/0.00 & $[5.68, 82.61]$ & +0.92 $[-23.99, +25.82]$ \\
+20\% & Soft hold sym. (cal.) & 120 s blockage & +18.76 & +1.35 & $p > 6.72\%$ & 0.67/0.00/0.33/0.00 & $[0.93, 45.63]$ & +4.68 $[-20.68, +29.93]$ \\
+20\% & Soft hold sym. (cal.) & 180 s blockage & +18.76 & -0.76 & All $p \ge 0$ & 0.05/0.63/0.01/0.31 & --- & +6.16 $[-18.97, +31.32]$ \\
+20\% & Soft hold dir. (frz.) & 0 s (matched div.) & +22.99 & +4.91 & $p > 17.59\%$ & 0.75/0.00/0.25/0.00 & $[4.96, 72.14]$ & +3.46 $[-16.95, +23.18]$ \\
+20\% & Soft hold dir. (frz.) & 0 s (no div.) & +22.99 & +7.10 & $p > 23.59\%$ & 0.76/0.00/0.24/0.00 & $[7.04, 78.55]$ & +1.93 $[-17.64, +21.55]$ \\
+20\% & Soft hold dir. (frz.) & 120 s blockage & +22.99 & +1.13 & $p > 4.69\%$ & 0.76/0.00/0.24/0.00 & $[1.11, 34.16]$ & +6.11 $[-13.28, +25.61]$ \\
+20\% & Soft hold dir. (frz.) & 180 s blockage & +22.99 & +0.55 & $p > 2.33\%$ & 0.66/0.11/0.16/0.07 & $[0.17, 24.37]$ & +6.51 $[-12.63, +26.08]$ \\
+20\% & Soft hold dir. (cal.) & 0 s (matched div.) & +40.33 & +4.83 & $p > 10.69\%$ & 0.85/0.00/0.15/0.00 & $[3.89, 58.05]$ & +8.72 $[-13.95, +31.18]$ \\
+20\% & Soft hold dir. (cal.) & 0 s (no div.) & +40.33 & +6.89 & $p > 14.60\%$ & 0.85/0.00/0.15/0.00 & $[5.35, 65.09]$ & +7.27 $[-14.85, +30.21]$ \\
+20\% & Soft hold dir. (cal.) & 120 s blockage & +40.33 & +1.14 & $p > 2.76\%$ & 0.85/0.00/0.14/0.00 & $[0.78, 24.07]$ & +11.30 $[-10.53, +33.97]$ \\
+20\% & Soft hold dir. (cal.) & 180 s blockage & +40.33 & +0.46 & $p > 1.13\%$ & 0.66/0.20/0.11/0.04 & $[0.09, 17.74]$ & +11.77 $[-10.89, +34.65]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section*{Supplementary Note 4: Double-precision NGSIM gate-crossing bounds and UDOT conservation models}
+In the full preprocessing pipeline, vehicle admission filters rear-bumper positions onto $[L-10,\; L+60]$ m. While increasing a vehicle's length across the lower gate ($L-10$ m) can only add vehicles (preserving monotonicity), crossing the upper gate ($L+60$ m) can drop a vehicle and invert monotonicity in general. Exhaustive inspection of all \textbf{542} ambiguous-length entities across every raw 0.1-s Peachtree frame in IEEE-754 double precision ($\varepsilon = 10^{-9}$ m outward margin) recorded \textbf{0} lower-gate crossings, \textbf{0} upper-gate crossings, and \textbf{0} monotonicity violations. All displayed decimal intervals below are \textbf{strictly outward-rounded} (lower endpoints floored, upper endpoints ceiled). All 147/147 common cycles and the single admission-boundary cycle (double-precision rear tail at green onset $[9.12395, 10.28219]$ m, outward 3-decimal $[9.123, 10.283]$ m; growth $[19.645884, 20.834604]$ m, outward 3-decimal $[19.645, 20.835]$ m and outward 2-decimal $[19.64, 20.84]$ m; zero upper-gate hit) satisfy exact mixed-assignment enclosures, including an independently proved union maximum upper bound.
+
+\myneedspace{22\baselineskip}
+\subsection*{Table S6 | Peachtree vehicle-length ambiguity: double-precision scenarios and outward-rounded bounds}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Scenario / bound type} & \textbf{Universe ($n$)} & \textbf{$\ge 5$ m} & \textbf{$\ge 10$ m} & \textbf{Min margin (5 m / 10 m)} & \textbf{Max growth (m)} \\
+\midrule
+Global minimum length & 147 & 26 & 16 & --- & 44.7181 \\
+Global tie-break length & 148 & 27 & 18 & --- & 44.7181 \\
+Global maximum length & 148 & 27 & 18 & --- & 43.8647 \\
+Outward mixed bound (common) & 147 & $[26, 26]$ & $[16, 17]$ & 0.2021 m / 0.0712 m & $\le$ 44.7182 \\
+Outward mixed bound (union) & 148 & $[26, 27]$ & $[16, 18]$ & boundary $\in [19.64, 20.84]$ m & $\le$ 44.7182 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Peachtree vs Lankershim release clocks and queue-tail metric (distinct definitions; sampled lane-cycles within 15-min sessions, not i.i.d.):} At each 0.1-s frame, slow vehicles ($v \le 1.5\,\mathrm{m\,s^{-1}}$, front bumper $\ge -3$ m) are chained upstream from the downstream-most lead vehicle within 45 m of the stop line across $\le 15$-m bumper gaps; the reported growth metric is \textbf{post-release maximum tail minus full pre-release maximum tail} (not instantaneous at-release difference), spanning $-23.31$ to $+44.72$ m across all \textbf{148/148} Peachtree cycles (including 5 negative shrinkages $-23.31, -21.09, -20.26, -18.05, -14.14$ m, all shown in Fig. 1b). Peachtree ($n = 148$ union cycles) aligns directly to \textbf{official FHWA signal phase logs} (post-release window extending to next red) and records \textbf{0/148} strict post-green first upstream crossings (note: routine signal green is not an independent incident reopening; outward-rounded count enclosures such as $[16, 18]$ capture deterministic candidate vehicle-length ambiguity rather than video-tracking position CIs; at Intersection 5 NB during 12:45--13:00, 100 red-phase moving frames represent 25 distinct vehicles, median 8.9 s to nearest phase change). For Lankershim ($n = 246$ cycles), our analysis did not use cycle-by-cycle executed signal phase logs and instead inferred release from \textbf{vehicle stop-to-move transitions} (sustained stop $\ge 85\%$ over 10 s to resumed movement $\ge 50\%$ over 2 s, post-release window extending to the next stop or at most 45 s): \textbf{12/246} grew $\ge 10$ m above full pre-release maximum, \textbf{20/246} ever crossed the upstream boundary during the stop-to-inferred-release window, \textbf{16/246} ever crossed during the post-release window, and \textbf{0/246} appeared first strictly during that post-release window (these counts do not track identical vehicles or imply 16 intersections remained blocked). Lankershim is therefore not a second independent signal-green verification.
+
+\textbf{UDOT Signal 7181 matched-inflow mapping and two-period boundary note ($n = 5,471$ weekday evening signal cycles; clustered by day and day $\times$ approach):} Among 464 advance-detector threshold crossings, 262 (56.5\%) occurred during red or right at green onset and 202 (43.5\% of crossings; \textbf{3.69\%} of all 5,471 cycles) first arrived strictly post-green. All five conservation models received identical CTM-admitted inflow (shared admission cap \textbf{3.9516\%} on May 1--18 [28 approach-days] and \textbf{3.864\%} on May 21--31 [18 approach-days]; mass balance error $\le 3.67 \times 10^{-10}$; Newell LTM additionally rejected 1.3417 veh [0.0012\%] on May 1--18 and 0.0 veh on May 21--31). In the primary stop-zone operator, the 4-h average, 108-s rolling average and point-queue models all map total link inventory via $\min(1, Q / K_{\mathrm{zone}})$ (not uniform spreading across the full link), Newell LTM maps stopped downstream count via $\min(1, Q_{\mathrm{stop}} / K_{\mathrm{zone}})$, and Godunov CTM reports terminal 29-m cell occupancy ($\Delta x_{\mathrm{eff}} = 28.96/29.72$ m). On May 21--31, approach-day mean stop-zone RMSE falls from 0.6573 (4-h average) to \textbf{0.4484} (CTM, $-31.8\%$; LTM 0.4590), whereas under whole-link density mapping the top two reverse (LTM \textbf{0.5598} vs CTM \textbf{0.5662}), showing that RMSE ordering reflects both wave dynamics and state-to-occupancy mappings.
+
+\clearpage
+\section*{Supplementary Note 5: Queue-extension taxonomy, static replays and exact causal-feedback trials}
+\myneedspace{22\baselineskip}
+\subsection*{Table S7a | Queue-extension taxonomy, strict through-lane audit and junction internal-link sensitivity ($n = 600$ baseline episodes)}
+The calibration catalog contains 1,100 runs total: 600 zero-bypass baseline episodes (200 per city; 100 train + 100 calibration), 100 Salt Lake City 20\%-bypass baseline calibration episodes, and 400 paired metered calibration episodes (100 each for SLC 0\%, SLC 20\%, Barcelona 0\% and Paris 0\%). All primary queue-extension labels ($y_{\mathrm{chain},25}$) evaluate external critical-approach edges over $(t_0+60,\, t_0+1200]$ s (Algorithm S1) and match the archived calibration records identically across \textbf{600/600} episodes (0 mismatches). Five-fold regularization selection splits training indices into five deterministic folds, with standardization fit exclusively on the 100-event training split. Admission required $\ge 5$ training and $\ge 1$ calibration events per class (SLC 41/59, Barcelona 89/11; Paris 199/200 [calibration 100/0] exited under the stopping rule). Strict same-lane verification traverses \textbf{only legal end-to-end road-network \texttt{\footnotesize \textless{}connection\textgreater{}} through tracks} (excluding dead-end drop lanes from evaluation entirely; on Paris, the upstream 3-lane segment enters the 2-lane downstream segment via two legal through tracks 1 \(\to\) 0 and 2 \(\to\) 1, excluding its curb drop lane; excluding that drop lane changes \textbf{0} of 200 Paris episodes relative to the prior dead-end-inclusive check). Junction internal-link sensitivity additionally inserts exact internal junction lengths (SLC +49.99 m across 4 junctions [21.05, 12.52, 8.21, 8.21 m]; Barcelona +3.00 m; Paris +6.32 m) and slow vehicles traversing those internal lanes. Holding endpoint definitions fixed, 1-s counts stay identical across all three cities (\textbf{63/63}, \textbf{177/177}, \textbf{199/199}), while 5-s sustained counts change as follows: \textbf{pooled external \(\to\) pooled internal} gives SLC 61 \(\to\) 61, BCN 174 \(\to\) 174, Paris 199 \(\to\) 194; \textbf{strict through external \(\to\) strict through internal} gives SLC 60 \(\to\) 59, BCN 174 \(\to\) 174, Paris 199 \(\to\) 194. Spearman $\rho$ reports the rank correlation between peak queue-extension tail length (external or internal-inclusive through-lane) and peak critical-link occupancy. The 79 SLC episodes positive under local entry contact ($142/200$) but negative under downstream-anchored queue extension ($63/200$) reflect definition divergence rather than independently field-verified false positives. Information availability in continuous simulations distinguishes three separate roles: (i) \textbf{issue-time prediction inputs}---10-s aggregated link/detector metrics plus assumed contemporaneous incident dispatch reports at $t_0 + 60$ s (damaged lane count and whether the blockage is still active at issue time, without future clearance duration); (ii) \textbf{online feedback measurement and availability time}---when metering is withheld ($A_i = 0$), the \textbf{simulator-confirmed vehicle-by-vehicle queue-extension label} $y_{\mathrm{obs},i}$ matures at stopping time $t_{\mathrm{avail}} = \min(t_{\mathrm{hit}}, t_0+1200)$ s and updates subsequent online calibration (withholding control in the field does not automatically provide such a continuous queue-tail sensor); and (iii) \textbf{offline counterfactual evaluation labels}---unmixed replay labels $Y_i(\bar{0}), Y_i(\mathcal{H}_i,0;\pi_0), Y_i(\mathcal{H}_i,0;\pi_{>i})$ used solely for evaluation. Among SLC's 13 primary chain positives without simultaneous blocked-link slow traffic, post-issue first hits occurred 0 during blockage, 0 at clearance and 13 strictly after clearance ($+3$ to $+261$ s), with \textbf{0/13} also recording a chain hit during the initial pre-issue window $[t_0, t_0+60]$ s.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{City (ext. / phys. length; tracks; drop)} & \textbf{Local $\le 25$ m} & \textbf{Ext. pool (1-s / 5-s)} & \textbf{Ext. through (1-s / 5-s)} & \textbf{Phys. int. pool (1-s / 5-s)} & \textbf{Phys. int. through (1-s / 5-s)} & \textbf{Chain + blk. slow} & \textbf{No-blk. post ($< / = / > t_c$; pre-60s)} & \textbf{Spearman $\rho$ (ext / phys)} & \textbf{Cal. AUROC} \\
+\midrule
+SLC (402.1 / 452.1 m; 5 tr.; 0 drop) & 142/200 (71.0\%) & 63 / 61 & 63 / 60 & 63 / 61 & 63 / 59 & 50/200 & 0/0/13 (of 13; pre60=0) & 0.9571 / 0.9553 & 0.9144 \\
+BCN-1875 (151.1 / 154.1 m; 4 tr.; 0 drop) & 184/200 (92.0\%) & 177 / 174 & 177 / 174 & 177 / 174 & 177 / 174 & 177/200 & 0/0/0 (of 0; pre60=0) & 0.6532 / 0.6504 & 0.7303 \\
+Paris (201.9 / 208.2 m; 2 tr.; 1 drop) & 200/200 (100.0\%) & 199 / 199 & 199 / 199 & 199 / 194 & 199 / 194 & 199/200 & 0/0/0 (of 0; pre60=0) & 0.4888 / 0.4899 & stopped \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+\subsection*{Table S7b | Complete nine-row local-contact sensing comparison ($n = 720$ baseline runs; 100 train / 60 cal / 80 test per city)}
+All nine city-by-target cells are read directly from the frozen unified-endpoint evaluation. Tiers including known blocked-lane count represent assumed contemporaneous incident-severity dispatch rather than loop-only inference. On Barcelona entry-zone occupancy $\ge 50\%$, point estimates are 0.6937 for 6-m loops plus known blocked-lane count versus 0.6306 for full-link sensing plus known blocked-lane count (6-m loops alone 0.6486, full-link alone 0.5653), but the held-out test set contains only \textbf{6 negative events} ($74/80$ positive; similarly, Barcelona 1-s and 5-s contact have only 1 test negative each, $79/80$ positive), so we report point estimates without ranking sensor tiers on Barcelona. On Paris, the three targets are strictly separated: 1-s contact ($240/240$) and 5-s sustained contact ($239/240$; 80/80 test) are single-class in the test set, whereas entry-zone occupancy $\ge 50\%$ recorded \textbf{4/240} positives (\textbf{2/100} training, 0/60 calibration, \textbf{2/80} test) and was \textbf{unfitted} due to the pre-specified $<5$ training-positive rule rather than having a single-class test set.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{City} & \textbf{Physical target} & \textbf{All (/240)} & \textbf{Test pos./neg. ($n=80$)} & \textbf{6-m loop only} & \textbf{Loop + known lanes} & \textbf{Full-link only} & \textbf{Full-link + known lanes} & \textbf{Fit status} \\
+\midrule
+SLC 0\% & 1-s local entry contact $\le 25$ m & 170/240 & 58 / 22 & 0.6442 & 0.6638 & 0.7022 & 0.7163 & Evaluated \\
+SLC 0\% & Sustained 5-s entry contact $\le 25$ m & 111/240 & 29 / 51 & 0.7458 & 0.8107 & 0.8310 & 0.8438 & Evaluated \\
+SLC 0\% & Entry-25-m occupancy $\ge 50\%$ & 52/240 & 13 / 67 & 0.7669 & 0.8266 & 0.8381 & 0.8427 & Evaluated \\
+BCN-1875 0\% & 1-s local entry contact $\le 25$ m & 225/240 & 79 / 1 & 0.5823 & 0.6329 & 0.4684 & 0.6709 & Evaluated \\
+BCN-1875 0\% & Sustained 5-s entry contact $\le 25$ m & 225/240 & 79 / 1 & 0.5823 & 0.6329 & 0.4684 & 0.6709 & Evaluated \\
+BCN-1875 0\% & Entry-25-m occupancy $\ge 50\%$ & 217/240 & 74 / 6 & 0.6486 & 0.6937 & 0.5653 & 0.6306 & Evaluated \\
+Paris 0\% & 1-s local entry contact $\le 25$ m & 240/240 & 80 / 0 & --- & --- & --- & --- & Single-class test (80/0) \\
+Paris 0\% & Sustained 5-s entry contact $\le 25$ m & 239/240 & 80 / 0 & --- & --- & --- & --- & Single-class test (80/0) \\
+Paris 0\% & Entry-25-m occupancy $\ge 50\%$ & 4/240 & 2 / 78 & --- & --- & --- & --- & Unfitted (2/100 train pos.) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{22\baselineskip}
+\subsection*{Table S8 | Salt Lake City single-event replay ($n=200$): trigger-conditional $B_A$ and direct paired contrasts}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X r r r r r >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Cell} & \textbf{Trigger} & \textbf{Act \%} & \textbf{$p_A$} & \textbf{$G_A$} & \textbf{$C_A$} & \textbf{$B_A$} & \textbf{$B_{\mathrm{naive}}$} & \textbf{Gap} & \textbf{$\Delta$Delay/event [95\% CI]} \\
+\midrule
+0\% Dir. soft & Always meter & 100.0\% & 30.0\% & +82.02 & +12.82 & +15.64 & +15.64 & +0.00 & -15.64 $[-36.63, +4.70]$ \\
+0\% Dir. soft & All non-zero (no abstain) & 36.5\% & 71.2\% & +46.50 & +25.08 & +25.91 & +54.74 & -28.83 & -9.46 $[-24.63, +5.46]$ \\
+0\% Dir. soft & Static Mondrian \{1\} & 24.0\% & 70.8\% & +59.47 & +2.62 & +41.36 & +54.36 & -13.00 & -9.93 $[-21.93, +1.42]$ \\
+0\% Dir. soft & Prior-cal. prob. & 24.0\% & 70.8\% & +59.47 & +2.62 & +41.36 & +54.36 & -13.00 & -9.93 $[-21.93, +1.42]$ \\
+0\% Dir. soft & Ref. ACI \{1\} & 21.5\% & 74.4\% & +78.17 & +2.29 & +57.59 & +57.76 & -0.17 & -12.38 $[-23.72, -2.41]$ \\
+0\% Dir. soft & Cens. ACI \{1\} & 33.5\% & 68.7\% & +39.27 & +25.83 & +18.86 & +52.30 & -33.43 & -6.32 $[-20.98, +8.14]$ \\
+0\% Dir. soft & Equal-rate (post-hoc) & 21.5\% & 72.1\% & +79.25 & +3.02 & +56.29 & +55.55 & +0.74 & -12.10 $[-23.43, -2.12]$ \\
+0\% Dir. soft & Label oracle & 30.0\% & 100.0\% & +82.02 & --- & +82.02 & +82.02 & +0.00 & -24.61 $[-43.94, -6.79]$ \\
+0\% Fixed hold & Always meter & 100.0\% & 30.0\% & +14.01 & +20.02 & -9.81 & -9.81 & +0.00 & +9.81 $[-8.09, +27.91]$ \\
+0\% Fixed hold & All non-zero (no abstain) & 36.5\% & 71.2\% & -24.20 & +67.60 & -36.69 & +4.22 & -40.91 & +13.39 $[+0.03, +28.13]$ \\
+0\% Fixed hold & Static Mondrian \{1\} & 24.0\% & 70.8\% & -33.96 & +43.58 & -36.77 & +4.09 & -40.86 & +8.82 $[-1.31, +20.22]$ \\
+0\% Fixed hold & Prior-cal. prob. & 24.0\% & 70.8\% & -33.96 & +43.58 & -36.77 & +4.09 & -40.86 & +8.82 $[-1.31, +20.22]$ \\
+0\% Fixed hold & Ref. ACI \{1\} & 21.5\% & 74.4\% & -21.08 & +54.16 & -29.54 & +5.31 & -34.85 & +6.35 $[-2.81, +16.44]$ \\
+0\% Fixed hold & Cens. ACI \{1\} & 33.5\% & 68.7\% & -42.56 & +52.96 & -45.82 & +3.35 & -49.17 & +15.35 $[+2.95, +29.06]$ \\
+0\% Fixed hold & Equal-rate (post-hoc) & 21.5\% & 72.1\% & -23.07 & +51.21 & -30.92 & +4.52 & -35.44 & +6.65 $[-2.48, +16.75]$ \\
+0\% Fixed hold & Label oracle & 30.0\% & 100.0\% & +14.01 & --- & +14.01 & +14.01 & +0.00 & -4.20 $[-19.40, +10.64]$ \\
+20\% Dir. soft & Always meter & 100.0\% & 30.0\% & +129.89 & -0.24 & +39.14 & +39.14 & +0.00 & -39.14 $[-60.33, -18.49]$ \\
+20\% Dir. soft & All non-zero (no abstain) & 36.5\% & 71.2\% & +93.06 & +23.21 & +59.61 & +92.60 & -32.98 & -21.76 $[-37.26, -7.05]$ \\
+20\% Dir. soft & Static Mondrian \{1\} & 24.0\% & 70.8\% & +92.35 & +28.41 & +57.13 & +92.08 & -34.95 & -13.71 $[-25.45, -3.70]$ \\
+20\% Dir. soft & Prior-cal. prob. & 24.0\% & 70.8\% & +92.35 & +28.41 & +57.13 & +92.08 & -34.95 & -13.71 $[-25.45, -3.70]$ \\
+20\% Dir. soft & Ref. ACI \{1\} & 21.5\% & 74.4\% & +102.50 & +35.96 & +67.08 & +96.73 & -29.65 & -14.42 $[-25.95, -4.52]$ \\
+20\% Dir. soft & Cens. ACI \{1\} & 33.5\% & 68.7\% & +103.96 & +42.51 & +58.05 & +89.26 & -31.21 & -19.45 $[-33.90, -5.69]$ \\
+20\% Dir. soft & Equal-rate (post-hoc) & 21.5\% & 72.1\% & +104.16 & +33.05 & +65.87 & +93.71 & -27.85 & -14.16 $[-25.70, -4.23]$ \\
+20\% Dir. soft & Label oracle & 30.0\% & 100.0\% & +129.89 & --- & +129.89 & +129.89 & +0.00 & -38.97 $[-56.86, -22.54]$ \\
+20\% Fixed hold & Always meter & 100.0\% & 30.0\% & +66.25 & +12.80 & +10.92 & +10.92 & +0.00 & -10.92 $[-30.57, +8.27]$ \\
+20\% Fixed hold & All non-zero (no abstain) & 36.5\% & 71.2\% & +35.98 & +20.27 & +19.80 & +43.51 & -23.72 & -7.23 $[-21.16, +6.44]$ \\
+20\% Fixed hold & Static Mondrian \{1\} & 24.0\% & 70.8\% & +50.93 & +4.79 & +34.68 & +43.20 & -8.52 & -8.32 $[-18.25, +0.94]$ \\
+20\% Fixed hold & Prior-cal. prob. & 24.0\% & 70.8\% & +50.93 & +4.79 & +34.68 & +43.20 & -8.52 & -8.32 $[-18.25, +0.94]$ \\
+20\% Fixed hold & Ref. ACI \{1\} & 21.5\% & 74.4\% & +58.42 & +4.81 & +42.24 & +46.03 & -3.79 & -9.08 $[-18.88, +0.07]$ \\
+20\% Fixed hold & Cens. ACI \{1\} & 33.5\% & 68.7\% & +41.06 & +25.83 & +20.09 & +41.48 & -21.38 & -6.73 $[-19.28, +5.53]$ \\
+20\% Fixed hold & Equal-rate (post-hoc) & 21.5\% & 72.1\% & +58.92 & +5.79 & +40.86 & +44.19 & -3.33 & -8.79 $[-18.59, +0.41]$ \\
+20\% Fixed hold & Label oracle & 30.0\% & 100.0\% & +66.25 & --- & +66.25 & +66.25 & +0.00 & -19.88 $[-35.37, -4.97]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Direct paired policy contrasts on the same 200 Salt Lake City single events (veh-h/event, paired bootstrap 95\% CI for the mean, two-sided Wilcoxon signed-rank $P$ excluding zero diffs; asymptotic normal approx. when $n_{\mathrm{nz}} > 50$):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Cell} & \textbf{Always - Ref. ACI \{1\}} & \textbf{Always - Cens. ACI \{1\}} & \textbf{Always - Prior-cal.} & \textbf{Ref. - Cens. ACI \{1\}} \\
+\midrule
+0\% Dir. soft & -3.25 $[-21.08, +14.23]$ ($P = 0.0040$, asymp., $n_\mathrm{nz}=157$) & -9.32 $[-24.50, +5.08]$ ($P = 6.875 \times 10^{-4}$, asymp., $n_\mathrm{nz}=133$) & -5.71 $[-22.78, +11.29]$ ($P = 0.0090$, asymp., $n_\mathrm{nz}=152$) & -6.06 $[-16.41, +2.51]$ ($P = 0.8115$, exact, $n_\mathrm{nz}=24$) \\
+0\% Fixed hold & +3.46 $[-11.65, +18.39]$ ($P = 2.671 \times 10^{-8}$, asymp., $n_\mathrm{nz}=157$) & -5.54 $[-18.25, +6.61]$ ($P = 1.611 \times 10^{-8}$, asymp., $n_\mathrm{nz}=133$) & +0.98 $[-13.40, +15.44]$ ($P = 6.244 \times 10^{-8}$, asymp., $n_\mathrm{nz}=152$) & -9.00 $[-18.86, -1.23]$ ($P = 0.0839$, exact, $n_\mathrm{nz}=24$) \\
+20\% Dir. soft & -24.72 $[-43.30, -7.35]$ ($P = 0.0968$, asymp., $n_\mathrm{nz}=157$) & -19.69 $[-35.80, -5.00]$ ($P = 0.0070$, asymp., $n_\mathrm{nz}=133$) & -25.43 $[-43.79, -8.21]$ ($P = 0.1793$, asymp., $n_\mathrm{nz}=152$) & +5.02 $[-4.01, +14.55]$ ($P = 0.2076$, exact, $n_\mathrm{nz}=24$) \\
+20\% Fixed hold & -1.84 $[-18.87, +14.46]$ ($P = 4.754 \times 10^{-7}$, asymp., $n_\mathrm{nz}=157$) & -4.19 $[-19.56, +10.27]$ ($P = 1.525 \times 10^{-7}$, asymp., $n_\mathrm{nz}=133$) & -2.60 $[-19.53, +13.76]$ ($P = 2.233 \times 10^{-6}$, asymp., $n_\mathrm{nz}=152$) & -2.35 $[-10.58, +5.40]$ ($P = 0.4389$, exact, $n_\mathrm{nz}=24$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textit{Estimand note:} The bootstrap 95\% confidence interval targets the \textbf{mean} paired difference across all 200 events (heavily sensitive to rare severe right-tail spillbacks), whereas the two-sided Wilcoxon signed-rank test evaluates rank symmetry around zero across \textbf{discordant} pairs (e.g., on 0\% fixed hold Always - Ref. ACI \{1\}, 157/200 pairs differ: 116 positive vs 41 negative, median discordant diff $+4.01$ veh-h, giving asymptotic normal $P = 2.671 \times 10^{-8}$ even though the mean CI $[-11.65, +18.39]$ spans zero). Moreover, because each 200-event static adaptive replay forms one sequential trajectory (later thresholds depend on prior labels), these event-level intervals describe performance along \textbf{that single realized adaptive path} rather than uncertainty over drawing a fresh adaptive history (quantified in Table S14 using $n = 20$ independent histories).
+
+\myneedspace{22\baselineskip}
+\subsection*{Table S9 | Simultaneous max-$|t|$ studentized 95\% CIs for Salt Lake City static movement classes ($n=200$)}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Cell \& trigger ($c_{0.95}$)} & \textbf{Movement class} & \textbf{$\Delta$Delay (veh-h)} & \textbf{Marginal 95\% CI} & \textbf{Simultaneous 95\% CI} & \textbf{$P_{\mathrm{raw}}$} & \textbf{$P_{\mathrm{Holm}}$} \\
+\midrule
+0\% Dir. ref. \{1\} (2.28) & Critical cross & -0.653 & $[-1.698, +0.310]$ & $[-1.831, +0.525]$ & $0.0283$ & $0.0770$ \\
+0\% Dir. ref. \{1\} (2.28) & Downstream cross & -0.415 & $[-1.243, +0.387]$ & $[-1.368, +0.537]$ & $0.0489$ & $0.0770$ \\
+0\% Dir. ref. \{1\} (2.28) & Main affected & -3.963 & $[-8.148, -0.029]$ & $[-8.694, +0.767]$ & $0.0257$ & $0.0770$ \\
+0\% Dir. ref. \{1\} (2.28) & Main opposing & -4.453 & $[-7.746, -1.470]$ & $[-8.095, -0.812]$ & $0.0058$ & $0.0231$ \\
+0\% Dir. ref. \{1\} (2.28) & Upstream cross & -2.897 & $[-5.028, -1.040]$ & $[-5.222, -0.571]$ & $2.830 \times 10^{-6}$ & $1.415 \times 10^{-5}$ \\
+20\% Dir. always (2.36) & Bypass diverted & -0.019 & $[-0.338, +0.284]$ & $[-0.396, +0.358]$ & $6.000 \times 10^{-7}$ & $2.980 \times 10^{-6}$ \\
+20\% Dir. always (2.36) & Critical cross & -3.406 & $[-5.665, -1.312]$ & $[-6.016, -0.795]$ & $0.0039$ & $0.0118$ \\
+20\% Dir. always (2.36) & Downstream cross & -2.871 & $[-4.592, -1.288]$ & $[-4.878, -0.864]$ & $0.2034$ & $0.2034$ \\
+20\% Dir. always (2.36) & Main affected & -14.785 & $[-22.960, -7.009]$ & $[-24.444, -5.127]$ & $0.0558$ & $0.1115$ \\
+20\% Dir. always (2.36) & Main opposing & -10.573 & $[-16.355, -5.081]$ & $[-17.398, -3.747]$ & $8.171 \times 10^{-4}$ & $0.0033$ \\
+20\% Dir. always (2.36) & Upstream cross & -7.484 & $[-10.950, -4.186]$ & $[-11.535, -3.433]$ & $< 10^{-16}$ & $< 10^{-16}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{22\baselineskip}
+\subsection*{Table S10 | Static replay holdout-probing frontier on Salt Lake City (full 9-point grid, 1,000 Monte Carlo draws)}
+Brackets show \textbf{5th--95th percentile Monte Carlo variation} over probe draws on the fixed 200-event density-proxy catalog (distinct from continuous-shift $y_{\mathrm{chain},25}$ trajectories), not population 95\% confidence intervals. All 9 evaluated probing rates ($0\%$--$100\%$, including $q = 25\%$) are tabulated. At the same nominal $q = 20\%$, unweighted probing vs HT-IPW gives negative coverage \textbf{83.3\% vs 90.1\%}, surge positive coverage \textbf{90.0\% vs 88.5\%}, and actual actuation rate \textbf{25.2\% vs 17.5\%} (illustrating that identical nominal probing rates do not imply identical protection budgets). At $q = 100\%$, every alert is probed (0.0\% acted), so delay change relative to fixed timing is identically $0.00$ veh-h. Note that Table S8's 0\%- and 20\%-bypass static replays share the 0\%-bypass alert mask (paired same-event comparison rather than independent retraining).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Weighting} & \textbf{Probe $q$} & \textbf{Alert $\{1\}$ \%} & \textbf{Acted \%} & \textbf{Neg. cov. \% [5--95th MC]} & \textbf{Surge pos. cov. \%} & \textbf{0\% Dir. $\Delta$veh-h} & \textbf{20\% Dir. $\Delta$veh-h} \\
+\midrule
+Unweighted ($w=1$) & 0\% & 33.5\% & 33.5\% & 81.4\% $[81.4, 81.4]$ & 90.0\% & -6.32 & -19.45 \\
+Unweighted ($w=1$) & 5\% & 32.8\% & 31.2\% & 81.9\% $[81.4, 82.9]$ & 90.0\% & -6.64 & -18.38 \\
+Unweighted ($w=1$) & 10\% & 32.3\% & 29.1\% & 82.4\% $[81.4, 83.6]$ & 90.0\% & -6.67 & -17.31 \\
+Unweighted ($w=1$) & 15\% & 31.8\% & 27.1\% & 82.8\% $[81.4, 84.3]$ & 90.0\% & -6.58 & -16.09 \\
+Unweighted ($w=1$) & 20\% & 31.5\% & 25.2\% & 83.3\% $[82.1, 85.0]$ & 90.0\% & -6.38 & -15.05 \\
+Unweighted ($w=1$) & 25\% & 31.2\% & 23.4\% & 83.8\% $[82.1, 86.4]$ & 90.0\% & -6.14 & -13.96 \\
+Unweighted ($w=1$) & 30\% & 30.9\% & 21.6\% & 84.4\% $[82.9, 86.4]$ & 90.0\% & -5.95 & -12.98 \\
+Unweighted ($w=1$) & 50\% & 29.1\% & 14.5\% & 86.7\% $[84.3, 89.3]$ & 90.0\% & -5.00 & -8.94 \\
+Unweighted ($w=1$) & 100\% & 21.5\% & 0.0\% & 92.1\% $[92.1, 92.1]$ & 90.0\% & +0.00 & +0.00 \\
+HT-IPW ($w=1/q$) & 0\% & 33.5\% & 33.5\% & 81.4\% $[81.4, 81.4]$ & 90.0\% & -6.32 & -19.45 \\
+HT-IPW ($w=1/q$) & 5\% & 25.8\% & 24.6\% & 85.9\% $[81.4, 92.2]$ & 87.9\% & -6.09 & -15.09 \\
+HT-IPW ($w=1/q$) & 10\% & 21.9\% & 19.7\% & 88.8\% $[81.4, 95.0]$ & 88.6\% & -5.94 & -12.41 \\
+HT-IPW ($w=1/q$) & 15\% & 22.2\% & 18.8\% & 90.0\% $[82.1, 95.7]$ & 88.2\% & -7.41 & -13.51 \\
+HT-IPW ($w=1/q$) & 20\% & 21.8\% & 17.5\% & 90.1\% $[84.3, 95.0]$ & 88.5\% & -6.06 & -10.80 \\
+HT-IPW ($w=1/q$) & 25\% & 20.8\% & 15.6\% & 90.5\% $[84.3, 95.0]$ & 88.9\% & -6.55 & -10.16 \\
+HT-IPW ($w=1/q$) & 30\% & 22.2\% & 15.5\% & 90.8\% $[85.7, 94.3]$ & 88.7\% & -6.81 & -11.10 \\
+HT-IPW ($w=1/q$) & 50\% & 22.0\% & 11.0\% & 91.2\% $[87.9, 93.6]$ & 89.1\% & -5.18 & -7.58 \\
+HT-IPW ($w=1/q$) & 100\% & 21.5\% & 0.0\% & 92.1\% $[92.1, 92.1]$ & 90.0\% & +0.00 & +0.00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{22\baselineskip}
+\subsection*{Table S11 | Barcelona municipal-count-scaled blockages ($n=100$) by blocked-lane count}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Bypass} & \textbf{Blocked lanes ($n$)} & \textbf{Base (veh-h)} & \textbf{No-hold \% [CI]} & \textbf{Fixed hold \% [CI]} & \textbf{Soft hold \% [CI]} & \textbf{Gr\'{e}goire exact \% [CI]} \\
+\midrule
+0\% & 2L of 4 (18) & 160.28 & +12.99\% $[+6.46, +19.59]$ & +12.15\% $[+5.92, +18.80]$ & -10.24\% $[-12.39, -7.64]$ & +1.10\% $[-1.51, +3.97]$ \\
+0\% & 3L of 4 (41) & 182.32 & +7.29\% $[+2.82, +12.24]$ & +2.70\% $[-0.69, +6.55]$ & -8.75\% $[-10.62, -6.55]$ & -1.73\% $[-3.46, +0.06]$ \\
+0\% & 4L of 4 (41) & 199.49 & +11.05\% $[+6.06, +16.10]$ & +5.45\% $[+0.82, +10.31]$ & -2.88\% $[-7.17, +1.94]$ & +0.53\% $[-1.40, +2.37]$ \\
+20\% & 2L of 4 (18) & 153.85 & +8.98\% $[+2.67, +15.56]$ & +10.23\% $[+3.81, +17.04]$ & -5.30\% $[-7.64, -2.57]$ & +1.07\% $[-0.78, +3.08]$ \\
+20\% & 3L of 4 (41) & 172.03 & +5.40\% $[+0.86, +10.44]$ & +3.09\% $[-0.35, +7.00]$ & -4.54\% $[-6.80, -1.92]$ & +0.04\% $[-1.87, +2.03]$ \\
+20\% & 4L of 4 (41) & 187.90 & +11.36\% $[+6.38, +16.59]$ & +5.98\% $[+1.28, +11.05]$ & -0.59\% $[-4.12, +3.79]$ & +0.52\% $[-1.11, +2.18]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{22\baselineskip}
+\subsection*{Table S12 | Developmental live shifts (1,152 shifts; 960 exogenous slots; $n=6$ independent calibration histories)}
+Evaluated strictly at the independent adaptive-history unit ($n = 6$ trajectories per stratum, $t_5$ 95\% CIs; 8 sequential 110-min shifts share one calibration trajectory while traffic is reinitialized across shift boundaries). This batch used capped finite-sample quantiles and local contact / occupancy thresholds during development.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stratum} & \textbf{Arm} & \textbf{Shift $\Delta$veh-h} & \textbf{$t_5$ 95\% CI ($n=6$)} & \textbf{Shift \%} & \textbf{Two-sided Wilc. $P$} & \textbf{Unmet. disagree} & \textbf{Neg. cov. (real. / IPW / base)} \\
+\midrule
+SLC 0\% & Always meter & -740.1 & $[-1480.1, -0.2]$ & -43.83\% & 0.0625 & 0/0 & NA / NA / 100.0\% \\
+SLC 0\% & Prior-cal. prob. & -70.3 & $[-129.4, -11.3]$ & -4.16\% & 0.0625 & 11/222 & 100.0\% / 100.0\% / 97.6\% \\
+SLC 0\% & Cap. ACI (cens.) & -44.5 & $[-380.4, +291.4]$ & -2.64\% & 0.6875 & 14/213 & 100.0\% / 100.0\% / 95.1\% \\
+SLC 0\% & Cap. ACI + IPW15 & -21.5 & $[-353.9, +310.9]$ & -1.27\% & 1.0000 & 11/218 & 100.0\% / 100.0\% / 97.6\% \\
+SLC 0\% & Label oracle & -702.7 & $[-1446.5, +41.2]$ & -41.62\% & 0.0625 & 24/41 & 100.0\% / 100.0\% / 95.1\% \\
+SLC 20\% & Always meter & -605.2 & $[-1026.5, -183.8]$ & -31.23\% & 0.0312 & 0/0 & NA / NA / 95.1\% \\
+SLC 20\% & Prior-cal. prob. & -226.7 & $[-545.0, +91.7]$ & -11.70\% & 0.1562 & 18/210 & 100.0\% / 100.0\% / 98.4\% \\
+SLC 20\% & Cap. ACI (cens.) & -158.8 & $[-619.4, +301.8]$ & -8.20\% & 0.3125 & 29/199 & 100.0\% / 100.0\% / 96.7\% \\
+SLC 20\% & Cap. ACI + IPW15 & -143.7 & $[-607.4, +319.9]$ & -7.42\% & 0.5625 & 26/203 & 100.0\% / 100.0\% / 96.7\% \\
+SLC 20\% & Label oracle & -536.6 & $[-928.1, -145.0]$ & -27.69\% & 0.0312 & 26/61 & 100.0\% / 100.0\% / 98.4\% \\
+BCN 0\% & Always meter & -153.5 & $[-172.9, -134.1]$ & -18.79\% & 0.0312 & 0/0 & NA / NA / NA \\
+BCN 0\% & Prior-cal. prob. & -146.7 & $[-167.6, -125.9]$ & -17.96\% & 0.0312 & 0/28 & NA / NA / NA \\
+BCN 0\% & Cap. ACI (cens.) & -146.7 & $[-167.6, -125.9]$ & -17.96\% & 0.0312 & 0/28 & NA / NA / NA \\
+BCN 0\% & Cap. ACI + IPW15 & -133.6 & $[-170.5, -96.8]$ & -16.36\% & 0.0312 & 0/54 & NA / NA / NA \\
+BCN 0\% & Label oracle & -153.5 & $[-172.9, -134.1]$ & -18.79\% & 0.0312 & 0/0 & NA / NA / NA \\
+Paris 0\% & Always meter & +22.9 & $[-6.1, +52.0]$ & +2.30\% & 0.1562 & 0/0 & NA / NA / 40.5\% \\
+Paris 0\% & Prior-cal. prob. & +45.0 & $[-12.0, +102.1]$ & +4.52\% & 0.0938 & 16/56 & 100.0\% / 100.0\% / 40.5\% \\
+Paris 0\% & Cap. ACI (cens.) & +45.0 & $[-12.0, +102.1]$ & +4.52\% & 0.0938 & 16/56 & 100.0\% / 100.0\% / 40.5\% \\
+Paris 0\% & Cap. ACI + IPW15 & +39.4 & $[-12.6, +91.3]$ & +3.95\% & 0.0938 & 28/105 & 85.1\% / 46.2\% / 42.9\% \\
+Paris 0\% & Label oracle & +34.5 & $[+4.5, +64.5]$ & +3.46\% & 0.0625 & 12/42 & 63.3\% / 100.0\% / 45.2\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Direct paired developmental Barcelona contrast ($n = 6$ histories):} Cap. ACI + IPW15 minus Cap. ACI (cens.) = \textbf{$+13.11$ veh-h/shift} ($t_5$ 95\% CI $[-4.60, +30.82]$, exact two-sided Wilcoxon $P = 0.1562$).
+
+\clearpage
+\subsection*{Table S13 | Expanded microscopic state-restoration verification ($n = 9$ pre-specified forks, slots 0--1)}
+Tested on Eclipse SUMO 1.25.0 by comparing each same-policy candidate branch against an unbroken continuous run carrying the identical future action vector (3 strata $\times$ 3 pre-specified forks covering disruption slots 0--1 across nominal and $+15\%$ demand surge regimes, stochastic driver imperfection $\sigma = 0.4$). Both serialized state-reload modes \textbf{passed 0/9} controls (1/9 label flip each; observation-window vehicle-count integral differences up to 55.85 and 146.12 veh-h---not full-shift common-demand delays). Because serialization affects multiple internal state fields, reload divergence is not attributed exclusively to RNG. Common-prefix replay from $t = 0$ \textbf{passed 9/9} across all recorded vehicle, traffic-light timing (max next-switch diff $= 0.0$ s), controller timer ($0$ s), pooled/lane queue tails (0.0 / 0.0 m), clearance detector, observation buffer, end-of-shift max continuous green (0 s), observation-window integral (0.0), and 5,400-s common-demand delay (max difference vs archived continuous-shift outputs: \textbf{0.0 veh-h}). Scope note: on all 9 controls (slots 0--1), the fork timestamp occurs before disruption clearance, so the recovery-exit detector is inactive (0 consecutive clear seconds) at the fork; these 9 controls do not exhaustively test active mid-recovery detector handoffs, slots 2--3, or arbitrary unrecorded internal variables.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Candidate branching method} & \textbf{Exact pass} & \textbf{Chain flips} & \textbf{Lane flips} & \textbf{Max pos. diff at fork (m)} & \textbf{Mean obs.-win. count diff (veh-h)} & \textbf{Max obs.-win. count diff (veh-h)} & \textbf{Extended fork fields exact} & \textbf{Max 5,400-s delay diff} \\
+\midrule
+Serialized reload (default, prec. 2, no RNG flag) & 0/9 & 1/9 & 1/9 & $0.0050$ & 20.02 & 55.85 & --- & --- \\
+Serialized reload (with RNG flag, prec. 8) & 0/9 & 1/9 & 1/9 & $4.999 \times 10^{-9}$ & 37.18 & 146.12 & --- & --- \\
+Common-prefix replay from $t = 0$ (\textbf{selected}) & 9/9 & 0/9 & 0/9 & 0.0 & 0.00 & 0.00 & 9/9 & 0.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+\subsection*{Table S14 | Pre-specified continuous-shift trial outcomes ($n = 20$ independent adaptive histories per stratum)}
+Total primary shift simulations: \textbf{1,680} across 7 arms (the 6 active policies tabulated below plus the fixed-timing baseline; 1,680 unique shift keys, 960 exogenous disruption slots, 6,720 policy-replicated event records). Within each 90-min (5,400-s) shift, 4 \textbf{non-overlapping} blockages (60--480 s duration; affected lanes capped to $0.001\,\mathrm{m\,s^{-1}}$ and restored at $t_0+\Delta$; independent $\pm 30$ s jitter around nominal 900-s onsets, giving 840--960 s inter-onset intervals and $\ge 360$ s separation between blockages) have \textbf{overlapping 1,200-s outcome observation windows} (240--360 s overlap from onset, or 180--300 s for the 19-min / 1,140-s post-issue window $(t_0+60, t_0+1200]$ s) with residual queue carryover across blockages. Active metering ends upon 15-s confirmed recovery (\textasciitilde{}10-s lagged buffer, 30-s min active lock, 20-s trailing mean speed $\ge 0.50 v_{\mathrm{ff}}$ and storage-ratio density $\rho \le 0.25$ plus instantaneous lagged halted $\le 2$) or the safety timeout at $t_0 + 660$ s from incident onset, then enters a post-recovery hold (60 s SLC, 28 s BCN; 24 s configured on Paris) before full return to nominal timing. Across the 4 sequential shifts of a history, calibration state persists while traffic is reinitialized, with demand factors shifting from nominal $[0.85, 1.15]$ (shifts 0--1) to $+15\%$ surge $[1.00, 1.30]$ (shifts 2--3). Probing ($q = 0.20$) applies specifically to singleton $\{1\}$ alerts (not every fifth incident or vehicle). In Barcelona 0\% shifts, safety-cap timeout exits ($t_0 + 660$ s) by actual-actuation denominator occurred in \textbf{98/320} (Always meter \& Ex-ante), \textbf{83/207} (Censored adaptive \& Prior-cal.), and \textbf{64/164} (Probe-weighted aug. \& cap.). Salt Lake City 0\%-bypass and 20\%-bypass histories draw separate random seeds, so cross-bypass rows compare independent strata rather than paired seeds. Safety totals: 0 teleports, 0 collisions, 0 safety violations.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Stratum (cal $n_0$)} & \textbf{Arm} & \textbf{Alert / Act \% (probed)} & \textbf{Empty \%} & \textbf{Shift $\Delta$veh-h [$t_{19}$ 95\% CI]} & \textbf{Shift \% [$t_{19}$ 95\% CI]} & \textbf{Two-sided Wilc. $P$} & \textbf{Wins (/20)} \\
+\midrule
+SLC 0\% (59) & Always meter & 58.8 / 100.0 (0) & 0.0\% & -233.77 $[-436.49, -31.04]$ & -22.70\% $[-42.38, -3.01]$ & $0.0266$ & 14/20 \\
+SLC 0\% (59) & Ex-ante net ben. & 59.1 / 97.8 (0) & 0.0\% & -225.09 $[-426.57, -23.59]$ & -21.86\% $[-41.42, -2.29]$ & $0.0296$ & 14/20 \\
+SLC 0\% (59) & Prior-cal. prob. & 59.1 / 59.1 (0) & 0.0\% & -203.08 $[-364.28, -41.88]$ & -19.72\% $[-35.37, -4.07]$ & $0.0215$ & 15/20 \\
+SLC 0\% (59) & Aug. ACI (cens.) & 59.1 / 59.1 (0) & 0.0\% & -203.08 $[-364.28, -41.88]$ & -19.72\% $[-35.37, -4.07]$ & $0.0215$ & 15/20 \\
+SLC 0\% (59) & Aug. ACI + IPW20 & 54.4 / 44.1 (33) & 0.0\% & -154.56 $[-272.12, -37.01]$ & -15.01\% $[-26.42, -3.59]$ & $0.0083$ & 15/20 \\
+SLC 0\% (59) & Cap. ACI + IPW20 & 57.8 / 47.5 (33) & 0.0\% & -156.07 $[-272.71, -39.42]$ & -15.15\% $[-26.48, -3.83]$ & $0.0064$ & 15/20 \\
+SLC 20\% (59) & Always meter & 54.7 / 100.0 (0) & 0.0\% & -119.36 $[-315.33, +76.61]$ & -13.30\% $[-35.13, +8.54]$ & $0.1769$ & 14/20 \\
+SLC 20\% (59) & Ex-ante net ben. & 55.6 / 53.1 (0) & 0.0\% & +61.50 $[-118.85, +241.84]$ & +6.85\% $[-13.24, +26.95]$ & $0.7012$ & 11/20 \\
+SLC 20\% (59) & Prior-cal. prob. & 55.9 / 55.9 (0) & 0.0\% & +78.66 $[-93.88, +251.20]$ & +8.76\% $[-10.46, +27.99]$ & $0.5459$ & 11/20 \\
+SLC 20\% (59) & Aug. ACI (cens.) & 55.9 / 55.9 (0) & 0.0\% & +78.66 $[-93.88, +251.20]$ & +8.76\% $[-10.46, +27.99]$ & $0.5459$ & 11/20 \\
+SLC 20\% (59) & Aug. ACI + IPW20 & 48.8 / 40.6 (26) & 0.0\% & +24.17 $[-115.39, +163.72]$ & +2.69\% $[-12.86, +18.24]$ & $0.8695$ & 11/20 \\
+SLC 20\% (59) & Cap. ACI + IPW20 & 52.8 / 43.8 (29) & 0.0\% & +13.86 $[-123.76, +151.49]$ & +1.54\% $[-13.79, +16.88]$ & $1.0000$ & 10/20 \\
+BCN 0\% (11) & Always meter & 65.6 / 100.0 (0) & 0.0\% & -93.16 $[-106.71, -79.60]$ & -14.52\% $[-16.63, -12.40]$ & $2.000 \times 10^{-6}$ & 20/20 \\
+BCN 0\% (11) & Ex-ante net ben. & 65.6 / 100.0 (0) & 0.0\% & -93.16 $[-106.71, -79.60]$ & -14.52\% $[-16.63, -12.40]$ & $2.000 \times 10^{-6}$ & 20/20 \\
+BCN 0\% (11) & Prior-cal. prob. & 64.7 / 64.7 (0) & 0.0\% & -56.35 $[-73.29, -39.41]$ & -8.78\% $[-11.42, -6.14]$ & $2.700 \times 10^{-5}$ & 18/20 \\
+BCN 0\% (11) & Aug. ACI (cens.) & 64.7 / 64.7 (0) & 0.0\% & -56.35 $[-73.29, -39.41]$ & -8.78\% $[-11.42, -6.14]$ & $2.700 \times 10^{-5}$ & 18/20 \\
+BCN 0\% (11) & Aug. ACI + IPW20 & 65.0 / 51.2 (44) & 0.0\% & -42.40 $[-57.42, -27.38]$ & -6.61\% $[-8.95, -4.27]$ & $2.100 \times 10^{-4}$ & 19/20 \\
+BCN 0\% (11) & Cap. ACI + IPW20 & 65.0 / 51.2 (44) & 0.0\% & -42.40 $[-57.42, -27.38]$ & -6.61\% $[-8.95, -4.27]$ & $2.100 \times 10^{-4}$ & 19/20 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Direct paired full-policy contrasts ($n = 20$ histories, veh-h/shift, $t_{19}$ 95\% CI, two-sided Wilcoxon $P$):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stratum} & \textbf{Aug. IPW20 - Cens.} & \textbf{Aug. - Cap. IPW20} & \textbf{Always - Ex-ante} & \textbf{Always - Aug. IPW20} & \textbf{Always - Prior-cal.} \\
+\midrule
+SLC 0\% & +48.52 $[-58.85, +155.88]$ ($P=0.1297$) & +1.50 $[-0.67, +3.67]$ ($P=0.5000$) & -8.68 $[-34.62, +17.26]$ ($P=0.9375$) & -79.20 $[-228.97, +70.57]$ ($P=0.1054$) & -30.69 $[-128.68, +67.31]$ ($P=0.5459$) \\
+SLC 20\% & -54.49 $[-175.41, +66.42]$ ($P=0.5771$) & +10.30 $[-14.41, +35.02]$ ($P=1.0000$) & -180.86 $[-313.58, -48.14]$ ($P=0.0042$) & -143.53 $[-313.93, +26.87]$ ($P=0.0400$) & -198.02 $[-325.39, -70.65]$ ($P=0.0010$) \\
+BCN 0\% & +13.96 $[+6.42, +21.49]$ ($P=7.900 \times 10^{-4}$) & +0.00 $[+0.00, +0.00]$ ($P=1.0000$) & +0.00 $[+0.00, +0.00]$ ($P=1.0000$) & -50.76 $[-58.81, -42.72]$ ($P=2.000 \times 10^{-6}$) & -36.80 $[-48.56, -25.04]$ ($P=2.000 \times 10^{-6}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+\subsection*{Table S15 | Strictly homogeneous all-event three-world coverage via exact common-prefix replay ($n = 2,880$ arm-events)}
+Every event across all three adaptive arms and all three strata ($3 \times 3 \times 320 = 2,880$ arm-events, \textbf{0 missing labels, 0 hybrid mixing}) is evaluated against three pure counterfactual targets via common-prefix replay from $t = 0$ (1,922 explicit fixed-$\pi_0$ replays and 1,466 explicit continuation-$\pi_{>i}$ replays; 0 collisions, 0 teleports, 0 safety violations). Across all three unmixed worlds, Salt Lake City augmented probe-weighted negative coverage spans \textbf{67.0\%--73.0\%} (68.2\% / 67.1\% / 67.0\% at 0\% bypass; 73.0\% / 71.4\% / 72.8\% at 20\% bypass; fixed-$\pi_0$ alone: 67.1\%--71.4\%). Standard augmentation \textbf{slightly improves} fixed-$\pi_0$ negative coverage over capping ($66.0\% \to 67.1\%$ at 0\% bypass; $69.3\% \to 71.4\%$ at 20\% bypass), yet coverage remains well below 90\% under carryover. Under augmented probe weighting, all-event continuation-vs-fixed label interference is \textbf{21/320} (SLC 0\%), \textbf{15/320} (SLC 20\%), and \textbf{1/320} (Barcelona), whereas disagreement on \textbf{actually probed events} against fixed-holdout $\pi_0$ is only \textbf{1/33} (SLC 0\%), \textbf{0/26} (SLC 20\%), and \textbf{0/44} (Barcelona)---demonstrating that withholding protection on Barcelona can yield zero observed binary label flips across all 44 probes while still imposing $+13.96$ veh-h/shift in cross-window and cross-approach delay (Table S16--S17).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stratum} & \textbf{Arm} & \textbf{$\bar{0}$ neg. / pos. ($n_0$)} & \textbf{$\pi_0$ neg. / pos. ($n_0$)} & \textbf{$\pi_{{>i}}$ neg. / pos. ($n_0$)} & \textbf{$\pi_0 \ne \bar{0}$} & \textbf{$\pi_{{>i}} \ne \pi_0$} & \textbf{Non-alert $\ne \pi_0$} & \textbf{Probed $\ne \pi_0$} & \textbf{Reload $\ne \pi_0$} \\
+\midrule
+SLC 0\% & Aug. ACI (cens.) & 66.2\% / 88.2\% (151) & 66.0\% / 88.0\% (153) & 66.7\% / 95.7\% (180) & 38/320 & 27/320 & 19/131 & 0/0 & --- \\
+SLC 0\% & Aug. ACI + IPW20 & 68.2\% / 88.2\% (151) & 67.1\% / 87.9\% (155) & 67.0\% / 93.1\% (176) & 30/320 & 21/320 & 14/146 & 1/33 & 14/174 \\
+SLC 0\% & Cap. ACI + IPW20 & 67.5\% / 88.2\% (151) & 66.0\% / 87.8\% (156) & 66.1\% / 93.0\% (177) & 31/320 & 21/320 & 14/135 & 1/33 & 15/185 \\
+SLC 20\% & Aug. ACI (cens.) & 66.4\% / 85.7\% (152) & 64.9\% / 85.5\% (154) & 68.7\% / 95.0\% (179) & 30/320 & 25/320 & 23/141 & 0/0 & --- \\
+SLC 20\% & Aug. ACI + IPW20 & 73.0\% / 85.1\% (152) & 71.4\% / 84.9\% (154) & 72.8\% / 90.7\% (169) & 24/320 & 15/320 & 13/164 & 0/26 & 10/156 \\
+SLC 20\% & Cap. ACI + IPW20 & 70.4\% / 85.1\% (152) & 69.3\% / 85.0\% (153) & 71.0\% / 90.7\% (169) & 25/320 & 16/320 & 14/151 & 0/29 & 10/169 \\
+BCN 0\% & Aug. ACI (cens.) & 100.0\% / 93.4\% (3) & 100.0\% / 93.7\% (5) & 100.0\% / 93.6\% (6) & 2/320 & 1/320 & 1/113 & 0/0 & --- \\
+BCN 0\% & Aug. ACI + IPW20 & 100.0\% / 92.7\% (3) & 100.0\% / 93.0\% (4) & 100.0\% / 93.0\% (5) & 1/320 & 1/320 & 1/112 & 0/44 & 0/208 \\
+BCN 0\% & Cap. ACI + IPW20 & 100.0\% / 92.7\% (3) & 100.0\% / 93.0\% (4) & 100.0\% / 93.0\% (5) & 1/320 & 1/320 & 1/112 & 0/44 & 0/208 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Same-world paired negative-coverage contrasts from exact reduced rational per-history ratios (pooled pp difference, valid paired histories $n_{\mathrm{valid}}/20$, equal-weighted trajectory mean $[t\text{-CI}]$, exact mid-rank sign-flip enumeration $P_{\mathrm{enum}}$ under paired-difference sign symmetry alongside Wilcoxon $P_{\mathrm{W}}$, $n_{\mathrm{nz}}$, and ties):} Because different adaptive policies alter prior actions and therefore which events qualify as negative (e.g., SLC 0\% fixed-$\pi_0$ has $n_0 = 153$ censored vs $155$ probing; Barcelona $5$ vs $4$), these contrasts compare \textbf{two full policies evaluated under the same counterfactual target definition} rather than identical fixed negative event sets. Exact reduced rational per-history values ($\le 16$ events/history, uniquely identified as reduced fractions via Farey(16) separation without claiming unique unreduced numerator/denominator pairs from rounded rates alone) unify SLC 20\% fixed-$\pi_0$ to $+5.60$ $[+0.19, +11.02]$ pp ($+5.6$ $[+0.2, +11.0]$ pp at 1 decimal; event-pooled $+6.49$ pp; $P_{\mathrm{enum}} = P_{\mathrm{W}} = 0.0469$, 7 untied non-zero differences $6+/1-$). On SLC 20\% external baseline, 5 positive non-zero differences with ties yield normal-approximation $P_{\mathrm{W}} = 0.0422$ versus exact sign-flip $P_{\mathrm{enum}} = 2/2^5 = 0.0625$ (crossing 0.05). On Barcelona, negative events occur in only $n_{\mathrm{valid}} = 2/20$ (external) or $3/20$ (fixed-$\pi_0$ / continuation) paired histories, so 100\% coverage does not establish superiority over Salt Lake City.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stratum} & \textbf{World} & \textbf{Valid hist.} & \textbf{Aug. IPW20 - Aug. Censored (pp; traj. $t$-CI; $P_{\mathrm{enum}}$ / $P_{\mathrm{W}}$)} & \textbf{Aug. IPW20 - Cap. IPW20 (pp; traj. $t$-CI; $P_{\mathrm{enum}}$ / $P_{\mathrm{W}}$)} \\
+\midrule
+SLC 0\% & External $Y_i(\bar{0})$ & 20/20 & +1.99 pp (+3.02 $[-2.45, +8.49]$; $P_{\mathrm{enum}}=0.3750$, $n_{\mathrm{nz}}=4$) & +0.66 pp (+1.25 $[-1.37, +3.87]$; $P_{\mathrm{enum}}=1.0000$, $n_{\mathrm{nz}}=1$) \\
+SLC 0\% & Fixed $Y_i(\mathcal{H}_i,0;\pi_0)$ & 20/20 & +1.08 pp (+2.33 $[-4.50, +9.15]$; $P_{\mathrm{enum}}=0.7695$, $n_{\mathrm{nz}}=10$) & +1.07 pp (+1.44 $[-0.80, +3.69]$; $P_{\mathrm{enum}}=0.5000$, $n_{\mathrm{nz}}=2$) \\
+SLC 0\% & Continuation $Y_i(\mathcal{H}_i,0;\pi_{>i})$ & 20/20 & +0.38 pp (+1.13 $[-4.89, +7.15]$; $P_{\mathrm{enum}}=0.9697$, $n_{\mathrm{nz}}=12$) & +0.94 pp (+1.20 $[-0.67, +3.06]$; $P_{\mathrm{enum}}=0.5000$, $n_{\mathrm{nz}}=2$) \\
+SLC 20\% & External $Y_i(\bar{0})$ & 20/20 & +6.58 pp (+5.70 $[+0.83, +10.56]$; $P_{\mathrm{enum}}=0.0625$ / $P_{\mathrm{W}}=0.0422$, $n_{\mathrm{nz}}=5$, ties=1) & +2.63 pp (+2.47 $[-0.79, +5.73]$; $P_{\mathrm{enum}}=0.2500$, $n_{\mathrm{nz}}=3$) \\
+SLC 20\% & Fixed $Y_i(\mathcal{H}_i,0;\pi_0)$ & 20/20 & +6.49 pp (+5.60 $[+0.19, +11.02]$; $P_{\mathrm{enum}}=0.0469$, $n_{\mathrm{nz}}=7$) & +2.15 pp (+2.42 $[-0.90, +5.73]$; $P_{\mathrm{enum}}=0.2500$, $n_{\mathrm{nz}}=3$) \\
+SLC 20\% & Continuation $Y_i(\mathcal{H}_i,0;\pi_{>i})$ & 20/20 & +4.07 pp (+2.97 $[-2.06, +8.00]$; $P_{\mathrm{enum}}=0.2324$, $n_{\mathrm{nz}}=10$) & +1.78 pp (+2.26 $[-0.99, +5.50]$; $P_{\mathrm{enum}}=0.2500$, $n_{\mathrm{nz}}=3$) \\
+BCN 0\% & External $Y_i(\bar{0})$ & 2/20 & +0.00 pp (0 non-zero; $n=2/20$) & +0.00 pp (0 non-zero; $n=2/20$) \\
+BCN 0\% & Fixed $Y_i(\mathcal{H}_i,0;\pi_0)$ & 3/20 & +0.00 pp (0 non-zero; $n=3/20$) & +0.00 pp (0 non-zero; $n=3/20$) \\
+BCN 0\% & Continuation $Y_i(\mathcal{H}_i,0;\pi_{>i})$ & 3/20 & +0.00 pp (0 non-zero; $n=3/20$) & +0.00 pp (0 non-zero; $n=3/20$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{16\baselineskip}
+\textbf{Table S15b | Order-dependent negative-coverage step-down separating state-restore differences from target unification (exact integer fractions):}
+
+Step 1 holds the alert-only hybrid target fixed and replaces unseeded serialized state restoration with common-prefix replay from $t = 0$ (isolating state-restore difference first). Step 2 replaces non-alert realized labels with fixed-$\pi_0$ labels so all 320 events share one homogeneous counterfactual target. Because this decomposition is order-dependent, both steps are reported explicitly. Positive-coverage shifts from $\pi_0$ to $\pi_{>i}$ reflect changes in which events qualify as positive under subsequent metering rather than predictor improvement.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Stratum} & \textbf{Arm} & \textbf{Unseeded serialized hybrid} & \textbf{Common-prefix hybrid} & \textbf{Unmixed fixed $\pi_0$} & \textbf{Step 1: state-restore (pp)} & \textbf{Step 2: unify target (pp)} & \textbf{Total shift (pp)} \\
+\midrule
+SLC 0\% & Aug. ACI + IPW20 & 118/165 (71.52\%) & 118/169 (69.82\%) & 104/155 (67.10\%) & -1.69 & -2.73 & -4.42 \\
+SLC 0\% & Cap. ACI + IPW20 & 117/167 (70.06\%) & 117/170 (68.82\%) & 103/156 (66.03\%) & -1.24 & -2.80 & -4.03 \\
+SLC 0\% & Aug. ACI (cens.) & --- & 120/172 (69.77\%) & 101/153 (66.01\%) & --- & --- & --- \\
+SLC 20\% & Aug. ACI + IPW20 & 123/161 (76.40\%) & 123/167 (73.65\%) & 110/154 (71.43\%) & -2.74 & -2.22 & -4.97 \\
+SLC 20\% & Cap. ACI + IPW20 & 120/161 (74.53\%) & 120/167 (71.86\%) & 106/153 (69.28\%) & -2.68 & -2.58 & -5.25 \\
+SLC 20\% & Aug. ACI (cens.) & --- & 123/177 (69.49\%) & 100/154 (64.94\%) & --- & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{22\baselineskip}
+\subsection*{Table S16 | Exact same-ledger cumulative excess-delay decomposition $J(h)$ ($480/480$ pair-shifts; $n = 20$ histories)}
+Every full-shift and interval term below uses the \textbf{identical per-vehicle positive-part excess travel-time ledger} $J(h; a)$ partitioned by \textbf{scheduled departure (attempted entry) time} $t_{\mathrm{dep}, i}$ (including unentered vehicles, with unfinished trips truncated at $H = 5,400$ s) and evaluated independently at cutoffs $t_1 = t_{\mathrm{issue},p}$, $t_2 = \min(5399, t_{0,p}+1200)$ and $H = 5400$ s across all 480 pair-shifts (independent unit: $n = 20$ adaptive histories; 0 collisions, 0 teleports, 0 safety violations). Across the 303/480 pair-shifts sharing identical realized action vectors, $\max|D_{\mathrm{IPW}} - D_{\mathrm{cens}}| = 0.0$ veh-h; accounting residuals satisfy $\max|\Delta J_{\mathrm{pre}}| = 0.0$, telescoping $\le 4.6 \times 10^{-13}$ veh-h and approach-class sum $\le 9.1 \times 10^{-13}$ veh-h. \textbf{Interpretation boundary:} Realized action-vector contrasts compare two given sequences partitioned into probe overrides ($P$) and other differing slots ($E$; on Barcelona, non-zero $\phi_E$ arises in only \textbf{2/20} histories across 3 slots total; augmented and capped arms share identical actions and are not independent replications). As an \textbf{exploratory post-hoc paired readout} on locked Barcelona histories (Proposition 28; comparing cumulative delay over unequal windows $t_2 - t_1 \le 1,140$ s vs $5,400 - t_2$, not per-minute intensity), post-window minus in-window single-probe delay is \textbf{$+8.35$ veh-h/shift} ($[+2.87, +13.83]$, $P = 9.651 \times 10^{-4}$). Demand \textbf{scheduled to depart after $t_2$ (including unentered vehicles)} bears \textbf{$+7.00$} veh-h/shift, equal to \textbf{61.6\%} of single-probe full-shift $+11.37$, \textbf{71.0\%} of single-probe post-window $+9.86$, and \textbf{50.2\%} of total policy difference $+13.96$. Across the 60 half-minute bins during 60--90 min on Barcelona, positive-differential bin counts are critical cross 60/60 (mean $+3.13$ veh), upstream arterial 40/60 ($+1.98$), upstream cross 55/60 ($+1.41$), critical approach 20/60 ($+0.58$), \textbf{system-wide} unentered waiting 60/60 ($+4.18$), and \textbf{system-wide} running vehicles 60/60 ($+13.39$). Note that these spatial queue differentials compare the complete policies (Aug. ACI + IPW20 minus Aug. ACI censored) rather than single-probe perturbations alone, and post-window increments reflect residual queue carryover \textbf{plus} interactions with subsequent blockages spaced nominally 900 s apart and signal cycles rather than one isolated release wave.
+
+\myneedspace{16\baselineskip}
+\textbf{Table S16a | Symmetric two-factor Shapley allocation ($\phi_P + \phi_E = \Delta$, $H = 5,400$ s, veh-h/shift):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stratum \& contrast ($P, E$; id./80)} & \textbf{Total $\Delta J(H)$ [$t_{19}$ CI]} & \textbf{Signed $\Delta J_{\mathrm{sig}}$ (clamp diff)} & \textbf{Shapley probe $\phi_P$ [$t_{19}$ CI]} & \textbf{Shapley other $\phi_E$ [$t_{19}$ CI]} & \textbf{Inter. $I_{PE}$ [$t_{19}$ CI]} \\
+\midrule
+BCN 0\% Aug. IPW20 - Cens. (44, 3; 50/80) & +13.96 $[+6.42, +21.49]$ ($P=7.896 \times 10^{-4}$, $n_{\mathrm{nz}}=19$) & +13.96 (-0.00009) & +14.49 $[+7.46, +21.51]$ ($P=4.196 \times 10^{-4}$, $n_{\mathrm{nz}}=19$) & -0.53 $[-1.59, +0.53]$ ($P=0.5000$, $n_{\mathrm{nz}}=2$) & +0.08 $[-0.09, +0.24]$ ($P=1.0000$, $n_{\mathrm{nz}}=2$) \\
+BCN 0\% Cap. IPW20 - Cens. (44, 3; 50/80) & +13.96 $[+6.42, +21.49]$ ($P=7.896 \times 10^{-4}$, $n_{\mathrm{nz}}=19$) & +13.96 (-0.00009) & +14.49 $[+7.46, +21.51]$ ($P=4.196 \times 10^{-4}$, $n_{\mathrm{nz}}=19$) & -0.53 $[-1.59, +0.53]$ ($P=0.5000$, $n_{\mathrm{nz}}=2$) & +0.08 $[-0.09, +0.24]$ ($P=1.0000$, $n_{\mathrm{nz}}=2$) \\
+SLC 0\% Aug. IPW20 - Cens. (33, 17; 50/80) & +48.52 $[-58.85, +155.88]$ ($P=0.1297$, $n_{\mathrm{nz}}=16$) & +48.52 (-0.00007) & +47.31 $[-60.17, +154.79]$ ($P=0.2524$, $n_{\mathrm{nz}}=15$) & +1.20 $[-0.58, +2.99]$ ($P=0.3750$, $n_{\mathrm{nz}}=4$) & -0.01 $[-0.06, +0.03]$ ($P=1.0000$, $n_{\mathrm{nz}}=2$) \\
+SLC 0\% Cap. IPW20 - Cens. (33, 6; 52/80) & +47.01 $[-60.50, +154.52]$ ($P=0.2979$, $n_{\mathrm{nz}}=16$) & +47.01 (-0.00006) & +47.31 $[-60.17, +154.79]$ ($P=0.2524$, $n_{\mathrm{nz}}=15$) & -0.30 $[-0.87, +0.27]$ ($P=0.3750$, $n_{\mathrm{nz}}=4$) & -0.01 $[-0.06, +0.03]$ ($P=1.0000$, $n_{\mathrm{nz}}=2$) \\
+SLC 20\% Aug. IPW20 - Cens. (26, 23; 50/80) & -54.49 $[-175.41, +66.42]$ ($P=0.5771$, $n_{\mathrm{nz}}=11$) & -54.49 (+0.00004) & -27.13 $[-81.14, +26.89]$ ($P=0.3223$, $n_{\mathrm{nz}}=10$) & -27.37 $[-105.56, +50.83]$ ($P=1.0000$, $n_{\mathrm{nz}}=5$) & -0.65 $[-2.00, +0.71]$ ($P=0.7500$, $n_{\mathrm{nz}}=3$) \\
+SLC 20\% Cap. IPW20 - Cens. (29, 10; 51/80) & -64.80 $[-180.58, +50.98]$ ($P=0.2402$, $n_{\mathrm{nz}}=11$) & -64.80 (+0.00007) & -26.18 $[-94.84, +42.47]$ ($P=0.6250$, $n_{\mathrm{nz}}=10$) & -38.62 $[-99.13, +21.90]$ ($P=0.0625$, $n_{\mathrm{nz}}=5$) & +1.98 $[-26.57, +30.54]$ ($P=0.7500$, $n_{\mathrm{nz}}=3$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{16\baselineskip}
+\textbf{Table S16b | Single-probe independent same-ledger increments $\Delta J(h)$ vs signed, clamping and count-integral comparison (veh-h/shift):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stratum \& contrast} & \textbf{Pre $[0, t_1]$} & \textbf{In-win. $\Delta J_{\mathrm{in}}$ [$t_{19}$ CI]} & \textbf{Post-win. $\Delta J_{\mathrm{post}}$ [$t_{19}$ CI]} & \textbf{5400-bound in / post} & \textbf{Signed in / post (clamp in / post)} & \textbf{Count-int. in-win.} \\
+\midrule
+BCN 0\% Aug. IPW20 - Cens. & 0.0 & +1.51 $[+0.77, +2.25]$ & +9.86 $[+4.02, +15.70]$ & +1.51 / +9.86 & +1.51 / +9.86 (-0.00005 / -0.00004) & +1.51 \\
+SLC 0\% Aug. IPW20 - Cens. & 0.0 & +2.70 $[-1.19, +6.59]$ & +29.69 $[-73.39, +132.76]$ & +2.70 / +29.69 & +2.70 / +29.69 (-0.00002 / -0.00001) & +2.70 \\
+SLC 20\% Aug. IPW20 - Cens. & 0.0 & -1.23 $[-3.46, +1.01]$ & -19.76 $[-71.06, +31.55]$ & -1.23 / -19.76 & -1.23 / -19.76 (+0.00001 / +0.00003) & -1.23 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{16\baselineskip}
+\textbf{Table S16c | Time-resolved multi-probe interaction $M(h)$ (split at $\max_{p \in P} t_{2,p}$), forward $\mathrm{other}\mid\mathrm{probe}$, and departure-cohort split (Aug. IPW20 - Cens., veh-h/shift):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stratum} & \textbf{Multi $M(H)$ total [$t_{19}$ CI]} & \textbf{$M$ up to $\le \max t_2$} & \textbf{$M$ after $> \max t_2$} & \textbf{Fwd. $\mathrm{other}\mid\mathrm{probe}$} & \textbf{Single-probe cohorts: $\mathrm{dep} < t_1$ / $[t_1, t_2]$ / $> t_2$} \\
+\midrule
+BCN 0\% & +3.08 $[+0.33, +5.83]$ ($P=0.0425$) & +0.02 $[-0.33, +0.37]$ ($P=0.9097$) & +3.06 $[+0.50, +5.62]$ ($P=0.0210$) & -0.49 $[-1.47, +0.49]$ ($P=0.5000$) & +0.51 / +3.86 / +7.00 \\
+SLC 0\% & +14.93 $[-35.86, +65.72]$ ($P=0.4375$) & -1.34 $[-8.61, +5.92]$ ($P=0.5625$) & +16.27 $[-30.42, +62.96]$ ($P=0.5625$) & +1.20 $[-0.59, +2.99]$ ($P=0.3750$) & +0.20 / +9.80 / +22.39 \\
+SLC 20\% & -5.82 $[-18.00, +6.36]$ ($P=1.0000$) & -1.05 $[-3.25, +1.15]$ ($P=1.0000$) & -4.77 $[-14.75, +5.21]$ ($P=1.0000$) & -27.69 $[-105.87, +50.49]$ ($P=0.4375$) & -1.58 / -11.56 / -7.85 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{22\baselineskip}
+\subsection*{Table S17a | Approach-level delay shifts vs fixed timing by stratum: simultaneous max-$|t|$ 95\% CIs ($n = 20$ histories)}
+Mean paired difference vs fixed timing (veh-h/shift) clustered strictly by independent adaptive history ($n = 20$), split by stratum for readability. On Barcelona 0\%, selective adaptive arms (Aug. ACI censored and Aug. ACI + IPW20) exhibit \textbf{strictly positive simultaneous harm on upstream cross-street approaches} ($+3.86$ and $+6.89$ veh-h/shift), whereas Always-meter and Ex-ante net-benefit show \textbf{no change detected} ($+1.16$ veh-h, interval spanning zero---not equivalence or proven zero harm). Approach groups measure directional traffic incidence rather than socioeconomic or individual equity. Simultaneous mean CIs and Holm--Bonferroni Wilcoxon rank tests address different hypotheses (e.g., BCN censored upstream cross: simultaneous mean CI strictly positive while Holm rank $P \approx 0.0655$). On Salt Lake City 0\%, selective arms yield 5/5 simultaneously strictly negative classes versus 3/5 for Always-meter and Ex-ante; on Salt Lake City 20\%, 0/6 classes are simultaneously strictly negative across all arms.
+
+\myneedspace{16\baselineskip}
+\textbf{Table S17a-1 | Barcelona 0\% bypass (4 movement classes):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X l r r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Arm ($c_{0.95}$; neg./tot.)} & \textbf{Movement class} & \textbf{$\Delta$veh-h} & \textbf{$\Delta$\%} & \textbf{Simultaneous 95\% CI (veh-h)} & \textbf{$P_{\mathrm{Holm}}$} \\
+\midrule
+Always meter (2.40; 2/4) & Critical cross & -45.41 & -52.04\% & $[-51.79, -39.03]$ & $7.630 \times 10^{-6}$ \\
+Always meter (2.40; 2/4) & Downstream cross & +0.00 & +0.00\% & $[-0.00, +0.00]$ & $1.0000$ \\
+Always meter (2.40; 2/4) & Main affected & -48.91 & -9.84\% & $[-60.07, -37.74]$ & $7.630 \times 10^{-6}$ \\
+Always meter (2.40; 2/4) & Upstream cross & +1.16 & +2.33\% & $[-3.49, +5.81]$ & $1.0000$ \\
+Ex-ante net ben. (2.40; 2/4) & Critical cross & -45.41 & -52.04\% & $[-51.79, -39.03]$ & $7.630 \times 10^{-6}$ \\
+Ex-ante net ben. (2.40; 2/4) & Downstream cross & +0.00 & +0.00\% & $[-0.00, +0.00]$ & $1.0000$ \\
+Ex-ante net ben. (2.40; 2/4) & Main affected & -48.91 & -9.84\% & $[-60.07, -37.74]$ & $7.630 \times 10^{-6}$ \\
+Ex-ante net ben. (2.40; 2/4) & Upstream cross & +1.16 & +2.33\% & $[-3.49, +5.81]$ & $1.0000$ \\
+Aug. ACI (cens.) (2.40; 2/4) & Critical cross & -27.85 & -31.92\% & $[-37.67, -18.04]$ & $1.888 \times 10^{-4}$ \\
+Aug. ACI (cens.) (2.40; 2/4) & Downstream cross & +0.00 & +0.00\% & $[-0.00, +0.00]$ & $0.9563$ \\
+Aug. ACI (cens.) (2.40; 2/4) & Main affected & -32.36 & -6.51\% & $[-43.62, -21.10]$ & $1.450 \times 10^{-4}$ \\
+Aug. ACI (cens.) (2.40; 2/4) & Upstream cross & +3.86 & +7.75\% & $[+0.47, +7.24]$ & $0.0655$ \\
+Aug. ACI + IPW20 (2.41; 2/4) & Critical cross & -22.67 & -25.97\% & $[-32.21, -13.12]$ & $0.0014$ \\
+Aug. ACI + IPW20 (2.41; 2/4) & Downstream cross & +0.00 & +0.01\% & $[-0.00, +0.00]$ & $0.9273$ \\
+Aug. ACI + IPW20 (2.41; 2/4) & Main affected & -26.62 & -5.36\% & $[-35.75, -17.49]$ & $1.526 \times 10^{-5}$ \\
+Aug. ACI + IPW20 (2.41; 2/4) & Upstream cross & +6.89 & +13.83\% & $[+0.67, +13.10]$ & $0.0242$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{16\baselineskip}
+\textbf{Table S17a-2 | Salt Lake City 0\% bypass (5 movement classes):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X l r r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Arm ($c_{0.95}$; neg./tot.)} & \textbf{Movement class} & \textbf{$\Delta$veh-h} & \textbf{$\Delta$\%} & \textbf{Simultaneous 95\% CI (veh-h)} & \textbf{$P_{\mathrm{Holm}}$} \\
+\midrule
+Always meter (2.11; 3/5) & Critical cross & -17.16 & -23.72\% & $[-35.95, +1.64]$ & $0.1595$ \\
+Always meter (2.11; 3/5) & Downstream cross & -16.52 & -26.64\% & $[-34.36, +1.33]$ & $0.1595$ \\
+Always meter (2.11; 3/5) & Main affected & -88.06 & -17.42\% & $[-171.29, -4.84]$ & $0.1595$ \\
+Always meter (2.11; 3/5) & Main opposing & -70.70 & -29.01\% & $[-124.72, -16.68]$ & $0.0243$ \\
+Always meter (2.11; 3/5) & Upstream cross & -41.33 & -28.27\% & $[-74.83, -7.83]$ & $0.0687$ \\
+Ex-ante net ben. (2.11; 3/5) & Critical cross & -16.16 & -22.35\% & $[-34.56, +2.23]$ & $0.1595$ \\
+Ex-ante net ben. (2.11; 3/5) & Downstream cross & -15.60 & -25.15\% & $[-33.14, +1.95]$ & $0.1595$ \\
+Ex-ante net ben. (2.11; 3/5) & Main affected & -84.59 & -16.73\% & $[-167.67, -1.51]$ & $0.1595$ \\
+Ex-ante net ben. (2.11; 3/5) & Main opposing & -68.41 & -28.07\% & $[-122.40, -14.43]$ & $0.0319$ \\
+Ex-ante net ben. (2.11; 3/5) & Upstream cross & -40.32 & -27.58\% & $[-73.85, -6.79]$ & $0.0859$ \\
+Aug. ACI (cens.) (2.16; 5/5) & Critical cross & -16.28 & -22.51\% & $[-31.19, -1.36]$ & $0.0983$ \\
+Aug. ACI (cens.) (2.16; 5/5) & Downstream cross & -15.46 & -24.93\% & $[-29.88, -1.04]$ & $0.0983$ \\
+Aug. ACI (cens.) (2.16; 5/5) & Main affected & -78.53 & -15.53\% & $[-146.59, -10.47]$ & $0.0983$ \\
+Aug. ACI (cens.) (2.16; 5/5) & Main opposing & -57.55 & -23.61\% & $[-102.15, -12.96]$ & $0.0243$ \\
+Aug. ACI (cens.) (2.16; 5/5) & Upstream cross & -35.26 & -24.12\% & $[-63.06, -7.46]$ & $0.0687$ \\
+Aug. ACI + IPW20 (2.22; 5/5) & Critical cross & -12.56 & -17.37\% & $[-22.63, -2.50]$ & $0.0256$ \\
+Aug. ACI + IPW20 (2.22; 5/5) & Downstream cross & -12.87 & -20.76\% & $[-22.95, -2.80]$ & $0.0256$ \\
+Aug. ACI + IPW20 (2.22; 5/5) & Main affected & -58.23 & -11.52\% & $[-109.26, -7.21]$ & $0.0256$ \\
+Aug. ACI + IPW20 (2.22; 5/5) & Main opposing & -44.34 & -18.19\% & $[-80.89, -7.79]$ & $0.0136$ \\
+Aug. ACI + IPW20 (2.22; 5/5) & Upstream cross & -26.55 & -18.16\% & $[-48.35, -4.75]$ & $0.0256$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{16\baselineskip}
+\textbf{Table S17a-3 | Salt Lake City 20\% bypass (6 movement classes):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X l r r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Arm ($c_{0.95}$; neg./tot.)} & \textbf{Movement class} & \textbf{$\Delta$veh-h} & \textbf{$\Delta$\%} & \textbf{Simultaneous 95\% CI (veh-h)} & \textbf{$P_{\mathrm{Holm}}$} \\
+\midrule
+Always meter (2.12; 0/6) & Bypass diverted & -0.52 & -2.23\% & $[-5.40, +4.37]$ & $0.7682$ \\
+Always meter (2.12; 0/6) & Critical cross & -9.98 & -15.17\% & $[-28.86, +8.91]$ & $0.7682$ \\
+Always meter (2.12; 0/6) & Downstream cross & -7.13 & -13.06\% & $[-24.21, +9.96]$ & $0.7682$ \\
+Always meter (2.12; 0/6) & Main affected & -41.14 & -10.06\% & $[-112.96, +30.68]$ & $0.7682$ \\
+Always meter (2.12; 0/6) & Main opposing & -37.82 & -17.38\% & $[-90.57, +14.92]$ & $0.6324$ \\
+Always meter (2.12; 0/6) & Upstream cross & -22.78 & -17.88\% & $[-58.19, +12.64]$ & $0.7682$ \\
+Ex-ante net ben. (2.10; 0/6) & Bypass diverted & +3.00 & +12.95\% & $[-1.63, +7.64]$ & $1.0000$ \\
+Ex-ante net ben. (2.10; 0/6) & Critical cross & +8.50 & +12.93\% & $[-7.09, +24.10]$ & $1.0000$ \\
+Ex-ante net ben. (2.10; 0/6) & Downstream cross & +7.40 & +13.56\% & $[-7.72, +22.53]$ & $1.0000$ \\
+Ex-ante net ben. (2.10; 0/6) & Main affected & +23.35 & +5.71\% & $[-42.46, +89.16]$ & $1.0000$ \\
+Ex-ante net ben. (2.10; 0/6) & Main opposing & +12.17 & +5.59\% & $[-36.64, +60.99]$ & $1.0000$ \\
+Ex-ante net ben. (2.10; 0/6) & Upstream cross & +7.07 & +5.54\% & $[-26.13, +40.26]$ & $1.0000$ \\
+Aug. ACI (cens.) (2.10; 0/6) & Bypass diverted & +3.26 & +14.04\% & $[-1.31, +7.83]$ & $0.7386$ \\
+Aug. ACI (cens.) (2.10; 0/6) & Critical cross & +10.14 & +15.42\% & $[-4.77, +25.05]$ & $1.0000$ \\
+Aug. ACI (cens.) (2.10; 0/6) & Downstream cross & +8.99 & +16.46\% & $[-5.51, +23.49]$ & $1.0000$ \\
+Aug. ACI (cens.) (2.10; 0/6) & Main affected & +30.39 & +7.43\% & $[-32.30, +93.07]$ & $1.0000$ \\
+Aug. ACI (cens.) (2.10; 0/6) & Main opposing & +16.04 & +7.37\% & $[-31.02, +63.10]$ & $1.0000$ \\
+Aug. ACI (cens.) (2.10; 0/6) & Upstream cross & +9.84 & +7.73\% & $[-21.85, +41.54]$ & $1.0000$ \\
+Aug. ACI + IPW20 (2.17; 0/6) & Bypass diverted & +1.27 & +5.48\% & $[-2.30, +4.85]$ & $1.0000$ \\
+Aug. ACI + IPW20 (2.17; 0/6) & Critical cross & +4.62 & +7.03\% & $[-8.41, +17.66]$ & $1.0000$ \\
+Aug. ACI + IPW20 (2.17; 0/6) & Downstream cross & +3.14 & +5.75\% & $[-8.82, +15.11]$ & $1.0000$ \\
+Aug. ACI + IPW20 (2.17; 0/6) & Main affected & +10.61 & +2.59\% & $[-42.03, +63.24]$ & $1.0000$ \\
+Aug. ACI + IPW20 (2.17; 0/6) & Main opposing & +2.89 & +1.33\% & $[-35.87, +41.65]$ & $1.0000$ \\
+Aug. ACI + IPW20 (2.17; 0/6) & Upstream cross & +1.64 & +1.28\% & $[-25.41, +28.69]$ & $1.0000$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{16\baselineskip}
+\textbf{Table S17b | Direct paired approach-level contrasts on upstream cross-street, main affected and critical cross approaches ($n = 20$ histories, veh-h/shift; two-sided Wilcoxon signed-rank $P$):}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stratum} & \textbf{Approach} & \textbf{Probe-wt. (aug.) - Always [marg. $t_{19}$ CI]} & \textbf{Probe-wt. (aug.) - Censored [marg. $t_{19}$ CI]} & \textbf{Censored - Always [marg. $t_{19}$ CI]} \\
+\midrule
+BCN 0\% & Upstream cross & +5.73 $[+1.47, +9.99]$; sim. $[+0.79, +10.66]$ ($P=0.0049$) & +3.03 $[-1.69, +7.75]$; sim. $[-2.40, +8.46]$ ($P=0.0602$) & +2.70 $[-0.16, +5.56]$ ($P=0.0121$) \\
+BCN 0\% & Main affected & +22.29 $[+14.18, +30.40]$; sim. $[+12.89, +31.69]$ ($P=3.624 \times 10^{-5}$) & +5.74 $[+1.48, +9.99]$; sim. $[+0.84, +10.64]$ ($P=0.0028$) & +16.55 $[+7.66, +25.44]$ ($P=3.948 \times 10^{-4}$) \\
+BCN 0\% & Critical cross & +22.74 $[+15.22, +30.27]$; sim. $[+14.02, +31.46]$ ($P=1.907 \times 10^{-6}$) & +5.19 $[+2.81, +7.57]$; sim. $[+2.44, +7.93]$ ($P=1.640 \times 10^{-4}$) & +17.55 $[+10.15, +24.96]$ ($P=1.907 \times 10^{-6}$) \\
+SLC 0\% & Upstream cross & +14.78 $[-12.46, +42.01]$; sim. $[-12.97, +42.52]$ ($P=0.1140$) & +8.71 $[-11.14, +28.56]$; sim. $[-11.24, +28.66]$ ($P=0.1297$) & +6.07 $[-10.09, +22.23]$ ($P=0.2611$) \\
+SLC 0\% & Main affected & +29.83 $[-26.52, +86.18]$; sim. $[-27.58, +87.24]$ ($P=0.1536$) & +20.29 $[-19.12, +59.71]$; sim. $[-19.31, +59.90]$ ($P=0.1928$) & +9.54 $[-28.78, +47.85]$ ($P=0.4524$) \\
+SLC 0\% & Critical cross & +4.60 $[-9.45, +18.65]$; sim. $[-9.72, +18.91]$ ($P=0.0826$) & +3.72 $[-6.31, +13.75]$; sim. $[-6.36, +13.80]$ ($P=0.0934$) & +0.88 $[-9.36, +11.12]$ ($P=0.3300$) \\
+SLC 20\% & Upstream cross & +24.41 $[-4.17, +52.99]$; sim. $[-4.19, +53.01]$ ($P=0.0296$) & -8.21 $[-29.29, +12.87]$; sim. $[-28.11, +11.70]$ ($P=0.8984$) & +32.62 $[+13.16, +52.08]$ ($P=5.856 \times 10^{-4}$) \\
+SLC 20\% & Main affected & +51.75 $[-11.40, +114.90]$; sim. $[-11.44, +114.93]$ ($P=0.0759$) & -19.78 $[-63.47, +23.91]$; sim. $[-61.03, +21.48]$ ($P=0.5195$) & +71.52 $[+23.09, +119.96]$ ($P=0.0032$) \\
+SLC 20\% & Critical cross & +14.60 $[-1.43, +30.63]$; sim. $[-1.44, +30.64]$ ($P=0.0296$) & -5.52 $[-15.71, +4.68]$; sim. $[-15.14, +4.11]$ ($P=0.9658$) & +20.12 $[+7.30, +32.93]$ ($P=2.613 \times 10^{-4}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\myneedspace{22\baselineskip}
+\subsection*{Table S18 | Salt Lake City 20\%-bypass shared 0\%-bypass model calibration and payoff shift (calibration $n = 100$)}
+In the pre-specified dynamic trial, the Salt Lake City 20\%-bypass stratum reused the locked 0\%-bypass logistic probability model and calibration score pool while estimating paired treatment-effect payoffs $(G_{\mathrm{cal}}, C_{\mathrm{cal}})$ on 20\%-bypass calibration episodes. Across the 100 calibration events, only \textbf{7/100} binary labels flipped (5 from $1 \to 0$; 2 from $0 \to 1$), and probability discrimination/calibration barely changed (AUROC 0.9144 $\to$ 0.9053, Brier 0.1534 $\to$ 0.1460, fraction above $0.4043$ unchanged at 30\%). By contrast, the isolated single-event false-positive \textbf{mean} cost $C_{\mathrm{cal}}$ jumped 22-fold ($+1.09 \to +23.79$ veh-h) despite an almost unchanged \textbf{median} ($+0.84 \to +0.67$ veh-h; \textbf{35$\times$ mean-to-median ratio} driven by right-tail non-spillback diversion episodes). Note distinct denominators: \textbf{22$\times$} compares mean $C_{\mathrm{cal}}$ across bypass levels ($23.79 / 1.09$), whereas \textbf{35$\times$} compares mean to median within 20\% bypass ($23.79 / 0.67$). Meanwhile, $G_{\mathrm{cal}}$ fell from $+53.61$ to $+35.04$. By single-factor arithmetic substitution in $p_{\mathrm{thr}} = C/(G+C)$ (from $0.019986$ to exact stored \textbf{0.404339}), swapping $C$ alone gives 0.3073 versus 0.0303 when swapping $G$ alone. Checking the narrow rounding interval $[0.404281, 0.404339]$ confirms \textbf{0/100} reused 0\%-bypass calibration scores, \textbf{0/100} own 20\%-bypass calibration scores (30/100 above stored vs 30/100 above rounded), and \textbf{0/320} live-shift scores fall inside that gap. Cost skewness is thus the primary arithmetic driver of the threshold increase---without attributing the entire 180.86 veh-h/shift gap to one factor or implying that medians should replace means for expected-delay optimization; mean predicted probability also ran 0.106 below 20\%-bypass calibration prevalence, and 46.9\% represents withheld decisions rather than independently verified missed positives.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r@{}}
+\toprule
+\textbf{Metric (calibration events $n = 100$)} & \textbf{SLC 0\% bypass} & \textbf{SLC 20\% bypass} & \textbf{Shift (20\% - 0\%)} \\
+\midrule
+Positive prevalence ($n_1 / n_0$) & 41.0\% (41/59) & 38.0\% (38/62) & -3.0 pp \\
+Mean predicted probability $\bar{\hat{p}}$ & 0.2735 & 0.2738 & +0.0003 \\
+Calibration bias ($\bar{\hat{p}} - \text{prev.}$) & -0.1365 & -0.1062 & +0.0303 \\
+AUROC & 0.9144 & 0.9053 & -0.0091 \\
+Brier score & 0.1534 & 0.1460 & -0.0074 \\
+Log loss & 0.4565 & 0.4390 & -0.0175 \\
+Augmented $q_0(\alpha=0.10)$ & 0.32750 & 0.34195 & +0.01445 \\
+Share with $\hat{p} > 0.404339$ (own pool) & 30/100 (30.0\%) & 30/100 (30.0\%) & +0.0 pp \\
+True-positive saving $G_{\mathrm{cal}}$ mean (median), veh-h & +53.61 (+7.51) & +35.04 (+0.60) & -18.57 \\
+False-positive cost $C_{\mathrm{cal}}$ mean (median), veh-h & +1.09 (+0.84) & +23.79 (+0.67) & +22.69 \\
+Share of $Y=0$ harmed by metering & 93.2\% & 79.0\% & -14.2 pp \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section*{Supplementary Note 6: Global 40-city OpenStreetMap spacing context}
+These static street-network measurements provide geometric boundary context across 40 urban cores ($4.0 \times 4.0$ km local equirectangular $\cos(\mathrm{lat})$ projection, motorway and ramp links excluded, 40--1,500 m length truncation); they are not 40-city microscopic control validations. Across all 40 networks (132,590 arterial segments, of which \textbf{103,929 [78.38\%]} carry legal one-way or roundabout directionality), boundary clipping executes 2,398 endpoint operations on \textbf{2,393} unique arterial segments. When tracing legally directed signal-to-signal chains under OSM \texttt{\footnotesize oneway} travel legality, the $\le 45^\circ$ deflection rule is enforced \textbf{at multi-successor branching nodes}, whereas single-successor geometric bends continue along the unique outgoing segment. This yields \textbf{14,204} ordered directed signal-to-signal links across \textbf{40/40} cities (city median \textbf{162.1 m}, pooled \textbf{137.1 m}; counts $<140$ / $140\text{–}260$ / $\ge 260$ m: $12 / 23 / 5$), compared with 11,761 undirected geometric chains (city median 164.8 m). Collapsing redundant degree-2 geometry vertices before evaluating cluster-induced weakly connected components (WCC) reduces extra components by \textbf{84.8\%} from \textbf{5,941} (unsimplified vertex-induced diagnostic) to \textbf{902} (simplified Boeing WCC), closely matching the \textbf{911} components produced by the 40-m full-graph path rule (difference: 9 components, or 0.99\%). Neither metric certifies physical grade-separated overpasses.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_v19/FigS1_osm40.pdf}
+\vspace{-4pt}
+\caption*{\footnotesize \textbf{Supplementary Fig. S1 | Global 40-city OpenStreetMap arterial spacing and graph-simplification context.} \textbf{a}, Spatial distribution of 40 sampled $4 \times 4$ km urban cores colored by median major-arterial spacing ($L_{\mathrm{major}}$); navy halos mark the three simulated corridors (Salt Lake City, Paris and Barcelona). \textbf{b}, Sensitivity of city median spacing to intersection definition across a \textbf{20-city display subset selected for readability} (complete 40-city values across all four spacing scales are tabulated in Supplementary Table S19 and exported as \texttt{\footnotesize global\_\allowbreak{}40\_\allowbreak{}*} series in \texttt{\footnotesize Source\_\allowbreak{}Data\_\allowbreak{}FigS1\_\allowbreak{}osm40.\allowbreak{}csv} alongside the 20-city panel-b series): all arterial crossings ($L_{\mathrm{all}}$), unbranched signal links ($L_{\mathrm{sig}}$), legally one-way-directed signal chains ($L_{\mathrm{sig,dir}}$, 14,204 ordered links across all 40 cities, city median 162.1 m), and major crossings ($L_{\mathrm{major}}$). \textbf{c}, Top: collapsing redundant degree-2 vertices cuts extra cluster-induced WCC components from 5,941 to 902 (-84.8\%), aligning with the 40-m full-graph path rule (911). Bottom: equal-weighted regional city shares across descriptive spacing bins ($<140$, $140\text{–}260$, $\ge 260$ m).}
+\end{figure}
+
+\myneedspace{22\baselineskip}
+\subsection*{Table S19 | Complete 40-city quad-scale spacing, one-way share and WCC consolidation audit}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r r r r@{}}
+\toprule
+\textbf{City} & \textbf{Region} & \textbf{$L_{\mathrm{all}}$ (m)} & \textbf{$L_{\mathrm{sig}}$ (m)} & \textbf{$L_{\mathrm{sig,dir}}$ (m, $n$)} & \textbf{$L_{\mathrm{major}}$ (m)} & \textbf{Oneway \%} & \textbf{Path-40} & \textbf{Simp. WCC} & \textbf{Raw WCC} \\
+\midrule
+Salt Lake City & North America & 219.5 & 220.9 & 221.2 (263) & 473.2 & 59.5\% & 3 & 3 & 105 \\
+New York & North America & 80.0 & 80.0 & 80.4 (1088) & 200.0 & 87.8\% & 29 & 29 & 170 \\
+Chicago & North America & 124.5 & 126.4 & 130.1 (862) & 137.9 & 72.3\% & 22 & 22 & 161 \\
+Los Angeles & North America & 176.6 & 201.7 & 201.7 (409) & 458.1 & 5.7\% & 1 & 1 & 18 \\
+Phoenix & North America & 200.7 & 223.9 & 231.8 (175) & 323.1 & 55.3\% & 21 & 21 & 32 \\
+Houston & North America & 101.1 & 101.3 & 101.6 (477) & 102.2 & 81.8\% & 2 & 2 & 126 \\
+Toronto & North America & 180.8 & 190.3 & 189.7 (548) & 293.7 & 37.4\% & 2 & 2 & 53 \\
+San Francisco & North America & 132.7 & 136.7 & 139.1 (731) & 192.8 & 80.0\% & 34 & 32 & 122 \\
+Atlanta & North America & 156.1 & 166.4 & 172.8 (268) & 190.1 & 46.6\% & 4 & 4 & 14 \\
+Boston & North America & 126.9 & 135.1 & 142.5 (735) & 154.5 & 71.7\% & 20 & 20 & 467 \\
+Paris & Europe & 107.2 & 110.8 & 113.1 (475) & 181.9 & 66.5\% & 17 & 17 & 154 \\
+Barcelona & Europe & 108.2 & 129.4 & 127.4 (560) & 185.6 & 92.1\% & 28 & 28 & 233 \\
+London & Europe & 95.1 & 96.8 & 92.2 (662) & 145.5 & 62.1\% & 31 & 31 & 594 \\
+Berlin & Europe & 149.7 & 144.4 & 165.3 (302) & 269.7 & 76.9\% & 20 & 20 & 223 \\
+Madrid & Europe & 126.8 & 121.3 & 115.4 (365) & 273.1 & 92.4\% & 60 & 60 & 223 \\
+Rome & Europe & 128.2 & 156.8 & 162.1 (113) & 152.7 & 90.2\% & 14 & 13 & 113 \\
+Amsterdam & Europe & 143.0 & 218.0 & 228.8 (121) & 168.4 & 86.0\% & 8 & 9 & 106 \\
+Milan & Europe & 140.9 & 138.4 & 162.2 (205) & 181.5 & 89.9\% & 24 & 24 & 165 \\
+Munich & Europe & 179.9 & 194.3 & 206.8 (303) & 312.6 & 72.5\% & 11 & 9 & 182 \\
+Vienna & Europe & 130.9 & 144.2 & 150.7 (357) & 169.9 & 85.9\% & 15 & 15 & 229 \\
+Tokyo & Asia & 127.9 & 135.7 & 146.1 (595) & 225.8 & 92.8\% & 65 & 63 & 237 \\
+Seoul & Asia & 452.7 & 591.0 & 720.1 (25) & 595.4 & 72.2\% & 2 & 2 & 17 \\
+Beijing & Asia & 262.9 & 380.6 & 362.2 (40) & 339.7 & 98.8\% & 8 & 8 & 24 \\
+Shanghai & Asia & 190.5 & 189.5 & 208.4 (267) & 311.5 & 80.2\% & 29 & 29 & 41 \\
+Singapore & Asia & 195.1 & 215.8 & 233.9 (242) & 228.5 & 99.0\% & 10 & 10 & 18 \\
+Hong Kong & Asia & 129.3 & 133.1 & 179.9 (130) & 170.9 & 70.7\% & 17 & 17 & 131 \\
+Taipei & Asia & 162.4 & 169.1 & 168.0 (423) & 401.5 & 95.6\% & 63 & 67 & 188 \\
+Osaka & Asia & 110.9 & 122.2 & 125.3 (670) & 372.2 & 76.0\% & 57 & 55 & 126 \\
+Bangkok & Asia & 321.8 & 444.5 & 620.0 (33) & 324.4 & 88.6\% & 14 & 13 & 28 \\
+Shenzhen & Asia & 213.4 & 228.4 & 260.9 (132) & 461.7 & 98.9\% & 14 & 14 & 115 \\
+Mexico City & Latin America & 153.5 & 149.9 & 157.1 (320) & 281.0 & 98.3\% & 57 & 57 & 128 \\
+Buenos Aires & Latin America & 124.3 & 127.6 & 128.3 (493) & 177.0 & 85.1\% & 18 & 18 & 57 \\
+São Paulo & Latin America & 137.1 & 143.6 & 143.6 (389) & 332.5 & 84.6\% & 64 & 64 & 108 \\
+Bogot\'{a} & Latin America & 149.6 & 147.4 & 164.9 (265) & 446.6 & 97.1\% & 24 & 24 & 203 \\
+Cairo & Africa & 184.3 & 179.9 & 204.2 (24) & 277.3 & 96.0\% & 6 & 5 & 36 \\
+Nairobi & Africa & 236.4 & NA & 78.8 (4) & 279.9 & 91.7\% & 1 & 1 & 69 \\
+Johannesburg & Africa & 265.0 & 261.9 & 261.9 (72) & 1022.2 & 100.0\% & 21 & 21 & 24 \\
+Melbourne & Oceania & 113.0 & 130.0 & 161.1 (417) & 198.0 & 93.9\% & 52 & 50 & 423 \\
+Sydney & Oceania & 120.7 & 125.1 & 125.1 (329) & 187.7 & 69.7\% & 13 & 13 & 222 \\
+Auckland & Oceania & 137.5 & 141.0 & 154.8 (315) & 211.2 & 43.9\% & 10 & 9 & 256 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section*{Supplementary Note 7: Additional sensitivity benchmarks and simulation safety summary}
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt, topsep=3pt]
+\item \textbf{Earlier one-sided 40-shift sensitivity (720 runs, 0 collisions):} Applies a one-sided negative-exclusion update ($\alpha_{0,\mathrm{live}} \in [0.005, 0.50]$, $\gamma = 0.02$, updated only on matured un-metered $Y=0$ events across 3 non-overlapping blockages per 90-min shift). Under 0\%-bypass directional soft hold, live triggering changed delay by $-164.54$ veh-h/shift (95\% CI $[-334.60, -30.52]$, $-18.4\%$) vs Always-Meter $-107.49$ ($[-366.29, +157.06]$). At 20\% bypass, live triggering gave $-134.67$ ($[-309.29, -6.99]$, $-14.5\%$) vs Always-Meter $-236.94$ ($[-531.97, +54.45]$).
+\item \textbf{Exogenous-alert multi-event stress test (1,000 runs):} Samples exogenous confusion labels from the California archive without same-clock local feature prediction (100 paired 90-min shifts $\times$ 5 triggers $\times$ 2 bypass levels). Expressed strictly per shift: 20\%-bypass fixed hold $-11.38$ veh-h/shift (95\% CI $[-67.62, +43.51]$; $-3.79$ veh-h/alert) versus 0\%-bypass $+42.46$ ($[+2.39, +111.16]$).
+\item \textbf{Exploratory Barcelona severe-saturation threshold note:} On the 1,874.9 veh h$^{-1}$ Barcelona catalog, 95\% of test episodes crossed $\rho_{\mathrm{crit}} \ge 0.65$; using the training-split 70th percentile ($\rho_{\mathrm{crit}} \ge 0.9737$) yielded exploratory single-event test AUROC 0.7359. Table S7a instead evaluates the unadjusted physical queue-extension endpoint across all three cities.
+\end{enumerate}
+\myneedspace{22\baselineskip}
+\subsection*{Table S20 | Summary of primary simulation suites and same-seed counterfactual replay evaluations}
+Across all suites below, vehicles are never teleported (\texttt{\footnotesize time-to-teleport = -1}) and minimum/maximum green and intergreen constraints are enforced inside the controller at every 1-s step. Primary trajectory suites (top block, \textbf{13,992} cumulative runs across developmental and pre-specified stages, plus 1,000 auxiliary stress-test runs) are kept strictly separate from same-seed counterfactual and sensitivity re-evaluations (bottom block) so run counts are never double-counted. Truncated same-seed replay audits report zero collisions/violations strictly over their simulated horizon and do not extrapolate beyond unsimulated intervals. Run provenance records and archive digests are deposited separately in the repository documentation.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Suite} & \textbf{Role} & \textbf{Runs / replays} & \textbf{Teleports} & \textbf{Collision warnings} & \textbf{Signal-safety violations} \\
+\midrule
+Pressure \& break-even precision (3 cities) & Primary static & 1,600 & 0 & 6 & 0 \\
+Salt Lake City same-clock replay ($n=200$) & Primary static & 3,100 & 0 & 4 & 0 \\
+Paris \& Barcelona same-clock transfer + core 360-s & Primary static & 3,120 & 0 & 0 & 0 \\
+Barcelona single-factor $2\times 2$ factorial & Primary static & 800 & 0 & 0 & 0 \\
+3-city local contact \& 4 sensing tiers & Primary static & 720 & 0 & 0 & 0 \\
+Developmental 2-sided shifts ($n=6$ histories) & Developmental & 1,152 & 0 & 0 & 0 \\
+Pre-specified queue-extension calibration & Pre-specified & 1,100 & 0 & 0 & 0 \\
+Pre-specified continuous shifts ($n=20$ histories) & Pre-specified & 1,680 & 0 & 0 & 0 \\
+Earlier one-sided 40-shift sensitivity & Sensitivity & 720 & 0 & 0 & 0 \\
+\textbf{Primary total (excl. exogenous stress test)} & --- & \textbf{13,992} & \textbf{0} & \textbf{10} & \textbf{0} \\
+Exogenous-alert stress test & Auxiliary & 1,000 & 0 & 0 & 0 \\
+\textit{Restoration fidelity verification (9 forks, 5 rollouts each)} & \textit{Same-seed audit} & \textit{45} & \textit{0} & \textit{0} & \textit{0} \\
+\textit{Same-lane \& blockage-span endpoint sensitivity} & \textit{Same-seed audit} & \textit{600} & \textit{0} & \textit{0} & \textit{0} \\
+\textit{Homogeneous 3-world common-prefix replays ($\pi_0 + \pi_{>i}$)} & \textit{Same-seed counterf.} & \textit{3,388} & \textit{0} & \textit{0} & \textit{0} \\
+\textit{Exact 5,400-s hybrid-policy telescoping runs} & \textit{Same-seed counterf.} & \textit{276} & \textit{0} & \textit{0} & \textit{0} \\
+\textit{Expanded 9-fork state-restoration verification (TLS/ctrl/tails)} & \textit{Same-seed audit} & \textit{45} & \textit{0} & \textit{0} & \textit{0} \\
+\textit{Through-lane check (dead-end inclusive audit)} & \textit{Same-seed audit} & \textit{600} & \textit{0} & \textit{0} & \textit{0} \\
+\textit{Exact same-ledger $J(h)$ \& spatial-queue replays} & \textit{Same-seed counterf.} & \textit{256} & \textit{0} & \textit{0} & \textit{0} \\
+\textit{Strict through-tracks-only \& internal-link endpoint audit} & \textit{Same-seed audit} & \textit{600} & \textit{0} & \textit{0} & \textit{0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}
