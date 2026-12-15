@@ -1,0 +1,72 @@
+{
+  "schema": "v20_offline_reproduction_receipt",
+  "generated_utc": "2026-12-15T01:45:10Z",
+  "scope_note": "Full repository checkout offline rebuild of all v20.0 manuscript, SI, bibliography, figure, and Source Data outputs from frozen v8..v16 evidence JSONs plus the archived v20.0 800-run Paris Rue Danton fix summary. Text/CSV/JSON and PNG comparisons are SHA-256 byte-identical checks; PDF comparisons check extracted text SHA-256, page count, and PyMuPDF vector-drawing count (NOT raw PDF byte or pixel identity).",
+  "steps": [
+    {
+      "cmd": "scripts/paper_v20/build_v20_bibliography_and_archive.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v20/generate_nature_v20_figures.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v20/build_si_v20.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v20/build_manuscript_v20.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v20/build_nature_v20_pdfs.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v20/verify_v20_scientific_integrity.py",
+      "returncode": 0
+    }
+  ],
+  "text_and_csv_byte_identical": "15/15",
+  "png_byte_identical": "7/7",
+  "pdf_text_page_and_drawing_count_identical": "2/2",
+  "text_and_csv_sha256": {
+    "paper/v20_verified_bibliography.json": "dad224516f1527560b6d1b4a3e114e9f8cca8fae015b0452cac946e843601289",
+    "docs/audits/v20_bibliography_verification_archive.md": "d9b7be400aea1c007142da0ed7c202f0691afc7c92ee13502ae4571a6781cc09",
+    "paper/manuscript_v20_nature_cities.md": "f392fcdf897f30265de7a682925ce0d99fe423ffd36f9c42637c0e8a2e44510f",
+    "paper/manuscript_v20_nature_cities.tex": "8695e414cf54f0af8e301b2cfd03f416a6f2b2ec146d4614903a66d1854cbdb6",
+    "paper/supplementary_information_v20.md": "79e10c71730e0ba4eb0b0e7b353799b1c7c796f218d5647de2c08919f78e1538",
+    "paper/supplementary_information_v20.tex": "8540831f8bc94be8c10a4d9cf1c209792d683083f3d8b85119d3793d587981df",
+    "paper/source_data_v20/plotted_series_manifest.json": "d6db7c89b5c61eaa013bf9f427ed3390998ca2b125bcf91b89f8a7bf1db5b94b",
+    "paper/source_data_v20/Source_Data_Dictionary.csv": "cfeeaf7b0314585cd6fc3a65261072c9ec2a62cb23049704a2b997ff83abca0b",
+    "paper/source_data_v20/Source_Data_Fig1.csv": "180d63931cbddf3074f18da2ca0a630323bb0e3c28cb7623db5a3080e1d0b228",
+    "paper/source_data_v20/Source_Data_Fig2.csv": "3398d50737bf405086b2e255de47dd12bf3cc4d131b1d805823dc2da5a8092e7",
+    "paper/source_data_v20/Source_Data_Fig3.csv": "6cebfc343a35b9ba2e4a8b2fa0f062da33f486992b1358f854005efcb24dc015",
+    "paper/source_data_v20/Source_Data_Fig4.csv": "35c70beed2638e7a0e13386811b90a54bd5da6bff2a3b087dafd8769bc26661a",
+    "paper/source_data_v20/Source_Data_Fig5.csv": "f7202242dab795a7e06473e8da7906736416645ed6790e6aa2f6f5d2f35963f3",
+    "paper/source_data_v20/Source_Data_Fig6.csv": "2e2c516cbcbd7eb938f1aa1e7d7c39f0e97860cbd3bbd474a84b9387717cedae",
+    "paper/source_data_v20/Source_Data_FigS1_osm40.csv": "8c0faf4fae4eb556e918787844cdcdf2599a7ac1cd908e41b7b996883946bfac"
+  },
+  "png_sha256": {
+    "paper/figures_v20/Fig1.png": "94f82dd9c5f16e6ec8dd33ac834c2b0d82d7131dc0403473edb61eb5a98b993f",
+    "paper/figures_v20/Fig2.png": "93b2d47e0addc55735a68524a2cca6e08b4422da9bd976cf678ee2e066148d0a",
+    "paper/figures_v20/Fig3.png": "48901e2500408cdabae76b537b194b46f0933ae44863a0b275fc85304e31ed0b",
+    "paper/figures_v20/Fig4.png": "ba5ab72dc4d6d35f81eb420ceeaa86da863294dda3cd285baee3091c00ea89bb",
+    "paper/figures_v20/Fig5.png": "d24b4412add75224686409312a9b4dd8d6b1bd5ba1b192c6dad77730f30d836d",
+    "paper/figures_v20/Fig6.png": "3e3bb2ebc4f2af205c1fc88e8a3aa54294b64430b969a52efb5f547659e3c039",
+    "paper/figures_v20/FigS1_osm40.png": "295778bcc1ea7c2d46784986cd90506f0730770bc745c69bd9de4e9b740c7357"
+  },
+  "pdf_fingerprints": {
+    "paper/manuscript_v20_nature_cities.pdf": {
+      "pages": 16,
+      "extracted_text_sha256": "756fd3ddfbccea9ca73e7fea24c16e2adc420174735b17e085420bc68695744e",
+      "drawings_total": 2644
+    },
+    "paper/supplementary_information_v20.pdf": {
+      "pages": 31,
+      "extracted_text_sha256": "aae4a813e7114ea8aea6d5984332225cb856c5295ccc9bc8583df668728af905",
+      "drawings_total": 645
+    }
+  }
+}
