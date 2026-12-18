@@ -1,0 +1,1451 @@
+{
+  "schema_version": "v23.0",
+  "purpose": "Complete provenance accounting of all 69 scheduleurm task records submitted for the Paris Boulevard Saint-Germain / Rue Danton pressure-controller movement-definition sensitivity runs.",
+  "source_state_dir": "C:\\Users\\Liang\\Documents\\Codex\\tools\\scheduleurm\\state",
+  "source_summary_json": "artifacts/remote_evidence/v20_closure_20261214/v20_paris_danton_fix_summary.json",
+  "task_id_range": [
+    "t46197",
+    "t46265"
+  ],
+  "counts": {
+    "total_records": 69,
+    "done": 16,
+    "done_p10_batches": 4,
+    "done_p10b_batches": 12,
+    "failed": 12,
+    "cancelled": 41,
+    "cancelled_unstarted": 41,
+    "cancelled_timing_breakdown": {
+      "before_first_start": 16,
+      "idle_gap_between_batches": 20,
+      "overlapping_active_execution": 5
+    },
+    "cancelled_waves": [
+      {
+        "timestamp_cst": "2026-12-14 20:14:05 +0800",
+        "category": "before_first_start",
+        "count": 16
+      },
+      {
+        "timestamp_cst": "2026-12-14 20:48:47 +0800",
+        "category": "idle_gap_between_batches",
+        "count": 10
+      },
+      {
+        "timestamp_cst": "2026-12-14 21:01:39 +0800",
+        "category": "idle_gap_between_batches",
+        "count": 10
+      },
+      {
+        "timestamp_cst": "2026-12-14 21:44:22 +0800",
+        "category": "overlapping_active_execution",
+        "count": 5
+      }
+    ],
+    "status_counts": {
+      "cancelled": 41,
+      "done": 16,
+      "failed": 12
+    },
+    "status_by_node": {
+      "cancelled@unassigned": 41,
+      "done@gpu1": 16,
+      "failed@gpu2": 12
+    }
+  },
+  "timing_windows_cst": {
+    "first_any_task_started_cst": "2026-12-14 20:23:32 +0800",
+    "last_any_task_finished_cst": "2026-12-14 21:47:44 +0800",
+    "done_started_min_cst": "2026-12-14 20:23:32 +0800",
+    "done_finished_min_cst": "2026-12-14 20:29:22 +0800",
+    "done_finished_max_cst": "2026-12-14 21:47:44 +0800",
+    "failed_started_min_cst": "2026-12-14 21:10:39 +0800",
+    "failed_finished_max_cst": "2026-12-14 21:33:24 +0800",
+    "cancelled_finished_min_cst": "2026-12-14 20:14:05 +0800",
+    "cancelled_finished_max_cst": "2026-12-14 21:44:22 +0800"
+  },
+  "summary_json_derived_totals": {
+    "p10_360s_runs": 200,
+    "p10_360s_breakdown": "40 fixed-timing baselines (20 seeds x 2 bypass) + 160 pressure runs (4 arms x 20 seeds x 2 bypass)",
+    "p10b_static_runs": 600,
+    "p10b_static_breakdown": "200 fixed-timing baselines (100 events x 2 bypass) + 400 pressure runs (2 arms x 100 events x 2 bypass)",
+    "total_completed_sumo_runs": 800,
+    "total_fixed_timing_baseline_runs": 240,
+    "total_pressure_runs": 560,
+    "summary_teleports_total": 0,
+    "summary_collision_steps_total": 0,
+    "summary_safety_violations_total": 0
+  },
+  "provenance_notes": {
+    "done_batches": "16 completed batches on gpu1 (4 p10 + 12 p10b; started 2026-12-14 20:23:32 +0800, finished 2026-12-14 20:29:22 +0800 to 2026-12-14 21:47:44 +0800) were ingested exclusively by the summary merger (`v20_paris_danton_fix_summary.json`), covering all 240 fixed-timing baselines and 560 pressure runs.",
+    "cancelled_batches": "41 unstarted duplicate/requeued tasks (41/41 never started) were cancelled prior to final completion across four waves: 16 before the first task started (2026-12-14 20:23:32 +0800), 20 during idle gaps between batches, and 5 overlapping active execution.",
+    "failed_batches": "12 p10b dispatch attempts on gpu2 (2026-12-14 21:10:39 +0800 to 2026-12-14 21:33:24 +0800, after the earlier gpu1 p10 batches had already finished) recorded status=failed in the scheduler queue; the merger read exclusively from the gpu1 completed-batch output directory (`v20_gpu1_r1`), and unarchived host failure internals on gpu2 are not asserted by this queue manifest."
+  },
+  "tasks": [
+    {
+      "task_id": "t46197",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node007",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10 main_b0 501-510",
+      "submitted_at": 1797249218.3843448,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.929162,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.929162,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10_shard --shard-id v20_p10_paris_main_b0_s1 --submode main_b0 --bypass-frac 0.0 --seeds 501-510 --policies Baseline_Fixed,Varaiya_2013_MP_Exact,Varaiya_2013_MP_IncAware_Exact,Gregoire_2015_CA_BP_Exact,Gregoire_2015_CA_BP_IncAware_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10/v20_p10_paris_main_b0_s1.json"
+    },
+    {
+      "task_id": "t46198",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node005",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10 main_b0 511-520",
+      "submitted_at": 1797249220.756242,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.929595,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.929595,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10_shard --shard-id v20_p10_paris_main_b0_s2 --submode main_b0 --bypass-frac 0.0 --seeds 511-520 --policies Baseline_Fixed,Varaiya_2013_MP_Exact,Varaiya_2013_MP_IncAware_Exact,Gregoire_2015_CA_BP_Exact,Gregoire_2015_CA_BP_IncAware_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10/v20_p10_paris_main_b0_s2.json"
+    },
+    {
+      "task_id": "t46199",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node001",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10 div_b1_20 501-510",
+      "submitted_at": 1797249223.6077375,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9296281,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9296281,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10_shard --shard-id v20_p10_paris_div_b1_20_s1 --submode div_b1_20 --bypass-frac 0.2 --seeds 501-510 --policies Baseline_Fixed,Varaiya_2013_MP_Exact,Varaiya_2013_MP_IncAware_Exact,Gregoire_2015_CA_BP_Exact,Gregoire_2015_CA_BP_IncAware_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10/v20_p10_paris_div_b1_20_s1.json"
+    },
+    {
+      "task_id": "t46200",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node007",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10 div_b1_20 511-520",
+      "submitted_at": 1797249227.1162684,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9296565,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9296565,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10_shard --shard-id v20_p10_paris_div_b1_20_s2 --submode div_b1_20 --bypass-frac 0.2 --seeds 511-520 --policies Baseline_Fixed,Varaiya_2013_MP_Exact,Varaiya_2013_MP_IncAware_Exact,Gregoire_2015_CA_BP_Exact,Gregoire_2015_CA_BP_IncAware_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10/v20_p10_paris_div_b1_20_s2.json"
+    },
+    {
+      "task_id": "t46201",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node005",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Baseline_Fixed 201-250",
+      "submitted_at": 1797249230.6893783,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.929678,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.929678,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b0_Baseline_Fixed_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Baseline_Fixed --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b0_Baseline_Fixed_201_250.json"
+    },
+    {
+      "task_id": "t46202",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node001",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Baseline_Fixed 251-300",
+      "submitted_at": 1797249234.341181,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9296997,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9296997,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b0_Baseline_Fixed_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Baseline_Fixed --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b0_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46203",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node007",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Varaiya_Exact 201-250",
+      "submitted_at": 1797249237.8943582,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.929721,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.929721,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b0_Varaiya_Exact_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Varaiya_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b0_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46204",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node005",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Varaiya_Exact 251-300",
+      "submitted_at": 1797249241.5570345,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.929743,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.929743,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b0_Varaiya_Exact_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Varaiya_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b0_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46205",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node001",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Gregoire_Exact 201-250",
+      "submitted_at": 1797249244.431963,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9297647,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9297647,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b0_Gregoire_Exact_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Gregoire_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b0_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46206",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node007",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Gregoire_Exact 251-300",
+      "submitted_at": 1797249248.0074651,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9297867,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9297867,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b0_Gregoire_Exact_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Gregoire_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b0_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46207",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node005",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 201-250",
+      "submitted_at": 1797249251.6072874,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.929813,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.929813,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b20_Baseline_Fixed_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Baseline_Fixed --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_201_250.json"
+    },
+    {
+      "task_id": "t46208",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node001",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 251-300",
+      "submitted_at": 1797249254.9400606,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9298341,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9298341,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b20_Baseline_Fixed_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Baseline_Fixed --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46209",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node007",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 201-250",
+      "submitted_at": 1797249257.4511297,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9298556,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9298556,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b20_Varaiya_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Varaiya_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46210",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node005",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 251-300",
+      "submitted_at": 1797249260.3414366,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9298766,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9298766,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b20_Varaiya_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Varaiya_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46211",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node001",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 201-250",
+      "submitted_at": 1797249263.9827783,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9298978,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9298978,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b20_Gregoire_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Gregoire_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46212",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "node007",
+      "allowed_nodes": [
+        "node007",
+        "node005",
+        "node001"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 251-300",
+      "submitted_at": 1797249267.5971427,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797250445.9299185,
+      "finished_at_cst": "2026-12-14 20:14:05 +0800",
+      "cancelled_at": 1797250445.9299185,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/zhengliang01/scheduleurm_work/v10_sumo_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --shard-id v20_p10b_paris_b20_Gregoire_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Gregoire_Exact --workers 8 --out-json /home/zhengliang01/scheduleurm_work/v10_sumo_stage/results_v20/v20_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46213",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10 main_b0 501-510",
+      "submitted_at": 1797250924.5886662,
+      "started_at": 1797251012.2491944,
+      "started_at_cst": "2026-12-14 20:23:32 +0800",
+      "finished_at": 1797251362.0411398,
+      "finished_at_cst": "2026-12-14 20:29:22 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10_paris_main_b0_s1 --submode main_b0 --bypass-frac 0.0 --seeds 501-510 --policies Baseline_Fixed,Varaiya_2013_MP_Exact,Varaiya_2013_MP_IncAware_Exact,Gregoire_2015_CA_BP_Exact,Gregoire_2015_CA_BP_IncAware_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10/v20_p10_paris_main_b0_s1.json"
+    },
+    {
+      "task_id": "t46214",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10 main_b0 511-520",
+      "submitted_at": 1797250927.7613478,
+      "started_at": 1797251043.6798663,
+      "started_at_cst": "2026-12-14 20:24:03 +0800",
+      "finished_at": 1797251379.9937093,
+      "finished_at_cst": "2026-12-14 20:29:39 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10_paris_main_b0_s2 --submode main_b0 --bypass-frac 0.0 --seeds 511-520 --policies Baseline_Fixed,Varaiya_2013_MP_Exact,Varaiya_2013_MP_IncAware_Exact,Gregoire_2015_CA_BP_Exact,Gregoire_2015_CA_BP_IncAware_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10/v20_p10_paris_main_b0_s2.json"
+    },
+    {
+      "task_id": "t46215",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10 div_b1_20 501-510",
+      "submitted_at": 1797250930.594282,
+      "started_at": 1797251086.3149147,
+      "started_at_cst": "2026-12-14 20:24:46 +0800",
+      "finished_at": 1797251420.1778173,
+      "finished_at_cst": "2026-12-14 20:30:20 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10_paris_div_b1_20_s1 --submode div_b1_20 --bypass-frac 0.2 --seeds 501-510 --policies Baseline_Fixed,Varaiya_2013_MP_Exact,Varaiya_2013_MP_IncAware_Exact,Gregoire_2015_CA_BP_Exact,Gregoire_2015_CA_BP_IncAware_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10/v20_p10_paris_div_b1_20_s1.json"
+    },
+    {
+      "task_id": "t46216",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10 div_b1_20 511-520",
+      "submitted_at": 1797250934.0525813,
+      "started_at": 1797251116.0533314,
+      "started_at_cst": "2026-12-14 20:25:16 +0800",
+      "finished_at": 1797251472.2728179,
+      "finished_at_cst": "2026-12-14 20:31:12 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10_paris_div_b1_20_s2 --submode div_b1_20 --bypass-frac 0.2 --seeds 511-520 --policies Baseline_Fixed,Varaiya_2013_MP_Exact,Varaiya_2013_MP_IncAware_Exact,Gregoire_2015_CA_BP_Exact,Gregoire_2015_CA_BP_IncAware_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10/v20_p10_paris_div_b1_20_s2.json"
+    },
+    {
+      "task_id": "t46217",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Baseline_Fixed 201-250",
+      "submitted_at": 1797250937.4957514,
+      "started_at": 1797251150.829109,
+      "started_at_cst": "2026-12-14 20:25:50 +0800",
+      "finished_at": 1797251450.942678,
+      "finished_at_cst": "2026-12-14 20:30:50 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Baseline_Fixed_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Baseline_Fixed_201_250.json"
+    },
+    {
+      "task_id": "t46218",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Baseline_Fixed 251-300",
+      "submitted_at": 1797250940.7514057,
+      "started_at": 1797251647.0926466,
+      "started_at_cst": "2026-12-14 20:34:07 +0800",
+      "finished_at": 1797252156.280117,
+      "finished_at_cst": "2026-12-14 20:42:36 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Baseline_Fixed_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46219",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Varaiya_Exact 201-250",
+      "submitted_at": 1797250943.7201855,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.7301986,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.7301986,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Varaiya_Exact_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46220",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Varaiya_Exact 251-300",
+      "submitted_at": 1797250947.2805555,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.7306852,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.7306852,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Varaiya_Exact_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46221",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Gregoire_Exact 201-250",
+      "submitted_at": 1797250950.181793,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.7307167,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.7307167,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Gregoire_Exact_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46222",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Gregoire_Exact 251-300",
+      "submitted_at": 1797250952.7227607,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.7307427,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.7307427,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Gregoire_Exact_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46223",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 201-250",
+      "submitted_at": 1797250955.3741455,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.730763,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.730763,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_201_250.json"
+    },
+    {
+      "task_id": "t46224",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 251-300",
+      "submitted_at": 1797250958.9369783,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.7307837,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.7307837,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46225",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 201-250",
+      "submitted_at": 1797250962.682183,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.7308059,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.7308059,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46226",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 251-300",
+      "submitted_at": 1797250965.4586902,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.7308278,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.7308278,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46227",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 201-250",
+      "submitted_at": 1797250968.9738069,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.7308497,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.7308497,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46228",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 251-300",
+      "submitted_at": 1797250972.496278,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797252527.730872,
+      "finished_at_cst": "2026-12-14 20:48:47 +0800",
+      "cancelled_at": 1797252527.730872,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46229",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Varaiya_Exact 201-250",
+      "submitted_at": 1797252893.9836276,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.1894379,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.1894379,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Varaiya_Exact_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46230",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Varaiya_Exact 251-300",
+      "submitted_at": 1797252896.4139967,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.189889,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.189889,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Varaiya_Exact_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46231",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Gregoire_Exact 201-250",
+      "submitted_at": 1797252898.9103174,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.1899223,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.1899223,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Gregoire_Exact_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46232",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Gregoire_Exact 251-300",
+      "submitted_at": 1797252901.5024612,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.1899483,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.1899483,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Gregoire_Exact_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46233",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 201-250",
+      "submitted_at": 1797252904.1114252,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.189988,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.189988,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_201_250.json"
+    },
+    {
+      "task_id": "t46234",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 251-300",
+      "submitted_at": 1797252906.7705717,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.1900086,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.1900086,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46235",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 201-250",
+      "submitted_at": 1797252909.668842,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.1900277,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.1900277,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46236",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 251-300",
+      "submitted_at": 1797252912.4252517,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.190048,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.190048,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46237",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 201-250",
+      "submitted_at": 1797252915.5011804,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.190069,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.190069,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46238",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 251-300",
+      "submitted_at": 1797252918.4456034,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797253299.1900904,
+      "finished_at_cst": "2026-12-14 21:01:39 +0800",
+      "cancelled_at": 1797253299.1900904,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46239",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Varaiya_Exact 201-250",
+      "submitted_at": 1797253467.2929218,
+      "started_at": 1797253847.893313,
+      "started_at_cst": "2026-12-14 21:10:47 +0800",
+      "finished_at": 1797254226.2672787,
+      "finished_at_cst": "2026-12-14 21:17:06 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Varaiya_Exact_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46240",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Varaiya_Exact 251-300",
+      "submitted_at": 1797253469.3899364,
+      "started_at": 1797253895.460275,
+      "started_at_cst": "2026-12-14 21:11:35 +0800",
+      "finished_at": 1797254271.5878272,
+      "finished_at_cst": "2026-12-14 21:17:51 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Varaiya_Exact_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46241",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Gregoire_Exact 201-250",
+      "submitted_at": 1797253471.5595984,
+      "started_at": 1797253959.5071366,
+      "started_at_cst": "2026-12-14 21:12:39 +0800",
+      "finished_at": 1797254297.6175869,
+      "finished_at_cst": "2026-12-14 21:18:17 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Gregoire_Exact_201_250 --bypass-frac 0.0 --id-range 201-250 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46242",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b0 Gregoire_Exact 251-300",
+      "submitted_at": 1797253473.7913787,
+      "started_at": 1797253993.801019,
+      "started_at_cst": "2026-12-14 21:13:13 +0800",
+      "finished_at": 1797254388.6424456,
+      "finished_at_cst": "2026-12-14 21:19:48 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b0_Gregoire_Exact_251_300 --bypass-frac 0.0 --id-range 251-300 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b0_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46243",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 201-250",
+      "submitted_at": 1797253476.0354633,
+      "started_at": 1797254028.70549,
+      "started_at_cst": "2026-12-14 21:13:48 +0800",
+      "finished_at": 1797254317.6027036,
+      "finished_at_cst": "2026-12-14 21:18:37 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_201_250.json"
+    },
+    {
+      "task_id": "t46244",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 251-300",
+      "submitted_at": 1797253478.4312985,
+      "started_at": 1797253839.1878226,
+      "started_at_cst": "2026-12-14 21:10:39 +0800",
+      "finished_at": 1797253841.9220173,
+      "finished_at_cst": "2026-12-14 21:10:41 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46245",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 201-250",
+      "submitted_at": 1797253480.5949001,
+      "started_at": 1797253876.6526396,
+      "started_at_cst": "2026-12-14 21:11:16 +0800",
+      "finished_at": 1797253879.2730458,
+      "finished_at_cst": "2026-12-14 21:11:19 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46246",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 251-300",
+      "submitted_at": 1797253482.9026613,
+      "started_at": 1797254542.3440516,
+      "started_at_cst": "2026-12-14 21:22:22 +0800",
+      "finished_at": 1797254544.6202261,
+      "finished_at_cst": "2026-12-14 21:22:24 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46247",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 201-250",
+      "submitted_at": 1797253485.138854,
+      "started_at": 1797254580.7766829,
+      "started_at_cst": "2026-12-14 21:23:00 +0800",
+      "finished_at": 1797254583.2093852,
+      "finished_at_cst": "2026-12-14 21:23:03 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46248",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 251-300",
+      "submitted_at": 1797253487.4728284,
+      "started_at": 1797254619.4756851,
+      "started_at_cst": "2026-12-14 21:23:39 +0800",
+      "finished_at": 1797254621.8448932,
+      "finished_at_cst": "2026-12-14 21:23:41 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46249",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 251-300",
+      "submitted_at": 1797253478.4312985,
+      "started_at": 1797254480.0220025,
+      "started_at_cst": "2026-12-14 21:21:20 +0800",
+      "finished_at": 1797254482.3446352,
+      "finished_at_cst": "2026-12-14 21:21:22 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46250",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 201-250",
+      "submitted_at": 1797253480.5949001,
+      "started_at": 1797254506.4834788,
+      "started_at_cst": "2026-12-14 21:21:46 +0800",
+      "finished_at": 1797254508.9073505,
+      "finished_at_cst": "2026-12-14 21:21:48 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46251",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 251-300",
+      "submitted_at": 1797253482.9026613,
+      "started_at": 1797255151.7302463,
+      "started_at_cst": "2026-12-14 21:32:31 +0800",
+      "finished_at": 1797255154.1974034,
+      "finished_at_cst": "2026-12-14 21:32:34 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46252",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 201-250",
+      "submitted_at": 1797253485.138854,
+      "started_at": 1797255177.5380187,
+      "started_at_cst": "2026-12-14 21:32:57 +0800",
+      "finished_at": 1797255179.8830245,
+      "finished_at_cst": "2026-12-14 21:32:59 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46253",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 251-300",
+      "submitted_at": 1797253487.4728284,
+      "started_at": 1797255202.0680122,
+      "started_at_cst": "2026-12-14 21:33:22 +0800",
+      "finished_at": 1797255204.3992877,
+      "finished_at_cst": "2026-12-14 21:33:24 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46254",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 251-300",
+      "submitted_at": 1797253478.4312985,
+      "started_at": 1797255074.2357514,
+      "started_at_cst": "2026-12-14 21:31:14 +0800",
+      "finished_at": 1797255076.9371228,
+      "finished_at_cst": "2026-12-14 21:31:16 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46255",
+      "status": "failed",
+      "node": "gpu2",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 201-250",
+      "submitted_at": 1797253480.5949001,
+      "started_at": 1797255109.2158787,
+      "started_at_cst": "2026-12-14 21:31:49 +0800",
+      "finished_at": 1797255111.4975166,
+      "finished_at_cst": "2026-12-14 21:31:51 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46256",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix FINAL5 P10b b20 Baseline_Fixed 251-300",
+      "submitted_at": 1797255241.8977308,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797255862.9463882,
+      "finished_at_cst": "2026-12-14 21:44:22 +0800",
+      "cancelled_at": 1797255862.9463882,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46257",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix FINAL5 P10b b20 Varaiya_Exact 201-250",
+      "submitted_at": 1797255245.1590014,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797255862.9471414,
+      "finished_at_cst": "2026-12-14 21:44:22 +0800",
+      "cancelled_at": 1797255862.9471414,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46258",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix FINAL5 P10b b20 Varaiya_Exact 251-300",
+      "submitted_at": 1797255248.5832613,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797255862.9472098,
+      "finished_at_cst": "2026-12-14 21:44:22 +0800",
+      "cancelled_at": 1797255862.9472098,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46259",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix FINAL5 P10b b20 Gregoire_Exact 201-250",
+      "submitted_at": 1797255251.0844858,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797255862.9472592,
+      "finished_at_cst": "2026-12-14 21:44:22 +0800",
+      "cancelled_at": 1797255862.9472592,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46260",
+      "status": "cancelled",
+      "node": null,
+      "preferred_node": "gpu1",
+      "allowed_nodes": [
+        "gpu1"
+      ],
+      "description": "Paper1 v20 Paris Danton fix FINAL5 P10b b20 Gregoire_Exact 251-300",
+      "submitted_at": 1797255253.4895232,
+      "started_at": null,
+      "started_at_cst": null,
+      "finished_at": 1797255862.9473042,
+      "finished_at_cst": "2026-12-14 21:44:22 +0800",
+      "cancelled_at": 1797255862.9473042,
+      "cancel_reason": "user batch cancel",
+      "last_block_reason": "user batch cancel",
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46261",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 251-300",
+      "submitted_at": 1797253482.9026613,
+      "started_at": 1797255554.0921614,
+      "started_at_cst": "2026-12-14 21:39:14 +0800",
+      "finished_at": 1797255918.1839833,
+      "finished_at_cst": "2026-12-14 21:45:18 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46262",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 201-250",
+      "submitted_at": 1797253485.138854,
+      "started_at": 1797255591.9546666,
+      "started_at_cst": "2026-12-14 21:39:51 +0800",
+      "finished_at": 1797255946.0919921,
+      "finished_at_cst": "2026-12-14 21:45:46 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_201_250.json"
+    },
+    {
+      "task_id": "t46263",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Gregoire_Exact 251-300",
+      "submitted_at": 1797253487.4728284,
+      "started_at": 1797255631.8454227,
+      "started_at_cst": "2026-12-14 21:40:31 +0800",
+      "finished_at": 1797256064.3998713,
+      "finished_at_cst": "2026-12-14 21:47:44 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Gregoire_Exact_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Gregoire_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Gregoire_Exact_251_300.json"
+    },
+    {
+      "task_id": "t46264",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Baseline_Fixed 251-300",
+      "submitted_at": 1797253478.4312985,
+      "started_at": 1797255482.8681488,
+      "started_at_cst": "2026-12-14 21:38:02 +0800",
+      "finished_at": 1797255816.941061,
+      "finished_at_cst": "2026-12-14 21:43:36 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Baseline_Fixed_251_300 --bypass-frac 0.2 --id-range 251-300 --arms Baseline_Fixed --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Baseline_Fixed_251_300.json"
+    },
+    {
+      "task_id": "t46265",
+      "status": "done",
+      "node": "gpu1",
+      "preferred_node": "gpu2",
+      "allowed_nodes": [
+        "gpu1",
+        "gpu2"
+      ],
+      "description": "Paper1 v20 Paris Danton fix P10b b20 Varaiya_Exact 201-250",
+      "submitted_at": 1797253480.5949001,
+      "started_at": 1797255511.1647968,
+      "started_at_cst": "2026-12-14 21:38:31 +0800",
+      "finished_at": 1797255856.9989705,
+      "finished_at_cst": "2026-12-14 21:44:16 +0800",
+      "cancelled_at": null,
+      "cancel_reason": null,
+      "last_block_reason": null,
+      "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 SUMO_HOME=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo PYTHONPATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget:/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/tools PATH=/home/erzhu419/NaturePaper_PINN_ST_envs/sumo-1.25-pytarget/sumo/bin:/usr/local/bin:/usr/bin:/bin /home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/scripts/run_v20_paris_danton_fix_worker.py --mode p10b_shard --net-dir /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/nets --shard-id v20_p10b_paris_b20_Varaiya_Exact_201_250 --bypass-frac 0.2 --id-range 201-250 --arms Varaiya_Exact --workers 2 --out-json /home/erzhu419/scheduleurm_work/v20_paris_fix_stage/results_v20/v20_gpu1_r1/p10b/v20_p10b_paris_b20_Varaiya_Exact_201_250.json"
+    }
+  ]
+}
