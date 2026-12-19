@@ -1,0 +1,174 @@
+panel,series,x,y,ci_lo,ci_hi,aux,unit
+3a_ngsim,peachtree_washout_fnr,0.1s,0.9611,,,,percent
+3a_ngsim,peachtree_washout_fnr,10s,0.0,,,,percent
+3a_ngsim,peachtree_washout_fnr,30s,1.9231,,,,percent
+3a_ngsim,peachtree_washout_fnr,60s,7.6923,,,,percent
+3a_ngsim,peachtree_washout_fnr,300s,68.1818,,,,percent
+3a_ngsim,lankershim_washout_fnr,0.1s,0.5954,,,,percent
+3a_ngsim,lankershim_washout_fnr,10s,0.9317,,,,percent
+3a_ngsim,lankershim_washout_fnr,30s,2.4096,,,,percent
+3a_ngsim,lankershim_washout_fnr,60s,5.042,,,,percent
+3a_ngsim,lankershim_washout_fnr,300s,46.6667,,,,percent
+3a_ngsim,peachtree_occ_fpr,0.1s,8.6061,,,,percent
+3a_ngsim,peachtree_occ_fpr,10s,10.7459,,,ppv_10s=16.34% (76/465),percent
+3a_ngsim,peachtree_occ_fpr,30s,7.3171,,,,percent
+3a_ngsim,peachtree_occ_fpr,60s,5.4701,,,,percent
+3a_ngsim,peachtree_occ_fpr,300s,6.6038,,,,percent
+3a_ngsim,lankershim_occ_fpr,0.1s,12.9159,,,,percent
+3a_ngsim,lankershim_occ_fpr,10s,18.3609,,,ppv_10s=23.95% (273/1140),percent
+3a_ngsim,lankershim_occ_fpr,30s,16.0807,,,,percent
+3a_ngsim,lankershim_occ_fpr,60s,12.8989,,,,percent
+3a_ngsim,lankershim_occ_fpr,300s,11.8519,,,,percent
+3a_ngsim_10s_ppv,alarm_ppv_10s,peachtree,16.344086,,,tp=76;fp=389;alarms=465,percent
+3a_ngsim_10s_ppv,alarm_ppv_10s,lankershim,23.947368,,,tp=273;fp=867;alarms=1140,percent
+3a_udot,pearson_r_stopzone,CycleAvg_4h_Const,-0.0495,,,old_r=-0.0495,pearson_r
+3a_udot,pearson_r_stopzone,CycleAvg_108s_Rolling,0.0274,,,old_r=0.0274,pearson_r
+3a_udot,pearson_r_stopzone,PointQueue,0.572,,,old_r=0.5720,pearson_r
+3a_udot,pearson_r_stopzone,Newell_LTM,0.6018,,,old_r=0.6249,pearson_r
+3a_udot,pearson_r_stopzone,Godunov_CTM,0.6341,,,old_r=0.6341,pearson_r
+3b,hgb_2024-05,Geom. & clock,0.6017,0.5999,0.6051,ece=0.012;M_cens=37,auroc
+3b,hgb_2024-05,Pre-inc. flow,0.6262,0.6228,0.6285,ece=0.0123;M_cens=37,auroc
+3b,hgb_2024-05,Live detector,0.7332,0.7295,0.735,ece=0.0125;M_cens=37,auroc
+3b,hgb_2024-05,+Catalog type,0.7506,0.7477,0.752,ece=0.0119;M_cens=37,auroc
+3b,hgb_2024-05,+Hindsight duration,0.7837,0.7812,0.7854,ece=0.0121;M_cens=37,auroc
+3b,hgb_2024-05,+Hindsight severity,0.843,0.8374,0.8433,ece=0.01;M_cens=37,auroc
+3b,hgb_2024-10,Geom. & clock,0.6089,0.6067,0.613,ece=0.0054;M_cens=44,auroc
+3b,hgb_2024-10,Pre-inc. flow,0.6288,0.6255,0.6321,ece=0.0055;M_cens=44,auroc
+3b,hgb_2024-10,Live detector,0.7428,0.7386,0.7447,ece=0.0044;M_cens=44,auroc
+3b,hgb_2024-10,+Catalog type,0.7589,0.7553,0.76,ece=0.0044;M_cens=44,auroc
+3b,hgb_2024-10,+Hindsight duration,0.7833,0.7799,0.7847,ece=0.0046;M_cens=44,auroc
+3b,hgb_2024-10,+Hindsight severity,0.8453,0.8392,0.8457,ece=0.0056;M_cens=44,auroc
+3b,hgb_2024-11,Geom. & clock,0.5954,0.5931,0.5988,ece=0.0072;M_cens=29,auroc
+3b,hgb_2024-11,Pre-inc. flow,0.6143,0.6123,0.6166,ece=0.0105;M_cens=29,auroc
+3b,hgb_2024-11,Live detector,0.7484,0.7451,0.7495,ece=0.0071;M_cens=29,auroc
+3b,hgb_2024-11,+Catalog type,0.7583,0.7551,0.7595,ece=0.0047;M_cens=29,auroc
+3b,hgb_2024-11,+Hindsight duration,0.7842,0.7815,0.7854,ece=0.0027;M_cens=29,auroc
+3b,hgb_2024-11,+Hindsight severity,0.8516,0.8473,0.8518,ece=0.0046;M_cens=29,auroc
+3c_conformal_2x2,marginal_cov_2x2,static_unstrat,91.15,,,n_obs=13940;empty_obs=0.00%;empty_all=0.00%,percent
+3c_conformal_2x2,marginal_cov_2x2,delayed_unstrat,90.06,,,n_obs=13940;empty_obs=3.23%;empty_all=3.24%,percent
+3c_conformal_2x2,marginal_cov_2x2,static_mondrian,90.1,,,n_obs=13940;empty_obs=0.00%;empty_all=0.00%,percent
+3c_conformal_2x2,marginal_cov_2x2,delayed_mondrian,89.99,,,n_obs=13940;empty_obs=0.00%;empty_all=0.00%,percent
+3c_conformal_2x2,positive_cov_2x2,static_unstrat,1.2,,,ppv_s1=100.00%,percent
+3c_conformal_2x2,positive_cov_2x2,delayed_unstrat,12.82,,,ppv_s1=NA,percent
+3c_conformal_2x2,positive_cov_2x2,static_mondrian,89.82,,,ppv_s1=28.60%,percent
+3c_conformal_2x2,positive_cov_2x2,delayed_mondrian,89.58,,,ppv_s1=26.69%,percent
+3c_conformal_2x2,negative_cov_2x2,static_unstrat,100.0,,,s1_cnt=1;abstain_obs=0.24%,percent
+3c_conformal_2x2,negative_cov_2x2,delayed_unstrat,97.66,,,s1_cnt=0;abstain_obs=4.39%,percent
+3c_conformal_2x2,negative_cov_2x2,static_mondrian,90.13,,,s1_cnt=1755;abstain_obs=56.56%,percent
+3c_conformal_2x2,negative_cov_2x2,delayed_mondrian,90.03,,,s1_cnt=1727;abstain_obs=56.90%,percent
+3c_conformal_2x2,singleton_recall_2x2,static_unstrat,0.08,,,tp=1/1;unstrat,percent
+3c_conformal_2x2,singleton_recall_2x2,delayed_unstrat,0.0,,,tp=0/0;unstrat,percent
+3c_conformal_2x2,singleton_recall_2x2,static_mondrian,40.22,39.47,40.46,"tp=502/1755;sharp29=[502/1272,507/1253];h_miss=5",percent
+3c_conformal_2x2,singleton_recall_2x2,delayed_mondrian,36.94,36.19,37.09,"tp=461/1727;sharp29=[461/1274,464/1251];h_miss=3",percent
+3c_conformal_2x2,pos_in_ambiguous_01_2x2,static_unstrat,14.0,,,of_1248_pos;covered=15,positives
+3c_conformal_2x2,pos_in_ambiguous_01_2x2,delayed_unstrat,160.0,,,of_1248_pos;covered=160,positives
+3c_conformal_2x2,pos_in_ambiguous_01_2x2,static_mondrian,619.0,,,of_1248_pos;covered=1121,positives
+3c_conformal_2x2,pos_in_ambiguous_01_2x2,delayed_mondrian,657.0,,,of_1248_pos;covered=1118,positives
+3c,marginal_cov,1.0,90.73,,,,percent
+3c,marginal_cov,2.0,90.0,,,,percent
+3c,marginal_cov,3.0,90.57,,,,percent
+3c,marginal_cov,4.0,89.53,,,,percent
+3c,marginal_cov,5.0,90.34,,,,percent
+3c,marginal_cov,6.0,89.09,,,,percent
+3c,marginal_cov,7.0,90.17,,,,percent
+3c,marginal_cov,8.0,89.39,,,,percent
+3c,marginal_cov,9.0,90.0,,,,percent
+3c,marginal_cov,10.0,92.57,,,,percent
+3c,marginal_cov,11.0,88.26,,,,percent
+3c,marginal_cov,12.0,89.9,,,,percent
+3c,marginal_cov,13.0,90.14,,,,percent
+3c,marginal_cov,14.0,90.11,,,,percent
+3c,marginal_cov,15.0,89.23,,,,percent
+3c,marginal_cov,16.0,89.49,,,,percent
+3c,marginal_cov,17.0,92.71,,,,percent
+3c,marginal_cov,18.0,88.48,,,,percent
+3c,marginal_cov,19.0,89.29,,,,percent
+3c,marginal_cov,20.0,90.8,,,,percent
+3c,marginal_cov,21.0,89.58,,,,percent
+3c,marginal_cov,22.0,90.74,,,,percent
+3c,marginal_cov,23.0,89.64,,,,percent
+3c,marginal_cov,24.0,90.3,,,,percent
+3c,marginal_cov,25.0,89.9,,,,percent
+3c,marginal_cov,26.0,88.85,,,,percent
+3c,marginal_cov,27.0,90.08,,,,percent
+3c,marginal_cov,28.0,91.32,,,,percent
+3c,marginal_cov,29.0,89.39,,,,percent
+3c,marginal_cov,30.0,90.02,,,,percent
+3c,positive_cov,1.0,93.75,,,,percent
+3c,positive_cov,2.0,88.24,,,,percent
+3c,positive_cov,3.0,77.78,,,,percent
+3c,positive_cov,4.0,92.86,,,,percent
+3c,positive_cov,5.0,90.32,,,,percent
+3c,positive_cov,6.0,87.88,,,,percent
+3c,positive_cov,7.0,96.36,,,,percent
+3c,positive_cov,8.0,84.48,,,,percent
+3c,positive_cov,9.0,80.65,,,,percent
+3c,positive_cov,10.0,89.47,,,,percent
+3c,positive_cov,11.0,97.14,,,,percent
+3c,positive_cov,12.0,94.34,,,,percent
+3c,positive_cov,13.0,91.23,,,,percent
+3c,positive_cov,14.0,87.5,,,,percent
+3c,positive_cov,15.0,89.66,,,,percent
+3c,positive_cov,16.0,85.0,,,,percent
+3c,positive_cov,17.0,85.0,,,,percent
+3c,positive_cov,18.0,90.2,,,,percent
+3c,positive_cov,19.0,87.76,,,,percent
+3c,positive_cov,20.0,93.48,,,,percent
+3c,positive_cov,21.0,92.42,,,,percent
+3c,positive_cov,22.0,94.12,,,,percent
+3c,positive_cov,23.0,88.1,,,,percent
+3c,positive_cov,24.0,85.71,,,,percent
+3c,positive_cov,25.0,89.13,,,,percent
+3c,positive_cov,26.0,80.39,,,,percent
+3c,positive_cov,27.0,87.88,,,,percent
+3c,positive_cov,28.0,90.0,,,,percent
+3c,positive_cov,29.0,93.75,,,,percent
+3c,positive_cov,30.0,86.36,,,,percent
+3c,abstention_01,1.0,52.9,,,,percent
+3c,abstention_01,2.0,47.78,,,,percent
+3c,abstention_01,3.0,45.14,,,,percent
+3c,abstention_01,4.0,60.46,,,,percent
+3c,abstention_01,5.0,59.0,,,,percent
+3c,abstention_01,6.0,59.27,,,,percent
+3c,abstention_01,7.0,58.63,,,,percent
+3c,abstention_01,8.0,57.09,,,,percent
+3c,abstention_01,9.0,55.81,,,,percent
+3c,abstention_01,10.0,53.85,,,,percent
+3c,abstention_01,11.0,57.04,,,,percent
+3c,abstention_01,12.0,60.29,,,,percent
+3c,abstention_01,13.0,56.24,,,,percent
+3c,abstention_01,14.0,57.63,,,,percent
+3c,abstention_01,15.0,56.92,,,,percent
+3c,abstention_01,16.0,49.07,,,,percent
+3c,abstention_01,17.0,50.25,,,,percent
+3c,abstention_01,18.0,63.5,,,,percent
+3c,abstention_01,19.0,68.44,,,,percent
+3c,abstention_01,20.0,62.11,,,,percent
+3c,abstention_01,21.0,63.64,,,,percent
+3c,abstention_01,22.0,64.31,,,,percent
+3c,abstention_01,23.0,41.23,,,,percent
+3c,abstention_01,24.0,33.83,,,,percent
+3c,abstention_01,25.0,58.7,,,,percent
+3c,abstention_01,26.0,57.5,,,,percent
+3c,abstention_01,27.0,68.54,,,,percent
+3c,abstention_01,28.0,54.33,,,,percent
+3c,abstention_01,29.0,55.71,,,,percent
+3c,abstention_01,30.0,66.33,,,,percent
+3d_ca,live_detector_ppv,73.81,33.16,,,alpha=0.05,percent
+3d_ca,live_detector_ppv,56.95,26.69,,,alpha=0.10,percent
+3d_ca,live_detector_ppv,40.18,24.0,,,alpha=0.15,percent
+3d_ca,live_detector_ppv,27.16,20.92,,,alpha=0.20,percent
+3d_ca,plus_type_ppv,71.12,33.85,,,alpha=0.05,percent
+3d_ca,plus_type_ppv,55.29,28.0,,,alpha=0.10,percent
+3d_ca,plus_type_ppv,38.34,24.46,,,alpha=0.15,percent
+3d_ca,plus_type_ppv,24.2,21.3,,,alpha=0.20,percent
+3d_slc_ba,exact_B_A,fh0_ref,-29.5434,,,pA=0.744,veh_h_per_acted
+3d_slc_ba,exact_B_A,fh0_cen,-45.8223,,,pA=0.687,veh_h_per_acted
+3d_slc_ba,exact_B_A,sd0_ref,57.5896,,,pA=0.744,veh_h_per_acted
+3d_slc_ba,exact_B_A,sd0_cen,18.863,,,pA=0.687,veh_h_per_acted
+3d_slc_ba,exact_B_A,sd20_ref,67.0774,,,pA=0.744,veh_h_per_acted
+3d_slc_ba,naive_pool_B,fh0_ref,5.3075,,,,veh_h_per_acted
+3d_slc_ba,naive_pool_B,fh0_cen,3.3467,,,,veh_h_per_acted
+3d_slc_ba,naive_pool_B,sd0_ref,57.7605,,,,veh_h_per_acted
+3d_slc_ba,naive_pool_B,sd0_cen,52.2961,,,,veh_h_per_acted
+3d_slc_ba,naive_pool_B,sd20_ref,96.7269,,,,veh_h_per_acted
