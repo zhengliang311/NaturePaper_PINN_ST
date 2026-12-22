@@ -153,8 +153,14 @@ def compile_v26(
         if m_s8a:
             b8 = re.sub(r"\\setlength\{\\tabcolsep\}\{[0-9.]+pt\}", r"\\setlength{\\tabcolsep}{2.4pt}", m_s8a.group(1))
             body_tex = body_tex[:m_s8a.start()] + b8 + body_tex[m_s8a.end():]
+        # Keep Section 4 + Table S8a heading/prose strictly attached to Table S8a tabular (zero orphaned heading on si_p09)
         body_tex = re.sub(
-            r"(\\section\*\{Section [234]:)",
+            r"(\\section\*\{Section 4:)",
+            r"\\clearpage\n\1",
+            body_tex,
+        )
+        body_tex = re.sub(
+            r"(\\section\*\{Section [23]:)",
             r"\\myneedspace{20\\baselineskip}\n\1",
             body_tex,
         )

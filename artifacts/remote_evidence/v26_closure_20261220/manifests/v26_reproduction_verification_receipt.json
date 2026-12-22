@@ -1,6 +1,6 @@
 {
   "schema": "v26_offline_reproduction_receipt",
-  "generated_utc": "2026-12-22T04:54:51Z",
+  "generated_utc": "2026-12-22T05:19:50Z",
   "scope_note": "Full repository checkout offline rebuild of all v26.0 streamlined manuscript, curated SI, Nature Portfolio Fig. 1, consolidated Fig. 2, upgraded Fig. 5, Fig. 3/4/6/S1, and Source Data outputs from frozen v8..v25 evidence JSONs, verified v25 bibliography registry, and local Natural Earth 1:110 million basemap (zero new SUMO simulations; zero mutations to v10\u2013v25 deliverables). Distinguishes byte-identical SHA-256 checks on text/CSV/JSON and PNG outputs from PDF extracted-text, page-count, and PyMuPDF vector-drawing-count parity.",
   "steps": [
     {
@@ -31,8 +31,8 @@
   "text_and_data_sha256": {
     "paper/manuscript_v26_nature_cities.md": "370936728555acbe",
     "paper/manuscript_v26_nature_cities.tex": "b734ea217a33285b",
-    "paper/supplementary_information_v26.md": "5bc4ab77633c0ee5",
-    "paper/supplementary_information_v26.tex": "cb904c1ec38e5be0",
+    "paper/supplementary_information_v26.md": "25e46910cd7bd648",
+    "paper/supplementary_information_v26.tex": "2bcaadb8e62064cc",
     "paper/source_data_v26/plotted_series_manifest.json": "ed45568f56ce7af6",
     "paper/source_data_v26/Source_Data_Dictionary.csv": "c4c785eb3f91aca1",
     "paper/source_data_v26/Source_Data_Fig1.csv": "ff658acbe427e11c",
@@ -44,23 +44,23 @@
     "paper/source_data_v26/Source_Data_FigS1_osm40.csv": "240bcc31e795fa26"
   },
   "png_sha256": {
-    "paper/figures_v26/Fig1.png": "45354f6a75853ab0",
-    "paper/figures_v26/Fig2.png": "27cb159deaa1120a",
-    "paper/figures_v26/Fig3.png": "5a22ca8cebe372d6",
-    "paper/figures_v26/Fig4.png": "5f6c809a211e7880",
-    "paper/figures_v26/Fig5.png": "26591a4dc67acb1f",
-    "paper/figures_v26/Fig6.png": "a6a577c722aefd0d",
-    "paper/figures_v26/FigS1_osm40.png": "e144f86a49ffbbad"
+    "paper/figures_v26/Fig1.png": "2d222300d74c834c",
+    "paper/figures_v26/Fig2.png": "fec65d90d7ed94d2",
+    "paper/figures_v26/Fig3.png": "b506fca2bce64d90",
+    "paper/figures_v26/Fig4.png": "c684fda41d60dc53",
+    "paper/figures_v26/Fig5.png": "5eb7ac2b24b340b8",
+    "paper/figures_v26/Fig6.png": "05ef19bda3d604bd",
+    "paper/figures_v26/FigS1_osm40.png": "385e8054a0f84d1c"
   },
   "pdf_fingerprints": {
     "paper/manuscript_v26_nature_cities.pdf": {
       "pages": 15,
-      "extracted_text_sha256": "131743deecc15a9dcdcb408e1bef9f2e1021d193898b7933ba73869151e36148",
-      "drawings_total": 2724
+      "extracted_text_sha256": "9f838380d2aeba24cbd6e18e9713e754825394e16cfab5f7d934b7e0fb1ceee2",
+      "drawings_total": 2735
     },
     "paper/supplementary_information_v26.pdf": {
       "pages": 14,
-      "extracted_text_sha256": "6d2d514f041560c5b6f0e3f205cc0530b9b25a337324d77105b5c2a6c3db2ec2",
+      "extracted_text_sha256": "e25a4acc4db95562fd24a373f1ab87950d09c1be96d0289882236eaa75a7b15a",
       "drawings_total": 569
     }
   }

@@ -31,7 +31,7 @@ from scipy.stats import wilcoxon
 
 def _draw_lane_schematic(ax) -> None:
     """Compact road-geometry schematic illustrating single-seed gap rule & Paris XML links."""
-    ax.set_xlim(0, 10)
+    ax.set_xlim(0, 10.45)
     ax.set_ylim(0, 3.35)
     ax.axis("off")
 
@@ -39,13 +39,13 @@ def _draw_lane_schematic(ax) -> None:
     ax.plot([4.58, 4.58], [0.68, 2.26], color="#0F172A", lw=1.8)
     ax.text(4.58, 2.38, "Stop\nline", ha="center", va="bottom", fontsize=5.0, fontweight="bold", color="#0F172A")
     ax.add_patch(Rectangle((2.20, 0.74), 2.36, 1.46, facecolor="#DBEAFE", edgecolor="none", alpha=0.65))
-    ax.text(3.05, 0.28, "≤25 m seed zone", ha="center", va="center", fontsize=5.0, color="#1D4ED8")
+    ax.text(2.90, 0.24, "≤25 m seed zone", ha="center", va="center", fontsize=5.0, color="#1D4ED8")
     ax.add_patch(FancyBboxPatch((3.92, 0.96), 0.54, 0.52, boxstyle="round,pad=0.04", fc="#0F766E", ec="#0F172A", lw=0.6))
     ax.text(4.19, 1.22, "$v_0$", ha="center", va="center", fontsize=5.0, color="white", fontweight="bold")
     ax.add_patch(FancyBboxPatch((1.76, 0.96), 0.54, 0.52, boxstyle="round,pad=0.04", fc="#CBD5E1", ec="#C0392B", lw=0.8, ls="--"))
     ax.text(2.03, 1.22, "$v_1$", ha="center", va="center", fontsize=5.0, color="#7F1D1D", fontweight="bold")
     ax.annotate("", xy=(3.90, 1.22), xytext=(2.32, 1.22), arrowprops=dict(arrowstyle="<->", color="#C0392B", lw=0.9))
-    ax.text(3.11, 1.88, "18 m > 15 m\n(cuts chain)", ha="center", va="center", fontsize=4.65, color="#C0392B", fontweight="bold")
+    ax.text(3.11, 1.88, "18 m > 15 m\n(cuts chain)", ha="center", va="center", fontsize=4.75, color="#C0392B", fontweight="bold")
     ax.text(2.38, 2.98, "Single-seed chain rule", ha="center", va="center", fontsize=5.3, fontweight="bold", color="#1B3B6F")
 
     ax.add_patch(Rectangle((5.25, 0.55), 1.95, 1.92, facecolor="#F1F5F9", edgecolor="#64748B", lw=0.7))
@@ -61,9 +61,9 @@ def _draw_lane_schematic(ax) -> None:
     ax.annotate("", xy=(7.85, 1.51), xytext=(7.20, 1.51), arrowprops=dict(arrowstyle="->", color="#0F766E", lw=1.2))
     ax.plot([7.20, 7.56], [0.87, 0.87], color="#C0392B", lw=1.1)
     ax.text(7.58, 0.87, "×", ha="center", va="center", fontsize=7.2, color="#C0392B", fontweight="bold")
-    ax.text(8.98, 0.83, "Dead-end L0\n(excluded)", ha="center", va="center", fontsize=4.75, color="#C0392B", fontweight="bold")
+    ax.text(9.08, 0.83, "Dead-end L0\n(excluded)", ha="center", va="center", fontsize=4.75, color="#C0392B", fontweight="bold")
     ax.text(7.52, 2.98, "Paris through lanes", ha="center", va="center", fontsize=5.3, fontweight="bold", color="#1B3B6F")
-    ax.text(7.65, 0.22, "Upstream 3L → Downstream 2L", ha="center", va="center", fontsize=4.8, color="#475569")
+    ax.text(7.55, 0.24, "Upstream 3L → Downstream 2L", ha="center", va="center", fontsize=4.8, color="#475569")
 
 
 def build_fig5(mod: Any) -> None:
@@ -120,14 +120,14 @@ def build_fig5(mod: Any) -> None:
         else:
             note = f"−{n_fl}/{n_loc} loc.\n5-s:{n_s5} | ≤70s:{pre70_s1[ck]}"
             col_t = mod.C_SLATE
-        ax.text(i, max(loc_p[i], chn_p[i], lan_p[i], phy_p[i]) + 2.5, note, ha="center", va="bottom", fontsize=4.55, color=col_t, fontweight="bold")
+        ax.text(i, max(loc_p[i], chn_p[i], lan_p[i], phy_p[i]) + 2.5, note, ha="center", va="bottom", fontsize=4.75, color=col_t, fontweight="bold")
 
     ax.set_xticks(x5); ax.set_xticklabels([lb for _, lb in ct_list], fontsize=5.15)
     ax.tick_params(axis="y", labelsize=5.2)
     ax.set_ylim(0, 134)
     ax.set_ylabel("Baseline episodes (%)", fontsize=5.8)
     ax.set_title("1-s primary vs 5-s sensitivity (n = 600)", fontsize=5.50, pad=4)
-    ax.legend(loc="upper left", ncol=1, frameon=True, facecolor="white", framealpha=0.94, edgecolor="none", fontsize=4.60, handlelength=1.1)
+    ax.legend(loc="upper left", ncol=1, frameon=True, facecolor="white", framealpha=0.94, edgecolor="none", fontsize=4.75, handlelength=1.1)
 
     add_sr(fn, rows, "5a", "local_contact_25m", [c for c, _ in ct_list], loc_p, unit="percent")
     add_sr(fn, rows, "5a", "primary_ext_pooled_25m", [c for c, _ in ct_list], chn_p,
@@ -147,7 +147,7 @@ def build_fig5(mod: Any) -> None:
     s2_tbl = v23_aud["stage2_singleton_alert_pre_act_table"]
     pc_all = v25_aud["path_c_per_probe_join"]
     s2_ord = [("bcn1875_b0", "BCN 0%"), ("slc_b0", "SLC 0%"), ("slc_b20", "SLC 20%")]
-    xp2 = np.arange(len(s2_ord)); w_p2 = 0.34
+    xp2 = np.arange(len(s2_ord)); w_p2 = 0.40
     prb_hit_pct = [100.0 * s2_tbl[k]["aug_ipw20_probed_pre_act"] / s2_tbl[k]["aug_ipw20_probed_total"] for k, _ in s2_ord]
     alt_hit_pct = [float(s2_tbl[k]["aug_ipw20_singleton_alerts_pre_act_pct"]) for k, _ in s2_ord]
 
@@ -155,14 +155,14 @@ def build_fig5(mod: Any) -> None:
     ax_p.bar(xp2 + w_p2 / 2, alt_hit_pct, width=w_p2 * 0.90, color=mod.C_NAVY, alpha=0.88, label="All {1} alerts ≤70 s")
     for i, (sk, _) in enumerate(s2_ord):
         d = s2_tbl[sk]
-        ax_p.text(i - w_p2 / 2, prb_hit_pct[i] + 2.8, f"{d['aug_ipw20_probed_pre_act']}/{d['aug_ipw20_probed_total']}", ha="center", va="bottom", fontsize=4.35, fontweight="bold", color=mod.C_CORAL)
-        ax_p.text(i + w_p2 / 2, alt_hit_pct[i] + 2.8, f"{d['aug_ipw20_singleton_alerts_pre_act']}/{d['aug_ipw20_singleton_alerts_total']}", ha="center", va="bottom", fontsize=4.20, fontweight="bold", color=mod.C_NAVY)
+        ax_p.text(i - w_p2 / 2, prb_hit_pct[i] + 2.8, f"{d['aug_ipw20_probed_pre_act']}/{d['aug_ipw20_probed_total']}", ha="center", va="bottom", fontsize=4.75, fontweight="bold", color=mod.C_CORAL)
+        ax_p.text(i + w_p2 / 2, alt_hit_pct[i] + 2.8, f"{d['aug_ipw20_singleton_alerts_pre_act']}/{d['aug_ipw20_singleton_alerts_total']}", ha="center", va="bottom", fontsize=4.75, fontweight="bold", color=mod.C_NAVY)
     ax_p.set_xticks(xp2); ax_p.set_xticklabels([lb for _, lb in s2_ord], fontsize=4.95)
     ax_p.tick_params(axis="y", labelsize=4.9)
     ax_p.set_ylim(0, 114)
     ax_p.set_ylabel("Hit by +70 s (%)", fontsize=5.3)
     ax_p.set_title("Pre-actuation hit share (separated denoms)", fontsize=5.15, pad=4)
-    ax_p.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.94, edgecolor="none", fontsize=4.35, handlelength=0.9)
+    ax_p.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.94, edgecolor="none", fontsize=4.75, handlelength=0.9)
 
     add_sr(fn, rows, "5b_preact_stage2", "probed_alerts_hit_le70s_pct", [k for k, _ in s2_ord], prb_hit_pct,
            auxs=[f"{s2_tbl[k]['aug_ipw20_probed_pre_act']}/{s2_tbl[k]['aug_ipw20_probed_total']}" for k, _ in s2_ord], unit="percent")
@@ -189,8 +189,8 @@ def build_fig5(mod: Any) -> None:
         lo, hi = float(ci95[0]), float(ci95[1])
         ax_c.bar([ci], [mv], width=0.58, color=col, alpha=0.90, yerr=[[mv - lo], [hi - mv]], error_kw=dict(lw=0.75, capsize=1.6, ecolor="#0F172A"))
         yt = max(hi, mv) + 1.1
-        ax_c.text(ci, yt, f"{mv:+.2f}\n({tag})", ha="center", va="bottom", fontsize=4.05, fontweight="bold", color=col, linespacing=1.12)
-    ax_c.set_xticks(xc5); ax_c.set_xticklabels([x[0] for x in c_bars], fontsize=4.35)
+        ax_c.text(ci, yt, f"{mv:+.2f}\n({tag})", ha="center", va="bottom", fontsize=4.75, fontweight="bold", color=col, linespacing=1.25)
+    ax_c.set_xticks(xc5); ax_c.set_xticklabels([x[0] for x in c_bars], fontsize=4.75)
     ax_c.tick_params(axis="y", labelsize=4.9)
     ax_c.set_ylim(-11.5, 31.5)
     ax_c.set_ylabel("Shift-avg. Δ (veh-h)", fontsize=5.3)
@@ -266,6 +266,7 @@ def build_fig5(mod: Any) -> None:
         ("world_homogeneous_pi_cont", "world_true_online_pi_cont", "Live $\\pi_{>i}^{\\mathrm{online}}$", mod.C_TEAL),
     ]
     ax.axhline(90.0, color=mod.C_SLATE, lw=0.80, ls=":", label="Nominal 90% target")
+    world_values = []
     for wi, (wk13, wk25, wlb, wcol) in enumerate(worlds):
         off = (wi - 1.0) * bw
         fracs = []
@@ -280,12 +281,20 @@ def build_fig5(mod: Any) -> None:
         vals = [float(100 * Fraction(frac)) for frac in fracs]
         ec = mod.C_SLATE if wi == 0 else "none"
         ax.bar(x_w + off, vals, width=bw * 0.90, color=wcol, edgecolor=ec, lw=0.4, alpha=0.92, label=wlb)
-        for xi, v in zip(x_w + off, vals):
-            y_off = 3.2 if wi == 1 else 0.7
-            ax.text(xi, v + y_off, f"{v:.1f}", ha="center", va="bottom", fontsize=3.40, fontweight="bold",
-                    color=mod.C_SLATE if wi == 0 else wcol)
+        world_values.append(vals)
         add_sr(fn, rows, "5d_3worlds", wk25, [f"{st}__{arm_clean[ak]}" for st, ak, _, _ in s_groups], vals,
                auxs=[f"frac={frac}" for frac in fracs], unit="percent")
+
+    # Keep the outer values clear of taller central bars and stagger the middle value.
+    for x, group in zip(x_w, zip(*world_values)):
+        for wi, v in enumerate(group):
+            xi = x + (wi - 1) * bw
+            if wi == 1:
+                ax.plot([xi, xi], [v + 0.22, max(group) + 1.40], color=mod.C_NAVY, lw=0.45, alpha=0.65)
+            ax.annotate(f"{v:.1f}", xy=(xi, max(group) if wi == 1 else max(v, group[1])),
+                        xytext=(0, 9.5 if wi == 1 else 2.0), textcoords="offset points",
+                        ha="center", va="bottom", fontsize=4.90, fontweight="bold",
+                        color=(mod.C_SLATE, mod.C_NAVY, mod.C_TEAL)[wi])
 
     # Export complete 4-world true online vs fixed-future coverage audit for B, G, S!
     world_keys = ["world_bar0", "world_pi0", "world_true_online_pi_cont", "world_fixed_future_pi_cont"]
@@ -315,17 +324,18 @@ def build_fig5(mod: Any) -> None:
         0.50, 0.97,
         "Gated online vs fixed future (BCN 0%: 100% across worlds)\n"
         f"{disagreements}/{n_events} label disagreements ({shifts}/{n_events} detected action shifts)",
-        transform=ax.transAxes, ha="center", va="top", fontsize=3.85, color=mod.C_NAVY,
-        bbox=dict(boxstyle="round,pad=0.14", fc="#EFF6FF", ec=mod.C_BLUE, lw=0.55, alpha=0.95),
+        transform=ax.transAxes, ha="center", va="top", fontsize=4.85, color=mod.C_NAVY,
+        bbox=dict(boxstyle="round,pad=0.30", fc="#EFF6FF", ec=mod.C_BLUE, lw=0.55, alpha=0.95),
     )
-    ax.set_xticks(x_w); ax.set_xticklabels([lb for _, _, lb, _ in s_groups], fontsize=4.35)
+    ax.set_xlim(-0.50, 5.50)
+    ax.set_xticks(x_w); ax.set_xticklabels([lb for _, _, lb, _ in s_groups], fontsize=4.75)
     ax.tick_params(axis="y", labelsize=5.1)
     ax.set_ylim(54, 106)
     ax.set_yticks([60, 70, 80, 90, 100])
     ax.set_ylabel("All-event negative coverage (%)", fontsize=5.6)
     ax.set_title("Single-target 3-world coverage ($n = 20$)", fontsize=5.65, pad=4)
     ax.legend(loc="upper center", bbox_to_anchor=(0.50, 0.855), ncol=2, frameon=True, facecolor="white", framealpha=0.94, edgecolor="none",
-              fontsize=4.05, handlelength=0.90, columnspacing=0.45)
+              fontsize=4.85, handlelength=0.90, columnspacing=0.45)
 
     fig.subplots_adjust(left=0.068, right=0.985, top=0.915, bottom=0.110)
     mod.save_fig(fig, "Fig5")
@@ -353,10 +363,12 @@ def build_fig6(mod: Any) -> None:
     # 6a (TOP-LEFT): Left = BCN 0% In-Sample Additive Decomposition (G-P = (B-P) + (G-B))
     #                Right = Pre-Registered Unseen OOS Transfer (t21-t40: BCN 0% OOS + G_noisy & BCN 20% OOS)
     # ------------------------------------------------------------------
-    sub_a = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[0, 0], width_ratios=[1.02, 1.18], wspace=0.28)
+    # Use the top row's gutter for the paired contrasts without changing the bottom row.
+    top = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[0, :], wspace=0.16)
+    sub_a = GridSpecFromSubplotSpec(1, 2, subplot_spec=top[0], width_ratios=[0.98, 1.02], wspace=0.205)
     ax_a1 = fig.add_subplot(sub_a[0])
     ax_a2 = fig.add_subplot(sub_a[1])
-    mod.panel_tag(ax_a1, "a", dx=-0.38, dy=1.08)
+    mod.panel_tag(ax_a1, "a", dx=-0.34, dy=1.08)
 
     b1 = v25_1["strata"]["bcn1875_b0"]["paired_contrasts_20hist"]
     b1_fiel = v25_1["strata"]["bcn1875_b0"]["fieller_surcharge_recovery_G"]
@@ -387,9 +399,9 @@ def build_fig6(mod: Any) -> None:
         bbox=dict(boxstyle="round,pad=0.12", fc="white", ec=mod.C_LGRAY, alpha=0.95),
     )
     ax_a1.set_xticks(xb1)
-    ax_a1.set_xticklabels([lb for _, lb, _ in bcn_bars], fontsize=6.45)
+    ax_a1.set_xticklabels([lb for _, lb, _ in bcn_bars], fontsize=6.25)
     ax_a1.tick_params(axis="y", labelsize=6.35)
-    ax_a1.set_xlim(-0.68, 4.68)
+    ax_a1.set_xlim(-0.47, 4.37)
     ylo_b = min(float(b1[k]["total"]["ci95_t"][0]) for k, _, _ in bcn_bars)
     yhi_b = max(float(b1[k]["total"]["ci95_t"][1]) for k, _, _ in bcn_bars)
     ax_a1.set_ylim(min(-19.0, ylo_b - 6.5), max(31.0, yhi_b + 10.5))
@@ -406,9 +418,9 @@ def build_fig6(mod: Any) -> None:
         (oos20["Aug_IPW20_minus_Censored"]["total"], "P−C", mod.C_AMBER),
         (oos20["Cond_Gated_minus_Aug_IPW20"]["total"], "G−P", mod.C_PURPLE),
     ]
-    xb2 = np.array([0.0, 1.05, 2.15, 3.40, 4.45])
+    xb2 = np.array([0.0, 0.96, 2.03, 3.09, 4.05])
     ax_a2.axhline(0, color=mod.C_SLATE, lw=0.8, ls="--")
-    ax_a2.axvline(2.78, color=mod.C_LGRAY, lw=0.85, ls=":")
+    ax_a2.axvline(2.48, color=mod.C_LGRAY, lw=0.85, ls=":")
     ylo_o, yhi_o = -16.0, 22.0
     for xi, (sd_o, lb_o, col_o) in zip(xb2, oos_items):
         mv = float(sd_o["mean"]); lo, hi = [float(z) for z in sd_o["ci95_t"]]
@@ -417,12 +429,12 @@ def build_fig6(mod: Any) -> None:
                   yerr=[[mv - lo], [hi - mv]], error_kw=dict(lw=0.80, capsize=1.7, ecolor="#0F172A"))
         yt = hi + 0.9 if mv >= 0 else lo - 0.9
         ax_a2.text(xi, yt, f"{mv:+.1f}", ha="center", va="bottom" if mv >= 0 else "top", fontsize=6.25, fontweight="bold", color=col_o)
-    ax_a2.text(1.08, yhi_o - 1.2, "0% bypass", ha="center", va="top", fontsize=6.25, fontweight="bold", color=mod.C_NAVY)
-    ax_a2.text(3.92, yhi_o - 1.2, "20% bypass", ha="center", va="top", fontsize=6.25, fontweight="bold", color=mod.C_PURPLE)
+    ax_a2.text(1.00, yhi_o - 1.2, "0% bypass", ha="center", va="top", fontsize=6.25, fontweight="bold", color=mod.C_NAVY)
+    ax_a2.text(3.45, yhi_o - 1.2, "20% bypass", ha="center", va="top", fontsize=6.25, fontweight="bold", color=mod.C_PURPLE)
     ax_a2.set_xticks(xb2)
-    ax_a2.set_xticklabels([lb for _, lb, _ in oos_items], fontsize=6.45)
+    ax_a2.set_xticklabels([lb for _, lb, _ in oos_items], fontsize=6.25)
     ax_a2.tick_params(axis="y", labelsize=6.35)
-    ax_a2.set_xlim(-0.62, 5.08)
+    ax_a2.set_xlim(-0.48, 4.43)
     ax_a2.set_ylim(ylo_o, yhi_o)
     ax_a2.set_title("Unseen transfer (n=20)", fontsize=6.55, pad=4)
 
@@ -529,7 +541,7 @@ def build_fig6(mod: Any) -> None:
     # 6b (TOP-RIGHT): TOP = BCN 0% single-probe time x approach + Path B later-dep hatch + cycle-by-cycle offset note
     #                 BOTTOM = Shift-clock cumulative delta J(h)
     # ------------------------------------------------------------------
-    sub_b = GridSpecFromSubplotSpec(2, 1, subplot_spec=gs[0, 1], height_ratios=[1.18, 0.96], hspace=0.46)
+    sub_b = GridSpecFromSubplotSpec(2, 1, subplot_spec=top[1], height_ratios=[1.18, 0.96], hspace=0.46)
     ax_b1 = fig.add_subplot(sub_b[0])
     ax_b2 = fig.add_subplot(sub_b[1])
     mod.panel_tag(ax_b1, "b", dx=-0.16, dy=1.14)
@@ -579,10 +591,10 @@ def build_fig6(mod: Any) -> None:
             ax_b1.text(idx_c, 0.45, "~0.0", ha="center", va="bottom", fontsize=6.25, color=mod.C_SLATE)
 
     ax_b1.text(
-        0.99, 0.97,
+        0.98, 0.955,
         f"Later dep.: +4.08 / +1.60 / +1.33\nOffset: {off_p['n_first_cycle_nonzero']}/44 1st & last ({off_p['n_all_post_cutoff_cycles_nonzero']}/44 all; {off_p['nonzero_first_shift_s_median_min_max'][0]:.0f}/{off_p['nonzero_cross_cycle_median_shift_s_median_min_max'][0]:.0f} s)",
         transform=ax_b1.transAxes, ha="right", va="top", fontsize=6.25, color="#1E293B",
-        bbox=dict(boxstyle="round,pad=0.14", fc="#FFF7ED", ec=mod.C_AMBER, lw=0.6, alpha=0.95),
+        bbox=dict(boxstyle="round,pad=0.30", fc="#FFF7ED", ec=mod.C_AMBER, lw=0.6, alpha=0.95),
     )
 
     ax_b1.set_xticks(xb_c)
@@ -728,11 +740,12 @@ def build_fig6(mod: Any) -> None:
         add_sr(fn, rows, "6c", arm_clean6.get(ak, ak), elig, vs, los, his, aux_c, unit="pct_shift_vs_fixed")
 
     slc20_i = elig.index("slc_b20")
+    ex_ante_hi = c1b["strata"]["slc_b20"]["arms"]["ExAnte_NetBenefit"]["traj_n20_all"]["pct_t_ci95"][1]
     ax_c.annotate(
         "Always − Ex-ante:\n−180.9 veh-h (P=0.004)",
-        xy=(slc20_i - 1.5 * bwc, 7.2), xytext=(slc20_i - 0.18, 33.5),
+        xy=(slc20_i - 1.5 * bwc, ex_ante_hi + 1.0), xytext=(slc20_i - 0.40, 35.5),
         ha="center", fontsize=6.35, color=mod.C_CORAL, fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=mod.C_LGRAY, alpha=0.95),
+        bbox=dict(boxstyle="round,pad=0.26", fc="white", ec=mod.C_LGRAY, lw=0.65, alpha=0.95),
         arrowprops=dict(arrowstyle="->", color=mod.C_CORAL, lw=0.70),
     )
     ax_c.set_ylim(-50, 49)

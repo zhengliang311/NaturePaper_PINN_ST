@@ -1,9 +1,9 @@
 You are conducting a comprehensive **Tier-S *Nature Cities* Pre-Submission Audit** combining **Mode A1 (Simulated 3-Referee Panel + Associate Editor)** and **Mode A2 (De-AI, OOD Distribution & Code-Agent-Scar Magnifying Glass)**.
 
-Attached are:
-1. `v26_paper_full_textonly.txt`: The complete text-only manuscript (`Avoidable costs of probing for urban queue spillback`, 2,913 words MainProse, 147-word Abstract, 1,283-word Methods, 50 references, all figure captions & Table 1) AND the complete curated 13-page Supplementary Information (Executive Evidence Dossier, Tables S1–S11, Algorithms S1–S2).
-2. `DISTRIBUTION_PROFILE.md`: Target *Nature Cities* distribution profile anchored by Arora et al. (2026), Wang et al. (2024), Fang et al. (2026), and 2024–2026 sub-category literature.
-3. `ORIGIN_GENESIS.md`: The project's first-principles intellectual lineage and non-claim boundaries.
+Attached is `v26_gemini_review_packet.txt`, containing three complete sections:
+1. **Complete Text-Only Manuscript & Curated SI (`v26.1`, commit `082ea87`)**: `Avoidable costs of probing for urban queue spillback` (2,984 words MainProse, 149-word Abstract, 1,364-word Methods, 15-page rendered PDF, 50 references, all figure captions & Table 1) AND the complete curated 14-page Supplementary Information (Executive Evidence Dossier, Tables S1–S11, unified mathematical Algorithms S1–S2).
+2. **`DISTRIBUTION_PROFILE.md`**: Target *Nature Cities* distribution profile anchored by Arora et al. (2026), Wang et al. (2024), Fang et al. (2026), and 2024–2026 sub-category literature.
+3. **`ORIGIN_GENESIS.md`**: The project's first-principles intellectual lineage and non-claim boundaries.
 
 Please execute BOTH modes rigorously and candidly (no sycophancy; treat this as a real *Nature Cities* editorial gate):
 
@@ -23,7 +23,7 @@ For each referee, list specific **Major (P0/P1)** and **Minor (P2)** points with
 ## PART 2 — MODE A2: De-AI, OOD Distribution & Code-Agent-Scar Magnifying Glass
 
 Apply the **OOD Distribution Litmus Test** (*"Would Arora et al. 2026, Wang et al. 2024, or Fang et al. 2026 ever print this phrasing in Nature Cities?"*) across the ENTIRE Main Text, Figure Captions, Table 1, Methods, and Curated SI:
-1. **Revision / Code-Agent / Engineering QA Scars**: Flag EVERY occurrence of internal jargon, meta-revision phrasing (e.g., `"1-step-fixed Newell LTM"`, `"SHA-256 pre-registered"`, `"63/63 parity"`, `"raw-archive reconciliation <= 6.3e-10"`, `"Tier-2"`, unexplained `"Stage-1/Stage-2"`, telegraphic slashes like `"17/2/1"`, `"pre1-3/pre4/unr1-3/unr4"`, `"BCN/SLC"` in running prose, defensive audit disclaimers). Give exact verbatim quotes and clean *Nature Cities* replacement rewrites!
+1. **Revision / Code-Agent / Engineering QA Scars**: Flag EVERY remaining occurrence of internal jargon, meta-revision phrasing (e.g., `"63/63 parity"`, `"raw-archive reconciliation <= 6.3e-10"`, unexplained `"Stage-1/Stage-2"`, telegraphic slashes like `"17/2/1"`, `"pre1-3/pre4/unr1-3/unr4"`, `"BCN/SLC"` in running prose, defensive audit disclaimers, or version-history artifacts). Give exact verbatim quotes and clean *Nature Cities* replacement rewrites!
 2. **Human WHY vs AI HOW / Number-Density Audit**: Flag paragraphs (especially **Abstract** and **Results**) where dense inline numbers, parenthetical CIs, and repeated p-values obscure the conceptual insight. Provide a concrete, publication-ready rewrite proposal for the **Abstract** ($\le 150$ words) and **Introduction** (~250–300 words) that preserves 100% scientific fidelity while dramatically boosting editorial punch and readability.
 3. **Anti-拧巴 Cohesion & Terminology Audit**: Flag any symbol drift, acronym overload, abrupt transitions between sections (especially from the 5 field archives to the SUMO probing mechanism), or subtle inconsistency between Main Text, Captions, Table 1, Methods, and SI.
 4. **AI Cliché Sweep**: Flag any residual AI-sounding verbs, filler transitions, or mechanical triads.

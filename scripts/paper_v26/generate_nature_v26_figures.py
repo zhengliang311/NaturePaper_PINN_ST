@@ -45,37 +45,93 @@ def _fix_ascii_minus_in_text(s: str) -> str:
     return "".join(parts)
 
 
+def _style_fig3(fig) -> None:
+    loop, udot, _, coverage, daily, frontier, contrast = fig.axes
+    ppv = next(t for t in loop.texts if t.get_text().startswith("10-s alarm PPV"))
+    ppv.set(fontsize=4.5, position=(0.652, 0.795))
+    loop.get_legend().set_bbox_to_anchor((-0.01, 1))
+    # Keep the v26 Newell-LTM label in place of the inherited starred tick and note.
+    ticks = [t.get_text() for t in udot.get_xticklabels()]
+    udot.set_xticklabels(["Newell-LTM" if s == "LTM*" else s for s in ticks])
+    udot.title.set_text(udot.get_title().removesuffix(" (*fixed LTM)"))
+
+    # Use the gap between rows for a two-line banner, keeping the bars and key clear.
+    for ax in (coverage, frontier):
+        box = ax.get_position()
+        ax.set_position([box.x0, box.y0, box.width, box.height + 0.025])
+    bounds = next(t for t in coverage.texts if t.get_text().startswith("29-missing"))
+    bounds.set(text=bounds.get_text().replace(" (+", "\n(+"), fontsize=4.65, y=0.965)
+    bounds.get_bbox_patch().set_boxstyle("round,pad=0.24")
+    coverage.set_ylim(0, 190)
+    coverage.get_legend().set_bbox_to_anchor((0.50, 0.765))
+    for ax in (coverage, daily):
+        for label in ax.get_legend().get_texts():
+            label.set_fontsize(4.2)
+
+    # Keep annotations clear of the upper precision curve and the lower axis.
+    for label in frontier.texts:
+        if label.get_text().startswith("0."):
+            label.set_y(label.get_position()[1] + 2.5)
+    frontier.get_legend().set_bbox_to_anchor((1, 0.09))
+    frontier.get_legend().get_frame().set_alpha(1)
+    contrast.texts[0].arrow_patch.set_connectionstyle("arc3,rad=-0.14")
+
+
+def _style_fig4(fig) -> None:
+    slc, paris, bcn, scale, pressure, bundle, lanes, approaches = fig.axes
+    for ax in (slc, paris, bcn):
+        for label in ax.texts:
+            if "->" in label.get_text():
+                label.set_text(label.get_text().replace("->", "→"))
+    note = next(t for t in bcn.texts if t.get_text().startswith("Grey:"))
+    note.set(fontsize=4.85, position=(0.975, 0.04))
+    note.get_bbox_patch().set_boxstyle("round,pad=0.24")
+    scale.yaxis.label.set_fontsize(4.5)
+    for ax, size in ((pressure, 4.5), (bundle, 4.5), (lanes, 4.5), (approaches, 4.85)):
+        for label in ax.get_legend().get_texts():
+            label.set_fontsize(size)
+    # Reserve headroom above the confidence intervals for the taller keys.
+    bundle.set_ylim(top=39.5)
+    lanes.set_ylim(top=23.5)
+
+
+def _style_figs1(fig) -> None:
+    # Offsets in points from the original map coordinates.
+    offsets = {
+        "Salt Lake City* 473 m": (-21, 18),
+        "New York": (9, -6),
+        "Chicago 138 m": (4, 17),
+        "Los Angeles": (-15, -16),
+        "Houston 102 m": (9, -12),
+        "London": (-30, 8),
+        "Sydney": (6, -13),
+    }
+    for label in fig.axes[0].texts:
+        if label.get_text() in offsets:
+            label.set_position(offsets[label.get_text()])
+        if label.get_fontweight() == "normal":
+            label.set_fontsize(4.6)
+
+
 def _install_v26_save_hook() -> None:
-    """Wrap v25f.save_fig cleanly (zero mutation to v25) to enforce typographic minus & Fig 6a spacing."""
+    """Apply v26 typography to the figures built by frozen helpers before both exports."""
     orig_save = v25f.save_fig
 
     def _v26_save_fig(fig, stem: str) -> None:
-        # Polish P9: widen Fig 6a left subpanel internally (preserving outer bbox so embedded Arial stays >= 6.11 pt!)
-        if stem == "Fig6" and len(fig.axes) >= 2:
-            ax0, ax1 = fig.axes[0], fig.axes[1]
-            p0, p1 = ax0.get_position(), ax1.get_position()
-            ax0.set_position([p0.x0, p0.y0, p0.width + 0.014, p0.height])
-            ax1.set_position([p1.x0 + 0.014, p1.y0, p1.width - 0.014, p1.height])
+        if stem == "Fig3":
+            _style_fig3(fig)
+        elif stem == "Fig4":
+            _style_fig4(fig)
+        elif stem == "FigS1_osm40":
+            _style_figs1(fig)
         for ax in fig.axes:
-            if stem == "Fig3":
-                # The inherited UDOT panel pairs a starred tick with a revision note.
-                labels = [tick.get_text() for tick in ax.get_xticklabels()]
-                if "LTM*" in labels:
-                    ax.set_xticklabels(["Newell-LTM" if s == "LTM*" else s for s in labels])
-            for t in [ax.title, *ax.texts]:
+            leg = ax.get_legend()
+            legend_texts = leg.get_texts() if leg is not None else []
+            for t in [ax.title, *ax.texts, *legend_texts]:
                 old = t.get_text()
                 new = _fix_ascii_minus_in_text(old)
-                if stem == "Fig3":
-                    new = new.replace(" (*fixed LTM)", "").replace("fixed-LTM", "Newell-LTM").replace("1-step-fixed", "Newell-LTM")
                 if new != old:
                     t.set_text(new)
-            leg = ax.get_legend()
-            if leg is not None:
-                for t in leg.get_texts():
-                    old = t.get_text()
-                    new = _fix_ascii_minus_in_text(old)
-                    if new != old:
-                        t.set_text(new)
         orig_save(fig, stem)
 
     v25f.save_fig = _v26_save_fig

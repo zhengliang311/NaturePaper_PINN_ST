@@ -164,9 +164,10 @@ def build_fig1(mod: Any) -> None:
         (11.4, "Critical\ncross-street", mod.C_CORAL, "Blocked by\nspillback queue"),
         (17.5, "Downstream\nblockage", "#991B1B", "Localized supply\nloss $[t_0, t_c)$"),
     ):
-        ax_a.add_patch(Rectangle((cx - 0.58, 4.86), 1.16, 3.04, fc="#E2E8F0", ec="#94A3B8", lw=0.6, zorder=2))
+        ax_a.add_patch(Rectangle((cx - 0.58, 5.40), 1.16, 2.50, fc="#E2E8F0", ec="#94A3B8", lw=0.6, zorder=2))
         ax_a.add_patch(Rectangle((cx - 0.58, 6.08), 1.16, 1.06, fc="#CBD5E1", ec="none", zorder=2.5))
-        ax_a.text(cx, 5.18, clbl, ha="center", va="center", fontsize=5.25, fontweight="bold", color=ccol, zorder=4)
+        _rbox(ax_a, cx - 0.76, 4.98, 1.52, 0.84, fc="#E2E8F0", ec="#94A3B8", lw=0.6, pad=0.05, zorder=3)
+        ax_a.text(cx, 5.40, clbl, ha="center", va="center", fontsize=5.85, fontweight="bold", color=ccol, linespacing=1.25, zorder=4)
         if csub:
             ax_a.text(cx, 8.32, csub, ha="center", va="center", fontsize=5.00, color="#334155", zorder=4)
 
@@ -192,11 +193,11 @@ def build_fig1(mod: Any) -> None:
     ax_a.text(17.50, 6.61, "×", ha="center", va="center", fontsize=10.0, fontweight="bold", color="#991B1B", zorder=7)
 
     # Storage space & 3 Q badges on corridor
-    _rbox(ax_a, 5.10, 4.98, 5.45, 0.84, fc="#FEF3C7", ec=mod.C_AMBER, lw=0.8, pad=0.05, zorder=5)
-    ax_a.text(7.82, 5.40, "Q2: Withholding metering (probing) reveals unmetered\noutcome—yet 37/44 probes cross BEFORE enablement", ha="center", va="center", fontsize=5.05, fontweight="bold", color="#78350F", zorder=6)
+    _rbox(ax_a, 4.85, 4.98, 5.50, 0.84, fc="#FEF3C7", ec=mod.C_AMBER, lw=0.8, pad=0.05, zorder=5)
+    ax_a.text(7.60, 5.40, "Q2: Withholding metering (probing) reveals unmetered\noutcome—yet 37/44 probes cross BEFORE enablement", ha="center", va="center", fontsize=5.05, fontweight="bold", color="#78350F", zorder=6)
 
-    _rbox(ax_a, 12.25, 4.98, 4.45, 0.84, fc="#FEE2E2", ec=mod.C_CORAL, lw=0.8, pad=0.05, zorder=5)
-    ax_a.text(14.48, 5.40, "Q1: Queue extends past reopening\nif $\\Phi < 1$ and $\\Psi = \\Phi + s/w > 1$", ha="center", va="center", fontsize=5.05, fontweight="bold", color="#7F1D1D", zorder=6)
+    _rbox(ax_a, 12.45, 4.98, 4.00, 0.84, fc="#FEE2E2", ec=mod.C_CORAL, lw=0.8, pad=0.05, zorder=5)
+    ax_a.text(14.45, 5.40, "Q1: Queue extends past reopening\nif $\\Phi < 1$ and $\\Psi = \\Phi + s/w > 1$", ha="center", va="center", fontsize=5.05, fontweight="bold", color="#7F1D1D", zorder=6)
 
     # Metering arrow connecting upstream signal to critical link
     _arrow(ax_a, (4.92, 7.56), (10.65, 7.56), color=mod.C_TEAL, lw=1.25, ms=8.5, ls="--", zorder=5)
@@ -309,9 +310,9 @@ def build_fig1(mod: Any) -> None:
     )
 
     # Left Card: Active Headroom Regime (Barcelona in-sample + 40 unseen OOS)
-    _rbox(ax_c, 0.25, 0.25, 11.45, 6.20, fc="#F0FDFA", ec=mod.C_TEAL, lw=1.1, pad=0.06, zorder=2)
-    ax_c.add_patch(FancyBboxPatch((0.29, 5.45), 11.37, 0.95, boxstyle="round,pad=0.04,rounding_size=0.10", fc=mod.C_TEAL, ec="none", zorder=3))
-    ax_c.text(5.98, 5.93, "Regime I · Active metering headroom (Barcelona 0% in-sample & 40 unseen OOS histories)", ha="center", va="center", fontsize=5.85, fontweight="bold", color="white", zorder=4)
+    _rbox(ax_c, 0.25, 0.25, 12.85, 6.20, fc="#F0FDFA", ec=mod.C_TEAL, lw=1.1, pad=0.06, zorder=2)
+    ax_c.add_patch(FancyBboxPatch((0.29, 5.45), 12.77, 0.95, boxstyle="round,pad=0.04,rounding_size=0.10", fc=mod.C_TEAL, ec="none", zorder=3))
+    ax_c.text(6.675, 5.93, "Regime I · Active metering headroom (Barcelona 0% in-sample & 40 unseen OOS histories)", ha="center", va="center", fontsize=5.85, fontweight="bold", color="white", zorder=4)
 
     def _u(v: float, dec: int = 2) -> str:
         s = f"{v:+.{dec}f}"
@@ -327,7 +328,7 @@ def build_fig1(mod: Any) -> None:
         ("Unseen 0% noisy ($G_{\\mathrm{noisy}}-P$)", o0_np, f"{_u(o0_np)} ({o0_nrec:.1f}% rec.)", mod.C_TEAL),
         ("Unseen 20% OSM ($G-P$)", o20_gp, f"{_u(o20_gp)} ({o20_rec:.1f}% rec.)", mod.C_AMBER),
     ]
-    x_zero = 6.95
+    x_zero = 7.65
     scale_x = 0.24
     ax_c.plot([x_zero, x_zero], [1.90, 5.16], color="#64748B", lw=0.85, ls="--", zorder=3)
     for bi, (blbl, bval, btxt, bcol) in enumerate(bar_items):
@@ -336,27 +337,27 @@ def build_fig1(mod: Any) -> None:
         ax_c.add_patch(Rectangle((x_zero - bw, by - 0.19), bw, 0.38, fc=bcol, ec="none", alpha=0.90, zorder=4))
         ax_c.text(0.55, by, blbl, ha="left", va="center", fontsize=5.15, fontweight="bold", color="#0F172A", zorder=5)
         ax_c.text(x_zero + 0.16, by, btxt, ha="left", va="center", fontsize=5.15, fontweight="bold", color=bcol, zorder=5)
-    ax_c.text(5.28, 5.18, "← Delay saved (veh-h/shift)", ha="center", va="bottom", fontsize=4.95, color="#475569", zorder=4)
+    ax_c.text(5.98, 5.10, "← Delay saved (veh-h/shift)", ha="center", va="bottom", fontsize=4.95, color="#475569", zorder=4)
 
     # Bottom caveat strip inside Regime I (Strong-baseline symmetry!)
-    _rbox(ax_c, 0.48, 0.42, 10.98, 1.24, fc="#FEF2F2", ec=mod.C_CORAL, lw=0.8, pad=0.04, zorder=4)
+    _rbox(ax_c, 0.48, 0.42, 12.39, 1.24, fc="#FEF2F2", ec=mod.C_CORAL, lw=0.8, pad=0.04, zorder=4)
     ax_c.text(
-        5.97, 1.04,
+        6.675, 1.04,
         f"In-sample BCN 0%: only {b1_dg['n_cancelled_lagged_obs_up_rho_ge_065']}/{b1_dg['n_cancelled_preact_probes']} cancelled probes hit saturated guards "
         f"({b1_dg['n_cancelled_nonzero_exec_green_delta_vs_P']}/{b1_dg['n_cancelled_preact_probes']} shifted green: {_u(b1_sg, 1)} s/shift).\n"
         f"With exact sensing, cancellation recovers {min(exact_rec):.1f}%–{max(exact_rec):.1f}% ($G-B={b1_gb:.2f}$). "
         f"Noisy sensing recovers {o0_nrec:.1f}% ($G_{{\\mathrm{{noisy}}}}-G={o0_ng:+.2f}$).\n"
         f"Compared with always metering ($G-A$), delay rises $+{b1_ga:.2f}$ in-sample (unseen $+{o0_ga:.2f}$ / $+{o20_ga:.2f}$ veh-h/shift).",
-        ha="center", va="center", fontsize=4.68, fontweight="bold", color="#7F1D1D", linespacing=1.22, zorder=5,
+        ha="center", va="center", fontsize=5.30, fontweight="bold", color="#7F1D1D", linespacing=1.22, zorder=5,
     )
 
     # Right Card: Guard-Saturated Regime & Operational Audit Rule
-    _rbox(ax_c, 12.05, 0.25, 7.70, 6.20, fc="#F8FAFC", ec=mod.C_SLATE, lw=1.1, pad=0.06, zorder=2)
-    ax_c.add_patch(FancyBboxPatch((12.09, 5.45), 7.62, 0.95, boxstyle="round,pad=0.04,rounding_size=0.10", fc=mod.C_SLATE, ec="none", zorder=3))
-    ax_c.text(15.90, 5.93, "Regime II · Guard-saturated (SLC) & audit rule", ha="center", va="center", fontsize=5.85, fontweight="bold", color="white", zorder=4)
+    _rbox(ax_c, 13.45, 0.25, 6.30, 6.20, fc="#F8FAFC", ec=mod.C_SLATE, lw=1.1, pad=0.06, zorder=2)
+    ax_c.add_patch(FancyBboxPatch((13.49, 5.45), 6.22, 0.95, boxstyle="round,pad=0.04,rounding_size=0.10", fc=mod.C_SLATE, ec="none", zorder=3))
+    ax_c.text(16.60, 5.93, "Regime II · Guard-saturated (SLC) & audit rule", ha="center", va="center", fontsize=5.85, fontweight="bold", color="white", zorder=4)
 
     ax_c.text(
-        12.32, 4.18,
+        13.72, 4.18,
         f"Lagged upstream guards saturated:\n"
         f"• SLC 0%: {s0_dg['n_cancelled_lagged_obs_up_rho_ge_065']}/{s0_dg['n_cancelled_preact_probes']} sat. → only {s0_dg['n_cancelled_nonzero_exec_green_delta_vs_P']}/{s0_dg['n_cancelled_preact_probes']} green change\n"
         f"  ($G-P = {s0_gp:+.2f}$, $P_W=0.500$; cov. {s0_cov:.1f}%)\n"
@@ -365,9 +366,9 @@ def build_fig1(mod: Any) -> None:
         ha="left", va="center", fontsize=5.10, color="#1E293B", linespacing=1.34, zorder=4,
     )
 
-    ax_c.plot([12.25, 19.55], [2.72, 2.72], color="#CBD5E1", lw=0.8, zorder=3)
+    ax_c.plot([13.65, 19.55], [2.72, 2.72], color="#CBD5E1", lw=0.8, zorder=3)
     ax_c.text(
-        12.32, 1.50,
+        13.72, 1.50,
         "Four-step agency evaluation rule:\n"
         "1. Monitor through-lanes to enablement; log hits at $w=1$.\n"
         "2. Separate $\\bar{0}$, fixed $\\pi_0$ & live $\\pi_{>i}^{\\mathrm{online}}$ targets.\n"
