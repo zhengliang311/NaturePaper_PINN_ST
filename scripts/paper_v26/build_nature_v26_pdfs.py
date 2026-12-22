@@ -142,8 +142,8 @@ def compile_v26(
             r"\\myneedspace{24\\baselineskip}\n\1",
             body_tex,
         )
-        # Keep Table S3 and Table S10a strictly attached to their tables (zero orphaned headings!)
-        for forced_tbl in ("S3", "S10a"):
+        # Keep Table S3, Table S10a and Table S11 strictly attached to their tables (zero orphaned headings!)
+        for forced_tbl in ("S3", "S10a", "S11"):
             body_tex = re.sub(
                 r"\\myneedspace\{24\\baselineskip\}\s*\n(\\(?:sub)?subsection\*\{Table " + forced_tbl + r"\b)",
                 r"\\clearpage\n\1",

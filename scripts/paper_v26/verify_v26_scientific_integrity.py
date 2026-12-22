@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v26.2 Bounded Technical, Editorial, Visual, Curated-SI & Source-Data Integrity Check.
+"""v26.3 Bounded Technical, Editorial, Visual, Curated-SI & Source-Data Integrity Check.
 
 Explicit scope boundary: Passing this script verifies the specific internal assertions coded
 below (Lean 4 compilation of 30 finite algebraic propositions with zero warnings and zero custom
@@ -176,7 +176,7 @@ def check_manuscript_and_si() -> list[str]:
         r"guard_saturated_all_8", r"min_frac=0\.80",
         r"\bStage-1\b", r"\bStage-2\b", r"statistically null", r"NA_zero_ctrl",
         r"fork parity", r"worker scripts", r"External transfer",
-        r"PreActGatedProbingTheorems\.lean",
+        r"PreActGatedProbingTheorems\.lean", r"\+0\.0473\b",
     ]
     for pat in banned_common:
         for lbl, txt in (("MS", prose_check), ("SI", si)):

@@ -166,9 +166,9 @@ def main() -> int:
     add("|---|---|---|---|---|")
     add(f"| **Q1 · Propagation past reopening** | Two-front shadow iff $\\Phi < 1 \\land \\Psi > 1$; Peachtree 35/148 grow (0/148 first cross), Lankershim 0/226 at-risk (25-m sens.: 2/147, 2/201); UDOT 43.5% post-green; CTM ${ud_c_d['Godunov_CTM']['rmse_stopzone_daymean']:.3f}$ vs Newell LTM ${ud_c_d['Newell_LTM']['rmse_stopzone_daymean']:.3f}$; CA $2.39\\text{{--}}2.77\\times$; Paris $-8.72$ pp (un-hit 9/101 vs 22/135); Austin inconclusive | Fig. 1a, Fig. 2 | Sec. 1–2; Tables S1–S3; Fig. S1 | Fig2, FigS1 |")
     add(f"| **Q2 · Observation grain & conformal recall** | 6-m loop 10-s PPV 16.3%/23.9% vs 300-s washout 68.2%/46.7%; CA AUROC $0.7484$ $[0.7451, 0.7495]$; fixed-set outer 29-missing recall diff $+{ca_j_d['min_pp']:.2f}$ to $+{ca_j_d['max_pp']:.2f}$ pp ($\\alpha=0.10$; $\\alpha=0.05$: 315 vs 316); SLC $\\mathrm{{NB}}_A$ flips $+5.31 \\to -29.54$ | Fig. 3 | Sec. 2–3; Tables S2, S5 | Fig3 |")
-    add("| **Q2→Q3 · Pre-actuation observability** | BCN 37/44 probes (84.6% $\\{1\\}$ alerts) hit $\\le 70$ s carrying $+7.37$ (64.8% sample share; early$-$unres. $+3.38$ $[-4.19,+10.94]$, $P_t=0.362$; identical-prefix 24/37: $+7.31$) vs 7 unresolved ($+4.00$, $2.87\\times$/probe, confounded w/ slot 4); SLC 3-world neg. cov. 64.9%–73.0% (probed 67.0%–73.0%; $+5.6$ pp hist.-paired / $+6.5$ pp pooled) | Fig. 1a, Fig. 5 | Alg. S1–S2; Tables S6–S8a | Fig5 |")
-    add("| **Q3 · Post-window burden & offset co-occurrence** | Uncond. probing adds $+13.96$ $[+6.42, +21.49]$ (BCN 0%); single-probe $+1.51$ in-win vs $+9.86$ post-win; later dep. $+7.00$ (later$-$earlier $+4.15$ $[-0.68,+8.98]$, $P_W=0.0401$; $+4.08$ art., $+1.60$ crit., $+1.33$ up.; $+191/+767=+958$); 43/44 offset shift (39/44 all cycles; no active resync; co-occurrence only) | Fig. 6b | Table S8a–S8b | Fig6 |")
-    add(f"| **Q3 · Threshold redundancy, cancel-only & sparse SLC** | $Q_0+Q_1-1 \\ge +0.0473$ (BCN) / $+0.0143$ (SLC) mathematically locks $\\mathsf{{G}}-\\mathsf{{B}}=0.00$ across 100/100 hist. (pos. cov. still shifts); BCN $\\mathsf{{G}}-\\mathsf{{P}}=\\mathsf{{B}}-\\mathsf{{P}}={b1_gp_d['mean']:+.2f}$ ({b1_fg_d['point_pct']:.1f}% surcharge / 21.4% vs $\\mathsf{{A}}$; **$\\mathsf{{G}}-\\mathsf{{A}}={b1_ga_d['mean']:+.2f}$**, 92.2% abstention, 0/60 vs $\\mathsf{{A}}$); SLC sparse 2/20 nz at 0% (${s0_gp_d['mean']:+.2f}$ $[-76.27,+17.46]$, $P=0.5000$) & 0/20 at 20% ($0.00$); $\\le 236/960$ cont. targets (8 events, 0/960 binary disagr.) | Fig. 1c, Fig. 6a,c–d, Table 1 | Sec. 1; Alg. S2; Tables S9a–S9b | Fig1, Fig6 |")
+    add("| **Q2→Q3 · Pre-actuation observability** | BCN 37/44 probes (84.6% $\\{1\\}$ alerts) hit $\\le 70$ s carrying $+7.37$ (64.8% sample share, incl. **$+4.25$ $[+0.54,+7.95]$, $P_W=0.0182$ on later departures**; early$-$unres. $+3.38$ $[-4.19,+10.94]$, $P_t=0.362$; identical-prefix 24/37: $+7.31$) vs 7 unresolved ($+4.00$, $+2.75$ later dep., $2.87\\times$/probe, confounded w/ slot 4); SLC 3-world neg. cov. 64.9%–73.0% (probed 67.0%–73.0%; $+5.6$ pp hist.-paired / $+6.5$ pp pooled) | Fig. 1a, Fig. 5 | Alg. S1–S2; Tables S6–S8a | Fig5 |")
+    add("| **Q3 · Post-window burden & offset co-occurrence** | Uncond. probing adds $+13.96$ $[+6.42, +21.49]$ (BCN 0%); single-probe $+1.51$ in-win vs $+9.86$ post-win; later dep. $+7.00$ (later$-$earlier $+4.15$ $[-0.68,+8.98]$, $P_W=0.0401$; $+4.08$ art., $+1.60$ crit., $+1.33$ up.; net sum $+191/+767=+958$); 43/44 offset shift (39/44 all cycles; no active resync; co-occurrence only) | Fig. 6b | Table S8a–S8b | Fig6 |")
+    add(f"| **Q3 · Threshold redundancy, cancel-only & sparse SLC** | $Q_0+Q_1-1 \\ge +0.047270$ (BCN) / $+0.014329$ (SLC) mathematically locks $\\mathsf{{G}}-\\mathsf{{B}}=0.00$ across 100/100 hist. (pos. cov. still shifts); BCN $\\mathsf{{G}}-\\mathsf{{P}}=\\mathsf{{B}}-\\mathsf{{P}}={b1_gp_d['mean']:+.2f}$ ({b1_fg_d['point_pct']:.1f}% surcharge / 21.4% vs $\\mathsf{{A}}$; **$\\mathsf{{G}}-\\mathsf{{A}}={b1_ga_d['mean']:+.2f}$**, $\\mathsf{{C}}-\\mathsf{{A}}$ is 92.2%, 0/60 vs $\\mathsf{{A}}$); SLC sparse 2/20 nz at 0% (${s0_gp_d['mean']:+.2f}$ $[-76.27,+17.46]$, $P=0.5000$) & 0/20 at 20% ($0.00$); $\\le 236/960$ cont. targets (8 events, 0/960 binary disagr.) | Fig. 1c, Fig. 6a,c–d, Table 1 | Sec. 1; Alg. S2; Tables S9a–S9b | Fig1, Fig6 |")
     add(f"| **Q3 · Within-corridor 40-history OOS & adverse $\\mathsf{{G}}-\\mathsf{{F}}$** | Frozen 0% model (locked 19 Dec 2026): unseen 0% $\\mathsf{{G}}-\\mathsf{{P}}={o0_gp_d['mean']:+.2f}$ (61.6%, $\\mathsf{{G}}-\\mathsf{{C}}={o0_gc_d['mean']:+.2f}$ $P=0.0078$, $\\mathsf{{G}}-\\mathsf{{A}}={o0_ga_d['mean']:+.2f}$, **$\\mathsf{{G}}-\\mathsf{{F}}$ upstream $+3.70$ $[+1.41,+5.98]$**); 5-s noisy ${o0_np_d['mean']:+.2f}$ (50.8%, 0 elig. neg. alerts); unseen div. (20% win.-elig., 5.53% shift) ${o20_gp_d['mean']:+.2f}$ (66.9%, $\\mathsf{{G}}-\\mathsf{{C}}={o20_gc_d['mean']:+.2f}$ $P=0.0547$, $\\mathsf{{G}}-\\mathsf{{A}}={o20_ga_d['mean']:+.2f}$, **$\\mathsf{{G}}-\\mathsf{{F}}$ bypass $+1.21$ $[+0.52,+1.89]$**) | Fig. 1c, Fig. 6a, Table 1 | Tables S10a–S10b, S11 | Fig1, Fig6 |")
     add("")
 
@@ -189,8 +189,9 @@ def main() -> int:
         "$q_{\\mathrm{in}} = a \\gamma q_{\\mathrm{cap}}$ ($a \\in (0, 1), q_{\\mathrm{res}} = 0$), $s/\\bar{w}_{\\mathrm{sec}}(\\gamma)$ "
         "is strictly decreasing in $\\gamma$, whereas partial residual flow ($q_{\\mathrm{res}} > 0$) can reverse that monotonicity. "
         "Thirty finite algebraic identities—including Proposition 30 checking the three denominator-cleared weighting equalities "
-        "underlying single-step conditional IPW unbiasedness under the external probabilistic assumption $U_i \\perp D_i \\mid (\\mathcal{F}_i, \\mathcal{H}_i)$ "
-        "(for pre-actuation hit indicator $D_i \\in \\{0, 1\\}$, pre-probe filtration $\\mathcal{F}_i$ excluding $U_i$ and slot history $\\mathcal{H}_i$)—were mechanically verified in Lean 4 using only standard foundational axioms (Table S1)."
+        "that, for exact sensing, a specified continuation and one pre-clipping update, yield single-step conditional IPW unbiasedness "
+        "under the external probabilistic assumption $U_i \\perp \\Delta_i(0) \\mid (\\mathcal{F}_i, D_i)$ "
+        "(probe draw independent of potential unmetered update $\\Delta_i(0)$ given pre-draw history $\\mathcal{F}_i$ and pre-actuation status $D_i \\in \\{0, 1\\}$)—were mechanically verified in Lean 4 using only standard foundational axioms (Table S1)."
     )
     add("")
     add("### Table S1 | Evidence-tier boundaries and exact declaration scope of the 30 Lean 4 algebraic checks")
@@ -201,7 +202,7 @@ def main() -> int:
     add("| California retrospective replay | Nov 2024 ($n=13{,}969$, $M=29$ censored), variable 10–470 min window | Exact $2^M$ AUROC bounds, $2\\times 2$ conformal coverage vs $\\{1\\}$ recall & fixed-set $2^{29}$ bounds | Archive-derived end times & duration admission; conditional on fixed issued sets; not live control |")
     add("| Mapped SUMO corridors (3 cities) | SLC (402 m), Paris (202 m, stopped), BCN (151 m); 20 4-shift histories/stratum | Common-seed paired contrasts, 3-world coverage, cancel-only split, 40 unseen within-corridor histories | Assumes $t_0+60$ s dispatch, $t_0+70$ s enablement, 1-s labels when $A_i=0$ & assumed demands |")
     add("| Lean 4 Group A: Kinematics & pressure | Propositions 1–11, 21, 29 (kinematics) & 12–14 (normalized pressure) | Exact algebraic conditions for $\\Phi, \\Psi, \\tau_{\\mathrm{obs}}, \\bar{w}_{\\mathrm{sec}}$, partial-closure reversal & normalized pressure monotonicity | Finite triangular-FD & pressure algebra; does not certify microsimulation physics |")
-    add("| Lean 4 Group B: Threshold, accounting & IPW | Propositions 15–20, 22–28 & 30 (archived in formal-proofs directory) | Positive-cost break-even threshold (Prop. 19), trigger discrepancy (Prop. 22), Shapley/telescoping/variance (Props. 26–28) & denominator-cleared single-step IPW equalities (Props. 20, 30) | Finite algebraic identities only; probabilistic conditioning ($U_i \\perp D_i \\mid \\mathcal{F}_i, \\mathcal{H}_i$) is an external assumption, not proved in Lean |")
+    add("| Lean 4 Group B: Threshold, accounting & IPW | Propositions 15–20, 22–28 & 30 (archived in formal-proofs directory) | Positive-cost break-even threshold (Prop. 19), trigger discrepancy (Prop. 22), Shapley/telescoping/variance (Props. 26–28) & denominator-cleared single-step IPW equalities (Props. 20, 30) | Finite algebraic identities only; conditional independence $U_i \\perp \\Delta_i(0) \\mid (\\mathcal{F}_i, D_i)$ for one pre-clipping update under exact sensing is an external assumption, not proved in Lean |")
     add("")
     add(
         "**Predictor, shift-generation and signal-control specifications.** "
@@ -280,9 +281,13 @@ def main() -> int:
         "station within 6.5 km). Onset propagation evaluates hits on $[t_0, t_0+2\\Delta)$ and $\\ge 75\\%$ validity on "
         "$[t_0, t_c + \\max(60\\,\\mathrm{min}, \\Delta))$. Across the 31 exported phase cells (`Source_Data_Fig2.csv`; 67,228 "
         "gridded incidents and 67,233 gridded comparisons out of 67,249 pairs), $\\Phi \\in [3, 100)$ holds 35.65% of "
-        "incidents (23,976/67,249) and 34.37% of comparison pairs (23,112/67,249); five bins with zero control observations "
-        "are marked unavailable in Source Data. November 2024 forecasting issues **13,969** predictions at $t_0 + 10$ min "
-        "over variable $[t_0+10, t_0+2\\Delta)$ (10–470 min; 1,248 positives [8.95%], $M = 29$ censored; all-missing feature "
+        "incidents (23,976/67,249) and 34.37% of comparison pairs (23,112/67,249); five bins with zero control events "
+        "(among control denominators 107, 118, 40, 54 and 170) are marked unavailable in Source Data. "
+        "*Detection rules:* California flags speed below $\\min(0.75\\,v_0, 45)$ mph with $\\ge 12$ mph drop plus occupancy $> \\max(o_{90}, 8\\%)$, speed $< 35$ mph, or unavailable occupancy comparison; "
+        "Paris flags hourly occupancy $> \\max(P_{90}, 15\\%)$ and $\\ge 5$ pp above the 45-day baseline; "
+        "Austin (direction inferred from sensor chains) flags $v < \\min(0.75\\,v_0, P_{15})$ with $\\ge 5$ mph drop ($v_0 > 8$ mph). "
+        "November 2024 forecasting screens **14,333** candidates (364 pre-issue drops excluded) into **13,969** issued predictions at $t_0 + 10$ min "
+        "over variable $[t_0+10, t_0+2\\Delta)$ (10–470 min; **13,940** observed outcomes, 1,248 positives [8.95%], $M = 29$ censored; all-missing feature "
         "windows encode as 0.0 without a missingness mask). Holding issued sets fixed across all $2^{29}$ completions yields "
         "partial-identification bounds (excluding sampling variance and alternative feedback paths) showing static Mondrian "
         "$\\{1\\}$ recall exceeds delayed Mondrian at $\\alpha = 0.10$: marginal bounds "
@@ -293,6 +298,7 @@ def main() -> int:
         "Observed singleton true positives at $\\alpha = 0.10$ are 502 (static), 467 (immediate-oracle adaptive) and 461 (delayed), "
         "whereas at $\\alpha = 0.05$ static and delayed recover 315 vs 316—confirming delayed adaptation does not universally lower recall across all $\\alpha$ (Table S2). "
         "In **Paris** ($n = 149$ 1-h pairs, 62 day clusters; during-closure $[t_s, t_c)$ vs at-or-after-end $[t_c, t_c+\\Delta)$), "
+        "the four mutually exclusive states (during-only / both / after-only / neither) are **27 / 21 / 9 / 92** on closures vs **9 / 5 / 22 / 113** on comparisons: "
         "the narrow first-hit reversal ($-8.72$ pp, 7 vs 20 discordances, exact McNemar $P = 0.0192$, day-cluster CI $[-15.48, -1.46]$ pp) "
         "coincides with during-closure congestion on 48/149 pairs vs 14/149 controls, though conditioning on remaining un-hit risk sets still leaves 9/101 vs 22/135. "
         "**Austin** 15-min Bluetooth segments ($n = 50$, 6 vs 7 discordances; 18.0% vs 20.0%, $P = 1.0$) are inconclusive."
@@ -329,7 +335,7 @@ def main() -> int:
         else:
             rec_s = f"{rc['reconstructed_singleton_alarm_recall_pct']:.2f}%"
         add(f"| {clb} | Marg. {100*ad['marginal_coverage']:.2f}% / Pos. {100*ad['positive_coverage']:.2f}% | PPV {ppv_s}; abstain {100*ad['all_issued_sets']['ambiguous_two_label_rate']:.2f}%{emp_s} | {rec_s} |")
-    add(f"| **Paris 1-h matched pairs ($n=149$, 62 day clusters)** | Overall prop. {100*pa_p['real_rate']:.2f}% vs {100*pa_p['placebo_rate']:.2f}% ($P={pa_p['mcnemar_exact_two_sided_p']:.4f}$) | Broad post-end {100*pa_sb['real_rate']:.2f}% vs {100*pa_sb['placebo_rate']:.2f}% ($P={pa_sb['mcnemar_exact_two_sided_p']:.2f}$) | **Narrow first-hit {100*pa_sn['real_rate']:.2f}% vs {100*pa_sn['placebo_rate']:.2f}% ($-8.72$ pp, $P={pa_sn['mcnemar_exact_two_sided_p']:.4f}$)** |")
+    add(f"| **Paris 1-h matched pairs ($n=149$, 62 day clusters)** | States (dur./both/aft./none): 27/21/9/92 vs 9/5/22/113 | Overall {100*pa_p['real_rate']:.2f}% vs {100*pa_p['placebo_rate']:.2f}% ($P={pa_p['mcnemar_exact_two_sided_p']:.4f}$); broad {100*pa_sb['real_rate']:.2f}% vs {100*pa_sb['placebo_rate']:.2f}% ($P={pa_sb['mcnemar_exact_two_sided_p']:.2f}$) | **Narrow first-hit {100*pa_sn['real_rate']:.2f}% vs {100*pa_sn['placebo_rate']:.2f}% ($-8.72$ pp, $P={pa_sn['mcnemar_exact_two_sided_p']:.4f}$)** |")
     add("")
 
     # Table S3: NGSIM bounds + Peachtree phase lookup + UDOT clock-aligned Newell LTM
@@ -362,7 +368,7 @@ def main() -> int:
         f"[$P = 0.067$] overall and $+0.75$ pp [$P = 0.409$] post-green vs pooled $+5.53$ / $+2.07$ pp."
     )
     add("")
-    add("| UDOT model (shared CTM-admitted inflow; numerical mass error $< 10^{-9}$) | Development stop-zone RMSE | Confirmation stop-zone RMSE | Confirmation whole-link RMSE | Confirmation $r$ (stop-zone) |")
+    add("| UDOT model (shared CTM-admitted inflow; numerical mass error $< 10^{-9}$) | Development stop-zone RMSE | Confirmation stop-zone RMSE | Confirmation link proxy vs stop-line RMSE | Confirmation $r$ (stop-zone) |")
     add("|---|---:|---:|---:|---:|")
     for mk, mlb in (
         ("CycleAvg_4h_Const", "Cycle-avg 4 h"),
@@ -396,7 +402,7 @@ def main() -> int:
         "**a**, Spatial distribution of 40 sampled $4 \\times 4$ km urban cores colored by median major-arterial spacing ($L_{\\mathrm{major}}$); "
         "navy halos mark the three simulated corridors (Salt Lake City, Paris and Barcelona). "
         "**b**, Sensitivity of city median spacing to intersection definition across a 20-city display subset (all 40 cities in `Source_Data_FigS1_osm40.csv`). "
-        "**c**, Degree-2 simplification cuts extra weakly connected components from 5,941 to 902 (vs 911 path rule; top) and regional spacing shares (bottom)."
+        "**c**, Degree-2 simplification cuts extra weakly connected components (WCC) from 5,941 to 902 (vs 911 path rule; top) and regional spacing shares (bottom)."
     )
     add("")
 
@@ -558,18 +564,21 @@ def main() -> int:
     add("### Table S8a | Barcelona probing decomposition ($J(h)$) and per-probe pre-70 s vs unresolved cost attribution")
     add("")
     pc_b_id = pc_all["bcn1875_b0"]["shift_avg_20hist_stats"]["pre70_identical_prefix_full"]
+    pc_b_pl = pc_all["bcn1875_b0"]["shift_avg_20hist_stats"]["pre70_cohort_post"]
     add(
-        f"Common-definition cumulative delay $J(h; a)$ satisfies exact conservation across windows and approaches (numerical error $< 10^{{-9}}$ veh-h). "
+        f"Common-definition cumulative delay $J(h; a)$ satisfies exact conservation across windows and approaches "
+        f"(maximum within-replay rounded-cell discrepancy $2.9\\times 10^{{-8}}$ veh-h; cross-archive approach-by-window mean discrepancy $6.25\\times 10^{{-10}}$ veh-h). "
         f"Full-policy probing excess **$+13.96$ $[+6.42, +21.49]$ veh-h/shift** (Shapley: $+14.49$ probes, $-0.53$ other) decomposes into single-probe "
         f"in-window $+1.51$ (arterial $+0.006$, $P = 0.89$ vs critical cross $+1.304$, $P = 7.2\\times 10^{{-5}}$), post-window "
         f"$+9.86$ (arterial $+5.111$, critical $+2.744$, upstream $+2.003$; exploratory time $\\times$ approach interaction "
         f"$I = +3.66$ $[+0.77, +6.56]$, Holm $P_t = 0.047, P_W = 0.069$), multi-probe $+3.08$ and forward other $-0.49$. "
         f"Terminal slot 4 (12/12 pre-70 s) was inconclusive ($+0.64$ $[-0.12, +1.40]$, $P_W = 0.160$). Pre-70 s classifications on the "
         f"probing trajectory joined to single-probe perturbations (35 positive on both, 2 probing-only, 1 censored-only, 6 neither; "
-        f"identical-prefix 24/37 subset **${pc_b_id['mean']:+.2f}$** {fci(pc_b_id['ci95_t'], 2)}) yield a **64.8%** sample share for the 37 pre-70 s probes, "
-        f"though the direct paired early-minus-unresolved difference is uncertain (**$+3.38$ $[-4.19, +10.94]$**, $P_t = 0.362$) and terminal-slot "
-        f"concentration confounds the $2.87\\times$ per-probe ratio with remaining exposure time. The final column reports $(y_{{\\mathrm{{act}}}}, y_{{\\mathrm{{cont}}}})$ "
-        f"transitions (`0->0 / 0->1 / 1->0 / 1->1`) among metered unresolved $\\{{1\\}}$ alerts."
+        f"identical-prefix 24/37 sensitivity subset **${pc_b_id['mean']:+.2f}$** {fci(pc_b_id['ci95_t'], 2)}) yield a **64.8%** sample share for the 37 pre-70 s probes—"
+        f"accounting for **${pc_b_pl['mean']:+.2f}$ {fci(pc_b_pl['ci95_t'], 2)} veh-h/shift** ($P_W = {pc_b_pl['wilcoxon_p_unrounded']:.4f}$) specifically on later departures "
+        f"($+6.40$ post-cutoff total, vs $+2.75$ from the 7 unresolved probes)—though the direct paired early-minus-unresolved difference is uncertain "
+        f"(**$+3.38$ $[-4.19, +10.94]$**, $P_t = 0.362$) and terminal-slot concentration confounds the $2.87\\times$ per-probe ratio with remaining exposure time. "
+        f"The final column reports $(y_{{\\mathrm{{act}}}}, y_{{\\mathrm{{cont}}}})$ transitions (`0->0 / 0->1 / 1->0 / 1->1`) among metered unresolved $\\{{1\\}}$ alerts."
     )
     add("")
     add("| Stratum | Probe subset ($n$; Slots 1–3 / Slot 4) | Shift-avg. full [$t_{19}$ CI] | Exact $P_{\\mathrm{W}}$ ($+/-/0$) | Share | Per-probe | Metered unres. $\\to \\pi_{>i}$ (`00/01/10/11`) |")
@@ -603,21 +612,22 @@ def main() -> int:
     add("")
     add(
         f"Per-vehicle alignment across all 44 single-probe replays (74 distinct 5,400-s runs; 0 collisions, teleports or violations; "
-        f"numerical reconciliation error $< 10^{{-9}}$ veh-h) splits the **$+7.0027$ veh-h/shift** later-departing cohort ($t_{{\\mathrm{{dep}}}} > t_2$; "
+        f"within-replay rounded-cell discrepancy $\\le 2.9\\times 10^{{-8}}$ veh-h, cross-archive mean discrepancy $6.25\\times 10^{{-10}}$ veh-h) "
+        f"defines $t_1 = t_0 + 60$ s and $t_2 = \\min(H - 1, t_0 + 1{{,}}200)$ s and splits the **$+7.0027$ veh-h/shift** later-departing cohort ($t_{{\\mathrm{{dep}}}} > t_2$; "
         f"paired later-minus-earlier mean **${lat_m['mean']:+.2f}$** {fci(lat_m['ci95_t'], 2)}, signed-rank $P_W = {lat_m['wilcoxon_p_unrounded']:.4f}$) "
-        f"into affected arterial (**58.2%**, $+4.0783$; mutually exclusive non-arrived: **$+{mex_post['main_affected']['unentered']}$ unentered "
-        f"and $+{mex_post['main_affected']['entered_unfinished']}$ entered-unfinished, sum $+{mex_post['main_affected']['total_non_arrived']}$**; "
-        f"all cohorts: $+{mex_all['main_affected']['unentered']}$ and $+{mex_all['main_affected']['entered_unfinished']}$, sum $+{mex_all['main_affected']['total_non_arrived']}$), "
+        f"into affected arterial (**58.2%**, $+4.0783$; sum of net differences across 44 replays: **$+{mex_post['main_affected']['unentered']}$ unentered "
+        f"and $+{mex_post['main_affected']['entered_unfinished']}$ entered-unfinished, total $+{mex_post['main_affected']['total_non_arrived']}$**; "
+        f"all cohorts: $+{mex_all['main_affected']['unentered']}$ and $+{mex_all['main_affected']['entered_unfinished']}$, total $+{mex_all['main_affected']['total_non_arrived']}$), "
         f"critical cross-street (**22.8%**, $+1.5970$) and upstream cross-street (18.9%, $+1.3264$, spans zero). "
         f"**Signal-offset co-occurrence (median {sp_pers['post_cutoff_cycles_min_median_max'][1]:.0f} post-cutoff cycles; simulated controller returns "
         f"to nominal splits without active offset resynchronization):** nonzero circular shift on **{sp_pers['n_first_cycle_nonzero']}/44** probes "
-        f"on first and final cycles and **{sp_pers['n_all_post_cutoff_cycles_nonzero']}/44** across every cycle (43/1 concordance with nonzero delay; medians "
+        f"on first and final cycles and **{sp_pers['n_all_post_cutoff_cycles_nonzero']}/44** with at least one junction showing nonzero displacement across every evaluated post-cutoff cycle (43/1 concordance with nonzero delay; medians "
         f"**{sp_pers['nonzero_first_shift_s_median_min_max'][0]:.1f} s** first, **{sp_pers['nonzero_cross_cycle_median_shift_s_median_min_max'][0]:.1f} s** "
         f"cross-cycle, **{sp_pers['nonzero_last_cycle_shift_s_median_min_max'][0]:.1f} s** final, **{sp_pers['nonzero_first_rel_offset_shift_s_median_min_max'][0]:.1f} s** "
         f"relative)—documenting observational co-occurrence without separating causal shares."
     )
     add("")
-    add("| Approach class | Pre-window ($t_{\\mathrm{dep}} \\le t_1$) | In-window ($t_1 < t_{\\mathrm{dep}} \\le t_2$) | **Later departures ($t_{\\mathrm{dep}} > t_2$)** [$t_{19}$ CI; $P_{\\mathrm{W}}$] | Post-win sum | Mutually excl. non-arrived (later: unentered / unfinished [total]) |")
+    add("| Approach class | Pre-window ($t_{\\mathrm{dep}} < t_1$) | In-window ($t_1 \\le t_{\\mathrm{dep}} \\le t_2$) | **Later departures ($t_{\\mathrm{dep}} > t_2$)** [$t_{19}$ CI; $P_{\\mathrm{W}}$] | Post-win sum | Mutually excl. non-arrived (later: unentered / unfinished [total]) |")
     add("|---|---:|---:|---|---:|---|")
     for ck_pb in ("main_affected", "crit_cross", "upstream_cross", "downstream_cross"):
         r_pre, r_in, r_po = pb_po[ck_pb]["pre_win"], pb_po[ck_pb]["in_win"], pb_po[ck_pb]["post_win"]
@@ -713,7 +723,7 @@ def main() -> int:
     add("### Table S10a | Pre-registered within-corridor out-of-sample replication (40 unseen Barcelona histories) and 5-s noisy-sensor stress test (frozen 0% model)")
     add("")
     add(
-        f"The replication protocol and frozen model scripts were cryptographically hashed on {fdt_str} (manifests archived in the repository; "
+        f"The replication protocol and frozen model specifications were cryptographically hashed on {fdt_str} (manifests archived in the repository; "
         f"SHA-256 checksums verify file contents rather than independently certifying dispatch chronology). Each stratum ran 20 unseen 4-shift histories "
         f"with disjoint random seeds (1,040 unseen 5,400-s shifts + {v25_2['branch_replays_total']:,} counterfactual branch replays covering fixed-holdout "
         f"and true online continuations; 0 collisions, 0 teleports, 0 safety violations; five-decimal logged-score parity on true online continuation branches). "
@@ -762,7 +772,7 @@ def main() -> int:
     add("### Table S10b | Unseen within-corridor approach-level paired contrasts ($\\mathsf{G}-\\mathsf{P}$, $\\mathsf{G}-\\mathsf{A}$, $\\mathsf{G}-\\mathsf{F}$ and $\\mathsf{G}_{\\mathrm{noisy}}-\\mathsf{P}$; Bonferroni simultaneous 95% CIs & Holm $P$, veh-h/shift)")
     add("")
     add(
-        "Restoring prespecified movement-level contrasts against fixed timing ($\\mathsf{G}-\\mathsf{F}$) reveals two statistically "
+        "Prespecified movement-level contrasts against fixed timing ($\\mathsf{G}-\\mathsf{F}$) reveal two statistically "
         "significant adverse burdens concealed beneath aggregate corridor savings—surviving both Bonferroni and max-$|t|$ bootstrap "
         "simultaneous 95% intervals: **upstream cross-streets lose $+3.70$ $[+1.41, +5.98]$ veh-h/shift** in unseen 0% bypass, and "
         "**diverted bypass traffic loses $+1.21$ $[+0.52, +1.89]$ veh-h/shift** under unseen Carrer de Rosselló diversion."
@@ -782,6 +792,18 @@ def main() -> int:
                 ms = f"${0.0:.{dec}f}$" if abs(raw) < 0.5 * (10.0 ** (-dec)) else f"${raw:+.{dec}f}$"
                 return f"{ms} {fci(v['sim_ci95_bonf_full'], dec)} ({p_inline(v['holm_p_full'])})"
             add(f"| {oos_nice[ok]} | {cls_lbl.get(cn_o, cn_o)} | {_fco('Cond_Gated_minus_Aug_IPW20')} | {_fco('Cond_Gated_minus_Always')} | {_fco('Cond_Gated_minus_Baseline_Fixed')} | {_fco('SensorNoise_minus_Aug_IPW20')} |")
+    add("")
+    o0_ng_t = v25_2["strata"]["bcn1875_b0_oos"]["paired_contrasts_20hist"]["SensorNoise_minus_Cond_Gated"]["total"]
+    o0_gc_cc = v25_2["strata"]["bcn1875_b0_oos"]["paired_contrasts_20hist"]["Cond_Gated_minus_Censored"]["classes"]["crit_cross"]
+    o20_dg_g = v25_2["strata"]["bcn1875_b20_oos"]["arm_diagnostics"]["Cond_PreAct_Gated_IPW20"]
+    add(
+        f"*Additional prespecified contrasts & diagnostics (archived in the repository's unseen-replication summary under `paired_contrasts_20hist` and `arm_diagnostics`):* "
+        f"Noisy minus exact gating averaged ${o0_ng_t['mean']:+.2f}$ {fci(o0_ng_t['ci95_t'], 2)} veh-h/shift (paired $P_W = {o0_ng_t['wilcoxon_p']:.3f}$); "
+        f"unseen 0% critical cross-street $\\mathsf{{G}}-\\mathsf{{C}}$ was ${o0_gc_cc['mean']:+.2f}$ {fci(o0_gc_cc['sim_ci95_bonf_full'], 2)} "
+        f"(mean CI spans 0; Holm signed-rank $P = {o0_gc_cc['holm_p_full']:.4f}$; exploratory $\\mathsf{{G}}_{{\\mathrm{{noisy}}}}-\\mathsf{{C}}$ $+4.26$ $[+0.12, +8.40]$, Holm $P = 0.0156$). "
+        f"Under unseen diversion, {o20_dg_g['n_preact_hit_among_s1']}/{o20_dg_g['n_singleton_1_alerts']} gated alerts were pre-70 s hits and executed green changed on "
+        f"{o20_dg_g['n_cancelled_nonzero_exec_green_delta_vs_P']}/{o20_dg_g['n_cancelled_preact_probes']} cancellation windows."
+    )
     add("")
 
     # Table S11: Clean Simulation Suite & Safety Summary (archived dev/parity moved to archival footnote!)

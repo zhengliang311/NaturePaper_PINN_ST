@@ -369,7 +369,7 @@ def build_fig1(mod: Any) -> None:
               ha="center", va="center", fontsize=6.15, fontweight="bold", color="#7F1D1D")
     ax_c.text(6.175, 1.25, f"G−A = {ga_values} veh-h/shift  (in-sample / unseen 0% / unseen 20%)",
               ha="center", va="center", fontsize=5.65, color="#7F1D1D")
-    ax_c.text(6.175, 0.80, f"Abstention (C−A) accounts for {min(shares):.0f}–{max(shares):.0f}% of G−A.",
+    ax_c.text(6.175, 0.80, f"Policy shift C−A accounts for {min(shares):.0f}–{max(shares):.0f}% of G−A.",
               ha="center", va="center", fontsize=5.75, fontweight="bold", color="#7F1D1D")
 
     # Separate the number of nonzero history contrasts from the probe diagnostics.

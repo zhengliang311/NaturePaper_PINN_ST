@@ -60,7 +60,11 @@ def _style_fig3(fig) -> None:
         box = ax.get_position()
         ax.set_position([box.x0, box.y0, box.width, box.height + 0.025])
     bounds = next(t for t in coverage.texts if t.get_text().startswith("29-missing"))
-    bounds.set(text=bounds.get_text().replace(" (+", "\n(+"), fontsize=4.65, y=0.965)
+    bounds.set(
+        text=bounds.get_text().replace("joint +", "outer +").replace(" (+", "\n(+"),
+        fontsize=4.65,
+        y=0.965,
+    )
     bounds.get_bbox_patch().set_boxstyle("round,pad=0.24")
     coverage.set_ylim(0, 190)
     coverage.get_legend().set_bbox_to_anchor((0.50, 0.765))
@@ -75,6 +79,16 @@ def _style_fig3(fig) -> None:
     frontier.get_legend().set_bbox_to_anchor((1, 0.09))
     frontier.get_legend().get_frame().set_alpha(1)
     contrast.texts[0].arrow_patch.set_connectionstyle("arc3,rad=-0.14")
+    # Sync Fig. 3d net-benefit symbols (NB_A, g_A, c_A, g_all, c_all) with v26 text & captions.
+    contrast.set_title(r"SLC simulation: trigger-conditional $\mathrm{NB}_A$ vs pool avg.", fontsize=5.7, pad=3)
+    c_leg = contrast.get_legend()
+    if c_leg is not None:
+        for lt in c_leg.get_texts():
+            s = lt.get_text()
+            if "B_A" in s:
+                lt.set_text(r"Exact $\mathrm{NB}_A = p_A g_A - (1-p_A)c_A$")
+            elif "G_{\\mathrm{all}}" in s:
+                lt.set_text(r"Pool avg. $p_A g_{\mathrm{all}} - (1-p_A)c_{\mathrm{all}}$")
 
 
 def _style_fig4(fig) -> None:
@@ -179,17 +193,17 @@ def write_dictionary_and_manifest_v26() -> None:
         [
             "Source_Data_Fig1.csv",
             "panel, series, x, y, ci_lo, ci_hi, aux, unit",
-            "Conceptual framework & headline benchmark summary: Barcelona 0% event-relative clock & full-shift delay milestones (1a_clock_benchmarks) and two-regime closed-loop mechanism synthesis across in-sample, 40 unseen out-of-sample histories (0%, 5-s noisy sensor, 20% real-OSM bypass), strong-baseline G-A, and guard-saturated Salt Lake City (1c_regime_synthesis)",
+            "Conceptual framework & headline benchmark summary: Barcelona 0% event-relative clock & full-shift delay milestones (1a_clock_benchmarks) and headroom vs sparse-response closed-loop synthesis across in-sample, 40 unseen out-of-sample histories (0%, 5-s noisy sensor, 20% window-eligible real-OSM diversion), strong-baseline G-A, and sparse-response Salt Lake City (1c_regime_synthesis)",
         ],
         [
             "Source_Data_Fig2.csv",
             "panel, series, x, y, ci_lo, ci_hi, aux, unit",
-            "Two-front kinematic bounds (2a_kinematics), Peachtree 0.5-s exported peak trace from 0.1-s trajectories & complete 148/148 cycle growth distribution with outward bounds plus Lankershim stop-to-move counts (2b), UDOT Signal 7181 arrival timing, 2-lane sensitivity contrasts, and self-contained 5-model matched-inflow RMSE using clock-aligned Newell LTM vs Godunov CTM (2c), complete 31-cell California 5-month 2D phase grid & monthly wedge crude ratios (2d), and grain-separated California 5-min, Paris 1-h reversal, and Austin 15-min matched contrasts (2e)",
+            "Two-front kinematic bounds (2a_kinematics), Peachtree 0.5-s exported peak trace from 0.1-s trajectories & complete 148/148 cycle growth distribution with outward bounds plus Lankershim stop-to-move counts (2b), UDOT Signal 7181 arrival timing, 2-lane sensitivity contrasts, and self-contained 5-model matched-inflow RMSE using clock-aligned Newell LTM vs Godunov CTM (2c), complete 31-cell California 5-month 2D phase grid (five cells with zero control events among control denominators 107, 118, 40, 54, 170 retain machine-readable NA_zero_ctrl in aux) & monthly wedge crude ratios (2d), and grain-separated California 5-min, Paris 1-h reversal, and Austin 15-min matched contrasts (2e)",
         ],
         [
             "Source_Data_Fig3.csv",
             "panel, series, x, y, ci_lo, ci_hi, aux, unit",
-            "Virtual 6-m loop FPR/FNR & 10-s alarm PPVs + UDOT Newell-LTM sub-cycle r (0.6018 vs CTM 0.6341) (3a), California fixed-clock 6-rung sharp 2^M AUROC bounds (3b), Nov 2024 2x2 conformal coverage vs singleton {1} alarm recall with sharp 29-missing deterministic marginal bounds (39.47%-40.46% vs 36.19%-37.09%, +2.38 pp disjoint) and conservative outer same-completion recall difference (+2.99 to +3.67 pp across all feasible missing-alarm overlaps r in {0..3}) & daily delayed Mondrian trace (3c), California {1} PPV frontier & Salt Lake City exact B_A sign flip (3d)",
+            "Virtual 6-m loop FPR/FNR & 10-s alarm PPVs + UDOT Newell-LTM sub-cycle r (0.6018 vs CTM 0.6341) (3a), California fixed-clock 6-rung sharp 2^M AUROC bounds (3b), Nov 2024 2x2 conformal coverage vs singleton {1} alarm recall with sharp 29-missing deterministic marginal bounds (39.47%-40.46% vs 36.19%-37.09%, +2.38 pp disjoint) and conservative outer same-completion recall difference (+2.99 to +3.67 pp across all feasible missing-alarm overlaps r in {0..3}) & daily delayed Mondrian trace (3c), California {1} PPV frontier & Salt Lake City exact NB_A sign flip (3d)",
         ],
         [
             "Source_Data_Fig4.csv",
@@ -199,7 +213,7 @@ def write_dictionary_and_manifest_v26() -> None:
         [
             "Source_Data_Fig5.csv",
             "panel, series, x, y, ci_lo, ci_hi, aux, unit",
-            "Legal end-to-end through-lane connected queue-extension taxonomy n=600 (1-s primary vs 5-s sensitivity & Stage-1 pre-70s hits) (5a), Stage-2 pre-actuation observability separating probe vs singleton-alert denominators (5b), direct per-probe delay attribution comparing pre-70 s already-hit vs unresolved probes (BCN 37 pre-70 s +7.37 [64.8%] vs 7 unresolved +4.00 [2.87x/probe]; SLC 0% +8.03 spans 0; SLC 20% pre-70 s zero delay with 7/8 lagged-guard saturation) (5c), single-target 3-world all-event coverage across Censored, Probe-wt., and Gated plus complete 4-world true online vs fixed-future audit (5d)",
+            "Legal end-to-end through-lane connected queue-extension taxonomy n=600 (1-s primary vs 5-s sensitivity & calibration pre-70s hits) (5a), continuous-shift pre-actuation observability separating probe vs singleton-alert denominators (5b), direct per-probe delay attribution comparing pre-70 s already-hit vs unresolved probes (BCN 37 pre-70 s +7.37 [64.8%] vs 7 unresolved +4.00 [2.87x/probe]; SLC 0% +8.03 spans 0; SLC 20% pre-70 s zero delay with 7/8 lagged-guard saturation) (5c), single-target 3-world all-event coverage across Censored, Probe-wt., and Gated plus complete 4-world true online vs fixed-future audit (5d)",
         ],
         [
             "Source_Data_Fig6.csv",

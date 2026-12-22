@@ -1,7 +1,7 @@
 # Research & Paper Relay Roadmap — NaturePaper_PINN_ST (Paper 1)
 
 ## 1. First-Principles North Star & Verbatim Anchors
-- **Repository & Active Branch**: `D:\FFFFFFFFFFFFFFF\NaturePaper_PINN_ST` | Remote `https://github.com/zhengliang311/NaturePaper_PINN_ST.git` | Active branch `codex/v2.2-t1-integrated-v8` (synced to `origin/main` at each milestone; prior `v26.1` commit `422bc30`, upgrading to `v26.2`).
+- **Repository & Active Branch**: `D:\FFFFFFFFFFFFFFF\NaturePaper_PINN_ST` | Remote `https://github.com/zhengliang311/NaturePaper_PINN_ST.git` | Active branch `codex/v2.2-t1-integrated-v8` (synced to `origin/main` at each milestone; converged **`v26.3`** final submission release).
 - **Active Loop**: `paper` (handed off from completed `code` stage upon `v25.0`/`v26.0` closure; ZERO new SUMO simulations required).
 - **Target Venue**: *Nature Cities* (`venue_tier = tier_s`, `manuscript_format = latex`).
 - **Original Conception & Genesis Docs**:
@@ -33,8 +33,7 @@
 - **Round 1 (`batch_001_v26_dual_track_tier_s_audit`) — COMPLETED & CLOSED IN `v26.2`**:
   - Track B1 (`Codex read-only`) + Visual Layout Subagent -> closed in `v26.1` (`422bc30`).
   - Track A (`Gemini Web Neon Max`, Mode A1+A2, `minor_revision`) + Track B2 (`ChatGPT Web 6.3 Astra Pro Max`, Mode B3 Blind 3-Referee + Kill-Argument + executable `V261_B3_Checks.py`, `major_revision`) -> ALL P0/P1/P2 findings triaged & resolved in `v26.2` (zero new simulations).
-- **Round 2 (`batch_002_v26_2_convergence_and_visual_gate`) — NEXT**:
-  - Final Codex `read-only` truth spot-check on `v26.2` MS + SI vs raw JSONs & `V261_B3_Checks.py`.
-  - Track A (`Gemini Web Neon Max`, reusing `0d82749db1ac3616`): Round 2 delta convergence + **Mode A3 150 DPI compressed rendered PDF visual scan** (`review_ms_150dpi.pdf`, `review_si_150dpi.pdf`).
-  - Track B2 (`ChatGPT Web 6.3 Astra Pro Max`, reusing `6b2a2647-7e38-83ee-b880-72266dbc145b`): Round 2 delta re-audit verifying closure of all P0s (`P0.1–P0.3`), P1s, and updated 4-dimension scores & convergence status.
-  - 5-item Pre-Submission Release Checklist & true `while`-loop completion (`status == "completed"`).
+- **Round 2 (`batch_002_v26_2_convergence_and_visual_gate`) — COMPLETED & CONVERGED IN `v26.3` (`status == "completed"`)**:
+  - Track A (`Gemini Web Neon 高 Max`, reusing `0d82749db1ac3616`, Mode A1+A2+A3 29-page 150-DPI visual PDF scan): **`OPEN_P0_COUNT = 0`**, **`OPEN_P1_COUNT = 1`** (`Fig. 3d` symbols), **`minor_revision`**, scores **8.9 / 9.0 / 8.5 (8.7) / 8.7 = 8.78 (8.83)**, explicitly concluding *"scientifically and structurally converged... no Round 3 re-audit needed."*
+  - Track B2 (`ChatGPT Web 6.3 Astra Pro Max`, reusing `6b2a2647-7e38-83ee-b880-72266dbc145b`, Mode B3 Blind Re-Audit + Hostile Kill-Argument + `V262_B3_Delta_Checks.py`): **`OPEN_P0_COUNT = 0`** (**`P0.1: CLOSED, P0.2: CLOSED, P0.3: CLOSED`**), **`minor_revision`**, Hostile Kill-Argument **`No longer fatal`**, accepted retaining Results §§1–3 in Main Text, score **`6.50 -> 7.50`**, 106/106 printed movement cells & 24/24 `G - F` cells matched (`V262_B3_Delta_Checks.py exit 0`).
+  - **Final Surgical Release (`v26.3`)**: Closed ALL 1 Track A P1 + 3 P2s (`Fig. 3d` `NB_A/g_A/c_A`, `Fig. 3c` `outer`, `Fig. S1` `(WCC)`, Methods) AND ALL 6 Track B2 P1s (`P1-A..P1-F`) + 5 P2s + promoted frozen **`+4.25 [+0.54, +7.95]`** (`P_W = 0.0182`) joint early-hit × later-departure result. Passed `verify_v26` (`TOTAL_ERRORS=0`, Lean `30/30`, pytest `178/178`), `verify_v25` (`TOTAL_ERRORS=0`, `162/162`), `run_v26_offline_reproduction_check.py` (`all_verified=True`), `V262_B3_Delta_Checks.py` (`exit 0`), and all 5 Pre-Submission Release Checklist items (only human portal `Author information` remains for journal submission).

@@ -1,0 +1,113 @@
+{
+  "job_id": "d6e12bfa9527421f",
+  "kind": "send",
+  "site": "chatgpt",
+  "tab_id": 791078712,
+  "thread_url": "https://chatgpt.com/c/6b2a2647-7e38-83ee-b880-72266dbc145b",
+  "client_id": "prof-mxo5lumx-kh5lvy58",
+  "expected_model": "6.3 Astra Pro",
+  "select_effort": "max",
+  "model_label": "6.3 Astra Pro",
+  "turn_model_slug": null,
+  "thinking_sec": null,
+  "downgrade_notice": null,
+  "model_downgrade_suspected": false,
+  "model_downgrade_severity": null,
+  "model_downgrade_reason": null,
+  "refusal_suspected": false,
+  "refusal_kind": null,
+  "refusal_reason": null,
+  "tab_hidden_at_submit": true,
+  "stream_stalled": false,
+  "stream_stall_reason": null,
+  "auto_failover_used": false,
+  "failover_from_client_id": null,
+  "failover_from_site": null,
+  "fallback_site": null,
+  "alternate_profiles": [],
+  "failover_recommended": false,
+  "attachment_download_failed": false,
+  "failed_downloads": [],
+  "backup_link_requested": false,
+  "repo_context": null,
+  "repo_context_injected": false,
+  "repo_context_warning": null,
+  "thread_limit_reached": false,
+  "suggested_new_thread_url": "https://chatgpt.com/",
+  "target": {
+    "alias": "NaturePaper_PINN_ST-paper-gpt",
+    "site": "chatgpt",
+    "tab_id": 791078712,
+    "client_id": "prof-mxo5lumx-kh5lvy58",
+    "thread_url": "https://chatgpt.com/c/6b2a2647-7e38-83ee-b880-72266dbc145b",
+    "open_new_tab": false
+  },
+  "delivery_mode": "attach:file_input",
+  "attachment_paths": [
+    "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\v26_2_delta_response.md",
+    "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\v26_2_paper_full_textonly.txt"
+  ],
+  "downloaded_attachments": [
+    {
+      "name": "V262_B3_Revision_Sheet.md",
+      "path": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\attachments\\gpt\\V262_B3_Revision_Sheet.md",
+      "size_bytes": 16658,
+      "sha256": "f0d148a7c5812a1977f51d7c85260b5ad7868b35bffc3ee73fdac1536fc4b22d",
+      "mime": "text/markdown"
+    },
+    {
+      "name": "V262_B3_Delta_Checks.py",
+      "path": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\attachments\\gpt\\V262_B3_Delta_Checks.py",
+      "size_bytes": 14069,
+      "sha256": "3b4230bb6b2cfd5a327cf832ee5a6c9e1eaa83b30dd99e25a8cce0b380c0e8a0",
+      "mime": "text/x-python"
+    },
+    {
+      "name": "V262_B3_Movement_Contrasts.csv",
+      "path": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\attachments\\gpt\\V262_B3_Movement_Contrasts.csv",
+      "size_bytes": 18487,
+      "sha256": "9cf6465896ece14b57acf0b1ad2b954b6477acefbbce336813b30c6473f2630c",
+      "mime": "text/csv"
+    }
+  ],
+  "output_md": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\03_web_review_gpt_kill_arg.md",
+  "response_chars": 32028,
+  "response_sha256": "1a36503129d5a62552b66b974af3bb33f999840e820aa0734da025d01ba8d4e6",
+  "duration_sec": 767.1,
+  "captured_at": "2026-12-22T16:59:33+0800",
+  "assistant_turns_count": 2,
+  "download_debug": [
+    {
+      "summary": {
+        "clicked": 3,
+        "directCount": 0,
+        "hookedCount": 3,
+        "interceptedCount": 0,
+        "sandboxLinksCount": 0,
+        "toastErrors": [],
+        "failedCount": 0
+      }
+    },
+    {
+      "source": "anchor_hook",
+      "url": "blob://https://chatgpt.com/214c54aa-bbb4-4ec3-aa28-c14b32f5b7a0",
+      "attempts": [
+        "tab(include):ok:16658B"
+      ]
+    },
+    {
+      "source": "anchor_hook",
+      "url": "blob://https://chatgpt.com/0a47f376-9fe7-48a6-a797-df4ef45ee6bb",
+      "attempts": [
+        "tab(include):ok:14069B"
+      ]
+    },
+    {
+      "source": "anchor_hook",
+      "url": "blob://https://chatgpt.com/d86910ee-d2c0-4932-95cf-c969e9fc9cde",
+      "attempts": [
+        "tab(include):ok:18487B"
+      ]
+    }
+  ]
+}

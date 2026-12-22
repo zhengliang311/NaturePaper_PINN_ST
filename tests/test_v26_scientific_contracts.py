@@ -258,12 +258,12 @@ def test_v26_table_s11_accounts_for_archived_dev_and_parity_suites() -> None:
 
 
 def test_v26_2_dual_track_tier_s_p0_and_p1_closures() -> None:
-    """Lock Track A (Gemini Web) & Track B2 (ChatGPT Web B3) P0/P1 scientific closures."""
+    """Lock Track A (Gemini Web) & Track B2 (ChatGPT Web B3) P0/P1/P2 scientific & visual closures."""
     ms = MS_MD.read_text(encoding="utf-8")
     si = SI_MD.read_text(encoding="utf-8")
-    # P0.1: exact threshold-redundancy mechanism Q_0 + Q_1 >= 1
-    assert "+0.0473" in ms and "+0.0143" in ms
-    assert "+0.047270" in si and "+0.014329" in si
+    # P0.1 + P2: exact 6-decimal threshold-redundancy lower bounds (never upward-rounded >= +0.0473)
+    assert "+0.047270" in ms and "+0.014329" in ms and "+0.0473" not in ms
+    assert "+0.047270" in si and "+0.014329" in si and "+0.0473" not in si
     assert "291/314" in ms and "292/314" in ms
     # P0.2: contracted SLC sparse-response framing (no 'statistically null' overclaim)
     assert "sparse" in ms.lower() and "smallest attainable" in ms
@@ -271,6 +271,17 @@ def test_v26_2_dual_track_tier_s_p0_and_p1_closures() -> None:
     assert "+3.70" in ms and "+1.21" in ms
     assert "+3.70" in si and "+1.21" in si
     assert "5/5" in ms and "3/5" in ms and "0/5" in ms and "0/6" in ms
-    # P1: complete 4-comparator transparency, <=236 continuation opportunities, zero eligible negs, -23.91%
+    # P1: complete 4-comparator transparency, joint +4.25 gem, <=236 continuation opportunities, zero eligible negs, -23.91%
     assert "60/60" in ms and "at most 236" in ms and "-23.91" in ms
+    assert "+4.25" in ms and "+4.25" in si
     assert "zero eligible negative" in ms and "zero eligible negative" in si
+    # P1-E: distinct within-replay (2.9e-8) and cross-archive (6.25e-10) reconciliation bounds verified against v24 top-level JSON
+    v24_p = ROOT / "artifacts/remote_evidence/v24_closure_20261219/v24_1_bcn_path_ab_summary.json"
+    v24_d = json.loads(v24_p.read_text(encoding="utf-8"))
+    assert "max_marginal_err" in v24_d and abs(float(v24_d["max_marginal_err"]) - 2.9e-8) < 1e-9
+    assert "2.9" in ms and "2.9" in si and "6.25" in ms and "6.25" in si
+    # Track A Mode A3 visual P1: Fig. 3d synced to NB_A / g_A / c_A and Fig. 3c 'outer'
+    d3 = fitz.open(str(FIG_DIR / "Fig3.pdf"))
+    t3 = d3[0].get_text("text")
+    d3.close()
+    assert "NB" in t3 and "outer +2.99" in t3 and "joint +2.99" not in t3

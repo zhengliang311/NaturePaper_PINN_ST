@@ -1,9 +1,9 @@
-schema_version: "26.2.0"
-document_id: "CLAIM-EVIDENCE-LEDGER-v26.2-PAPER1-NATURE-CITIES"
-status: "VERIFIED_V26_2_DUAL_TRACK_TIER_S_AUDIT_CLOSURE"
+schema_version: "26.3.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v26.3-PAPER1-NATURE-CITIES"
+status: "VERIFIED_V26_3_DUAL_TRACK_FINAL_CONVERGENCE_RELEASE"
 target_journal: "Nature Cities"
 audit_date: "2026-12-22"
-baseline_audit_anchor: "v25.0 verified pre-registered closure + v26.1 visual/Codex-B1 closure (422bc30) + v26.2 Dual-Track Tier-S Audit closure (Track A Gemini Web Neon Max A1+A2 + Track B2 ChatGPT Web 6.3 Astra Pro Max B3 + V261_B3_Checks.py; zero new simulations)"
+baseline_audit_anchor: "v25.0 verified pre-registered closure + v26.1/v26.2 Dual-Track Tier-S audits (3ee2c8f) + v26.3 final surgical convergence package closing Track A Mode A3 (1 P1 + 3 P2; 8.83/10) and Track B2 B3 (6 P1 + 5 P2 + V262_B3_Delta_Checks.py; all 3 P0s CLOSED); zero new simulations"
 pre_registration_commits:
   v15_core: "f113386 (2026-12-10 10:46:52 +0800; strictly predates every v15 scheduleurm task)"
   v15_launcher_cli_alignment: "6883caf (2026-12-10 10:48:21 +0800; strictly predates first v15 task t45974)"

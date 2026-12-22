@@ -1,0 +1,71 @@
+{
+  "job_id": "ab7c95cc0594468a",
+  "kind": "send",
+  "site": "gemini",
+  "tab_id": 791078693,
+  "thread_url": "https://gemini.google.com/app/0d82749db1ac3616",
+  "client_id": "prof-mxo5lumx-kh5lvy58",
+  "expected_model": "Neon",
+  "select_effort": "max",
+  "model_label": "Neon 高",
+  "turn_model_slug": null,
+  "thinking_sec": null,
+  "downgrade_notice": null,
+  "model_downgrade_suspected": false,
+  "model_downgrade_severity": null,
+  "model_downgrade_reason": null,
+  "refusal_suspected": false,
+  "refusal_kind": null,
+  "refusal_reason": null,
+  "tab_hidden_at_submit": true,
+  "stream_stalled": false,
+  "stream_stall_reason": null,
+  "auto_failover_used": false,
+  "failover_from_client_id": null,
+  "failover_from_site": null,
+  "fallback_site": null,
+  "alternate_profiles": [],
+  "failover_recommended": false,
+  "attachment_download_failed": false,
+  "failed_downloads": [],
+  "backup_link_requested": false,
+  "repo_context": null,
+  "repo_context_injected": false,
+  "repo_context_warning": null,
+  "thread_limit_reached": false,
+  "suggested_new_thread_url": "https://gemini.google.com/app",
+  "target": {
+    "alias": "NaturePaper_PINN_ST-paper-gemini",
+    "site": "gemini",
+    "tab_id": 791078693,
+    "client_id": "prof-mxo5lumx-kh5lvy58",
+    "thread_url": "https://gemini.google.com/app/0d82749db1ac3616",
+    "open_new_tab": false
+  },
+  "delivery_mode": "attach:file_input",
+  "attachment_paths": [
+    "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\v26_2_delta_response.md",
+    "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\review_ms_150dpi.pdf",
+    "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\review_si_150dpi.pdf"
+  ],
+  "downloaded_attachments": [],
+  "output_md": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_002_v26_2_convergence_and_visual_gate\\03_web_review.md",
+  "response_chars": 34302,
+  "response_sha256": "dbb274b9291c534dd9f0eaeb66204bd859cd169573a089eba21850a289d1b1b7",
+  "duration_sec": 278.4,
+  "captured_at": "2026-12-22T16:50:36+0800",
+  "assistant_turns_count": 3,
+  "download_debug": [
+    {
+      "summary": {
+        "clicked": 0,
+        "directCount": 0,
+        "hookedCount": 0,
+        "interceptedCount": 0,
+        "sandboxLinksCount": 0,
+        "toastErrors": [],
+        "failedCount": 0
+      }
+    }
+  ]
+}
