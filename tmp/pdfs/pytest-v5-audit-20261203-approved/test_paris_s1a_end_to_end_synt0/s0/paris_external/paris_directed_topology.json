@@ -1,0 +1,1 @@
+{"arcs": {"S0": {"iu_ac": "S0", "libelle": "Rue Downstream", "amont": "N2", "aval": "N3"}, "U1": {"iu_ac": "U1", "libelle": "Rue Upstream 1", "amont": "N1", "aval": "N2"}, "U2": {"iu_ac": "U2", "libelle": "Rue Upstream 2", "amont": "N0", "aval": "N1"}}, "upstream_1hop": {"S0": ["U1"], "U1": ["U2"], "U2": []}}

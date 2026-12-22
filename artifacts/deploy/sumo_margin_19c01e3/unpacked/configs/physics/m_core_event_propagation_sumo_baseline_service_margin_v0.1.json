@@ -1,0 +1,88 @@
+{
+  "schema_version": "M-CORE-EVENT-PROPAGATION-SUMO-BASELINE-SERVICE-MARGIN-v0.1",
+  "design_id": "M_CORE_EVENT_PROPAGATION_SUMO_BASELINE_SERVICE_MARGIN_V01",
+  "status": "DEVELOPMENT_ONLY_PRE_RESULT",
+  "purpose": "Determine whether a result-blind per-cycle realizable service reserve removes the no-event receiving constraint caused by the zero-margin discrete signal baseline.",
+  "execution_policy": {
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_M_CORE_SUMO_BASELINE_SERVICE_MARGIN_V01",
+    "execution_location": "GPU2_SUMO_1_25_SERVER_ONLY",
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json"
+    ],
+    "local_traffic_evolution": "FORBIDDEN"
+  },
+  "frozen_source": {
+    "service_envelope_design_id": "M_CORE_EVENT_PROPAGATION_SUMO_SERVICE_ENVELOPE_V01",
+    "capacity_mapping_design_id": "M_CORE_EVENT_PROPAGATION_SUMO_SERVICE_MAPPING_V01",
+    "capacity_point_count": 51,
+    "green_step_seconds": 0.2,
+    "selection_rule": "For each planned feedback share, choose the first measured capacity point whose service per 10-second cycle is not below the continuous no-event target.",
+    "selection_uses_network_results": false
+  },
+  "diagnostic_matrix": {
+    "fixed_order": [
+      "PHI000_D030_NO_EVENT",
+      "PHI050_D030_NO_EVENT"
+    ],
+    "primary_green_seconds_every_cycle": {
+      "0.0": 4.2,
+      "0.5": 1.0
+    },
+    "continuous_target_vehicles_per_cycle": {
+      "0.0": 1.25,
+      "0.5": 0.625
+    },
+    "measured_upper_service_vehicles_per_cycle": {
+      "0.0": 1.5,
+      "0.5": 1.0
+    },
+    "event_run_count": 0
+  },
+  "inherited_without_modification": {
+    "source_demand": true,
+    "recirculation_roster": true,
+    "network_geometry_and_storage": true,
+    "vehicle_parameters": true,
+    "run_end_seconds": 1200.0,
+    "step_seconds": 0.2,
+    "pre_event_window_seconds": [
+      400.0,
+      600.0
+    ],
+    "analysis_window_seconds": [
+      600.0,
+      1200.0
+    ],
+    "minimum_persistent_seconds": 5.0,
+    "no_event_validity": [
+      "technical_integrity",
+      "K0_in_400_to_600_seconds",
+      "K0_in_600_to_1200_seconds",
+      "no_persistent_due_but_not_inserted_source_queue"
+    ]
+  },
+  "budget": {
+    "run_count": 2,
+    "sumo_steps_per_run": 6000,
+    "maximum_sumo_steps": 12000,
+    "statistical_replicate_count": 0
+  },
+  "decision_rule": {
+    "both_arms_K0_and_physically_valid": "ZERO_MARGIN_BASELINE_FAILURE_MECHANISM_SUPPORTED",
+    "any_arm_non_K0_or_source_queue_invalid": "FIXED_NETWORK_ROSTER_TRANSFER_ROUTE_CLOSED",
+    "technical_invalidity": "BASELINE_MARGIN_DIAGNOSTIC_TECHNICAL_INVALID",
+    "ctm_transfer_authorized_in_all_outcomes": false
+  },
+  "claim_boundary": {
+    "success": "A realizable per-cycle service reserve removes the no-event receiving constraint in both fixed microscopic baseline arms.",
+    "not_supported": [
+      "restoration_of_the_original_CTM_to_SUMO_transfer_claim",
+      "event_propagation_classification",
+      "traffic_control_or_resilience_benefit",
+      "real_city_generalization",
+      "Nature_publication_readiness"
+    ]
+  }
+}

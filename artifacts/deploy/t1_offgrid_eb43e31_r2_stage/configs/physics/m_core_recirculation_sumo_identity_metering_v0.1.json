@@ -1,0 +1,316 @@
+{
+  "schema_version": "M-CORE-RECIRCULATION-SUMO-IDENTITY-METERING-v0.1",
+  "design_id": "M_CORE_RECIRCULATION_SUMO_IDENTITY_METERING_V01",
+  "status": "DEVELOPMENT_ONLY_PRE_RESULT",
+  "purpose": "Test whether metering the endogenous return stream reduces spillback propagation and finite-horizon traffic accumulation more than an equal-action source meter in the same closed microscopic road network.",
+  "relation_to_previous_route": "NEW_SCIENTIFIC_QUESTION_AFTER_SUMO_ON_CUT_COMPARISON_CLOSED",
+  "execution_location": "SERVER_ONLY",
+  "case_matrix": {
+    "topology_id": "CLOSED_RETURN_IDENTITY_METERING_NETWORK",
+    "approach_geometries": [
+      "SEPARATE_LANES",
+      "SHARED_APPROACH"
+    ],
+    "arms": [
+      "NO_EVENT_NO_METER",
+      "EVENT_NO_METER",
+      "EVENT_RETURN_METER",
+      "EVENT_SOURCE_METER"
+    ],
+    "planned_case_count": 8,
+    "full_horizon_rerun_per_case": true,
+    "random_seed": 20260913
+  },
+  "simulation": {
+    "begin_seconds": 0.0,
+    "end_seconds": 1200.0,
+    "step_seconds": 0.2,
+    "planned_steps_per_case": 6000,
+    "planned_total_steps_if_all_cases_execute": 48000,
+    "time_to_teleport_seconds": -1,
+    "saved_state_branching_allowed": false
+  },
+  "fixed_network_and_demand": {
+    "same_closed_feedback_network_in_every_arm": true,
+    "both_meter_sites_present_in_every_arm": true,
+    "inactive_meter_state": "ALWAYS_GREEN",
+    "junctions_A_and_B": "UNSIGNALIZED_PRIORITY",
+    "junction_C": "TRAFFIC_LIGHT",
+    "internal_connector_lanes": false,
+    "free_flow_speed_mps": 5.0,
+    "source_departure_start_seconds": 0.0,
+    "source_departure_end_seconds_exclusive": 1200.0,
+    "source_headway_seconds": 8.0,
+    "source_vehicle_count": 150,
+    "last_source_departure_seconds": 1192.0,
+    "vehicle_length_m": 5.0,
+    "minimum_gap_m": 7.0,
+    "tau_seconds": 0.6,
+    "source_path_components_m": {
+      "SOURCE_HOLD": 80.0,
+      "SOURCE_RELEASE": 20.0,
+      "total": 100.0
+    },
+    "return_path_components_m": {
+      "RETURN_OUT": 50.0,
+      "RETURN_HOLD": 30.0,
+      "RETURN_RELEASE": 20.0,
+      "total": 100.0
+    },
+    "meter_locations": {
+      "SOURCE_METER": "between_SOURCE_HOLD_and_SOURCE_RELEASE",
+      "RETURN_METER": "between_RETURN_HOLD_and_RETURN_RELEASE"
+    },
+    "meter_queue_storage_m_each": 80.0,
+    "nominal_stationary_vehicle_footprint_m": 12.0,
+    "nominal_meter_queue_storage_vehicles_each": 6.666666666666667,
+    "source_insertion_rule": "All source vehicles retain the common scheduled insertion attempt into SOURCE_HOLD; source metering acts downstream inside the road network, and any overflow-induced insertion delay is retained as a policy harm.",
+    "meter_nodes_count_as_cascade_boundaries": false
+  },
+  "common_pre_event_state": {
+    "common_period_seconds": [
+      0.0,
+      600.0
+    ],
+    "all_arms_use_identical_event_and_meter_controls_before_600": true,
+    "construction": "INDEPENDENT_DETERMINISTIC_FULL_HORIZON_RERUNS",
+    "saved_or_loaded_SUMO_state_used": false,
+    "comparison_time_seconds": 600.0,
+    "comparison_semantics": "Compare immediately after reaching 600.0 s and before setting the control for the interval [600.0,600.2].",
+    "reference_arm_within_geometry": "NO_EVENT_NO_METER",
+    "required_direct_equal_fields": [
+      "simulation_time",
+      "sorted_active_vehicle_ids",
+      "vehicle_road_id",
+      "vehicle_lane_id",
+      "vehicle_lane_position",
+      "vehicle_speed",
+      "vehicle_acceleration",
+      "vehicle_route_id",
+      "vehicle_route_index",
+      "departed_vehicle_ids",
+      "arrived_vehicle_ids",
+      "due_but_not_inserted_source_vehicle_ids",
+      "cumulative_external_edge_entries",
+      "C_signal_state",
+      "SOURCE_METER_state",
+      "RETURN_METER_state"
+    ],
+    "hash_or_fingerprint_required": false,
+    "mismatch_action": "TECHNICAL_INVALIDITY_STOP_AND_FIX_IMPLEMENTATION_WITHOUT_INTERPRETING_ARM_EFFECTS"
+  },
+  "event_at_C": {
+    "applies_to": [
+      "EVENT_NO_METER",
+      "EVENT_RETURN_METER",
+      "EVENT_SOURCE_METER"
+    ],
+    "affected_movements": [
+      "PRIMARY_SHARED",
+      "PRIMARY_DEDICATED"
+    ],
+    "service_cycle_seconds": 10.0,
+    "onset_seconds": 600.0,
+    "minimum_service_fraction": 0.2,
+    "minimum_service_end_seconds": 760.0,
+    "linear_recovery_end_seconds": 840.0,
+    "service_fraction_after_recovery": 1.0,
+    "return_movement_remains_available": true,
+    "no_event_service_fraction": 1.0,
+    "unchanged_from_control_replay_v0.3": true
+  },
+  "meter_program": {
+    "applies_to_target_meter_only": true,
+    "other_meter_remains_always_green": true,
+    "program_is_predefined_not_state_feedback": true,
+    "cycle_seconds": 10.0,
+    "green_then_red_within_each_cycle": true,
+    "minimum_service_interval_seconds": [
+      600.0,
+      760.0
+    ],
+    "minimum_service_fraction": 0.3,
+    "minimum_service_green_seconds_per_cycle": 3.0,
+    "minimum_service_red_seconds_per_cycle": 7.0,
+    "minimum_service_cycle_count": 16,
+    "recovery_interval_seconds": [
+      760.0,
+      840.0
+    ],
+    "recovery_green_seconds_by_successive_cycle": [
+      3.4,
+      4.4,
+      5.2,
+      6.0,
+      7.0,
+      7.8,
+      8.6,
+      9.6
+    ],
+    "recovery_red_seconds_by_successive_cycle": [
+      6.6,
+      5.6,
+      4.8,
+      4.0,
+      3.0,
+      2.2,
+      1.4,
+      0.4
+    ],
+    "service_after_840_seconds": "ALWAYS_GREEN",
+    "commanded_red_seconds": 140.0,
+    "commanded_red_steps": 700,
+    "equal_action_definition": "EVENT_RETURN_METER and EVENT_SOURCE_METER have identical commanded red steps, green/red transition times and service recovery; affected vehicle counts, queues and realised discharge are outcomes and are not post-hoc matched.",
+    "post_result_retiming_or_reweighting_allowed": false
+  },
+  "meter_scale_rationale": {
+    "nominal_arrival_rate_vehicles_per_second": 0.125,
+    "nominal_saturation_rate_vehicles_per_second": 0.3333333333333333,
+    "minimum_service_deficit_vehicles": 4.0,
+    "additional_first_recovery_cycle_deficit_vehicles": 0.11666666666666667,
+    "maximum_discrete_program_deficit_vehicles": 4.116666666666666,
+    "nominal_storage_vehicles": 6.666666666666667,
+    "rejected_20_percent_minimum_service_deficit_before_recovery_vehicles": 9.333333333333332,
+    "interpretation": "The 30 percent program is an analytic storage-scale choice intended to meter without deterministically exhausting the matched 80 m holding section. It is not calibrated from the outcomes of this experiment."
+  },
+  "cascade_endpoint": {
+    "analysis_window_seconds": [
+      600.0,
+      960.0
+    ],
+    "path_order": [
+      "B",
+      "A"
+    ],
+    "stopped_speed_threshold_mps": 0.1,
+    "receiver_entry_zone_length_m": 15.0,
+    "upstream_stopline_zone_length_m": 15.0,
+    "maximum_leader_gap_m": 30.0,
+    "minimum_persistent_duration_seconds": 5.0,
+    "same_preselected_lane_pair_required": true,
+    "K0": "Neither B nor A has a qualifying persistent receiving constraint.",
+    "K1": "B alone has a qualifying persistent receiving constraint.",
+    "K2": "B and then A have qualifying persistent receiving constraints with strictly increasing starts.",
+    "meter_queue_states_excluded": true
+  },
+  "event_exposure": {
+    "physical_stopped_exposure_required_only_in_arm": "EVENT_NO_METER",
+    "definition": "During a closed portion of the C primary-service cycle, at least one primary-bound vehicle is stopped below 0.1 m/s within 15 m of the C stop line for one contiguous interval of at least 5.0 s.",
+    "same_exposure_not_required_in_metered_arms": true,
+    "reason": "Removing that stopped exposure may be a successful treatment response and cannot define metered-arm eligibility.",
+    "metered_arm_checks": [
+      "event_schedule_executed_as_defined",
+      "target_meter_schedule_executed_as_defined",
+      "non_target_meter_remained_green",
+      "realised_target_arrivals_and_red-held_vehicle_time_reported"
+    ]
+  },
+  "system_traffic_time": {
+    "analysis_start_seconds": 600.0,
+    "endpoints_seconds": [
+      960.0,
+      1200.0
+    ],
+    "definition": "Integral from 600 s to the endpoint of network vehicle count plus source vehicles whose scheduled insertion time has arrived but which have not entered the network.",
+    "future_source_attempts_excluded": true,
+    "return_meter_queues_counted_in_network": true,
+    "source_meter_queues_counted_in_network": true,
+    "raw_cross_arm_totals_comparable": true,
+    "supporting_endpoints": [
+      "terminal_system_vehicle_count",
+      "maximum_stopped_vehicle_count",
+      "maximum_SOURCE_meter_queue",
+      "maximum_RETURN_meter_queue",
+      "meter_queue_storage_overflow",
+      "C_return_movement_blockage",
+      "due_but_not_inserted_source_vehicle_time",
+      "A_B_C_entry_counts",
+      "cascade_classification",
+      "first_persistent_B_start",
+      "first_persistent_A_start"
+    ]
+  },
+  "effects_within_each_geometry": {
+    "event_harm": "Y(EVENT_NO_METER) - Y(NO_EVENT_NO_METER)",
+    "return_meter_benefit": "Y(EVENT_NO_METER) - Y(EVENT_RETURN_METER)",
+    "source_meter_benefit": "Y(EVENT_NO_METER) - Y(EVENT_SOURCE_METER)",
+    "return_targeting_advantage": "Y(EVENT_SOURCE_METER) - Y(EVENT_RETURN_METER)",
+    "positive_benefit_or_advantage_is_favourable": true,
+    "cross_geometry_pooling": false
+  },
+  "technical_invalidity": {
+    "conditions": [
+      "pre_event_state_mismatch",
+      "network_demand_or_route_mismatch",
+      "event_or_meter_command_schedule_mismatch",
+      "vehicle_ledger_nonclosure",
+      "unknown_or_duplicate_planned_vehicle_identity",
+      "SUMO_or_runner_failure_preventing_endpoint_observation"
+    ],
+    "action": "RETAIN_DIAGNOSTIC_OUTPUT_STOP_THE_AFFECTED_COMPARISON_AND_FIX_IMPLEMENTATION"
+  },
+  "policy_harms_not_exclusions": {
+    "emergency_braking_definition": "At least one active vehicle has longitudinal acceleration at or below -9.0 m/s^2, matching the fixed vehicle emergencyDecel parameter.",
+    "conditions": [
+      "meter_queue_exceeds_the_80_m_holding_section",
+      "return_meter_queue_propagates_to_C",
+      "source_congestion_prevents_scheduled_network_entry",
+      "all_network_vehicles_stopped_at_960_seconds",
+      "collision",
+      "teleport",
+      "emergency_braking"
+    ],
+    "handling": "Retain in the endpoint and mark the policy unsuccessful; never remove or relabel the arm as technically invalid solely because a policy harm occurred."
+  },
+  "progression_and_support": {
+    "phase_1_per_geometry": [
+      "NO_EVENT_NO_METER",
+      "EVENT_NO_METER"
+    ],
+    "phase_1_requirements_before_metered_arms": [
+      "direct_pre_event_state_equality",
+      "NO_EVENT_NO_METER_is_K0",
+      "EVENT_NO_METER_has_valid_C_event_exposure",
+      "EVENT_NO_METER_is_K2"
+    ],
+    "phase_1_failure_action": "Retain the phase-1-not-established geometry result and do not run its metered arms or tune the event; do not label an unrun targeting comparison as a negative targeting result.",
+    "strict_return_targeted_support_requires": [
+      "EVENT_RETURN_METER total system traffic time is strictly lower than EVENT_NO_METER at both 960 and 1200 seconds",
+      "EVENT_RETURN_METER total system traffic time is strictly lower than EVENT_SOURCE_METER at both 960 and 1200 seconds",
+      "EVENT_RETURN_METER changes K2 to K1 or K0",
+      "EVENT_RETURN_METER cascade depth is no greater than EVENT_SOURCE_METER cascade depth",
+      "EVENT_RETURN_METER has at least one persistent five-second red-held target queue",
+      "EVENT_RETURN_METER terminal system vehicle count at 1200 seconds is no greater than EVENT_NO_METER or EVENT_SOURCE_METER",
+      "EVENT_RETURN_METER has none of the registered policy harms"
+    ],
+    "both_geometries_meet_strict_support": "CROSS_GEOMETRY_DEVELOPMENT_CORRESPONDENCE",
+    "one_geometry_meets_strict_support": "GEOMETRY_SPECIFIC_DEVELOPMENT_RESULT_ONLY",
+    "both_targeting_comparisons_complete_and_neither_meets_strict_support": "NEGATIVE_TARGETING_RESULT",
+    "one_targeting_comparison_complete_without_support": "NEGATIVE_TARGETING_RESULT_IN_ONE_ELIGIBLE_GEOMETRY",
+    "no_targeting_comparison_executes": "PHASE_1_NOT_ESTABLISHED_TARGETING_NOT_RUN"
+  },
+  "one_shot_rule": {
+    "do_not_change_after_any_result": [
+      "network_lengths",
+      "meter_locations",
+      "meter_service_fraction",
+      "meter_phase_times",
+      "event_schedule",
+      "demand",
+      "vehicle_routes",
+      "cascade_definition",
+      "analysis_endpoints",
+      "support_criteria"
+    ],
+    "automatic_additional_meter_dose_or_phase_allowed": false,
+    "failure_action": "RETAIN_THE_RESULT_AND_END_THIS_FIXED_IDENTITY_METERING_PILOT"
+  },
+  "claim_boundary": {
+    "scientific_role": "DETERMINISTIC_MICROSCOPIC_MECHANISM_AND_CONTROL_LOCATION_PILOT",
+    "formal_t2_evidence": false,
+    "field_intervention_evidence": false,
+    "traffic_control_resilience_evidence": false,
+    "pinn_evidence": false,
+    "statement": "A supporting result would establish only a deterministic within-network correspondence between metering location, spillback depth and finite-horizon traffic accumulation in this two-geometry SUMO pilot."
+  }
+}

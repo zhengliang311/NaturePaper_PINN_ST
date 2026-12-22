@@ -1,0 +1,250 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "T1-DOWNSTREAM-ONLY-UPSTREAM-OBSERVATION-NECESSITY-COUNTEREXAMPLE-v0.1",
+  "status": "RESULT_BLIND_DEVELOPMENT_DESIGN",
+  "scientific_role": "FINITE_DOWNSTREAM_ONLY_COUNTEREXAMPLE_TO_TEST_WHETHER_UPSTREAM_OBSERVATIONS_ARE_NEEDED_FOR_SUPPLY_DEMAND_MECHANISM_SEPARATION",
+  "reuse_contract": {
+    "parent_config_path": "configs/physics/t1_supply_demand_mechanism_confusion_v0.2.json",
+    "parent_experiment_id": "T1-SUPPLY-DEMAND-MECHANISM-CONFUSION-v0.2",
+    "parent_schema_version": "0.2.0",
+    "candidate_count": 54,
+    "mechanism_order": [
+      "SUPPLY_LOSS",
+      "FLOW_EQUIVALENT_DEMAND_CONTRACTION"
+    ],
+    "target_candidate_ids": {
+      "SUPPLY_LOSS": "SUPPLY_R25_START2100_DURATION0600",
+      "FLOW_EQUIVALENT_DEMAND_CONTRACTION": "DEMAND_EQ_R25_START2100_DURATION0600"
+    },
+    "stage_a_solver": "independent_empty_initial_condition_merge_diverge_ltm",
+    "stage_b_solver": "godunov_ctm",
+    "stage_b_cell_width_m": 25.0,
+    "simulation": {
+      "duration_seconds": 3600,
+      "time_step_seconds": 1.0,
+      "observation_start_seconds": 1200,
+      "observation_end_seconds": 3600,
+      "observation_interval_seconds": 60,
+      "observation_interval_semantics": "left_closed_right_open_count_with_measurement_time_at_interval_end"
+    },
+    "issue_times_seconds": [
+      1500,
+      2100,
+      2700,
+      3600
+    ],
+    "issue_step_indices_relative_to_first_measurement_end": {
+      "1500": 4,
+      "2100": 14,
+      "2700": 24,
+      "3600": 39
+    },
+    "absolute_tolerance_vehicles": 0.5,
+    "physical_validity": {
+      "maximum_open_boundary_relative_ledger_error": 0.001,
+      "hard_violation_count_max": 0,
+      "numerical_tolerance": 1e-10
+    },
+    "source_sparse_mask": {
+      "mechanism": "mcar",
+      "observed_fraction": 0.2,
+      "seed": 20260920,
+      "delay_steps": [
+        0,
+        1,
+        2
+      ],
+      "delay_step_seconds": 60,
+      "expected_observed_slot_count": 40,
+      "expected_observed_slot_count_by_sensor": [
+        8,
+        9,
+        10,
+        5,
+        8
+      ]
+    }
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_DOWNSTREAM_ONLY_COUNTEREXAMPLE_V01",
+    "stage_a_must_precede_any_ctm_call": true,
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json"
+    ]
+  },
+  "observation_operator": {
+    "expected_time_bin_count": 40,
+    "sensor_count": 3,
+    "expected_slot_count": 120,
+    "sensor_order": [
+      "PRIMARY_SINK_DISCHARGE",
+      "BYPASS_SINK_DISCHARGE",
+      "DIVERGE_PRIMARY_MOVEMENT"
+    ],
+    "source_sensor_order": [
+      "PRIMARY_SINK_DISCHARGE",
+      "BYPASS_SINK_DISCHARGE",
+      "DIVERGE_PRIMARY_MOVEMENT",
+      "MERGE_TOTAL_INFLOW",
+      "SOURCE_TOTAL_ADMISSION"
+    ],
+    "source_column_indices": [
+      0,
+      1,
+      2
+    ],
+    "mask_construction": "COLUMN_SLICE_OF_PARENT_v0.2_REALISATION_WITHOUT_RESAMPLING",
+    "event_preceding_common_history_is_excluded_from_mask": true
+  },
+  "information_designs": {
+    "sparse_async": {
+      "source_seed": 20260920,
+      "resampling_allowed": false,
+      "expected_observed_slot_count": 27,
+      "expected_observed_slot_count_by_sensor": [
+        8,
+        9,
+        10
+      ],
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 2,
+        "2100": 11,
+        "2700": 18,
+        "3600": 26
+      }
+    },
+    "full_zero_delay_reference": {
+      "role": "DOWNSTREAM_INFORMATION_UPPER_BOUND_NOT_A_SCIENTIFIC_COMPARATOR",
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 15,
+        "2100": 45,
+        "2700": 75,
+        "3600": 120
+      }
+    }
+  },
+  "issue_times_seconds": [
+    1500,
+    2100,
+    2700,
+    3600
+  ],
+  "issue_step_indices_relative_to_first_measurement_end": {
+    "1500": 4,
+    "2100": 14,
+    "2700": 24,
+    "3600": 39
+  },
+  "compatibility": {
+    "absolute_tolerance_vehicles": 0.5,
+    "set_type": "DETERMINISTIC_FINITE_CANDIDATE_COMPATIBILITY_SET_NOT_A_CONFIDENCE_SET",
+    "comparison_precision": "unrounded_float64",
+    "report_joint_members": true,
+    "report_mechanism_and_profile_projections_at_all_issue_times": true,
+    "minimax_must_not_change_classification": true
+  },
+  "stage_a": {
+    "reference_source": "TWO_NAMED_ROWS_OF_THE_REUSED_54_MEMBER_LTM_TENSOR",
+    "pass_requirement": "BOTH_DOWNSTREAM_FULL_INFORMATION_TERMINAL_SETS_EQUAL_THEIR_NAMED_TARGET_SINGLETONS",
+    "ctm_runs_on_any_nonpass_status": 0
+  },
+  "stage_b": {
+    "reference_source": "TWO_EXTERNAL_REUSED_25m_CTM_RUNS_ONE_PER_MECHANISM",
+    "run_only_after_stage_a_passes": true,
+    "classification_uses_the_same_ordered_full_terminal_rules_as_stage_a": true
+  },
+  "classification": {
+    "ordered_terminal_conditions": [
+      "EMPTY_SET",
+      "NON_TARGET_SINGLETON",
+      "TARGET_EXCLUDED",
+      "MECHANISM_CONFUSION",
+      "PROFILE_AMBIGUITY",
+      "TARGET_SINGLETON"
+    ],
+    "conditions_are_mutually_exclusive_by_first_match": true,
+    "sparse_sets_are_reported_but_do_not_override_full_terminal_classification": true,
+    "minimax_diagnostic_changes_status": false
+  },
+  "execution_budget": {
+    "stage_a": {
+      "reference_ctm_run_count": 0,
+      "candidate_ltm_run_count": 54,
+      "total_run_count": 54,
+      "solver_steps_per_run": 3600,
+      "total_solver_steps": 194400,
+      "ltm_solver_steps": 194400,
+      "ltm_link_count": 5,
+      "ltm_link_steps": 972000,
+      "ltm_sending_and_receiving_evaluations": 1944000,
+      "ltm_internal_node_steps": 388800,
+      "ltm_external_boundary_steps": 777600,
+      "ctm_solver_steps": 0,
+      "ctm_cell_width_m": 25.0,
+      "ctm_cell_count_per_run": 100,
+      "ctm_cell_updates": 0,
+      "ctm_internal_node_steps": 0,
+      "ctm_external_boundary_steps": 0,
+      "total_internal_node_steps": 388800,
+      "total_external_boundary_steps": 777600,
+      "generated_minute_candidate_cells": 6480,
+      "generated_minute_reference_cells": 0,
+      "generated_minute_total_cells": 6480,
+      "internal_full_information_candidate_cell_checks": 27540,
+      "internal_sparse_async_candidate_cell_checks": 6156,
+      "external_full_information_candidate_cell_checks": 0,
+      "external_sparse_async_candidate_cell_checks": 0,
+      "total_candidate_cell_checks": 33696,
+      "traffic_random_seed_count": 0,
+      "mask_seed_count": 1
+    },
+    "maximum": {
+      "reference_ctm_run_count": 2,
+      "candidate_ltm_run_count": 54,
+      "total_run_count": 56,
+      "solver_steps_per_run": 3600,
+      "total_solver_steps": 201600,
+      "ltm_solver_steps": 194400,
+      "ltm_link_count": 5,
+      "ltm_link_steps": 972000,
+      "ltm_sending_and_receiving_evaluations": 1944000,
+      "ltm_internal_node_steps": 388800,
+      "ltm_external_boundary_steps": 777600,
+      "ctm_solver_steps": 7200,
+      "ctm_cell_width_m": 25.0,
+      "ctm_cell_count_per_run": 100,
+      "ctm_cell_updates": 720000,
+      "ctm_internal_node_steps": 14400,
+      "ctm_external_boundary_steps": 28800,
+      "total_internal_node_steps": 403200,
+      "total_external_boundary_steps": 806400,
+      "generated_minute_candidate_cells": 6480,
+      "generated_minute_reference_cells": 240,
+      "generated_minute_total_cells": 6720,
+      "internal_full_information_candidate_cell_checks": 27540,
+      "internal_sparse_async_candidate_cell_checks": 6156,
+      "external_full_information_candidate_cell_checks": 27540,
+      "external_sparse_async_candidate_cell_checks": 6156,
+      "total_candidate_cell_checks": 67392,
+      "traffic_random_seed_count": 0,
+      "mask_seed_count": 1
+    }
+  },
+  "claim_boundary": {
+    "maximum_interpretation": "FIXED_FIVE_LINK_KNOWN_EVENT_FINITE_TWO_MECHANISM_COUNTEREXAMPLE_USING_ONLY_THREE_PREDECLARED_DOWNSTREAM_CHANNELS",
+    "development_only": true,
+    "does_not_establish": [
+      "UPSTREAM_OBSERVATION_NECESSITY_OUTSIDE_THIS_FIXED_NETWORK_EVENT_AND_MECHANISM_FAMILY",
+      "CONTINUOUS_OR_OFF_GRID_IDENTIFIABILITY",
+      "PERFORMANCE_UNDER_UNKNOWN_EVENT_LOCATION_OR_ONSET",
+      "REAL_CITY_MEASUREMENT_PERFORMANCE",
+      "PINN_PERFORMANCE_OR_NECESSITY",
+      "GP3_OR_GP3P_PASSAGE",
+      "PUBLICATION_READINESS"
+    ],
+    "machines_and_mask_seed_are_not_scientific_replicates": true
+  }
+}

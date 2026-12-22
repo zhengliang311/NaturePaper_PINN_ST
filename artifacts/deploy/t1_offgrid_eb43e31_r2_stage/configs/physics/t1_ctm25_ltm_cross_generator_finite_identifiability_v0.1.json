@@ -1,0 +1,236 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "T1-CTM25-LTM-CROSS-GENERATOR-FINITE-IDENTIFIABILITY-v0.1",
+  "status": "RESULT_BLIND_DEVELOPMENT_DESIGN",
+  "scientific_role": "CROSS_NUMERICAL_GENERATOR_FINITE_CANDIDATE_IDENTIFIABILITY_DEVELOPMENT",
+  "reuse_contract": {
+    "finite_design_config_path": "configs/physics/t1_sparse_async_finite_identifiability_v0.1.json",
+    "base_physics_config_path": "configs/physics/t1_physical_merge_diverge_ltm_ctm_v0.1.json",
+    "network_fundamental_diagram_demand_event_observations_mask_issue_times_and_tolerance_are_unchanged": true
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_CTM25_LTM_CROSS_GENERATOR_V01",
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json"
+    ]
+  },
+  "generators": {
+    "reference_observations": {
+      "solver": "godunov_ctm",
+      "cell_width_m": 25.0,
+      "run_count": 1,
+      "parameter_source": "finite_candidate_space.on_grid_target_parameter"
+    },
+    "candidate_observations": {
+      "solver": "independent_empty_initial_condition_merge_diverge_ltm",
+      "run_count": 27
+    },
+    "reference_must_be_external_to_candidate_tensor": true,
+    "same_first_order_lwr_physics_not_structural_model_form_independence": true
+  },
+  "base_physics": {
+    "network_and_fundamental_diagram_are_fixed": true,
+    "source_demand_is_fixed": true,
+    "event_location_is_known": "downstream_external_boundary_of_PRIMARY_EXIT",
+    "event_onset_seconds_is_known": 1200
+  },
+  "simulation": {
+    "duration_seconds": 3600,
+    "time_step_seconds": 1.0,
+    "observation_start_seconds": 1200,
+    "observation_end_seconds": 3600,
+    "observation_interval_seconds": 60,
+    "observation_interval_semantics": "left_closed_right_open_count_with_measurement_time_at_interval_end"
+  },
+  "finite_candidate_space": {
+    "parameter_order": [
+      "plateau_supply_fraction_of_capacity",
+      "recovery_start_seconds",
+      "recovery_duration_seconds"
+    ],
+    "plateau_supply_fraction_of_capacity": [
+      0.15,
+      0.25,
+      0.35
+    ],
+    "recovery_start_seconds": [
+      1800,
+      2100,
+      2400
+    ],
+    "recovery_duration_seconds": [
+      300,
+      600,
+      900
+    ],
+    "candidate_count": 27,
+    "recovered_supply_fraction_of_capacity": 1.0,
+    "recovery_profile": "plateau_then_linear_recovery_using_exact_interval_mean",
+    "on_grid_target_parameter": {
+      "plateau_supply_fraction_of_capacity": 0.25,
+      "recovery_start_seconds": 2100,
+      "recovery_duration_seconds": 600
+    },
+    "continuous_parameter_identifiability_claimed": false,
+    "off_grid_identifiability_claimed": false
+  },
+  "observation_operator": {
+    "vehicle_count_interval_seconds": 60,
+    "expected_time_bin_count": 40,
+    "sensor_count": 5,
+    "expected_slot_count": 200,
+    "sensor_order": [
+      "PRIMARY_SINK_DISCHARGE",
+      "BYPASS_SINK_DISCHARGE",
+      "DIVERGE_PRIMARY_MOVEMENT",
+      "MERGE_TOTAL_INFLOW",
+      "SOURCE_TOTAL_ADMISSION"
+    ],
+    "sensor_sources": {
+      "PRIMARY_SINK_DISCHARGE": "generator_specific_primary_sink_discharge_mass",
+      "BYPASS_SINK_DISCHARGE": "generator_specific_bypass_sink_discharge_mass",
+      "DIVERGE_PRIMARY_MOVEMENT": "generator_specific_diverge_primary_movement_mass",
+      "MERGE_TOTAL_INFLOW": "generator_specific_sum_merge_incoming_mass",
+      "SOURCE_TOTAL_ADMISSION": "generator_specific_sum_source_admission_mass"
+    },
+    "event_preceding_common_history_is_excluded_from_mask": true
+  },
+  "information_designs": {
+    "sparse_async": {
+      "mechanism": "mcar",
+      "empirical_missingness_mechanism_claimed": false,
+      "observed_fraction": 0.2,
+      "seed": 20260920,
+      "delay_steps": [
+        0,
+        1,
+        2
+      ],
+      "delay_step_seconds": 60,
+      "expected_observed_slot_count": 40,
+      "expected_observed_slot_count_by_sensor": [
+        8,
+        9,
+        10,
+        5,
+        8
+      ],
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 5,
+        "2100": 15,
+        "2700": 24,
+        "3600": 39
+      }
+    },
+    "full_zero_delay_reference": {
+      "role": "information_upper_bound_not_a_scientific_comparator",
+      "observed_fraction": 1.0,
+      "delay_steps": [
+        0
+      ],
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 25,
+        "2100": 75,
+        "2700": 125,
+        "3600": 200
+      }
+    }
+  },
+  "issue_times_seconds": [
+    1500,
+    2100,
+    2700,
+    3600
+  ],
+  "issue_step_indices_relative_to_first_measurement_end": {
+    "1500": 4,
+    "2100": 14,
+    "2700": 24,
+    "3600": 39
+  },
+  "compatibility": {
+    "rule": "componentwise_absolute_vehicle_count_difference_between_ltm_candidate_and_external_ctm_reference_at_every_available_slot",
+    "absolute_tolerance_vehicles": 0.5,
+    "set_type": "deterministic_finite_candidate_compatibility_set_not_a_confidence_set",
+    "report_joint_members": true,
+    "report_parameter_projections": true,
+    "report_minimax_candidate_for_explanation_only": true,
+    "minimax_must_not_change_classification": true
+  },
+  "physical_validity": {
+    "maximum_open_boundary_relative_ledger_error": 0.001,
+    "hard_violation_count_max": 0,
+    "numerical_tolerance": 1e-10
+  },
+  "classification": {
+    "ordered_mutually_exclusive_final_statuses": [
+      "TECHNICAL_INVALID",
+      "CROSS_GENERATOR_FULL_REFERENCE_EMPTY",
+      "CROSS_GENERATOR_FULL_REFERENCE_PARAMETER_COMPENSATION",
+      "CROSS_GENERATOR_FULL_REFERENCE_TARGET_NONUNIQUE",
+      "CROSS_GENERATOR_FULL_TARGET_SINGLETON_SPARSE_NONUNIQUE",
+      "CROSS_GENERATOR_SPARSE_TARGET_SINGLETON"
+    ],
+    "primary_requirement_before_inverse_model_development": "full_zero_delay_3600_compatible_set_equals_on_grid_target",
+    "sparse_success_requirement": "sparse_async_3600_compatible_set_equals_on_grid_target"
+  },
+  "execution_budget": {
+    "reference_ctm_run_count": 1,
+    "candidate_ltm_run_count": 27,
+    "total_run_count": 28,
+    "solver_steps_per_run": 3600,
+    "total_solver_steps": 100800,
+    "ltm_solver_steps": 97200,
+    "ltm_link_count": 5,
+    "ltm_link_steps": 486000,
+    "ltm_sending_and_receiving_evaluations": 972000,
+    "ltm_internal_node_steps": 194400,
+    "ltm_external_boundary_steps": 388800,
+    "ctm_solver_steps": 3600,
+    "ctm_cell_width_m": 25.0,
+    "ctm_cell_count": 100,
+    "ctm_cell_updates": 360000,
+    "ctm_internal_node_steps": 7200,
+    "ctm_external_boundary_steps": 14400,
+    "total_internal_node_steps": 201600,
+    "total_external_boundary_steps": 403200,
+    "generated_minute_candidate_cells": 5400,
+    "generated_minute_reference_cells": 200,
+    "generated_minute_total_cells": 5600,
+    "full_information_candidate_cell_checks": 11475,
+    "sparse_async_candidate_cell_checks": 2241,
+    "total_candidate_cell_checks": 13716,
+    "traffic_random_seed_count": 0,
+    "mask_seed_count": 1
+  },
+  "stop_rules": [
+    "stop_if_server_guard_is_not_satisfied_before_any_ctm_or_ltm_traffic_evolution",
+    "stop_if_the_ctm_reference_is_replaced_by_an_ltm_candidate_tensor_row",
+    "stop_if_any_run_has_nonfinite_negative_out_of_storage_or_mass_ledger_invalid_values",
+    "stop_if_realized_budget_differs_from_the_fixed_budget",
+    "stop_as_technical_invalid_if_compatible_sets_expand_with_more_information_or_full_information_is_not_a_subset_of_sparse_information",
+    "stop_inverse_model_development_if_the_full_information_terminal_set_is_empty_excludes_the_on_grid_target_or_is_nonunique",
+    "do_not_change_ctm_grid_candidate_grid_mask_seed_sensors_tolerance_issue_times_or_coverage_after_results",
+    "do_not_add_the_50m_grid_masks_seeds_or_sensors_to_rescue_a_negative_result",
+    "do_not_use_minimax_residuals_to_override_the_compatibility_classification"
+  ],
+  "claim_boundary": {
+    "maximum_interpretation": "finite_on_grid_identification_under_one_cross_numerical_generator_shift_with_shared_first_order_lwr_physics",
+    "development_only": true,
+    "does_not_establish": [
+      "continuous_parameter_identifiability",
+      "off_grid_parameter_identifiability",
+      "identifiability_under_unknown_demand_or_fundamental_diagram",
+      "structural_model_form_robustness_beyond_first_order_lwr",
+      "empirical_missingness_mechanism",
+      "statistical_confidence_set",
+      "real_city_measurement_performance",
+      "PINN_performance_or_necessity",
+      "GP3_or_GP3P_passage",
+      "publication_readiness"
+    ]
+  }
+}

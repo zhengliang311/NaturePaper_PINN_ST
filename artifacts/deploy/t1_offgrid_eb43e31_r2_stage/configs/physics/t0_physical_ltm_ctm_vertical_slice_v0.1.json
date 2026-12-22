@@ -1,0 +1,111 @@
+{
+  "design_id": "T0-PHYSICAL-LTM-CTM-VERTICAL-SLICE-v0.1",
+  "status": "RESULT_BLIND_DEVELOPMENT_DESIGN",
+  "scientific_role": "PHYSICALLY_DIMENSIONED_SYNTHETIC_NUMERICAL_DEVELOPMENT",
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T0_PHYSICAL_LTM_CTM_V01",
+    "local_checks": "configuration_and_single_step_formula_only"
+  },
+  "units": {
+    "distance": "m",
+    "time": "s",
+    "density": "vehicles_per_m_per_lane",
+    "flow": "vehicles_per_s_per_lane",
+    "mass": "vehicles_per_lane"
+  },
+  "fundamental_diagram": {
+    "type": "triangular",
+    "free_flow_speed_mps": 13.88888888888889,
+    "congestion_wave_speed_mps": 4.166666666666667,
+    "jam_density_vehicles_per_m": 0.15,
+    "derived_capacity_vehicles_per_s": 0.4807692307692308
+  },
+  "network": {
+    "topology": "external_source_to_three_serial_single_lane_links_to_external_sink",
+    "link_lengths_m": [500.0, 500.0, 500.0],
+    "initial_condition": "empty_links",
+    "source_demand_fraction_of_capacity": 0.85,
+    "sink_supply_fraction_of_capacity": 1.0,
+    "event_node_index_zero_based": 1
+  },
+  "simulation": {
+    "duration_seconds": 5400,
+    "duration_minutes": 90,
+    "time_step_seconds": 1.0,
+    "common_output_interval_seconds": 10,
+    "interval_semantics": "left_closed_right_open",
+    "capacity_factor_semantics": "factor_at_interval_left_endpoint_is_constant_over_that_step",
+    "ctm_cell_widths_m": [50.0, 25.0]
+  },
+  "execution_budget": {
+    "run_count": 6,
+    "total_solver_steps": 32400,
+    "ltm_solver_steps": 10800,
+    "ltm_link_steps": 32400,
+    "ltm_node_steps": 21600,
+    "ctm_solver_steps": 21600,
+    "ctm_cell_updates": 972000
+  },
+  "arms": [
+    {
+      "arm_id": "NO_EVENT",
+      "event_capacity_profile": "constant_one"
+    },
+    {
+      "arm_id": "EVENT_RECOVERY",
+      "event_capacity_profile": "plateau_then_linear_recovery",
+      "onset_seconds": 1200,
+      "plateau_end_seconds": 2100,
+      "recovery_end_seconds": 2700,
+      "reduced_capacity_factor": 0.5
+    }
+  ],
+  "comparison": {
+    "ltm_method": "empty_initial_condition_discrete_cumulative_curve_link_transmission_model",
+    "ltm_imports_from_cascade_pinn_physics": false,
+    "paired_within_environment": true,
+    "machines_grids_and_time_steps_are_statistical_replicates": false,
+    "common_outputs": [
+      "cumulative_source_admission_vehicles",
+      "cumulative_sink_discharge_vehicles",
+      "corridor_vehicle_storage",
+      "source_restriction_onset_seconds",
+      "source_restriction_clearance_seconds"
+    ]
+  },
+  "criteria": {
+    "open_boundary_relative_ledger_error_max": 0.001,
+    "hard_violation_count_max": 0,
+    "fine_ctm_timing_difference_seconds_max": 10.0,
+    "coarse_ctm_timing_difference_seconds_max": 12.0,
+    "common_curve_max_absolute_difference_vehicles": 4.807692307692308,
+    "tail_start_seconds": 4800,
+    "tail_end_seconds": 5400,
+    "tail_storage_range_vehicles_max": 0.4807692307692308,
+    "tail_event_excess_storage_absolute_max_vehicles": 0.4807692307692308,
+    "fine_not_worse_absolute_tolerance": 1e-09,
+    "no_event_source_restriction_allowed": false,
+    "event_source_restriction_required": true,
+    "event_clearance_by_tail_start_required": true
+  },
+  "stop_rules": [
+    "stop_if_either_solver_violates_mass_or_invariant_domain",
+    "stop_if_the_event_does_not_restrict_source_admission_or_does_not_clear_before_the_tail",
+    "stop_if_fine_ctm_exceeds_the_fixed_curve_or_timing_tolerances",
+    "stop_if_fine_ctm_is_systematically_worse_than_coarse_ctm",
+    "do_not_relax_tolerances_after_results"
+  ],
+  "claim_boundary": {
+    "maximum_status": "DEVELOPMENT_COMPLETED",
+    "does_not_establish": [
+      "physical_calibration",
+      "real_city_validation",
+      "independent_human_replication",
+      "GP2_or_G3_passage",
+      "empirical_cascade_or_control_effect",
+      "publication_readiness"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "PINN-MOVING-SHOCK-DIAGNOSTIC-QUALIFICATION-v0.2",
+  "experiment_id": "PINN-MOVING-SHOCK-DIAGNOSTIC-QUALIFICATION-v0.2",
+  "status": "FIXED_BEFORE_FIRST_EXECUTION",
+  "scope": "ZERO_TRAINING_REPRESENTATION_SPECIFIC_DIAGNOSTIC_QUALIFICATION",
+  "runtime_requirements": {
+    "platform": "Linux",
+    "server_execution_ack": "GP1_DIAGNOSTIC_QUALIFICATION_ON_SERVER"
+  },
+  "problem": {
+    "equation": "rho_t + f(rho)_x = 0",
+    "flux": "min(v*rho, w*(rho_j-rho))",
+    "domain_length": 1.0,
+    "final_time": 0.24,
+    "fundamental_diagram": {
+      "free_flow_speed": 1.0,
+      "congestion_wave_speed": 0.5,
+      "jam_density": 1.0
+    }
+  },
+  "control_volume_geometry": {
+    "space_cells": 16,
+    "time_cells": 8,
+    "normalization": "JAM_DENSITY_TIMES_CONTROL_VOLUME_WIDTH",
+    "roundoff_bound": "GAMMA_N_TIMES_SUM_OF_ABSOLUTE_TERMS",
+    "roundoff_safety_factor": 8.0
+  },
+  "representation_routes": {
+    "analytic_discontinuity": {
+      "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+      "face_rule": "SPLIT_EACH_FACE_AT_THE_KNOWN_RANKINE_HUGONIOT_INTERFACE_CROSSING",
+      "k_breakpoints": "ZERO_CRITICAL_JAM_AND_EXACT_TRACE_STATES",
+      "physical_entropy_shock_rule": "MASS_AND_ENTROPY_SUPREMUM_WITHIN_CONDITION_SCALED_ROUNDOFF",
+      "anti_entropy_rule": "AT_LEAST_ONE_CONTROL_VOLUME_HAS_ENTROPY_SUPREMUM_LOWER_BOUND_ABOVE_ZERO"
+    },
+    "smooth_field": {
+      "evaluator_id": "SMOOTH_COMPOSITE_GL8_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+      "quadrature_order": 8,
+      "ordered_panel_counts": [1, 2, 4, 8, 16],
+      "k_breakpoints": "ZERO_CRITICAL_JAM_AND_ALL_QUADRATURE_TRACE_VALUES_AT_EACH_LEVEL",
+      "normalized_convergence_tolerance": 1e-5,
+      "uncertainty_rule": "PREVIOUS_REFINEMENT_DIFFERENCE_PLUS_FINAL_REFINEMENT_DIFFERENCE_PLUS_ROUNDOFF",
+      "convergence_rule": "FINAL_DIFFERENCE_NOT_GREATER_THAN_PREVIOUS_DIFFERENCE_AND_UNCERTAINTY_NOT_GREATER_THAN_TOLERANCE",
+      "indeterminate_rule": "NO_ADDITIONAL_PANELS; RETURN_INDETERMINATE_IF_EITHER_RULE_FAILS",
+      "exact_field_rule": "EVERY_CONTROL_VOLUME_MASS_AND_ENTROPY_INTERVAL_CONTAINS_ZERO",
+      "positive_control_rule": "AT_LEAST_ONE_CONTROL_VOLUME_MASS_INTERVAL_EXCLUDES_ZERO"
+    },
+    "finite_volume": {
+      "evaluator_id": "NATIVE_GODUNOV_NUMERICAL_FLUX_CV_KRUZKOV_V02",
+      "ordered_cell_counts": [400, 800, 1600],
+      "cfl": 0.8,
+      "mass_rule": "CELL_AVERAGES_WITH_SAVED_NATIVE_INTERFACE_FLUXES",
+      "entropy_flux": "G(max(a,k),max(b,k))-G(min(a,k),min(b,k))",
+      "k_breakpoints": "ZERO_CRITICAL_JAM_AND_ALL_NATIVE_STATES_TOUCHING_THE_DISCRETE_CONTROL_VOLUME",
+      "native_rule": "MASS_AND_POSITIVE_ENTROPY_DEFECT_WITHIN_CONDITION_SCALED_ROUNDOFF_ON_EVERY_GRID",
+      "mesh_rule": "PER_SCENARIO_MEAN_L1_NONINCREASING_ACROSS_400_800_1600",
+      "mesh_indeterminate_rule": "KEEP_NATIVE_DIAGNOSTIC_RESULT_BUT_MARK_CONTINUUM_COMPARATOR_INDETERMINATE; DO_NOT_ADD_A_GRID"
+    }
+  },
+  "smooth_manufactured_fields": [
+    {
+      "field_id": "FREE_FLOW_EXACT_TRAVELLING_WAVE",
+      "branch": "FREE_FLOW",
+      "base_density": 0.20,
+      "amplitude": 0.05,
+      "phase_speed": 1.0,
+      "expected_role": "EXACT_SMOOTH_SOLUTION"
+    },
+    {
+      "field_id": "CONGESTED_EXACT_TRAVELLING_WAVE",
+      "branch": "CONGESTED",
+      "base_density": 0.75,
+      "amplitude": 0.05,
+      "phase_speed": -0.5,
+      "expected_role": "EXACT_SMOOTH_SOLUTION"
+    },
+    {
+      "field_id": "FREE_FLOW_WRONG_SPEED_POSITIVE_CONTROL",
+      "branch": "FREE_FLOW",
+      "base_density": 0.20,
+      "amplitude": 0.05,
+      "phase_speed": -1.0,
+      "expected_role": "MASS_IMBALANCE_POSITIVE_CONTROL"
+    }
+  ],
+  "evaluation_times": [0.06, 0.12, 0.18, 0.24],
+  "scenarios": [
+    {"scenario_id": "MS01", "left_density": 0.20, "right_density": 0.80, "discontinuity": 0.60},
+    {"scenario_id": "MS02", "left_density": 0.10, "right_density": 0.50, "discontinuity": 0.38},
+    {"scenario_id": "MS03", "left_density": 0.05, "right_density": 0.40, "discontinuity": 0.30},
+    {"scenario_id": "MS04", "left_density": 0.15, "right_density": 0.60, "discontinuity": 0.45},
+    {"scenario_id": "MS05", "left_density": 0.25, "right_density": 0.70, "discontinuity": 0.62},
+    {"scenario_id": "MS06", "left_density": 0.30, "right_density": 0.90, "discontinuity": 0.70},
+    {"scenario_id": "MS07", "left_density": 0.12, "right_density": 0.75, "discontinuity": 0.50},
+    {"scenario_id": "MS08", "left_density": 0.28, "right_density": 0.55, "discontinuity": 0.58},
+    {"scenario_id": "MS09", "left_density": 0.165333333333, "right_density": 0.445333333333, "discontinuity": 0.21},
+    {"scenario_id": "MS10", "left_density": 0.045333333333, "right_density": 0.525333333333, "discontinuity": 0.71},
+    {"scenario_id": "MS11", "left_density": 0.225066666667, "right_density": 0.505066666667, "discontinuity": 0.37},
+    {"scenario_id": "MS12", "left_density": 0.147733333333, "right_density": 0.627733333333, "discontinuity": 0.79},
+    {"scenario_id": "MS13", "left_density": 0.254933333333, "right_density": 0.534933333333, "discontinuity": 0.27},
+    {"scenario_id": "MS14", "left_density": 0.198933333333, "right_density": 0.678933333333, "discontinuity": 0.63},
+    {"scenario_id": "MS15", "left_density": 0.314666666667, "right_density": 0.594666666667, "discontinuity": 0.43},
+    {"scenario_id": "MS16", "left_density": 0.301333333333, "right_density": 0.781333333333, "discontinuity": 0.83}
+  ],
+  "budget": {
+    "training_runs": 0,
+    "optimizer_steps": 0,
+    "backward_passes": 0,
+    "analytic_scenario_arms": 32,
+    "analytic_face_integrals": 16384,
+    "analytic_exact_face_segments": 16946,
+    "smooth_manufactured_fields": 3,
+    "smooth_field_value_evaluations": 380928,
+    "godunov_runs": 48,
+    "godunov_total_time_steps": 13440,
+    "godunov_cell_updates": 16128000
+  },
+  "decision": {
+    "ordered_fail_closed_statuses": [
+      "PAUSE_ANALYTIC_ROUTE_REJECTED",
+      "PAUSE_SMOOTH_ROUTE_REJECTED",
+      "PAUSE_FINITE_VOLUME_ROUTE_REJECTED",
+      "INDETERMINATE_SMOOTH_QUADRATURE",
+      "INDETERMINATE_FINITE_VOLUME_MESH",
+      "REPRESENTATION_SPECIFIC_DIAGNOSTICS_QUALIFIED"
+    ],
+    "gp1_decision_authorized": false,
+    "pinn_training_authorized": false,
+    "publication_claim_authorized": false
+  },
+  "output_policy": {
+    "allowed_files": ["run-summary.json", "run.log"],
+    "save_trajectories": false,
+    "save_checkpoints": false
+  }
+}

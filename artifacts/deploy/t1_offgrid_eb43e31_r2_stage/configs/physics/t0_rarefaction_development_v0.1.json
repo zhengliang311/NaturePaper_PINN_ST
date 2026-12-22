@@ -1,0 +1,28 @@
+{
+  "design_id": "T0_TRIANGULAR_LWR_RAREFACTION_DEVELOPMENT_V01",
+  "status": "DEVELOPMENT_ONLY",
+  "fundamental_diagram": {
+    "free_flow_speed": 1.0,
+    "congestion_wave_speed": 0.5,
+    "jam_density": 1.0
+  },
+  "riemann_problem": {
+    "left_density": 0.8,
+    "right_density": 0.2,
+    "discontinuity": 0.5,
+    "link_length": 1.0,
+    "duration": 0.16
+  },
+  "numerics": {
+    "resolutions": [50, 100, 200],
+    "cfl_fraction": 0.8
+  },
+  "criteria": {
+    "strict_l1_decrease": true,
+    "finest_to_coarsest_l1_ratio_max": 0.8,
+    "exact_mass_error_max": 1e-12,
+    "relative_ledger_error_max": 1e-12,
+    "hard_constraint_tolerance": 1e-14
+  },
+  "claim_boundary": "A passing run is a server-side numerical check of one cross-critical triangular-LWR rarefaction. It is not physical calibration, G3 passage, GP1 evidence or an urban-network result."
+}

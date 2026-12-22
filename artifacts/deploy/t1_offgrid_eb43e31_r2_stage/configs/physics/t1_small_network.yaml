@@ -1,0 +1,121 @@
+schema_version: "1.2"
+artifact_role: software_verification_contract
+scientific_evidence_status: NOT_SCIENTIFIC_EVIDENCE
+model: synchronous_godunov_ctm_small_network
+
+scope:
+  topology: [directed_acyclic_network, directed_cyclic_network]
+  cyclic_update: same_pre_step_state_without_hidden_fixed_point_iteration
+  links:
+    discretization: uniform_multicell_per_link
+    minimum_cells: 2
+    constitutive_law: triangular_fundamental_diagram
+    finite_storage: true
+    spillback_mechanism: downstream_first_cell_receiving_supply
+  implemented_nodes:
+    one_to_one:
+      incoming_links: 1
+      outgoing_links: 1
+    full_fifo_diverge:
+      incoming_links: 1
+      outgoing_links: ">=2"
+      turning_ratios_sum_to_one: true
+      blocked_used_movement_blocks_all_fifo_movements: true
+    priority_merge:
+      incoming_links: ">=2"
+      outgoing_links: 1
+      allocation: weighted_water_filling
+      unused_priority_share_redistributed: true
+    general_full_fifo:
+      incoming_links: ">=2"
+      outgoing_links: ">=2"
+      turning_ratio_rows_sum_to_one: true
+      fixed_input_priorities: true
+      priorities_strictly_positive: true
+      allocation: simultaneous_progressive_filling
+      movement_capacity_factors: NOT_IMPLEMENTED_REQUIRES_PHASE_CONFLICT_MODEL
+  standalone_urban_junction_semantics:
+    weighted_leximin_oracle: ALGORITHMICALLY_SEPARATE_EXECUTABLE_REFERENCE
+    mutual_restriction_partial_fifo: IMPLEMENTED_NOT_NETWORK_INTEGRATED
+    conflict_safe_signal_state_machine: IMPLEMENTED_NOT_NETWORK_INTEGRATED
+  explicitly_rejected:
+    partial_fifo_network_node:
+      status: NOT_IMPLEMENTED_FAIL_CLOSED
+      reason: standalone_mutual_restriction_solver_not_yet_connected_to_network
+    general_mxn_movement_signal_factors:
+      status: NOT_IMPLEMENTED_FAIL_CLOSED
+      reason: standalone_conflict_state_machine_not_yet_connected_to_general_node
+    integrated_urban_junction_falsification:
+      status: BLOCKED
+      reason: requires_partial_fifo_signal_cycle_in_one_calibrated_campaign
+
+movement_capacity:
+  factor_domain: [0.0, 1.0]
+  allowed_profiles: [fixed, deterministic_time_varying]
+  runtime_validation: every_time_step
+  nominal_capacity:
+    one_to_one: min_incoming_and_outgoing_link_capacity
+    diverge_movement: min_turn_fraction_times_incoming_capacity_and_outgoing_capacity
+    merge_movement: min_incoming_and_outgoing_link_capacity
+  factor_zero_semantics: movement_closed
+  factor_one_semantics: no_extra_constraint_beyond_link_demand_and_supply
+
+boundary_contract:
+  source_demand_required_for_every_external_source_link: true
+  sink_supply_required_for_every_external_sink_link: true
+  implicit_unbounded_reservoirs: forbidden
+  callable_values_validated_at_use:
+    finite: true
+    nonnegative: true
+
+numerical_contract:
+  time_update: synchronous_explicit_conservative
+  cfl:
+    expression: max_free_or_congestion_wave_speed_times_dt_over_dx
+    maximum: 1.0
+    enforcement: construction_time_fail_closed_for_every_link
+  density_invariant:
+    interval: zero_to_link_jam_density
+    enforcement: every_step_fail_closed
+  node_flow_constraints:
+    nonnegative: true
+    no_greater_than_incoming_demand: true
+    no_greater_than_outgoing_supply: true
+    conservative: true
+  whole_network_mass_ledger:
+    equation: final_equals_initial_plus_external_inflow_minus_external_outflow
+    internal_node_transfers_cancel: true
+    source_sink_terms_only_external: true
+    default_relative_absolute_scale_tolerance: 1.0e-12
+    enforcement: stepwise_and_cumulative_fail_closed
+
+verification_cases:
+  - one_to_one_fixed_signal_capacity
+  - signal_shutdown_and_recovery
+  - full_fifo_diverge_blocked_exit
+  - priority_merge_allocation
+  - published_four_by_four_general_full_fifo_reference
+  - general_full_fifo_network_mass_conservation
+  - unequal_priority_overlapping_multioutput_reference
+  - elementary_solver_random_differential_reductions
+  - cross_scale_event_activation_regressions
+  - analytical_open_boundary_flow_and_mass_delta
+  - finite_storage_spillback
+  - heterogeneous_link_mass_conservation
+  - illegal_topology_rejection
+  - cfl_and_runtime_contract_rejection
+  - fixed_seed_property_loop
+  - weighted_leximin_1000_state_algorithmic_cross_validation
+  - mutual_restriction_partial_fifo_300_state_full_fifo_degeneration
+  - partial_fifo_240_case_exact_fraction_cross_validation
+  - exclusive_turn_full_fifo_false_blocking_counterexample
+  - conflict_safe_green_yellow_all_red_golden_trajectory
+  - directed_cycle_100_scenario_mass_stress
+
+gate_interpretation:
+  passing_tests_supports: T1_reference_software_correctness_only
+  passing_tests_does_not_support:
+    - GP2_scientific_pass
+    - external_validity
+    - empirical_cascade_claim
+    - publication_claim

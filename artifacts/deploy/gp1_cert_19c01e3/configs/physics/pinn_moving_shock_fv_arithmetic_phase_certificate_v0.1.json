@@ -1,0 +1,74 @@
+{
+  "schema_version": "PINN-MOVING-SHOCK-FV-ARITHMETIC-PHASE-CERTIFICATE-v0.1",
+  "experiment_id": "PINN-MOVING-SHOCK-FV-ARITHMETIC-PHASE-CERTIFICATE-v0.1",
+  "status": "FIXED_BEFORE_FIRST_EXECUTION",
+  "scope": "DIAGNOSTIC_ONLY_NO_REQUALIFICATION",
+  "base_qualification_config": "configs/physics/pinn_moving_shock_diagnostic_qualification_v0.2.json",
+  "runtime_requirements": {
+    "platform": "Linux",
+    "server_execution_ack": "GP1_FV_ARITHMETIC_PHASE_CERTIFICATE_ON_SERVER"
+  },
+  "marked_sets": {
+    "native_entropy": {
+      "scenario_ids": ["MS06", "MS15", "MS16"],
+      "cell_count": 1600,
+      "expected_positive_control_volume_counts": {
+        "MS06": 1,
+        "MS15": 2,
+        "MS16": 1
+      }
+    },
+    "mesh_phase": {
+      "scenario_ids": ["MS07", "MS11", "MS12", "MS13", "MS14"],
+      "ordered_cell_counts": [400, 800, 1600]
+    }
+  },
+  "arithmetic_certificate": {
+    "argmax_rule": "MAXIMUM_LEGACY_ENTROPY_EXCESS_OVER_THE_FIXED_16_BY_8_CONTROL_VOLUME_GRID",
+    "saved_raw_term_classes": [
+      "temporal_top",
+      "temporal_bottom",
+      "right_entropy_flux",
+      "left_entropy_flux"
+    ],
+    "binary64_resummation": "MATH_FSUM",
+    "targeted_exact_replay": "FRACTION_FROM_FLOAT_FOR_EVERY_LEGACY_POSITIVE_CANDIDATE_WITH_ONE_UPDATE_ENCLOSURE_PER_POSITIVE_CONTROL_VOLUME",
+    "aposteriori_enclosure": "DX_TIMES_SUM_OF_ABSOLUTE_EXACT_CONSERVATIVE_UPDATE_RESIDUALS_DIVIDED_BY_THE_FIXED_NORMALIZER",
+    "safety_factor_change": false
+  },
+  "phase_descriptor": {
+    "evaluation_times": [0.06, 0.12, 0.18, 0.24],
+    "reported_values": [
+      "l1_error_against_exact_cell_averages",
+      "fractional_shock_cell_phase"
+    ],
+    "automatic_decision_change": false
+  },
+  "budget": {
+    "training_runs": 0,
+    "optimizer_steps": 0,
+    "backward_passes": 0,
+    "godunov_runs": 18,
+    "godunov_total_time_steps": 5640,
+    "godunov_cell_updates": 7344000,
+    "entropy_control_volumes_examined": 384,
+    "legacy_positive_control_volumes_expected": 4,
+    "entropy_k_candidate_evaluations_max": 170112,
+    "legacy_positive_candidate_replays_max": 170112,
+    "legacy_positive_control_volume_enclosures_max": 384,
+    "argmax_raw_term_values": 960,
+    "legacy_positive_update_cells_max": 2304000,
+    "phase_evaluation_points": 60
+  },
+  "decision": {
+    "allowed_statuses": ["DIAGNOSTIC_COMPLETED", "DIAGNOSTIC_UNRESOLVED"],
+    "gp1_decision_authorized": false,
+    "pinn_training_authorized": false,
+    "publication_claim_authorized": false
+  },
+  "output_policy": {
+    "allowed_files": ["run-summary.json", "run.log"],
+    "save_trajectories": false,
+    "save_checkpoints": false
+  }
+}

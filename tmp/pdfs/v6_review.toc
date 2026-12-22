@@ -1,0 +1,225 @@
+\babel@toc {chinese}{}\relax 
+\contentsline {section}{首篇论文 v6 独立审阅、证据判读与分阶段修订报告}{1}{section*.1}%
+\contentsline {subsection}{评审结论}{1}{subsection*.2}%
+\contentsline {subsection}{一、审阅范围、证据强度与本轮实际动作}{3}{subsection*.4}%
+\contentsline {subsubsection}{1.1 哪些内容真正检查了}{3}{subsubsection*.5}%
+\contentsline {subsubsection}{1.2 本轮运行完整性脚本的实际结果}{3}{subsubsection*.6}%
+\contentsline {subsubsection}{1.3 本轮已修改与未修改}{3}{subsubsection*.7}%
+\contentsline {subsection}{二、研究主线是否合理，三问是否真正完成}{4}{subsection*.8}%
+\contentsline {subsubsection}{2.1 主线没有必要退回``必须让 PINN 获胜''}{4}{subsubsection*.9}%
+\contentsline {subsubsection}{2.2 H1：传播边界------数学骨架成立，决定性现场端点未成立}{4}{subsubsection*.10}%
+\contentsline {subsubsection}{2.3 H2：信息边界------档案预测与类别覆盖有增量，在线识别边界尚未完成}{4}{subsubsection*.11}%
+\contentsline {subsubsection}{2.4 H3：干预边界------条件收益和伤害转移已见，普适可迁移规则未建立}{5}{subsubsection*.12}%
+\contentsline {subsubsection}{2.5 总体完成度判断}{5}{subsubsection*.13}%
+\contentsline {subsection}{三、修订过程：哪些依据合理，哪些``整改完成''不成立}{5}{subsection*.14}%
+\contentsline {subsubsection}{3.1 科学上合理且确有落实的改进}{5}{subsubsection*.15}%
+\contentsline {subsubsection}{3.2 不合理的证据升级}{6}{subsubsection*.16}%
+\contentsline {subsubsection}{3.3 与计划的具体偏离}{6}{subsubsection*.17}%
+\contentsline {subsection}{四、必须优先处理的实质问题}{6}{subsection*.18}%
+\contentsline {subsubsection}{4.1 物理端点及统计}{6}{subsubsection*.19}%
+\contentsline {subsubsection}{4.2 观测算子与元数据}{6}{subsubsection*.20}%
+\contentsline {subsubsection}{4.3 时间可用性、ACI 与模型训练图}{7}{subsubsection*.21}%
+\contentsline {subsubsection}{4.4 控制算法与输入域}{7}{subsubsection*.22}%
+\contentsline {subsubsection}{4.5 因果对照、代价、合并与数量}{7}{subsubsection*.23}%
+\contentsline {subsection}{五、是否存在不当研究操作：区分事实、风险与动机}{7}{subsection*.24}%
+\contentsline {subsubsection}{5.1 已证实的客观不一致}{7}{subsubsection*.25}%
+\contentsline {subsubsection}{5.2 有偏选择风险，但不能过度归罪}{8}{subsubsection*.26}%
+\contentsline {subsubsection}{5.3 本轮没有发现的事项}{8}{subsubsection*.27}%
+\contentsline {subsection}{六、创新、贡献与 Nature Cities 定位}{8}{subsection*.28}%
+\contentsline {subsubsection}{6.1 当前已经形成的贡献增量}{8}{subsubsection*.29}%
+\contentsline {subsubsection}{6.2 哪个主张最值得保留为中心}{8}{subsubsection*.30}%
+\contentsline {subsubsection}{6.3 能否冲击 Nature Cities}{8}{subsubsection*.31}%
+\contentsline {subsection}{七、引言、引文与叙事修订}{9}{subsection*.32}%
+\contentsline {subsubsection}{7.1 引言的现状}{9}{subsubsection*.33}%
+\contentsline {subsubsection}{7.2 逐条文献核查结果与边界}{9}{subsubsection*.34}%
+\contentsline {subsubsection}{7.3 过度防御与必要条件的区别}{9}{subsubsection*.35}%
+\contentsline {subsection}{八、三个已发表 Nature Cities 近邻的对标}{10}{subsection*.36}%
+\contentsline {subsubsection}{8.1 Arora 等：真实干预与交通场景最接近}{10}{subsubsection*.37}%
+\contentsline {subsubsection}{8.2 Fang 等：级联影响与跨城市普适性最接近}{10}{subsubsection*.38}%
+\contentsline {subsubsection}{8.3 Wang、Saiz、Li：可解释指标与城市空间机制最接近}{10}{subsubsection*.39}%
+\contentsline {subsubsection}{8.4 四维评分与相对位置}{11}{subsubsection*.40}%
+\contentsline {subsection}{九、篇幅、图件与 Source Data}{11}{subsection*.41}%
+\contentsline {subsubsection}{9.1 体例核对}{11}{subsubsection*.42}%
+\contentsline {subsubsection}{9.2 图件质量判断}{11}{subsubsection*.43}%
+\contentsline {subsubsection}{9.3 五份 Source Data 均不是全子图数据}{12}{subsubsection*.44}%
+\contentsline {subsection}{十、最小、可执行、可验证的后续路线}{12}{subsection*.45}%
+\contentsline {subsubsection}{阶段 0：本轮文本纠错与证据冻结------已部分完成}{12}{subsubsection*.46}%
+\contentsline {subsubsection}{阶段 1：三个互相独立的有界任务可并行}{12}{subsubsection*.47}%
+\contentsline {subsubsection}{阶段 2：依据阶段 1 决定是否需要一次新控制比较}{13}{subsubsection*.48}%
+\contentsline {subsubsection}{阶段 3：只有纯存储机制是决定性主张时，补隔离设计}{13}{subsubsection*.49}%
+\contentsline {subsubsection}{阶段 4：稿件收口与复现交付}{13}{subsubsection*.50}%
+\contentsline {subsection}{十一、用户八项要求的回应索引}{13}{subsection*.51}%
+\contentsline {subsection}{十二、本轮交付与使用方法}{14}{subsection*.52}%
+\contentsline {subsection}{附录导读}{14}{subsection*.53}%
+\contentsline {subsection}{附录 A：理论与物理端点详细审阅}{14}{subsection*.54}%
+\contentsline {subsubsection}{总评}{14}{subsubsection*.55}%
+\contentsline {subsubsection}{1. 必须处理的关键发现}{15}{subsubsection*.56}%
+\contentsline {paragraph}{P1-01：NGSIM 的``物理开绿''由车辆状态推断，并非独立信号时间}{15}{paragraph*.57}%
+\contentsline {paragraph}{P1-02：约 20 m 提前阈值被写成真实路口到达；``首次''也未真正核验}{15}{paragraph*.58}%
+\contentsline {paragraph}{P1-03：所谓连续队列跨车道拼接；支撑 Theorem 1 的有效案例未出现}{15}{paragraph*.59}%
+\contentsline {paragraph}{P1-04：UDOT 抢占与红灯代码错误；固定线圈读出不是跨路口队尾}{16}{paragraph*.60}%
+\contentsline {paragraph}{P1-05：UDOT 主文 Fisher 数字不准确，显著的一般到达不等于显著的延迟到达}{16}{paragraph*.61}%
+\contentsline {paragraph}{P1-06：Workbook 解析并未完成其声称的通道版本核验}{17}{paragraph*.62}%
+\contentsline {paragraph}{P1-07：``统一观测算子''只是统一分母，不是同一物理量}{17}{paragraph*.63}%
+\contentsline {subsubsection}{2. 理论与形式化：哪些成立，哪些没有被证明}{17}{subsubsection*.64}%
+\contentsline {subsubsection}{3. Songdo、Paris、Austin 与检测器误分类}{18}{subsubsection*.65}%
+\contentsline {paragraph}{已经正确的部分}{18}{paragraph*.66}%
+\contentsline {paragraph}{仍需收缩/澄清}{19}{paragraph*.67}%
+\contentsline {subsubsection}{4. 最小可执行修订顺序与结束条件}{19}{subsubsection*.68}%
+\contentsline {subsubsection}{5. 官方原始定义核对来源}{20}{subsubsection*.69}%
+\contentsline {subsection}{附录 B：信息边界与 California 评价详细审阅}{20}{subsection*.70}%
+\contentsline {subsubsection}{结论}{20}{subsubsection*.71}%
+\contentsline {subsubsection}{已正确完成的整改}{20}{subsubsection*.72}%
+\contentsline {subsubsection}{必须解决的主要问题}{21}{subsubsection*.73}%
+\contentsline {paragraph}{I-01 高优先级：生产评价队列仍由 issue 之后的完整性决定}{21}{paragraph*.74}%
+\contentsline {paragraph}{I-02 高优先级：ACI 使用尚未到达的最终标签进行逐事件即时更新}{21}{paragraph*.75}%
+\contentsline {paragraph}{I-03 硬不一致：ACI 实际 gamma=0.01，论文写 0.005；空集比例遗漏}{22}{paragraph*.76}%
+\contentsline {paragraph}{I-04 中高优先级：全归档母事件和最终事件字段还不是线上事件版本}{22}{paragraph*.77}%
+\contentsline {paragraph}{I-05 中高优先级：匹配对照的 incident-free 实际只排除了研究合格事件}{22}{paragraph*.78}%
+\contentsline {paragraph}{I-06 中高优先级：hindsight AUROC 增量不能证明``主要不可识别屏障''}{23}{paragraph*.79}%
+\contentsline {paragraph}{I-07 中优先级：三模型``迭代收敛''与实际拟合身份/步数不一致}{23}{paragraph*.80}%
+\contentsline {paragraph}{I-08 中优先级：Fig3 Source Data 缺少可重画子图的数据}{23}{paragraph*.81}%
+\contentsline {paragraph}{I-09 高优先级解释问题：门禁通过不表示本轮科学缺口全部关闭}{23}{paragraph*.82}%
+\contentsline {subsubsection}{共形结果的准确评价与可保留价值}{24}{subsubsection*.83}%
+\contentsline {subsubsection}{确认集、新颖性与可执行收口}{24}{subsubsection*.84}%
+\contentsline {subsection}{附录 C：控制、会计与合并详细审阅}{25}{subsection*.85}%
+\contentsline {subsubsection}{一、总体判定}{25}{subsubsection*.86}%
+\contentsline {subsubsection}{二、已确认且优先修正的问题}{25}{subsubsection*.87}%
+\contentsline {paragraph}{R3-01｜高优先级：两个 Max-Pressure 对照不是文中所称的标准算法；SI 甚至不对应当前实现}{25}{paragraph*.88}%
+\contentsline {paragraph}{R3-02｜高优先级：Paris 已产生超出障碍压力定义域的实际占有率输入}{26}{paragraph*.89}%
+\contentsline {paragraph}{R3-03｜高优先级：所谓``仅改变蓄车容量的因果实验''同时改变路长、传播/到达时间和信号协调}{26}{paragraph*.90}%
+\contentsline {paragraph}{R3-04｜高优先级：存储边界的核心宣传超过统计证据}{27}{paragraph*.91}%
+\contentsline {paragraph}{R3-05｜高优先级：合并器没有实现其声称的零重复/零漏项/实际退出完整性核验}{27}{paragraph*.92}%
+\contentsline {paragraph}{R3-06｜中优先级：总实验数至少遗漏10次开发基线，开发安全声明未获同等核验}{28}{paragraph*.93}%
+\contentsline {paragraph}{R3-07｜中优先级：安全结果应限定为实际检查项目；有非零碰撞计数}{28}{paragraph*.94}%
+\contentsline {paragraph}{R3-08｜中优先级：延误账覆盖了全部计划车辆，但不是无条件的完整出行代价}{28}{paragraph*.95}%
+\contentsline {paragraph}{R3-09｜中优先级：不同绕行比例不是严格相同需求样本；主收益的比较分母目前正确}{29}{paragraph*.96}%
+\contentsline {paragraph}{R3-10｜中优先级：所谓顺序坐标优化/收敛曲线实际上是固定网格枚举的累计最优}{29}{paragraph*.97}%
+\contentsline {subsubsection}{三、已实施且值得保留的真实改进}{29}{subsubsection*.98}%
+\contentsline {subsubsection}{四、计划一致性与可复现性判定}{30}{subsubsection*.99}%
+\contentsline {subsubsection}{五、最小且逐步可验证的整改顺序}{30}{subsubsection*.100}%
+\contentsline {paragraph}{步骤1：先修当前主张与算法说明，不增加实验}{30}{paragraph*.101}%
+\contentsline {paragraph}{步骤2：一次已有资产核验，不重算交通}{30}{paragraph*.102}%
+\contentsline {paragraph}{步骤3：仅当仍要核心控制增量主张，冻结一个必要修订实验}{31}{paragraph*.103}%
+\contentsline {paragraph}{步骤4：只在``纯存储因果机制''是决定性贡献时补真正隔离设计}{31}{paragraph*.104}%
+\contentsline {subsubsection}{六、贡献增量的客观评价}{31}{subsubsection*.105}%
+\contentsline {subsection}{附录 D：原始 48 条参考文献逐项核查}{31}{subsection*.106}%
+\contentsline {subsubsection}{D.1 原始条目}{32}{subsubsection*.107}%
+\contentsline {subsubsection}{D.2 原始条目}{32}{subsubsection*.108}%
+\contentsline {subsubsection}{D.3 原始条目}{32}{subsubsection*.109}%
+\contentsline {subsubsection}{D.4 原始条目}{33}{subsubsection*.110}%
+\contentsline {subsubsection}{D.5 原始条目}{33}{subsubsection*.111}%
+\contentsline {subsubsection}{D.6 原始条目}{33}{subsubsection*.112}%
+\contentsline {subsubsection}{D.7 原始条目}{34}{subsubsection*.113}%
+\contentsline {subsubsection}{D.8 原始条目}{34}{subsubsection*.114}%
+\contentsline {subsubsection}{D.9 原始条目}{34}{subsubsection*.115}%
+\contentsline {subsubsection}{D.10 原始条目}{35}{subsubsection*.116}%
+\contentsline {subsubsection}{D.11 原始条目}{35}{subsubsection*.117}%
+\contentsline {subsubsection}{D.12 原始条目}{35}{subsubsection*.118}%
+\contentsline {subsubsection}{D.13 原始条目}{36}{subsubsection*.119}%
+\contentsline {subsubsection}{D.14 原始条目}{36}{subsubsection*.120}%
+\contentsline {subsubsection}{D.15 原始条目}{36}{subsubsection*.121}%
+\contentsline {subsubsection}{D.16 原始条目}{37}{subsubsection*.122}%
+\contentsline {subsubsection}{D.17 原始条目}{37}{subsubsection*.123}%
+\contentsline {subsubsection}{D.18 原始条目}{37}{subsubsection*.124}%
+\contentsline {subsubsection}{D.19 原始条目}{38}{subsubsection*.125}%
+\contentsline {subsubsection}{D.20 原始条目}{38}{subsubsection*.126}%
+\contentsline {subsubsection}{D.21 原始条目}{38}{subsubsection*.127}%
+\contentsline {subsubsection}{D.22 原始条目}{38}{subsubsection*.128}%
+\contentsline {subsubsection}{D.23 原始条目}{39}{subsubsection*.129}%
+\contentsline {subsubsection}{D.24 原始条目}{39}{subsubsection*.130}%
+\contentsline {subsubsection}{D.25 原始条目}{39}{subsubsection*.131}%
+\contentsline {subsubsection}{D.26 原始条目}{40}{subsubsection*.132}%
+\contentsline {subsubsection}{D.27 原始条目}{40}{subsubsection*.133}%
+\contentsline {subsubsection}{D.28 原始条目}{40}{subsubsection*.134}%
+\contentsline {subsubsection}{D.29 原始条目}{41}{subsubsection*.135}%
+\contentsline {subsubsection}{D.30 原始条目}{41}{subsubsection*.136}%
+\contentsline {subsubsection}{D.31 原始条目}{41}{subsubsection*.137}%
+\contentsline {subsubsection}{D.32 原始条目}{42}{subsubsection*.138}%
+\contentsline {subsubsection}{D.33 原始条目}{42}{subsubsection*.139}%
+\contentsline {subsubsection}{D.34 原始条目}{42}{subsubsection*.140}%
+\contentsline {subsubsection}{D.35 原始条目}{43}{subsubsection*.141}%
+\contentsline {subsubsection}{D.36 原始条目}{43}{subsubsection*.142}%
+\contentsline {subsubsection}{D.37 原始条目}{44}{subsubsection*.143}%
+\contentsline {subsubsection}{D.38 原始条目}{44}{subsubsection*.144}%
+\contentsline {subsubsection}{D.39 原始条目}{44}{subsubsection*.145}%
+\contentsline {subsubsection}{D.40 原始条目}{44}{subsubsection*.146}%
+\contentsline {subsubsection}{D.41 原始条目}{45}{subsubsection*.147}%
+\contentsline {subsubsection}{D.42 原始条目}{45}{subsubsection*.148}%
+\contentsline {subsubsection}{D.43 原始条目}{45}{subsubsection*.149}%
+\contentsline {subsubsection}{D.44 原始条目}{46}{subsubsection*.150}%
+\contentsline {subsubsection}{D.45 原始条目}{46}{subsubsection*.151}%
+\contentsline {subsubsection}{D.46 原始条目}{46}{subsubsection*.152}%
+\contentsline {subsubsection}{D.47 原始条目}{47}{subsubsection*.153}%
+\contentsline {subsubsection}{D.48 原始条目}{47}{subsubsection*.154}%
+\contentsline {subsubsection}{必须补充但不冒充原48条的引用}{47}{subsubsection*.155}%
+\contentsline {subsubsection}{最近邻理论：Nie等2008}{47}{subsubsection*.156}%
+\contentsline {subsubsection}{UDOT实际数据：Samandar等2023}{48}{subsubsection*.157}%
+\contentsline {subsubsection}{其他已实际使用的数据出处}{48}{subsubsection*.158}%
+\contentsline {subsubsection}{文内引用的可执行整理}{48}{subsubsection*.159}%
+\contentsline {subsection}{附录 E：修订副本、追加判读与交付边界}{48}{subsection*.160}%
+\contentsline {subsubsection}{E.1 本轮已落实的文字修改}{48}{subsubsection*.161}%
+\contentsline {subsubsection}{E.2 完整性与图件修复仍待执行}{49}{subsubsection*.162}%
+\contentsline {subsubsection}{E.3 对``100\%可复现''的具体解释}{49}{subsubsection*.163}%
+\contentsline {subsubsection}{E.4 主审补充的直接原始来源}{49}{subsubsection*.164}%
+\contentsline {subsubsection}{E.5 最终交付状态}{50}{subsubsection*.165}%
+\contentsline {subsection}{附录 F：进一步逐项原文支持核查}{50}{subsection*.166}%
+\contentsline {subsubsection}{F.1 宏观交通、城市结构与 Nature Cities 近邻（1--14）}{50}{subsubsection*.167}%
+\contentsline {paragraph}{总体判定与必要修正}{50}{paragraph*.168}%
+\contentsline {paragraph}{逐条原文核验}{50}{paragraph*.169}%
+\contentsline {subparagraph}{1. Daganzo (2007), Urban gridlock: macroscopic modeling and mitigation approaches}{51}{subparagraph*.170}%
+\contentsline {subparagraph}{2. Geroliminis \& Daganzo (2008), Existence of urban-scale macroscopic fundamental diagrams}{51}{subparagraph*.171}%
+\contentsline {subparagraph}{3. Helbing (2001), Traffic and related self-driven many-particle systems}{51}{subparagraph*.172}%
+\contentsline {subparagraph}{4. Mahmassani, Saberi \& Zockaie (2013), Urban network gridlock: theory, characteristics, and dynamics}{51}{subparagraph*.173}%
+\contentsline {subparagraph}{5. Loder et al.~(2019), Understanding traffic capacity of urban networks}{51}{subparagraph*.174}%
+\contentsline {subparagraph}{6. Ambühl et al.~(2020), A functional form with a physical meaning for the macroscopic fundamental diagram}{52}{subparagraph*.175}%
+\contentsline {subparagraph}{7. Saberi et al.~(2020), A simple contagion process describes spreading of traffic jams in urban networks}{52}{subparagraph*.176}%
+\contentsline {subparagraph}{8. Duan et al.~(2023), Spatiotemporal dynamics of traffic bottlenecks yields an early signal of heavy congestions}{52}{subparagraph*.177}%
+\contentsline {subparagraph}{9. Zhang et al.~(2019), Scale-free resilience of real traffic jams}{52}{subparagraph*.178}%
+\contentsline {subparagraph}{10. Boeing (2019), Urban spatial order: street network orientation, configuration, and entropy}{53}{subparagraph*.179}%
+\contentsline {subparagraph}{11. Louf \& Barthelemy (2014), How congestion shapes cities: from mobility patterns to scaling}{53}{subparagraph*.180}%
+\contentsline {subparagraph}{12. Wang, Saiz \& Li (2024), Natural fragmentation increases urban density but impedes transportation and city growth worldwide}{53}{subparagraph*.181}%
+\contentsline {subparagraph}{13. Fang et al.~(2026), Stress-testing the cascading economic impacts of urban flooding across 306 Chinese cities}{53}{subparagraph*.182}%
+\contentsline {subparagraph}{14. Arora et al.~(2026), Urban congestion relief experiments through routing-app interventions}{54}{subparagraph*.183}%
+\contentsline {paragraph}{交付范围}{54}{paragraph*.184}%
+\contentsline {subsubsection}{F.2 波传播、队列与观测方法（15--31）}{54}{subsubsection*.185}%
+\contentsline {paragraph}{总结与需落实的修改}{54}{paragraph*.186}%
+\contentsline {paragraph}{逐篇记录}{54}{paragraph*.187}%
+\contentsline {subparagraph}{{[}15{]} Lighthill \& Whitham (1955)}{55}{subparagraph*.188}%
+\contentsline {subparagraph}{{[}16{]} Richards (1956)}{55}{subparagraph*.189}%
+\contentsline {subparagraph}{{[}17{]} Newell (1993), Part I}{55}{subparagraph*.190}%
+\contentsline {subparagraph}{{[}18{]} Taylor et al.~(2017)}{55}{subparagraph*.191}%
+\contentsline {subparagraph}{{[}19{]} Daganzo (1994)}{55}{subparagraph*.192}%
+\contentsline {subparagraph}{{[}20{]} Daganzo (1995), Part II}{56}{subparagraph*.193}%
+\contentsline {subparagraph}{{[}21{]} Yperman (2007)}{56}{subparagraph*.194}%
+\contentsline {subparagraph}{{[}22{]} Gentile (2010)}{56}{subparagraph*.195}%
+\contentsline {subparagraph}{{[}23{]} Godunov (1959)}{56}{subparagraph*.196}%
+\contentsline {subparagraph}{{[}24{]} Wu \& Liu (2011)}{56}{subparagraph*.197}%
+\contentsline {subparagraph}{{[}25{]} Liu et al.~(2009)}{57}{subparagraph*.198}%
+\contentsline {subparagraph}{{[}26{]} Han et al.~(2014)}{57}{subparagraph*.199}%
+\contentsline {subparagraph}{{[}27{]} Han \& Gayah (2015)}{57}{subparagraph*.200}%
+\contentsline {subparagraph}{{[}28{]} Skabardonis, Varaiya \& Petty (2003)}{57}{subparagraph*.201}%
+\contentsline {subparagraph}{{[}29{]} Knoop, Hoogendoorn \& van Zuylen (2008)}{58}{subparagraph*.202}%
+\contentsline {subparagraph}{{[}30{]} Chung \& Recker (2012)}{58}{subparagraph*.203}%
+\contentsline {subparagraph}{{[}31{]} Barmpounakis \& Geroliminis (2020)}{58}{subparagraph*.204}%
+\contentsline {paragraph}{阅读完成度与使用边界}{58}{paragraph*.205}%
+\contentsline {subsubsection}{F.3 数据、不确定性与控制（32--48）}{59}{subsubsection*.206}%
+\contentsline {paragraph}{总体判断}{59}{paragraph*.207}%
+\contentsline {paragraph}{32. Gou et al.~--- TraffiDent}{59}{paragraph*.208}%
+\contentsline {paragraph}{33. Fonod et al.~--- Drone trajectory extraction}{59}{paragraph*.209}%
+\contentsline {paragraph}{34. Smaglik et al.~--- Event-based controller performance measures}{60}{paragraph*.210}%
+\contentsline {paragraph}{35. FHWA --- NGSIM data}{60}{paragraph*.211}%
+\contentsline {paragraph}{36. Haghani et al.~--- Bluetooth travel-time ground truth}{60}{paragraph*.212}%
+\contentsline {paragraph}{37. Guo et al.~--- Calibration of neural networks}{61}{paragraph*.213}%
+\contentsline {paragraph}{38. Vovk, Gammerman \& Shafer --- Algorithmic Learning in a Random World}{61}{paragraph*.214}%
+\contentsline {paragraph}{39. Angelopoulos \& Bates --- Conformal prediction introduction}{61}{paragraph*.215}%
+\contentsline {paragraph}{40. Gibbs \& Candès --- Adaptive conformal inference}{61}{paragraph*.216}%
+\contentsline {paragraph}{41. Geifman \& El-Yaniv --- Selective classification}{62}{paragraph*.217}%
+\contentsline {paragraph}{42. Papageorgiou et al.~--- Review of traffic control}{62}{paragraph*.218}%
+\contentsline {paragraph}{43. Varaiya --- Max pressure}{62}{paragraph*.219}%
+\contentsline {paragraph}{44. Grégoire et al.~--- Capacity-aware backpressure}{63}{paragraph*.220}%
+\contentsline {paragraph}{45. Kouvelas et al.~--- Adaptive perimeter control}{63}{paragraph*.221}%
+\contentsline {paragraph}{46. Geroliminis, Haddad \& Ramezani --- Two-region MPC}{63}{paragraph*.222}%
+\contentsline {paragraph}{47. Wu et al.~--- Big-data signal control and emissions}{64}{paragraph*.223}%
+\contentsline {paragraph}{48. Alvarez Lopez et al.~--- SUMO}{64}{paragraph*.224}%
+\contentsline {paragraph}{合并到总评审的最小修改顺序}{64}{paragraph*.225}%

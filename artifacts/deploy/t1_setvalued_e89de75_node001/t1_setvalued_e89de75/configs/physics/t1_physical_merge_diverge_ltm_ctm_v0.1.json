@@ -1,0 +1,304 @@
+{
+  "design_id": "T1-PHYSICAL-MERGE-DIVERGE-LTM-CTM-v0.1",
+  "status": "RESULT_BLIND_DEVELOPMENT_DESIGN",
+  "scientific_role": "PHYSICALLY_DIMENSIONED_SYNTHETIC_NUMERICAL_DEVELOPMENT",
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_PHYSICAL_MERGE_DIVERGE_V01",
+    "local_checks": "configuration_and_single_step_formula_only"
+  },
+  "units": {
+    "distance": "m",
+    "time": "s",
+    "density": "vehicles_per_m_per_lane",
+    "flow": "vehicles_per_s_per_lane",
+    "mass": "vehicles_per_lane"
+  },
+  "fundamental_diagram": {
+    "type": "triangular",
+    "free_flow_speed_mps": 13.88888888888889,
+    "congestion_wave_speed_mps": 4.166666666666667,
+    "jam_density_vehicles_per_m": 0.15,
+    "derived_capacity_vehicles_per_s": 0.4807692307692308
+  },
+  "network": {
+    "topology": "two_sources_to_equal_priority_merge_to_trunk_to_full_fifo_diverge_to_primary_and_bypass_exits",
+    "initial_condition": "empty_links",
+    "links": [
+      {
+        "link_id": "SOURCE_A",
+        "role": "source_link",
+        "length_m": 500.0,
+        "lane_count": 1
+      },
+      {
+        "link_id": "SOURCE_B",
+        "role": "source_link",
+        "length_m": 500.0,
+        "lane_count": 1
+      },
+      {
+        "link_id": "TRUNK",
+        "role": "shared_trunk",
+        "length_m": 500.0,
+        "lane_count": 1
+      },
+      {
+        "link_id": "PRIMARY_EXIT",
+        "role": "event_affected_exit",
+        "length_m": 500.0,
+        "lane_count": 1
+      },
+      {
+        "link_id": "BYPASS_EXIT",
+        "role": "unaffected_exit",
+        "length_m": 500.0,
+        "lane_count": 1
+      }
+    ],
+    "external_sources": [
+      {
+        "source_id": "SOURCE_A_BOUNDARY",
+        "downstream_link_id": "SOURCE_A",
+        "scheduled_demand_fraction_of_capacity": 0.375
+      },
+      {
+        "source_id": "SOURCE_B_BOUNDARY",
+        "downstream_link_id": "SOURCE_B",
+        "scheduled_demand_fraction_of_capacity": 0.375
+      }
+    ],
+    "unserved_external_demand_semantics": "record_as_rejected_demand_without_external_point_queue_or_later_readmission",
+    "merge": {
+      "incoming_link_ids": [
+        "SOURCE_A",
+        "SOURCE_B"
+      ],
+      "outgoing_link_id": "TRUNK",
+      "node_model": "equal_priority_weighted_water_filling",
+      "priorities": [
+        1.0,
+        1.0
+      ],
+      "unused_priority_share_is_redistributed": true
+    },
+    "diverge": {
+      "incoming_link_id": "TRUNK",
+      "outgoing_link_ids": [
+        "PRIMARY_EXIT",
+        "BYPASS_EXIT"
+      ],
+      "node_model": "full_fifo_fixed_turning_ratios",
+      "turning_ratios": [
+        0.75,
+        0.25
+      ]
+    },
+    "external_sinks": [
+      {
+        "sink_id": "PRIMARY_SINK",
+        "upstream_link_id": "PRIMARY_EXIT",
+        "no_event_supply_fraction_of_capacity": 1.0
+      },
+      {
+        "sink_id": "BYPASS_SINK",
+        "upstream_link_id": "BYPASS_EXIT",
+        "all_time_supply_fraction_of_capacity": 1.0
+      }
+    ]
+  },
+  "simulation": {
+    "duration_seconds": 5400,
+    "duration_minutes": 90,
+    "time_step_seconds": 1.0,
+    "common_output_interval_seconds": 10,
+    "interval_semantics": "left_closed_right_open",
+    "linear_profile_discretization": "exact_mean_over_each_one_second_interval",
+    "ctm_cell_widths_m": [
+      50.0,
+      25.0
+    ]
+  },
+  "arms": [
+    {
+      "arm_id": "NO_EVENT",
+      "primary_sink_supply_profile": "constant_one"
+    },
+    {
+      "arm_id": "EVENT_RECOVERY",
+      "event_location": "downstream_external_boundary_of_PRIMARY_EXIT",
+      "primary_sink_supply_profile": "plateau_then_linear_recovery_to_full_capacity",
+      "onset_seconds": 1200,
+      "plateau_end_seconds": 2100,
+      "recovery_end_seconds": 2700,
+      "plateau_supply_fraction_of_capacity": 0.25,
+      "recovered_supply_fraction_of_capacity": 1.0,
+      "linear_recovery_step_value": "mean_supply_over_interval_not_left_endpoint"
+    }
+  ],
+  "no_event_steady_flow_fractions_of_capacity": {
+    "SOURCE_A": 0.375,
+    "SOURCE_B": 0.375,
+    "TRUNK": 0.75,
+    "PRIMARY_EXIT": 0.5625,
+    "BYPASS_EXIT": 0.1875
+  },
+  "analytical_reference": {
+    "model": "continuous_triangular_lwr_rankine_hugoniot",
+    "primary_exit_congested_front_speed_mps": -1.4775413711583925,
+    "primary_exit_front_reaches_diverge_seconds": 1538.4,
+    "full_fifo_trunk_discharge_fraction_of_capacity_during_plateau": 0.3333333333333333,
+    "primary_movement_flow_fraction_of_capacity_during_plateau": 0.25,
+    "bypass_movement_flow_fraction_of_capacity_during_plateau": 0.08333333333333333,
+    "trunk_congested_front_speed_mps": -2.340823970037452,
+    "trunk_front_reaches_merge_seconds": 1752.0,
+    "diverge_to_merge_propagation_seconds": 213.6,
+    "merge_restriction_duration_before_sink_recovery_starts_seconds": 348.0,
+    "merge_limited_source_discharge_fraction_of_capacity_each": 0.16666666666666666,
+    "source_front_speed_mps_if_plateau_persisted": -0.8503401360544217,
+    "source_front_reaches_external_boundaries_if_plateau_persisted_seconds": 2340.0,
+    "predicted_peak_internal_event_excess_storage_vehicles": 188.38141025641022,
+    "event_excess_storage_required_to_reach_both_source_boundaries_vehicles": 211.41826923076923,
+    "source_boundary_restriction_is_required": false
+  },
+  "independent_ltm_contract": {
+    "imports_from_cascade_pinn_physics_or_junction_modules": false,
+    "link_model": "empty_initial_condition_discrete_cumulative_curve_link_transmission_model",
+    "node_update": "compute_all_link_sending_and_receiving_masses_before_synchronous_boundary_flow_update",
+    "merge_formula": "independent_two_input_equal_priority_water_filling_with_unused_share_redistribution",
+    "diverge_formula": "Q=min(S_trunk,R_primary/0.75,R_bypass/0.25)_then_fixed_ratio_movements",
+    "event_application": "primary_external_sink_discharge_only",
+    "source_boundary_model": "scheduled_demand_capped_by_source_link_receiving_without_point_queue",
+    "rejected_demand_definition": "scheduled_external_demand_minus_realized_link_admission",
+    "external_queue_claim_allowed": false
+  },
+  "comparison": {
+    "run_count": 6,
+    "methods": [
+      "independent_ltm",
+      "ctm_50m",
+      "ctm_25m"
+    ],
+    "arms_per_method": 2,
+    "paired_within_environment": true,
+    "machines_grids_and_time_steps_are_statistical_replicates": false,
+    "common_curves": [
+      "cumulative_SOURCE_A_planned_demand_vehicles",
+      "cumulative_SOURCE_B_planned_demand_vehicles",
+      "cumulative_SOURCE_A_admission_vehicles",
+      "cumulative_SOURCE_B_admission_vehicles",
+      "cumulative_SOURCE_A_rejected_demand_vehicles",
+      "cumulative_SOURCE_B_rejected_demand_vehicles",
+      "cumulative_PRIMARY_sink_discharge_vehicles",
+      "cumulative_BYPASS_sink_discharge_vehicles",
+      "cumulative_merge_SOURCE_A_vehicles",
+      "cumulative_merge_SOURCE_B_vehicles",
+      "cumulative_diverge_PRIMARY_vehicles",
+      "cumulative_diverge_BYPASS_vehicles",
+      "SOURCE_A_link_storage_vehicles",
+      "SOURCE_B_link_storage_vehicles",
+      "TRUNK_link_storage_vehicles",
+      "PRIMARY_EXIT_link_storage_vehicles",
+      "BYPASS_EXIT_link_storage_vehicles",
+      "total_internal_storage_vehicles"
+    ],
+    "event_times": [
+      "primary_exit_receiving_restriction_at_diverge_seconds",
+      "trunk_receiving_restriction_at_merge_seconds"
+    ]
+  },
+  "execution_budget": {
+    "run_count": 6,
+    "total_solver_steps": 32400,
+    "ltm": {
+      "run_count": 2,
+      "solver_steps": 10800,
+      "link_count": 5,
+      "link_steps": 54000,
+      "sending_and_receiving_evaluations": 108000,
+      "internal_node_count": 2,
+      "internal_node_steps": 21600,
+      "external_boundary_count": 4,
+      "external_boundary_steps": 43200,
+      "total_node_and_external_boundary_steps": 64800
+    },
+    "ctm": {
+      "run_count": 4,
+      "solver_steps": 21600,
+      "link_count": 5,
+      "cell_updates": 1620000,
+      "grids": [
+        {
+          "cell_width_m": 50.0,
+          "cells_per_link": 10,
+          "cells_per_run": 50,
+          "run_count": 2,
+          "cell_updates": 540000
+        },
+        {
+          "cell_width_m": 25.0,
+          "cells_per_link": 20,
+          "cells_per_run": 100,
+          "run_count": 2,
+          "cell_updates": 1080000
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "open_boundary_relative_ledger_error_max": 0.001,
+    "hard_violation_count_max": 0,
+    "restriction_flow_tolerance_vehicles_per_step": 1e-10,
+    "ltm_primary_diverge_onset_absolute_error_seconds_max": 1.0,
+    "ltm_merge_onset_absolute_error_seconds_max": 1.0,
+    "ctm_25m_primary_diverge_onset_absolute_error_seconds_max": 10.0,
+    "ctm_25m_merge_onset_absolute_error_seconds_max": 20.0,
+    "ctm_50m_primary_diverge_onset_absolute_error_seconds_max": 20.0,
+    "ctm_50m_merge_onset_absolute_error_seconds_max": 40.0,
+    "ctm_25m_per_curve_max_absolute_difference_vehicles": 7.5,
+    "ctm_50m_per_curve_max_absolute_difference_vehicles": 15.0,
+    "fine_not_worse_than_coarse_per_curve_and_defined_event_time": true,
+    "fine_not_worse_absolute_tolerance": 1e-09,
+    "event_restriction_order": [
+      "PRIMARY_EXIT_RECEIVING_AT_DIVERGE",
+      "TRUNK_RECEIVING_AT_MERGE"
+    ],
+    "event_restriction_order_must_be_strict": true,
+    "diverge_to_merge_restriction_interval_seconds_min": 150.0,
+    "merge_restriction_duration_before_2100_seconds_min": 300.0,
+    "no_event_diverge_restriction_allowed": false,
+    "no_event_merge_restriction_allowed": false,
+    "no_event_source_boundary_restriction_allowed": false,
+    "event_diverge_restriction_required": true,
+    "event_merge_restriction_required": true,
+    "event_source_boundary_restriction_policy": "observe_but_not_required",
+    "tail_start_seconds": 4800,
+    "tail_end_seconds": 5400,
+    "tail_event_excess_internal_storage_absolute_max_vehicles": 0.4807692307692308
+  },
+  "stop_rules": [
+    "stop_if_the_event_is_applied_anywhere_other_than_the_downstream_PRIMARY_external_sink",
+    "stop_if_the_independent_ltm_imports_the_ctm_or_project_junction_implementation",
+    "stop_if_planned_and_realized_execution_budgets_differ",
+    "stop_if_either_solver_violates_mass_nonnegativity_or_invariant_domain",
+    "stop_if_the_no_event_arm_restricts_the_diverge_merge_or_either_source_boundary",
+    "stop_if_the_event_does_not_restrict_the_diverge_and_then_the_merge_in_the_fixed_order",
+    "stop_if_fixed_timing_curve_duration_or_tail_criteria_fail",
+    "do_not_relax_thresholds_after_results"
+  ],
+  "claim_boundary": {
+    "maximum_status": "DEVELOPMENT_COMPLETED",
+    "internal_status_and_execution_terms_are_not_manuscript_language": true,
+    "does_not_establish": [
+      "physical_calibration",
+      "independent_physical_model_validation",
+      "real_city_validation",
+      "external_source_queue_dynamics",
+      "traffic_signal_control_effectiveness",
+      "PINN_performance",
+      "GP2_or_G3_passage",
+      "publication_readiness"
+    ]
+  }
+}

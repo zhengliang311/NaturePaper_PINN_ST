@@ -1,0 +1,938 @@
+schema_version: "0.5.0-DRAFT-NOT-RUN"
+document_id: "T2-DEMAND-BEHAVIOUR-CONTRACT-v0.5.0-DRAFT"
+decision_date: "2026-08-27"
+status: "DRAFT_NOT_RUN"
+gate_decision: "HOLD_BEFORE_ANY_SUMO_TRAFFIC_RUN"
+contract_payload_sha256: "a5b029ce03c99e9978d3085a945c06d8df431b41f33bfaf8abc6be28272e15e6"
+
+domain_scope:
+  network_meaning: "road_transportation_network_only"
+  included:
+    - road_nodes
+    - road_edges
+    - road_lanes
+    - road_movements
+    - road_vehicles
+    - road_routes
+    - traffic_signals
+  excluded:
+    - computer_networks
+    - cyber_attacks
+    - vulnerability_exploitation
+    - penetration_testing
+
+authority:
+  structural_contract:
+    path: "configs/physics/t2_sumo_structural_contract.yaml"
+    schema_version: "0.4.0"
+    content_sha256: "e717f076bada5bd79095ee0b63cdc6c41eadcc5e415dbcc98391e91ee73c0ca0"
+  scope: "replaces_only_v0.4_demand_and_B0_B1_B2_semantics"
+  event_adapter_contract_unchanged: true
+  scientific_role: "DEVELOPMENT_ONLY_SOFTWARE_AND_STRUCTURAL_FALSIFICATION"
+  execution_status: "NOT_RUN"
+  execution_location_policy:
+    owner_constraint: "all_road_traffic_experiments_execute_on_servers_only"
+    local_allowed_operations:
+      - pure_reference_tests
+      - XML_parse_without_traffic_step
+      - netconvert_without_traffic_step
+    local_simulationStep_calls: "FORBIDDEN"
+    local_SUMO_traffic_runs: "FORBIDDEN"
+    server_only_operations:
+      - SV_micro_gates
+      - DB_SV_micro_gates
+      - smoke_runs
+      - campaign_runs
+    frozen_server_environments:
+      - frozen_server_sumo_1_25_reference
+      - frozen_server_sumo_1_18_compatibility
+  prohibited_claims:
+    - empirical_cascade_existence
+    - causal_intervention_benefit
+    - city_scale_external_validity
+    - gate_passage
+    - publication_readiness
+
+reference_implementation:
+  path: "tests/sumo/test_t2_demand_behaviour_contract_v05.py"
+  source_bytes_sha256: "402e87d6d0da1aefede97f52636814f627763bac58606547e91e3a8acdbcab6a"
+  role: "executable_reference_oracle_not_campaign_runner"
+  campaign_generator_status: "NOT_IMPLEMENTED"
+  campaign_generator_source_sha256: null
+  required_before_smoke:
+    - implement_generator_from_this_contract
+    - freeze_generator_source_bytes_sha256
+    - pass_T2_TLS_SV01_server_only_in_both_frozen_server_environments
+    - pass_all_SV_and_DB_SV_server_only_in_both_frozen_server_environments
+  no_stochastic_library_calls: true
+
+canonicalization:
+  text_encoding: "UTF-8"
+  line_endings: "LF"
+  unicode_normalization: "NFC"
+  json_object_keys: "lexicographically_sorted"
+  json_array_order: "contract_defined_and_preserved"
+  json_separators: [",", ":"]
+  json_ensure_ascii: false
+  json_terminal_lf: true
+  numeric_policy:
+    identifiers_and_times: "integers_or_decimal_strings_only"
+    nonfinite_values: "FORBIDDEN"
+    binary_floating_point_in_bundle_preimage: "FORBIDDEN"
+  digest_algorithm: "SHA-256"
+  contract_payload_digest:
+    preimage: "canonical_JSON_of_full_contract_except_contract_payload_sha256"
+    terminal_lf: true
+
+simulation_clock:
+  step_length_ms: 500
+  release_start_ms: 300000
+  release_end_ms_exclusive: 3300000
+  release_slot_count: 6000
+  interval_semantics: "left_closed_right_open"
+  event_onset_ms: 1500000
+  information_delay_ms: 60000
+  information_issue_ms: 1560000
+  final_time_ms: 4500000
+
+hash_counter:
+  algorithm_id: "T2-SHA256-COUNTER-v1"
+  digest: "SHA-256"
+  text_encoding: "strict_ASCII"
+  message_fields_in_order:
+    - "T2DB05"
+    - purpose
+    - seed_unsigned_decimal
+    - profile_id
+    - source_id
+    - ordinal_unsigned_decimal
+  separator: "|"
+  trailing_separator: false
+  seed_rendering: "base10_no_sign_no_leading_zero_except_zero"
+  ordinal_rendering: "base10_no_sign_no_leading_zero_except_zero"
+  unsigned_integer_extraction: "first_8_digest_bytes_big_endian"
+  modulo_semantics: "mathematical_nonnegative_remainder"
+  hash_rank_sort_key: [full_digest_bytes_lexicographic, source_ordinal]
+  collision_tie_break: "source_ordinal_ascending"
+
+source_records:
+  sort_key: [source_order]
+  records:
+    - source_id: UPPER
+      source_order: 0
+      source_code: U
+      origin_node_id: U0
+      source_edge_id: u_w
+      same_corridor_destination_node_id: U3
+      cross_corridor_destination_node_id: L3
+    - source_id: LOWER
+      source_order: 1
+      source_code: L
+      origin_node_id: L0
+      source_edge_id: l_w
+      same_corridor_destination_node_id: L3
+      cross_corridor_destination_node_id: U3
+
+demand_profiles:
+  count_equation: "vehicles_per_hour_per_source*3000/3600"
+  count_must_be_exact_integer: true
+  records:
+    - profile_id: NOMINAL
+      vehicles_per_hour_per_source: 900
+      vehicles_per_source: 750
+      total_vehicles: 1500
+      departure_stratum_width_slots: 8
+    - profile_id: HIGH
+      vehicles_per_hour_per_source: 1200
+      vehicles_per_source: 1000
+      total_vehicles: 2000
+      departure_stratum_width_slots: 6
+
+departure_generation:
+  purpose: "DEPART_SLOT"
+  source_ordinal_domain: "0_through_vehicles_per_source_minus_1"
+  stratum_start_slot_equation: "600+ordinal*departure_stratum_width_slots"
+  stratum_width_equation: "6000/vehicles_per_source"
+  offset_equation: "counter_u64_mod_departure_stratum_width_slots"
+  depart_step_equation: "stratum_start_slot+offset"
+  depart_time_ms_equation: "depart_step*500"
+  within_source_ties: "IMPOSSIBLE_BY_DISJOINT_STRATA"
+  cross_source_ties: "ALLOWED"
+  vehicle_id_format: "veh_{source_code}_{source_ordinal_zero_padded_4}"
+  vehicle_id_examples: [veh_U_0000, veh_L_0999]
+  canonical_vehicle_sort_key: [depart_step, source_order, source_ordinal]
+  route_xml_vehicle_order: "canonical_vehicle_sort_key"
+  invalid_or_rejected_trip_count_max: 0
+  scheduled_departure_delay_ms_max: 0
+
+od_and_initial_route_assignment:
+  od_rank_purpose: "OD_RANK"
+  route_rank_purpose: "ROUTE_RANK"
+  od_rank_scope: "within_each_profile_seed_and_source"
+  same_corridor_rule: "OD_rank_less_than_vehicles_per_source_divided_by_2"
+  cross_corridor_rule: "all_other_OD_ranks"
+  exact_od_share:
+    same_corridor_numerator: 1
+    same_corridor_denominator: 2
+    cross_corridor_numerator: 1
+    cross_corridor_denominator: 2
+  route_rank_scope: "within_each_source_and_destination_group"
+  route_variant_equation: "route_rank_mod_2"
+  variant_zero_gets_extra_when_group_count_is_odd: true
+  mapping:
+    - {source_id: UPPER, destination_node_id: U3, variant_0: UU_DIRECT,
+       variant_1: UU_VIA_LOWER}
+    - {source_id: UPPER, destination_node_id: L3, variant_0: UL_VIA_X1,
+       variant_1: UL_VIA_X2}
+    - {source_id: LOWER, destination_node_id: L3, variant_0: LL_DIRECT,
+       variant_1: LL_VIA_UPPER}
+    - {source_id: LOWER, destination_node_id: U3, variant_0: LU_VIA_X1,
+       variant_1: LU_VIA_X2}
+
+vehicle_type_record:
+  record_order:
+    - type_id
+    - vClass
+    - carFollowModel
+    - length_m_decimal
+    - minGap_m_decimal
+    - maxSpeed_mps_decimal
+    - accel_mps2_decimal
+    - decel_mps2_decimal
+    - emergencyDecel_mps2_decimal
+    - tau_seconds_decimal
+    - sigma_decimal
+    - speedFactor_decimal
+    - speedDev_decimal
+  type_id: passenger_v1
+  vClass: passenger
+  carFollowModel: Krauss
+  length_m_decimal: "5.00"
+  minGap_m_decimal: "2.50"
+  maxSpeed_mps_decimal: "13.89"
+  accel_mps2_decimal: "2.60"
+  decel_mps2_decimal: "4.50"
+  emergencyDecel_mps2_decimal: "9.00"
+  tau_seconds_decimal: "1.00"
+  sigma_decimal: "0.00"
+  speedFactor_decimal: "1.00"
+  speedDev_decimal: "0.00"
+  vehicle_attributes:
+    departLane: best
+    departPos: base
+    departSpeed: max
+    arrivalLane: current
+    arrivalPos: max
+    arrivalSpeed: current
+  unresolved_default_attributes_forbidden: true
+  exact_SUMO_parse_readback_micro_gate_required: true
+
+road_edge_records:
+  speed_mps_decimal: "13.89"
+  records:
+    - {edge_id: u_w, from_node: U0, to_node: U1, length_m: 500}
+    - {edge_id: u_c, from_node: U1, to_node: U2, length_m: 500}
+    - {edge_id: u_e, from_node: U2, to_node: U3, length_m: 500}
+    - {edge_id: l_w, from_node: L0, to_node: L1, length_m: 500}
+    - {edge_id: l_c, from_node: L1, to_node: L2, length_m: 500}
+    - {edge_id: l_e, from_node: L2, to_node: L3, length_m: 500}
+    - {edge_id: x1_down, from_node: U1, to_node: L1, length_m: 300}
+    - {edge_id: x1_up, from_node: L1, to_node: U1, length_m: 300}
+    - {edge_id: x2_down, from_node: U2, to_node: L2, length_m: 300}
+    - {edge_id: x2_up, from_node: L2, to_node: U2, length_m: 300}
+
+movement_lane_bindings:
+  authority_path: "configs/physics/t2_sumo_structural_contract.yaml"
+  authority_content_sha256: "e717f076bada5bd79095ee0b63cdc6c41eadcc5e415dbcc98391e91ee73c0ca0"
+  equality_rule: "canonical_record_bytes_must_equal_v0.4_movement_records"
+  records:
+    - {movement_id: U1_ST, tls_id: U1, from_lane: u_w_1, to_lane: u_c_1}
+    - {movement_id: U1_DIV, tls_id: U1, from_lane: u_w_0, to_lane: x1_down_0}
+    - {movement_id: U1_MERGE, tls_id: U1, from_lane: x1_up_0, to_lane: u_c_0}
+    - {movement_id: L1_ST, tls_id: L1, from_lane: l_w_0, to_lane: l_c_0}
+    - {movement_id: L1_DIV, tls_id: L1, from_lane: l_w_1, to_lane: x1_up_0}
+    - {movement_id: L1_MERGE, tls_id: L1, from_lane: x1_down_0, to_lane: l_c_1}
+    - {movement_id: U2_ST, tls_id: U2, from_lane: u_c_1, to_lane: u_e_0}
+    - {movement_id: U2_DIV, tls_id: U2, from_lane: u_c_0, to_lane: x2_down_0}
+    - {movement_id: U2_MERGE, tls_id: U2, from_lane: x2_up_0, to_lane: u_e_0}
+    - {movement_id: L2_ST, tls_id: L2, from_lane: l_c_0, to_lane: l_e_0}
+    - {movement_id: L2_DIV, tls_id: L2, from_lane: l_c_1, to_lane: x2_up_0}
+    - {movement_id: L2_MERGE, tls_id: L2, from_lane: x2_down_0, to_lane: l_e_0}
+
+route_universe:
+  completeness_rule: "all_and_only_loop_free_paths_for_the_four_frozen_OD_pairs"
+  route_sort_key: [route_id]
+  repeated_node_or_edge: "FORBIDDEN"
+  event_edge_id: u_c
+  event_lane_derivation: >-
+    For a route containing u_c, the ordered requirements are the to_lane of its U1
+    entry movement and the from_lane of its U2 exit movement.
+  internal_event_lane_change_rule: >-
+    A lane change is required exactly when the two ordered event-lane requirements differ.
+  records:
+    - route_id: LL_DIRECT
+      source_id: LOWER
+      destination_node_id: L3
+      sink_edge_id: l_e
+      edge_ids: [l_w, l_c, l_e]
+      node_ids: [L0, L1, L2, L3]
+      movement_records:
+        - {movement_id: L1_ST, tls_id: L1, from_lane: l_w_0, to_lane: l_c_0}
+        - {movement_id: L2_ST, tls_id: L2, from_lane: l_c_0, to_lane: l_e_0}
+      ordered_event_lane_requirements: []
+      event_edge_internal_lane_change:
+        required: false
+        from_lane: null
+        to_lane: null
+    - route_id: LL_VIA_UPPER
+      source_id: LOWER
+      destination_node_id: L3
+      sink_edge_id: l_e
+      edge_ids: [l_w, x1_up, u_c, x2_down, l_e]
+      node_ids: [L0, L1, U1, U2, L2, L3]
+      movement_records:
+        - {movement_id: L1_DIV, tls_id: L1, from_lane: l_w_1, to_lane: x1_up_0}
+        - {movement_id: U1_MERGE, tls_id: U1, from_lane: x1_up_0, to_lane: u_c_0}
+        - {movement_id: U2_DIV, tls_id: U2, from_lane: u_c_0, to_lane: x2_down_0}
+        - {movement_id: L2_MERGE, tls_id: L2, from_lane: x2_down_0, to_lane: l_e_0}
+      ordered_event_lane_requirements: [u_c_0, u_c_0]
+      event_edge_internal_lane_change:
+        required: false
+        from_lane: u_c_0
+        to_lane: u_c_0
+    - route_id: LU_VIA_X1
+      source_id: LOWER
+      destination_node_id: U3
+      sink_edge_id: u_e
+      edge_ids: [l_w, x1_up, u_c, u_e]
+      node_ids: [L0, L1, U1, U2, U3]
+      movement_records:
+        - {movement_id: L1_DIV, tls_id: L1, from_lane: l_w_1, to_lane: x1_up_0}
+        - {movement_id: U1_MERGE, tls_id: U1, from_lane: x1_up_0, to_lane: u_c_0}
+        - {movement_id: U2_ST, tls_id: U2, from_lane: u_c_1, to_lane: u_e_0}
+      ordered_event_lane_requirements: [u_c_0, u_c_1]
+      event_edge_internal_lane_change:
+        required: true
+        from_lane: u_c_0
+        to_lane: u_c_1
+    - route_id: LU_VIA_X2
+      source_id: LOWER
+      destination_node_id: U3
+      sink_edge_id: u_e
+      edge_ids: [l_w, l_c, x2_up, u_e]
+      node_ids: [L0, L1, L2, U2, U3]
+      movement_records:
+        - {movement_id: L1_ST, tls_id: L1, from_lane: l_w_0, to_lane: l_c_0}
+        - {movement_id: L2_DIV, tls_id: L2, from_lane: l_c_1, to_lane: x2_up_0}
+        - {movement_id: U2_MERGE, tls_id: U2, from_lane: x2_up_0, to_lane: u_e_0}
+      ordered_event_lane_requirements: []
+      event_edge_internal_lane_change:
+        required: false
+        from_lane: null
+        to_lane: null
+    - route_id: UL_VIA_X1
+      source_id: UPPER
+      destination_node_id: L3
+      sink_edge_id: l_e
+      edge_ids: [u_w, x1_down, l_c, l_e]
+      node_ids: [U0, U1, L1, L2, L3]
+      movement_records:
+        - {movement_id: U1_DIV, tls_id: U1, from_lane: u_w_0, to_lane: x1_down_0}
+        - {movement_id: L1_MERGE, tls_id: L1, from_lane: x1_down_0, to_lane: l_c_1}
+        - {movement_id: L2_ST, tls_id: L2, from_lane: l_c_0, to_lane: l_e_0}
+      ordered_event_lane_requirements: []
+      event_edge_internal_lane_change:
+        required: false
+        from_lane: null
+        to_lane: null
+    - route_id: UL_VIA_X2
+      source_id: UPPER
+      destination_node_id: L3
+      sink_edge_id: l_e
+      edge_ids: [u_w, u_c, x2_down, l_e]
+      node_ids: [U0, U1, U2, L2, L3]
+      movement_records:
+        - {movement_id: U1_ST, tls_id: U1, from_lane: u_w_1, to_lane: u_c_1}
+        - {movement_id: U2_DIV, tls_id: U2, from_lane: u_c_0, to_lane: x2_down_0}
+        - {movement_id: L2_MERGE, tls_id: L2, from_lane: x2_down_0, to_lane: l_e_0}
+      ordered_event_lane_requirements: [u_c_1, u_c_0]
+      event_edge_internal_lane_change:
+        required: true
+        from_lane: u_c_1
+        to_lane: u_c_0
+    - route_id: UU_DIRECT
+      source_id: UPPER
+      destination_node_id: U3
+      sink_edge_id: u_e
+      edge_ids: [u_w, u_c, u_e]
+      node_ids: [U0, U1, U2, U3]
+      movement_records:
+        - {movement_id: U1_ST, tls_id: U1, from_lane: u_w_1, to_lane: u_c_1}
+        - {movement_id: U2_ST, tls_id: U2, from_lane: u_c_1, to_lane: u_e_0}
+      ordered_event_lane_requirements: [u_c_1, u_c_1]
+      event_edge_internal_lane_change:
+        required: false
+        from_lane: u_c_1
+        to_lane: u_c_1
+    - route_id: UU_VIA_LOWER
+      source_id: UPPER
+      destination_node_id: U3
+      sink_edge_id: u_e
+      edge_ids: [u_w, x1_down, l_c, x2_up, u_e]
+      node_ids: [U0, U1, L1, L2, U2, U3]
+      movement_records:
+        - {movement_id: U1_DIV, tls_id: U1, from_lane: u_w_0, to_lane: x1_down_0}
+        - {movement_id: L1_MERGE, tls_id: L1, from_lane: x1_down_0, to_lane: l_c_1}
+        - {movement_id: L2_DIV, tls_id: L2, from_lane: l_c_1, to_lane: x2_up_0}
+        - {movement_id: U2_MERGE, tls_id: U2, from_lane: x2_up_0, to_lane: u_e_0}
+      ordered_event_lane_requirements: []
+      event_edge_internal_lane_change:
+        required: false
+        from_lane: null
+        to_lane: null
+planned_vehicle_record:
+  exact_fields:
+    - vehicle_id
+    - source_id
+    - source_order
+    - source_ordinal
+    - origin_node_id
+    - source_edge_id
+    - destination_node_id
+    - sink_edge_id
+    - od_id
+    - vehicle_type_id
+    - depart_step
+    - depart_time_ms
+    - depart_time_seconds_decimal
+    - departLane
+    - departPos
+    - departSpeed
+    - arrivalLane
+    - arrivalPos
+    - arrivalSpeed
+    - initial_route_id
+    - initial_route_edge_ids
+  od_id_format: "{origin_node_id}_TO_{destination_node_id}"
+  depart_time_seconds_rendering: "milliseconds_divided_by_1000_exactly_with_one_decimal"
+  complete_records_embedded_in_bundle_preimage: true
+
+behaviours:
+  common:
+    selected_behaviour_ids: [B0, B1, B2]
+    destination_mutation: "FORBIDDEN"
+    maximum_route_decisions_per_vehicle: 1
+    concrete_future_vehicle_TraCI_mutation: "FORBIDDEN"
+    active_route_mutator: "traci.vehicle.setRoute"
+    active_route_readback: "traci.vehicle.getRoute"
+    route_first_edge_precondition: "new_route_first_edge_equals_exact_current_source_edge"
+    route_call_scope: "behaviour_controller_only_not_event_adapter"
+    route_id_inference_after_setRoute: "FORBIDDEN"
+    per_vehicle_trace_required: true
+    all_intents_and_receipts_flushed: true
+    hidden_future_clearance_or_future_SPaT: "FORBIDDEN"
+    per_step_execution_order:
+      - "outer_loop_simulationStep_to_time_t"
+      - "getTime_and_flush_exact_time_t_receipt"
+      - "refresh_and_flush_departed_arrived_active_integer_vehicle_ledger_for_t"
+      - "on_5s_grid_read_and_flush_last_step_edge_samples_for_[t-500,t]"
+      - "at_1500000_execute_event_setters_then_flush_availability_receipt"
+      - "at_B1_or_B2_epoch_consume_only_already_flushed_evidence_then_decide"
+      - "complete_all_receipts_before_next_simulationStep"
+    time_1500000_sample_semantics: "completed_pre_event_interval_[1499500,1500000]"
+    time_1560000_departure_semantics: >-
+      A vehicle departing in the step to 1560000 is in the flushed departed and active
+      evidence before B1 or B2 classification, and therefore is never classified deferred.
+  B0:
+    name: "fixed_initial_route"
+    event_information_reads: 0
+    postlaunch_route_mutator_calls: 0
+    edge_observation_calls: 0
+    decision_trace_reason: "B0_FIXED_INITIAL_ROUTE"
+  B1:
+    name: "registered_severity_specific_incident_response"
+    issue_time_ms: 1560000
+    information_cutoff_ms: 1500000
+    issue_minus_cutoff_ms: 60000
+    adapter_signal_by_arm:
+      EVENT: INCIDENT_REGISTERED
+      NO_EVENT: NO_INCIDENT
+    signal_source: "durable_adapter_road_state_receipt_at_1500000_ms"
+    signal_receipt_must_precede_decision_snapshot: true
+    active_eligibility_all:
+      - "vehicle_id_is_in_flushed_active_snapshot"
+      - "vehicle_has_no_prior_route_decision"
+      - "getRoadID_equals_planned_source_edge_id"
+      - "getRouteIndex_equals_zero"
+      - "lane_position_is_at_least_zero_and_less_than_source_edge_length"
+    future_vehicle_rule: >-
+      Deferred IDs equal planned IDs minus cumulative-departed IDs in the flushed issue-time
+      ledger. Arrived or removed IDs have already departed and are never deferred. No TraCI
+      vehicle mutation occurs until a deferred ID appears in a departed-step ledger receipt.
+    already_downstream_or_terminal_rule: "permanently_ineligible"
+    active_issue_call_order:
+      - "consume_global_exact_time_receipt_for_1560000"
+      - "consume_and_validate_adapter_signal_receipt"
+      - "consume_flushed_issue_time_integer_vehicle_ledger"
+      - "traci.vehicle.getIDList"
+      - "per_vehicle_getRoadID_getRouteIndex_getLanePosition_getRoute_in_sorted_ID_order"
+      - "flush_complete_eligibility_and_deferred_snapshot"
+      - "per_eligible_vehicle_optional_setRoute_then_getRoute_in_sorted_ID_order"
+      - "flush_decision_receipts"
+    deferred_departure_call_order:
+      - "consume_flushed_departed_step_ledger_receipt"
+      - "intersect_sorted_departed_IDs_with_deferred_IDs"
+      - "per_vehicle_getRoadID_getRouteIndex_getLanePosition_getRoute"
+      - "flush_deferred_eligibility_snapshot"
+      - "optional_setRoute_then_getRoute_before_next_simulationStep"
+      - "flush_decision_receipts_and_remove_from_deferred_set"
+    tie_rule: "exact_table_has_one_target_per_severity_and_initial_route"
+    no_incident_rule: "old_route_equals_new_route_and_no_route_mutator_call"
+    severity_specific_route_map:
+      PARTIAL_ONE_OF_TWO_LANES:
+        impaired_lane_ids: [u_c_1]
+        entries:
+          - {initial_route_id: UU_DIRECT, target_route_id: UU_VIA_LOWER}
+          - {initial_route_id: UL_VIA_X2, target_route_id: UL_VIA_X1}
+          - {initial_route_id: LU_VIA_X1, target_route_id: LU_VIA_X2}
+      FULL_TWO_OF_TWO_LANES:
+        impaired_lane_ids: [u_c_0, u_c_1]
+        entries:
+          - {initial_route_id: UU_DIRECT, target_route_id: UU_VIA_LOWER}
+          - {initial_route_id: UL_VIA_X2, target_route_id: UL_VIA_X1}
+          - {initial_route_id: LL_VIA_UPPER, target_route_id: LL_DIRECT}
+          - {initial_route_id: LU_VIA_X1, target_route_id: LU_VIA_X2}
+    unmapped_initial_route_rule: "retain_initial_route_without_mutator"
+  B2:
+    name: "lagged_destination_preserving_dynamic_path_choice"
+    update_times_ms: [1560000, 1620000, 1680000, 1740000, 1800000]
+    update_period_ms: 60000
+    adaptation_step_count: 5
+    observation_lag_ms: 60000
+    observation_window_width_ms: 60000
+    observation_window_equation: "[update_time-120000,update_time-60000)"
+    sample_period_ms: 5000
+    samples_per_edge_per_window: 12
+    sample_times_ms:
+      first: 1440000
+      last: 1735000
+      rule: "all_5000_ms_grid_points_needed_by_the_five_windows"
+    edge_sample_call_order:
+      - "consume_global_exact_time_receipt"
+      - "for_each_edge_id_lexicographic_call_count_then_mean_speed"
+      - "flush_complete_sample_receipt_before_any_update_uses_it"
+    last_step_interval_equation: "[sample_time-500,sample_time]"
+    event_boundary_order: "sample_at_1500000_before_any_event_setter"
+    sample_methods:
+      count: "traci.edge.getLastStepVehicleNumber"
+      mean_speed: "traci.edge.getLastStepMeanSpeed"
+    raw_validation:
+      count: "exact_nonnegative_integer"
+      mean_speed: "finite_and_nonnegative_when_count_positive"
+      missing_invalid_or_nonfinite: "RUN_HARD_FAILURE"
+    integer_conversion:
+      speed_unit: "micrometres_per_second"
+      speed_equation: "round_half_even(raw_mean_speed_mps*1000000)"
+      speed_floor_micrometres_per_second: 100000
+      length_unit: "micrometres"
+      travel_time_unit: "microseconds"
+      occupied_sample_time_equation: >-
+        round_half_even(edge_length_um*1000000/max(speed_um_per_s,100000))
+      empty_sample_rule: "use_exact_free_flow_travel_time"
+      free_flow_time_equation: >-
+        round_half_even(edge_length_um*1000000/13890000)
+    window_aggregation:
+      if_total_vehicle_count_positive: >-
+        round_half_even(sum(sample_count*sample_time_us)/sum(sample_count))
+      if_all_sample_counts_zero: "use_exact_free_flow_travel_time"
+      observation_timestamp_max_rule: "strictly_less_than_update_time_minus_60000"
+    ewma:
+      initial_edge_weight: "exact_free_flow_travel_time_us"
+      observation_weight_numerator: 1
+      observation_weight_denominator: 2
+      update_equation: "round_half_even((previous_weight_us+observed_weight_us)/2)"
+      updates_are_sequential_and_exactly_five: true
+    delayed_availability:
+      receipt_source: "durable_event_lane_state_trace"
+      receipt_selection: "greatest_observed_time_not_greater_than_update_time_minus_60000"
+      impaired_lane_source: "v0.5_B1_severity_specific_route_map_impaired_lane_ids"
+      movement_lane_source: "v0.4_exact_lane_movement_binding_records"
+      derivation_rule: >-
+        Preserve v0.4 movement-record order and select exactly each record whose from_lane
+        or to_lane belongs to the selected v0.5 severity impaired_lane_ids.
+      partial_unavailable_movements: [U1_ST, U2_ST]
+      full_unavailable_movements: [U1_ST, U1_MERGE, U2_ST, U2_DIV]
+      no_event_unavailable_movements: []
+      unavailable_rule: >-
+        For upstream route construction only, remove a movement when its exact from_lane or
+        to_lane is passenger-disallowed in the selected delayed receipt. Never block u_c as
+        a whole edge and never infer availability from severity name or future state.
+      router_blocking_scope: "upstream_new_route_choice_only"
+      grandfathered_vehicle_exit_scope: >-
+        Router unavailability never revokes the event adapter authorization of a
+        grandfathered real vehicle that is already on an event or exact-via lane.
+      cross_layer_executable_test:
+        priority: "P1_IMPLEMENTATION"
+        status: "NOT_RUN"
+        test_id: "DB-SV13"
+        required_assertion: >-
+          Upstream router blocking and grandfathered adapter exit authorization coexist
+          without forced reroute, stuck, teleport, removal, or destination change.
+        static_contract_test_is_execution_evidence: false
+      missing_or_ambiguous_receipt: "RUN_HARD_FAILURE"
+      invalid_travel_time_does_not_mean_unavailable: true
+    dijkstra:
+      graph: "movement_resolved_directed_road_line_graph"
+      states: "external_road_edge_ids"
+      arcs: "declared_movement_ids_between_external_edges"
+      start_state: "planned_source_edge_id"
+      target_state: "planned_sink_edge_id"
+      path_cost: "sum_integer_edge_weight_us_including_start_and_target_edges"
+      positive_weights_required: true
+      settled_state_revisit: "FORBIDDEN"
+      primary_sort: "total_integer_microseconds_ascending"
+      tie_break: "full_edge_id_sequence_lexicographic"
+      result_must_equal_one_frozen_route: true
+      loop_free_result_required: true
+    decision_schedule:
+      first_decision_time_ms: 1560000
+      active_predicate: "same_as_B1_active_eligibility"
+      active_epoch_rule: "undecided_upstream_active_vehicles_use_current_epoch_route_table"
+      deferred_rule: >-
+        After an actual departure, an undecided deferred vehicle uses the greatest flushed
+        route-table epoch not later than its actual departure receipt time.
+      route_table_before_first_epoch: "UNAVAILABLE"
+      maximum_decisions_per_vehicle: 1
+      per_epoch_call_order:
+        - "verify_exact_update_time_and_lagged_sample_receipts"
+        - "select_delayed_availability_receipt"
+        - "update_all_edge_weights_in_edge_id_lexicographic_order"
+        - "run_four_OD_Dijkstra_queries_in_OD_id_lexicographic_order"
+        - "flush_weight_state_and_route_table"
+        - "capture_active_vehicle_getters_in_sorted_ID_order"
+        - "flush_eligibility_snapshot"
+        - "optional_setRoute_then_getRoute_in_sorted_ID_order"
+        - "flush_decision_receipts"
+      no_route_or_OD_mutation_on_failure: true
+
+bundle_contract:
+  schema_version: "T2-DEMAND-ROUTE-BUNDLE-v0.5.0"
+  generator_algorithm_ids:
+    counter: "T2-SHA256-COUNTER-v1"
+    departure: "T2-STRATIFIED-DEPARTURE-v1"
+    od: "T2-HASH-RANK-BALANCED-OD-v1"
+    initial_route: "T2-HASH-RANK-VARIANT-v1"
+  preimage_exact_keys:
+    - bundle_schema_version
+    - contract_document_id
+    - generator_algorithm_ids
+    - seed
+    - profile_id
+    - vehicle_type_record
+    - source_records
+    - road_edge_records
+    - movement_lane_binding_records
+    - route_records
+    - planned_vehicle_records
+    - behaviour_records
+  complete_records_required:
+    - vehicle_type_record
+    - source_records
+    - road_edge_records
+    - movement_lane_binding_records
+    - route_records
+    - planned_vehicle_records
+    - behaviour_records
+  record_hash_without_complete_record: "FORBIDDEN"
+  canonical_bytes: "UTF-8_LF_canonical_JSON"
+  digest_field: "demand_route_bundle_sha256"
+  retained_preimage_required: true
+  golden_bundle_digests:
+    - profile_id: NOMINAL
+      seed: 26082701
+      demand_route_bundle_sha256: "019d14803670d62f8c505a34705b610539338763adb78d4c40c4e58fb15d00ee"
+    - profile_id: NOMINAL
+      seed: 26082702
+      demand_route_bundle_sha256: "a2b72058877d35219b9d97edac2db2667bcf4cad722b2f8345f101740b4f4551"
+    - profile_id: NOMINAL
+      seed: 26082811
+      demand_route_bundle_sha256: "9973bae4be7650cf88ea36283a0f22226a552e7535d0a057f782bbe06337f5ba"
+    - profile_id: NOMINAL
+      seed: 26082812
+      demand_route_bundle_sha256: "56d2e1bad2b818f44333f7719f1a5bc6761365ee56a7af68cbc7d0bae1e1abbc"
+    - profile_id: NOMINAL
+      seed: 26082813
+      demand_route_bundle_sha256: "94c844478216795241a76ae9e09406c37287f30ca2044a6dfe91f59ccae1b70c"
+    - profile_id: NOMINAL
+      seed: 26082814
+      demand_route_bundle_sha256: "3bbf98066803eb988ad1f9de1757ea3df401e721c48f5fbaa9b69da0b5e8abbf"
+    - profile_id: NOMINAL
+      seed: 26082815
+      demand_route_bundle_sha256: "85372948984bd930fcd2e9bbe80a209b2b44a91c7f60e196c7ea3f1d28acfedc"
+    - profile_id: HIGH
+      seed: 26082811
+      demand_route_bundle_sha256: "ca78f8563fa7505056d919b121f399833f203022a8dc14c0cc2ec8e53513e79d"
+    - profile_id: HIGH
+      seed: 26082812
+      demand_route_bundle_sha256: "867b19548fd5f8a53f9e0c0353e868f33fcf9a4aff4becb96fb030b4e0b02c53"
+    - profile_id: HIGH
+      seed: 26082813
+      demand_route_bundle_sha256: "330df40be6a0e7d9e805a129782881c2ce3a47f18766a699b5357bb55ef74eb3"
+    - profile_id: HIGH
+      seed: 26082814
+      demand_route_bundle_sha256: "b7167d4712b4112f963f4268e843af2cca7899727a156fd03ab90276320b4419"
+    - profile_id: HIGH
+      seed: 26082815
+      demand_route_bundle_sha256: "8941ef3b3305a3192bc33a5ff7229da0c8c21cf06019c5b66475ff9efc3f5cae"
+
+paired_arm_identity:
+  pair_members: [EVENT, NO_EVENT]
+  identity_preimage_exact_keys:
+    - demand_route_bundle_preimage
+    - selected_behaviour_id
+    - demand_profile_id
+    - seed
+    - tls_plan_id
+    - severity_id
+    - latent_event_schedule
+    - initial_state_record
+  initial_state_record_exact_keys:
+    - simulation_time_ms
+    - registered_vehicle_ids
+    - lane_baseline_state_sha256
+    - tls_initial_state_sha256
+  tls_active_program_hard_gate:
+    gate_id: "T2-TLS-SV01"
+    priority: "P1_EXECUTION"
+    status: "NOT_RUN"
+    execution_location: "SERVER_ONLY"
+    environments:
+      - frozen_server_sumo_1_25_reference
+      - frozen_server_sumo_1_18_compatibility
+    required_before_first_simulation_step: true
+    compiled_tls_plan_file:
+      required_program_ids: [OFFSET_0, OFFSET_STAGGERED]
+      contains_both_required_programs: true
+      complete_plan_bytes_retained: true
+      complete_plan_bytes_pair_byte_identical: true
+    active_program_initialization:
+      default_active_program_assumption: "FORBIDDEN"
+      explicit_program_setup_for_each_controlled_tls: true
+      setup_receipt_required: true
+      active_program_readback_receipt_required: true
+    paired_exact_match_required:
+      - complete_tls_plan_bytes
+      - active_program_setup_receipts
+      - active_program_readback_receipts
+      - initial_tls_state
+    pass_condition: >-
+      Both compiled program definitions exist, explicit setup and readback name the selected
+      tls_plan_id at every controlled TLS, and all four required evidence objects exactly
+      match between EVENT and NO_EVENT before the first simulation step.
+    failure_action: "PAIR_HARD_FAILURE_BEFORE_FIRST_SIMULATION_STEP"
+  arm_id_in_identity_preimage: false
+  adapter_plan_in_identity_preimage: false
+  required_byte_identical_fields:
+    - vehicle_ids
+    - planned_departures
+    - origin_destination_assignments
+    - vehicle_type
+    - latent_initial_routes
+    - seed
+    - tls_plan
+    - initial_state
+    - latent_event_schedule
+  only_exogenous_pair_difference: "event_adapter_arm"
+  dynamic_route_decisions_may_differ_only_through_observed_adapter_state: true
+  mismatch_action: "PAIR_HARD_FAILURE_BEFORE_FIRST_SIMULATION_STEP"
+
+sumo_api_micro_gates:
+  status: "NOT_RUN"
+  execution_location: "SERVER_ONLY"
+  all_required_before_smoke: true
+  gates:
+    - gate_id: DB-SV01
+      assumption: >-
+        frozen_route_XML_native_load_and_scoped_official_TraCI_readback_are_exact
+      observation_contract:
+        formal_coverage:
+          profile_seed_route_XML_artifacts_per_environment: 12
+          frozen_server_environments: 2
+          independent_zero_step_sessions_total: 24
+          canary_sessions_count_as_formal_evidence: false
+        observation_boundary: "after_TraCI_connect_before_first_simulationStep"
+        required_runtime_options:
+          route-steps: 0
+          ignore-route-errors: false
+        zero_step_invariants:
+          simulationStep_calls: 0
+          simulation_time_api: "traci.simulation.getTime"
+          simulation_time_before_and_after_seconds: "exact_binary64_zero"
+          active_vehicle_ID_api: "traci.vehicle.getIDList"
+          active_vehicle_ID_set: "exact_empty_set"
+        official_TraCI_readback:
+          vehicle_type_ID_membership:
+            api: "traci.vehicletype.getIDList"
+            comparison: "expected_ID_present_exactly_once"
+          vehicle_type_string_fields:
+            vClass: "traci.vehicletype.getVehicleClass"
+          vehicle_type_binary64_fields:
+            length_m_decimal: "traci.vehicletype.getLength"
+            minGap_m_decimal: "traci.vehicletype.getMinGap"
+            maxSpeed_mps_decimal: "traci.vehicletype.getMaxSpeed"
+            accel_mps2_decimal: "traci.vehicletype.getAccel"
+            decel_mps2_decimal: "traci.vehicletype.getDecel"
+            emergencyDecel_mps2_decimal: "traci.vehicletype.getEmergencyDecel"
+            tau_seconds_decimal: "traci.vehicletype.getTau"
+            sigma_decimal: "traci.vehicletype.getImperfection"
+            speedFactor_decimal: "traci.vehicletype.getSpeedFactor"
+            speedDev_decimal: "traci.vehicletype.getSpeedDeviation"
+          route_ID_set:
+            api: "traci.route.getIDList"
+            comparison: "exact_expected_set_cardinality_and_no_duplicates"
+          route_ordered_edge_sequences:
+            api: "traci.route.getEdges"
+            comparison: "exact_ordered_edge_ID_sequence_for_every_route"
+          loaded_vehicle_ID_set:
+            api: "traci.vehicle.getLoadedIDList"
+            comparison: "exact_expected_set_cardinality_and_no_duplicates"
+        comparison_semantics:
+          binary64_fields: >-
+            finite_exact_IEEE754_binary64_bits_of_frozen_decimal_parse
+          unordered_ID_collections: "exact_set_cardinality_and_no_duplicates"
+          ordered_edge_sequences: "exact_order_and_exact_membership"
+        source_bytes_and_native_load_only:
+          - "vType.carFollowModel"
+          - "vType.numeric_XML_lexemes"
+          - "vehicle.type"
+          - "vehicle.route"
+          - "vehicle.depart"
+          - "vehicle.departLane"
+          - "vehicle.departPos"
+          - "vehicle.departSpeed"
+          - "vehicle.arrivalLane"
+          - "vehicle.arrivalPos"
+          - "vehicle.arrivalSpeed"
+        prohibited_surrogate_evidence:
+          - "generic_parameter_shadow_fields"
+          - "undocumented_getters"
+          - "active_vehicle_getters_for_future_loaded_vehicle_attributes"
+        native_load_acceptance:
+          complete_route_file_loaded_before_observation: true
+          SUMO_route_errors: 0
+          SUMO_process_exit_code: 0
+        failure_action: >-
+          ANY_SESSION_MISMATCH_FAILS_FORMAL_BATCH_AND_KEEPS_NOT_RUN
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV02
+      assumption: "planned_departure_occurs_on_exact_500_ms_step_without_insertion_delay"
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV03
+      assumption: >-
+        newly_departed_vehicle_is_addressable_after_departed_receipt_and_before_next_step
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV04
+      assumption: >-
+        setRoute_accepts_each_frozen_route_when_first_edge_equals_current_source_edge
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV05
+      assumption: "getRoute_readback_exactly_matches_the_setRoute_edge_sequence"
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV06
+      assumption: >-
+        getRoadID_getRouteIndex_getLanePosition_identify_source_edge_upstream_state
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV07
+      assumption: >-
+        edge_last_step_count_and_mean_speed_refer_to_the_completed_previous_step
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV08
+      assumption: >-
+        zero_vehicle_edge_samples_have_finite_readback_or_are_safely_ignored_by_fallback
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV09
+      assumption: "event_lane_state_receipt_order_is_visible_before_B2_availability_selection"
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV10
+      assumption: >-
+        pending_future_vehicles_are_never_mutated_until_they_appear_in_departed_receipts
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV11
+      assumption: >-
+        Each of the eight frozen routes completes with one isolated passenger from exact
+        source to exact destination, including both u_c 0-to-1 and 1-to-0 lane changes,
+        with zero teleport, stuck, removal, rejection, or route error.
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV12
+      assumption: >-
+        Golden same-time traces prove ledger and last-step sampling precede the 1500 event
+        setter, and a 1560 departure is active before B1 or B2 classification.
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+    - gate_id: DB-SV13
+      priority: "P1_IMPLEMENTATION"
+      status: "NOT_RUN"
+      assumption: >-
+        Upstream new-route blocking does not revoke grandfathered adapter exit authority,
+        force a reroute, or cause stuck, teleport, removal, or destination change.
+      environments:
+        - frozen_server_sumo_1_25_reference
+        - frozen_server_sumo_1_18_compatibility
+  forbidden_assumption: "pending_vehicle_setRoute_or_setRouteID_support"
+  failure_action: "KEEP_NOT_RUN_AND_OPEN_VERSIONED_CORRECTION"
+
+pre_execution_invariants:
+  - exact_12_movement_lane_records_cross_bind_canonical_bytes_to_v0.4
+  - exact_8_route_universe_and_all_4_OD_pairs
+  - exact_8_by_3_route_severity_compatibility_truth_table
+  - exact_750_or_1000_vehicles_per_source
+  - departures_unique_within_source_and_on_500_ms_grid
+  - exact_half_same_and_half_cross_corridor_OD_per_source
+  - fixed_destination_for_all_B0_B1_B2_decisions
+  - paired_identity_bytes_equal_before_launch
+  - T2_TLS_SV01_PASS_on_both_frozen_servers_before_first_simulation_step
+  - B1_information_cutoff_exactly_60_seconds
+  - B1_severity_specific_exact_entry_and_exit_lane_avoidance
+  - B2_each_window_has_exactly_12_samples_per_edge
+  - same_time_ledger_and_sample_before_event_setter_and_behaviour_decision
+  - B2_observation_timestamp_strictly_precedes_information_cutoff
+  - B2_five_integer_EWMA_updates
+  - no_future_clearance_or_future_SPaT
+  - no_route_mutation_of_non_active_vehicle
+  - every_route_mutation_has_intent_call_receipt_and_exact_readback
+  - all_8_isolated_route_completion_microcases_PASS_in_both_environments
+  - grandfather_router_adapter_cross_layer_DB_SV13_PASS_in_both_environments
+  - all_micro_gates_PASS_before_smoke
+
+failure_governance:
+  any_invariant_or_call_failure: "CURRENT_RUN_AND_BATCH_HARD_FAILURE"
+  retain_failed_null_and_reverse_runs: true
+  auto_seed_change: "FORBIDDEN"
+  auto_threshold_change: "FORBIDDEN"
+  selective_run_deletion: "FORBIDDEN"
+  post_result_contract_change: "REQUIRES_NEW_VERSION_AND_ALL_SMOKE_RERUN"
+  current_smoke_status: "NOT_RUN"
+  current_campaign_status: "NOT_RUN"

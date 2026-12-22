@@ -1,0 +1,32 @@
+schema_version: "1.1"
+model: first_order_junction_riemann
+t1_scope:
+  implemented:
+    full_fifo_diverge:
+      topology: one_in_many_out
+      turning_ratios_sum_to_one: true
+      zero_turning_movements_excluded_from_receiving_minimum: true
+    priority_merge:
+      topology: many_in_one_out
+      allocation: "q_i = min(d_i, lambda * p_i)"
+      unused_priority_share_redistributed: true
+      deterministic_tie_handling: simultaneous_activation
+    partial_fifo:
+      standalone_status: IMPLEMENTED_FOR_EXPLORATORY_SOFTWARE_VERIFICATION
+      contract: "configs/physics/t1_urban_junction_contract.yaml"
+      representation: mutual_restriction_intervals
+      gate_effect: "Candidate G3 technical evidence only; integrated campaign remains blocked."
+      exact_fraction_reference:
+        cases: 240
+        independent_human_replication: false
+  blocked_integration:
+    partial_fifo_lane_group_network_campaign:
+      status: BLOCKED
+      reason: "Requires calibrated lane groups, integrated signal/network scenarios, and external signoff."
+      gate_effect: "Do not claim integrated partial-FIFO or empirical lane-group validation."
+hard_contract:
+  nonnegative_flows: true
+  incoming_demand_constraints: true
+  outgoing_receiving_constraints: true
+  node_conservation: true
+  mass_tolerance: 1.0e-12

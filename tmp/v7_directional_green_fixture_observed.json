@@ -1,0 +1,14 @@
+{
+  "record_kind": "verbatim stdout captured from local artificial fixture; not a traffic run receipt",
+  "command": "python tmp/v7_directional_green_fixture.py",
+  "observed_exit_code": 0,
+  "observed_stdout": {
+    "fixture": "60s MAIN then negative affected weight cut",
+    "source_commit": "9eb025e",
+    "archive_commit": "11698ca",
+    "new_traffic_solves": 0,
+    "g_max": 86,
+    "max_continuous_opposing_green": 134,
+    "safety_violations_counter": 0
+  }
+}

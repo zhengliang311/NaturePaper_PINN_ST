@@ -1,0 +1,489 @@
+{
+  "stage": "v3_S1A_paris_dev_shadow_r1",
+  "governance": {
+    "split": "DEV_ONLY_2026-09-10_to_2026-09-30",
+    "locked_test_touched": false,
+    "max_auto_retry": 0,
+    "independent_mother_event_clustering": "2-hop undirected graph + +/-1h temporal overlap",
+    "open_upstream_requirement": "U1 strictly Ouvert throughout [t_start-1h, t_clear+4h]"
+  },
+  "started_utc": "2026-12-03T13:55:10Z",
+  "host": "win32",
+  "fixed_denominator_ledger": {
+    "dev_rows_loaded": 864,
+    "raw_finite_open_barre_open_1_24h_episodes": 1,
+    "independent_mother_closure_clusters": 1,
+    "excluded_no_open_u1_detector": 0,
+    "excluded_insufficient_k_observability": 0,
+    "evaluable_mother_events_total": 1,
+    "pre_congested_at_t_start_minus_1h": 0,
+    "clean_causal_mother_events_n": 1,
+    "matched_placebo_events_total": 1
+  },
+  "main_results_clean_causal_cohort": {
+    "n": 1,
+    "regimes": {
+      "POST_CLEARANCE_SHADOW_ONSET": 1
+    },
+    "upstream_spillback_rate": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_narrow_all": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_broad_all": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_narrow_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_broad_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "h2_blind_at_clear_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "h2_blind_after_1h_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "shadow_lag_hours_p50_p90_max": [
+      0.0,
+      0.0,
+      0
+    ],
+    "auroc_propagation": {
+      "rho0_only": null,
+      "phi_static": null,
+      "psi_wave_memory": null
+    },
+    "auroc_post_clearance_shadow": {
+      "phi_static": null,
+      "psi_wave_memory": null,
+      "s_over_w_only": null
+    },
+    "by_duration": {
+      "1-2h": {
+        "n": 1,
+        "propagated": 1,
+        "prop_rate": 1.0,
+        "shadow_narrow": 1,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 1.0
+      }
+    },
+    "by_pre_demand_rho0": {
+      "high_rho>=0.60": {
+        "n": 1,
+        "propagated": 1,
+        "prop_rate": 1.0,
+        "shadow_narrow": 1,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 1.0,
+        "mean_s_over_w": 0.92
+      }
+    }
+  },
+  "main_results_all_evaluable_unfiltered": {
+    "n": 1,
+    "regimes": {
+      "POST_CLEARANCE_SHADOW_ONSET": 1
+    },
+    "upstream_spillback_rate": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_narrow_all": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_broad_all": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_narrow_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_broad_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "h2_blind_at_clear_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "h2_blind_after_1h_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "shadow_lag_hours_p50_p90_max": [
+      0.0,
+      0.0,
+      0
+    ],
+    "auroc_propagation": {
+      "rho0_only": null,
+      "phi_static": null,
+      "psi_wave_memory": null
+    },
+    "auroc_post_clearance_shadow": {
+      "phi_static": null,
+      "psi_wave_memory": null,
+      "s_over_w_only": null
+    },
+    "by_duration": {
+      "1-2h": {
+        "n": 1,
+        "propagated": 1,
+        "prop_rate": 1.0,
+        "shadow_narrow": 1,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 1.0
+      }
+    },
+    "by_pre_demand_rho0": {
+      "high_rho>=0.60": {
+        "n": 1,
+        "propagated": 1,
+        "prop_rate": 1.0,
+        "shadow_narrow": 1,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 1.0,
+        "mean_s_over_w": 0.92
+      }
+    }
+  },
+  "placebo_negative_control_clean": {
+    "n": 1,
+    "regimes": {
+      "CONTAINED": 1
+    },
+    "upstream_spillback_rate": {
+      "n": 1,
+      "k": 0,
+      "n_clusters": 1,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "post_clearance_shadow_narrow_all": {
+      "n": 1,
+      "k": 0,
+      "n_clusters": 1,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "post_clearance_shadow_broad_all": {
+      "n": 1,
+      "k": 0,
+      "n_clusters": 1,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "post_clearance_shadow_narrow_given_prop": {
+      "n": 0,
+      "k": 0,
+      "rate": null,
+      "ci95": [
+        null,
+        null
+      ]
+    },
+    "post_clearance_shadow_broad_given_prop": {
+      "n": 0,
+      "k": 0,
+      "rate": null,
+      "ci95": [
+        null,
+        null
+      ]
+    },
+    "h2_blind_at_clear_given_prop": {
+      "n": 0,
+      "k": 0,
+      "rate": null,
+      "ci95": [
+        null,
+        null
+      ]
+    },
+    "h2_blind_after_1h_given_prop": {
+      "n": 0,
+      "k": 0,
+      "rate": null,
+      "ci95": [
+        null,
+        null
+      ]
+    },
+    "shadow_lag_hours_p50_p90_max": null,
+    "auroc_propagation": {
+      "rho0_only": null,
+      "phi_static": null,
+      "psi_wave_memory": null
+    },
+    "auroc_post_clearance_shadow": {
+      "phi_static": null,
+      "psi_wave_memory": null,
+      "s_over_w_only": null
+    },
+    "by_duration": {
+      "1-2h": {
+        "n": 1,
+        "propagated": 0,
+        "prop_rate": 0.0,
+        "shadow_narrow": 0,
+        "shadow_broad": 0,
+        "shadow_broad_given_prop": null
+      }
+    },
+    "by_pre_demand_rho0": {
+      "high_rho>=0.60": {
+        "n": 1,
+        "propagated": 0,
+        "prop_rate": 0.0,
+        "shadow_narrow": 0,
+        "shadow_broad": 0,
+        "shadow_broad_given_prop": null,
+        "mean_s_over_w": 0.92
+      }
+    }
+  },
+  "sensitivity_strict_threshold_k20_p95_clean": {
+    "n": 1,
+    "regimes": {
+      "POST_CLEARANCE_SHADOW_ONSET": 1
+    },
+    "upstream_spillback_rate": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_narrow_all": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_broad_all": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_narrow_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "post_clearance_shadow_broad_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "h2_blind_at_clear_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "h2_blind_after_1h_given_prop": {
+      "n": 1,
+      "k": 1,
+      "n_clusters": 1,
+      "rate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "shadow_lag_hours_p50_p90_max": [
+      0.0,
+      0.0,
+      0
+    ],
+    "auroc_propagation": {
+      "rho0_only": null,
+      "phi_static": null,
+      "psi_wave_memory": null
+    },
+    "auroc_post_clearance_shadow": {
+      "phi_static": null,
+      "psi_wave_memory": null,
+      "s_over_w_only": null
+    },
+    "by_duration": {
+      "1-2h": {
+        "n": 1,
+        "propagated": 1,
+        "prop_rate": 1.0,
+        "shadow_narrow": 1,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 1.0
+      }
+    },
+    "by_pre_demand_rho0": {
+      "high_rho>=0.60": {
+        "n": 1,
+        "propagated": 1,
+        "prop_rate": 1.0,
+        "shadow_narrow": 1,
+        "shadow_broad": 1,
+        "shadow_broad_given_prop": 1.0,
+        "mean_s_over_w": 0.92
+      }
+    }
+  },
+  "stratified_chantier_planned_vs_unlisted": {
+    "matches_chantier_n": 0,
+    "matches_chantier_prop_rate": null,
+    "non_chantier_n": 1,
+    "non_chantier_prop_rate": 1.0,
+    "non_chantier_shadow_broad_given_prop": 1.0
+  },
+  "top_post_clearance_shadow_examples": [
+    {
+      "cluster_id": "M0001",
+      "s0": "S0 (Rue Downstream)",
+      "u1": "U1 (Rue Upstream 1)",
+      "dur_h": 2,
+      "start_hod": 10,
+      "regime": "POST_CLEARANCE_SHADOW_ONSET",
+      "rho0": 1.0,
+      "s_over_w": 0.92,
+      "active_peak_dk": -0.5,
+      "post_peak_dk": 29.25,
+      "lag_h": 0
+    }
+  ],
+  "timing_s": {
+    "load_s": 0.14,
+    "total_s": 0.15
+  }
+}

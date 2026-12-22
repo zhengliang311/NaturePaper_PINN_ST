@@ -1,0 +1,3926 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  chinese,
+  11pt,
+]{ctexart}
+\usepackage{xcolor}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Times New Roman}
+  \setsansfont[]{Arial}
+  \setmonofont[]{Consolas}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,provide=*]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,provide=*]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Times New Roman}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{longtable}
+\setCJKmainfont[BoldFont=Microsoft YaHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 首篇论文独立审阅与修订建议}
+\fancyhead[R]{\small 2026-12-04}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{16pt}
+\AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}}
+\AtBeginEnvironment{longtable}{\small}
+\setcounter{tocdepth}{2}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={zh-CN},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{首篇论文 v6
+独立审阅、证据判读与分阶段修订报告}\label{ux9996ux7bc7ux8bbaux6587-v6-ux72ecux7acbux5ba1ux9605ux8bc1ux636eux5224ux8bfbux4e0eux5206ux9636ux6bb5ux4feeux8ba2ux62a5ux544a}
+
+\textbf{审阅日期：2026-12-04}\\
+\textbf{审阅基准：\path{39219f3 → 96966bd → 1938d93}；分支
+\path{codex/v2.2-t1-integrated-v8}}\\
+\textbf{对象：v6 主文、补充材料、五幅图与 Source
+Data、理论和分析源码、紧凑结果、修订方案、派发清单与历史溯源报告。}
+
+\subsection{评审结论}\label{ux8bc4ux5ba1ux7ed3ux8bba}
+
+\textbf{本轮修订有实质价值，但``全部整改到位''\,``物理真值验证完成''\,``零泄露在线评价''\,``足够强的等价控制对照''和``100\%
+可复现''均超出了现有证据。建议在核心问题修复前，不以当前 v6 作为已完成的
+Nature Cities 投稿稿。}
+
+不是所有结果都有问题。两前沿的严格边界修正、绿信比割线表达、前月基线、长事件标签修复、类别覆盖的完整报告、共同控制信息接口、开发与测试种子分离、未进入车辆记账、真实
+OSM
+几何和不利方向结果的保留，都是应保存的真实进展。最重要的科学问题仍有价值：\textbf{道路恢复供给以后，残余队列为何仍会向上游扩展；当时观测足以支持什么判断；干预如何在接收空间有限时避免转移损失。}
+
+但决定性证据连接尚未闭合，主要有三处：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{传播端点错位。} NGSIM
+  的放行时刻来自车辆运动启发式，不是独立信号日志；突出案例越过的是距推定路口仍约
+  20 m 的阈值，不是已测得的路口边界。UDOT
+  有真实开绿时间，但其响应是固定线圈占有率，不是独立的跨口队尾。
+\item
+  \textbf{信息评价的条件没有与部署时钟对齐。}
+  特征提取本身通过前缀不变性检查，但正式队列筛选依赖未来观测完整度；ACI
+  按事件起点排序后立即使用最终标签，不是按标签实际可用时间更新。现有结果可以是条件于档案可评价样本的预测结果，不能直接写成真实在线闭环。
+\item
+  \textbf{干预比较没有完全检验其命名的算法和代价。}
+  两个压力对照是自定义比例配时，而非所引标准算法；Paris
+  已出现超出压力函数定义域的实际输入。上游长度实验同时改变行驶时间和相位偏移。SUMO
+  timeLoss 加等待覆盖了全部车辆，但不等于共同无事故 OD
+  参照下的完整出行时间损失。
+\end{enumerate}
+
+本报告\textbf{没有证据认定存在故意造假或故意隐瞒}。动机判断与客观错误必须分开。已证实的问题包括端点替换、理论范围夸大、方法名称与实现错配、部分不利输出遗漏、验证范围夸大及若干数值/著录错误；这些问题足以影响可信性，必须修复。反过来，不能把所有技术问题都称为``作弊''，也不能抹去已经正确的工作。
+
+\clearpage\tableofcontents\clearpage
+
+\subsection{一、审阅范围、证据强度与本轮实际动作}\label{ux4e00ux5ba1ux9605ux8303ux56f4ux8bc1ux636eux5f3aux5ea6ux4e0eux672cux8f6eux5b9eux9645ux52a8ux4f5c}
+
+\subsubsection{1.1
+哪些内容真正检查了}\label{ux54eaux4e9bux5185ux5bb9ux771fux6b63ux68c0ux67e5ux4e86}
+
+本轮核对了本地提交链及变更统计，阅读当前 v6
+主文、SI、修订计划、完整溯源报告，并沿 H1/H2/H3
+分别追到实现和小型结果摘要。不是对全部73个文件每一行的形式化证明，也不是从原始数据重算全项目。三个独立分工分别审阅理论/物理端点、信息评价、控制与合并；详细意见作为附录保留。正文中的数字以当前文件为准，不把
+AGENTS 中``全部根治''\,``零容忍''等历史描述当作独立证据。
+
+实际核对的提交规模与用户报告一致：两条本地提交累计 73 个文件、增加
+71,185 行、删除 118 行。这个一致性证明提交描述与 Git
+记录相符，不证明每项科学主张成立。工作区还存在大量历史未跟踪文件，不能将``提交集合完整''扩写成``整个工作区洁净''。
+
+主文 PDF 14 页、SI PDF 9
+页，五幅图及两册全部页面通过渲染接触表检查；另阅读图件原图。没有重跑实际交通仿真、服务器批任务、原始轨迹分析或大规模预测。本轮只做源码/紧凑结果检查、有限人工前缀夹具、公开计数的
+Fisher 复算、书目原件核对和版式操作。
+
+历史聊天只限本线程可见内容及项目保存的溯源记录；没有声称读取所有其他线程的完整聊天。对无法由小摘要回答的运行身份、原始字段或每个样本动作影响，明确列为待一次有界核对，不编造已核实结论。
+
+\subsubsection{1.2
+本轮运行完整性脚本的实际结果}\label{ux672cux8f6eux8fd0ux884cux5b8cux6574ux6027ux811aux672cux7684ux5b9eux9645ux7ed3ux679c}
+
+\path{verify_v6_scientific_integrity.py} 本轮执行一次，实际退出
+\textbf{1}，不是 \path{TOTAL_ERRORS=0}。原因是 Lean 子进程返回
+\textbf{0}，但 elan
+在标准错误流提示无法获取最新发行版本，随后使用已有版本；脚本把非空
+stderr 一律判失败。该现象不是 Lean 证明失败。另有 Windows 默认 GBK
+解码的读取线程异常，说明该门禁的进程输出处理不稳健。
+
+本次输出仍显示人工不变量测试通过，标题 72 字符、摘要 149 词、主文本
+3,481 词、Methods 860
+词，以及格式、文件存在性检查通过。未为得到绿色结果循环重跑。最小修复是按退出码与明确错误状态判断，并指定
+UTF-8 解码；不要将警告视为反证，也不要将修好脚本当成修好科学结论。
+
+更重要的是，现有门禁主要检查文件存在/大小、词数、字符串和摘要中的标记。它没有逐项验证真实路口几何、标签反馈时钟、标准控制算法、分片身份集合或每个图面板的数据。\textbf{\path{TOTAL_ERRORS=0}
+的含义只能限于该程序实际实现的检查。}
+
+\subsubsection{1.3
+本轮已修改与未修改}\label{ux672cux8f6eux5df2ux4feeux6539ux4e0eux672aux4feeux6539}
+
+保留原始
+\path{manuscript_v6_nature_cities.*}、\path{supplementary_information_v6.*}
+及原始结果不动。另建两份审阅修订稿：
+
+\begin{itemize}
+\tightlist
+\item
+  \path{paper/manuscript_v6_audit_revision_20261204.md}
+\item
+  \path{paper/supplementary_information_v6_audit_revision_20261204.md}
+\end{itemize}
+
+修订包括：确定的数字和著录纠错、端点与算法名称校正、删去无证据的完成性/普适性断言、集中解释实质边界，并加入缺失的直接数据来源和近邻方法文献。它们是\textbf{与证据相容的文本修订稿，不是已经重新验证的投稿终稿}：原有图内文字、Source
+Data 缺项和受影响计算尚未修复；新增证据出来后还需同步。未提交
+Git、未推送、未代替作者确认贡献/利益声明。
+
+\subsection{二、研究主线是否合理，三问是否真正完成}\label{ux4e8cux7814ux7a76ux4e3bux7ebfux662fux5426ux5408ux7406ux4e09ux95eeux662fux5426ux771fux6b63ux5b8cux6210}
+
+\subsubsection{2.1 主线没有必要退回``必须让 PINN
+获胜''}\label{ux4e3bux7ebfux6ca1ux6709ux5fc5ux8981ux9000ux56deux5fc5ux987bux8ba9-pinn-ux83b7ux80dc}
+
+首篇最新方案将研究收紧为供给损失的传播、信息与干预边界，是合理的。局部供给恢复并不等于网络服务恢复；观测分辨率并不等于可用信息；主向收益并不等于全体受益。这三个区别可以形成有力的城市交通机制故事。把神经方法移至后续工作，也避免用算法复杂度替代科学问题。
+
+三问的合理证据结构应为：\textbf{物理传播关系 → 可观测状态及不确定性 →
+在该状态/信息条件下的服务决策与损失分配。}
+三部分可以使用不同数据，但必须说明连接的是概念、模型还是同一事件。当前多城资料不是一个真实事故的跨城拼接闭环；仿真路网采用真实
+OSM 几何也不意味着事故、需求、信控及反馈全部来自同一真实现场。
+
+\subsubsection{2.2
+H1：传播边界------数学骨架成立，决定性现场端点未成立}\label{h1ux4f20ux64adux8fb9ux754cux6570ux5b66ux9aa8ux67b6ux6210ux7acbux51b3ux5b9aux6027ux73b0ux573aux7aefux70b9ux672aux6210ux7acb}
+
+两条前沿相遇及非零持续接触的代数是正确的；下界严格不等式避免把瞬时掠过当持续回溢。这是有用的操作化整理，但主要波几何已有前人工作，不能把换成无量纲坐标本身包装成全新
+LWR 定理。
+
+新割线速度表达替代原来的线性绿信比近似是正确纠错。需求同步变化的反例也真实反驳了原过强普遍叙述。Lean
+核验对这些代数有价值，不过当前文件有 10 条 theorem 声明，不是报告中的 8
+条；它主要处理整数交叉乘积、单调减法与记账恒等式，并未证明一般周期信号包络、PDE
+熵解或多路口闭环安全性。
+
+现实证据分工应重新命名：NGSIM 目前支持运动恢复后的局部队列代理增长；UDOT
+支持真实相位与固定检测器响应；Songdo 支持局部进口道运动学；CA/Paris
+支持档案定义下的拥堵关联。当前尚不能说这些证据已经独立验证``事故清障后首次跨越真实上游路口''的严格理论边界。
+
+\subsubsection{2.3
+H2：信息边界------档案预测与类别覆盖有增量，在线识别边界尚未完成}\label{h2ux4fe1ux606fux8fb9ux754cux6863ux6848ux9884ux6d4bux4e0eux7c7bux522bux8986ux76d6ux6709ux589eux91cfux5728ux7ebfux8bc6ux522bux8fb9ux754cux5c1aux672aux5b8cux6210}
+
+前月基线、固定通道、长事故完整标签和训练/校准月份分离显著改善了可靠性。October
+2024 的 HGB 0.7612 是既定档案样本中的结果；类别共形把阳性覆盖从 3.80\%
+提高到 90.75\%，同时产生 53.79\%
+双标签集合，这是值得保留的``稀有风险必须付出拒识代价''发现。
+
+但它不是一般可识别性定理，也不是现场可立即使用的报警性能。未来有效记录比例决定是否进入评价队列，最终事件聚类和时长过滤依赖完结档案，部分事故字段没有版本可用时间。ACI
+立即读最终标签，违反交通标签延迟。未来严重度在嵌套模型中贡献较大，不等于已因果识别``真正的信息瓶颈''。
+
+因此 H2
+的已完成目标应写为``条件于可评价档案的预测比较与不确定性展示''，待完成目标为``真正
+issue-time
+事件流、合法标签可用时钟及可执行拒识规则的评价''。不能把已曝光的 October
+2024 再命名为修复后的全新盲测。
+
+\subsubsection{2.4
+H3：干预边界------条件收益和伤害转移已见，普适可迁移规则未建立}\label{h3ux5e72ux9884ux8fb9ux754cux6761ux4ef6ux6536ux76caux548cux4f24ux5bb3ux8f6cux79fbux5df2ux89c1ux666eux9002ux53efux8fc1ux79fbux89c4ux5219ux672aux5efaux7acb}
+
+共同信息对象、相位分配接口、分开的开发种子和未进入需求核算是重要改进。SLC
+在\textbf{相同 20\% 绕行条件}下，相对固定配时的报告延误指标降低
+53.12\%（配对区间 −65.24\% 至 −29.73\%），20
+个种子未进入量为零，值得保留为条件性模拟结果。Paris
+的总量恶化和上游横街损失也必须保留，它们直接说明保护一个路口不等于总体或逐方向改善。
+
+尚未完成的是标准强对照、共同 OD
+时间代价、纯存储因果隔离和真实方向/安全约束。现有 Suite A
+五个存储敏感性区间全部跨零；不能宣布已发现统计清晰的``两侧净害、中间获益''边界。两个压力算法的名称与论文原算法不等价，Paris
+输入还触发真实定义域问题，不能据其坏结果证明波保持战胜成熟方法。
+
+\subsubsection{2.5
+总体完成度判断}\label{ux603bux4f53ux5b8cux6210ux5ea6ux5224ux65ad}
+
+\textbf{三问的研究框架已形成，但三问没有有效、正确、完整地闭合。}
+完成了大量开发、描述、条件模拟和稿件组织；尚缺会决定中心主张的观测端点、时钟和比较器修复。任务量、形式证明条数、仿真次数、图件数量不是科学完成度的替代指标。
+
+\subsection{三、修订过程：哪些依据合理，哪些``整改完成''不成立}\label{ux4e09ux4feeux8ba2ux8fc7ux7a0bux54eaux4e9bux4f9dux636eux5408ux7406ux54eaux4e9bux6574ux6539ux5b8cux6210ux4e0dux6210ux7acb}
+
+\subsubsection{3.1
+科学上合理且确有落实的改进}\label{ux79d1ux5b66ux4e0aux5408ux7406ux4e14ux786eux6709ux843dux5b9eux7684ux6539ux8fdb}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{收缩理论主张。}
+  承认两波几何先验来源，修正绿信比表达、保留需求耦合反例，优于继续维护不成立的普适规律。
+\item
+  \textbf{纠正时空基线。} Paris/Austin IANA 时区、California
+  严格前月基线、Union-Find
+  事件簇及长事件全窗标签，针对真实可达错误，不是过度防御。
+\item
+  \textbf{纠正类别失衡下的覆盖叙事。}
+  同时报整体/阳性覆盖和集合大小，显示 marginal coverage
+  很高仍可漏掉绝大多数阳性。
+\item
+  \textbf{提高比较公平性。}
+  主控制共享延迟观测和同一相位接口、开发与测试种子分开，是实际改善，虽然不等于算法忠实性和完整安全已解决。
+\item
+  \textbf{不丢弃未进入者。} 用真实拟出发时刻累计等待而非固定 300
+  秒代价，是正确的会计修复；仍需区分``车辆全部入账''和``总损失参照正确''。
+\item
+  \textbf{保留反例与不利条件。} 放弃普适时延悬崖，呈现 Paris
+  伤害和方向控制差异，提高而非降低论文可信度。
+\end{itemize}
+
+\subsubsection{3.2
+不合理的证据升级}\label{ux4e0dux5408ux7406ux7684ux8bc1ux636eux5347ux7ea7}
+
+R0 的代数机器核验被扩写为整个物理理论已形式化；R1
+的运动代理被扩写为独立物理开绿和跨口首次到达；R2
+的前缀特征正确被扩写为整个队列与在线反馈零泄露；R3
+的共同接口被扩写为标准算法与实际动作完全等价；R4--R6
+的文件和文本门禁被扩写为全部来源和科学结论验证。这些不是增加免责声明能解决的问题，必须改变对应主张或证据。
+
+\subsubsection{3.3
+与计划的具体偏离}\label{ux4e0eux8ba1ux5212ux7684ux5177ux4f53ux504fux79bb}
+
+按
+\path{docs/first_paper_v6_post_audit_revision_plan_and_pipeline_2026-12-04.md}
+对照：周期信号分段特征线/包络与压力稳定性证明未由当前 Lean
+恒等式完成；独立几何/开绿/连续队尾端点未完成；严格在线 ACI
+时钟未完成；同几何纯存储和 SLC
+背景占车的隔离实验未见完成；分片身份/实际退出集合核验未由合并器实现；全部面板
+Source Data 未覆盖。
+
+新增受控六信号网络明确写在本轮批准方案中，不能简单认定为偷偷混入已禁旧人工实验。但它是新的受控几何模型，不是实景实测；必须准确分工。既有
+\path{scripts/local} 中真实数据分析脚本和 \path{remote_evidence}
+输出目录名，不能单独证明实际运行位置，需小回执才能判断是否遵守``物理分析只服务器''。
+
+\subsection{四、必须优先处理的实质问题}\label{ux56dbux5fc5ux987bux4f18ux5148ux5904ux7406ux7684ux5b9eux8d28ux95eeux9898}
+
+以下给出总体判断；精确源码位置、数值和原始定义见附录 A--C。
+
+\subsubsection{4.1
+物理端点及统计}\label{ux7269ux7406ux7aefux70b9ux53caux7edfux8ba1}
+
+NGSIM 0.1 s 是原始采样，代码用 0.5 s；停止线和路长来自轨迹极值；车道 ID
+未用于慢车连续队列；车辆前端被当队尾位置；``首次''只看恢复瞬间而不检查全部此前历史；恢复后窗口可能跨下一红灯。突出案例
+165.2 m 路段上的 145.3 m 队尾不能证明到达路口。现有有效相图分类全为
+subcritical，没有独立测得落在阴影楔形区的成功验证案例。
+
+UDOT 102/104 是抢占输入开/关，105 才是进入抢占；11
+是红清空结束。当前输入配对不等于 33 次紧急车辆实际控制。5
+秒中心平滑也不能称 0.1 s
+实时首达。固定线圈读出本身有价值，但不能替代队尾。
+
+一般检测阈值到达的 83/625 对 283/3654，Fisher 双侧 p=1.7934×10⁻⁵，而非
+\textless10⁻⁵；真正后开绿首达的 33/625 对
+133/3654，p=0.0563。一般到达的显著性不能转借给阴影端点。周期相关性还要求日期/进口道身份与聚类区间。
+
+\subsubsection{4.2
+观测算子与元数据}\label{ux89c2ux6d4bux7b97ux5b50ux4e0eux5143ux6570ux636e}
+
+Workbook fallback 只读 sheet
+名和共享字符串，未读数值映射、生效期及历史版本，不能宣布十路口活跃通道已经核实。四模型只是共同除以一个容量，CTM
+局部末单元库存和 PQ/LTM
+集中排队的分子不同；不能说已排除观测模型差异。全模型残差最大值是
+6.13×10⁻¹⁰，5.19×10⁻¹⁰ 仅属 CTM。
+
+\subsubsection{4.3 时间可用性、ACI
+与模型训练图}\label{ux65f6ux95f4ux53efux7528ux6027aci-ux4e0eux6a21ux578bux8badux7ec3ux56fe}
+
+人工夹具显示：只改未来观测，前缀特征不变，但正式 \path{eval_one}
+会从保留一条变成零条。应区分特征泄露与未来可评价性筛选；后者使结果条件化，不能声称覆盖完整实时事件流。比较日排除集合在合格事件过滤后才构造，``无任何事故''的说法过强。
+
+ACI 实际更新率是 0.01，不是 SI 的 0.005；标签立即反馈；2.52\%
+空集未报。空集不是双标签的另一种说法，必须单列。Fig.3c 的 LR 曲线用
+SGDClassifier 而最终指标用 LogisticRegression；MLP warm-start 的
+max\_iter 累加可能达到 465 轮，不是 30
+轮。不同模型进度归一到一条横轴并不能证明最终评分模型都收敛。
+
+\subsubsection{4.4
+控制算法与输入域}\label{ux63a7ux5236ux7b97ux6cd5ux4e0eux8f93ux5165ux57df}
+
+主压力对照是带名义配时先验、剪裁和比例分配的改写，不是引用文章的合法相位加权
+argmax。SI 压力公式与代码不同。Paris 0.20 m
+短路段与长段最大占有率聚合，摘要轨迹均值最高约 9.83，清障后多个时点超过
+1.1；分母 1.1−r
+越界是实际发生的问题，不是构造角落。均值只能证明有样本越界，不能推算净延误影响；需要一次定位受影响范围，不能空口宣布某个收益必然消失。
+
+\subsubsection{4.5
+因果对照、代价、合并与数量}\label{ux56e0ux679cux5bf9ux7167ux4ee3ux4ef7ux5408ux5e76ux4e0eux6570ux91cf}
+
+上游长度扫描改变三个街区长度及按长度重算的相位偏移，不是只改存储；所有五个主要区间跨零。不同绕行比例还消耗同一需求随机流的不同抽样，跨比例不完全同需求；相同比例内政策配对仍成立。
+
+timeLoss 相对当前可用/期望速度累计；事故将限速改成 0.001
+m/s，改变损失参照；绕行额外自由流距离也不自动入账。必须用共同 OD
+参照或实际累计等待/旅行时间回答完整需求总损失，而不是只改变量名。
+
+合并器静默跳过重复身份、按种子交集比较、直接置某些验证布尔值，没有对派发清单的预期集合及真实退出逐项比对。目前
+49 文件、2,640
+测试记录数量吻合是正面证据；没有证实实际缺项/重复，但现有代码也没有证明不存在。开发代码实际规定
+490 次（含两城各 5 个基线），不是 480；总程序调用规模应为 3,130 而非
+3,120，以实际回执最终判定。不能为更正计数重跑交通。
+
+\subsection{五、是否存在不当研究操作：区分事实、风险与动机}\label{ux4e94ux662fux5426ux5b58ux5728ux4e0dux5f53ux7814ux7a76ux64cdux4f5cux533aux5206ux4e8bux5b9eux98ceux9669ux4e0eux52a8ux673a}
+
+\subsubsection{5.1
+已证实的客观不一致}\label{ux5df2ux8bc1ux5b9eux7684ux5ba2ux89c2ux4e0dux4e00ux81f4}
+
+有端点替换、有算法名称/公式错配、有在线时钟误写、有夸大验证范围、有不适当的确定性收益表达、有数据出处与方法文献混用。ACI
+空集遗漏和图件 Source Data
+不完整也是实际问题。它们应被逐条改正，而非用一次``法医自查通过''概括抹平。
+
+\subsubsection{5.2
+有偏选择风险，但不能过度归罪}\label{ux6709ux504fux9009ux62e9ux98ceux9669ux4f46ux4e0dux80fdux8fc7ux5ea6ux5f52ux7f6a}
+
+NGSIM
+制图挑高增长案例，若标明说明性案例可接受；若称独立代表性验证则不合适。未来完整度决定队列、已曝光数据上的反复修订、网格结果被称收敛均会使证据显得强于实际。需要正确标注开发/审计后评价与条件样本，不把所有事后检查都说成研究不端。
+
+\subsubsection{5.3
+本轮没有发现的事项}\label{ux672cux8f6eux6ca1ux6709ux53d1ux73b0ux7684ux4e8bux9879}
+
+没有证实伪造原始数据、篡改所有结果、故意删掉全部负面情形、按测试表现反向选所列开发最优参数、把机器数当独立样本，或实际发生分片漏合并。多个负面结果和严格边界确实公开保留。因此不能把本审阅写成对人格或动机的判决。
+
+保留原始输出、暴露集合与失败记录，能使合理纠错不变成选择性历史。未来所有比较应报告完整预定组合及缺项原因，不以``只展示积极结果''删去会改变核心机制结论的反例。
+
+\subsection{六、创新、贡献与 Nature Cities
+定位}\label{ux516dux521bux65b0ux8d21ux732eux4e0e-nature-cities-ux5b9aux4f4d}
+
+\subsubsection{6.1
+当前已经形成的贡献增量}\label{ux5f53ux524dux5df2ux7ecfux5f62ux6210ux7684ux8d21ux732eux589eux91cf}
+
+最有潜力的不是``又一种控制器优于基线''，而是将\textbf{恢复后的残余传播、稀有风险的拒识成本、有限蓄车下的方向代价}连接起来。类别覆盖与双标签比例、条件控制收益与上游伤害，是可操作规则所需的量。这一组织比
+v5 的普适悬崖/全面优势叙事更可信。
+
+现阶段主要理论贡献属于既有两波理论的路口化表述、边界严谨化和条件性规则整理；恒等式/简单不等式的机器核验不能替代原创定理。原文追读还确认：Liu
+等2009已明确讨论最大队列常发生在开绿之后，Wu与Liu
+2011已处理相邻路口溢出及信号相关多类波；``开绿后继续增长''本身不是本项目首发现。实验增量虽多，但决定性端点和标准对照缺口使其尚未达到报告宣称的突破强度。
+
+\subsubsection{6.2
+哪个主张最值得保留为中心}\label{ux54eaux4e2aux4e3bux5f20ux6700ux503cux5f97ux4fddux7559ux4e3aux4e2dux5fc3}
+
+建议以``\textbf{供给恢复与路网恢复之间存在受传播记忆和接收空间约束的时间差，行动效果取决于其可观测性与上游存储}''为问题框架，而不是预先写成已证实普适规律。中心结果只能由修复后证据决定：若没有实际跨口首次到达，就写局部队列持续增长与档案关联；若存储-only
+实验未隔离，就写网络条件敏感性；若标准对照未实现，就不宣称战胜该算法。
+
+\subsubsection{6.3 能否冲击 Nature
+Cities}\label{ux80fdux5426ux51b2ux51fb-nature-cities}
+
+题目在城市韧性、交通管理、基础设施外部性上有期刊相关性。\textbf{当前不宜承诺达到
+Nature 子刊发表水平，更不能由 3,000 余次仿真或 Lean PASS 推断可接收。}
+与已发表近邻相比，项目缺口是决定性证据、可迁移机制和清晰定位，不是图不够``震撼''或正文不够长。
+
+补齐独立端点和可信控制比较后，可以重新评价是否有足以吸引城市研究广泛读者的发现。如果最终贡献主要为既有理论的技术验证与局部算法调参，交通领域高水平期刊可能更匹配；该判断应根据修复结果，不靠继续扩大扫描追求显著性。
+
+\subsection{七、引言、引文与叙事修订}\label{ux4e03ux5f15ux8a00ux5f15ux6587ux4e0eux53d9ux4e8bux4feeux8ba2}
+
+\subsubsection{7.1 引言的现状}\label{ux5f15ux8a00ux7684ux73b0ux72b6}
+
+原稿的三问结构已能识别；四条文献线包括波传播/网络拥堵、观测重建、预测不确定性、信号/周界控制。但执行宣告挤占了研究定位：机器核验条数、一次盲测、0.1
+s``真值''、大规模仿真容易使读者先看到完成清单，而不是新的科学答案。
+
+引言应按``重要城市问题 → 最接近已有答案 → 缺少哪一个关系 → 本文如何检验
+→ 核心发现''组织。最近邻不能仅按引用数量充实；Taylor
+等已有两波相遇，Liu等2009及Wu与Liu2011已有开绿后队列增长和信号相关波传播，Nie
+等已有多态网络装载，容量感知 backpressure 和 perimeter
+控制已考虑接收容量及外部队列。必须明确本文增加的是何种端点、条件或实证关系，不能将这些成熟概念重新宣称首次提出。
+
+\subsubsection{7.2
+逐条文献核查结果与边界}\label{ux9010ux6761ux6587ux732eux6838ux67e5ux7ed3ux679cux4e0eux8fb9ux754c}
+
+原稿 48 条文献连续编号、48/48 在正文引用，SI 共享编号均存在。38
+条成功取得 Crossref 结构化元数据，其余用出版社、官方论文库、DataCite
+或作者官方原件核对。未发现批量虚构作者/期刊/DOI的证据。确定纠错包括
+NGSIM DOI 10.21949/1504477 的著录年份应为 \textbf{2017}，不是
+2016；现场采集年份是另一事项。另由原文及作者机构页确认，原参考文献42的第二作者应为
+\textbf{Diakaki, C.}，不是 \textbf{Kiakaki,
+C.}；该错拼同时存在于部分结构化元数据，说明元数据一致不能替代原文核对。两处已改入修订副本。
+
+UDOT 方法文 Smaglik 2007 不等于 Signal 7181 数据来源，补入 Samandar 2023
+Zenodo 数据引文；Haghani 2010 Bluetooth 方法文不等于 Austin
+市政三份数据库，数据可用性须直接链接这些原件。Boeing2019与Louf2014应支持城市形态/尺度，不应放进拥堵传播恢复模型那一句；Wang2024讨论自然地理破碎化而非街道破碎化。Duan2023已提出早期瓶颈增长预警，Liu2009及Wu2011已有相关队列波机制，Kouvelas2017已关注控制排队的上游与其他方向影响，研究定位须承认。补入与模型定位直接有关的
+Nie、Ma、Zhang 2008。重编号后修订稿为 50 条。
+
+本报告不声称 48
+篇全文每一句均已完整获取阅读。\textbf{元数据核对、可读原文相关段落核对、摘要层面支持与全文尚未核实分开标注}，附录
+D
+逐项列出。原稿``48条全核验''若意指逐处全文支持性全部闭合，当前证据不足。拿不到全文不等于引文错误，但不能写成已确认。
+
+\subsubsection{7.3
+过度防御与必要条件的区别}\label{ux8fc7ux5ea6ux9632ux5fa1ux4e0eux5fc5ux8981ux6761ux4ef6ux7684ux533aux522b}
+
+可删的是``严格门禁''\,``零泄露已证明''\,``完整防作弊核验''\,``此前从未开启''等内部或完成性宣传；其反面反复写``我们没有\ldots\ldots''同样不推进论证。可把每段先结论、再原因、最后具体适用条件，集中一节讨论共同限制。
+
+不能删的是会改变结论的量：Paris
+净害和上游损失、阳性覆盖与集合大小、Suite A
+全部区间跨零、模型输入与真实信息可用时刻不同。这些不是为防止质疑而添的防御句，而是机制的一部分。科学限制也不需要先有前人提出同一质疑才能说明；只要确实决定本研究推断，就必须明确。
+
+本轮另稿改为领域用语，明确自然语言的观测/算法/代价，删除工程式保证；没有为``积极叙事''删除上述实质不利结果。
+
+\subsection{八、三个已发表 Nature Cities
+近邻的对标}\label{ux516bux4e09ux4e2aux5df2ux53d1ux8868-nature-cities-ux8fd1ux90bbux7684ux5bf9ux6807}
+
+以下为本轮实际检索的已发表论文，书目信息与官方原文页面相符。评分是基于可读材料和证据设计的\textbf{编辑判断，非接收概率}；它不把不同子领域硬当同一排行榜。
+
+\subsubsection{8.1 Arora
+等：真实干预与交通场景最接近}\label{arora-ux7b49ux771fux5b9eux5e72ux9884ux4e0eux4ea4ux901aux573aux666fux6700ux63a5ux8fd1}
+
+Arora, N. et al.~\emph{Urban congestion relief experiments through
+routing-app interventions}. Nature Cities \textbf{3}, 591--598 (2026).
+DOI
+\href{https://www.nature.com/articles/s44284-026-00443-x}{10.1038/s44284-026-00443-x}。
+
+其优势是多个美国城市的实际路由干预、持续时段、清晰的交通响应和政策问题；采用轮换式时间设计和层级分析，但不能自动称随机试验，实际分配并非完全随机，原始用户资料也未全部公开。该文说明
+Nature Cities 不仅看算法，还看真实干预及城市外部性。官方另列更正 DOI
+10.1038/s44284-026-00480-6；本轮未取得更正全文，未推断其对结论的影响。
+
+对本项目启发：主结果要是一个读者可理解、证据上站得住的城市管理发现；不要用``真实
+OSM''暗示已做现场干预。可借鉴问题导向与多城异质性表达，不照搬其因果强度。
+
+\subsubsection{8.2 Fang
+等：级联影响与跨城市普适性最接近}\label{fang-ux7b49ux7ea7ux8054ux5f71ux54cdux4e0eux8de8ux57ceux5e02ux666eux9002ux6027ux6700ux63a5ux8fd1}
+
+Fang, D. et al.~\emph{Stress-testing the cascading economic impacts of
+urban flooding across 306 Chinese cities}. Nature Cities \textbf{3},
+89--101 (2026). DOI
+\href{https://www.nature.com/articles/s44284-025-00372-1}{10.1038/s44284-025-00372-1}。
+
+其贡献在于将洪水风险与经济联系置于同一跨城级联框架，区分直接、当地间接、涟漪和溢出影响，展示区域及群体异质性。306
+城及多个灾害水平是模型压力测试，不等于 306
+次现场因果验证。其可迁移性来自一致定义、城市差异机制和广泛问题，而不只是样本数。
+
+对本项目启发：传播---信息---干预的连接需要一致的可解释变量及作用条件；当前多城不同代理不应伪装成共同精确物理端点。只有对可比较量做跨城一致分析，才有资格谈可迁移边界。
+
+\subsubsection{8.3
+Wang、Saiz、Li：可解释指标与城市空间机制最接近}\label{wangsaizliux53efux89e3ux91caux6307ux6807ux4e0eux57ceux5e02ux7a7aux95f4ux673aux5236ux6700ux63a5ux8fd1}
+
+Wang, L., Saiz, A. \& Li, W. \emph{Natural fragmentation increases urban
+density but impedes transportation and city growth worldwide}. Nature
+Cities \textbf{1}, 642--653 (2024). DOI
+\href{https://www.nature.com/articles/s44284-024-00118-5}{10.1038/s44284-024-00118-5}。
+
+其特点是把空间破碎化拆成可解释指标，并在多种城市边界定义下考察交通与城市发展。全球关联不是随机因果证明，但指标、尺度和城市意义连接清楚。图件服务于地理机制，读者不需要先理解工程任务列表。
+
+对本项目启发：若提出传播记忆或可用存储指标，要显示它比已知量多解释什么、何时失败，避免指标中共享同一估计速度导致机械相关而被称为独立机制。
+
+\subsubsection{8.4
+四维评分与相对位置}\label{ux56dbux7ef4ux8bc4ux5206ux4e0eux76f8ux5bf9ux4f4dux7f6e}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+论文 & 重要性与深度 & 创新性 & 写作可读性 & Nature Cities 匹配度 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Arora 等 2026 & 9.0 & 8.5 & 8.5 & 9.0 \\
+Fang 等 2026 & 8.5 & 8.0 & 8.5 & 9.0 \\
+Wang 等 2024 & 8.5 & 8.0 & 8.5 & 9.0 \\
+当前 v6（按实际证据，不按声明） & 7.5 & 5.5 & 6.5 & 6.0 \\
+\end{longtable}
+}
+
+按当前综合判断，Arora 最适合本项目直接对标，Fang 与 Wang
+接近且分别擅长级联框架和地理机制；当前 v6 位于三者之后。v6
+选题价值较高，创新和匹配评分主要受端点/算法/因果隔离缺口拖累，并非因为缺少更多负面或正面结果。分数是粗粒度研判，改变核心证据会改变排名。
+
+\subsection{九、篇幅、图件与 Source
+Data}\label{ux4e5dux7bc7ux5e45ux56feux4ef6ux4e0e-source-data}
+
+\subsubsection{9.1 体例核对}\label{ux4f53ux4f8bux6838ux5bf9}
+
+Nature Cities 官方
+\href{https://www.nature.com/natcities/content}{Content types} 对
+Article 给出标题 90 字符、摘要 150 词、主文 3,500 词、Methods 3,000
+词、建议约 50 篇参考文献、最多 8 幅图/表等要求。原 v6 的 72/149/3481/860
+与 5 幅主图满足这些数值限制；48 篇文献也在建议量级。没有独立
+Introduction 标题符合该体例。\textbf{篇幅已经足够，不需要为了像 Nature
+而继续堆字。}
+
+14 页主文和 9 页 SI
+是本地排版结果，不是期刊对研究深度的评分。修订稿增加/删改后应重新做一次词数与引用检查；当前另稿尚未编成可投稿双册。
+
+\subsubsection{9.2
+图件质量判断}\label{ux56feux4ef6ux8d28ux91cfux5224ux65ad}
+
+图件有实质提升，尤其 Fig.4 的 OSM
+匹配地图、统一色标、方向和比例尺，比仅有抽象网络图更有城市辨识度。不是所有问题都在视觉：Fig.1b
+的``物理真值''标签需随端点纠正；Fig.3c
+训练曲线不是最终模型统一收敛证据；Fig.3d 必须标明即时标签回放；Fig.5a
+不能把跨零区间讲成已证边界；Fig.5d 累计最优的单调性来自定义。
+
+建议以一幅``真实几何---独立相位---逐车道队列---实际路口阈值''的正确图作为核心，而不是额外装饰。若端点未成立，保留局部运动学说明图但删除跨口确认标题。Fig.4
+保留同条件地图与分方向账本；训练历史可移
+SI，避免技术记录抢占主故事。无必要制造所谓封面级震撼。
+
+\subsubsection{9.3 五份 Source Data
+均不是全子图数据}\label{ux4e94ux4efd-source-data-ux5747ux4e0dux662fux5168ux5b50ux56feux6570ux636e}
+
+生成脚本显示：Fig.1 只导出部分聚合行，缺理论曲线与队列轨迹；Fig.2
+缺一组子图序列；Fig.3 缺部分误分类、训练曲线和集合组成；Fig.4
+缺地图差分和部分群体数据；Fig.5 缺队列轨迹及开发曲线。CSV
+存在不等于全图数据齐全。
+
+优先从现有紧凑 JSON
+补齐每个面板的实际绘图列、单位、分母、区间与缺失含义；这通常是整理现有结果，不需新增交通计算。原始大轨迹继续留服务器。只在图确实依赖未保留数据时说明不能重建，而不是从图片估值填表。
+
+\subsection{十、最小、可执行、可验证的后续路线}\label{ux5341ux6700ux5c0fux53efux6267ux884cux53efux9a8cux8bc1ux7684ux540eux7eedux8defux7ebf}
+
+\subsubsection{阶段
+0：本轮文本纠错与证据冻结------已部分完成}\label{ux9636ux6bb5-0ux672cux8f6eux6587ux672cux7ea0ux9519ux4e0eux8bc1ux636eux51bbux7ed3ux5df2ux90e8ux5206ux5b8cux6210}
+
+保留原提交；在另稿纠正端点、模型、统计和书目，建立本报告。结束条件是主张不强于现有证据，而不是新增计算结果。本轮已完成另稿，图与源数据仍待同步。作者需确认真实作者贡献、利益声明和公开代码位置，不能由代理虚构。
+
+\subsubsection{阶段
+1：三个互相独立的有界任务可并行}\label{ux9636ux6bb5-1ux4e09ux4e2aux4e92ux76f8ux72ecux7acbux7684ux6709ux754cux4efbux52a1ux53efux5e76ux884c}
+
+\textbf{A．物理端点任务。} 只用既有 NGSIM
+会话与官方信号/几何/视频配套资料，先确认是否确有可独立标注的上游路口、车道与开绿时刻。固定车辆长度、逐车道队列连续性、缺测、完整首次到达历史及下次红灯截断。保留全部候选，不按阳性选例。UDOT
+同时修正状态机和通道有效期，但其角色是相位---检测器，不强行充当队尾。产出为有限病例表和独立原件定位。若没有真实跨口病例即结束，缩窄结论，不扫阈值制造阳性。
+
+\textbf{B．信息时钟任务。} 用现有程序拆开 issue-time
+入组与未来标签可评价状态，记录不可评价比例；把事件字段的
+archived/available\_at 区分开；ACI
+只在结果实际可用时更新，保留空集。先人工时间线验证，再一次服务器现有样本重读/修复评价。产出为原结果与改正时钟的并列敏感性，不把
+October 2024
+重新称未曝光确认集。若原版本可用时间缺失，保留明确的假设情景而不造现场时钟。
+
+\textbf{C．已有资产身份与模型定义任务。}
+服务器就地将预期分片身份集合与实际结果、退出、输入一一比对，报告缺项/重复/冲突，不静默交集；分开
+2,640 测试与代码规定 490 开发调用。核对 Paris
+物理接收段聚合及压力输入域、保留记录是否足以重算共同时间账。产出一份小型差集/影响范围摘要；不重跑全部交通、不为已完成任务反复测连接。
+
+这三路任务减少的是不同中心不确定性，适合并行；按病例/日期/独立场景分片，不为了占满核心把耦合任务拆碎。只有确需长算时才走
+Scheduleurm，先核节点依赖与实际空闲量，保留原任务身份和真实退出，最终在服务器合并后小拉结果。
+
+\subsubsection{阶段 2：依据阶段 1
+决定是否需要一次新控制比较}\label{ux9636ux6bb5-2ux4f9dux636eux9636ux6bb5-1-ux51b3ux5b9aux662fux5426ux9700ux8981ux4e00ux6b21ux65b0ux63a7ux5236ux6bd4ux8f83}
+
+只有论文仍主张``对成熟容量感知控制的机制增量''时，才需要实现与原文一致或明确扩展的强对照；先修物理接收段与有界归一化，再统一共同
+OD
+时间参照、实际相位约束和逐方向账。有限人工例验证其输入/动作/会计合同后，在新的明确开发和评价规则下做一次有界比较。
+
+不要直接扩原种子或绿时网格把效果做显著；不要将已曝光评价集当新确认；不要借算法改名绕过强对照。若只保留条件性机制说明，现有控制结果可收缩呈现，无需为``胜出''开新分支。
+
+\subsubsection{阶段
+3：只有纯存储机制是决定性主张时，补隔离设计}\label{ux9636ux6bb5-3ux53eaux6709ux7eafux5b58ux50a8ux673aux5236ux662fux51b3ux5b9aux6027ux4e3bux5f20ux65f6ux8865ux9694ux79bbux8bbeux8ba1}
+
+先判断能否在同几何、同事故处到达、同服务时序与可比较初始状态下改变可用存储而不顺带改容量/需求。若不能，就保持几何/协调联合敏感性，不声称单因果。若能，预先定义可区分效应、终点和一次预算，完成后以区间决定是否存在边界；无分界也结束。
+
+\subsubsection{阶段
+4：稿件收口与复现交付}\label{ux9636ux6bb5-4ux7a3fux4ef6ux6536ux53e3ux4e0eux590dux73b0ux4ea4ux4ed8}
+
+按修复后的有效结论重新排序主文：物理问题和可验证关系 → 实证端点 →
+信息不确定性 → 干预收益及分配。同步全部图内字、图注、SI、各面板 Source
+Data、代码入口和简明限制。只做一次干净导出后的构建/引用/数据对应检查，记录范围，不把其叫科学正确性证明。
+
+结束条件：核心主张能追到定义、原件/计算、对照及不确定性；没有不同版本分母混用；不同城市和信息制度不被拼成未实施闭环；公开资产足以复现所述层级，未公开原件/环境限制明确列出。之后才重新作
+Nature Cities 投稿定位决定。
+
+\subsection{十一、用户八项要求的回应索引}\label{ux5341ux4e00ux7528ux6237ux516bux9879ux8981ux6c42ux7684ux56deux5e94ux7d22ux5f15}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{逐条引文与原文支持：}第七节、附录
+  D；已改确定错误，尚未读到全文的逐项标识，不作 48/48
+  全文支持的虚假保证。
+\item
+  \textbf{内部词汇：}另建主文/SI修订稿；工程验证、任务号、版本语言转入本报告；图内字尚未同步，不能称全套清完。
+\item
+  \textbf{过度防御：}第七节；删完成性宣传与重复防御，保留会改变主张的具体边界。
+\item
+  \textbf{结论优先、具体条件、真实问题：}修订稿实施；科学适用条件不以是否有人公开质疑为去留标准。
+\item
+  \textbf{方案/主线/逐步验证：}第二、三、十节；主线合理，多个阶段目标未实质完成。
+\item
+  \textbf{理论、实验、数据和期刊增量：}第六、八、九节；有条件发现，但尚缺决定性端点及控制比较，不保证达标。
+\item
+  \textbf{偏差、错配、选择性与真实性：}第五节及附录；区分已证错误、未定影响和不可推断的意图。
+\item
+  \textbf{篇幅、图和三篇近邻评分：}第八、九节；数值体例已够，核心是证据忠实性与城市意义。
+\end{enumerate}
+
+\subsection{十二、本轮交付与使用方法}\label{ux5341ux4e8cux672cux8f6eux4ea4ux4ed8ux4e0eux4f7fux7528ux65b9ux6cd5}
+
+本报告及以下附录共同构成完整评审，不应只转述总评而遗漏代码级问题。主报告给出优先级与决策，附录保留细节和原始编号（指向未改动的
+v6
+文件）。另稿只是已经可以落地的文字纠错；不能用其替代尚未执行的实验修复。
+
+\textbf{最终建议：先修端点、时钟、对照与代价这四个证据连接，再决定是否需要新的确认实验；不要先扩城市、算力或图件。}
+这比继续``全面升级---全面通过''的循环更接近一篇可信且有贡献的论文。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{附录导读}\label{ux9644ux5f55ux5bfcux8bfb}
+
+附录 A：理论与物理端点详细审阅。\\
+附录 B：California 信息评价详细审阅。\\
+附录 C：控制、会计与合并详细审阅。\\
+附录 D：48 条原始参考文献逐项核查。\\
+附录 E：本轮文字修订与证据范围说明。\\
+附录 F：48条引文的进一步原文支持核查（按实际可访问阅读范围记录）。
+
+\subsection{附录
+A：理论与物理端点详细审阅}\label{ux9644ux5f55-aux7406ux8bbaux4e0eux7269ux7406ux7aefux70b9ux8be6ux7ec6ux5ba1ux9605}
+
+审阅基准：工作区中 \path{1938d93} 对应的 v6 主文、补充材料、Lean
+源码、R1 分析脚本与小型结果摘要；对照 \path{39219f3}
+后修订方案。审阅日期：2026-12-04。本报告没有重跑实际交通分析、访问远程服务器或读取大型轨迹原件；结论分为已由源码与小摘要证实的问题、不能据现有证据确认的物理解释、已经正确修复的部分。唯一数值复算为已发表四格计数的
+Fisher
+检验，不是新交通实验。不能从这些问题推断作者具有造假意图；但若维持当前写法，客观上会出现端点替换、形式化范围夸大和证据层级混用。
+
+\subsubsection{总评}\label{ux603bux8bc4}
+
+v6
+确实纠正了若干重要错误：两波相遇公式明确归功既有研究；严格开区间与零持续时间掠过已区分；绿信比线性近似被正确的割线表达替代；需求耦合反例有效；Songdo
+同时覆盖不足被诚实承认；Paris/Austin 的 IANA
+时区与部分因果基线得到修复。不能把这些改进一概否定。
+
+然而，R1 的新增决定性卖点------``独立的 0.1 s
+物理开绿---连续队尾---上游路口首次到达验证''------尚未建立。当前 NGSIM
+是 0.5 s 轨迹启发式重建，不读取独立信号日志；所谓路口到达是离路口仍有约
+20 m 的阈值，且``首次''没有排除先前已经到达。UDOT
+是实际相位日志加固定位置占有率，并不是独立队尾或跨路口端点；抢占代码和红灯起点也有误解释。理论机器证明主要是整数代数，不能替代物理假设与观测端点的正确性。
+
+因此：本分工范围内，不能支持``全部根治''\,``决定性物理验证已完成''的总判定。最小合理路线不是扩大城市或继续堆叠仿真，而是先收回过强现场结论，再完成一次独立几何/相位/队尾联结的有界核验。
+
+\subsubsection{1.
+必须处理的关键发现}\label{ux5fc5ux987bux5904ux7406ux7684ux5173ux952eux53d1ux73b0}
+
+\paragraph{P1-01：NGSIM
+的``物理开绿''由车辆状态推断，并非独立信号时间}\label{p1-01ngsim-ux7684ux7269ux7406ux5f00ux7effux7531ux8f66ux8f86ux72b6ux6001ux63a8ux65adux5e76ux975eux72ecux7acbux4fe1ux53f7ux65f6ux95f4}
+
+\begin{itemize}
+\tightlist
+\item
+  位置：\path{scripts/remote/v6_audit/run_v6_r1c_ngsim_lankershim_peachtree.py:85–118,157–179,235–252}；主文
+  \path{paper/manuscript_v6_nature_cities.md:5,11,15,21}；SI
+  \path{:57,64}。
+\item
+  实现：仅下载轨迹字段；每 500 ms
+  采样。\path{blocked=(stop_occ>=1)&(stop_moving==0)}，其中 stop\_occ
+  是距推定停止线 25 m 内速度小于 1.5 m/s 的车辆数，stop\_moving
+  是该区速度大于 2.5 m/s 的车辆数。该布尔序列结束被当作开绿。
+\item
+  影响：一个车道恢复移动、车辆暂时离开采样区、短缺测等均可能结束该状态；实际绿灯可能早于车辆反应。它没有观测``信号放行/事故清障''的独立时钟。队尾和所谓开绿又出自同一轨迹启发式，不能表述为独立时钟验证。主文反复声称分析分辨率
+  0.1 s，与 SI 已承认的 0.5 s 矛盾；UDOT 端点也先变成 1 s 占有率再作 5 s
+  平滑。
+\item
+  最小修复：正文改为``0.1 s 原始轨迹、0.5 s
+  分析下的放行恢复代理''；在正式物理结论前使用官方配套信号时序/录像独立标注
+  t\_c，检验与启发式 t\_c 的差值。无需为了表面一致而盲目回到 0.1
+  s；核心是独立时钟。NGSIM 官方明确列出配套信号时间、GIS/CAD
+  和视频，优先复用这些原件。
+\end{itemize}
+
+\paragraph{P1-02：约 20 m
+提前阈值被写成真实路口到达；``首次''也未真正核验}\label{p1-02ux7ea6-20-m-ux63d0ux524dux9608ux503cux88abux5199ux6210ux771fux5b9eux8defux53e3ux5230ux8fbeux9996ux6b21ux4e5fux672aux771fux6b63ux6838ux9a8c}
+
+\begin{itemize}
+\tightlist
+\item
+  位置：同脚本 \path{:111–138,218,251–265}；小摘要
+  \path{v6_r1c_ngsim_summary.json}；主文 \path{:21}，SI \path{:64}。
+\item
+  几何：\path{L_m=y_hi-y_lo}
+  来自观测车辆纵坐标极值，停止线也取该极值，没有采用独立道路几何。到达条件为
+  \path{max(L_m-20,0.80*L_m)}，不是 L。
+\item
+  明确数值反证：突出案例 L=165.2 m、最大队尾145.3 m，阈值为145.2
+  m；它越过的是提前20 m的代理阈值，尚距所报路口19.9
+  m。当前数字本身不支持``跨越上游路口''。
+\item
+  ``首次''实现：\path{reached_active=tail_at_c>=threshold}，\path{first_reach_post=(not reached_active)&(post_max>=threshold)}；未检验整个
+  \path{[t0,tc)} 的最大队尾。早已到达、随后在 tc
+  前回退的队列也会被标作首次到达。
+\item
+  最小修复：先撤下``直接物理跨路口首次到达''的案例措辞/图注；采用真实上游停止线/冲突区边界，明确车辆前端或尾端定义；检查完整前历史首次通过，并保存会话、方向、车道、绝对起止时间。若几何误差只能支持接近路口，则结论就止于接近，不事后搬动阈值寻找阳性。
+\end{itemize}
+
+\paragraph{P1-03：所谓连续队列跨车道拼接；支撑 Theorem 1
+的有效案例未出现}\label{p1-03ux6240ux8c13ux8fdeux7eedux961fux5217ux8de8ux8f66ux9053ux62fcux63a5ux652fux6491-theorem-1-ux7684ux6709ux6548ux6848ux4f8bux672aux51faux73b0}
+
+\begin{itemize}
+\tightlist
+\item
+  位置：同脚本
+  \path{:118,171–215,266–276,302–316}；\path{scripts/local/extract_v6_ngsim_spacetime_trace.py:94–132,152–199}。
+\item
+  lane\_id 被存储，但 \path{for ly,v,_}
+  明确丢弃车道。所有直行车辆按纵向位置排序，以20
+  m间距连接，能将不同车道的零散低速车辆拼成一条``连续队列''。未使用车辆长度；NGSIM
+  Local Y 的官方含义是车辆前端中心，不是队尾后保险杠。
+\item
+  post
+  窗口没有在下一次红灯/新阻断处截止，因此不能排除新周期造成增长。NGSIM
+  的 s 由 \path{tail_at_c-tail_at_0}
+  估计，但相图忽略非零初始队列，直接用零初始队列公式 sΔ/L；w
+  则取同走廊样本中位值，缺值时常数4.2。它不是逐事件独立测得的两前沿检验。
+\item
+  摘要中 Peachtree 有效理论分类11例、Lankershim9例，均为
+  subcritical；不存在有效的 shadow-wedge 测试案例。突出 Lankershim
+  阳性案例的 s\_emp 与 w\_emp 均为
+  null。不能以该案例称``验证了理论阴影区边界''。
+\item
+  局部制图脚本按首次到达/增长排序并保留
+  top6；可作为明确标注的说明图，不能称随机代表性案例。原始全例计数保留是正确做法。
+\item
+  最小修复：逐车道构建站立队列、处理车长和缺测、按实际相位隔离旧队列；先判断既有数据能否满足公式的初始状态/恒定到达假设，不能满足则作为机制类比，而不继续标成定理实证。必要时带初始队长的公式应先推导，不可用忽略初始库存的计算作边界验证。
+\end{itemize}
+
+\paragraph{P1-04：UDOT
+抢占与红灯代码错误；固定线圈读出不是跨路口队尾}\label{p1-04udot-ux62a2ux5360ux4e0eux7ea2ux706fux4ee3ux7801ux9519ux8befux56faux5b9aux7ebfux5708ux8bfbux51faux4e0dux662fux8de8ux8defux53e3ux961fux5c3e}
+
+\begin{itemize}
+\tightlist
+\item
+  位置：\path{scripts/remote/v6_audit/run_v6_r1a2_udot_preemption_and_interjunction.py:79–115,139–171,193–242}；主文
+  \path{:21}，SI \path{:83–99}。
+\item
+  官方事件编码中 102/104 是抢占输入开/关，不是抢占控制开始/结束；105
+  才是抢占进入开始。仅有输入无法证明33次都是 emergency vehicle
+  抢占。脚本虽然读取105/107/111，却只将102→104配对。
+\item
+  红灯起点将9、10、11全部覆盖为最近时间；11是红灯清空间隔结束，不是红灯开始。由此
+  Δ 与相图分组会改变。
+\item
+  EC1 确实是独立硬件绿灯开始，这是优于 NGSIM
+  的真实优点；但是后续读出仅在 Signal7181 的两个进口道固定 advance
+  loop，未读相邻信号队尾。占有率高峰不能直接升级为物理队尾或上游路口被阻断。
+\item
+  33次输入事件读出延长至开绿后120
+  s，未屏蔽下一次红灯，5个延迟+17.9至+96.8
+  s的案例尚不能归于同一旧队列释放过程。普通周期读出也可能覆盖下一服务周期。普通周期5
+  s平滑是 centered convolution，阈值交叉使用未来约2
+  s的信息；作为离线平滑可用，但不是0.1 s或实时首达。
+\item
+  最小修复：按官方状态机重建相位与实际抢占区间，核实抢占类型；区分``输入事件''\,``相位绿灯开始''\,``固定位置占有率上升''。对本项主张只修正现有窗口/标签，不新增路口样本追求显著性；输出下一红灯截断前后全病例，若不能识别旧队列则保持不确定。
+\end{itemize}
+
+\paragraph{P1-05：UDOT 主文 Fisher
+数字不准确，显著的一般到达不等于显著的延迟到达}\label{p1-05udot-ux4e3bux6587-fisher-ux6570ux5b57ux4e0dux51c6ux786eux663eux8457ux7684ux4e00ux822cux5230ux8fbeux4e0dux7b49ux4e8eux663eux8457ux7684ux5ef6ux8fdfux5230ux8fbe}
+
+\begin{itemize}
+\tightlist
+\item
+  位置：主文 \path{:21}；SI \path{:95–99}。
+\item
+  对文中公开计数，用标准双侧 Fisher 精确检验可复算：任意到达 83/625 对
+  283/3654，\(p=1.7934358\times10^{-5}\)，并非 \(p<10^{-5}\)。其 1.72
+  倍风险比算术正确。
+\item
+  更贴合主问题的开绿后首次到达33/625对133/3654，p=0.056282764；传播阳性中的延迟占比33/83对133/283，p=0.261148688，方向反而较低。这不证明不存在效应，但不能用相邻的一般到达显著性替代阴影端点的确认。
+\item
+  重复周期嵌套于两个进口道和有限天数，Fisher
+  把周期当独立样本也不是最终不确定性估计；保留日期/相位身份后才能按天/相位聚类检验。当前
+  \path{cycle_records}
+  未保存日期/绝对时间，摘要仅聚合；下一次有界修复必须保留必要身份，不是添加无用途校验设施。
+\item
+  最小修复：立刻改正p；将1.72倍归于固定检测器占有阈值关联，阴影结果作为未确定方向量化；核心确认须用正确重建后的预设端点和聚类区间，不放宽p或扫描阈值。
+\end{itemize}
+
+\paragraph{P1-06：Workbook
+解析并未完成其声称的通道版本核验}\label{p1-06workbook-ux89e3ux6790ux5e76ux672aux5b8cux6210ux5176ux58f0ux79f0ux7684ux901aux9053ux7248ux672cux6838ux9a8c}
+
+\begin{itemize}
+\tightlist
+\item
+  位置：\path{scripts/remote/v6_audit/run_v6_r1a_udot_10sig_and_xls.py:36–62,64–160,402–405}；SI
+  \path{:83}；\path{v6_r1a_udot_audit_summary.json}。
+\item
+  当前摘要说明 xlrd 未安装，采用纯Python fallback。该 fallback只获取
+  BIFF8 sheet 名称和共享字符串表前100项；没有解析数值单元格矩阵、连接
+  Signal/Detector/Configuration
+  表或按生效日期排除旧版本。后续两进口道通道仍硬编码。
+\item
+  因而``确认十路口精确活跃通道且排除 superseded
+  revisions''的强断言不受此次产物支持。sheet数量21、共享字符串30606本身可以正确，但不等于数据字段联结成功。
+\item
+  最小修复：删去已经核验的表述；在服务器使用标准 BIFF8
+  读取器一次解析相关行，给出必要的小型通道-相位-方向-有效期表与歧义项。没有该表，不应宣称所有10路口去重/时期身份得到此轮新独立验证。
+\end{itemize}
+
+\paragraph{P1-07：``统一观测算子''只是统一分母，不是同一物理量}\label{p1-07ux7edfux4e00ux89c2ux6d4bux7b97ux5b50ux53eaux662fux7edfux4e00ux5206ux6bcdux4e0dux662fux540cux4e00ux7269ux7406ux91cf}
+
+\begin{itemize}
+\tightlist
+\item
+  位置：同脚本 \path{:231–345}；主文 \path{:23}；SI \path{:101–112}。
+\item
+  CTM输出末单元全部车辆密度
+  \path{veh[-1]/cell_cap}；LTM输出整个自由流移位累计到达减累计离开形成的队列
+  \path{q_stop/cell_cap}；点队列/周期平均也是集中队列除相同容量。分母相同，分子一个为局部单元库存（包括行驶车辆），另一个为全段集中排队量。没有同一空间区域的积分或共同传感器观测模型。
+\item
+  因此可以说脉冲驱动模型在这些给定映射下
+  RMSE改善约30\%；不能说``排除了occupancy
+  mapping假设影响''\,``四模型相同物理观测算子''。LTM质量误差还是同一累计差的定义恒等式，不是独立内部守恒核验；不要与
+  CTM逐单元质量残差混为相同强度证明。
+\item
+  最小修复：先收缩文本；如该对照影响核心结论，则将各模型在同一个真实停止线检测区的库存/车辆覆盖映射统一。PQ不具空间状态，可以明确作为不同测量近似，不能伪装成同一观测区域。全模型最大质量误差为
+  SI表中的6.13e−10（PQ），不是5.19e−10；后者仅CTM正确。
+\end{itemize}
+
+\subsubsection{2.
+理论与形式化：哪些成立，哪些没有被证明}\label{ux7406ux8bbaux4e0eux5f62ux5f0fux5316ux54eaux4e9bux6210ux7acbux54eaux4e9bux6ca1ux6709ux88abux8bc1ux660e}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+实际已证明/已改正
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+尚不能声称
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+两前沿相遇与严格开区间 &
+手工两条直线相交公式正确；非零阻断与临界掠过区分正确；Taylor等来源已承认
+& 新的LWR一般理论；任意时变供给/信号网络定理；已有实证已验证精确边界 \\
+Lean Theorem1 & 整数交叉乘积、正差和界排序等代数；1a基本是结合律 &
+PDE解的存在唯一、熵解、相位时序、观测端点、连续实数完整形式化 \\
+Secant formula &
+\(\gamma w/[1+(1-\gamma)w/v_f]\)代数正确，低于\(\gamma w\)；给定角点数值正确
+&
+一般周期信号有效波速定律；代码并未证明整个参数矩形的单调性（可手工补足，而非大项目） \\
+需求耦合反例 &
+两组确切参数给出9/17→67/1287；确实反驳``降绿必扩大阴影''的普遍性 &
+该例本身是新一般交通理论或现实机制确认 \\
+Theorem3 & 减去非负延时/偏移，lead
+time单调减少；\path{formal_proofs/...:274} &
+必要且充分可识别性、一般传感器信息不可能性 \\
+Theorem4a & \((A-Nin)+(Nin-Nout)+Nout=A\)定义恒等式；\path{:298} &
+仿真每种实现/每条路径真实无丢失；这些仍须实证端点检验 \\
+Theorem4b & 常数净流入的终点库存不等式；\path{:313} &
+多路口压力稳定性、无方向伤害、时变流率下全时域安全保证 \\
+\end{longtable}
+}
+
+Lean文件含10条 theorem
+声明，报告说8条不准确但属次要计数错误。许多定理定义在 Int
+上，需交代其对有理/实物理参数的适用桥接。这个范围差异不意味着Lean证明无效：它能可靠捕捉代数错误，却不能替代模型与现实的联系。修订方案所说``周期信号分段特征线/包络''和有限存储压力失稳证明，不能算由这些代数恒等式已经完成。
+
+直接文字物理错误：主文\path{:7}称队尾被``slower release
+wave''追上，但假设是
+s\textless w。应改成有限速度/延迟出发的释放波；释放波沿上游传播比队尾增长快，否则追不上。
+
+贡献判断：把既有两波最大队长改写成对特定上游路口的到达/阻断条件，是有用的操作化组织；正确的边界条件、信息时钟与全需求后果联合起来可能构成贡献。但
+Lean认证次数、标为Theorem的数量以及通用恒等式并不自动增加理论原创性。当前最需要的是准确且独立的实证检验，不是更多定理名。
+
+\subsubsection{3. Songdo、Paris、Austin
+与检测器误分类}\label{songdoparisaustin-ux4e0eux68c0ux6d4bux5668ux8befux5206ux7c7b}
+
+\paragraph{已经正确的部分}\label{ux5df2ux7ecfux6b63ux786eux7684ux90e8ux5206}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Songdo明确只有60--109
+  s双场相交、三场无同时交集，限定单进口道；这是真正的必要收缩，而不是需要删除的``过度防御''。21条腿分布保留异常值1.123，避免只挑合理值。
+\item
+  Paris明确用
+  Europe/Paris；45天、结束于之前24h的滚动基线与真正Union-Find是真修复。Austin
+  America/Chicago的夏令时修正也真实有用。
+\item
+  v6已经并列报告Paris/Austin不同端点、统计不显著结果和原始更乐观数字，不把这些全部藏起；这种集中披露必须保留。
+\end{enumerate}
+
+\paragraph{仍需收缩/澄清}\label{ux4ecdux9700ux6536ux7f29ux6f84ux6e05}
+
+\begin{itemize}
+\tightlist
+\item
+  Paris163真实事件、149比较事件不是完整一对一匹配；源码\path{run_v6_r1d_paris_iana.py:269–281}先记录real再寻找比较。文本不能让读者理解为163个成对因果对照。一次性报告配对可用子集的相同定义结果，或改成两非等量描述组；不重新挑选匹配让结果更好。
+\item
+  Paris相图的rho、phi使用流量分位、时长代理（同脚本\path{:243–255}），不是独立实际测得sΔ/L；小时Barre/Ouvert也是登记状态。与物理定理概念关联可保留，不能说同一个物理边界跨城精确复现。
+\item
+  Austin
+  \path{scripts/local/analyze_austin_v6.py:317–320}在缺少显式方向时，以筛后候选链只有一个方向作为``unambiguous''。数据只覆盖一个方向不证明事件方向。应区分明确事件方位、道路唯一行驶方向、候选覆盖推断，后者不能升级为现场已确认。
+\item
+  Austin无显著差异不能``confirm insufficient temporal resolution and
+  statistical
+  power''（主文\path{:33}/SI\path{:120}）；需写``本样本估计不确定''。若要单独归因分辨率，已有同源UDOT降采样更适合，不应用跨城市差异作证据。
+\item
+  NGSIM``单点检测器40--61\%误分类''是以指定6
+  m虚拟区、0.35占有阈值，对前述不独立队尾代理所得某个规则错误率，不能据此证明单传感器的普遍识别下界。300
+  s
+  FPR83.3\%只有6个负窗口（全12），必须保留分母；这个尾部值不宜作为标题式放大证据。
+\item
+  局部\path{extract_v6_ngsim_spacetime_trace.py}从\path{artifacts/local_data/ngsim_v6}重新解析原始轨迹并输出所谓remote\_evidence。仅路径不能证明实际运行位置，但应查小型执行回执；如果本机实际运行了这部分物理分析，则与``所有实际物理分析只服务器''管线承诺不符。当前不能仅由目录名认定合规或不合规。
+\end{itemize}
+
+\subsubsection{4.
+最小可执行修订顺序与结束条件}\label{ux6700ux5c0fux53efux6267ux884cux4feeux8ba2ux987aux5e8fux4e0eux7ed3ux675fux6761ux4ef6}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{立即文字/图注纠正，不新增实验。} 撤回独立0.1
+  s开绿、跨口首次到达、精确通道版本确认和统一物理算子的过强说法；修正Fisher、slow
+  wave、分析分辨率及全模型质量上界。保留已经成立的描述性计数、算法与边界数学。
+\item
+  \textbf{只做一次决定性 R1端点修复。}
+  在既有NGSIM会话上采用官方几何和信号时序，预先规定真实冲突区到达、逐车道连续队列、车辆长度、缺测与跨周期排除、完整历史首次到达；保存全部候选不按是否阳性筛。独立人/脚本对全部少量候选核实。结束条件：有真实可定位跨口事件则报告；没有则明确本数据只支持放行后队列持续增长，不另扫阈值制造跨口事件。
+\item
+  \textbf{UDOT仅修复与主张相关的状态机与元数据。}
+  正确解析BIFF8相关行和生效版本，重建102/104输入与105等实际状态；采用正确相位起点及下次红灯截止。它的角色应是相位---检测器关联与采样信息边界，除非另有独立队尾，不升级成跨路口事故验证。
+\item
+  \textbf{使数学、实证、控制各自承担正确任务。}
+  理论说明理想条件；NGSIM说明局部实测运动学（若修复后可到达才说明跨口）；CA/Paris说明档案关联；SUMO说明设定下干预后果。不能将这些不同场景拼成一次从真实事故到安全闭环控制的实际试验。
+\item
+  \textbf{停点。}
+  若本轮有界修复仍无法获得独立跨口事件，不再将主文包装为该证据已到位。根据缩窄主张评估投稿，或将新的真实独立验证作为明确未完成里程碑；不以门禁0错替代它。
+\end{enumerate}
+
+\subsubsection{5.
+官方原始定义核对来源}\label{ux5b98ux65b9ux539fux59cbux5b9aux4e49ux6838ux5bf9ux6765ux6e90}
+
+\begin{itemize}
+\tightlist
+\item
+  FHWA
+  \href{https://www.fhwa.dot.gov/publications/research/operations/07029/index.cfm}{Lankershim
+  Boulevard Dataset, FHWA-HRT-07-029}：原始0.1
+  s、三处完整覆盖路口、配套CAD/GIS/信号时间/视频。与稿中四信号可能是完整与边界覆盖口径之别，需核清而非直接判四为假。
+\item
+  FHWA
+  \href{https://ops-dr.fhwa.dot.gov/publications/fhwahop08054/sect7.htm}{Traffic
+  Analysis Toolbox Vol. VI, section7}：数据字典中的Local
+  Y为车辆前端中心；有车长、车道及方向字段，应尊重物理端点定义。
+\item
+  Purdue/INDOT
+  \href{https://www.cflsmartroads.com/projects/smartsignals/ATSPM\%20Detector\%20Codes.pdf}{High
+  Resolution Data Logger Enumerations (2012),
+  DOI10.4231/K4RN35SH}：p4相位代码，p8探测代码，p9抢占代码；102/104是输入开关、105进入开始，11红清空结束。81/82经过检测器delay/extension处理，不能不加核验当作无延迟车辆真实到达时间。可从\href{https://docs.lib.purdue.edu/jtrpdata/4/}{Purdue后续正式版本}核对相关设备采用版本。
+\end{itemize}
+
+报告结论仅限本分工。没有执行生产环境Lean或交通重算，不宣称独立重新验证了远程全部计算；形式化运行记录和项目完整性门禁由主审统一检查，避免重复。
+
+\subsection{附录 B：信息边界与 California
+评价详细审阅}\label{ux9644ux5f55-bux4fe1ux606fux8fb9ux754cux4e0e-california-ux8bc4ux4ef7ux8be6ux7ec6ux5ba1ux9605}
+
+审阅对象：\path{1938d93}/\path{96966bd} 的 R2 相对于 \path{39219f3}
+的改动；审阅日期：2026-12-04。该子审阅仅覆盖 H1/H2
+California、预测、共形与
+ACI、对应图文与可复现性。没有访问服务器、读取大型真实交通原件或重跑真实实验；检查了生产源码、小型结果摘要、提交清单、单测和稿件，并用一个人工有限数组检查了生产入口的未来不变性。
+
+\subsubsection{结论}\label{ux7ed3ux8bba}
+
+这轮有实质修复：严格前月基线、冻结通道、真正分离拟合与共形校准、精确连通分量、完整等时长标签及事后信息拆分，均在源码中实现。当前数值摘要不能简单否定。但``全过程零泄露''\,``真实在线
+ACI''\,``三模型迭代收敛均得到验证''仍超出实现，且存在可复现的生产路径反例及图文硬不一致。应在投稿前修订或撤回相应强表述，不能用
+\path{TOTAL_ERRORS=0} 代替独立科学判断。
+
+没有发现足以判定作者故意作弊、伪造或主观挑选的证据。发现的是明确的未来依赖、范围错配、参数误写和验证覆盖不足；它们本身已足够要求修复，不应推断动机。
+
+\subsubsection{已正确完成的整改}\label{ux5df2ux6b63ux786eux5b8cux6210ux7684ux6574ux6539}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \path{scripts/remote/v6_audit/run_v6_r2_ca_zero_leakage.py:145} 及
+  \path{:812} 冻结 2023-04 通道；\path{:169}--\path{:202}
+  仅使用目标月之前的月份构建速度/占有率基线。v5
+  当月基线混用问题在该实现中确已改变。
+\item
+  \path{:216}--\path{:277} 的 \path{extract_strictly_causal_features}
+  仅读取 issue
+  之前的传感器前缀。对这个函数而言，既有未来篡改单测和本轮人工例均支持其特征值不变性；不能把下面的队列选择问题误写成所有数值特征都读到了未来。
+\item
+  \path{:96}--\path{:142} 实现了传递闭包的
+  Union-Find；\path{:401}--\path{:406} 直接保存完整等时长窗口的首次
+  onset，而非由固定 +60 min 窗倒推。摘要中四月次被挽救的 24、31、32、35
+  个标签合计 122，与报告一致。
+\item
+  \path{:698}--\path{:702} 仅训练集拟合标准化；各模型拟合于
+  2023-05，2023-10 只用于校准，不在校准后重拟合。相较 pooled OOF
+  分位数配重新拟合模型，这是正确的实质改进。
+\item
+  \path{:554}--\path{:557} 区分
+  duration-only、增加全历程下游严重度、再增加事后波特征。它解决了先前把所有未来信息统称``仅知清障时长''的混用。
+\item
+  共形输出明确区分边际覆盖、阳性覆盖、集合大小、空集、双元素集；2024-10
+  标准边际集合退化与 Mondrian
+  的代价都可在小型摘要核实，不是凭叙述添加的结果。
+\item
+  本轮实际将 R2 job manifest
+  内嵌压缩源码解码并逐字节与当前脚本比较，43,771 byte
+  完全一致。该检查确认派发命令中的代码身份；提交规格本身不能证明终端退出、原数据内容或``从未暴露''的全历史状态。
+\end{enumerate}
+
+\subsubsection{必须解决的主要问题}\label{ux5fc5ux987bux89e3ux51b3ux7684ux4e3bux8981ux95eeux9898}
+
+\paragraph{I-01 高优先级：生产评价队列仍由 issue
+之后的完整性决定}\label{i-01-ux9ad8ux4f18ux5148ux7ea7ux751fux4ea7ux8bc4ux4ef7ux961fux5217ux4ecdux7531-issue-ux4e4bux540eux7684ux5b8cux6574ux6027ux51b3ux5b9a}
+
+证据：R2 \path{:378}--\path{:399} 的 \path{eval_one} 先调用因果
+helper，随后对 \path{[ts-3, tc+max(12,ds))} 调用
+\path{trace_window}，完整性不足时直接
+\path{return None}。\path{trace_window} 的 75\%
+有效性要求包括未来。\path{paper/manuscript_v6_nature_cities.md:93}
+却明确声称 ``zero post-issue validity checks''。既有
+\path{tests/test_v6_zero_leakage_and_clock.py:34}--\path{:69} 只测试
+helper，不执行该生产路径；\path{:72}--\path{:84}
+的长事故测试重写数组切片，也没有调用生产 extractor。
+
+本轮人工可复现检查使用两站、先前月份常数基线、一个 120 min 事件，issue
+为 \path{ts+2}，后续上游拥堵在 150 min onset。仅将 issue
+以后的数组替换为 NaN，得到：
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{artificial\_only = True}
+\NormalTok{helper\_unchanged = True}
+\NormalTok{original\_production\_real\_count = 1}
+\NormalTok{future\_corruption\_production\_real\_count = 0}
+\NormalTok{original\_onset\_min = 150.0}
+\end{Highlighting}
+\end{Shaded}
+
+这证明的是``评价队列以结局期可观测性为条件''，并非直接证明所有 AUROC
+均错误；有标签子集的回顾评价可以合法进行，但不能称全流程 issue-time
+队列不变或无未来完整性检查。
+
+最低修复：分开事前纳入名单与事后标签可判定性；固定 issue-time
+人群，保留未知/缺失结局及其数量、来源和缺失机制；对带标签子集报告条件评价。新增一个直接调用完整生产入口的人工前缀测试。不能把未来缺失直接填成阴性。修复后原
+2024-10 是已曝光修订集，不能再称重新获得一次未曝光确认。
+
+\paragraph{I-02 高优先级：ACI
+使用尚未到达的最终标签进行逐事件即时更新}\label{i-02-ux9ad8ux4f18ux5148ux7ea7aci-ux4f7fux7528ux5c1aux672aux5230ux8fbeux7684ux6700ux7ec8ux6807ux7b7eux8fdbux884cux9010ux4e8bux4ef6ux5373ux65f6ux66f4ux65b0}
+
+证据：\path{build_feature_matrix} 的 \path{:543}--\path{:547} 只按事件
+\path{ts} 排序，接口只输出 \path{days}，没有
+\path{label_available_at}。\path{:618}--\path{:629} 在第 i
+条预测后立即用其最终 \path{y_te[i]} 更新
+alpha，再用于下一条事件。标签依据最长 240 min
+事故的全等时长结局窗，阴性可能要到事件开始后 480 min
+才能确定；相邻甚至同一时点 issue 的事件不能立即拿到前一事件该标签。
+
+因此图 3d、主文 \path{:43}、\path{:93}、\path{:127} 及 SI 3.3 中
+``online/chronological''
+的部署解释不成立。它是按事件起始顺序、假定即时标签反馈的回放，不是交通实际标签到达时钟下的在线适应。
+
+最小修复二选一：A. 将现有 ACI
+移为``即时标签反馈的回顾性诊断''，不以此支持在线部署；B.
+先固定实际标签可用时刻与批量/同刻更新顺序，再一次性回放有延迟反馈，不重训、不调
+gamma
+救分。负例必须等完整结局窗结束才能反馈，阳性须同时满足首次观测和母事件/窗口定义可确定条件。是否所有事件发生在同一全局流或路段分流也须明确。
+
+文献依据：\href{https://proceedings.neurips.cc/paper_files/paper/2021/file/0d441de75945e5acbc865406fc9a2559-Paper.pdf}{Gibbs
+\& Candès, NeurIPS 2021}，第 1 节把可用历史定义为已观测的
+covariate-response pairs；式 (2)
+的反馈是既有预测误覆盖，不能从尚未实现的交通结局提前获得。文章自己的实验采用
+gamma 0.005，不意味着本项目代码实际采用了该值。
+
+\paragraph{I-03 硬不一致：ACI 实际 gamma=0.01，论文写
+0.005；空集比例遗漏}\label{i-03-ux786cux4e0dux4e00ux81f4aci-ux5b9eux9645-gamma0.01ux8bbaux6587ux5199-0.005ux7a7aux96c6ux6bd4ux4f8bux9057ux6f0f}
+
+证据：R2 \path{:576} 默认
+\path{aci_gamma=0.01}，\path{:728}--\path{:729} 与
+\path{:748}--\path{:749} 的所有调用都未覆盖默认值；小摘要的 gamma 也是
+0.01。主文 \path{:93}、SI \path{:180}、\path{:183}、\path{:186} 写
+0.005，应按实际修正，不需要重新计算。
+
+2024-10、10 min、Info-3 HistGB 的 ACI 小摘要为：边际 90.03\%，阳性覆盖
+10.75\%，双元素 2.79\%，\textbf{空集 2.52\%}。当前主文只列双元素且 SI
+表没有空集列。对于要连接决策的集合，空集与双元素集都需要明确处置；不能把
+2.79\% 当全部拒识/不确定输出。最小动作是在 SI
+完整输出集合结构，主文用一句指出即时反馈诊断仍未解决阳性覆盖，不铺陈重复防御。
+
+\paragraph{I-04
+中高优先级：全归档母事件和最终事件字段还不是线上事件版本}\label{i-04-ux4e2dux9ad8ux4f18ux5148ux7ea7ux5168ux5f52ux6863ux6bcdux4e8bux4ef6ux548cux6700ux7ec8ux4e8bux4ef6ux5b57ux6bb5ux8fd8ux4e0dux662fux7ebfux4e0aux4e8bux4ef6ux7248ux672c}
+
+Union-Find 数学实现正确不等于实时母事件可得。\path{:127}--\path{:141}
+用全月归档的重叠连通分量、最大结束时刻及最终时长构造母事件；同开始时刻用最长最终时长选代表。\path{:313}--\path{:314}
+事后限定 10--240 min，\path{:322}--\path{:323}
+又要求未来窗完整，\path{:328} 读取最终归档类别，没有首次报告
+\path{available_at} 或逐版状态。
+
+这不妨碍用固定归档母事件解释机制，也不妨碍对冻结 archive cohort
+的传感器前缀做离线评价；但主文``online spillback predictability without
+hindsight leakage''过强，Info-3
+类别尤其缺实际可见性证明。建议主评价突出无需归档类别的 Info-2，Info-3
+注明档案类别假定当时可用；表述为按时间外推的归档队列评价。若要真正在线母事件，需要版本日志，不应通过代码重排伪装补齐。
+
+``10-minute lead''还不是提前 onset 十分钟：\path{:542} 允许 onset 恰在
+\path{lead_min}，实际是事件开始后十分钟发出预测。\path{:319}
+将事件开始向下取整至 5 min 格，存在小于 5 min
+的报告时钟偏移。改用``prediction issued 10 min after the archived
+incident start''并写清五分钟对齐；不能以该 AUROC 证明十分钟控制提前量。
+
+\paragraph{I-05 中高优先级：匹配对照的 incident-free
+实际只排除了研究合格事件}\label{i-05-ux4e2dux9ad8ux4f18ux5148ux7ea7ux5339ux914dux5bf9ux7167ux7684-incident-free-ux5b9eux9645ux53eaux6392ux9664ux4e86ux7814ux7a76ux5408ux683cux4e8bux4ef6}
+
+\path{:303}--\path{:329} 先删去非目标月、\textless10
+min、\textgreater240 min、结局窗越界等事件，再在
+\path{:331}--\path{:333} 建 \path{inc_by_corr}。\path{:465}--\path{:472}
+的``完整延展窗无事件''仅对这个已筛列表检查，不能支持主文 \path{:91}
+的无条件
+incident-free。短事件、超长事件及跨月事件属于真实支持输入中的可达情况，不是安全角落。
+
+这是一处对照定义缺口；未读取原件，不能断言污染数量或对效应方向的影响。最小修复是用所有有效原始事件的空间/时间区间构建排除表，科学主队列另行筛选；服务器一次性报告更换/丢失配对数和效应变化。若不补计算，改成``free
+of other eligible archived incidents''，降低安慰剂独立性主张。
+
+\paragraph{I-06 中高优先级：hindsight AUROC
+增量不能证明``主要不可识别屏障''}\label{i-06-ux4e2dux9ad8ux4f18ux5148ux7ea7hindsight-auroc-ux589eux91cfux4e0dux80fdux8bc1ux660eux4e3bux8981ux4e0dux53efux8bc6ux522bux5c4fux969c}
+
+主文 \path{:41}、\path{:69} 将 duration-only
+0.7591、加入全历程下游严重度 0.8368
+解读为主要实时障碍来自未来严重度而非时长。这些是带不同特征的有限模型比较；未来严重度与响应结果相关、且逐模型近似能力不同，不能隔离因果信息贡献，也不能证明不可约信息下界。
+
+可保留的结论很具体：``在同一归档队列的嵌套逻辑回归中，加入事后完整下游严重度比仅加入事件时长产生更大的判别增量。''它是重要经验发现，不是识别定理。不要写``proves/dominates/primary
+barrier''。H2 标签仍是 freeway
+单点阈值拥堵代理，不是轨迹队尾或恢复容量；与 H3
+城市信号干预的连接是机制层，不是一次已验证端到端控制链。
+
+\paragraph{I-07
+中优先级：三模型``迭代收敛''与实际拟合身份/步数不一致}\label{i-07-ux4e2dux4f18ux5148ux7ea7ux4e09ux6a21ux578bux8fedux4ee3ux6536ux655bux4e0eux5b9eux9645ux62dfux5408ux8eabux4efdux6b65ux6570ux4e0dux4e00ux81f4}
+
+R2 \path{:706}--\path{:729} 用 \path{SGDClassifier(alpha=1e-3)} 画
+LogisticRegression 的收敛轨迹，却用另一个
+\path{LogisticRegression(C=1,max_iter=500)}
+产生全部最终分数。它们是不同优化器和正则化定义，不是所报告最终模型的一条训练过程。
+
+\path{:753}--\path{:757} 每轮将 \path{mlp.max_iter=ep} 再调用
+\path{fit}，warm\_start 共 30 次，理论总上限 1+\ldots+30=465
+epochs，并非一次 30 epochs；每次 fit 的优化器状态处理也不同于逐次
+partial\_fit。提前停止可能减少实际步数，所以既不能写恰好 465，也不能写
+30。\path{:733} 的 HGB max\_iter=120 只是上限，默认 early\_stopping
+可触发，须记录实际 \path{n_iter_}。
+
+制图 \path{generate_nature_v6_figures.py:487}--\path{:495} 写 MLP 30
+epochs/HGB 120 trees，并用 \path{np.linspace(0,100,len(tr))}
+把不均匀检查点拉成均匀``训练进度''；不能据此声称光滑迭代验证。最低动作：删除非核心
+Fig3c
+或改为明确的优化诊断，横轴用真实迭代量；不要为了挽救漂亮曲线重新调训练。现有终模型分数作为其实际程序输出可以保留，但
+Methods 必须忠实描述。
+
+\paragraph{I-08 中优先级：Fig3 Source Data
+缺少可重画子图的数据}\label{i-08-ux4e2dux4f18ux5148ux7ea7fig3-source-data-ux7f3aux5c11ux53efux91cdux753bux5b50ux56feux7684ux6570ux636e}
+
+\path{generate_nature_v6_figures.py:529}--\path{:534} 仅写 6 个 UDOT
+aliasing 点、6 个 LR 梯级行和 31 天 ACI 行。缺 Fig3a NGSIM FPR、Fig3b
+HGB/MLP 点、整个 Fig3c 收敛轨迹，以及图中静态共形数值。当前
+Source\_Data\_Fig3.csv 的 44 行确与该写法一致，不能称全子图 Source Data
+完整。无需新实验，直接从已存在小 JSON补齐原值并绑定图中系列/单位/分母。
+
+\paragraph{I-09
+高优先级解释问题：门禁通过不表示本轮科学缺口全部关闭}\label{i-09-ux9ad8ux4f18ux5148ux7ea7ux89e3ux91caux95eeux9898ux95e8ux7981ux901aux8fc7ux4e0dux8868ux793aux672cux8f6eux79d1ux5b66ux7f3aux53e3ux5168ux90e8ux5173ux95ed}
+
+\path{verify_v6_scientific_integrity.py:185}--\path{:216} 检查十个 JSON
+存在、三个 R3 integrity 键、图件和 Source Data 文件大小；没有检测 R2
+gamma 文稿错配、生产队列不变性、ACI label-availability、Source Data
+全系列覆盖。它可证明若干工程/体例条件通过，不能证明零泄露与机制因果性。既有单测总数和
+Lean 证明也不能替代上述问题的验证。
+
+最小动作是只为已查实的失配添加对应测试/报告，不再构建泛化``反作弊总门禁''。``全部根治/100\%科学闭环''应从治理文档中改为逐项证据完成状态。
+
+\subsubsection{共形结果的准确评价与可保留价值}\label{ux5171ux5f62ux7ed3ux679cux7684ux51c6ux786eux8bc4ux4ef7ux4e0eux53efux4fddux7559ux4ef7ux503c}
+
+在当前有标签归档队列中，HistGB 10 min 的 October2024 测试 n=14,859、阳性
+1,395，AUROC 0.7612、Brier 0.0759、ECE
+0.0044，确与小摘要一致。训练/校准/验证人数分别
+13,529/13,926/13,670。该组结果不等于完整实时母事件流的性能。
+
+标准边际共形：边际 90.73\%，阳性 3.80\%，阴性 99.73\%，\{0\}
+99.30\%，\{1\} 0.50\%，\{0,1\} 0.20\%。Mondrian：边际 89.72\%，阳性
+90.75\%，阴性 89.62\%，\{0\} 32.89\%，\{1\} 13.32\%，\{0,1\}
+53.79\%，空集
+0。这是一个有说服力的``总体覆盖掩盖罕见危险漏含''的应用发现。
+
+但它不是新的共形算法，类别条件有限样本保证仍有对应 exchangeability
+条件，历时分布漂移下本表只能报告实测覆盖。\path{confident positives}
+不应被读成 90\% 阳性预测值；类别覆盖是 \(P(Y\in C\mid Y=1)\)，不是
+\(P(Y=1\mid C=\{1\})\)。建议使用 singleton-positive
+predictions，并补该子集实际 PPV 和漏报数才谈警报行动。
+
+选择性拒识摘要中的 recall 是 retained 子集内部阳性
+recall，不是全部事件阳性 recall。不同 retention 改变阳性
+prevalence，不能把较小子集的 recall
+上升误称总体安全收益；现稿正文未见这样明确误写，建议保留该边界，勿新增夸张主张。
+
+\subsubsection{确认集、新颖性与可执行收口}\label{ux786eux8ba4ux96c6ux65b0ux9896ux6027ux4e0eux53efux6267ux884cux6536ux53e3}
+
+当前历史 v3 代码/旧数据接入记录未发现 2024\_p10，v6
+首次明确接入该月份，支持``相较既有记录新增测试月''；但 \path{unopened}
+字段、自述和最终提交不单独证明所有选择均事前冻结。需要时间在结果之前的模型/参数/分割声明与实际
+dispatch 回执，不能在修订后再次消费一次性确认地位。
+
+本分支的增量是更可靠的经验刻画与不确定集合代价，不是新
+PINN、共形方法或已经普适成立的城市在线决策。真实有价值的故事可以更锋利：单点观测与物理队尾不同；粗分辨率下新增下游观测改善归档预测；类别不平衡使边际覆盖看似达标却大量漏含危险类别；更诚实的集合输出付出拒识代价。将这个故事与物理机制和控制后果接起来，需要明确不同数据层的测量对象，而不是用``零泄露''一词跨越它们。
+
+建议一次有界收口顺序：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  无需计算：立即修正 gamma、时钟用语、hindsight 因果过强、Fig3c
+  训练身份/横轴、ACI 空集和 Source Data 缺项；保留原数字、记录修改原因。
+\item
+  人工有限测试：完整生产路径的前缀不变性、未来事件记录改动、同刻 issue
+  与延迟标签反馈；不重复已正确的 helper 单测。
+\item
+  若保留在线/incident-free
+  强主张：服务器只做一次固定的队列/比较窗/反馈时钟修订；保存原结果，输出纳入变化、缺失结局流、最终反馈时点、全部集合/分类指标。通过
+  scheduler，不拉原始数组。
+\item
+  若资料无法支持实际报告版本时钟：收束为按时间外推的档案评价和即时反馈诊断，不靠扩大月份、换种子或反复调参挽救在线主张。新确认资料只有在新规则固定后才可使用。
+\end{enumerate}
+
+本次仅新增本审阅记录，没有修改生产代码、原稿或任何真实科学结果。
+
+\subsection{附录
+C：控制、会计与合并详细审阅}\label{ux9644ux5f55-cux63a7ux5236ux4f1aux8ba1ux4e0eux5408ux5e76ux8be6ux7ec6ux5ba1ux9605}
+
+审阅对象：提交链 \path{39219f3 → 96966bd → 1938d93} 中 R3
+相关源代码、紧凑结果、实际派发清单、主文、补充材料及修订方案。审阅日期：2026-12-04。
+
+本次未执行远程任务、未重新求解交通、未启动
+SUMO、未改动论文。以下区分代码能确认的错误、现存结果能确认的结论、以及仍需一次有界核验的事项。判断不依赖已有``全部整改''\,``TOTAL\_ERRORS=0''的自我声明。
+
+\subsubsection{一、总体判定}\label{ux4e00ux603bux4f53ux5224ux5b9a}
+
+v6
+在控制实验上有实质改进：统一延误记账、共享延迟观测、主比较统一对称动作权限、独立开发种子选参、公开不利城市/方向结果、放弃普适时延悬崖，均应保留。但是，\textbf{R3
+尚不能称为全部整改、严格复现了标准容量感知最大压力、仅由蓄车容量导致的因果边界，或全部仿真已由独立完整性验证器确认。}
+
+需要先处理三类核心问题：比较器的文献/算法错配及可达的压力函数定义域问题；蓄车扫描的几何/配时混杂及置信区间；合并器并未完成所承诺的任务身份/笛卡尔积完整性核验。其余属于计数、指标解释和安全声明范围的修正。未发现足以判定作者故意作弊的证据；但``方法实际不是所引方法''\,``正文把不确定点估计写成已证实机制''\,``核验器声明超出实测内容''是客观存在的可信度问题，不能因无恶意而忽略。
+
+\subsubsection{二、已确认且优先修正的问题}\label{ux4e8cux5df2ux786eux8ba4ux4e14ux4f18ux5148ux4feeux6b63ux7684ux95eeux9898}
+
+\paragraph{R3-01｜高优先级：两个 Max-Pressure
+对照不是文中所称的标准算法；SI
+甚至不对应当前实现}\label{r3-01ux9ad8ux4f18ux5148ux7ea7ux4e24ux4e2a-max-pressure-ux5bf9ux7167ux4e0dux662fux6587ux4e2dux6240ux79f0ux7684ux6807ux51c6ux7b97ux6cd5si-ux751aux81f3ux4e0dux5bf9ux5e94ux5f53ux524dux5b9eux73b0}
+
+\textbf{定位}
+
+\begin{itemize}
+\tightlist
+\item
+  \path{scripts/remote/v6_audit/run_v6_r3_fair_sumo_worker.py:887–933}。
+\item
+  \path{paper/supplementary_information_v6.md:35–50}，特别是第40行。
+\item
+  \path{paper/manuscript_v6_nature_cities.md:71,99}。
+\item
+  修订方案
+  \path{docs/first_paper_v6_post_audit_revision_plan_and_pipeline_2026-12-04.md:93–101}。
+\end{itemize}
+
+\path{Queue_MP} 实际采用截断压力、0.75
+下游权重、事故容量加数和朝固定配时收缩的连续比例分配；\path{CA_MP_Gregoire}
+采用自定义饱和度障碍权重、非对称下游乘子、额外固定配时正则，再把压力比转换成绿时比例。两者不是通过所有合法相位上加权压力最大化选相。对向与横向也没有完整逐转向下游压力，\path{q_opp}
+还用受阻向的 \path{cap_aff}
+归一化。这些是可研究的自定义比较器，但不能直接代表已发表标准 MP
+或容量感知 BP。
+
+更直接的错误：SI 第40行写的是
+\path{min(3.5, alpha*[r/(1-.85r)]^gamma)}，并称事故以 \path{1-inc_drop}
+缩放有效容量。实际代码第909--918行是
+\path{alpha*(r+gamma*r/(1.1-r))}，事故对 r
+设下界并在特定分支截到0.98；没有相同的容量缩放。SA-WH 的 SI
+第47行把占有率写成触发必需条件，而实际代码为保持期内持续作用，低占有率只减弱强度。文案、算法和实验对象未做到一一对应。
+
+\textbf{原文对照}
+
+\href{https://arxiv.org/pdf/1309.6484}{Grégoire et al.~容量感知
+back-pressure 原文} 的 Algorithm 1
+通过每个转向的正压力差乘可服务流，最大化合法相位的总权重；其归一化压力示例满足零队列为0、满容量为1，并规定工作守恒处理。它不是本项目的障碍函数比例配时实现。这一区别影响``容量感知方法不足、波保持优越''的因果解释，而非命名小问题。
+
+\textbf{最小整改}
+
+现有结果先改称``队列压力启发的比例配时''与``有限容量加权的比例配时''，逐式同步
+SI，不把它们的坏结果归因于标准文献算法。如首篇仍需``对足够强容量感知控制的增量''这个主张，则必须按原算法及合法相位约束实现一个明确改写版，先做有限人工例核验，再按已固定开发/评价制度执行一次必要比较。不能只换引用或只把
+\path{CA_MP} 改个更响亮名字。
+
+\paragraph{R3-02｜高优先级：Paris
+已产生超出障碍压力定义域的实际占有率输入}\label{r3-02ux9ad8ux4f18ux5148ux7ea7paris-ux5df2ux4ea7ux751fux8d85ux51faux969cux788dux538bux529bux5b9aux4e49ux57dfux7684ux5b9eux9645ux5360ux6709ux7387ux8f93ux5165}
+
+\textbf{定位}
+
+\begin{itemize}
+\tightlist
+\item
+  Worker 第256、263行把 \path{204056329#4} 与 \path{668237354}
+  同时列为关键路段/相应下游段。
+\item
+  Worker 第852--860行使用多个 SUMO edge 占有率的最大值。
+\item
+  Worker 第910--917行仅在事故活动时特定分支截断
+  r；事故清除后原始占有率可直接进入分母 \path{1.1-r}。
+\item
+  \path{artifacts/local_data/real_osm_v4/paris_bsg_real.net.xml}：\path{204056329#4}
+  的车道长201.66 m，\path{668237354} 的车道长0.20
+  m（两车道）。前者第1558行起，后者可按 edge ID 定位。
+\item
+  \path{artifacts/remote_evidence/v6_audit_20261204/v6_r3_fair_sumo_master_summary.json}
+  →
+  \path{suite_b_temporal_trajectories_10s.paris_bsg_osm.CA_MP_Gregoire.crit_occ_mean}。
+\end{itemize}
+
+紧凑结果中的平均关键占有率最大约9.8275；在物理清除960 s及30
+s消息延迟之后，仍有63个记录时点均值大于1.1，例如1040 s为约1.282，1060
+s为约2.959，1160
+s为约3.167。均值大于1.1意味着至少一个实际样本的原始输入大于1.1；这不是凭空构造的罕见情况。极短几何段与最大值聚合使该指标不能当作完整物理街区的归一化蓄车饱和度。
+
+\textbf{重要区分}：这不是``SUMO 百分数忘除100''的判断。SUMO 原生 edge
+接口实现按 lane occupancy 聚合，netto occupancy 对极短 lane
+的值不保证≤1。已对照
+\href{https://raw.githubusercontent.com/eclipse-sumo/sumo/v1_25_0/src/libsumo/Edge.cpp}{SUMO
+Edge.cpp}、\href{https://raw.githubusercontent.com/eclipse-sumo/sumo/v1_25_0/src/microsim/MSEdge.cpp}{MSEdge.cpp}、\href{https://raw.githubusercontent.com/eclipse-sumo/sumo/v1_25_0/src/microsim/MSLane.cpp}{MSLane.cpp}。
+
+当 r\textgreater1.1 时障碍项已越过奇点，分母为负；在部分 r
+区间压力甚至反号。\textbf{现存均值轨迹足以确认定义域越界，不足以逐样本确认哪次恰好压力反号、哪次动作因此改变，也不能据此臆算对最终延误的净影响。}
+对采用同类占有率的上游保护/锁死解释，也应核对其物理路段聚合含义。
+
+\textbf{最小整改}
+
+先将 OSM
+短碎片组合为有明确长度/车道容量的物理接收段，固定归一化状态和压力定义域；用本次0.20
+m可达输入做有限接口测试。保留旧比较结果为原实现输出。不要只加任意常数裁剪便宣布控制器已与原文等价。影响范围明确后，仅重做受影响比较所必需的固定实验，不无限扩矩阵。
+
+\paragraph{R3-03｜高优先级：所谓``仅改变蓄车容量的因果实验''同时改变路长、传播/到达时间和信号协调}\label{r3-03ux9ad8ux4f18ux5148ux7ea7ux6240ux8c13ux4ec5ux6539ux53d8ux84c4ux8f66ux5bb9ux91cfux7684ux56e0ux679cux5b9eux9a8cux540cux65f6ux6539ux53d8ux8defux957fux4f20ux64adux5230ux8fbeux65f6ux95f4ux548cux4fe1ux53f7ux534fux8c03}
+
+\textbf{定位}
+
+\begin{itemize}
+\tightlist
+\item
+  Worker 第291--301行：三个连续上游街区同时设为
+  L\_up，重新计算下游坐标。
+\item
+  Worker 第368--371行：对每个 L\_up 重新计算 \path{offs[-1]+b/13}
+  的协调相位偏移。
+\item
+  计划第102--105行明确要求同几何/同需求/同事件且单变量，并另提出同一 SLC
+  几何上的背景占车负荷实验。
+\item
+  Main 第51、71、131行和 SI 第209行。
+\end{itemize}
+
+固定关键段300
+m有价值，但不能消除上游全程行驶距离、车队到达、初始积累、信号相位相对事故时刻的改变。相同边界泊松生成率和随机种子不意味着事故点收到相同到达过程。本次是\textbf{上游街区几何与同步配时联合变化下的敏感性比较}，不是单独可用存储的因果效应。也未见计划中的同一
+SLC 实景路网背景占车量单变量模式。
+
+\textbf{最小整改}
+
+如保留现有实验，改为几何/协调条件敏感性，不能用``isolating''\,``varying
+only''\,``causal storage
+boundary''。若该机制是首篇决定性贡献，另固定一次真正对照：同几何、相同服务时序、相同事故处到达与初始状态，只改变可用存储机制，并预先说明怎样不额外改变容量/需求。不把旧扫描直接重新解释为完成了缺失实验。
+
+\paragraph{R3-04｜高优先级：存储边界的核心宣传超过统计证据}\label{r3-04ux9ad8ux4f18ux5148ux7ea7ux5b58ux50a8ux8fb9ux754cux7684ux6838ux5fc3ux5ba3ux4f20ux8d85ux8fc7ux7edfux8ba1ux8bc1ux636e}
+
+\textbf{定位}
+
+\begin{itemize}
+\tightlist
+\item
+  SI 表4.3第213--217行。
+\item
+  Main Abstract 第5行；结果段、Discussion 第71行；Fig.5 第131行。
+\end{itemize}
+
+SA-WH 在五个长度下所有95\%区间均跨0。350 m的 -40.15\% 为
+\path{[-59.6%, +2.4%]}；250 m的 -10.08\% 为
+\path{[-49.3%, +58.1%]}；短街区和480
+m的正点估计也有宽跨零区间。因此可以报告非单调点估计及不确定性，\textbf{不能称已经证实``两侧净害---中部获益边界''，更不能把
+-40.2\% 摘要为确定削减。} 图注还称250--350
+m优于固定保持/容量感知MP，需对应直接配对证据，而不是相对固定配时的两个点估计大小排序。
+
+这不是要求增加不利语句，而是必须保持主结论与自身区间一致。宜从摘要移除``40.2\%已实现''的强结论，集中保留清楚成立的条件性结果。不得为把区间压成显著而临时加种子；如果后续确需确认，应先修因果设计和比较器，再制定有辨别力的一次实验。
+
+\paragraph{R3-05｜高优先级：合并器没有实现其声称的零重复/零漏项/实际退出完整性核验}\label{r3-05ux9ad8ux4f18ux5148ux7ea7ux5408ux5e76ux5668ux6ca1ux6709ux5b9eux73b0ux5176ux58f0ux79f0ux7684ux96f6ux91cdux590dux96f6ux6f0fux9879ux5b9eux9645ux9000ux51faux5b8cux6574ux6027ux6838ux9a8c}
+
+\textbf{定位}
+
+\begin{itemize}
+\tightlist
+\item
+  \path{run_v6_r3_merge_and_verify.py:5–6}
+  的承诺；第122--138行实际读取；第58--62行样本交集；第262--279行完成标志。
+\item
+  修订方案第106--109行要求核对任务身份、预定笛卡尔积、退出码。
+\end{itemize}
+
+实际行为是读目录中所有JSON，对重复 key \textbf{直接
+continue}；按可见种子与基线种子的\textbf{交集}计算比较；不与派发清单展开的预定集合比较；没有检查
+shard\_id、退出码、输入/源码/环境一致性。\path{equal_action_space_verified_all=True}
+为直接赋值；其局部依据只是 worker 主实验 \path{g_aff is None}
+断言，并非完整动作日志核验。车辆清点与零瞬移/零绿转红计数确实做了，但不可升级为完整物理独立读出。
+
+49个文件与2640条主测试汇总数同计划规模相符，是正面证据；\textbf{没有发现已实际发生漏任务/重复任务的证据}。问题是现有验证逻辑不能证明它所声称的结论。精确计数相同也不能排除用一个重复任务替代一个缺项。
+
+\textbf{最小整改}
+
+不重跑交通。依据已保存派发清单构造预期身份集合，服务器就地比对每个保留
+shard
+的实际身份和退出；重复按相等/冲突报告，不静默丢弃；只生成一个小型差集、计数、退出摘要。没有原始回执就明确``未核验''，不能用调度器曾经
+completed 或合并脚本退出0替代。
+
+\paragraph{R3-06｜中优先级：总实验数至少遗漏10次开发基线，开发安全声明未获同等核验}\label{r3-06ux4e2dux4f18ux5148ux7ea7ux603bux5b9eux9a8cux6570ux81f3ux5c11ux9057ux6f0f10ux6b21ux5f00ux53d1ux57faux7ebfux5f00ux53d1ux5b89ux5168ux58f0ux660eux672aux83b7ux540cux7b49ux6838ux9a8c}
+
+\textbf{定位}
+
+\begin{itemize}
+\tightlist
+\item
+  Worker 第1151--1170行每城市先执行5次
+  Baseline\_Fixed；第1172--1213行每城市24候选×2方法×5种子=240次。
+\item
+  Master 第3--10行只计2640条唯一测试；开发仅保存聚合 objective/mean
+  delay/lockup/unentered，未保留每次安全、碰撞、退出字段。
+\item
+  SI 第194、196行和 main 第11、97行称3120次。
+\end{itemize}
+
+Suite A=700；Suite B=420+400+1080+40=1940；测试合计2640。Suite
+C实为2×(5+24×2×5)=490，而不是480。故主批次按当前代码为\textbf{3130次}（另有冒烟/资格试跑应单列），不是3120次。480是候选计算数，遗漏开发基线10次。开发聚合器未断言零瞬移/零安全事件，最终master也没有开发逐run数据，因此``每一次3120都由合并器核验''不是准确叙述。
+
+建议一次性据既有完成记录分列开发490、主测试2640、预试/失败另表；不要为修数字重跑。若真实执行未按代码路径，则报告差异及实际回执，不盲信本推算。
+
+\paragraph{R3-07｜中优先级：安全结果应限定为实际检查项目；有非零碰撞计数}\label{r3-07ux4e2dux4f18ux5148ux7ea7ux5b89ux5168ux7ed3ux679cux5e94ux9650ux5b9aux4e3aux5b9eux9645ux68c0ux67e5ux9879ux76eeux6709ux975eux96f6ux78b0ux649eux8ba1ux6570}
+
+\textbf{定位}
+
+\begin{itemize}
+\tightlist
+\item
+  Worker
+  第581--627行控制状态机；第625--627行``safety\_violations''只数上一秒G/g直接到r。
+\item
+  Worker 第769、771行
+  \path{collision.action=warn}、关闭warning输出；第995行累计
+  \path{getCollidingVehiclesNumber()}。
+\item
+  Master \path{total_collisions=6}；SI表4.4
+  Paris固定配时与SA-WH分别列2。
+\end{itemize}
+
+固定黄灯/全红及绿时下限确实写入状态机，是改善；但``零 signal-safety
+violations''仅指这个绿转红指标，并不证明路口冲突矩阵、行人清空、全部最小绿执行时长、真实
+NEMA 标准约束已核验。碰撞累计是车辆---时步数，不自动等于独立事故次数。SI
+已列部分非零碰撞，故不能指控它把全批次都写成零碰撞；但审计概述须保留总计6及计数定义。
+
+同一周期内每秒改变
+\path{g_main_cur/g_cross_cur}（第581--615行），会使一个完整实际周期不必等于声明的固定C，即使各时刻目标绿时之和固定。若要把响应归因于周期谐波或保持固定协调，需看实际相位轨迹，不可仅由目标和推断。最小修正是精确命名当前信号状态机及检查口径；若宣称真实安全合法控制，再针对真实支持约束做实际轨迹核验。
+
+\paragraph{R3-08｜中优先级：延误账覆盖了全部计划车辆，但不是无条件的完整出行代价}\label{r3-08ux4e2dux4f18ux5148ux7ea7ux5ef6ux8befux8d26ux8986ux76d6ux4e86ux5168ux90e8ux8ba1ux5212ux8f66ux8f86ux4f46ux4e0dux662fux65e0ux6761ux4ef6ux7684ux5b8cux6574ux51faux884cux4ee3ux4ef7}
+
+\textbf{正确之处}：Worker
+第1020--1052行分别处理已完成、已进入未完成、未进入；未进入使用实际拟出发时刻到观察终点的等待，消除了以前统一300
+s近似。数量恒等式及共同读出是实质改善。
+
+\textbf{需限定之处}：\path{timeLoss}
+是SUMO相对各车辆当前允许/理想速度的损失，并非共同无事故OD自由流参照的总旅行时间。项目第844--849行将事件车道限速降至0.001
+m/s，也改变了这个参照；绕行增加的自由行驶距离本身不由 timeLoss
+记为损失。源码
+\href{https://raw.githubusercontent.com/eclipse-sumo/sumo/v1_25_0/src/microsim/MSVehicle.cpp}{SUMO
+1.25 MSVehicle::updateTimeLoss} 第4044--4050行按当前lane允许速度更新，与
+\href{https://sumo.dlr.de/docs/Simulation/Output/TripInfo.html}{TripInfo定义}
+一致。因此``所有车辆已记账''正确，``共同反事实下所有时间成本已精确识别''仍需另证。
+
+改变限速后是否在本次结果产生多大偏差，当前小摘要不能量化，本轮没有科学重算，也不宣称已证明整个
+-53.1\%
+消失。若首篇目标是全需求总时间损失，应在保留结果允许的范围增加共同OD参照/实际累计旅行与等待时间；如果原tripinfo已由第1098行删除，就不能声称现有摘要可精确回补。后续一次必要仿真需保留足以重算该终点的小型逐群体积分账，而不是保留全轨迹。
+
+六个代码群体比仅看主向强，但上游/下游横街仍合并多个方向，不能由群体净改善证明每条方向不增害；研究结论可为显式取舍，不必承诺尚未检验的逐方向无害。
+
+\paragraph{R3-09｜中优先级：不同绕行比例不是严格相同需求样本；主收益的比较分母目前正确}\label{r3-09ux4e2dux4f18ux5148ux7ea7ux4e0dux540cux7ed5ux884cux6bd4ux4f8bux4e0dux662fux4e25ux683cux76f8ux540cux9700ux6c42ux6837ux672cux4e3bux6536ux76caux7684ux6bd4ux8f83ux5206ux6bcdux76eeux524dux6b63ux786e}
+
+Worker
+第658--677行同一个随机流既产生泊松到达，又在绕行期间抽转移硬币。bypass\_frac从0改为正时消耗额外随机数，后续到达与其他流也变化。故同seed跨B0/B1不是完全相同的车辆---出发队列。
+
+\textbf{明确正确项}：SI表4.6第256--260行把SLC -53.12\%
+\path{[-65.24,-29.73]}
+定义为相同20\%绕行条件下相对固定配时；不同控制器使用相同bypass\_frac和seed，路线生成可一致。因此该主要配对分母是正确的，不能因为跨绕行场景的随机流问题否定这一个同条件结果。需要避免把它改写为``仅新增20\%绕行相对原无绕行政策带来的纯因果收益''。若必须比较B0与B1的净效应，预先生成共同需求，另用独立路由随机流分配路线。
+
+\paragraph{R3-10｜中优先级：所谓顺序坐标优化/收敛曲线实际上是固定网格枚举的累计最优}\label{r3-10ux4e2dux4f18ux5148ux7ea7ux6240ux8c13ux987aux5e8fux5750ux6807ux4f18ux5316ux6536ux655bux66f2ux7ebfux5b9eux9645ux4e0aux662fux56faux5b9aux7f51ux683cux679aux4e3eux7684ux7d2fux8ba1ux6700ux4f18}
+
+Worker
+第1173--1184行是预先列出的24个笛卡尔积组合，不根据既往表现更新坐标、步长或候选；第1192--1206行输出best-so-far。SI第198行却称
+sequential coordinate search，Fig.5d称
+convergence。固定预算开发网格本身完全合理，同两方法24×5预算也是正确公平性措施；应改称``固定开发网格的累计最优曲线''。该曲线按定义单调，不能作为优化算法稳定收敛或已接近全局最佳的证据。
+
+\subsubsection{三、已实施且值得保留的真实改进}\label{ux4e09ux5df2ux5b9eux65bdux4e14ux503cux5f97ux4fddux7559ux7684ux771fux5b9eux6539ux8fdb}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  主比较共同读取第866--872行构造的同一延迟观测对象，包括同延迟事故/清除标志；比不同方法混用当前信息更公平。各方法可以不使用部分信息，但输入权限一致。
+\item
+  七种主策略同一三路口区域及对称相位接口，方向专用控制作为两方法共同附录；这解决了一部分原有权限混杂。不是所有``方法等价''问题都已解决，但这项整改真实存在。
+\item
+  C开发种子201--205与B评价401--430不重叠，24候选固定，冻结脚本读取开发最优后派发B。未发现B测试结果反向写入所列最优参数的证据。A结果在该脚本冻结前会被预览（\path{freeze_suite_c_params_and_launch_wave2.py:20–31}），所以A不是对新方法完全未曝光的最终确认集；不能将所有结果统称从未看过的独立确认。
+\item
+  全需求有限视域记账不丢未进入者，分群体展示损害；Paris上游横街+70.9
+  s/veh被完整保留。主文不必到处防御，但应保留这项直接决定可操作机制的边界。
+\item
+  SLC在固定20\%绕行模型、相同需求及本次状态机下相对同条件固定配时，SA-WH的报告指标-53.12\%区间不跨0、20种子未进入均为0，属于可以继续保存的条件性正面发现。它不是现场效果，也不是对标准容量感知MP的充分胜出结论。
+\item
+  无绕行实景结果承认SA-WH不能普遍优于固定协调；方向附录承认当前容量加权实现可能更好；九个时延点完整保留并删除普适单阈值悬崖。这些纠偏是科学上必要且正确的，不是论文的失败。
+\item
+  派发清单保留
+  \path{max_auto_retry=0}、CPU资源声明、按场景与种子成组并行，未见把机器或核心数当科学重复。多核完成工程任务本身不提供外部有效性。
+\end{enumerate}
+
+\subsubsection{四、计划一致性与可复现性判定}\label{ux56dbux8ba1ux5212ux4e00ux81f4ux6027ux4e0eux53efux590dux73b0ux6027ux5224ux5b9a}
+
+计划R3.1统一记账、R3.2共同信息/接口、R3.4开发/测试分离、R3.5分片执行大体实现；以下仍不闭合：标准比较器算法身份、同几何单变量因果控制、SLC背景占车实验、全部实际相位/约束验证、预期笛卡尔积与退出逐项核验、开发全部逐run安全记录。不能用文件存在、总数吻合、门禁PASS自动代替这些内容。
+
+共享文件系统中的worker路径与结果命名不应默认等于不可变任务身份。当前本地清单足以还原拟派发参数，不能单独证明每个任务执行的字节内容、依赖和退出。最小收口是利用既有小回执和保留shard在服务器就地形成一次身份差集，不添加无决策意义的哈希链，不为已完成作业做反复轮询。
+
+旧人工/受控网络作为机制开发参照可以存在，但用户曾要求真实场景路线主文/SI不再采用旧人工实验。v6新Suite
+A是重新构造的人工六信号网，而非原始实景。主文必须准确说明其角色与授权决定，不能借``single-network''隐藏它是新受控几何实验。是否保留由首篇最新批准方案决定；当前v6方案确实写入受控廊道，因此不是擅自混入旧人工结果，但其外推力仍有限。
+
+\subsubsection{五、最小且逐步可验证的整改顺序}\label{ux4e94ux6700ux5c0fux4e14ux9010ux6b65ux53efux9a8cux8bc1ux7684ux6574ux6539ux987aux5e8f}
+
+\paragraph{步骤1：先修当前主张与算法说明，不增加实验}\label{ux6b65ux9aa41ux5148ux4feeux5f53ux524dux4e3bux5f20ux4e0eux7b97ux6cd5ux8bf4ux660eux4e0dux589eux52a0ux5b9eux9a8c}
+
+同步Main/SI/图注：标准MP改为实际实现名称；SI逐式对应代码；40.2\%改为不确定点估计或退出摘要；``仅存储因果''改为联合几何敏感性；更正实验计数、固定网格名称、有限视域和安全指标定义。保留全部同条件负面结果，集中到有科学含义的边界段。
+
+结束条件：每项主张对应确切算法和结果表；没有用摘要或图注给跨零结果更强结论。不要把修文当成修好了比较器。
+
+\paragraph{步骤2：一次已有资产核验，不重算交通}\label{ux6b65ux9aa42ux4e00ux6b21ux5df2ux6709ux8d44ux4ea7ux6838ux9a8cux4e0dux91cdux7b97ux4ea4ux901a}
+
+在原服务器用派发清单对保留shard做预期/实际身份比较、重复/缺项/冲突及退出核对；计数单列测试2640和开发490（以实际回执为准）；核对受影响Paris
+occupancy的逐样本范围和运行时版本；小拉单份审计摘要。
+
+结束条件：能确认的明确确认，缺回执或删去的原始字段明确标为不能恢复，不反复执行同一空检查。
+
+\paragraph{步骤3：仅当仍要核心控制增量主张，冻结一个必要修订实验}\label{ux6b65ux9aa43ux4ec5ux5f53ux4ecdux8981ux6838ux5fc3ux63a7ux5236ux589eux91cfux4e3bux5f20ux51bbux7ed3ux4e00ux4e2aux5fc5ux8981ux4feeux8ba2ux5b9eux9a8c}
+
+实现与文献一致或明确扩展的强比较器；修正物理路段饱和度；用同一OD共同参照时间成本；记录实际合法相位和分方向账。先做有限人工接口验证，再用已有开发制度定参数，独立评价规则与唯一预算事前明确。不可继续沿已曝光测试集反复找优势，也不可用默认配时弱或方法改名替代强基线。
+
+若不需证明优越方法，只需传播/信息/条件性干预机制，则缩窄现有控制章节为可信条件比较，并把未解决部分保留为边界，而不是再追求一轮``全面全胜''。
+
+\paragraph{步骤4：只在``纯存储因果机制''是决定性贡献时补真正隔离设计}\label{ux6b65ux9aa44ux53eaux5728ux7eafux5b58ux50a8ux56e0ux679cux673aux5236ux662fux51b3ux5b9aux6027ux8d21ux732eux65f6ux8865ux771fux6b63ux9694ux79bbux8bbeux8ba1}
+
+同几何/同信号服务/同事故处到达条件下定义可用存储变量；预先规定需要区分的效应和可接受精度。一次有界比较后按实际区间决定是否存在可识别边界。不能把本次宽区间和几何协变结果直接写成普适规则。
+
+\subsubsection{六、贡献增量的客观评价}\label{ux516dux8d21ux732eux589eux91cfux7684ux5ba2ux89c2ux8bc4ux4ef7}
+
+R3当前最可靠的增量是把``延迟观测---合法动作权限---完整需求记账---不同方向代价''置于同一受控仿真框架，并展示明确的条件收益和伤害转移。这个框架比只报主向延误优越；新结果也有效推翻了先前普适收益/时延悬崖的故事。\textbf{但新强控制算法、纯存储因果边界、普适可迁移规则尚未由本次证据建立。}
+
+是否足以成为Nature
+Cities核心贡献，不能由3130或3120次仿真、Lean通过或5幅图判断。若主文仍依赖``新方法显著优于标准容量感知控制且因果存储边界已证实''，目前不支持投稿级强主张。若把成熟理论、可靠物理观测和诚实条件干预组织为一条决定性城市机制故事，控制部分必须先完成上述身份/终点/因果边界收口。该结论不否定所有已获得的正面结果，也不支持指控有意造假。
+
+\subsection{附录 D：原始 48
+条参考文献逐项核查}\label{ux9644ux5f55-dux539fux59cb-48-ux6761ux53c2ux8003ux6587ux732eux9010ux9879ux6838ux67e5}
+
+范围：以 \path{paper/manuscript_v6_nature_cities.md}
+原始48条为固定序号，结合本轮 \path{tmp/v6_bibliography_metadata.json}
+的38条成功DOI元数据，以及主代理已核的官方原件。保留原始著录全文，不悄悄改掉原错误。M表示主文原始行号，S表示
+\path{paper/supplementary_information_v6.md}
+原始行号；行号随修订会移动，应以原始1938d93文本定位。
+
+核验层级：除\#40明确阅读了原文的信息定义/更新式外，本子审阅只做元数据、引用位置、论述对象与来源层级核对；\textbf{不声称其余47条均已逐页全文核对支持关系}。主代理已有官方网页/原件证据的条目标注为``主代理已核''，仍不自动等于全文语义核验。逐项``支持性''是准确适用范围和待核重点，不是替代全文审稿的证书。本附录保留初轮元数据核对；随后又对48条逐项取得可访问原文/摘要/官方段落，具体阅读范围和支持关系见附录F，以该项实际原件记录为补充，不把无法获取的全文标成已读。
+
+总体结果：48条编号连续，主文首引顺序正确，48/48在主文出现；SI的8个共享编号全部存在。38条有DOI元数据的可用出版年、刊卷页未发现额外确定性冲突。明确需改的是\#35数据集出版年和后续原文核对发现的\#42第二作者姓名；\#34/\#36需要分离方法文与实际数据引文。\#29副标题、\#38作者及\#48复姓已由官方原件确认，不应机械跟随不完整Crossref字段误改。
+
+\subsubsection{D.1 原始条目}\label{d.1-ux539fux59cbux6761ux76ee}
+
+Daganzo, C. F. Urban gridlock: macroscopic modeling and mitigation
+approaches. \emph{Transp. Res. Part B} \textbf{41}, 49--62 (2007).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trb.2006.03.001}{DOI
+  10.1016/j.trb.2006.03.001}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 41；期 1；页
+  49-62。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持城市网格锁死及其宏观缓解背景；不能单独支持``现场清障后队尾首达上游路口''的细尺度事件因果链。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.2 原始条目}\label{d.2-ux539fux59cbux6761ux76ee}
+
+Geroliminis, N. \& Daganzo, C. F. Existence of urban-scale macroscopic
+fundamental diagrams: some experimental findings. \emph{Transp. Res.
+Part B} \textbf{42}, 759--770 (2008).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trb.2008.02.002}{DOI
+  10.1016/j.trb.2008.02.002}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 42；期 9；页
+  759-770。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持城市尺度宏观基本图的实验证据；该层级不是单路段两波相交或清障消息可见性。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.3 原始条目}\label{d.3-ux539fux59cbux6761ux76ee}
+
+Helbing, D. Traffic and related self-driven many-particle systems.
+\emph{Rev.~Mod. Phys.} \textbf{73}, 1067--1141 (2001).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1103/RevModPhys.73.1067}{DOI
+  10.1103/RevModPhys.73.1067}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 73；期 4；页
+  1067-1141。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持交通多粒子系统与拥堵物理的总体背景；本文所定义的传播楔形区和具体实证阈值仍须本研究证明。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.4 原始条目}\label{d.4-ux539fux59cbux6761ux76ee}
+
+Mahmassani, H. S., Saberi, M. \& Zockaie, A. Urban network gridlock:
+theory, characteristics, and dynamics. \emph{Transp. Res. Part C}
+\textbf{36}, 480--497 (2013).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trc.2013.07.002}{DOI
+  10.1016/j.trc.2013.07.002}。
+\item
+  实际引用位置：M7。
+\item
+  著录核验：本缓存曾因429缺元数据；主审另核作者官方履历及机构原件，确认作者、题名、期刊、2013年36卷480--497页。API限流不属于文献错误。
+\item
+  支持性及边界：适合支持网络锁死的理论与动态特征，不等于已证明本研究的清障后跨口首次阻断。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.5 原始条目}\label{d.5-ux539fux59cbux6761ux76ee}
+
+Loder, A., Ambühl, L., Menendez, M. \& Axhausen, K. W. Understanding
+traffic capacity of urban networks. \emph{Sci. Rep.} \textbf{9}, 16283
+(2019).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1038/s41598-019-51539-5}{DOI
+  10.1038/s41598-019-51539-5}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 9；期 1；文章号
+  16283。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持城市网络容量与结构的宏观研究定位；不是局部事故全过程或在线可识别性证明。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.6 原始条目}\label{d.6-ux539fux59cbux6761ux76ee}
+
+Ambühl, L., Loder, A., Bliemer, M. C. J., Menendez, M. \& Axhausen, K.
+W. A functional form with a physical meaning for the macroscopic
+fundamental diagram. \emph{Transp. Res. Part B} \textbf{137}, 119--132
+(2020).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trb.2018.10.013}{DOI
+  10.1016/j.trb.2018.10.013}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 137；页
+  119-132。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持 MFD 的物理解释与函数形式。DOI 含 2018
+  不代表正式卷年应改成2018；当前137卷2020正确。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.7 原始条目}\label{d.7-ux539fux59cbux6761ux76ee}
+
+Saberi, M. et al.~A simple contagion process describes spreading of
+traffic jams in urban networks. \emph{Nat. Commun.} \textbf{11}, 1616
+(2020).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1038/s41467-020-15353-2}{DOI
+  10.1038/s41467-020-15353-2}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 11；期 1；文章号
+  1616。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持拥堵在城市网络中的传播建模背景；传染过程与本研究两波几何的机制尺度不同，不宜作同一定理的外部确认。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.8 原始条目}\label{d.8-ux539fux59cbux6761ux76ee}
+
+Duan, J. et al.~Spatiotemporal dynamics of traffic bottlenecks yields an
+early signal of heavy congestions. \emph{Nat. Commun.} \textbf{14}, 8002
+(2023).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1038/s41467-023-43591-7}{DOI
+  10.1038/s41467-023-43591-7}。
+\item
+  实际引用位置：M7。
+\item
+  著录核验：本缓存曾因429缺元数据；主审另核 Nature
+  官方页面，确认作者、题名、2023年14卷8002。
+\item
+  支持性及边界：适合拥堵瓶颈时空预警背景；不能仅凭文献题名和汇总引文声称它已解决或未解决本文全部信息边界。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.9 原始条目}\label{d.9-ux539fux59cbux6761ux76ee}
+
+Zhang, L. et al.~Scale-free resilience of real traffic jams. \emph{Proc.
+Natl Acad. Sci. USA} \textbf{116}, 8673--8678 (2019).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1073/pnas.1814982116}{DOI
+  10.1073/pnas.1814982116}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 116；期 18；页
+  8673-8678。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持真实拥堵韧性的尺度行为背景；不直接提供城市信号分配合法性或逐方向无害条件。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.10 原始条目}\label{d.10-ux539fux59cbux6761ux76ee}
+
+Boeing, G. Urban spatial order: street network orientation,
+configuration, and entropy. \emph{Appl. Netw. Sci.} \textbf{4}, 67
+(2019).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1007/s41109-019-0189-1}{DOI
+  10.1007/s41109-019-0189-1}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 4；期 1；文章号
+  67。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：该文研究街网方向、构型与熵。M7把{[}5--11{]}整体称为解释拥堵传播和恢复的宏观模型，范围偏宽；建议将本篇移至网络结构/几何背景分句，不混为动态恢复模型。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.11 原始条目}\label{d.11-ux539fux59cbux6761ux76ee}
+
+Louf, R. \& Barthélemy, M. How congestion shapes cities: from mobility
+patterns to scaling. \emph{Sci. Rep.} \textbf{4}, 5561 (2014).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1038/srep05561}{DOI
+  10.1038/srep05561}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 4；期 1；文章号
+  5561。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持出行模式、拥堵与城市尺度形态的联系；不是局部事故清障后队尾的独立验证。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.12 原始条目}\label{d.12-ux539fux59cbux6761ux76ee}
+
+Wang, L., Saiz, A. \& Li, W. Natural fragmentation increases urban
+density but impedes transportation and city growth worldwide. \emph{Nat.
+Cities} \textbf{1}, 642--653 (2024).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1038/s44284-024-00118-5}{DOI
+  10.1038/s44284-024-00118-5}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 1；期 10；页
+  642-653。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：与M7关于自然分割、交通和城市增长的定位相符，可作Nature
+  Cities议题广度对标；不是本项目交通干预效果证据。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.13 原始条目}\label{d.13-ux539fux59cbux6761ux76ee}
+
+Fang, D. et al.~Stress-testing the cascading economic impacts of urban
+flooding across 306 Chinese cities. \emph{Nat. Cities} \textbf{3},
+89--101 (2026).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1038/s44284-025-00372-1}{DOI
+  10.1038/s44284-025-00372-1}。
+\item
+  实际引用位置：M7。
+\item
+  卷期页记录：卷 3；期 1；页
+  89-101。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：与M7局部冲击的经济级联背景相符，可作跨尺度风险对标；洪水---经济级联不能直接验证交通波传播规则。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.14 原始条目}\label{d.14-ux539fux59cbux6761ux76ee}
+
+Arora, N. et al.~Urban congestion relief experiments through routing-app
+interventions. \emph{Nat. Cities} \textbf{3}, 591--598 (2026).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1038/s44284-026-00443-x}{DOI
+  10.1038/s44284-026-00443-x}。
+\item
+  实际引用位置：M7、M73。
+\item
+  卷期页记录：卷 3；期 7；页
+  591-598。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：与M7、M73关于现实路由干预及走廊重分配背景相符；不把文中现场路由实验的外部效度转移给本项目模拟信控实验。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.15 原始条目}\label{d.15-ux539fux59cbux6761ux76ee}
+
+Lighthill, M. J. \& Whitham, G. B. On kinematic waves II. A theory of
+traffic flow on long crowded roads. \emph{Proc. R. Soc. Lond. A}
+\textbf{229}, 317--345 (1955).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1098/rspa.1955.0089}{DOI
+  10.1098/rspa.1955.0089}。
+\item
+  实际引用位置：M9、M17、M79。
+\item
+  卷期页记录：卷 229；期 1178；页
+  317-345。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：LWR守恒律与运动波的奠基来源；不能把项目新增的形式化脚本、信号化近似或观测假设归于原文。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.16 原始条目}\label{d.16-ux539fux59cbux6761ux76ee}
+
+Richards, P. I. Shock waves on the highway. \emph{Oper. Res.}
+\textbf{4}, 42--51 (1956).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1287/opre.4.1.42}{DOI
+  10.1287/opre.4.1.42}。
+\item
+  实际引用位置：M9、M17、M79。
+\item
+  卷期页记录：卷 4；期 1；页
+  42-51。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持运动波交通模型基础；对本项目具体上游接触、严格不等式边界的支持需由推导而非汇总引文完成。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.17 原始条目}\label{d.17-ux539fux59cbux6761ux76ee}
+
+Newell, G. F. A simplified theory of kinematic waves in highway traffic,
+part I: general theory. \emph{Transp. Res. Part B} \textbf{27}, 281--287
+(1993).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/0191-2615(93)90038-C}{DOI
+  10.1016/0191-2615(93)90038-C}。
+\item
+  实际引用位置：M9、M17、M79、M87。
+\item
+  卷期页记录：卷 27；期 4；页
+  281-287。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持简化运动波/Newell解的理论谱系和模型比较；引用正确不能保证本项目实现与原模型完全同构。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.18 原始条目}\label{d.18-ux539fux59cbux6761ux76ee}
+
+Taylor, N. B., Olstam, J., Bernhardsson, V. \& Nitsche, P. Modelling
+delay saving through pro-active incident management techniques.
+\emph{Eur. Transp. Res. Rev.} \textbf{9}, 48 (2017).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1007/s12544-017-0265-5}{DOI
+  10.1007/s12544-017-0265-5}。
+\item
+  实际引用位置：M9、M17、M79、M123、S11。
+\item
+  卷期页记录：卷 9；期 4；文章号
+  48。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：这是本项目两前沿交会与最大队列公式最直接的最近邻，SI明确归功Eq.10是正确方向。创新应放在额外条件、跨层证据及决策连接，不把已有交会恒等式包装为首次发现。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.19 原始条目}\label{d.19-ux539fux59cbux6761ux76ee}
+
+Daganzo, C. F. The cell transmission model: a dynamic representation of
+highway traffic consistent with the hydrodynamic theory. \emph{Transp.
+Res. Part B} \textbf{28}, 269--287 (1994).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/0191-2615(94)90002-7}{DOI
+  10.1016/0191-2615(94)90002-7}。
+\item
+  实际引用位置：M9、M87。
+\item
+  卷期页记录：卷 28；期 4；页
+  269-287。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持CTM离散守恒表示；本项目具体误差百分比、统一输入和容量算子由自有代码与数据承担，不由此引文背书。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.20 原始条目}\label{d.20-ux539fux59cbux6761ux76ee}
+
+Daganzo, C. F. The cell transmission model, part II: network traffic.
+\emph{Transp. Res. Part B} \textbf{29}, 79--93 (1995).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/0191-2615(94)00022-R}{DOI
+  10.1016/0191-2615(94)00022-R}。
+\item
+  实际引用位置：M9。
+\item
+  卷期页记录：卷 29；期 2；页
+  79-93。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持网络CTM扩展；不能替代本项目节点守恒、冲突相位或多方向服务空间检查。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.21 原始条目}\label{d.21-ux539fux59cbux6761ux76ee}
+
+Yperman, I. \emph{The Link Transmission Model for Dynamic Network
+Loading}. PhD thesis, KU Leuven (2007).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://www.mech.kuleuven.be/cib/verkeer/dwn/pub/P2007A.pdf}{官方来源}。
+\item
+  实际引用位置：M9、M87。
+\item
+  著录核验：非DOI学位论文；主代理已核官方KU
+  Leuven原件入口，本子审阅未独立全文逐页核验。
+\item
+  支持性及边界：支持LTM方法来源。原稿博士论文著录已有作者/学校/年，官方学位论文入口可复现；本项目比较器的具体实现仍需单独核对。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.22 原始条目}\label{d.22-ux539fux59cbux6761ux76ee}
+
+Gentile, G. The general link transmission model for dynamic network
+loading and a comparison with the DUE algorithm. In \emph{New
+Developments in Transport Planning} (eds Tampere, C. M. J., Viti, F. \&
+Immers, L. H.) 153--178 (Edward Elgar, 2010).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.4337/9781781000809.00015}{DOI
+  10.4337/9781781000809.00015}。
+\item
+  实际引用位置：M9。
+\item
+  卷期页记录：页
+  153-178。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持一般LTM与动态网络装载比较背景；章标题、书名、页码吻合，不自动说明本项目各求解器比较完全等输入。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.23 原始条目}\label{d.23-ux539fux59cbux6761ux76ee}
+
+Godunov, S. K. A difference method for numerical calculation of
+discontinuous solutions of the equations of hydrodynamics. \emph{Mat.
+Sb.} \textbf{47}(89), 271--306 (1959).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://www.mathnet.ru/eng/sm4873}{官方来源}。
+\item
+  实际引用位置：M9、M87。
+\item
+  著录核验：非DOI原始俄文期刊论文；主代理已核MathNet原件入口，本子审阅未独立全文核验。
+\item
+  支持性及边界：支持Godunov数值通量的历史来源；交通边界算子、熵条件和实际误差需本项目独立论证。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.24 原始条目}\label{d.24-ux539fux59cbux6761ux76ee}
+
+Wu, X. \& Liu, H. X. A shockwave profile model for traffic flow on
+congested urban arterials. \emph{Transp. Res. Part B} \textbf{45},
+1768--1786 (2011).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trb.2011.07.013}{DOI
+  10.1016/j.trb.2011.07.013}。
+\item
+  实际引用位置：M9、M19。
+\item
+  卷期页记录：卷 45；期 10；页
+  1768-1786。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：适合城市干道冲击波剖面背景；M19的具体绿信比割线公式不能仅借此引文视为已被普适验证。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.25 原始条目}\label{d.25-ux539fux59cbux6761ux76ee}
+
+Liu, H. X., Wu, X., Ma, W. \& Hu, H. Real-time queue length estimation
+for congested signalized intersections. \emph{Transp. Res. Part C}
+\textbf{17}, 412--427 (2009).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trc.2009.02.003}{DOI
+  10.1016/j.trc.2009.02.003}。
+\item
+  实际引用位置：M9、M19。
+\item
+  卷期页记录：卷 17；期 4；页
+  412-427。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持信号路口实时队列估计与观测背景；本文的队尾定义、阈值和测量误差仍是独立问题。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.26 原始条目}\label{d.26-ux539fux59cbux6761ux76ee}
+
+Han, K., Gayah, V. V., Piccoli, B., Friesz, T. L. \& Yao, T. On the
+continuum approximation of the on-and-off signal control on dynamic
+traffic networks. \emph{Transp. Res. Part B} \textbf{61}, 73--97 (2014).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trb.2014.01.001}{DOI
+  10.1016/j.trb.2014.01.001}。
+\item
+  实际引用位置：M9、M19。
+\item
+  卷期页记录：卷 61；页
+  73-97。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：直接相关于周期信控的连续近似及其条件；应借此阐明近似前提，不能仅因平均服务式相似就视为所有相位下的真实波速定律。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.27 原始条目}\label{d.27-ux539fux59cbux6761ux76ee}
+
+Han, K. \& Gayah, V. V. Continuum signalized junction model for dynamic
+traffic networks: offset, spillback, and multiple signal phases.
+\emph{Transp. Res. Part B} \textbf{77}, 213--239 (2015).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trb.2015.03.005}{DOI
+  10.1016/j.trb.2015.03.005}。
+\item
+  实际引用位置：M9、M19。
+\item
+  卷期页记录：卷 77；页
+  213-239。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：直接相关于偏移、回溢和多相位连续信号模型；支持为何需要信号时序而非仅绿信比，不能代替本项目离散相位验证。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.28 原始条目}\label{d.28-ux539fux59cbux6761ux76ee}
+
+Skabardonis, A., Varaiya, P. \& Petty, K. F. Measuring recurrent and
+nonrecurrent traffic congestion. \emph{Transp. Res. Rec.} \textbf{1856},
+118--124 (2003).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.3141/1856-12}{DOI
+  10.3141/1856-12}。
+\item
+  实际引用位置：M9。
+\item
+  卷期页记录：卷 1856；期 1；页
+  118-124。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持经常性与偶发性拥堵测量背景；不是本项目California/Paris/Austin事件窗与首次可见时码的来源。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.29 原始条目}\label{d.29-ux539fux59cbux6761ux76ee}
+
+Knoop, V. L., Hoogendoorn, S. P. \& van Zuylen, H. J. Capacity reduction
+at incidents: empirical data collected from a helicopter. \emph{Transp.
+Res. Rec.} \textbf{2071}, 19--25 (2008).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.3141/2071-03}{DOI
+  10.3141/2071-03}。
+\item
+  实际引用位置：M9。
+\item
+  卷期页记录：卷 2071；期 1；页
+  19-25。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：作者、年、刊、卷页与缓存一致；缓存title遗漏副标题，主代理已从原件确认副标题存在，无需删除。
+\item
+  支持性及边界：支持真实事故容量下降及驾驶反应的观测背景；副标题为真实原件内容，不能因缓存缺subtitle误删。事故容量折损不等于本项目固定封堵剂量已经按现场事件校准。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.30 原始条目}\label{d.30-ux539fux59cbux6761ux76ee}
+
+Chung, Y. \& Recker, W. W. A methodological approach for estimating
+temporal and spatial extent of delays caused by freeway accidents.
+\emph{IEEE Trans. Intell. Transp. Syst.} \textbf{13}, 1454--1461 (2012).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1109/TITS.2012.2190282}{DOI
+  10.1109/TITS.2012.2190282}。
+\item
+  实际引用位置：M9。
+\item
+  卷期页记录：卷 13；期 3；页
+  1454-1461。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：适合事故延误时空范围的测量方法背景；与本文按完整尝试需求核算不是同一量，不能混用两者端点。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.31 原始条目}\label{d.31-ux539fux59cbux6761ux76ee}
+
+Barmpounakis, E. \& Geroliminis, N. On the new era of urban traffic
+monitoring with massive drone data: the pNEUMA large-scale field
+experiment. \emph{Transp. Res. Part C} \textbf{111}, 50--71 (2020).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trc.2019.11.023}{DOI
+  10.1016/j.trc.2019.11.023}。
+\item
+  实际引用位置：M9。
+\item
+  卷期页记录：卷 111；页
+  50-71。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持大规模无人机城市轨迹研究背景；pNEUMA不是本项目Songdo原始数据，也不能作为Songdo字段/会话版本凭据。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.32 原始条目}\label{d.32-ux539fux59cbux6761ux76ee}
+
+Gou, X. et al.~TraffiDent: a dataset for understanding the interplay
+between traffic dynamics and incidents. \emph{Adv. Neural Inf. Process.
+Syst.} \textbf{38} (2025).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/7813e19a86fd73d40f7e811ab15f6d5f-Abstract-Datasets_and_Benchmarks_Track.html}{官方来源}。
+\item
+  实际引用位置：M9、M29、M91、M103、S296。
+\item
+  著录核验：非DOI条目；主代理已核NeurIPS2025官方条目，作者首位Gou及数据资产身份由该页支持，本子审阅未全文核验。
+\item
+  支持性及边界：支持TraffiDent数据资产来源；具体四月次、前月基线、母事件合并和预测窗口来自本项目处理，原数据论文不保证这些二次分析具有因果时钟。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.33 原始条目}\label{d.33-ux539fux59cbux6761ux76ee}
+
+Fonod, R., Cho, H., Yeo, H. \& Geroliminis, N. Advanced computer vision
+for extracting georeferenced vehicle trajectories from drone imagery.
+\emph{Transp. Res. Part C} \textbf{178}, 105205 (2025).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trc.2025.105205}{DOI
+  10.1016/j.trc.2025.105205}。
+\item
+  实际引用位置：M9、M19、M103、S118、S295。
+\item
+  卷期页记录：卷 178；页 105205；文章号
+  105205。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持Songdo轨迹提取方法与论文来源；六会话v2原件仍需同时引用Zenodo17924857。论文存在不保证本项目可跨hover跟踪ID或三口同步，当前应保留局部运动学角色。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.34 原始条目}\label{d.34-ux539fux59cbux6761ux76ee}
+
+Smaglik, E. J., Sharma, A., Bullock, D. M., Sturdevant, J. R. \& Duncan,
+G. Event-based data collection for generating actuated controller
+performance measures. \emph{Transp. Res. Rec.} \textbf{2035}, 97--106
+(2007).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.3141/2035-11}{DOI
+  10.3141/2035-11}。
+\item
+  实际引用位置：M9、M21、M87、M103、S294。
+\item
+  卷期页记录：卷 2035；期 1；页
+  97-106。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：2007年控制器事件采集方法文不是May2018 UDOT
+  Signal7181数据集。M21/M103/S294必须另给Samandar等2023
+  Zenodo8229485数据引文；此文留作ATSPM方法与事件语义背景。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.35 原始条目}\label{d.35-ux539fux59cbux6761ux76ee}
+
+U.S. Department of Transportation Federal Highway Administration.
+\emph{Next Generation Simulation (NGSIM) Vehicle Trajectories and
+Supporting Data}. ITS DataHub (2016).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.21949/1504477}{DOI
+  10.21949/1504477}；\href{https://api.datacite.org/dois/10.21949/1504477}{DataCite官方元数据}。
+\item
+  实际引用位置：M9、M21、M85、M103、S57、S293。
+\item
+  著录核验：Crossref404不意味着不存在；主代理本轮DataCite原件确认publicationYear=2017，原著录2016应改。
+\item
+  支持性及边界：FHWA原始NGSIM数据集来源适当。数据集publicationYear应为2017，不是现场采集年份2005--2006。数据本身不会把轨迹推断的放行自动变成独立实测灯态。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.36 原始条目}\label{d.36-ux539fux59cbux6761ux76ee}
+
+Haghani, A., Hamedi, M., Sadabadi, K. F., Young, S. \& Tarnoff, P. Data
+collection of freeway travel time ground truth with Bluetooth sensors.
+\emph{Transp. Res. Rec.} \textbf{2160}, 60--68 (2010).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.3141/2160-07}{DOI
+  10.3141/2160-07}。
+\item
+  实际引用位置：M9、M33、S298。
+\item
+  卷期页记录：卷 2160；期 1；页
+  60-68。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：Bluetooth测量方法文不是Austin2019/2021市政旅行时间、911事故和信号资料的来源。M33/S298应分别引实际数据集ID/版本/日期；此文仅保留测量方法背景。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.37 原始条目}\label{d.37-ux539fux59cbux6761ux76ee}
+
+Guo, C., Pleiss, G., Sun, Y. \& Weinberger, K. Q. On calibration of
+modern neural networks. In \emph{Proc. 34th International Conference on
+Machine Learning} (PMLR 70) 1321--1330 (2017).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://proceedings.mlr.press/v70/guo17a.html}{官方来源}。
+\item
+  实际引用位置：M9。
+\item
+  著录核验：非DOI条目；PMLR官方原件入口可用；本子审阅未逐页读全文。
+\item
+  支持性及边界：该文研究神经网络概率校准，并非共形预测或在任意分布漂移下的可靠性保证。M9将{[}37--41{]}统一归入后一类过宽，应将概率校准、集合覆盖、选择性分类分别介绍。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.38 原始条目}\label{d.38-ux539fux59cbux6761ux76ee}
+
+Vovk, V., Gammerman, A. \& Shafer, G. \emph{Algorithmic Learning in a
+Random World} (Springer, 2005).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1007/b106715}{DOI
+  10.1007/b106715}。
+\item
+  实际引用位置：M9、M43、M93。
+\item
+  著录核验：书名/年/DOI匹配；缓存author=null不足以核作者，主代理已从出版社确认三位作者及顺序正确。
+\item
+  支持性及边界：可支持共形预测与Mondrian的基础方法谱系；类别条件覆盖的条件不等于任意时序漂移下的保证，更不等于singleton-positive集合的阳性预测值。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.39 原始条目}\label{d.39-ux539fux59cbux6761ux76ee}
+
+Angelopoulos, A. N. \& Bates, S. Conformal prediction: a gentle
+introduction. \emph{Found. Trends Mach. Learn.} \textbf{16}, 494--591
+(2023).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1561/2200000101}{DOI
+  10.1561/2200000101}。
+\item
+  实际引用位置：M9、M43、M93。
+\item
+  卷期页记录：卷 16；期 4；页
+  494-591。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：可支持现代共形方法、覆盖定义与交换性条件的综述；不能仅凭该引文把本项目历时测试的实测覆盖升级为普适部署保证。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.40 原始条目}\label{d.40-ux539fux59cbux6761ux76ee}
+
+Gibbs, I. \& Candès, E. Adaptive conformal inference under distribution
+shift. \emph{Adv. Neural Inf. Process. Syst.} \textbf{34}, 1660--1672
+(2021).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://proceedings.neurips.cc/paper_files/paper/2021/file/0d441de75945e5acbc865406fc9a2559-Paper.pdf}{官方来源}。
+\item
+  实际引用位置：M9、M43、M93、M127。
+\item
+  著录核验：NeurIPS官方PDF已读其在线信息定义与更新式；题名、作者和年相符；无DOI不是缺陷。
+\item
+  支持性及边界：本子审阅已阅读官方原文第1节、式(2)及其反馈定义。该文要求使用已观测历史标签；不能支持本项目按事件起点排序后立刻消费未来结局标签的``在线''实现。原文自身gamma=0.005不能覆盖本项目实际代码gamma=0.01。
+\end{itemize}
+
+\subsubsection{D.41 原始条目}\label{d.41-ux539fux59cbux6761ux76ee}
+
+Geifman, Y. \& El-Yaniv, R. Selective classification for deep neural
+networks. \emph{Adv. Neural Inf. Process. Syst.} \textbf{30} (2017).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://proceedings.neurips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}{官方来源}。
+\item
+  实际引用位置：M9。
+\item
+  著录核验：非DOI条目；主代理已核NeurIPS2017官方条目，本子审阅未全文核验。
+\item
+  支持性及边界：支持选择性分类/拒识的算法背景；拒识后子集的性能不自动代表全部交通事件安全改善，不能把
+  retained子集召回率当总体召回率。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.42 原始条目}\label{d.42-ux539fux59cbux6761ux76ee}
+
+Papageorgiou, M., Kiakaki, C., Dinopoulou, V., Kotsialos, A. \& Wang, Y.
+Review of road traffic control strategies. \emph{Proc. IEEE}
+\textbf{91}, 2043--2067 (2003).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1109/JPROC.2003.819610}{DOI
+  10.1109/JPROC.2003.819610}。
+\item
+  实际引用位置：M9。
+\item
+  卷期页记录：卷 91；期 12；页
+  2043-2067。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI/刊卷页一致，但原文及作者机构确认第二作者为 Diakaki,
+  C.；原稿 Kiakaki, C. 是错拼，部分 Crossref
+  元数据也有此错。已改修订副本，原始条目在此留痕。
+\item
+  支持性及边界：支持信号控制策略总体综述；不能证明本项目实现满足所有工程安全相位/现场最小绿约束。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.43 原始条目}\label{d.43-ux539fux59cbux6761ux76ee}
+
+Varaiya, P. Max pressure control of a network of signalized
+intersections. \emph{Transp. Res. Part C} \textbf{36}, 177--195 (2013).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trc.2013.08.014}{DOI
+  10.1016/j.trc.2013.08.014}。
+\item
+  实际引用位置：M9、M99。
+\item
+  卷期页记录：卷 36；页
+  177-195。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持Max-Pressure方法来源。论文引文不保证项目Queue\_MP实现就是原方法的等信息强实现，仍需独立算法/输入审阅。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.44 原始条目}\label{d.44-ux539fux59cbux6761ux76ee}
+
+Grégoire, J., Qian, X., Frazzoli, E., de La Fortelle, A. \&
+Wongpiromsarn, T. Capacity-aware backpressure traffic signal control.
+\emph{IEEE Trans. Control Netw. Syst.} \textbf{2}, 164--173 (2015).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1109/TCNS.2014.2378871}{DOI
+  10.1109/TCNS.2014.2378871}。
+\item
+  实际引用位置：M9、M51、M99、S37。
+\item
+  卷期页记录：卷 2；期 2；页
+  164-173。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：直接支持有限容量对backpressure的重要性；项目含incident-drop、截断barrier、名义配时blend等自定部分时，应称明确适配实现，不把全部经验公式归给原文。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.45 原始条目}\label{d.45-ux539fux59cbux6761ux76ee}
+
+Kouvelas, A., Saeedmanesh, M. \& Geroliminis, N. Enhancing model-based
+feedback perimeter control with data-driven online adaptive
+optimization. \emph{Transp. Res. Part B} \textbf{96}, 26--45 (2017).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1016/j.trb.2016.10.011}{DOI
+  10.1016/j.trb.2016.10.011}。
+\item
+  实际引用位置：M9。
+\item
+  著录核验：本缓存曾因429缺元数据；主审另核出版社原文页面及摘要，确认该文书目信息。
+\item
+  支持性及边界：支持反馈外围控制与数据驱动自适应优化背景；不是本文固定走廊动作域和局部波保持的实证确认。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.46 原始条目}\label{d.46-ux539fux59cbux6761ux76ee}
+
+Geroliminis, N., Haddad, J. \& Ramezani, M. Optimal perimeter control
+for two urban regions with macroscopic fundamental diagrams: a model
+predictive approach. \emph{IEEE Trans. Intell. Transp. Syst.}
+\textbf{14}, 348--359 (2013).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1109/TITS.2012.2216877}{DOI
+  10.1109/TITS.2012.2216877}。
+\item
+  实际引用位置：M9。
+\item
+  卷期页记录：卷 14；期 1；页
+  348-359。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持两区域MFD外围MPC背景；它的网络聚合控制对象与本项目有限信号走廊不同，不能直接形成性能横比。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.47 原始条目}\label{d.47-ux539fux59cbux6761ux76ee}
+
+Wu, K. et al.~Big-data empowered traffic signal control could reduce
+urban carbon emission. \emph{Nat. Commun.} \textbf{16}, 2013 (2025).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1038/s41467-025-56701-4}{DOI
+  10.1038/s41467-025-56701-4}。
+\item
+  实际引用位置：M9、M73。
+\item
+  卷期页记录：卷 16；期 1；文章号
+  2013。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：DOI、作者顺序及缩写、题名、可用出版年、刊卷页/文章编号与本轮取得元数据一致；大小写/期刊标准缩写差异不作为错误。
+\item
+  支持性及边界：支持交通信号优化与城市碳排放研究的重要性；不能给本项目延误减少外推出排放收益或真实城市部署效果。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{D.48 原始条目}\label{d.48-ux539fux59cbux6761ux76ee}
+
+Alvarez Lopez, P. et al.~Microscopic traffic simulation using SUMO. In
+\emph{Proc. 21st IEEE International Conference on Intelligent
+Transportation Systems} 2575--2582 (IEEE, 2018).
+
+\begin{itemize}
+\tightlist
+\item
+  原始来源：\href{https://doi.org/10.1109/ITSC.2018.8569938}{DOI
+  10.1109/ITSC.2018.8569938}。
+\item
+  实际引用位置：M11、M97、S194。
+\item
+  卷期页记录：页
+  2575-2582。期号若在原稿省略，不自动构成错误；按期刊引文体例统一。
+\item
+  著录核验：题名/会议/年/页/DOI一致；Crossref姓名分词与稿件不同，但主代理DLR官方原件确认稿件Alvarez
+  Lopez,P.正确。
+\item
+  支持性及边界：支持SUMO平台的引用；不自动验证本项目路网、需求、事故剂量、控制器公平性和统计分析。DLR官方作者著录已确认Alvarez
+  Lopez,P.为正确形式，不应受Crossref分词影响而误改。
+  本子审阅未逐页全文核验该文对每个具体句子的支持。
+\end{itemize}
+
+\subsubsection{必须补充但不冒充原48条的引用}\label{ux5fc5ux987bux8865ux5145ux4f46ux4e0dux5192ux5145ux539f48ux6761ux7684ux5f15ux7528}
+
+\subsubsection{最近邻理论：Nie等2008}\label{ux6700ux8fd1ux90bbux7406ux8bbanieux7b492008}
+
+主代理已识别需补入的最近邻理论原件：\href{https://doi.org/10.1111/j.1467-8667.2007.00525.x}{DOI
+10.1111/j.1467-8667.2007.00525.x}。本附录不凭记忆补写未提供的完整作者/标题，应由已核官方元数据生成新条目。应对照其信号控制/冲击波研究与本项目传播判据的实质重叠，再说明新增部分；不能只在文末补一条而保持``首次''式定位不变。
+
+\subsubsection{UDOT实际数据：Samandar等2023}\label{udotux5b9eux9645ux6570ux636esamandarux7b492023}
+
+应增加 \href{https://doi.org/10.5281/zenodo.8229485}{Samandar等2023
+数据原件，Zenodo8229485}
+的正式数据著录（作者全名、标题、版本和发布日期按主代理官方记录），用于May2018
+700East的具体原始数据。\#34
+Smaglik等2007保留作事件数据采集方法，不替代此数据集。
+
+\subsubsection{其他已实际使用的数据出处}\label{ux5176ux4ed6ux5df2ux5b9eux9645ux4f7fux7528ux7684ux6570ux636eux51faux5904}
+
+Songdo除\#33论文外补 \href{https://doi.org/10.5281/zenodo.17924857}{v2
+Zenodo17924857} 数据版本。Austin应分别指向真实旅行时间
+\path{v7zg-5jg9}、911事件 \path{dx9v-zd7x}、信号 \path{p53x-x73x}
+等实际使用的市政数据端点/版本（最终清单须按代码实际输入确认），而非以\#36方法文替代。Paris、OpenStreetMap亦应保留真实数据引用与快照/许可证。数据引文应写入正式数据可用性/参考文献，详细下载日志留复现档案。
+
+\subsubsection{文内引用的可执行整理}\label{ux6587ux5185ux5f15ux7528ux7684ux53efux6267ux884cux6574ux7406}
+
+M9的四条研究谱系有组织价值，但汇总范围宜精准：概率校准(\#37)、共形覆盖(\#38--40)、选择性分类(\#41)分开；M7静态街网几何(\#10)不要混写成拥堵动态恢复模型。方法与数据来源分开后再一次性重编号，并同步主文、SI和参考数据JSON。删除SI末尾``所有文献已核验因此每处支持均精确''的内部治理句；其内容应由本审计附录承担，不进入科学论证。书目信息一致并不消除R2生产时钟、端点或控制算法适配问题。
+
+\subsection{附录
+E：修订副本、追加判读与交付边界}\label{ux9644ux5f55-eux4feeux8ba2ux526fux672cux8ffdux52a0ux5224ux8bfbux4e0eux4ea4ux4ed8ux8fb9ux754c}
+
+\subsubsection{E.1
+本轮已落实的文字修改}\label{e.1-ux672cux8f6eux5df2ux843dux5b9eux7684ux6587ux5b57ux4feeux6539}
+
+主文另稿先替换了 30
+个核心段落，随后按独立分工的一次定向复核作必要补正；SI
+对应调整公式、端点解释、表头、图注和资料来源。没有重新生成科学数值，没有将改变措辞称为重新验证结果。控制部分
+53 行数值表逐行核对，与原稿数值保持一致。
+
+具体落实包括：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  标题保留核心问题，摘要删除未获区间支持的``40.2\%确定削减''和``物理真值''表述；保留
+  SLC 条件收益、Paris 伤害及预测集合代价。
+\item
+  释放波改为速度更快但出发更晚；两前沿公式明确初始无队列。两点需求耦合反例只证明``降低绿信比不必扩大阴影区''，不证明非单调函数关系。原文使用
+  non-monotonicity 过强，已纠正。
+\item
+  NGSIM 区分原生0.1 s与分析0.5
+  s，独立相位与运动恢复代理、真实路口与提前阈值分开。
+\item
+  UDOT 区分输入102/104与实际抢占、一般阈值超过与开绿后首超过，改 Fisher
+  与全模型质量残差；删去全工作簿映射已核实、共同分母即共同物理算子的断言。
+\item
+  UDOT
+  降采样实际统计是``超过0.85占有阈值的时长保留比例''，不是峰值振幅保留；已改正文。它也不是直接检测概率。附录
+  A/B 中概括为混叠曲线时应依此准确解释。
+\item
+  Paris 明确非完整配对；Austin
+  改称方向过滤规则，候选只剩一个方向不等于现场方向独立确认。
+\item
+  信息评价区分前缀特征与未来可评价性，issue offset 不叫必然预警
+  lead；ACI 改为即时最终标签回放、步长0.01，补空集2.52\%。
+\item
+  控制公式与实际实现对应，自定义比例分配不冠标准 Max-Pressure
+  之名；压力分母在r\textgreater1.1为负，而整个函数并非对全部r\textgreater1.1都为负。具体可负区间为1.1\textless r\textless1.1+η；不能以错误代数指控错误算法。
+\item
+  长度扫描改为几何/协调联合敏感性；五个跨零区间明确说明。结果表中跨零比较不用
+  beat/edged 等确定胜负词。
+\item
+  统一使用有限视域``报告延误指标''，说明 SUMO
+  参照速度和额外绕行路程；不是已经重建共同OD总时间。
+\item
+  安全措辞收缩至实际检测的直接绿转红、瞬移与车辆数量；不宣布
+  NEMA/行人/冲突全约束已验证。完整实验身份``已保留''改为派发清单与紧凑摘要已保留。
+\item
+  删除 unopened、frozen winners、内部策略缩写、Source Data
+  完整性和书目``全部核验保证''等治理表达。模型科学名称、必要实验参数和数学记号保留。
+\item
+  NGSIM 数据引文改2017，Papageorgiou等2003第二作者改为Diakaki；增加 Nie
+  等2008与Samandar2023，采用自然首引顺序，主文/SI共享50条编号。Austin引用回到市政数据入口而非以方法文章替代数据集。
+\item
+  图注作相应措辞纠正，但\textbf{原始五幅PNG/PDF没有改动}，不能把新图注配旧图后宣称图文已同步。
+\end{enumerate}
+
+\subsubsection{E.2
+完整性与图件修复仍待执行}\label{e.2-ux5b8cux6574ux6027ux4e0eux56feux4ef6ux4feeux590dux4ecdux5f85ux6267ux884c}
+
+本轮另稿没有修改生产分析代码、原始Source
+Data、原实验汇总或旧提交。引用编号与文本字符检查属于编辑验证，不提供新的实验证据。正式合稿前需按第十节修复受影响端点/时钟/算法，并导出全部实际图面板的数据。不要把另稿的谨慎文字替代必要的科学修复。
+
+\subsubsection{E.3
+对``100\%可复现''的具体解释}\label{e.3-ux5bf9100ux53efux590dux73b0ux7684ux5177ux4f53ux89e3ux91ca}
+
+可复现至少区分三层：能用当前已保存紧凑结果重绘图；能在规定环境从原件重算；能得到支持同一科学结论的独立验证。当前代码/证明/摘要资产对第一、二层有帮助，但并未由本轮重新执行全部原件计算。少数原始输出被删除、部分图面板数据未导出、逐run身份核验缺项时，不宜作100\%保证。无须添加无用途的逐行哈希来替代这些真正缺项。
+
+\subsubsection{E.4
+主审补充的直接原始来源}\label{e.4-ux4e3bux5ba1ux8865ux5145ux7684ux76f4ux63a5ux539fux59cbux6765ux6e90}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://link.springer.com/article/10.1007/s12544-017-0265-5}{Taylor
+  等2017原文}：两波最大队长/延误机制的最近邻，不能把代数重写称为从无到有。
+\item
+  \href{https://www.cflsmartroads.com/projects/smartsignals/ATSPM\%20Detector\%20Codes.pdf}{Purdue高分辨率事件码说明}：相位、检测器和抢占输入/实际进入的区别。
+\item
+  \href{https://www.fhwa.dot.gov/publications/research/operations/07029/index.cfm}{FHWA
+  NGSIM原件说明} 与
+  \href{https://ops-dr.fhwa.dot.gov/publications/fhwahop08054/sect7.htm}{字段字典}：原生采样、视频/信号/GIS资源与车辆前端坐标。
+\item
+  \href{https://arxiv.org/pdf/1309.6484}{Grégoire
+  等原文}：容量感知压力与合法相位选择，不等于本项目比例配时。
+\item
+  \href{https://sumo.dlr.de/docs/Simulation/Output/TripInfo.html}{SUMO
+  tripinfo定义}：timeLoss与等待字段含义；实施代码还需以实际运行SUMO版本核对，不能用文档存在代替逐run核算。
+\item
+  \href{https://api.datacite.org/dois/10.21949/1504477}{NGSIM
+  DataCite记录}：publicationYear为2017。
+\item
+  \href{https://doi.org/10.5281/zenodo.8229485}{UDOT数据原件}：Samandar，2023，ATSPM数据发布。
+\item
+  \href{https://doi.org/10.1111/j.1467-8667.2007.00525.x}{Nie、Ma、Zhang
+  2008}：相关动态网络装载近邻，不能漏掉后再泛称现有方法没有处理网络传播。
+\end{itemize}
+
+\subsubsection{E.5
+最终交付状态}\label{e.5-ux6700ux7ec8ux4ea4ux4ed8ux72b6ux6001}
+
+本报告是独立审阅意见，不是期刊录用预测或研究不端认定。正面结果、反例、待定影响和未实施修复分别记录。原始v6保留，另稿可用于下一轮有依据的修订。最终PDF由同一报告内容排版并渲染核对；该版式核对不改变科学验证边界。
+
+\subsection{附录
+F：进一步逐项原文支持核查}\label{ux9644ux5f55-fux8fdbux4e00ux6b65ux9010ux9879ux539fux6587ux652fux6301ux6838ux67e5}
+
+以下为在元数据核对之后进行的原文支持核查，覆盖原编号1--48。范围标为相关正文、作者原稿、官方摘要或索引片段；Newell等少数原文未成功取得，不冒称全文逐句完成。原稿是否能支持其引言的宽背景，与能否支持新增的精确物理/因果主张分别判读。确定的错引和过强定位已同步到文字修订副本，源码/实验修复仍按前述阶段执行。
+
+\subsubsection{F.1 宏观交通、城市结构与 Nature Cities
+近邻（1--14）}\label{f.1-ux5b8fux89c2ux4ea4ux901aux57ceux5e02ux7ed3ux6784ux4e0e-nature-cities-ux8fd1ux90bb114}
+
+日期：2026-12-04。对象为 \path{paper/manuscript_v6_nature_cities.md}
+原编号 1--14，特别是引言第 7
+行；不是修订稿重排后的编号。本次不改稿、不运行交通分析。以下明确区分成功打开原文、作者预印本、出版社搜索索引返回的原文段落与未取得的全文。能核实摘要支持，不等于已经逐页审阅整篇文章。
+
+\paragraph{总体判定与必要修正}\label{ux603bux4f53ux5224ux5b9aux4e0eux5fc5ux8981ux4feeux6b63}
+
+这 14
+篇均有对应的真实论文；不能据此将原引言全部标为``每处引文完全支持''。最明确的问题是原
+{[}10{]} 和 {[}11{]}
+被并列放在``宏观模型解释整座城市拥堵集中、传播与恢复''后：{[}10{]}
+研究街网形态与方向熵，{[}11{]}
+研究城市增长/人口尺度关系，不是事件级传播恢复模型。{[}12{]}
+的自然地理破碎化被写成 street fragmentation，混淆了对象。{[}1--4{]}
+可支持宏观拥堵/网格锁死背景，但本次所读部分不能直接证明``清障后队尾首次到上游口并阻断无涉事故转向''这一整串具体机制。
+
+建议将文献脉络压成准确的三句：宏观积累---产出/网格锁死
+{[}1--6{]}；拥堵簇传播、消散与早期预报
+{[}7--9{]}；街网形态/城市尺度及地理障碍 {[}10--12{]}。洪水经济级联
+{[}13{]} 与真实分流实验 {[}14{]}
+是跨领域意义和现场评价方法的参照，不是该论文的路口物理机制验证。原
+{[}8{]}
+已做早期拥堵增长预测，因此本稿不能把``用早期状态预测较大后续拥堵''本身写成全新空白。
+
+\paragraph{逐条原文核验}\label{ux9010ux6761ux539fux6587ux6838ux9a8c}
+
+\subparagraph{1. Daganzo (2007), Urban gridlock: macroscopic modeling
+and mitigation
+approaches}\label{daganzo-2007-urban-gridlock-macroscopic-modeling-and-mitigation-approaches}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://www.sciencedirect.com/science/article/pii/S0191261506000282}{Elsevier
+  论文页}。DOI：10.1016/j.trb.2006.03.001。
+\item
+  阅读范围：出版社索引返回的摘要、引言和讨论片段；尝试打开 DOI
+  与出版社页面均返回访问错误，未取得全文。
+\item
+  内容：以车辆积累描述单邻域及相连邻域的动态网格锁死，讨论可观测宏观输入和控制策略。
+\item
+  支持判定：支持宏观 gridlock
+  与积累控制背景；不直接支持原引言清障后特定上游路口的首次阻断机制。应将引用移到宏观理论句，具体波前命题交由直接的波理论文献/本稿证明承担。
+\end{itemize}
+
+\subparagraph{2. Geroliminis \& Daganzo (2008), Existence of urban-scale
+macroscopic fundamental
+diagrams}\label{geroliminis-daganzo-2008-existence-of-urban-scale-macroscopic-fundamental-diagrams}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://escholarship.org/content/qt2rq792j1/qt2rq792j1.pdf}{作者机构工作论文
+  PDF}；期刊 DOI：10.1016/j.trb.2008.02.002。
+\item
+  阅读范围：成功打开 15
+  页作者工作论文，阅读摘要、引言和数据/方法相关正文（PDF 页
+  2--5）；存档标为 2007 working paper，不冒充已通读 2008 排印版。
+\item
+  内容：横滨固定检测器与出租车 GPS
+  支持城市尺度积累---产出关系及网络流量---行程完成关系。
+\item
+  支持判定：支持 MFD
+  实证基础；不证明原引言的事后清障跨口因果链。条目出版年 2008
+  与作者工作稿年 2007 可以同时正确。
+\end{itemize}
+
+\subparagraph{3. Helbing (2001), Traffic and related self-driven
+many-particle
+systems}\label{helbing-2001-traffic-and-related-self-driven-many-particle-systems}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.73.1067}{APS
+  摘要页}。
+\item
+  阅读范围：成功打开出版社摘要，全文需授权，未阅读全文。
+\item
+  内容：综合交通实证及微观、介观、宏观模型，包含停走波、拥堵自组织等。
+\item
+  支持判定：适合交通动力学综述背景；仅据摘要不能判为已支持特定事故清障---交叉口阻断论述。不要把``未读全文''写成``该文一定没有讨论''。
+\end{itemize}
+
+\subparagraph{4. Mahmassani, Saberi \& Zockaie (2013), Urban network
+gridlock: theory, characteristics, and
+dynamics}\label{mahmassani-saberi-zockaie-2013-urban-network-gridlock-theory-characteristics-and-dynamics}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://www.sciencedirect.com/science/article/pii/S0968090X13001551}{Elsevier
+  论文页}。DOI：10.1016/j.trc.2013.07.002。
+\item
+  阅读范围：出版社索引返回摘要/Highlights；直接页面访问失败。
+\item
+  内容：动态交通分配分析芝加哥中心区网格锁死与迟滞，考虑平均密度、空间异质性及多种锁死构型。
+\item
+  支持判定：支持网络 gridlock
+  及动态恢复背景；不能凭该摘要把``物理清障后特定路口首达''视为既有实证。与
+  {[}1--3{]} 一起引用宏观背景合适。
+\end{itemize}
+
+\subparagraph{5. Loder et al.~(2019), Understanding traffic capacity of
+urban
+networks}\label{loder-et-al.-2019-understanding-traffic-capacity-of-urban-networks}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://www.nature.com/articles/s41598-019-51539-5}{出版社}；\href{https://www.research-collection.ethz.ch/entities/publication/b26111a4-0ce7-4ab6-bc60-05852f74d5fa}{作者
+  ETH
+  摘要}；\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6841661/}{存档全文}。
+\item
+  阅读范围：ETH 摘要成功打开；出版社与 PMC
+  索引返回摘要、引言、讨论与方法相关正文。Nature 直接 HTML/PDF
+  打开失败。
+\item
+  内容：41 城市、107 区域路网，解释 MFD 临界积累与容量的拓扑差异。
+\item
+  支持判定：支持网络容量/临界积累，不宜单独作为事件传播和恢复的依据；原
+  {[}5--11{]} 大包引文应拆分。
+\end{itemize}
+
+\subparagraph{6. Ambühl et al.~(2020), A functional form with a physical
+meaning for the macroscopic fundamental
+diagram}\label{ambuxfchl-et-al.-2020-a-functional-form-with-a-physical-meaning-for-the-macroscopic-fundamental-diagram}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://www.research-collection.ethz.ch/server/api/core/bitstreams/13fd3a74-d283-4da4-999b-ee432accc35a/content}{作者
+  ETH 工作稿
+  PDF}；\href{https://www.vplabprd.ethz.ch/publikationen.html}{作者机构出版清单}；期刊
+  DOI：10.1016/j.trb.2018.10.013。
+\item
+  阅读范围：成功打开 19 页作者稿，阅读摘要/引言（PDF 页 1--3）；作者稿标
+  2017，机构清单确认 2020 TRB 137,119--132。Elsevier
+  正式页未成功打开，不宣称逐项版本等价。
+\item
+  内容：物理参数化上界的平滑近似给出 MFD
+  形式、临界密度及基础设施潜力；讨论稳态/缓变需求条件。
+\item
+  支持判定：支持 MFD
+  参数化与物理含义，不能自动支持有限时域、信号内周期清障传播规律。
+\end{itemize}
+
+\subparagraph{7. Saberi et al.~(2020), A simple contagion process
+describes spreading of traffic jams in urban
+networks}\label{saberi-et-al.-2020-a-simple-contagion-process-describes-spreading-of-traffic-jams-in-urban-networks}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7138808/}{PMC
+  存档全文}；\href{https://www.nature.com/articles/s41467-020-15353-2}{出版社}。
+\item
+  阅读范围：PMC 成功打开，阅读摘要及引言相关段落、Results
+  数据描述；非整篇逐式复算。
+\item
+  内容：以传播/消散率驱动 SIR
+  类拥堵簇模型，六城市速度数据与仿真验证；明确区分路段波与网络传播。
+\item
+  支持判定：直接支持宏观拥堵传播/恢复文献脉络；控制应用为潜力与建议，不是其已实施的事故信号现场干预实证。
+\end{itemize}
+
+\subparagraph{8. Duan et al.~(2023), Spatiotemporal dynamics of traffic
+bottlenecks yields an early signal of heavy
+congestions}\label{duan-et-al.-2023-spatiotemporal-dynamics-of-traffic-bottlenecks-yields-an-early-signal-of-heavy-congestions}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://www.nature.com/articles/s41467-023-43591-7}{出版社}；\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10695996/}{PMC
+  存档全文}。
+\item
+  阅读范围：出版社/PMC 索引返回完整摘要、相关 Results、Discussion 与
+  Methods 原文；直接 Nature 与作者 PDF 打开失败，不称独立下载整篇。
+\item
+  内容：北京/深圳一个月速度网络、拥堵树增长/消散；用最初 5/10/15
+  分钟增长量作未来大拥堵预报，跨工作日评价。
+\item
+  支持判定：对传播/恢复和早期预报的引用成立；这是本稿``信息边界/早期预警''最近邻之一。稿件定位须区别其网络簇预测与本稿事故时钟、路口首达、延迟观测，不应声称先前只有事后解释。
+\end{itemize}
+
+\subparagraph{9. Zhang et al.~(2019), Scale-free resilience of real
+traffic
+jams}\label{zhang-et-al.-2019-scale-free-resilience-of-real-traffic-jams}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://arxiv.org/abs/1804.11047}{作者
+  arXiv}；\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6500150/}{PMC}；DOI：10.1073/pnas.1814982116。
+\item
+  阅读范围：作者摘要成功打开；PMC 索引返回摘要与相关正文，直接 PMC
+  打开触发验证码。作者预印本不是排印版全篇。
+\item
+  内容：时空拥堵簇的韧性、无尺度分布和簇规模---恢复时间关系。
+\item
+  支持判定：支持网络拥堵恢复的统计尺度关系；不等同于事故清障后的首达边界或逐方向控制无害保证。
+\end{itemize}
+
+\subparagraph{10. Boeing (2019), Urban spatial order: street network
+orientation, configuration, and
+entropy}\label{boeing-2019-urban-spatial-order-street-network-orientation-configuration-and-entropy}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://arxiv.org/abs/1808.00600}{作者
+  arXiv}；\href{https://link.springer.com/article/10.1007/s41109-019-0189-1}{Springer
+  正式论文}。
+\item
+  阅读范围：作者摘要成功打开；出版社索引返回
+  Methods、Results、Conclusion 原文。
+\item
+  内容：100 城市的道路方向熵、弯曲度、连接性和网格形态。
+\item
+  支持判定：原引言 {[}5--11{]}
+  句中的动态传播/恢复引用不匹配。改为街网形态异质性背景才准确；无需删除这篇真实且有用的城市形态文献。
+\end{itemize}
+
+\subparagraph{11. Louf \& Barthelemy (2014), How congestion shapes
+cities: from mobility patterns to
+scaling}\label{louf-barthelemy-2014-how-congestion-shapes-cities-from-mobility-patterns-to-scaling}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://arxiv.org/abs/1401.8200}{作者
+  arXiv}；\href{https://www.nature.com/articles/srep05561}{出版社}；\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4080200/}{PMC}。
+\item
+  阅读范围：作者摘要成功打开；出版社/PMC 索引摘要及相关内容；直接 Nature
+  失败、PMC 验证码。
+\item
+  内容：随机城市增长理论，人口与路网长度、出行、延误、能耗的尺度关系。
+\item
+  支持判定：支持城市尺度和拥堵外部性背景，不支持``整座城市的事件级传播与恢复模型''这一原引文位置。应单列城市尺度文献。
+\end{itemize}
+
+\subparagraph{12. Wang, Saiz \& Li (2024), Natural fragmentation
+increases urban density but impedes transportation and city growth
+worldwide}\label{wang-saiz-li-2024-natural-fragmentation-increases-urban-density-but-impedes-transportation-and-city-growth-worldwide}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://www.nature.com/articles/s44284-024-00118-5}{Nature
+  Cities 正式论文}。
+\item
+  阅读范围：直接打开失败；出版社索引返回完整摘要、图题、数据说明、正式书目信息；未读到付费正文。
+\item
+  内容：自然地理障碍、非凸性/自然破碎化、道路绕行指数，与城市形态和经济指标关联。
+\item
+  支持判定：原``street fragmentation constrains
+  mobility''对象不精确，应改自然地理障碍增加道路绕行/交通环境复杂性。不将观察相关性改写成已识别的事故冲击因果机制。
+\end{itemize}
+
+\subparagraph{13. Fang et al.~(2026), Stress-testing the cascading
+economic impacts of urban flooding across 306 Chinese
+cities}\label{fang-et-al.-2026-stress-testing-the-cascading-economic-impacts-of-urban-flooding-across-306-chinese-cities}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://www.nature.com/articles/s44284-025-00372-1}{Nature
+  Cities
+  正式论文}；\href{https://lab.dominorisk.ai/en/publications/}{作者实验室介绍}。
+\item
+  阅读范围：直接 Nature
+  打开失败；出版社索引返回完整摘要、图题和出版信息，作者实验室核对研究对象。未通读付费全文。
+\item
+  内容：洪水风险与多区域投入产出模型耦合，306
+  城市、六重现期，分解直接、局地间接和异地供应链损失。
+\item
+  支持判定：原``localized shocks cascade
+  economically''概括成立，宜明确洪水/供应链模型。不能作为交通波传播或事故信号控制的经验验证；适合作为城市系统外溢意义参照。
+\end{itemize}
+
+\subparagraph{14. Arora et al.~(2026), Urban congestion relief
+experiments through routing-app
+interventions}\label{arora-et-al.-2026-urban-congestion-relief-experiments-through-routing-app-interventions}
+
+\begin{itemize}
+\tightlist
+\item
+  原文网址：\href{https://www.nature.com/articles/s44284-026-00443-x}{Nature
+  Cities
+  正式论文}；\href{https://www.nature.com/articles/s44284-026-00443-x.pdf\#page=2}{出版社
+  PDF 第 2
+  页}；\href{https://www.nature.com/articles/s44284-026-00443-x.pdf\#page=3}{第
+  3 页}。
+\item
+  阅读范围：直接 HTML 打开失败；出版社索引返回摘要及 PDF 第 1--3、5
+  页相关正文与方法。已读实际处理---对照和全部受影响路段/行程指标，不只是
+  DOI 元数据。
+\item
+  内容：十个美国城市的导航分流 switchback
+  现场实验；比较目标路段与所有受影响路段及完整行程，考虑被分流进入路段的反向效果。
+\item
+  支持判定：原``field routing interventions redistribute traffic across
+  corridors''成立。其全受影响范围评价是本稿第三问的直接方法学参照；不代表已验证本稿信号保持动作的安全性或公平性。论文明确非随机处理安排，勿无依据称完全随机试验；排放为模型估计。
+\end{itemize}
+
+\paragraph{交付范围}\label{ux4ea4ux4ed8ux8303ux56f4}
+
+已对 14
+条逐条取得原作者/出版社的实质文本支持证据，且明确标注摘要、相关正文和访问失败。对
+{[}2{]}、{[}6{]} 用作者工作稿支持概念，不声称已检查正式版每一细节；对
+{[}12{]}、{[}13{]} 只有出版社摘要层级支持。没有证据可据此保证``所有 48
+篇的每处引用都已完成全文语义核对''。此次无需再运行仿真，必要行动是纠正引用落点和研究定位。
+
+\subsubsection{F.2
+波传播、队列与观测方法（15--31）}\label{f.2-ux6ce2ux4f20ux64adux961fux5217ux4e0eux89c2ux6d4bux65b9ux6cd51531}
+
+日期：2026-12-04。对应 \path{paper/manuscript_v6_nature_cities.md}
+的原始参考文献编号，不采用修订稿重新编号。本项只核对引用支持关系，不重跑交通、不改写原稿。下列
+URL
+均实际请求过；成功读取、仅索引摘要和访问失败分别注明。作者自存的原论文/预印本仍是原始研究文本，但不冒充出版社全文。没有声称逐页通读所有论文。
+
+\paragraph{总结与需落实的修改}\label{ux603bux7ed3ux4e0eux9700ux843dux5b9eux7684ux4feeux6539}
+
+这组文献总体选取合理，覆盖了运动波、CTM/LTM、信号波与实证观测。最重要的问题不是伪造参考文献，而是\textbf{现有研究已经包含的机制，不能再以发现性措辞包装}：Taylor
+等的两波相遇最大延展式、Liu 等的开绿后队列仍增长及单点检测器观测限制、Wu
+与 Liu
+的相邻路口回溢与相位处理，都是直接近邻。项目潜在增量应落到有条件的路口到达判据、独立端点验证以及信息---控制后果之间的连接。
+
+应作四项最小修改：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  最大延展公式处直接注明 Taylor et al.~的 Eq. (10)，LWR/Newell
+  留作基础理论来源；不能让 \path{[15–18]}
+  给人每篇均包含同一事故公式的印象。
+\item
+  引言在信号波一线明确定位 Liu et al.~(2009) 与 Wu \& Liu
+  (2011)；``开绿后继续增长''和``单点观测不等于队尾''本身不是新发现。需要把真正新增的可检验结论与既有机制分开。
+\item
+  Han
+  两文支持有条件的连续化及误差分析，\textbf{不直接证明本项目的割线公式等于周期信号下实际释放波速}。此公式应归为作者自行推导的特定状态间割线，并明示所连接状态。
+\item
+  \path{[28–31]}
+  支持不同设备与事故影响的研究背景，不替代当前项目的独立清障时钟、道路几何、连续队尾和跨口到达核验。此项与科学审稿发现一致，不须重复实验来解决引文措辞。
+\end{enumerate}
+
+\paragraph{逐篇记录}\label{ux9010ux7bc7ux8bb0ux5f55}
+
+\subparagraph{{[}15{]} Lighthill \& Whitham
+(1955)}\label{lighthill-whitham-1955}
+
+\begin{itemize}
+\tightlist
+\item
+  实际请求：\href{https://onlinepubs.trb.org/Onlinepubs/sr/sr79/79-002.pdf\#page=1}{TRB
+  原论文重印 PDF}。直接 PDF
+  打开失败；搜索返回该原文首页摘要与开头段落。\textbf{阅读范围：原文索引摘要/首页，不是完整全文。}
+\item
+  支持：由流量---密度关系构建交通运动波，讨论拥挤区传播、激波、瓶颈与受控路口附近的交通。
+\item
+  对应：引言运动波基础、Methods
+  的守恒/激波理论背景适当。摘要不足以确认本文具体有限事故两波相遇式的每一步；该精确归属应交给直接可读的
+  {[}18{]}。未发现当前书目信息的明显矛盾。
+\end{itemize}
+
+\subparagraph{{[}16{]} Richards (1956)}\label{richards-1956}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://pubsonline.informs.org/doi/10.1287/opre.4.1.42}{INFORMS
+  原刊}。\textbf{阅读范围：原刊摘要与书目信息。}
+\item
+  支持：用连续密度及速度---密度关系刻画交通波与激波；信号作用在不同密度下有不同强度。
+\item
+  对应：LWR
+  基础与信号造成波动的历史脉络匹配。不是项目路口首次到达、机器证明或新实证端点的来源；不能由这篇摘要确认这些扩展。
+\end{itemize}
+
+\subparagraph{{[}17{]} Newell (1993), Part I}\label{newell-1993-part-i}
+
+\begin{itemize}
+\tightlist
+\item
+  实际请求：\href{https://www.sciencedirect.com/science/article/pii/019126159390038C}{ScienceDirect
+  原刊}、\href{https://api.elsevier.com/content/article/PII:019126159390038C?httpAccept=text/plain}{Elsevier
+  原文接口}，均未成功取得原文。
+\item
+  \textbf{阅读范围：原文不可用；不把二次索引或其他作者的转述记作原文支持核验。}作者、题名、年份、卷页、DOI
+  的外部题录一致，但这是元数据核验，不是论述核验。
+\item
+  对应：作为 Newell
+  运动波/累计流方法源头，引用方向合理；本轮不能给出``原文逐论述核验通过''。正式完成这项承诺前，应通过合法图书馆全文核对累计流解法与本稿所用特殊式；不需为此新增交通实验。
+\end{itemize}
+
+\subparagraph{{[}18{]} Taylor et al.~(2017)}\label{taylor-et-al.-2017}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://link.springer.com/article/10.1007/s12544-017-0265-5}{Springer
+  Nature 原文}。\textbf{阅读范围：摘要、§3.1--3.5，尤其 Eqs.
+  (6)、(9)--(14) 及双波图解。}
+\item
+  支持：事故解除后从队首发出的释放波继续向上游传播；队尾在两波相遇前继续延展；Eq.
+  (10)
+  给出第一段两波相遇距离，换符号即为本稿的最大延展式；多阶段可变输入已有分段推广。
+\item
+  判定：直接支持最大延展公式与机制背景。v6
+  归功该文是正确修复。新增的路口阈值重参数化和严格正持续时间条件，应与这条已有几何公式区分，不可把公式整体称为新定理发现。该文也未替本稿证明传感器端点或所有周期信号情形。
+\end{itemize}
+
+\subparagraph{{[}19{]} Daganzo (1994)}\label{daganzo-1994}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://its.berkeley.edu/node/4777}{作者所属 Berkeley
+  ITS
+  的原刊记录与摘要}。\textbf{阅读范围：作者机构所载原刊摘要，非正文全文。}
+\item
+  支持：CTM
+  的差分演化与特定水动力交通方程一致，可生成队列形成、传播、消散及密度激波。
+\item
+  判定：引言``离散 CTM 求解器''与 Methods 的 CTM
+  来源匹配。不能据此认定当前实现使用的点队列、LTM 和 CTM
+  具有相同观测算子，或认定某项现场 RMSE
+  改善的原因；后者须由当前代码与对照支持。
+\end{itemize}
+
+\subparagraph{{[}20{]} Daganzo (1995), Part
+II}\label{daganzo-1995-part-ii}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://its.berkeley.edu/publications/cell-transmission-model-network-traffic}{Berkeley
+  ITS 作者工作论文记录}。\textbf{阅读范围：1994 年 UCB-ITS-PWP-94-12
+  原始工作论文摘要；不是声称读过 1995 期刊最终全文。}
+\item
+  支持：运动波一致的多商品网络交通、节点模型、已知时变
+  OD/转向比例或路径条件下的网络演化。
+\item
+  判定：网络 CTM 文献定位适当。网页年份 1994
+  是工作论文日期，不应据此把本稿正确的 1995
+  期刊年份改错。模型定义仍需要指定 OD/路径及节点规则，不能借``网络
+  CTM''引用声称真实城市需求或行为已经校准。
+\end{itemize}
+
+\subparagraph{{[}21{]} Yperman (2007)}\label{yperman-2007}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://www.mech.kuleuven.be/cib/verkeer/dwn/pub/P2007A.pdf}{KU
+  Leuven 原始博士论文 PDF}。\textbf{阅读范围：178
+  页论文的题名页、Summary、目录和 LTM 相关定位；未逐页通读。}
+\item
+  支持：LTM
+  作为动态网络加载方法，处理高速/城市道路的队列回堵、消散及节点流量限制，并以计算效率为目标。
+\item
+  判定：作为 link-transmission solver
+  基础来源准确。其存在本身不支持本项目特定 LTM
+  近似、参数、独立性或现场精度；当前实现的这些事项仍须另行报告。
+\end{itemize}
+
+\subparagraph{{[}22{]} Gentile (2010)}\label{gentile-2010}
+
+\begin{itemize}
+\tightlist
+\item
+  实际请求：\href{https://doi.org/10.4337/9781781000809.00015}{官方
+  DOI}、\href{https://www.elgaronline.com/edcollchap/book/9781781000809/book-part-9781781000809-15.xml}{Elgar
+  章节}、\href{https://citeseerx.ist.psu.edu/document?doi=055f0b339a326606d577b095ba8ab5f6dd9937d7&repid=rep1&type=pdf}{原作者稿镜像}，直接正文均未成功打开。检索返回作者稿题名、作者与完整摘要。
+\item
+  \textbf{阅读范围：原作者稿索引摘要，章节全文不可用。}官方 DOI 为尾号
+  \path{.00015}，不采用其他网站的 \path{.00016}。
+\item
+  支持：广义 LTM
+  将运动波路段与优先规则节点结合，包含回溢，允许凹基本图和不同节点拓扑，且不要求把路段离散成小单元。
+\item
+  判定：背景引用匹配。引言``discrete cell- and link-transmission
+  solvers''略含混，宜为``cell- and link-transmission models''：GLTM
+  并非必须空间离散化的模型。不能将 2015 年后续论文替代本条 2010
+  原章核验。
+\end{itemize}
+
+\subparagraph{{[}23{]} Godunov (1959)}\label{godunov-1959}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://www.mathnet.ru/eng/sm4873}{MathNet
+  原刊档案}，并从该页点击取得
+  \href{https://www.mathnet.ru/php/getFT.phtml?jrnid=sm&option_lang=eng&paperid=4873&what=fullt}{俄文原文
+  PDF}。\textbf{阅读范围：原刊题录、36 页俄文 PDF
+  的数值方法定位；未逐定理核完俄文全文。}
+\item
+  支持：不连续水动力方程解的差分数值方法来源。题录为
+  \path{Mat. Sb. (N.S.) 47(89), no. 3, 271–306}，可统一保留双重卷号。
+\item
+  判定：作为 Godunov 数值格式历史来源正确；交通专用 CTM 的直接来源仍是
+  {[}19--20{]}。不能由这篇原论文直接推出当前参数下的 LWR
+  熵解一致性、离散收敛或实证改进已经验证。
+\end{itemize}
+
+\subparagraph{{[}24{]} Wu \& Liu (2011)}\label{wu-liu-2011}
+
+\begin{itemize}
+\tightlist
+\item
+  ScienceDirect
+  直接页未成功；成功打开：\href{https://www.academia.edu/11536765/A_shockwave_profile_model_for_traffic_flow_on_congested_urban_arterials}{作者原刊全文存档}。\textbf{阅读范围：摘要、引言及信号队列/溢出建模相关段落；页面提供原刊正文，而非二次综述。}
+\item
+  支持：用排队、释放、离开、压缩四类波描述拥堵干道；相邻路口回溢通过延长红灯或细分周期处理，并有真实干道信号数据验证。
+\item
+  判定：是非常近的机制文献。当前引言只把它笼统装入``periodic-signal wave
+  dynamics''不足以清楚定位增量，应说明已有工作已能处理相位与回溢，本稿再研究何种特定决策边界。该文不直接证明本稿周期平均割线式。
+\end{itemize}
+
+\subparagraph{{[}25{]} Liu et al.~(2009)}\label{liu-et-al.-2009}
+
+\begin{itemize}
+\tightlist
+\item
+  ScienceDirect
+  页不可用；成功打开：\href{https://www.academia.edu/11536736/Real_time_queue_length_estimation_for_congested_signalized_intersections}{作者原刊全文存档}。\textbf{阅读范围：摘要、引言、§2
+  的波图与观测断点、§3 的队列重建公式；重点原刊 pp.~414--420。}
+\item
+  支持：排队波与开绿释放波相遇后才达最大队长；单点检测器被队列覆盖后不能直接取得到达量；利用事件级信号与检测器记录重建前一周期长队列。原文也直接讨论
+  30 s 聚合抹去车辆间隙的问题。
+\item
+  判定：\textbf{新增最重要的近邻约束。}``开绿后继续增长''\,``固定线圈与队尾不同''不是首次发现。原文进行场测队长比较，但不能代替本项目的独立队尾标注；本文可以主张新数据中的特定量化结果，前提是端点有效。应在引言明确承接，而非只在背景括号中列号。
+\end{itemize}
+
+\subparagraph{{[}26{]} Han et al.~(2014)}\label{han-et-al.-2014}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://arxiv.org/abs/1309.3461}{作者 arXiv
+  原稿及摘要}，记录对应期刊 DOI
+  \path{10.1016/j.trb.2014.01.001}。\textbf{阅读范围：摘要；网页当前为
+  2016 年 v2，期刊文是 2014 年，版本差异已注明。}
+\item
+  支持：以连续优先参数近似信号开/关状态；周期趋小时的收敛及有限周期误差取决于基本图和是否回溢。
+\item
+  判定：恰好支持``不应把简单周期平均当成通用精确规律''的论述。未读得可直接支持本稿特定
+  \path{gamma*w/[1+(1-gamma)w/vf]}
+  的原文定理，故不能暗示该式已由本条严格推广到周期回溢网络。
+\end{itemize}
+
+\subparagraph{{[}27{]} Han \& Gayah (2015)}\label{han-gayah-2015}
+
+\begin{itemize}
+\tightlist
+\item
+  出版社页不可用；成功打开：\href{https://www.academia.edu/12563842/Continuum_signalized_junction_model_for_dynamic_traffic_networks_Offset_spillback_and_multiple_signal_phases}{作者预印本}。\textbf{阅读范围：摘要、引言与连续化设定，作者稿明确给出原刊引用及
+  PII。}
+\item
+  支持：在连续信号近似中处理
+  offset、spillback、多相位，给定条件下有有界误差，并非简单不含相位的绿信比缩放。
+\item
+  判定：与 {[}26{]}
+  一起构成必须认真比较的近邻，不能只当免责声明引文。它支持条件化的相位近似研究背景；不替本稿证明一条普适波速关系，也不证明当前仿真配时与真实道路信号一致。
+\end{itemize}
+
+\subparagraph{{[}28{]} Skabardonis, Varaiya \& Petty
+(2003)}\label{skabardonis-varaiya-petty-2003}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://journals.sagepub.com/doi/10.3141/1856-12}{SAGE/TRR
+  原刊}。\textbf{阅读范围：原刊摘要与题录；正文需订阅，未读。}
+\item
+  支持：利用线圈数据区分经常性与事故相关非经常性延误，并估计延误分布/不确定性；应用于加州高速走廊。
+\item
+  判定：作为事故交通影响观测背景合适。该文并非独立航拍队尾或城市两路口现场干预证据。段落应以不同文献各自支持不同端点呈现，不能把
+  \path{[28–36]} 作为每项资料都具备所有观测能力的集合证明。
+\end{itemize}
+
+\subparagraph{{[}29{]} Knoop, Hoogendoorn \& van Zuylen
+(2008)}\label{knoop-hoogendoorn-van-zuylen-2008}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://journals.sagepub.com/doi/10.3141/2071-03}{SAGE/TRR
+  原刊}。\textbf{阅读范围：原刊摘要与题录；正文未读。}
+\item
+  支持：直升机拍摄两起高速事故，在事故位置计数，显示剩余车道容量和对向橡皮颈效应的显著下降；容量损失不等于简单按关闭车道比例扣减。
+\item
+  判定：事故造成真实供给损失的实证背景引用准确。仅两事件、特定观察方法不能直接证明本项目采用的所有堵塞强度或城市信号化机制。摘要支持一般背景，不支持项目实验数值。
+\end{itemize}
+
+\subparagraph{{[}30{]} Chung \& Recker (2012)}\label{chung-recker-2012}
+
+\begin{itemize}
+\tightlist
+\item
+  成功打开：\href{https://www.academia.edu/89992787/A_Methodological_Approach_for_Estimating_Temporal_and_Spatial_Extent_of_Delays_Caused_by_Freeway_Accidents}{作者原始论文存档}
+  与
+  \href{https://www.academia.edu/1234328/A_Methodological_Approach_for_Estimating_Temporal_and_Spatial_Extent_of_Delays_Caused_by_Freeway_Accidents}{带最终页码的原刊存档}。\textbf{阅读范围：摘要、引言及方法目的；不宣称完成全文每个算法步骤复核。}
+\item
+  支持：用线圈速度差异与二元整数规划，估计事故引起的拥堵时空范围与延误；应用于
+  Orange County 六条高速。
+\item
+  判定：支持``由档案数据估计事故影响区域''的文献脉络，也说明该任务早有研究。估计的拥堵区域不是物理队尾直接观测，不能把引用作为后者的替代证据。不要误用同作者后来的另一篇
+  spatiotemporal analysis 文章来核本条。
+\end{itemize}
+
+\subparagraph{{[}31{]} Barmpounakis \& Geroliminis
+(2020)}\label{barmpounakis-geroliminis-2020}
+
+\begin{itemize}
+\tightlist
+\item
+  Infoscience
+  直接打开失败；成功打开：\href{https://graphsearch.epfl.ch/en/publication/f23bf8a3-dfba-4982-bc24-05895906dc13}{EPFL
+  作者机构原论文摘要}。\textbf{阅读范围：原论文摘要，非全文。}
+\item
+  支持：pNEUMA
+  使用多架无人机记录雅典拥堵城区的多模式轨迹，具有路网尺度连续空间观测价值，可供交通机理研究。
+\item
+  判定：作为 drone trajectory observatory 背景准确。这篇不是本项目
+  Songdo/NGSIM
+  数据来源，也不提供其事故清障注释，不能将不同城市无人机案例连成未实施的现场事件链。
+\end{itemize}
+
+\paragraph{阅读完成度与使用边界}\label{ux9605ux8bfbux5b8cux6210ux5ea6ux4e0eux4f7fux7528ux8fb9ux754c}
+
+17 条均逐项登记：14
+条取得可直接打开的原刊、作者原文/预印本或作者机构原论文摘要；{[}15{]}、{[}22{]}
+仅读到原文索引摘要，直接全文请求失败；{[}17{]} 未取得可用原文。{[}20{]}
+读取的是原作者工作论文摘要，不能冒充最终期刊全文；{[}23{]}
+保留俄文全文阅读深度限制。上述分级意味着\textbf{不能再笼统写``17/17
+全文逐论述核验通过''}。
+
+其中 {[}18{]}、{[}24{]}、{[}25{]}、{[}27{]}
+提供了足以判断最关键贡献定位的相关原文。现阶段必要工作是收紧引用与新颖性叙述，并在合法取得缺失原文后补齐
+{[}17{]} 及必要的 {[}15{]}/{[}22{]}
+细节；不是新增文献数量竞赛，也不是重跑已完成交通实验。本文稿件没有因这项补充审查被直接修改。
+
+\subsubsection{F.3
+数据、不确定性与控制（32--48）}\label{f.3-ux6570ux636eux4e0dux786eux5b9aux6027ux4e0eux63a7ux52363248}
+
+本附录以提交 \path{1938d93} 的原始48条参考文献编号为准。M为原始
+\path{paper/manuscript_v6_nature_cities.md} 行号，S为原始
+\path{paper/supplementary_information_v6.md}
+行号。修订后的编号及行号应另作映射，不能将这里的编号套到新增条目后的稿件。
+
+本轮实际读取九项论文的相关正文或作者预印本（32、33、37、39、40、41、43、44、47），七项的出版商/作者机构摘要、书籍说明或检索返回的原始摘要（34、36、38、42、45、46、48），以及35的FHWA原始数据说明。这里的``相关正文''不等于全文所有页均逐字阅读。直接访问失败、仅检索返回正文的情况逐项说明，不以DOI存在或元数据吻合代替语义核验。本任务没有运行交通实验、重新计算原数据或修改稿件。
+
+\paragraph{总体判断}\label{ux603bux4f53ux5224ux65ad}
+
+这些文献大体真实且能支持各自领域背景；明确问题集中在\textbf{方法文与数据出处混用、已知方法被当成新方法或原算法复现、统计保证的条件被省略}，而不是大面积虚构文献。新增确定性著录错误是42的第二作者：原文及作者机构为
+\textbf{Christina Diakaki}，不是稿件与部分结构化数据库中的
+\path{Kiakaki, C.}。35的著录年应按DataCite改为2017（现场采集年份另列）；48的复姓
+\path{Alvarez Lopez, P.} 正确。
+
+引言M9不宜把37--41整组描述成对分布漂移下决策可靠性的统一保证：37是概率校准，41的主要保证在独立同分布设置下；39区分普通、类别条件与漂移方法；40才直接研究自适应漂移。44和45也表明有限存储失效、控制排队转移至其他道路并非本项目首次发现。新贡献应落到本项目真正新增的清障后传播条件、信息时码和特定干预后果，不能靠泛化描述遮盖最近邻已有工作。
+
+\paragraph{32. Gou et al.~--- TraffiDent}\label{gou-et-al.-traffident}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/7813e19a86fd73d40f7e811ab15f6d5f-Abstract-Datasets_and_Benchmarks_Track.html}{NeurIPS官方摘要}；\href{https://proceedings.neurips.cc/paper_files/paper/2025/file/7813e19a86fd73d40f7e811ab15f6d5f-Paper-Datasets_and_Benchmarks_Track.pdf}{官方论文PDF}。官方页目前给出
+  DOI \path{10.52202/085713-2796}。
+\item
+  \textbf{阅读范围}：摘要、数据范围及附录A.8事件---传感器时空对齐/预测样本构造。原件为33页，本次不称全33页逐段复核。
+\item
+  \textbf{引用位置}：M9、29、91、103；S296。
+\item
+  \textbf{支持}：California
+  2022--2024交通与事故配对数据，16,972站点，5分钟交通、事件时间戳与空间匹配；作为本项目档案数据来源合适。
+\item
+  \textbf{边界/修订}：原件的数据对齐不等于本项目已取得物理清障时刻、控制端首次收到消息的时刻或独立队尾。原文附录的预测窗口构造也不自动证明本项目重新定义的母事件、等长结局窗和在线队列无泄露。保留数据引文，明确项目自己的目标与时钟；不将来源论文背书写成生产路径校验。
+\end{itemize}
+
+\paragraph{33. Fonod et al.~--- Drone trajectory
+extraction}\label{fonod-et-al.-drone-trajectory-extraction}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://arxiv.org/html/2411.02136v3}{作者接受稿全文}；\href{https://arxiv.org/abs/2411.02136}{预印本记录}；正式
+  DOI
+  \href{https://doi.org/10.1016/j.trc.2025.105205}{10.1016/j.trc.2025.105205}。正式期刊直连部分受限，接受稿明确注明对应最终论文。
+\item
+  \textbf{阅读范围}：摘要、跟踪与身份切换说明、验证概述、Data
+  availability。
+\item
+  \textbf{引用位置}：M9、19、103；S118、295。
+\item
+  \textbf{支持}：无人机地理参考轨迹提取、Songdo数据及其测量能力；作者明确区分轨迹数据和算法代码并提供开放来源。
+\item
+  \textbf{边界/修订}：不能凭数据论文把跨悬停ID当成连续身份，也不能把独立进口道拟合波速提升为同一真实事故的跨路口传播链。应同时给出实际使用的Songdo
+  v2记录
+  \path{10.5281/zenodo.17924857}；论文方法和具体六文件版本分开著录。现有将Songdo限制为局部运动学的方向正确。
+\end{itemize}
+
+\paragraph{34. Smaglik et al.~--- Event-based controller performance
+measures}\label{smaglik-et-al.-event-based-controller-performance-measures}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际访问来源}：\href{https://journals.sagepub.com/doi/10.3141/2035-11}{出版商页面}。直接open失败；本轮实际读到的是该出版商URL在检索工具返回的完整摘要，而不是下载全文。
+\item
+  \textbf{阅读范围}：出版商摘要，\textbf{全文未取得}。
+\item
+  \textbf{引用位置}：M9、21、87、103；S294。
+\item
+  \textbf{支持}：对检测器与相位状态变化加时间戳，用于周期级容量利用、到达、延误等控制器性能量度，适合作为ATSPM方法背景。
+\item
+  \textbf{明确错配}：2007年方法文章不能作为2018年UDOT Signal
+  7181原始记录的唯一数据引文，更不能支持本项目的33次抢占、4,280周期或所得物理结论。
+\item
+  \textbf{最小修订}：新增实际Samandar等2023数据记录
+  \path{10.5281/zenodo.8229485}，写明所用版本与时间；34保留在事件码/相位记录方法介绍处。原数据分析仍需自身证据。
+\end{itemize}
+
+\paragraph{35. FHWA --- NGSIM data}\label{fhwa-ngsim-data}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://www.fhwa.dot.gov/publications/research/operations/07029/index.cfm}{FHWA
+  Lankershim原始数据说明}。另尝试\href{https://data.transportation.gov/Automobiles/Next-Generation-Simulation-NGSIM-Vehicle-Trajector/8ect-6jqj}{现DataHub记录}，其动态正文未返回；DataCite
+  DOI \path{10.21949/1504477} 的2017出版年由主审本轮官方记录确认。
+\item
+  \textbf{阅读范围}：FHWA说明全文的Description及Benefits，非实际轨迹CSV重分析。
+\item
+  \textbf{引用位置}：M9、21、85、103；S57、293。
+\item
+  \textbf{支持}：Lankershim每0.1秒车辆位置、2005年6月16日采集、约500米干道、完整覆盖三个信号路口；官方明确另附signal
+  timings、视频与几何资料。因此数据类型足以研究队列运动学。
+\item
+  \textbf{不能支持}：论文引用数据集不等于项目已经使用独立灯色时刻。若项目从首辆车放行推断``开绿''，应称放行开始或取得实际timing/video后再用开绿；这一点不能靠0.1秒轨迹采样率消除。官方``完整覆盖三个信号路口''也不能直接等同于项目自行构造的九个信号/方向单元。
+\item
+  \textbf{最小修订}：将著录年2016改2017；采集年独立保留；明确实用字段及开绿端点来源。
+\end{itemize}
+
+\paragraph{36. Haghani et al.~--- Bluetooth travel-time ground
+truth}\label{haghani-et-al.-bluetooth-travel-time-ground-truth}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://journals.sagepub.com/doi/10.3141/2160-07}{SAGE出版商原文页}。
+\item
+  \textbf{阅读范围}：摘要、作者/书目信息；全文订阅部分未读取。
+\item
+  \textbf{引用位置}：M9、33；S298。
+\item
+  \textbf{支持}：利用路段两端Bluetooth签名匹配测量高速公路行程时间、检查数据误差和采样率的方法背景。
+\item
+  \textbf{明确错配}：不提供Austin
+  2019/2021市政15分钟旅行时间、911事件或信号几何数据，不验证本项目事件---方向匹配。一般旅行时间测量也不是独立物理队尾。
+\item
+  \textbf{最小修订}：给Austin具体市政数据集的正式标题、标识符、发布方和来源链接；36仅留Bluetooth测量方法处。不能用一篇2010年方法文承包之后城市档案的来源。
+\end{itemize}
+
+\paragraph{37. Guo et al.~--- Calibration of neural
+networks}\label{guo-et-al.-calibration-of-neural-networks}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://proceedings.mlr.press/v70/guo17a.html}{PMLR官方页}；\href{https://proceedings.mlr.press/v70/guo17a/guo17a.pdf}{官方全文}。
+\item
+  \textbf{阅读范围}：摘要、校准定义、Section 2的ECE表达与分箱解释。
+\item
+  \textbf{引用位置}：M9。
+\item
+  \textbf{支持}：概率输出可能失准、ECE衡量预测置信度与准确度差异以及温度缩放等校准方法。
+\item
+  \textbf{修订}：与共形覆盖和拒识分开陈述。低ECE不能推出阳性覆盖、异常事件可靠性或分布漂移保证；本项目没有实行温度缩放时不能暗示复现了该校准程序。引文真实、主题相关，但目前总括的``distribution
+  shift可靠性''超出其直接支持范围。
+\end{itemize}
+
+\paragraph{38. Vovk, Gammerman \& Shafer --- Algorithmic Learning in a
+Random
+World}\label{vovk-gammerman-shafer-algorithmic-learning-in-a-random-world}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://link.springer.com/book/10.1007/b106715}{Springer原版书籍页}。
+\item
+  \textbf{阅读范围}：作者、出版信息、About this
+  book及章节目录；\textbf{未取得整本书正文，未逐章复查证明}。
+\item
+  \textbf{引用位置}：M9、43、93。
+\item
+  \textbf{支持}：共形预测理论来源和基于随机性/交换性的预测集合框架。作者三人及顺序已由出版社确认，2005著录合理。
+\item
+  \textbf{修订}：保留为基础引用；具体类别条件公式优先同时指向已读39的§4.2，具体漂移更新指向40。不能仅凭书名与``distribution-free''抹去交换性前提或宣称本项目已取得现场校准保证。
+\end{itemize}
+
+\paragraph{39. Angelopoulos \& Bates --- Conformal prediction
+introduction}\label{angelopoulos-bates-conformal-prediction-introduction}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://arxiv.org/pdf/2107.07511}{作者预印本全文}，正式期刊
+  DOI
+  \href{https://doi.org/10.1561/2200000101}{10.1561/2200000101}；出版社直连正文未取得。
+\item
+  \textbf{阅读范围}：§1普通分裂共形与Theorem
+  1、§4.1--4.2分组/类别条件覆盖、相关漂移与交换性讨论。接受前版本题名较正式期刊长，不据此误改正式著录。
+\item
+  \textbf{引用位置}：M9、43、93。
+\item
+  \textbf{支持}：分开校准每个真实类别可获得类别条件覆盖；原文明确给出同分布/交换性条件。普通边际覆盖可能把误差集中到小类，正是本项目比较的合理动机。
+\item
+  \textbf{修订}：把``90.75\%阳性覆盖''解释为真实阳性落入集合的比例，不是报阳性时90.75\%正确；同时报告集合大小/歧义/空集与跨年分布变化。现有结果可以是经验诊断，不能自动升级为跨年理论保证。
+\end{itemize}
+
+\paragraph{40. Gibbs \& Candès --- Adaptive conformal
+inference}\label{gibbs-canduxe8s-adaptive-conformal-inference}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://proceedings.neurips.cc/paper_files/paper/2021/file/0d441de75945e5acbc865406fc9a2559-Paper.pdf}{NeurIPS官方论文PDF}。
+\item
+  \textbf{阅读范围}：问题定义、已观测历史信息、Eq.2反馈更新、长期覆盖论证及步长实例。
+\item
+  \textbf{引用位置}：M9、43、93、127。
+\item
+  \textbf{支持}：按已经观察到的预测错误调节误覆盖率目标，在非平稳序列中控制长期经验覆盖；不是逐点正确率保证。
+\item
+  \textbf{与生产路径冲突}：本项目逐事件立即使用最终结局更新后再预测下一事件，缺少结局可用时间；若下一事件早于前一事件结局成熟，这不是文献设置下可实际执行的反馈。代码步长0.01、稿件0.005也不能靠该文某一实验值弥补。
+\item
+  \textbf{最小修订}：在结局到达时更新，保留pending样本；或将现有90.03\%明确降格为最终标签即时反馈的回放。补空集率和集合规模。先修数据时钟，再谈自适应在线保证。
+\end{itemize}
+
+\paragraph{41. Geifman \& El-Yaniv --- Selective
+classification}\label{geifman-el-yaniv-selective-classification}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://proceedings.neurips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}{NeurIPS官方摘要}；\href{https://proceedings.neurips.cc/paper_files/paper/2017/file/4a8423d5e91fda00bb7e46540e2b0cf1-Paper.pdf}{官方PDF}。
+\item
+  \textbf{阅读范围}：§2独立同分布设置、覆盖率/选择性风险定义、§3及Algorithm
+  1的SGR阈值选择与风险界。
+\item
+  \textbf{引用位置}：M9。
+\item
+  \textbf{支持}：拒识可用覆盖率换取所保留子集的较低风险；评价应同时给选择覆盖与条件风险。
+\item
+  \textbf{修订}：本项目按偏离校准集阳性率的置信度排序，不等于原文SGR算法及其二项风险界；可称受选择性预测启发的经验拒识，不能写已复制原算法的保证。被保留集合的高AUROC/recall不代表所有真实阳性都被识别；也不能把iid结果写成任意漂移保证。
+\end{itemize}
+
+\paragraph{42. Papageorgiou et al.~--- Review of traffic
+control}\label{papageorgiou-et-al.-review-of-traffic-control}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://research.monash.edu/en/publications/review-of-road-traffic-control-strategies/}{作者机构Monash条目}；另访问\href{https://durham-repository.worktribe.com/output/1595580/review-of-road-traffic-control-strategies}{Durham作者机构库}，直接open失败但其原文摘要与书目由检索返回。IEEE/CiteSeer全文访问失败。
+\item
+  \textbf{阅读范围}：机构原始书目与原文摘要；\textbf{未声称全25页读完}。
+\item
+  \textbf{引用位置}：M9。
+\item
+  \textbf{支持}：城市/高速路控制及路径诱导已有广泛研究，拥堵会降低网络有效吞吐而控制能够缓解；一般背景引用适当。
+\item
+  \textbf{确定性修订}：第二作者改为 \textbf{Diakaki,
+  C.}。该错误被Crossref及其他衍生数据库传播，不能以元数据一致视为作者核验通过。机构条目与原文抬头一致，不是姓氏风格选择。
+\end{itemize}
+
+\paragraph{43. Varaiya --- Max pressure}\label{varaiya-max-pressure}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://xnfz.seu.edu.cn/file/up_document/2023/05/KMzl6Rq6h9c04Q6X.pdf}{原始期刊论文的大学托管PDF}；正式
+  DOI
+  \href{https://doi.org/10.1016/j.trc.2013.08.014}{10.1016/j.trc.2013.08.014}。
+\item
+  \textbf{阅读范围}：摘要、模型/稳定性条件、Eqs.21--23的压力与argmax，以及最小绿约束扩展Eq.30。
+\item
+  \textbf{引用位置}：M9、99。
+\item
+  \textbf{支持}：在其排队、转向与需求条件下最大化饱和流加权压力，提供稳定性/吞吐的理论基准；不是任意有限街段上的无害定理。
+\item
+  \textbf{修订}：稿件 \path{Varaiya-type}
+  比``严格复现Varaiya''更准确。将绿时按当前压力比例分配并混入名义配时先验，不是原文阶段压力argmax；若用作强基准，必须列明哪些约束适配、哪些算法变化及它们为何必要。等动作空间不等于各基准原算法身份自动相同。
+\end{itemize}
+
+\paragraph{44. Grégoire et al.~--- Capacity-aware
+backpressure}\label{gruxe9goire-et-al.-capacity-aware-backpressure}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://tichakorn.dev/publication/gregoire-2015-capacity/}{作者主页原摘要}；\href{https://arxiv.org/pdf/1309.6484}{作者全文v3}，正式
+  DOI
+  \href{https://doi.org/10.1109/TCNS.2014.2378871}{10.1109/TCNS.2014.2378871}。
+\item
+  \textbf{阅读范围}：Algorithm
+  1、有限存储反例、§IV压力归一化要求与Eq.5、Theorem
+  2、§V实现设置和结论。作者预印本2014时间不取代正式卷期2015。
+\item
+  \textbf{引用位置}：M9、51、99；S37。
+\item
+  \textbf{支持}：有限队列可使线性backpressure失去工作保持并传播拥堵；归一化压力及适当平局处理可恢复所定义工作保持。
+\item
+  \textbf{明确算法身份差异}：原文要求所有满队列压力归一到1，使用正压力差与饱和流的阶段argmax；S37--43却是可达3.5的下游barrier、事故容量修正、名义配时先验及比例绿时。因此
+  \path{CA_MP_Gregoire} 不是原文算法的直接实现；不能继承其工作保持证明。
+\item
+  \textbf{最小修订}：命名为capacity-aware pressure
+  heuristic并准确归功灵感；如要声称强原算法比较，另行实现受约束适配、说明映射并前瞻固定比较，不能仅换名字宣称性能等价。
+\end{itemize}
+
+\paragraph{45. Kouvelas et al.~--- Adaptive perimeter
+control}\label{kouvelas-et-al.-adaptive-perimeter-control}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://graphsearch.epfl.ch/en/publication/71684f8e-58d0-419f-b443-fc26e3c7f981}{EPFL机构摘要}。另访问\href{https://www.sciencedirect.com/science/article/pii/S019126151630710X}{出版商原文}与ETH作者PDF，直接open失败；出版商检索结果返回了摘要及引言相关完整段落，本轮实际阅读这些段落。
+\item
+  \textbf{阅读范围}：机构摘要、出版商检索返回引言/研究贡献与实验概述；\textbf{不是完整公式、全部实验逐项核验}。
+\item
+  \textbf{引用位置}：M9。
+\item
+  \textbf{支持与最近邻意义}：研究已明确指出外部虚拟排队忽略上游影响，并把受控边界放进微观网络，纳入对其他交通流的排队相互作用。多区域反馈与在线调参用于改善总延误及出流。
+\item
+  \textbf{修订}：不是仅可一笔带过的``周界控制背景''。将本项目``必须计入转移伤害''定位为沿用正确核算原则，再说明事故恢复波与信息约束下新增了什么。不能把``控制能把拥堵转给别处''本身写成首次发现。
+\end{itemize}
+
+\paragraph{46. Geroliminis, Haddad \& Ramezani --- Two-region
+MPC}\label{geroliminis-haddad-ramezani-two-region-mpc}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://graphsearch.epfl.ch/en/publication/686f60ce-3329-462e-a676-4642805de247}{EPFL机构摘要}。正式
+  DOI
+  \href{https://doi.org/10.1109/TITS.2012.2216877}{10.1109/TITS.2012.2216877}与EPFL原稿PDF直连未取得正文。
+\item
+  \textbf{阅读范围}：摘要及机构书目；\textbf{模型方程与证明未逐项全文核验}。
+\item
+  \textbf{引用位置}：M9。
+\item
+  \textbf{支持}：以MFD描述两个均质区域，控制跨区流量比例，最大化完成旅行数并与贪心反馈比较，支持服务/需求重分配已有研究。
+\item
+  \textbf{修订}：保留合理背景引用；不能用其区域MFD结果证明单路口事故后方向无害或本项目SUMO输入已现实有效。若本项目未实现该MPC，不应将其计入实际已比较的算法数。
+\end{itemize}
+
+\paragraph{47. Wu et al.~--- Big-data signal control and
+emissions}\label{wu-et-al.-big-data-signal-control-and-emissions}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11868367/}{PMC正式全文}；\href{https://www.nature.com/articles/s41467-025-56701-4}{Nature出版商原文}直连曾失败但检索亦返回原文。DOI
+  \path{10.1038/s41467-025-56701-4}。
+\item
+  \textbf{阅读范围}：摘要、Results主要设计、Methods数据来源/合成出行生成/控制比较/MOVES排放核算。
+\item
+  \textbf{引用位置}：M9、73。
+\item
+  \textbf{支持}：真实OSM地理与观测速度结合仿真，能够回答有城市意义的控制和排放问题；其100城广度值得参考。
+\item
+  \textbf{必须准确定位}：原文在100城执行的是仿真研究，出行由重力模型与随机起终点生成，并非100城真实干预试验。不能借此文章将项目的真实OSM仿真写成现场因果验证；项目若未算排放，也不能借引文把延误收益直接转成碳收益。当前作为城市意义背景合理，发表可行性不等于自动满足同等证据深度。
+\end{itemize}
+
+\paragraph{48. Alvarez Lopez et al.~---
+SUMO}\label{alvarez-lopez-et-al.-sumo}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{实际打开来源}：\href{https://elib.dlr.de/127994/}{DLR原始论文条目及摘要}；正式
+  DOI
+  \href{https://doi.org/10.1109/ITSC.2018.8569938}{10.1109/ITSC.2018.8569938}。PDF链接打开失败；检索取得若干PDF段落，不把它当通读全文。
+\item
+  \textbf{阅读范围}：DLR摘要、作者与会议信息；少量原PDF检索片段；\textbf{未完成整篇模型验证章节核读}。
+\item
+  \textbf{引用位置}：M11、97；S194。
+\item
+  \textbf{支持}：SUMO是支持交通微观仿真、模型耦合与验证的开放平台，引用其软件论文正确。作者官方姓氏为Alvarez
+  Lopez，原稿写法应保留。
+\item
+  \textbf{边界/修订}：引用通用软件论文不证明项目选择的SUMO
+  1.26、城市需求、信控、事故设定或无碰撞回执；这些属于项目实现与实验证据。DLR页存在会议题名``2019''而事件时间2018的内部元数据不一致，不能擅改为2019；以DOI、正式会议版本与2018时间核定。
+\end{itemize}
+
+\paragraph{合并到总评审的最小修改顺序}\label{ux5408ux5e76ux5230ux603bux8bc4ux5ba1ux7684ux6700ux5c0fux4feeux6539ux987aux5e8f}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  先修确定性书目：42的Diakaki、35的数据集出版年；48复姓不改。32可补官方新DOI但不借此宣称数据时钟验证。
+\item
+  为34/36补实际数据引文，将方法来源与数据来源分开；33补实际数据版本。
+\item
+  引言将概率校准、交换性共形、选择性分类、漂移反馈分成准确的一两句；保留其能支持的论述，删除统包保证。
+\item
+  将43/44的原理论与项目自定义启发式分开。已读原文能确认两者数学形式不同，不只是命名风格问题。
+\item
+  对40先修生产反馈时钟再讨论online结果；39/41同时报告集合/拒识代价，避免只保留有利指标。
+\item
+  在贡献段正面承认44/45已经处理有限存储与拥堵转移，具体写清本项目真正新增的条件与结果；不靠省略最近邻获得创新感。
+\end{enumerate}
+
+上述为本轮可访问原件的支持性判断；未获取全文不标为已阅读全文。新增精确数学或首创性主张仍需对应章节支持；仅作宽背景且摘要已支持的引用无需重复检索。
+
+\end{document}

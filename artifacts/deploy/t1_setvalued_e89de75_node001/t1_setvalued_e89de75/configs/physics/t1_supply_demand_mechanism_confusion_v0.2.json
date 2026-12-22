@@ -1,0 +1,364 @@
+{
+  "schema_version": "0.2.0",
+  "experiment_id": "T1-SUPPLY-DEMAND-MECHANISM-CONFUSION-v0.2",
+  "status": "RESULT_BLIND_DEVELOPMENT_DESIGN",
+  "scientific_role": "FINITE_SUPPLY_LOSS_VERSUS_FLOW_EQUIVALENT_DEMAND_CONTRACTION_IDENTIFIABILITY_DEVELOPMENT",
+  "reuse_contract": {
+    "finite_design_config_path": "configs/physics/t1_sparse_async_finite_identifiability_v0.1.json",
+    "cross_generator_config_path": "configs/physics/t1_ctm25_ltm_cross_generator_finite_identifiability_v0.1.json",
+    "base_physics_config_path": "configs/physics/t1_physical_merge_diverge_ltm_ctm_v0.1.json",
+    "network_fundamental_diagram_initial_condition_observations_mask_issue_times_and_tolerance_are_unchanged": true
+  },
+  "execution_policy": {
+    "traffic_evolution": "SERVER_ONLY",
+    "required_operating_system": "Linux",
+    "required_server_acknowledgement": "ACK_SERVER_ONLY_T1_SUPPLY_DEMAND_MECHANISM_CONFUSION_V02",
+    "analytic_screen_must_precede_any_ltm_or_ctm_call": true,
+    "stage_a_must_precede_any_ctm_call": true,
+    "allowed_output_files": [
+      "run.log",
+      "run-summary.json"
+    ]
+  },
+  "generators": {
+    "stage_a_candidate_library": {
+      "solver": "independent_empty_initial_condition_merge_diverge_ltm",
+      "run_count": 54,
+      "internal_reference_count": 2
+    },
+    "stage_b_external_references": {
+      "solver": "godunov_ctm",
+      "cell_width_m": 25.0,
+      "run_count": 2,
+      "mechanisms": [
+        "SUPPLY_LOSS",
+        "FLOW_EQUIVALENT_DEMAND_CONTRACTION"
+      ]
+    },
+    "stage_b_references_must_be_external_to_candidate_tensor": true,
+    "same_first_order_lwr_physics_not_structural_model_form_independence": true
+  },
+  "base_physics": {
+    "network_and_fundamental_diagram_are_fixed": true,
+    "initial_condition": "empty_links",
+    "supply_event_location_is_known": "downstream_external_boundary_of_PRIMARY_EXIT",
+    "demand_event_location_is_known": "external_boundaries_of_SOURCE_A_and_SOURCE_B",
+    "event_onset_seconds_is_known": 1200,
+    "baseline_source_demand_fraction_of_capacity_per_source": 0.375,
+    "baseline_total_source_demand_fraction_of_capacity": 0.75,
+    "primary_turning_ratio": 0.75,
+    "bypass_turning_ratio": 0.25
+  },
+  "simulation": {
+    "duration_seconds": 3600,
+    "time_step_seconds": 1.0,
+    "observation_start_seconds": 1200,
+    "observation_end_seconds": 3600,
+    "observation_interval_seconds": 60,
+    "observation_interval_semantics": "left_closed_right_open_count_with_measurement_time_at_interval_end"
+  },
+  "finite_profile_space": {
+    "parameter_order": [
+      "plateau_supply_fraction_descriptor",
+      "recovery_start_seconds",
+      "recovery_duration_seconds"
+    ],
+    "plateau_supply_fraction_descriptor": [
+      0.15,
+      0.25,
+      0.35
+    ],
+    "recovery_start_seconds": [
+      1800,
+      2100,
+      2400
+    ],
+    "recovery_duration_seconds": [
+      300,
+      600,
+      900
+    ],
+    "profile_count_per_mechanism": 27,
+    "recovered_supply_fraction_of_capacity": 1.0,
+    "profile": "plateau_then_linear_recovery_using_exact_interval_mean",
+    "target_descriptor": {
+      "plateau_supply_fraction_descriptor": 0.25,
+      "recovery_start_seconds": 2100,
+      "recovery_duration_seconds": 600
+    },
+    "continuous_parameter_identifiability_claimed": false,
+    "off_grid_identifiability_claimed": false
+  },
+  "mechanism_library": {
+    "mechanism_order": [
+      "SUPPLY_LOSS",
+      "FLOW_EQUIVALENT_DEMAND_CONTRACTION"
+    ],
+    "candidate_count": 54,
+    "supply_loss": {
+      "source_demand_fraction_of_capacity_per_source": 0.375,
+      "primary_sink_supply_factor": "s_theta_t",
+      "bypass_sink_supply_factor": 1.0
+    },
+    "flow_equivalent_demand_contraction": {
+      "primary_sink_supply_factor": 1.0,
+      "bypass_sink_supply_factor": 1.0,
+      "per_source_demand_fraction_of_capacity": "0.375_times_m_theta_t",
+      "demand_multiplier": "m_theta_t_equals_minimum_of_1_and_16_over_9_times_s_theta_t",
+      "multiplier_scale": 1.7777777777777777,
+      "plateau_demand_multipliers": {
+        "0.15": 0.26666666666666666,
+        "0.25": 0.4444444444444444,
+        "0.35": 0.6222222222222222
+      },
+      "descriptor_is_a_throughput_equivalent_profile_not_a_supply_severity": true
+    },
+    "target_candidate_ids": {
+      "SUPPLY_LOSS": "SUPPLY_R25_START2100_DURATION0600",
+      "FLOW_EQUIVALENT_DEMAND_CONTRACTION": "DEMAND_EQ_R25_START2100_DURATION0600"
+    }
+  },
+  "analytic_screen": {
+    "traffic_evolution_calls_allowed": 0,
+    "flow_equivalence_identity": "0.75_times_m_theta_t_equals_minimum_of_0.75_and_s_theta_t_divided_by_0.75",
+    "identity_check": "exact_piecewise_affine_interval_means_for_every_one_second_solver_interval_and_all_27_profiles",
+    "absolute_tolerance": 1e-12,
+    "local_pre_spillback_channels": [
+      "PRIMARY_SINK_DISCHARGE",
+      "SOURCE_TOTAL_ADMISSION"
+    ],
+    "local_parameters": [
+      "supply_plateau_factor",
+      "demand_multiplier"
+    ],
+    "local_jacobian_formula": [
+      [
+        "60_times_capacity",
+        0.0
+      ],
+      [
+        0.0,
+        "60_times_0.75_times_capacity"
+      ]
+    ],
+    "required_rank": 2,
+    "sparse_support_issue_time_seconds": 1500,
+    "required_upstream_channels": [
+      "MERGE_TOTAL_INFLOW",
+      "SOURCE_TOTAL_ADMISSION"
+    ],
+    "required_downstream_channels": [
+      "PRIMARY_SINK_DISCHARGE",
+      "DIVERGE_PRIMARY_MOVEMENT"
+    ]
+  },
+  "observation_operator": {
+    "vehicle_count_interval_seconds": 60,
+    "expected_time_bin_count": 40,
+    "sensor_count": 5,
+    "expected_slot_count": 200,
+    "sensor_order": [
+      "PRIMARY_SINK_DISCHARGE",
+      "BYPASS_SINK_DISCHARGE",
+      "DIVERGE_PRIMARY_MOVEMENT",
+      "MERGE_TOTAL_INFLOW",
+      "SOURCE_TOTAL_ADMISSION"
+    ],
+    "sensor_sources": {
+      "PRIMARY_SINK_DISCHARGE": "generator_specific_primary_sink_discharge_mass",
+      "BYPASS_SINK_DISCHARGE": "generator_specific_bypass_sink_discharge_mass",
+      "DIVERGE_PRIMARY_MOVEMENT": "generator_specific_diverge_primary_movement_mass",
+      "MERGE_TOTAL_INFLOW": "generator_specific_sum_merge_incoming_mass",
+      "SOURCE_TOTAL_ADMISSION": "generator_specific_sum_source_admission_mass"
+    },
+    "event_preceding_common_history_is_excluded_from_mask": true
+  },
+  "information_designs": {
+    "sparse_async": {
+      "mechanism": "mcar",
+      "empirical_missingness_mechanism_claimed": false,
+      "observed_fraction": 0.2,
+      "seed": 20260920,
+      "delay_steps": [
+        0,
+        1,
+        2
+      ],
+      "delay_step_seconds": 60,
+      "expected_observed_slot_count": 40,
+      "expected_observed_slot_count_by_sensor": [
+        8,
+        9,
+        10,
+        5,
+        8
+      ],
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 5,
+        "2100": 15,
+        "2700": 24,
+        "3600": 39
+      }
+    },
+    "full_zero_delay_reference": {
+      "role": "information_upper_bound_not_a_scientific_comparator",
+      "observed_fraction": 1.0,
+      "delay_steps": [
+        0
+      ],
+      "expected_available_slot_count_by_issue_time": {
+        "1500": 25,
+        "2100": 75,
+        "2700": 125,
+        "3600": 200
+      }
+    }
+  },
+  "issue_times_seconds": [
+    1500,
+    2100,
+    2700,
+    3600
+  ],
+  "issue_step_indices_relative_to_first_measurement_end": {
+    "1500": 4,
+    "2100": 14,
+    "2700": 24,
+    "3600": 39
+  },
+  "compatibility": {
+    "rule": "componentwise_absolute_vehicle_count_difference_between_each_ltm_candidate_and_the_named_reference_at_every_available_slot",
+    "absolute_tolerance_vehicles": 0.5,
+    "set_type": "deterministic_finite_candidate_compatibility_set_not_a_confidence_set",
+    "comparison_precision": "unrounded_float64",
+    "report_joint_members": true,
+    "report_mechanism_and_profile_projections": true,
+    "report_correct_target_residual_and_tolerance_slack": true,
+    "report_minimax_candidate_for_explanation_only": true,
+    "minimax_must_not_change_classification": true
+  },
+  "physical_validity": {
+    "maximum_open_boundary_relative_ledger_error": 0.001,
+    "hard_violation_count_max": 0,
+    "numerical_tolerance": 1e-10
+  },
+  "stage_a": {
+    "reference_source": "two_named_rows_of_the_54_member_ltm_candidate_tensor_for_internal_structure_diagnosis_only",
+    "pass_requirement": "both_full_zero_delay_terminal_compatible_sets_equal_their_named_target_singletons",
+    "failure_status": "STRUCTURAL_LIBRARY_CONFUSION",
+    "ctm_runs_on_failure": 0
+  },
+  "stage_b": {
+    "reference_source": "two_external_25m_ctm_runs_one_per_mechanism",
+    "correct_target_must_remain_compatible_under_fixed_half_vehicle_tolerance": true,
+    "old_tolerance_must_not_be_relaxed": true,
+    "target_residual_slack_is_not_a_statistical_confidence_quantity": true
+  },
+  "classification": {
+    "ordered_mutually_exclusive_final_statuses": [
+      "TECHNICAL_INVALID",
+      "ANALYTIC_SCREEN_FAILED",
+      "STRUCTURAL_LIBRARY_CONFUSION",
+      "CROSS_GENERATOR_ENVELOPE_EXHAUSTED",
+      "FULL_INFORMATION_MECHANISM_CONFUSION",
+      "FULL_INFORMATION_PROFILE_PARTIAL",
+      "FULL_BIDIRECTIONAL_SINGLETON_SPARSE_MECHANISM_CONFUSION",
+      "FULL_BIDIRECTIONAL_SINGLETON_SPARSE_PROFILE_PARTIAL",
+      "SPARSE_BIDIRECTIONAL_MECHANISM_AND_PROFILE_SINGLETON"
+    ],
+    "minimax_diagnostic_changes_status": false
+  },
+  "execution_budget": {
+    "stage_a": {
+      "reference_ctm_run_count": 0,
+      "candidate_ltm_run_count": 54,
+      "total_run_count": 54,
+      "solver_steps_per_run": 3600,
+      "total_solver_steps": 194400,
+      "ltm_solver_steps": 194400,
+      "ltm_link_count": 5,
+      "ltm_link_steps": 972000,
+      "ltm_sending_and_receiving_evaluations": 1944000,
+      "ltm_internal_node_steps": 388800,
+      "ltm_external_boundary_steps": 777600,
+      "ctm_solver_steps": 0,
+      "ctm_cell_width_m": 25.0,
+      "ctm_cell_count_per_run": 100,
+      "ctm_cell_updates": 0,
+      "ctm_internal_node_steps": 0,
+      "ctm_external_boundary_steps": 0,
+      "total_internal_node_steps": 388800,
+      "total_external_boundary_steps": 777600,
+      "generated_minute_candidate_cells": 10800,
+      "generated_minute_reference_cells": 0,
+      "generated_minute_total_cells": 10800,
+      "internal_full_information_candidate_cell_checks": 45900,
+      "internal_sparse_async_candidate_cell_checks": 8964,
+      "external_full_information_candidate_cell_checks": 0,
+      "external_sparse_async_candidate_cell_checks": 0,
+      "total_candidate_cell_checks": 54864,
+      "traffic_random_seed_count": 0,
+      "mask_seed_count": 1
+    },
+    "maximum": {
+      "reference_ctm_run_count": 2,
+      "candidate_ltm_run_count": 54,
+      "total_run_count": 56,
+      "solver_steps_per_run": 3600,
+      "total_solver_steps": 201600,
+      "ltm_solver_steps": 194400,
+      "ltm_link_count": 5,
+      "ltm_link_steps": 972000,
+      "ltm_sending_and_receiving_evaluations": 1944000,
+      "ltm_internal_node_steps": 388800,
+      "ltm_external_boundary_steps": 777600,
+      "ctm_solver_steps": 7200,
+      "ctm_cell_width_m": 25.0,
+      "ctm_cell_count_per_run": 100,
+      "ctm_cell_updates": 720000,
+      "ctm_internal_node_steps": 14400,
+      "ctm_external_boundary_steps": 28800,
+      "total_internal_node_steps": 403200,
+      "total_external_boundary_steps": 806400,
+      "generated_minute_candidate_cells": 10800,
+      "generated_minute_reference_cells": 400,
+      "generated_minute_total_cells": 11200,
+      "internal_full_information_candidate_cell_checks": 45900,
+      "internal_sparse_async_candidate_cell_checks": 8964,
+      "external_full_information_candidate_cell_checks": 45900,
+      "external_sparse_async_candidate_cell_checks": 8964,
+      "total_candidate_cell_checks": 109728,
+      "traffic_random_seed_count": 0,
+      "mask_seed_count": 1
+    }
+  },
+  "stop_rules": [
+    "stop_if_server_guard_is_not_satisfied_before_any_analytic_screen_ltm_or_ctm_work",
+    "stop_before_any_traffic_evolution_if_the_zero_traffic_analytic_identity_rank_or_sparse_channel_support_screen_fails",
+    "run_all_54_ltm_candidates_before_any_ctm_reference",
+    "stop_without_ctm_if_either_stage_a_full_information_terminal_set_is_not_its_exact_named_target_singleton",
+    "stop_if_any_run_has_nonfinite_negative_out_of_storage_or_mass_ledger_invalid_values",
+    "stop_if_the_realized_stage_budget_differs_from_the_predeclared_stage_budget",
+    "stop_as_technical_invalid_if_compatible_sets_expand_with_more_information_or_full_information_is_not_a_subset_of_sparse_information",
+    "do_not_change_the_candidate_library_ctm_grid_mask_seed_sensors_tolerance_issue_times_or_coverage_after_results",
+    "do_not_use_minimax_residuals_to_override_the_compatibility_classification",
+    "do_not_interpret_tolerance_slack_as_statistical_confidence"
+  ],
+  "claim_boundary": {
+    "maximum_interpretation": "finite_on_grid_two_mechanism_identification_under_two_cross_numerical_generator_references_with_shared_first_order_lwr_physics",
+    "development_only": true,
+    "does_not_establish": [
+      "continuous_parameter_identifiability",
+      "off_grid_parameter_identifiability",
+      "identifiability_under_arbitrary_unknown_demand",
+      "identifiability_under_unknown_fundamental_diagram",
+      "structural_model_form_robustness_beyond_first_order_lwr",
+      "empirical_missingness_mechanism",
+      "statistical_confidence_set",
+      "real_city_measurement_performance",
+      "PINN_performance_or_necessity",
+      "GP3_or_GP3P_passage",
+      "publication_readiness"
+    ]
+  }
+}

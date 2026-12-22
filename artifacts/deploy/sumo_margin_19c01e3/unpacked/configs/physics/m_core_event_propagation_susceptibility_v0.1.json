@@ -1,0 +1,169 @@
+{
+  "schema_version": "M-CORE-EVENT-PROPAGATION-SUSCEPTIBILITY-v0.1",
+  "study_id": "M_CORE_EVENT_PROPAGATION_SUSCEPTIBILITY_V01",
+  "scope": "NON_ADAPTIVE_EVENT_PROPAGATION_SUSCEPTIBILITY",
+  "purpose": "Map how pre-event storage, aggregate feedback passage share and primary-exit service loss govern upstream receiving constraints in a fixed shared-approach road network.",
+  "physical_coordinates": {
+    "link_length_free_flow_units": 1.0,
+    "free_flow_speed": 1.0,
+    "congestion_wave_speed": 1.0,
+    "jam_density": 1.0,
+    "free_flow_time": 1.0,
+    "planned_feedback_share_definition": "Planned aggregate RETURN passages divided by planned aggregate C-junction passages in stationary flow. The CTM uses a continuum split at every C passage; this coordinate makes no claim that every vehicle follows the same loop count.",
+    "planned_feedback_passage_shares": [
+      0.0,
+      0.5
+    ],
+    "pre_event_density_fractions": [
+      0.3,
+      0.4
+    ],
+    "primary_remaining_service_ratios": [
+      1.0,
+      0.5,
+      0.0
+    ],
+    "sumo_reference_scaling": {
+      "link_length_m": 100.0,
+      "free_flow_speed_mps": 5.0,
+      "nominal_vehicle_footprint_m": 12.0,
+      "jam_density_vehicles_per_m": 0.08333333333333333,
+      "free_flow_time_seconds": 20.0,
+      "note": "A later microscopic implementation must use a fixed geometric-like loop-count roster with total RETURN traversals equal to the source cohort size when planned_feedback_passage_share=0.5; it must not encode an every-vehicle-exactly-once claim."
+    }
+  },
+  "network": {
+    "link_order": [
+      "SOURCE",
+      "UPSTREAM",
+      "DOWNSTREAM",
+      "FEEDBACK_RETURN",
+      "PRIMARY_EXIT"
+    ],
+    "node_order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "A_junction": "TWO_INPUT_ONE_OUTPUT_EQUAL_PRIORITY_MERGE_OF_SOURCE_AND_FEEDBACK_RETURN_INTO_UPSTREAM",
+    "A_priorities": [
+      1.0,
+      1.0
+    ],
+    "C_approach": "DOWNSTREAM is one fully shared physical approach lane for the active FEEDBACK_RETURN and PRIMARY_EXIT movements.",
+    "C_restriction_structure": "FULL_FIFO_DIVERGE_BETWEEN_FEEDBACK_RETURN_AND_PRIMARY_EXIT",
+    "C_primary_baseline_capacity_factor": "2*pre_event_density_fraction",
+    "C_primary_capacity_semantics": "The nominal PRIMARY_EXIT movement capacity is (1-planned_feedback_passage_share)*0.5. Multiplying it by 2*density_fraction makes reference service equal the stationary primary flow; the event service profile then multiplies that reference flow by remaining_service_ratio.",
+    "C_reference_capacity_equality": "Equality at the C primary movement is intentional and is not a baseline-instability flag; baseline stability is assessed only from persistent B/A physical receiving constraints and source backlog.",
+    "source_arrival_rate_formula": "(1-planned_feedback_passage_share)*pre_event_density_fraction",
+    "comparison_scope": "Changing planned_feedback_passage_share changes external source arrival so that UPSTREAM and DOWNSTREAM retain the same stationary density. This is a matched common-trunk operating-point comparison, not a fixed-external-demand comparison.",
+    "initial_stationary_flow_formula": {
+      "SOURCE": "(1-planned_feedback_passage_share)*pre_event_density_fraction",
+      "UPSTREAM": "pre_event_density_fraction",
+      "DOWNSTREAM": "pre_event_density_fraction",
+      "FEEDBACK_RETURN": "planned_feedback_passage_share*pre_event_density_fraction",
+      "PRIMARY_EXIT": "(1-planned_feedback_passage_share)*pre_event_density_fraction"
+    }
+  },
+  "event_schedule_free_flow_times": {
+    "onset": 30.0,
+    "clearance_start": 34.0,
+    "recovery_end": 38.0,
+    "primary_endpoint": 48.0,
+    "analysis_end": 60.0,
+    "minimum_persistent_receiving_constraint": 0.25,
+    "profile": "The continuous primary-exit service holds its remaining-service ratio from onset to clearance_start, recovers linearly to one by recovery_end, and remains at one thereafter. The no-event ratio is one throughout.",
+    "ctm_sampling": "Each CTM step uses the exact mean of the continuous service profile over its interval. This preserves the stated phase boundaries while making the discrete integrated service loss exactly 6*(1-remaining_service_ratio) on both G2 and G3."
+  },
+  "grids": [
+    {
+      "solver_grid_id": "G2",
+      "cells_per_link": 16,
+      "time_step_free_flow_times": 0.025,
+      "steps_per_condition": 2400,
+      "condition_count": 12,
+      "network_steps": 28800,
+      "cell_updates": 2304000
+    },
+    {
+      "solver_grid_id": "G3",
+      "cells_per_link": 32,
+      "time_step_free_flow_times": 0.0125,
+      "steps_per_condition": 4800,
+      "condition_count": 12,
+      "network_steps": 57600,
+      "cell_updates": 9216000
+    }
+  ],
+  "fixed_conditions": [
+    {"condition_id": "PHI000_D030_NO_EVENT", "planned_feedback_passage_share": 0.0, "density_fraction": 0.3, "event_id": "NO_EVENT", "remaining_service_ratio": 1.0, "source_arrival_rate": 0.3, "chi_numerator": 0, "chi_denominator": 1},
+    {"condition_id": "PHI000_D030_PARTIAL", "planned_feedback_passage_share": 0.0, "density_fraction": 0.3, "event_id": "PARTIAL", "remaining_service_ratio": 0.5, "source_arrival_rate": 0.3, "chi_numerator": 9, "chi_denominator": 7},
+    {"condition_id": "PHI000_D030_FULL", "planned_feedback_passage_share": 0.0, "density_fraction": 0.3, "event_id": "FULL", "remaining_service_ratio": 0.0, "source_arrival_rate": 0.3, "chi_numerator": 18, "chi_denominator": 7},
+    {"condition_id": "PHI000_D040_NO_EVENT", "planned_feedback_passage_share": 0.0, "density_fraction": 0.4, "event_id": "NO_EVENT", "remaining_service_ratio": 1.0, "source_arrival_rate": 0.4, "chi_numerator": 0, "chi_denominator": 1},
+    {"condition_id": "PHI000_D040_PARTIAL", "planned_feedback_passage_share": 0.0, "density_fraction": 0.4, "event_id": "PARTIAL", "remaining_service_ratio": 0.5, "source_arrival_rate": 0.4, "chi_numerator": 2, "chi_denominator": 1},
+    {"condition_id": "PHI000_D040_FULL", "planned_feedback_passage_share": 0.0, "density_fraction": 0.4, "event_id": "FULL", "remaining_service_ratio": 0.0, "source_arrival_rate": 0.4, "chi_numerator": 4, "chi_denominator": 1},
+    {"condition_id": "PHI050_D030_NO_EVENT", "planned_feedback_passage_share": 0.5, "density_fraction": 0.3, "event_id": "NO_EVENT", "remaining_service_ratio": 1.0, "source_arrival_rate": 0.15, "chi_numerator": 0, "chi_denominator": 1},
+    {"condition_id": "PHI050_D030_PARTIAL", "planned_feedback_passage_share": 0.5, "density_fraction": 0.3, "event_id": "PARTIAL", "remaining_service_ratio": 0.5, "source_arrival_rate": 0.15, "chi_numerator": 9, "chi_denominator": 14},
+    {"condition_id": "PHI050_D030_FULL", "planned_feedback_passage_share": 0.5, "density_fraction": 0.3, "event_id": "FULL", "remaining_service_ratio": 0.0, "source_arrival_rate": 0.15, "chi_numerator": 9, "chi_denominator": 7},
+    {"condition_id": "PHI050_D040_NO_EVENT", "planned_feedback_passage_share": 0.5, "density_fraction": 0.4, "event_id": "NO_EVENT", "remaining_service_ratio": 1.0, "source_arrival_rate": 0.2, "chi_numerator": 0, "chi_denominator": 1},
+    {"condition_id": "PHI050_D040_PARTIAL", "planned_feedback_passage_share": 0.5, "density_fraction": 0.4, "event_id": "PARTIAL", "remaining_service_ratio": 0.5, "source_arrival_rate": 0.2, "chi_numerator": 1, "chi_denominator": 1},
+    {"condition_id": "PHI050_D040_FULL", "planned_feedback_passage_share": 0.5, "density_fraction": 0.4, "event_id": "FULL", "remaining_service_ratio": 0.0, "source_arrival_rate": 0.2, "chi_numerator": 2, "chi_denominator": 1}
+  ],
+  "chi_coordinate": {
+    "name": "NOMINAL_PRIMARY_EXIT_DEFICIT_TO_DOWNSTREAM_STORAGE",
+    "formula": "6*(1-planned_feedback_passage_share)*density_fraction*(1-remaining_service_ratio)/(1-density_fraction)",
+    "integrated_service_deficit_identity": "nominal_primary_service_deficit=chi*(1-density_fraction), because the four-free-flow-time plateau plus four-free-flow-time linear recovery removes 6*(1-remaining_service_ratio) times the stationary primary flow.",
+    "matched_primary_deficit_pairs": [
+      [
+        "PHI000_D030_PARTIAL",
+        "PHI050_D030_FULL"
+      ],
+      [
+        "PHI000_D040_PARTIAL",
+        "PHI050_D040_FULL"
+      ]
+    ],
+    "interpretation_limit": "Equal chi matches nominal PRIMARY_EXIT service deficit, not total shared-lane throughput loss. Under full FIFO, total C throughput loss is 6*density_fraction*(1-remaining_service_ratio), so these pairs do not isolate a pure feedback-share effect."
+  },
+  "shared_lane_forcing_coordinate": {
+    "formula": "6*density_fraction*(1-remaining_service_ratio)/(1-density_fraction)",
+    "interpretation": "Potential total accumulation upstream of the full-FIFO C diverge, normalized by DOWNSTREAM remaining storage. It is independent of planned_feedback_passage_share at fixed density and service ratio."
+  },
+  "primary_continuous_observables": {
+    "primary_exit_deficit": "Cumulative PRIMARY_EXIT discharge in the paired no-event run minus the event run, normalized by DOWNSTREAM remaining storage at onset.",
+    "remaining_storage": "Minimum remaining-storage fraction on DOWNSTREAM and UPSTREAM from onset through each endpoint.",
+    "receiving_constraints": "First onset, first persistent onset, longest continuous duration and total duration of the physical receiving constraint at B and A, divided by free-flow time.",
+    "system_vehicle_time": "Integral from onset to each endpoint of on-network mass plus due-but-not-admitted source queue, event minus paired no-event, divided by total planned source volume over the 60-free-flow-time run times free-flow time.",
+    "secondary_classification": "K0 for neither boundary, K1 for B only, K2 for strict B-then-A propagation, and explicit UNORDERED labels for A-only, simultaneous or A-before-B persistence; it is not the primary response."
+  },
+  "interpretability": {
+    "technical_invalidity_conditions": [
+      "event_and_reference_coordinates_do_not_pair",
+      "direct_pre_event_state_mismatch_at_onset",
+      "mass_accounting_residual_exceeds_1e-12"
+    ],
+    "technical_invalidity_action": "Do not interpret the affected event-reference contrast; fix the implementation under a new run directory.",
+    "baseline_unstable_conditions": [
+      "persistent_B_or_A_receiving_constraint_in_the_no_event_run",
+      "persistent_source_backlog_in_the_no_event_run"
+    ],
+    "baseline_unstable_action": "Retain and label the result, but do not interpret its event increment and do not change demand.",
+    "scientific_outcomes_not_invalidity": [
+      "no_local_C_stop",
+      "K0",
+      "K2",
+      "source_queueing"
+    ],
+    "grid_comparison_semantics": "G2/G3 agreement means only that cascade class and the signs of normalized primary-exit deficit and system-vehicle-time increment agree. Report QUALITATIVELY_CONSISTENT or QUALITATIVELY_INCONSISTENT; do not claim numerical convergence from this comparison.",
+    "grid_disagreement_action": "Label the condition QUALITATIVELY_INCONSISTENT; do not add a G4 run.",
+    "fixed_matrix_stop_rule": "Run every technically valid fixed condition on G2 and G3. Do not change demand, event severity, timing or topology in response to observed susceptibility."
+  },
+  "budget": {
+    "scientific_condition_count": 12,
+    "grid_count": 2,
+    "ctm_execution_count": 24,
+    "network_steps": 86400,
+    "cell_updates": 11520000,
+    "statistical_replicate_count": 0
+  }
+}

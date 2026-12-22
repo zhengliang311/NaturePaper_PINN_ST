@@ -1,0 +1,30 @@
+[
+  {
+    "cluster_id": "M0001",
+    "s0_arc": "S0",
+    "u1_arc": "U1",
+    "dur_h": 2,
+    "pre_congested": false,
+    "u1_onset_h": null,
+    "peak_h": 496976,
+    "peak_dk": 0.5,
+    "peak_k": 9.0,
+    "active_peak_dk": 0.5,
+    "post_peak_dk": 0.5,
+    "at_clear_congested": false,
+    "post_congested_any": false,
+    "post_strict_after_clear_cong": false,
+    "u2_observed": true,
+    "u2_onset_h": null,
+    "u2_post_after_clear": false,
+    "regime": "CONTAINED",
+    "propagated": 0,
+    "shadow_narrow": 0,
+    "shadow_broad": 0,
+    "lag_after_clear_h": null,
+    "rho0": 1.0,
+    "s_over_w": 0.92,
+    "phi_static": 2.0,
+    "psi_wave": 25.0
+  }
+]
