@@ -1,0 +1,30 @@
+<nodes>
+  <node id="W_main" x="-450.0" y="0.0" type="priority"/>
+  <node id="E_main" x="1590.0" y="0.0" type="priority"/>
+  <node id="W_byp" x="-450.0" y="260.0" type="priority"/>
+  <node id="E_byp" x="1590.0" y="260.0" type="priority"/>
+  <node id="J0" x="0.0" y="0.0" type="traffic_light" tl="J0"/>
+  <node id="B0" x="0.0" y="260.0" type="priority"/>
+  <node id="S0" x="0.0" y="-240.0" type="priority"/>
+  <node id="N0" x="0.0" y="500.0" type="priority"/>
+  <node id="J1" x="180.0" y="0.0" type="traffic_light" tl="J1"/>
+  <node id="B1" x="180.0" y="260.0" type="priority"/>
+  <node id="S1" x="180.0" y="-240.0" type="priority"/>
+  <node id="N1" x="180.0" y="500.0" type="priority"/>
+  <node id="J2" x="360.0" y="0.0" type="traffic_light" tl="J2"/>
+  <node id="B2" x="360.0" y="260.0" type="priority"/>
+  <node id="S2" x="360.0" y="-240.0" type="priority"/>
+  <node id="N2" x="360.0" y="500.0" type="priority"/>
+  <node id="J3" x="540.0" y="0.0" type="traffic_light" tl="J3"/>
+  <node id="B3" x="540.0" y="260.0" type="priority"/>
+  <node id="S3" x="540.0" y="-240.0" type="priority"/>
+  <node id="N3" x="540.0" y="500.0" type="priority"/>
+  <node id="J4" x="840.0" y="0.0" type="traffic_light" tl="J4"/>
+  <node id="B4" x="840.0" y="260.0" type="priority"/>
+  <node id="S4" x="840.0" y="-240.0" type="priority"/>
+  <node id="N4" x="840.0" y="500.0" type="priority"/>
+  <node id="J5" x="1140.0" y="0.0" type="traffic_light" tl="J5"/>
+  <node id="B5" x="1140.0" y="260.0" type="priority"/>
+  <node id="S5" x="1140.0" y="-240.0" type="priority"/>
+  <node id="N5" x="1140.0" y="500.0" type="priority"/>
+</nodes>

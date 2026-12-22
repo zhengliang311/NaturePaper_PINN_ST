@@ -1,0 +1,107 @@
+{
+  "stage": "V7-0_asset_staging",
+  "traffident": {},
+  "ngsim_official": {
+    "Lankershim_Blvd_Metadata_Documentation.pdf": {
+      "status": "downloaded",
+      "file": "Lankershim_Blvd_Metadata_Documentation.pdf",
+      "size_bytes": 491613,
+      "sha256_16": "1d4673badd824976",
+      "elapsed_s": 3.36
+    },
+    "Peachtree-Street-Atlanta-GA.zip": {
+      "status": "downloaded",
+      "file": "Peachtree-Street-Atlanta-GA.zip",
+      "size_bytes": 50677241,
+      "sha256_16": "91b9b1d4ed1d261e",
+      "elapsed_s": 9.17,
+      "n_members": 7,
+      "members": [
+        {
+          "name": "peachtree-street-aerial-ortho-photos.zip",
+          "size": 26591877
+        },
+        {
+          "name": "peachtree-street-cad-diagram.zip",
+          "size": 41349
+        },
+        {
+          "name": "peachtree-street-data-analysis.zip",
+          "size": 1564801
+        },
+        {
+          "name": "peachtree-street-gis-files.zip",
+          "size": 1986
+        },
+        {
+          "name": "peachtree-street-signal-timing.zip",
+          "size": 386038
+        },
+        {
+          "name": "peachtree-street-tube-data.zip",
+          "size": 88918
+        },
+        {
+          "name": "NGSIM_Peachtree_Vehicle_Trajectories.csv",
+          "size": 109189739
+        }
+      ],
+      "extracted_docs": []
+    },
+    "Algorithms_and_Reports.zip": {
+      "status": "downloaded",
+      "file": "Algorithms_and_Reports.zip",
+      "size_bytes": 10117981,
+      "sha256_16": "8127783a28b9e4e6",
+      "elapsed_s": 5.62,
+      "n_members": 9,
+      "members": [
+        {
+          "name": "Algorithms and Reports/Arterial Lane Selection Model.zip",
+          "size": 862785
+        },
+        {
+          "name": "Algorithms and Reports/Cooperative Lane Changing and Forced Merging.zip",
+          "size": 1359624
+        },
+        {
+          "name": "Algorithms and Reports/Freeway Lane Selection Model.zip",
+          "size": 763205
+        },
+        {
+          "name": "Algorithms and Reports/Oversaturated Freeway Flow Algorithm.zip",
+          "size": 2554493
+        },
+        {
+          "name": "Algorithms and Reports/Task D IDing Core Algorithm Categories.zip",
+          "size": 614521
+        },
+        {
+          "name": "Algorithms and Reports/Task E1-1 Core Algorithms Assessment.zip",
+          "size": 791065
+        },
+        {
+          "name": "Algorithms and Reports/Task E2 Verification and Validation Plan.zip",
+          "size": 1030990
+        },
+        {
+          "name": "Algorithms and Reports/Task E3 Data Plan.zip",
+          "size": 1489561
+        },
+        {
+          "name": "Algorithms and Reports/Task F Data Format Plan.zip",
+          "size": 649963
+        }
+      ],
+      "extracted_docs": []
+    },
+    "vehicle_lengths": {
+      "file": "ngsim_vehicle_lengths.csv",
+      "n_rows": 4758,
+      "n_lankershim": 2441,
+      "n_peachtree": 2317,
+      "elapsed_s": 27.35
+    }
+  },
+  "elapsed_s": 45.57
+}

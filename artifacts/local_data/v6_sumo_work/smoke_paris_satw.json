@@ -1,0 +1,283 @@
+{
+  "mode": "suite_b_main",
+  "city": "paris_bsg_osm",
+  "n_runs": 4,
+  "total_collisions": 0,
+  "total_teleports": 0,
+  "total_safety_violations": 0,
+  "elapsed_s": 29.8,
+  "runs": [
+    {
+      "policy": "SA_WH",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 999,
+      "n_demand": 1822,
+      "n_arrived": 1459,
+      "n_unfinished": 274,
+      "n_unentered": 89,
+      "loaded_delay_s": 563461.63,
+      "unentered_delay_s": 21135.12,
+      "total_delay_s": 584596.75,
+      "total_delay_vehh": 162.388,
+      "mean_delay_s_per_veh": 320.85,
+      "crit_lockup_s": 182,
+      "crit_cross_g_total_s": 750,
+      "crit_lockup_pct": 24.267,
+      "crit_spill_occ_s": 849,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 651,
+          "n_unentered": 84,
+          "total_delay_s": 402487.04,
+          "total_delay_vehh": 111.802,
+          "mean_delay_s_per_veh": 618.26
+        },
+        "main_opposing": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "total_delay_s": 0.0,
+          "total_delay_vehh": 0.0,
+          "mean_delay_s_per_veh": 0.0
+        },
+        "crit_cross": {
+          "n_veh": 380,
+          "n_unentered": 0,
+          "total_delay_s": 39241.95,
+          "total_delay_vehh": 10.9005,
+          "mean_delay_s_per_veh": 103.27
+        },
+        "upstream_cross": {
+          "n_veh": 338,
+          "n_unentered": 5,
+          "total_delay_s": 102805.16,
+          "total_delay_vehh": 28.557,
+          "mean_delay_s_per_veh": 304.16
+        },
+        "downstream_cross": {
+          "n_veh": 453,
+          "n_unentered": 0,
+          "total_delay_s": 40062.6,
+          "total_delay_vehh": 11.1285,
+          "mean_delay_s_per_veh": 88.44
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "total_delay_s": 0.0,
+          "total_delay_vehh": 0.0,
+          "mean_delay_s_per_veh": 0.0
+        }
+      },
+      "scenario": "paris_bsg_osm",
+      "submode": "main"
+    },
+    {
+      "policy": "Baseline_Fixed",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 999,
+      "n_demand": 1822,
+      "n_arrived": 1455,
+      "n_unfinished": 283,
+      "n_unentered": 84,
+      "loaded_delay_s": 557138.09,
+      "unentered_delay_s": 18048.94,
+      "total_delay_s": 575187.03,
+      "total_delay_vehh": 159.7742,
+      "mean_delay_s_per_veh": 315.69,
+      "crit_lockup_s": 147,
+      "crit_cross_g_total_s": 680,
+      "crit_lockup_pct": 21.618,
+      "crit_spill_occ_s": 881,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 651,
+          "n_unentered": 62,
+          "total_delay_s": 378877.53,
+          "total_delay_vehh": 105.2438,
+          "mean_delay_s_per_veh": 581.99
+        },
+        "main_opposing": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "total_delay_s": 0.0,
+          "total_delay_vehh": 0.0,
+          "mean_delay_s_per_veh": 0.0
+        },
+        "crit_cross": {
+          "n_veh": 380,
+          "n_unentered": 0,
+          "total_delay_s": 43601.47,
+          "total_delay_vehh": 12.1115,
+          "mean_delay_s_per_veh": 114.74
+        },
+        "upstream_cross": {
+          "n_veh": 338,
+          "n_unentered": 22,
+          "total_delay_s": 112102.11,
+          "total_delay_vehh": 31.1395,
+          "mean_delay_s_per_veh": 331.66
+        },
+        "downstream_cross": {
+          "n_veh": 453,
+          "n_unentered": 0,
+          "total_delay_s": 40605.92,
+          "total_delay_vehh": 11.2794,
+          "mean_delay_s_per_veh": 89.64
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "total_delay_s": 0.0,
+          "total_delay_vehh": 0.0,
+          "mean_delay_s_per_veh": 0.0
+        }
+      },
+      "scenario": "paris_bsg_osm",
+      "submode": "main"
+    },
+    {
+      "policy": "CA_MP_Gregoire",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 999,
+      "n_demand": 1822,
+      "n_arrived": 1453,
+      "n_unfinished": 274,
+      "n_unentered": 95,
+      "loaded_delay_s": 556627.06,
+      "unentered_delay_s": 25828.83,
+      "total_delay_s": 582455.89,
+      "total_delay_vehh": 161.7933,
+      "mean_delay_s_per_veh": 319.68,
+      "crit_lockup_s": 217,
+      "crit_cross_g_total_s": 1003,
+      "crit_lockup_pct": 21.635,
+      "crit_spill_occ_s": 711,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 651,
+          "n_unentered": 95,
+          "total_delay_s": 402986.11,
+          "total_delay_vehh": 111.9406,
+          "mean_delay_s_per_veh": 619.03
+        },
+        "main_opposing": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "total_delay_s": 0.0,
+          "total_delay_vehh": 0.0,
+          "mean_delay_s_per_veh": 0.0
+        },
+        "crit_cross": {
+          "n_veh": 380,
+          "n_unentered": 0,
+          "total_delay_s": 33180.08,
+          "total_delay_vehh": 9.2167,
+          "mean_delay_s_per_veh": 87.32
+        },
+        "upstream_cross": {
+          "n_veh": 338,
+          "n_unentered": 0,
+          "total_delay_s": 106145.16,
+          "total_delay_vehh": 29.4848,
+          "mean_delay_s_per_veh": 314.04
+        },
+        "downstream_cross": {
+          "n_veh": 453,
+          "n_unentered": 0,
+          "total_delay_s": 40144.54,
+          "total_delay_vehh": 11.1513,
+          "mean_delay_s_per_veh": 88.62
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "total_delay_s": 0.0,
+          "total_delay_vehh": 0.0,
+          "mean_delay_s_per_veh": 0.0
+        }
+      },
+      "scenario": "paris_bsg_osm",
+      "submode": "main"
+    },
+    {
+      "policy": "Queue_MP",
+      "tau_blind": 30,
+      "bypass_frac": 0.0,
+      "seed": 999,
+      "n_demand": 1822,
+      "n_arrived": 1318,
+      "n_unfinished": 313,
+      "n_unentered": 191,
+      "loaded_delay_s": 658822.97,
+      "unentered_delay_s": 78997.35,
+      "total_delay_s": 737820.32,
+      "total_delay_vehh": 204.9501,
+      "mean_delay_s_per_veh": 404.95,
+      "crit_lockup_s": 276,
+      "crit_cross_g_total_s": 908,
+      "crit_lockup_pct": 30.396,
+      "crit_spill_occ_s": 748,
+      "collisions": 0,
+      "teleports": 0,
+      "safety_violations": 0,
+      "subgroups": {
+        "main_affected": {
+          "n_veh": 651,
+          "n_unentered": 106,
+          "total_delay_s": 461666.24,
+          "total_delay_vehh": 128.2406,
+          "mean_delay_s_per_veh": 709.16
+        },
+        "main_opposing": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "total_delay_s": 0.0,
+          "total_delay_vehh": 0.0,
+          "mean_delay_s_per_veh": 0.0
+        },
+        "crit_cross": {
+          "n_veh": 380,
+          "n_unentered": 0,
+          "total_delay_s": 44569.02,
+          "total_delay_vehh": 12.3803,
+          "mean_delay_s_per_veh": 117.29
+        },
+        "upstream_cross": {
+          "n_veh": 338,
+          "n_unentered": 85,
+          "total_delay_s": 190767.13,
+          "total_delay_vehh": 52.9909,
+          "mean_delay_s_per_veh": 564.4
+        },
+        "downstream_cross": {
+          "n_veh": 453,
+          "n_unentered": 0,
+          "total_delay_s": 40817.93,
+          "total_delay_vehh": 11.3383,
+          "mean_delay_s_per_veh": 90.11
+        },
+        "bypass_diverted": {
+          "n_veh": 0,
+          "n_unentered": 0,
+          "total_delay_s": 0.0,
+          "total_delay_vehh": 0.0,
+          "mean_delay_s_per_veh": 0.0
+        }
+      },
+      "scenario": "paris_bsg_osm",
+      "submode": "main"
+    }
+  ]
+}
