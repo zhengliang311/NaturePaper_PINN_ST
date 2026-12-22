@@ -199,3 +199,54 @@ def test_v26_primary_run_count_and_lankershim_ppv_parity() -> None:
     assert "16.3%/23.9%" in si and "16.3%/24.0%" not in si
     f4_txt = (SD_DIR / "Source_Data_Fig4.csv").read_text(encoding="utf-8")
     assert "SA_WH" not in f4_txt and "SoftHold" in f4_txt
+
+
+def test_v26_codex_truth_audit_p0_numerical_and_aux_fixes() -> None:
+    """Lock all numerical, statistical, denominator and Source Data P0 fixes from Track B1 audit."""
+    ms = MS_MD.read_text(encoding="utf-8")
+    si = SI_MD.read_text(encoding="utf-8")
+    # P0-01, P0-02, P0-03, P0-05, P0-06, P0-07, P0-08, P0-09, P0-12, P0-13, P0-14, P0-15
+    assert "61.6%–77.7%" in ms and "50.8%–77.7%" not in ms
+    assert "all three active approaches" not in ms and "3/3 active pos." not in si
+    assert "5.53%" in ms and "5.53%" in si
+    assert "5-decimal logged predictions" in ms and "5-decimal logged predictions" in si
+    assert "outer same-completion" in ms and "outer same-completion" in si
+    assert "0.9839" in si and "0.9679" not in si
+    assert "66.4%" in si and "66.5%" not in si
+    assert "-21.85\\%" in ms and "-21.86" not in ms and "-225.08" in si and "-225.09" not in si and "-21.85\\%" in si
+    assert "103,929/132,590" in si
+    assert "Propositions 1–11, 21, 29" in si and "Propositions 1–14 (integer" not in si
+    assert "66481–66519" in ms and "92974–93006" in ms
+
+    # P0-04, P0-10, P0-11, P0-17 Source Data aux & column integrity
+    f1 = (SD_DIR / "Source_Data_Fig1.csv").read_text(encoding="utf-8")
+    f2 = (SD_DIR / "Source_Data_Fig2.csv").read_text(encoding="utf-8")
+    f5 = (SD_DIR / "Source_Data_Fig5.csv").read_text(encoding="utf-8")
+    f6 = (SD_DIR / "Source_Data_Fig6.csv").read_text(encoding="utf-8")
+    fs1 = (SD_DIR / "Source_Data_FigS1_osm40.csv").read_text(encoding="utf-8")
+    assert "strong_baseline_bound_all_3_active_pos" not in f1
+    assert "pct=-0.50" in f2 and "pct=-26.18" in f2
+    assert "guard_saturated_all_8" not in f5 and "lag_sat=7/8" in f5
+    assert "min_frac=0.80" not in f6 and "min_frac=0.00" in f6
+    assert "0.9839" in f6
+    with (SD_DIR / "Source_Data_FigS1_osm40.csv").open("r", encoding="utf-8", newline="") as fh:
+        ow_rows = [r for r in csv.DictReader(fh) if r["series"] == "city_oneway_share_pct"]
+    assert len(ow_rows) == 40, f"Expected 40 per-city oneway_share rows in Source_Data_FigS1_osm40.csv, got {len(ow_rows)}"
+
+
+def test_v26_unified_algorithms_and_zero_ood_revision_scars() -> None:
+    """Lock P1-05 single-source algorithms and Pass 1 OOD revision-scar elimination."""
+    ms = MS_MD.read_text(encoding="utf-8")
+    si = SI_MD.read_text(encoding="utf-8")
+    si_tex = SI_TEX.read_text(encoding="utf-8")
+    for scar in ("1-step-fixed", "fixed-LTM", "fixed Newell LTM", "Tier-2", "SHA-256 pre-registered"):
+        assert scar not in ms, f"OOD revision scar `{scar}` leaked into manuscript"
+        assert scar not in si, f"OOD revision scar `{scar}` leaked into SI"
+    assert "5-decimal logged predictions" in si_tex
+    assert "early-terminating upon hit" in si and "early-terminating upon hit" in si_tex
+
+
+def test_v26_table_s11_accounts_for_archived_dev_and_parity_suites() -> None:
+    si = SI_MD.read_text(encoding="utf-8")
+    assert "492 (+1,176 br.)" in si
+    assert "counterfactual branch replays" in si

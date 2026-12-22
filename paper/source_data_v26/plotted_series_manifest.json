@@ -4646,12 +4646,12 @@
         "slc_b20__preact_gated_probing"
       ],
       "y_vals": [
-        66.23,
-        68.21,
-        68.21,
-        66.45,
-        73.03,
-        73.03
+        66.225166,
+        68.211921,
+        68.211921,
+        66.447368,
+        73.026316,
+        73.026316
       ],
       "ci_lo_vals": [
         null,
@@ -4683,12 +4683,12 @@
         "slc_b20__preact_gated_probing"
       ],
       "y_vals": [
-        66.01,
-        67.1,
-        68.87,
-        64.94,
-        71.43,
-        71.43
+        66.013072,
+        67.096774,
+        68.874172,
+        64.935065,
+        71.428571,
+        71.428571
       ],
       "ci_lo_vals": [
         null,
@@ -4720,12 +4720,12 @@
         "slc_b20__preact_gated_probing"
       ],
       "y_vals": [
-        66.67,
-        67.05,
-        68.21,
-        68.72,
-        72.78,
-        72.78
+        66.666667,
+        67.045455,
+        68.208092,
+        68.715084,
+        72.781065,
+        72.781065
       ],
       "ci_lo_vals": [
         null,
@@ -4842,10 +4842,10 @@
         "world_fixed_future_pi_cont"
       ],
       "y_vals": [
-        68.21,
-        68.87,
-        68.21,
-        68.21
+        68.211921,
+        68.874172,
+        68.208092,
+        68.208092
       ],
       "ci_lo_vals": [
         null,
@@ -4871,10 +4871,10 @@
         "world_fixed_future_pi_cont"
       ],
       "y_vals": [
-        68.21,
-        68.87,
-        68.21,
-        68.21
+        68.211921,
+        68.874172,
+        68.208092,
+        68.208092
       ],
       "ci_lo_vals": [
         null,
@@ -4900,10 +4900,10 @@
         "world_fixed_future_pi_cont"
       ],
       "y_vals": [
-        66.23,
-        66.01,
-        66.67,
-        66.67
+        66.225166,
+        66.013072,
+        66.666667,
+        66.666667
       ],
       "ci_lo_vals": [
         null,
@@ -4929,10 +4929,10 @@
         "world_fixed_future_pi_cont"
       ],
       "y_vals": [
-        73.03,
-        71.43,
-        72.78,
-        72.78
+        73.026316,
+        71.428571,
+        72.781065,
+        72.781065
       ],
       "ci_lo_vals": [
         null,
@@ -4958,10 +4958,10 @@
         "world_fixed_future_pi_cont"
       ],
       "y_vals": [
-        73.03,
-        71.43,
-        72.78,
-        72.78
+        73.026316,
+        71.428571,
+        72.781065,
+        72.781065
       ],
       "ci_lo_vals": [
         null,
@@ -4987,10 +4987,10 @@
         "world_fixed_future_pi_cont"
       ],
       "y_vals": [
-        66.45,
-        64.94,
-        68.72,
-        68.72
+        66.447368,
+        64.935065,
+        68.715084,
+        68.715084
       ],
       "ci_lo_vals": [
         null,
@@ -13998,17 +13998,17 @@
         "bcn1875_b0"
       ],
       "y_vals": [
-        -21.855,
+        -21.854643,
         6.852,
         -14.517
       ],
       "ci_lo_vals": [
-        -41.418,
+        -41.418396,
         -13.242,
         -16.629
       ],
       "ci_hi_vals": [
-        -2.291,
+        -2.29089,
         26.946,
         -12.404
       ]
@@ -15423,6 +15423,179 @@
         null
       ],
       "ci_hi_vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "panel": "S1a_oneway",
+      "series": "city_oneway_share_pct",
+      "row_count": 40,
+      "x_vals": [
+        "Salt Lake City",
+        "New York",
+        "Chicago",
+        "Los Angeles",
+        "Phoenix",
+        "Houston",
+        "Toronto",
+        "San Francisco",
+        "Atlanta",
+        "Boston",
+        "Paris",
+        "Barcelona",
+        "London",
+        "Berlin",
+        "Madrid",
+        "Rome",
+        "Amsterdam",
+        "Milan",
+        "Munich",
+        "Vienna",
+        "Tokyo",
+        "Seoul",
+        "Beijing",
+        "Shanghai",
+        "Singapore",
+        "Hong Kong",
+        "Taipei",
+        "Osaka",
+        "Bangkok",
+        "Shenzhen",
+        "Mexico City",
+        "Buenos Aires",
+        "S\u00e3o Paulo",
+        "Bogot\u00e1",
+        "Cairo",
+        "Nairobi",
+        "Johannesburg",
+        "Melbourne",
+        "Sydney",
+        "Auckland"
+      ],
+      "y_vals": [
+        59.48,
+        87.84,
+        72.33,
+        5.68,
+        55.28,
+        81.76,
+        37.44,
+        79.98,
+        46.6,
+        71.66,
+        66.49,
+        92.06,
+        62.09,
+        76.91,
+        92.37,
+        90.25,
+        85.96,
+        89.9,
+        72.47,
+        85.85,
+        92.81,
+        72.21,
+        98.82,
+        80.25,
+        98.98,
+        70.72,
+        95.58,
+        75.96,
+        88.57,
+        98.91,
+        98.32,
+        85.06,
+        84.61,
+        97.1,
+        95.96,
+        91.67,
+        100.0,
+        93.86,
+        69.73,
+        43.92
+      ],
+      "ci_lo_vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ci_hi_vals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null,
         null,
         null,

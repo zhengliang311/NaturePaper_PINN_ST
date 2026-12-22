@@ -1,0 +1,138 @@
+{
+  "schema_version": 4,
+  "loop_id": "loop_07ea891128",
+  "state_version": 2,
+  "project_name": "NaturePaper_PINN_ST",
+  "wsl_project_root": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST",
+  "roadmap_md": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\ROADMAP.md",
+  "status": "running",
+  "current_round": 1,
+  "rounds_since_human_ack": 0,
+  "open_issues": [],
+  "rounds": [],
+  "loop_type": "paper",
+  "venue_tier": "tier_s",
+  "manuscript_format": "latex",
+  "steps": {
+    "draft_and_revise": {
+      "channel": "antigravity",
+      "model": "Neon",
+      "effort": "xhigh",
+      "enabled": true
+    },
+    "codex_audit": {
+      "channel": "codex",
+      "model": null,
+      "effort": null,
+      "sandbox": "read-only",
+      "enabled": false,
+      "note": "Prose and manuscript style review by Codex is strictly DISABLED."
+    },
+    "truth_audit": {
+      "channel": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "ultra",
+      "sandbox": "read-only",
+      "scope": "zero_context_numeric_citation_repro_only",
+      "forbid_prose_edits": true,
+      "enabled": true,
+      "account_routing": {
+        "enabled": true,
+        "mode": "auto",
+        "pinned_alias": null,
+        "voucher_mode": "manual_with_backup_auto_redeem",
+        "backup_auto_redeem": {
+          "enabled": true,
+          "min_all_natural_reset_hours": 24.0,
+          "min_candidate_natural_reset_hours": 36.0,
+          "min_expected_demand_windows": 0.25,
+          "min_used_pct_for_redeem": 100.0,
+          "rescue_imminent_voucher_hours": 120.0,
+          "cooldown_hours": 6.0,
+          "last_chance_voucher_minutes": 30.0,
+          "last_chance_min_used_pct": 50.0,
+          "last_chance_min_natural_reset_hours": 12.0
+        }
+      }
+    },
+    "web_review": {
+      "channel": "web_relay",
+      "relay_mode": "auto_relay",
+      "provider": "gemini_web",
+      "alias": "NaturePaper_PINN_ST-paper-gemini",
+      "expected_model": "Neon",
+      "expected_effort": "max",
+      "download_attachments": true,
+      "auto_rollover": true,
+      "enabled": true
+    },
+    "kill_argument_web": {
+      "channel": "web_relay",
+      "relay_mode": "auto_relay",
+      "provider": "chatgpt_web",
+      "alias": "NaturePaper_PINN_ST-paper-gpt",
+      "expected_model": "6.3 Astra Pro",
+      "expected_effort": "max",
+      "download_attachments": true,
+      "auto_rollover": true,
+      "enabled": true
+    },
+    "self_polish": {
+      "channel": "antigravity",
+      "model": "Neon",
+      "effort": "xhigh",
+      "check_ai_tone": true,
+      "check_symbols_and_terms": true,
+      "check_references": true,
+      "check_rendered_pdf_visuals": true,
+      "enabled": true
+    }
+  },
+  "termination": {
+    "max_rounds": 16,
+    "min_rounds_for_completion": 1,
+    "remind_after_rounds": 0,
+    "require_zero_p0_and_prev_resolved": true,
+    "require_zero_p1": false,
+    "require_no_new_direction": true,
+    "require_zero_disagreement": true,
+    "require_goal_achieved": true,
+    "require_evidence_for_completion": false,
+    "require_dual_verdicts_for_completion": false,
+    "stop_on_verdicts": [
+      "accept",
+      "minor_revision",
+      "ready_to_submit",
+      "paper_stage_complete"
+    ],
+    "pause_on_ping_pong": true,
+    "pause_on_strategic_fork": true,
+    "pause_each_round": false
+  },
+  "expert_anchors": [
+    "Arora et al. 2026 (Nature Cities, 10.1038/s44284-026-00443-x)",
+    "Fang et al. 2026 (Nature Cities, 10.1038/s44284-025-00372-1)"
+  ],
+  "offline_anchors": [
+    "Wang et al. 2024 (Nature Cities, 10.1038/s44284-024-00118-5)",
+    "Arterial queue spillback and perimeter control (2025-2026)",
+    "Selective-label and counterfactual conformal prediction (2024-2026)",
+    "Delayed feedback online conformal inference (2024-2026)",
+    "Switchback carryover bias in urban mobility networks (2024-2026)"
+  ],
+  "reference_anchors": [],
+  "target_venue": "Nature Cities",
+  "principles": {
+    "no_codex_review": true,
+    "codex_read_only_truth_audit": true,
+    "anti_ningba_cohesion": true,
+    "rendered_pdf_visual_scan": true,
+    "roadmap_anchor": "workflow/ROADMAP.md",
+    "preserve_human_academic_tone": true,
+    "note": "Prose vs. Truth division of labor: Antigravity Neon owns all prose edits, cross-section cohesion ('不拧巴/牵一发动全身'), and misjudgment triage; Gemini Web (Neon max) audits narrative, 3-referee panel, de-AI/code-agent scars, and rendered PDF page visuals; Codex (read-only ONLY, never prose edits) audits raw-ledger numbers, 3-layer DBLP citations, and reproducibility packages; ChatGPT Web 6.3 Astra Pro Max runs optional Tier-S Kill-Argument stress-tests."
+  },
+  "updated_at": "2026-12-22T12:08:11+0800",
+  "last_seen_skill_name": "paper-writing-relay",
+  "last_seen_skill_sha256": "67d021c0bea8300cd084391912db5585cab140160294bae51e64c1cf7c796a14",
+  "active_batch": "04_revise/batch_001_v26_dual_track_tier_s_audit"
+}

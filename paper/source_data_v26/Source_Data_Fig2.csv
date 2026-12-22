@@ -360,9 +360,9 @@ panel,series,x,y,ci_lo,ci_hi,aux,unit
 2c_udot_rmse,dev_may01_18,Newell_LTM,0.4956,,,link_avg=0.5808;old_stop=0.4690,rmse_occ
 2c_udot_rmse,dev_may01_18,Godunov_CTM,0.4584,,,link_avg=0.5804;old_stop=0.4584,rmse_occ
 2c_udot_rmse,conf_may21_31,CycleAvg_4h_Const,0.6573,,,pct=+0.00;r=-0.0495;link_avg=0.6610;old_stop=0.6573,rmse_occ
-2c_udot_rmse,conf_may21_31,CycleAvg_108s_Rolling,0.6541,,,pct=-0.49;r=0.0274;link_avg=0.6600;old_stop=0.6541,rmse_occ
+2c_udot_rmse,conf_may21_31,CycleAvg_108s_Rolling,0.6541,,,pct=-0.50;r=0.0274;link_avg=0.6600;old_stop=0.6541,rmse_occ
 2c_udot_rmse,conf_may21_31,PointQueue,0.5,,,pct=-23.93;r=0.5720;link_avg=0.6097;old_stop=0.5000,rmse_occ
-2c_udot_rmse,conf_may21_31,Newell_LTM,0.4853,,,pct=-26.17;r=0.6018;link_avg=0.5665;old_stop=0.4590,rmse_occ
+2c_udot_rmse,conf_may21_31,Newell_LTM,0.4853,,,pct=-26.18;r=0.6018;link_avg=0.5665;old_stop=0.4590,rmse_occ
 2c_udot_rmse,conf_may21_31,Godunov_CTM,0.4484,,,pct=-31.78;r=0.6341;link_avg=0.5662;old_stop=0.4484,rmse_occ
 2d_ca_grid,ca_5m_phase_grid,0.0-0.25|0.0-0.2,1.18,,,n_inc=9227;n_ctrl=9362;inc_rate=0.0118;ctrl_rate=0.0041;rr=2.910,percent
 2d_ca_grid,ca_5m_phase_grid,0.0-0.25|0.2-0.35,0.79,,,n_inc=126;n_ctrl=107;inc_rate=0.0079;ctrl_rate=0.0000;rr=NA_zero_ctrl,percent

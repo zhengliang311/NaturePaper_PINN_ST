@@ -1,0 +1,40 @@
+{
+  "project_name": "NaturePaper_PINN_ST",
+  "wsl_project_root": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST",
+  "codex_model": "gpt-6.3-astra",
+  "codex_effort": "ultra",
+  "codex_project": {
+    "codex_project_id": "01a05ac6-e4d6-7661-81c6-5cb1d4adc6ad",
+    "codex_project_title": "NaturePaper_PINN_ST",
+    "root_path": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST"
+  },
+  "web_expected_model": "6.3 Astra Pro",
+  "web_aliases": {
+    "revise_paper": "NaturePaper_PINN_ST-paper-gemini"
+  },
+  "model_routing": {
+    "antigravity": {
+      "harness_and_triage": "Neon",
+      "code_and_experiments": "Neon Harness + Codex gpt-6.3-astra (ultra)",
+      "analysis_writing_push": "Neon"
+    },
+    "codex_audit": {
+      "purpose": "code_project_data_verification",
+      "model": "gpt-6.3-astra",
+      "deep_effort": "ultra",
+      "quick_effort": "xhigh"
+    },
+    "web_reviewers": {
+      "diagnosis_and_strategy": {
+        "provider": "chatgpt_web",
+        "expected_model": "6.3 Astra Pro",
+        "effort": "max"
+      },
+      "paper_review": {
+        "provider": "gemini_web",
+        "expected_model": null
+      }
+    }
+  },
+  "updated_at": "2026-12-22T12:08:10+0800"
+}

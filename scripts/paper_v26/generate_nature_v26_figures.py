@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Master Nature Cities v26.0 Figure & Source Data Generator (ZERO new simulations).
+"""Master Nature Cities v26.1 Figure & Source Data Generator (ZERO new simulations).
 
 Upgrades vs v25.0:
   - Fig. 1 (NEW Nature Portfolio Overview & Conceptual Framework): Urban corridor spillback
     schematic, decoupled information-vs-cost clocks (Q1->Q2->Q3), 4-stage multi-scale methodology
     & evidence boundaries, and 2-regime mechanism synthesis (headroom vs guard saturation).
   - Fig. 2 (CONSOLIDATED Empirical Q1 Physics & Field Archives): Two-front kinematics, Peachtree
-    0.1-s trace & 148-cycle growth bounds, UDOT post-green arrival & 5-model matched-inflow RMSE
-    (1-step-fixed Newell LTM vs Godunov CTM), California 5-month cropped phase diagram & wedge
+    0.5-s trace & 148-cycle growth bounds, UDOT post-green arrival & 5-model matched-inflow RMSE
+    (clock-aligned Newell LTM vs Godunov CTM), California 5-month cropped phase diagram & wedge
     ratios, and grain-separated CA/Paris/Austin matched contrasts.
   - Fig. 3, Fig. 4, Fig. 6, FigS1_osm40: Verified publication-grade vector figures routed cleanly
     into `paper/figures_v26/` & `paper/source_data_v26/`.
@@ -57,9 +57,16 @@ def _install_v26_save_hook() -> None:
             ax0.set_position([p0.x0, p0.y0, p0.width + 0.014, p0.height])
             ax1.set_position([p1.x0 + 0.014, p1.y0, p1.width - 0.014, p1.height])
         for ax in fig.axes:
-            for t in ax.texts:
+            if stem == "Fig3":
+                # The inherited UDOT panel pairs a starred tick with a revision note.
+                labels = [tick.get_text() for tick in ax.get_xticklabels()]
+                if "LTM*" in labels:
+                    ax.set_xticklabels(["Newell-LTM" if s == "LTM*" else s for s in labels])
+            for t in [ax.title, *ax.texts]:
                 old = t.get_text()
                 new = _fix_ascii_minus_in_text(old)
+                if stem == "Fig3":
+                    new = new.replace(" (*fixed LTM)", "").replace("fixed-LTM", "Newell-LTM").replace("1-step-fixed", "Newell-LTM")
                 if new != old:
                     t.set_text(new)
             leg = ax.get_legend()
@@ -96,6 +103,21 @@ def _sanitize_fig4_source_data() -> None:
                 item["x_vals"] = [_clean(x) if isinstance(x, str) else x for x in item["x_vals"]]
 
 
+def _append_city_oneway_shares() -> None:
+    fn = "Source_Data_FigS1_osm40.csv"
+    cities = v25f.load_json(v25f.EV12 / "v12_b3_40city_true_directed_and_simplified_wcc.json")["cities"]
+    rows = []
+    v25f.add_series_rows(
+        fn, rows, "S1a_oneway", "city_oneway_share_pct",
+        [c["name"] for c in cities],
+        [c["oneway_share"] * 100.0 for c in cities],
+        auxs=[f"n_oneway/n_arterial={c['n_oneway_arterial_segments']}/{c['n_arterial_segments']}" for c in cities],
+        unit="percent",
+    )
+    with (OUT_SD / fn).open("a", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+
+
 def write_dictionary_and_manifest_v26() -> None:
     dict_rows = [
         [
@@ -106,12 +128,12 @@ def write_dictionary_and_manifest_v26() -> None:
         [
             "Source_Data_Fig2.csv",
             "panel, series, x, y, ci_lo, ci_hi, aux, unit",
-            "Two-front kinematic bounds (2a_kinematics), Peachtree 0.1-s peak trace & complete 148/148 cycle growth distribution with outward bounds plus Lankershim stop-to-move counts (2b), UDOT Signal 7181 arrival timing, 2-lane sensitivity contrasts, and self-contained 5-model matched-inflow RMSE using 1-step-fixed Newell LTM vs Godunov CTM (2c), complete 31-cell California 5-month 2D phase grid & monthly wedge crude ratios (2d), and grain-separated California 5-min, Paris 1-h reversal, and Austin 15-min matched contrasts (2e)",
+            "Two-front kinematic bounds (2a_kinematics), Peachtree 0.5-s exported peak trace from 0.1-s trajectories & complete 148/148 cycle growth distribution with outward bounds plus Lankershim stop-to-move counts (2b), UDOT Signal 7181 arrival timing, 2-lane sensitivity contrasts, and self-contained 5-model matched-inflow RMSE using clock-aligned Newell LTM vs Godunov CTM (2c), complete 31-cell California 5-month 2D phase grid & monthly wedge crude ratios (2d), and grain-separated California 5-min, Paris 1-h reversal, and Austin 15-min matched contrasts (2e)",
         ],
         [
             "Source_Data_Fig3.csv",
             "panel, series, x, y, ci_lo, ci_hi, aux, unit",
-            "Virtual 6-m loop FPR/FNR & 10-s alarm PPVs + UDOT fixed-LTM sub-cycle r (0.6018 vs CTM 0.6341) (3a), California fixed-clock 6-rung sharp 2^M AUROC bounds (3b), Nov 2024 2x2 conformal coverage vs singleton {1} alarm recall with sharp 29-missing deterministic marginal bounds (39.47%-40.46% vs 36.19%-37.09%, +2.38 pp disjoint) and tighter joint same-completion recall difference (+2.99 to +3.67 pp) & daily delayed Mondrian trace (3c), California {1} PPV frontier & Salt Lake City exact B_A sign flip (3d)",
+            "Virtual 6-m loop FPR/FNR & 10-s alarm PPVs + UDOT Newell-LTM sub-cycle r (0.6018 vs CTM 0.6341) (3a), California fixed-clock 6-rung sharp 2^M AUROC bounds (3b), Nov 2024 2x2 conformal coverage vs singleton {1} alarm recall with sharp 29-missing deterministic marginal bounds (39.47%-40.46% vs 36.19%-37.09%, +2.38 pp disjoint) and conservative outer same-completion recall difference (+2.99 to +3.67 pp across all feasible missing-alarm overlaps r in {0..3}) & daily delayed Mondrian trace (3c), California {1} PPV frontier & Salt Lake City exact B_A sign flip (3d)",
         ],
         [
             "Source_Data_Fig4.csv",
@@ -121,17 +143,17 @@ def write_dictionary_and_manifest_v26() -> None:
         [
             "Source_Data_Fig5.csv",
             "panel, series, x, y, ci_lo, ci_hi, aux, unit",
-            "Legal end-to-end through-lane connected queue-extension taxonomy n=600 (1-s primary vs 5-s sensitivity & Stage-1 pre-70s hits) (5a), Stage-2 pre-actuation observability separating probe vs singleton-alert denominators (5b), direct per-probe delay attribution comparing pre-70 s already-hit vs unresolved probes (BCN 37 pre-70 s +7.37 [64.8%] vs 7 unresolved +4.00 [2.87x/probe]; SLC 0% +8.03 spans 0; SLC 20% exact 0.000) (5c), single-target 3-world all-event coverage across Censored, Probe-wt., and Gated plus complete 4-world true online vs fixed-future audit (5d)",
+            "Legal end-to-end through-lane connected queue-extension taxonomy n=600 (1-s primary vs 5-s sensitivity & Stage-1 pre-70s hits) (5a), Stage-2 pre-actuation observability separating probe vs singleton-alert denominators (5b), direct per-probe delay attribution comparing pre-70 s already-hit vs unresolved probes (BCN 37 pre-70 s +7.37 [64.8%] vs 7 unresolved +4.00 [2.87x/probe]; SLC 0% +8.03 spans 0; SLC 20% pre-70 s zero delay with 7/8 lagged-guard saturation) (5c), single-target 3-world all-event coverage across Censored, Probe-wt., and Gated plus complete 4-world true online vs fixed-future audit (5d)",
         ],
         [
             "Source_Data_Fig6.csv",
             "panel, series, x, y, ci_lo, ci_hi, aux, unit",
-            "Closed-loop probing decomposition (G-P = [B-P] + [G-B]) & strong-baseline G-A alongside pre-registered unseen out-of-sample histories (BCN 0% OOS + 5-s noisy sensor confusion counts + BCN 20% OOS), Fieller recovery CIs and complete 20-history paired vectors for all arms (6a), BCN 0% single-probe time x approach x cohort breakdown (+4.08 arterial / +1.60 crit. cross / +1.33 up. cross = +7.00 later departures) + cycle-by-cycle signal-offset persistence (43/44 first & last cycles, 39/44 all cycles, med 19 s first / 10 s cross-cycle) & shift-clock delta J(h) (6b), full-policy shift delay changes vs fixed timing with exact t19 95% CIs (6c), BCN 0% direct paired approach contrasts around zero including Gated - Always (+39.92) & Gated - Probe-wt. (-10.84) with unified 4-class Bonferroni simultaneous 95% CIs (6d)",
+            "Closed-loop probing decomposition (G-P = [B-P] + [G-B]) & strong-baseline G-A alongside pre-registered unseen out-of-sample histories (BCN 0% OOS + 5-s noisy sensor confusion counts + BCN 20% OOS), Fieller recovery CIs and 20-history paired vectors for all closed-loop, cancel-only and unseen OOS arms (Ex-ante exported as shift-mean summary) (6a), BCN 0% single-probe time x approach x cohort breakdown (+4.08 arterial / +1.60 crit. cross / +1.33 up. cross = +7.00 later departures) + cycle-by-cycle signal-offset persistence (43/44 first & last cycles, 39/44 all cycles, med 19 s first / 10 s cross-cycle) & shift-clock delta J(h) (6b), full-policy shift delay changes vs fixed timing with exact t19 95% CIs (6c), BCN 0% direct paired approach contrasts around zero including Gated - Always (+39.92) & Gated - Probe-wt. (-10.84) with unified 4-class Bonferroni simultaneous 95% CIs (6d)",
         ],
         [
             "Source_Data_FigS1_osm40.csv",
             "panel, series, x, y, ci_lo, ci_hi, aux, unit",
-            "Complete 40-city quad-scale OSM geometric context (no traffic outcomes; all 40 cities across L_all, L_sig, L_sig_dir, L_major, oneway %, and WCC counts) (S1a), 20-city display dumbbell (S1b), raw-vertex vs degree-2-simplified Boeing WCC vs 40-m path counts & regional descriptive shares (S1c)",
+            "Complete 40-city quad-scale OSM geometric context (no traffic outcomes; all 40 cities across L_all, L_sig, L_sig_dir, L_major, WCC counts and city_oneway_share_pct exported for all 40 cities) (S1a), 20-city display dumbbell (S1b), raw-vertex vs degree-2-simplified Boeing WCC vs 40-m path counts & regional descriptive shares (S1c)",
         ],
     ]
     with (OUT_SD / "Source_Data_Dictionary.csv").open("w", newline="", encoding="utf-8") as f:
@@ -163,6 +185,7 @@ def main() -> int:
     fig56_mod.build_fig5(v25f)
     fig56_mod.build_fig6(v25f)
     v25f.build_figs1_osm40()
+    _append_city_oneway_shares()
     write_dictionary_and_manifest_v26()
     return 0
 

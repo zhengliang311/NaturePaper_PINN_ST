@@ -761,7 +761,7 @@ panel,series,x,y,ci_lo,ci_hi,aux,unit
 6b_post_cohort_4x3,bcn_post_window_cohort_post_win,downstream_cross,0.000988,-0.001707,0.003684,P_W=0.5949,veh_h_per_shift
 6b_signal_offset,bcn_signal_offset_persistence,first_cycle_nz,43.0,,,of_44;2x2=1/0/0/43,probes_or_seconds
 6b_signal_offset,bcn_signal_offset_persistence,last_cycle_nz,43.0,,,of_44,probes_or_seconds
-6b_signal_offset,bcn_signal_offset_persistence,all_post_cycles_nz,39.0,,,of_44;min_frac=0.80,probes_or_seconds
+6b_signal_offset,bcn_signal_offset_persistence,all_post_cycles_nz,39.0,,,of_44;min_frac=0.00,probes_or_seconds
 6b_signal_offset,bcn_signal_offset_persistence,med_first_s,19.0,,,min=1;max=45,probes_or_seconds
 6b_signal_offset,bcn_signal_offset_persistence,med_cross_cycle_s,10.0,,,min=1;max=41,probes_or_seconds
 6b_signal_offset,bcn_signal_offset_persistence,med_last_s,13.0,,,min=1;max=45,probes_or_seconds
@@ -2033,7 +2033,7 @@ panel,series,x,y,ci_lo,ci_hi,aux,unit
 6c,always_meter,slc_b0,-22.698,-42.381,-3.014,diff_vehh=-233.77,pct_shift_vs_fixed
 6c,always_meter,slc_b20,-13.299,-35.134,8.536,diff_vehh=-119.36,pct_shift_vs_fixed
 6c,always_meter,bcn1875_b0,-14.517,-16.629,-12.404,diff_vehh=-93.16,pct_shift_vs_fixed
-6c,ex_ante_net_benefit,slc_b0,-21.855,-41.418,-2.291,diff_vehh=-225.09,pct_shift_vs_fixed
+6c,ex_ante_net_benefit,slc_b0,-21.854643,-41.418396,-2.29089,diff_vehh=-225.084816,pct_shift_vs_fixed
 6c,ex_ante_net_benefit,slc_b20,6.852,-13.242,26.946,diff_vehh=61.50,pct_shift_vs_fixed
 6c,ex_ante_net_benefit,bcn1875_b0,-14.517,-16.629,-12.404,diff_vehh=-93.16,pct_shift_vs_fixed
 6c,censored_updating,slc_b0,-19.718,-35.37,-4.066,diff_vehh=-203.08,pct_shift_vs_fixed
@@ -2059,7 +2059,7 @@ panel,series,x,y,ci_lo,ci_hi,aux,unit
 6d_direct_paired,bcn_probe_wt_minus_censored,main_affected__probe_wt_minus_censored,5.738443,0.1288,11.3481,"approach=main_affected;pair=probe_wt_minus_censored;ci_method=bonferroni_4class;marg_t19=[+1.4823,+9.9946];P_W=2.8381e-03",veh_h_per_shift_sim95_bonf
 6d_direct_paired,bcn_probe_wt_minus_censored,crit_cross__probe_wt_minus_censored,5.189368,2.0482,8.3306,"approach=crit_cross;pair=probe_wt_minus_censored;ci_method=bonferroni_4class;marg_t19=[+2.8060,+7.5727];P_W=1.6403e-04",veh_h_per_shift_sim95_bonf
 6d_direct_paired,bcn_probe_wt_minus_censored,upstream_cross__probe_wt_minus_censored,3.030079,-3.1866,9.2468,"approach=upstream_cross;pair=probe_wt_minus_censored;ci_method=bonferroni_4class;marg_t19=[-1.6867,+7.7469];P_W=6.0207e-02",veh_h_per_shift_sim95_bonf
-6d_direct_paired,bcn_probe_wt_minus_censored,downstream_cross__probe_wt_minus_censored,0.000406,-0.0021,0.003,"approach=downstream_cross;pair=probe_wt_minus_censored;ci_method=bonferroni_4class;marg_t19=[-0.0015,+0.0023];P_W=9.6790e-01",veh_h_per_shift_sim95_bonf
+6d_direct_paired,bcn_probe_wt_minus_censored,downstream_cross__probe_wt_minus_censored,0.000406,-0.0021,0.003,"approach=downstream_cross;pair=probe_wt_minus_censored;ci_method=bonferroni_4class;marg_t19=[-0.0015,+0.0023];W=94.5;P_W=0.9839",veh_h_per_shift_sim95_bonf
 6d_direct_paired,bcn_gated_minus_always,main_affected__gated_minus_always,18.312351,8.3293,28.2954,"approach=main_affected;pair=gated_minus_always;ci_method=bonferroni_4class;marg_t19=[+10.7379,+25.8868];P_W=6.2943e-05",veh_h_per_shift_sim95_bonf
 6d_direct_paired,bcn_gated_minus_always,crit_cross__gated_minus_always,18.498085,8.4653,28.5309,"approach=crit_cross;pair=gated_minus_always;ci_method=bonferroni_4class;marg_t19=[+10.8859,+26.1103];P_W=1.9073e-06",veh_h_per_shift_sim95_bonf
 6d_direct_paired,bcn_gated_minus_always,upstream_cross__gated_minus_always,3.108905,0.2154,6.0024,"approach=upstream_cross;pair=gated_minus_always;ci_method=bonferroni_4class;marg_t19=[+0.9135,+5.3043];P_W=6.3896e-03",veh_h_per_shift_sim95_bonf

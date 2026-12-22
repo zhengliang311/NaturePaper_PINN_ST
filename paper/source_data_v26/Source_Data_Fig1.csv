@@ -13,8 +13,8 @@ panel,series,x,y,ci_lo,ci_hi,aux,unit
 1c_regime_synthesis,gating_delay_savings_and_bounds,bcn0_insample_B_minus_P,-10.841375,,,cancel_only_isolation,veh_h_per_shift
 1c_regime_synthesis,gating_delay_savings_and_bounds,bcn0_insample_G_minus_B,0.0,,,exact_zero_feedback_residual,veh_h_per_shift
 1c_regime_synthesis,gating_delay_savings_and_bounds,bcn0_oos_G_minus_P,-10.701461,,,fieller=61.6pct;unseen_n20,veh_h_per_shift
-1c_regime_synthesis,gating_delay_savings_and_bounds,bcn0_oos_Gnoisy_minus_P,-8.816721,,,fieller=50.8pct;lag5s_fn10_fp2,veh_h_per_shift
+1c_regime_synthesis,gating_delay_savings_and_bounds,bcn0_oos_Gnoisy_minus_P,-8.816721,,,fieller=50.8pct;lag5s_fn10_fp2;Gnoisy_minus_G=+1.884740,veh_h_per_shift
 1c_regime_synthesis,gating_delay_savings_and_bounds,bcn20_oos_G_minus_P,-6.492816,,,fieller=66.9pct;rossello_20pct,veh_h_per_shift
-1c_regime_synthesis,gating_delay_savings_and_bounds,bcn0_insample_G_minus_A,39.919531,,,strong_baseline_bound_all_3_active_pos,veh_h_per_shift
+1c_regime_synthesis,gating_delay_savings_and_bounds,bcn0_insample_G_minus_A,39.919531,,,strong_baseline_bound_3of4_classes_sim_pos,veh_h_per_shift
 1c_regime_synthesis,gating_delay_savings_and_bounds,slc0_G_minus_P,-29.403762,,,lag_sat=5/7;cov=68.2pct;PW=0.5000,veh_h_per_shift
 1c_regime_synthesis,gating_delay_savings_and_bounds,slc20_G_minus_P,0.0,,,lag_sat=7/8;cov=72.8pct;PW=—,veh_h_per_shift

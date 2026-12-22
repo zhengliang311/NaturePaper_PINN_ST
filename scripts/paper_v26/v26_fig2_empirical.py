@@ -3,10 +3,10 @@
 
 Consolidates all empirical Q1 propagation results cleanly:
   - 2a (top-left): Two-front kinematic reach & post-reopening shadow bounds (Phi, Psi, w_sec < gamma w).
-  - 2b (top-right): Peachtree 0.1-s rear-bumper peak trace (+44.7 m at +9.5 s) & complete 148/148
+  - 2b (top-right): Peachtree 0.5-s rear-bumper peak trace (+44.7 m at +9.5 s) & complete 148/148
     cycle distribution with outward bounds + Lankershim stop-to-move counts.
   - 2c (mid-left): UDOT Signal 7181 strict post-green arrival share (43.5%) & 5-model matched-inflow
-    stop-zone RMSE (Godunov-CTM 0.448 vs 1-step-fixed Newell-LTM 0.485 vs Point-queue 0.500).
+    stop-zone RMSE (Godunov-CTM 0.448 vs clock-aligned Newell-LTM 0.485 vs Point-queue 0.500).
   - 2d (mid-right): California 5-month cropped (Phi, s/w) shadow phase diagram & monthly wedge ratios.
   - 2e (bottom full-width): Grain-separated cross-city matched contrasts (CA 5-min speed drops & broad
     shadow, Paris 1-h occupancy first-hit narrow-shadow reversal -8.72 pp, Austin 15-min Bluetooth).
@@ -80,7 +80,7 @@ def build_fig2(mod: Any) -> None:
     add_sr(fn, rows, "2a_kinematics", "open_interval_contact", [t_hit, t_clr_L], [L_open, L_open], unit="arb_units")
 
     # ------------------------------------------------------------------
-    # 2b (top-right): Peachtree 0.1-s trace + complete 148/148 distribution
+    # 2b (top-right): Peachtree 0.5-s trace from 0.1-s trajectories + complete 148/148 distribution
     # ------------------------------------------------------------------
     sub_b = GridSpecFromSubplotSpec(2, 1, subplot_spec=gs[0, 1], height_ratios=[1.02, 1.06], hspace=0.72)
     ax_b1 = fig.add_subplot(sub_b[0])
@@ -99,7 +99,7 @@ def build_fig2(mod: Any) -> None:
     ax_b1.set_ylim(0, tr["L_official_m"] * 1.22)
     ax_b1.set_xlabel("Time from green onset (s)", fontsize=5.3)
     ax_b1.set_ylabel("Queue tail (m)", fontsize=5.3)
-    ax_b1.set_title("Peachtree 0.1-s trajectory (peak cycle) & 148-cycle growth", fontsize=5.95, pad=4)
+    ax_b1.set_title("Peachtree 0.5-s peak trace and 148-cycle growth", fontsize=5.95, pad=4)
     ax_b1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", fontsize=4.20, ncol=2)
     add_sr(fn, rows, "2b_trace", "peachtree_max_trace_05s", t_rel, q_rb, auxs=[f"L={tr['L_official_m']}"] * len(t_rel), unit="m")
 
@@ -180,17 +180,16 @@ def build_fig2(mod: Any) -> None:
         ("CycleAvg_4h_Const", "Cycle-avg 4 h"),
         ("CycleAvg_108s_Rolling", "Cycle-avg 108 s"),
         ("PointQueue", "Point-queue"),
-        ("Newell_LTM", "Newell-LTM (fixed)"),
+        ("Newell_LTM", "Newell-LTM"),
         ("Godunov_CTM", "Godunov-CTM"),
     ]
     yu = np.arange(len(m_keys)); hu = 0.34
     dv = [float(dev_f[k]["rmse_stopzone_daymean"]) for k, _ in m_keys]
     cv = [float(cnf_f[k]["rmse_stopzone_daymean"]) for k, _ in m_keys]
-    c_ref = cv[0]
+    pct_vs_ref = [float(cnf_f[k]["vs_4h_const_stopzone_pct"]) for k, _ in m_keys]
     ax_u2.barh(yu - hu / 2, dv, height=hu, color=mod.C_NAVY, alpha=0.88, label="May 1–18 (28 app.-d)")
     ax_u2.barh(yu + hu / 2, cv, height=hu, color=mod.C_TEAL, alpha=0.90, label="May 21–31 (18 app.-d)")
-    for i, (k, lb) in enumerate(m_keys):
-        pct = 100.0 * (cv[i] - c_ref) / c_ref
+    for i, pct in enumerate(pct_vs_ref):
         pct_str = f"{pct:+.1f}%".replace("-", "\u2212")
         tag = f"{cv[i]:.3f} ({pct_str})" if i > 0 else f"{cv[i]:.3f} (ref)"
         ax_u2.text(max(dv[i], cv[i]) + 0.015, i, tag, va="center", fontsize=4.50, color=mod.C_SLATE, fontweight="bold" if i == 4 else "normal")
@@ -199,7 +198,7 @@ def build_fig2(mod: Any) -> None:
     ax_u2.set_xlabel(r"10-s stop-zone RMSE ($\min(1, Q/K_{\mathrm{zone}})$ or terminal cell)", fontsize=5.1)
     ax_u2.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.94, edgecolor="none", fontsize=4.25)
     add_sr(fn, rows, "2c_udot_rmse", "dev_may01_18", [k for k, _ in m_keys], dv, auxs=[f"link_avg={dev_f[k]['rmse_link_daymean']:.4f};old_stop={dev_old[k]['rmse_stopzone_daymean']:.4f}" for k, _ in m_keys], unit="rmse_occ")
-    add_sr(fn, rows, "2c_udot_rmse", "conf_may21_31", [k for k, _ in m_keys], cv, auxs=[f"pct={100.0*(cv[i]-c_ref)/c_ref:+.2f};r={cnf_f[k]['pearson_r_stopzone']:.4f};link_avg={cnf_f[k]['rmse_link_daymean']:.4f};old_stop={cnf_old[k]['rmse_stopzone_daymean']:.4f}" for i, (k, _) in enumerate(m_keys)], unit="rmse_occ")
+    add_sr(fn, rows, "2c_udot_rmse", "conf_may21_31", [k for k, _ in m_keys], cv, auxs=[f"pct={pct_vs_ref[i]:+.2f};r={cnf_f[k]['pearson_r_stopzone']:.4f};link_avg={cnf_f[k]['rmse_link_daymean']:.4f};old_stop={cnf_old[k]['rmse_stopzone_daymean']:.4f}" for i, (k, _) in enumerate(m_keys)], unit="rmse_occ")
 
     # ------------------------------------------------------------------
     # 2d (mid-right): California cropped 5-min phase diagram + monthly wedge ratios

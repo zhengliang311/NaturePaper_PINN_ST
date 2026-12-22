@@ -108,6 +108,8 @@ def build_fig1(mod: Any) -> None:
     b1_bp = float(b1["paired_contrasts_20hist"]["Cancel_Only_minus_Aug_IPW20"]["total"]["mean"])
     b1_gb = float(b1["paired_contrasts_20hist"]["Cond_Gated_minus_Cancel_Only"]["total"]["mean"])
     b1_ga = float(b1["paired_contrasts_20hist"]["Cond_Gated_minus_Always"]["total"]["mean"])
+    b1_ga_classes = b1["paired_contrasts_20hist"]["Cond_Gated_minus_Always"]["classes"]
+    b1_ga_sim_pos = sum(c["sim_ci95_bonf_full"][0] > 0 for c in b1_ga_classes.values())
     b1_rec = float(b1["fieller_surcharge_recovery_G"]["point_pct"])
     b1_dg = b1["new_arm_diagnostics"]["Cond_PreAct_Gated_IPW20"]
     b1_sg = float(b1["shift_exec_green_delta_G_minus_P_s"]["mean"])
@@ -115,9 +117,11 @@ def build_fig1(mod: Any) -> None:
     o0_gp = float(o0["paired_contrasts_20hist"]["Cond_Gated_minus_Aug_IPW20"]["total"]["mean"])
     o0_rec = float(o0["fieller_surcharge_recovery_G"]["point_pct"])
     o0_np = float(o0["paired_contrasts_20hist"]["SensorNoise_minus_Aug_IPW20"]["total"]["mean"])
+    o0_ng = float(o0["paired_contrasts_20hist"]["SensorNoise_minus_Cond_Gated"]["total"]["mean"])
     o0_nrec = float(o0["fieller_surcharge_recovery_G_noisy"]["point_pct"])
     o20_gp = float(o20["paired_contrasts_20hist"]["Cond_Gated_minus_Aug_IPW20"]["total"]["mean"])
     o20_rec = float(o20["fieller_surcharge_recovery_G"]["point_pct"])
+    exact_rec = (b1_rec, o0_rec, o20_rec)
 
     s0_gp = float(s0["paired_contrasts_20hist"]["Cond_Gated_minus_Aug_IPW20"]["total"]["mean"])
     s2_gp = float(s2["paired_contrasts_20hist"]["Cond_Gated_minus_Aug_IPW20"]["total"]["mean"])
@@ -271,7 +275,7 @@ def build_fig1(mod: Any) -> None:
         ),
         (
             15.10, "#FAF5FF", mod.C_PURPLE, "Stage 4 · Closed-loop (Q3)",
-            "SHA-256 frozen mechanism & OOS\n• Cancel-only split (60 hist.):\n  $(G-P) = (B-P) + (G-B)$\n• 40 unseen BCN histories:\n  0%, 5-s noisy sensor, 20% OSM\n• Symmetric audit vs Always ($A$)",
+            "Pre-registered mechanism & OOS\n• Cancel-only split (60 hist.):\n  $(G-P) = (B-P) + (G-B)$\n• 40 unseen BCN histories:\n  0%, 5-s noisy sensor, 20% OSM\n• Symmetric audit vs Always ($A$)",
             "Output: gating boundary & rule\n(Fig. 6, Table 1; Tables S9–S10)",
         ),
     ]
@@ -318,9 +322,9 @@ def build_fig1(mod: Any) -> None:
     o20_ga = float(v25_2["strata"]["bcn1875_b20_oos"]["paired_contrasts_20hist"]["Cond_Gated_minus_Always"]["total"]["mean"])
     bar_items = [
         ("In-sample 0% ($G-P$)", b1_gp, f"{_u(b1_gp)} ({b1_rec:.1f}% rec.)", mod.C_NAVY),
-        ("Cancel-only ($B-P$)", b1_bp, f"{_u(b1_bp)} ($G-B={b1_gb:+.2f}$)", mod.C_PURPLE),
+        ("Cancel-only ($B-P$)", b1_bp, f"{_u(b1_bp)} (in-sample 0%)", mod.C_PURPLE),
         ("Unseen 0% OOS ($G-P$)", o0_gp, f"{_u(o0_gp)} ({o0_rec:.1f}% rec.)", mod.C_BLUE),
-        ("Unseen 0% noisy ($G_{{\\mathrm{{n}}}}-P$)", o0_np, f"{_u(o0_np)} ({o0_nrec:.1f}% rec.)", mod.C_TEAL),
+        ("Unseen 0% noisy ($G_{\\mathrm{noisy}}-P$)", o0_np, f"{_u(o0_np)} ({o0_nrec:.1f}% rec.)", mod.C_TEAL),
         ("Unseen 20% OSM ($G-P$)", o20_gp, f"{_u(o20_gp)} ({o20_rec:.1f}% rec.)", mod.C_AMBER),
     ]
     x_zero = 6.95
@@ -340,8 +344,9 @@ def build_fig1(mod: Any) -> None:
         5.97, 1.04,
         f"In-sample BCN 0%: only {b1_dg['n_cancelled_lagged_obs_up_rho_ge_065']}/{b1_dg['n_cancelled_preact_probes']} cancelled probes hit saturated guards "
         f"({b1_dg['n_cancelled_nonzero_exec_green_delta_vs_P']}/{b1_dg['n_cancelled_preact_probes']} shifted green: {_u(b1_sg, 1)} s/shift).\n"
-        f"Strong-baseline bound: gating recovers probing overhead rather than beating constant protection;\n"
-        f"vs always metering ($G-A$), delay rises $+{b1_ga:.2f}$ in-sample (unseen $+{o0_ga:.2f}$ / $+{o20_ga:.2f}$ veh-h/shift).",
+        f"With exact sensing, cancellation recovers {min(exact_rec):.1f}%–{max(exact_rec):.1f}% ($G-B={b1_gb:.2f}$). "
+        f"Noisy sensing recovers {o0_nrec:.1f}% ($G_{{\\mathrm{{noisy}}}}-G={o0_ng:+.2f}$).\n"
+        f"Compared with always metering ($G-A$), delay rises $+{b1_ga:.2f}$ in-sample (unseen $+{o0_ga:.2f}$ / $+{o20_ga:.2f}$ veh-h/shift).",
         ha="center", va="center", fontsize=4.68, fontweight="bold", color="#7F1D1D", linespacing=1.22, zorder=5,
     )
 
@@ -393,8 +398,8 @@ def build_fig1(mod: Any) -> None:
         [b1_gp, b1_bp, b1_gb, o0_gp, o0_np, o20_gp, b1_ga, s0_gp, s2_gp],
         auxs=[
             f"fieller={b1_rec:.1f}pct;lag_sat=4/36;green_chg=35/36", "cancel_only_isolation", "exact_zero_feedback_residual",
-            f"fieller={o0_rec:.1f}pct;unseen_n20", f"fieller={o0_nrec:.1f}pct;lag5s_fn10_fp2", f"fieller={o20_rec:.1f}pct;rossello_20pct",
-            "strong_baseline_bound_all_3_active_pos", f"lag_sat=5/7;cov={s0_cov:.1f}pct;PW=0.5000", f"lag_sat=7/8;cov={s2_cov:.1f}pct;PW=—",
+            f"fieller={o0_rec:.1f}pct;unseen_n20", f"fieller={o0_nrec:.1f}pct;lag5s_fn10_fp2;Gnoisy_minus_G={o0_ng:+.6f}", f"fieller={o20_rec:.1f}pct;rossello_20pct",
+            f"strong_baseline_bound_{b1_ga_sim_pos}of{len(b1_ga_classes)}_classes_sim_pos", f"lag_sat=5/7;cov={s0_cov:.1f}pct;PW=0.5000", f"lag_sat=7/8;cov={s2_cov:.1f}pct;PW=—",
         ],
         unit="veh_h_per_shift",
     )

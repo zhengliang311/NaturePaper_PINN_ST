@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""v26.0 Bounded Technical, Editorial, Visual, Curated-SI & Source-Data Integrity Check.
+"""v26.1 Bounded Technical, Editorial, Visual, Curated-SI & Source-Data Integrity Check.
 
 Explicit scope boundary: Passing this script verifies the specific internal assertions coded
-below (Lean 4 compilation of 30 finite algebraic propositions with zero warnings, 172 contract
-unit tests across v10..v26 with zero skips, Option B streamlined MainProse <= 3,000 canonical /
-<= 3,100 raw whitespace words, Abstract <= 150 words, Methods <= 1,500 words, 50/50 sequential
-verified references, bespoke Nature Portfolio Fig. 1 + consolidated Q1 Fig. 2 + upgraded Fig. 5
-with zero PyMuPDF overlaps across all 7 PDFs, curated <= 18-page SI with Page 1 Executive
-Evidence Dossier and Tables S1–S11 + synced Algorithms S1–S2 + vector Fig. S1, zero stale v25
-table/note/figure leaks, embedded Fig. 6 Arial floor >= 6.10 pt, pointwise manifest-to-CSV
-Source Data parity, strict zero right-margin overflows [x1 <= 544 pt], zero sparse interior
-pages, and byte-exact preservation of the v25 pre-dispatch cryptographic protocol freeze).
+below (Lean 4 compilation of 30 finite algebraic propositions with zero warnings and zero custom
+axioms, 177 contract unit tests across v10..v26 with zero skips, Option B streamlined MainProse
+<= 3,000 canonical / <= 3,100 raw whitespace words, Abstract <= 150 words, Methods <= 1,500 words,
+50/50 sequential verified references from `v26_verified_bibliography.json`, bespoke Nature
+Portfolio Fig. 1 + consolidated Q1 Fig. 2 + upgraded Fig. 5 with zero PyMuPDF overlaps across all
+7 PDFs, curated <= 18-page SI with Page 1 Executive Evidence Dossier and Tables S1–S11 + unified
+single-source Algorithms S1–S2 + vector Fig. S1, zero stale v25 table/note/figure leaks, zero OOD
+revision scars, embedded Fig. 6 Arial floor >= 6.10 pt, pointwise manifest-to-CSV Source Data
+parity + key `aux` invariants, strict zero right-margin overflows [x1 <= 544 pt], zero sparse
+interior pages, and byte-exact preservation of the v25 pre-dispatch cryptographic protocol freeze).
 It does NOT substitute for independent peer review or field trials.
 """
 
@@ -35,7 +36,7 @@ SI_MD = ROOT / "paper/supplementary_information_v26.md"
 SI_TEX = ROOT / "paper/supplementary_information_v26.tex"
 MS_PDF = ROOT / "paper/manuscript_v26_nature_cities.pdf"
 SI_PDF = ROOT / "paper/supplementary_information_v26.pdf"
-BIB_JSON = ROOT / "paper/v25_verified_bibliography.json"
+BIB_JSON = ROOT / "paper/v26_verified_bibliography.json"
 FIG_DIR = ROOT / "paper/figures_v26"
 SD_DIR = ROOT / "paper/source_data_v26"
 LEAN_BASE = ROOT / "formal_proofs/CascadeWaveTheorems.lean"
@@ -53,7 +54,7 @@ def word_count(text: str) -> int:
 
 def check_lean() -> list[str]:
     errs = []
-    lean_bin = shutil.which("lean") or r"C:\Users\Liang\.elan\bin\lean.EXE"
+    lean_bin = shutil.which("lean") or str(Path.home() / ".elan" / "bin" / ("lean.exe" if os.name == "nt" else "lean"))
     total_thm = 0
     for lf, exp_n in ((LEAN_BASE, 29), (LEAN_V24, 1)):
         if not lf.exists():
@@ -90,8 +91,8 @@ def check_pytest() -> list[str]:
     )
     if r.returncode != 0:
         return [f"pytest failed:\n{r.stdout}\n{r.stderr}"]
-    if "174 passed" not in r.stdout or "skipped" in r.stdout:
-        return [f"Expected 174 passed (0 skipped) in pytest output, got: {r.stdout.strip()}"]
+    if "177 passed" not in r.stdout or "skipped" in r.stdout:
+        return [f"Expected 177 passed (0 skipped) in pytest output, got: {r.stdout.strip()}"]
     return []
 
 
@@ -145,8 +146,8 @@ def check_manuscript_and_si() -> list[str]:
         errs.append(f"Abstract exceeds 150 words: {abs_wc} / ws={len(abs_txt.split())}")
     if prose_wc > 3000 or ws_wc > 3100:
         errs.append(f"Option B MainProse budget exceeded: canonical={prose_wc} (<=3000), ws={ws_wc} (<=3100)")
-    if meth_wc > 3000:
-        errs.append(f"Methods exceeds 3,000 words: {meth_wc}")
+    if meth_wc > 1500:
+        errs.append(f"Methods exceeds 1,500 words: {meth_wc}")
 
     if "[@" in ms or "[@" in si:
         errs.append("Unresolved [@key] token found")
@@ -171,6 +172,8 @@ def check_manuscript_and_si() -> list[str]:
         r"asymptotic_normal", r"Cond_PreAct_Gated", r"Censored_PreAct_Obs",
         r"Cancel_Only_PreAct", r"Cond_PreAct_SensorNoise", r"Pending closed-loop",
         r"50\.2%", r"\+ \+", r"SIFIG:", r"/tmp/",
+        r"1-step-fixed", r"fixed-LTM", r"fixed Newell LTM", r"\bTier-2\b",
+        r"guard_saturated_all_8", r"min_frac=0\.80",
     ]
     for pat in banned_common:
         for lbl, txt in (("MS", prose_check), ("SI", si)):
@@ -190,6 +193,7 @@ def check_manuscript_and_si() -> list[str]:
         "2.99", "3.67", "0.4853", "0.4484", "0.5662", "84 distinct vehicles", "8.9 s",
         "+7.37", "64.8%", "2.87", "+4.0783", "+1.5970", "43/44", "39/44", "19.0 s",
         "+191", "+767", "-10.84", "+39.92", "0.5000", "0/960",
+        "0.9839", "66.4%", "-225.08", "-21.85\\%", "103,929/132,590", "5.53%",
     ):
         if req_si not in si:
             errs.append(f"Missing required v26 SI content `{req_si}`")
@@ -200,7 +204,7 @@ def check_manuscript_and_si() -> list[str]:
         "+13.96", "+48.52", "-54.49", "+7.37", "64.8%", "+4.08", "+1.60", "43/44",
         "-10.84", "+39.92", "77.7%", "2.99", "3.67", "0.485", "0.448",
         "Proposition 30", "Tables S9a–b", "Tables S10a–b", "Table S11",
-        "Natural Earth 1:110 million",
+        "Natural Earth 1:110 million", "66481–66519", "92974–93006", "5.53%", "-21.85\\%",
     ):
         if req_ms not in ms:
             errs.append(f"Missing required v26 manuscript content `{req_ms}`")
@@ -372,7 +376,7 @@ def main() -> int:
     total = 0
     for name, fn in (
         ("LEAN4_30_THEOREMS_ZERO_WARN", check_lean),
-        ("PYTEST_174_CONTRACTS", check_pytest),
+        ("PYTEST_177_CONTRACTS", check_pytest),
         ("MANUSCRIPT_SI_BIB_PARITY_JARGON", check_manuscript_and_si),
         ("EVIDENCE_FIGS_POINTWISE_PDF_S1", check_evidence_figs_and_pdfs),
     ):
