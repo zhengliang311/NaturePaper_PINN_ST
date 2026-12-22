@@ -1,0 +1,18 @@
+{"event": "RUN_STARTED", "experiment_id": "PINN-MOVING-SHOCK-PHASE-MATCHED-FV-CONTINUUM-COMPARATOR-v0.1", "planned_budget": {"backward_passes": 0, "godunov_cell_updates": 258048000, "godunov_runs": 768, "godunov_total_time_steps": 215040, "optimizer_steps": 0, "terminal_error_evaluations": 768, "training_runs": 0}, "source_revision": "8b4b487ef1f44b4a6cdaf2572bdb7d23f6a730b4", "time_utc": "2026-09-19T22:52:03.760798+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9999999999952879, "scenario_id": "MS01", "time_utc": "2026-09-19T22:52:46.128554+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9999999999989174, "scenario_id": "MS02", "time_utc": "2026-09-19T22:53:27.624555+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9999999995165445, "scenario_id": "MS03", "time_utc": "2026-09-19T22:54:09.552133+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 1.0000000000080933, "scenario_id": "MS04", "time_utc": "2026-09-19T22:54:51.738557+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9999999936669213, "scenario_id": "MS05", "time_utc": "2026-09-19T22:55:33.355528+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9769020266697946, "scenario_id": "MS06", "time_utc": "2026-09-19T22:56:14.929327+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9999994657333641, "scenario_id": "MS07", "time_utc": "2026-09-19T22:56:57.043648+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9999999993153599, "scenario_id": "MS08", "time_utc": "2026-09-19T22:57:39.100307+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9999999999991848, "scenario_id": "MS09", "time_utc": "2026-09-19T22:58:20.852311+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9999999999988979, "scenario_id": "MS10", "time_utc": "2026-09-19T22:59:03.071329+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9999999999867418, "scenario_id": "MS11", "time_utc": "2026-09-19T22:59:46.173622+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 1.000000000009192, "scenario_id": "MS12", "time_utc": "2026-09-19T23:00:27.930509+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 1.0000000000155813, "scenario_id": "MS13", "time_utc": "2026-09-19T23:01:10.981968+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 1.0000000000071791, "scenario_id": "MS14", "time_utc": "2026-09-19T23:01:53.063507+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.990033242058605, "scenario_id": "MS15", "time_utc": "2026-09-19T23:02:35.163364+00:00"}
+{"continuum_comparator_qualified": true, "event": "SCENARIO_COMPLETED", "qualification_order": 0.9900332420613798, "scenario_id": "MS16", "time_utc": "2026-09-19T23:03:16.519467+00:00"}
+{"event": "RUN_COMPLETED", "rejected_scenarios": [], "status": "CONTINUUM_COMPARATOR_QUALIFIED", "time_utc": "2026-09-19T23:03:16.541856+00:00"}

@@ -1,0 +1,116 @@
+{
+  "diagnostic_role": "TECHNICAL_LOG_RECOVERY_NOT_A_SCIENTIFIC_REPLICATE",
+  "source_revision": "19c01e32d10fb29ab1fe133b2ed8df57d8867477",
+  "remote_directory": "/home/erzhu419/mcore_sumo_margin_19c01e3_log_recovery_r1",
+  "stderr_line_count": 80,
+  "warning_line_count": 80,
+  "warning_types": {
+    "SUMO_HOME_XML_VALIDATION_DISABLED": {
+      "count": 2,
+      "unique_vehicle_ids": 0,
+      "time_seconds": null,
+      "analysis_window_count": 0,
+      "examples": [
+        "Warning: Environment variable SUMO_HOME is not set properly, disabling XML validation. Set 'auto' or 'always' for web lookups."
+      ]
+    },
+    "TLS_MISSING_GREEN_PHASE": {
+      "count": 2,
+      "unique_vehicle_ids": 0,
+      "time_seconds": null,
+      "analysis_window_count": 0,
+      "examples": [
+        "Warning: Missing green phase in tlLogic 'C', program 'baseline' for tl-index 1."
+      ]
+    },
+    "EMERGENCY_BRAKING_DOWNSTREAM": {
+      "count": 36,
+      "unique_vehicle_ids": 36,
+      "time_seconds": {
+        "minimum": 84.2,
+        "maximum": 1191.0
+      },
+      "analysis_window_count": 18,
+      "examples": [
+        "Warning: Vehicle 'source_0004' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=84.20.",
+        "Warning: Vehicle 'source_0069' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=604.20.",
+        "Warning: Vehicle 'source_0068' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=1191.00."
+      ]
+    },
+    "EMERGENCY_STOP_DOWNSTREAM_RED_LIGHT": {
+      "count": 36,
+      "unique_vehicle_ids": 36,
+      "time_seconds": {
+        "minimum": 84.2,
+        "maximum": 1191.2
+      },
+      "analysis_window_count": 18,
+      "examples": [
+        "Warning: Vehicle 'source_0004' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=84.20.",
+        "Warning: Vehicle 'source_0069' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=604.20.",
+        "Warning: Vehicle 'source_0068' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-10.40, offset=0.02), time=1191.20."
+      ]
+    },
+    "EMERGENCY_BRAKING_RETURN_IN": {
+      "count": 4,
+      "unique_vehicle_ids": 4,
+      "time_seconds": {
+        "minimum": 164.2,
+        "maximum": 1124.2
+      },
+      "analysis_window_count": 3,
+      "examples": [
+        "Warning: Vehicle 'source_0006' performs emergency braking on lane 'RETURN_IN_0' with decel=9.00, wished=4.50, severity=1.00, time=164.20.",
+        "Warning: Vehicle 'source_0036' performs emergency braking on lane 'RETURN_IN_0' with decel=9.00, wished=4.50, severity=1.00, time=724.20.",
+        "Warning: Vehicle 'source_0066' performs emergency braking on lane 'RETURN_IN_0' with decel=9.00, wished=4.50, severity=1.00, time=1124.20."
+      ]
+    }
+  },
+  "overall_unique_vehicle_ids_with_emergency_warnings": 40,
+  "analysis_window_seconds": [
+    600.0,
+    1200.0
+  ],
+  "by_case_in_fixed_execution_order": {
+    "PHI000_D030_NO_EVENT": {
+      "warning_lines": 58,
+      "downstream_emergency_braking": 28,
+      "downstream_emergency_braking_in_analysis_window": 15,
+      "downstream_emergency_stop": 28,
+      "downstream_emergency_stop_in_analysis_window": 15,
+      "return_in_emergency_braking": 0,
+      "return_in_emergency_braking_in_analysis_window": 0,
+      "missing_green_phase": 1
+    },
+    "PHI050_D030_NO_EVENT": {
+      "warning_lines": 22,
+      "downstream_emergency_braking": 8,
+      "downstream_emergency_braking_in_analysis_window": 3,
+      "downstream_emergency_stop": 8,
+      "downstream_emergency_stop_in_analysis_window": 3,
+      "return_in_emergency_braking": 4,
+      "return_in_emergency_braking_in_analysis_window": 3,
+      "missing_green_phase": 1
+    }
+  },
+  "missing_green_phase_connection": {
+    "tls_id": "C",
+    "link_index": 1,
+    "from_edge": "DOWNSTREAM",
+    "to_edge": "PRIMARY_EXIT",
+    "used_by_planned_routes": true
+  },
+  "recovery_consistency": {
+    "run_log_exactly_identical": true,
+    "scientific_summary_fields_identical_after_excluding_wall_and_command_paths": true,
+    "first_run_status": "ZERO_MARGIN_BASELINE_FAILURE_MECHANISM_SUPPORTED",
+    "recovery_run_status": "ZERO_MARGIN_BASELINE_FAILURE_MECHANISM_SUPPORTED"
+  },
+  "decision": {
+    "status": "MICROSCOPIC_VALIDITY_UNRESOLVED",
+    "emergency_warning_occurs_in_analysis_window": true,
+    "missing_green_phase_involves_used_connection": true,
+    "ctm_transfer_authorized": false,
+    "interpretation": "The service-margin diagnostic remains reproducible, but its K0 outcome is retained only as a diagnostic result until the microscopic braking and signal-program warnings are resolved."
+  }
+}

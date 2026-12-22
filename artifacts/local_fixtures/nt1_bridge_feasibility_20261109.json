@@ -1,0 +1,168 @@
+{
+  "date": "2026-11-09",
+  "kind": "static_source_and_finite_artificial_feasibility_not_traffic_validation",
+  "scope": "First program-order nt1 p-clear-q-clear-p candidate only; no alternative search",
+  "source_summary": "artifacts/remote_evidence/resco_nt1_metadata_1df58a3_r2/source-metadata.json",
+  "source_target": "nt1",
+  "source_tag": "RESCO v1.0",
+  "reader_commit": "1df58a3ab94775e7da43e2d05dbe2249111c51ad",
+  "upstream_static_read_task": "t30838 (earlier static read only)",
+  "new_server_tasks": 0,
+  "new_traffic_solutions": 0,
+  "p": {
+    "xml_phase": 0,
+    "native_green_index": 0,
+    "state": "GGgsrrGGgsrr"
+  },
+  "q": {
+    "xml_phase": 2,
+    "native_green_index": 1,
+    "state": "srrsrGsrrsrG"
+  },
+  "state_semantics": {
+    "G": "priority green",
+    "g": "yielding green",
+    "s": "stop then yield; not red",
+    "y": "yellow"
+  },
+  "direct_permission_change_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8
+  ],
+  "stable_q_new_green_indices": [
+    5,
+    11
+  ],
+  "direct_changes": [
+    {
+      "link": 0,
+      "from_lane": "nt5_nt1_0",
+      "to_lane": "nt1_np16_0",
+      "p": "G",
+      "q": "s"
+    },
+    {
+      "link": 1,
+      "from_lane": "nt5_nt1_0",
+      "to_lane": "nt1_np1_0",
+      "p": "G",
+      "q": "r"
+    },
+    {
+      "link": 2,
+      "from_lane": "nt5_nt1_0",
+      "to_lane": "nt1_nt2_1",
+      "p": "g",
+      "q": "r"
+    },
+    {
+      "link": 6,
+      "from_lane": "np1_nt1_0",
+      "to_lane": "nt1_nt2_0",
+      "p": "G",
+      "q": "s"
+    },
+    {
+      "link": 7,
+      "from_lane": "np1_nt1_0",
+      "to_lane": "nt1_nt5_0",
+      "p": "G",
+      "q": "r"
+    },
+    {
+      "link": 8,
+      "from_lane": "np1_nt1_0",
+      "to_lane": "nt1_np16_1",
+      "p": "g",
+      "q": "r"
+    }
+  ],
+  "shared_receiving_pairs": [
+    {
+      "donor": 1,
+      "recipient": 5,
+      "donor_receiving_lane": "nt1_np1_0",
+      "recipient_receiving_lane": "nt1_np1_0",
+      "same": true
+    },
+    {
+      "donor": 7,
+      "recipient": 11,
+      "donor_receiving_lane": "nt1_nt5_0",
+      "recipient_receiving_lane": "nt1_nt5_0",
+      "same": true
+    }
+  ],
+  "timing": {
+    "reference_first_p_interval_s": [
+      0,
+      10
+    ],
+    "reference_green_sum_if_both_clearances_3_s": 4,
+    "native_step_s": 5,
+    "native_yellow_s": 2,
+    "native_target_green_per_step_s": 3,
+    "native_return_after_q_command_s": 7,
+    "first_nonempty_p_prefix_grid_command_s": 5,
+    "first_native_return_s": 12,
+    "full_absolute_reference_reconnection_implemented": false,
+    "site_legal_min_green_established": false,
+    "warning": "Original static program and rewritten native controller are different references; do not mix 3s and2s or infer minimum green from duration. Grid example concerns prescribed first reference interval, not every phase or possible custom controller."
+  },
+  "finite_artificial_witness": {
+    "actual_sumo_instance": false,
+    "legal_nt1_action_instance": false,
+    "assumed_blocked_outlink": "nt1_np16",
+    "unprotected_movement": 1,
+    "unprotected_receiving_lane": "nt1_np1_0",
+    "demand": 1,
+    "reference_completion": 1,
+    "candidate_completion": 1.25,
+    "common_release_and_freeflow_baseline": 0,
+    "horizon": "greater than1.25 in artificial time units",
+    "direction_cost_increase": 0.25,
+    "note": "Finite deterministic unit-service queue illustration; not a SUMO trajectory. Shared blocked-outlink premise does not constrain this different movement."
+  },
+  "receiving_only_result": "If donor1 and7 are protected by common zero receiving at nt1_np1_0 and nt1_nt5_0 over every q-green instant, gained left5 and11 also have zero receiving over those instants. This blocks transfer of the old independent-side positive-gain argument; it is not a theorem that every full action is useless.",
+  "checks": [
+    {
+      "name": "fixed_target_and_reader_identity",
+      "pass": true
+    },
+    {
+      "name": "first_program_order_state_pair",
+      "pass": true
+    },
+    {
+      "name": "direct_permission_changes",
+      "pass": true
+    },
+    {
+      "name": "donor_recipient_same_receiving_lanes",
+      "pass": true
+    },
+    {
+      "name": "conditional_timing_arithmetic",
+      "pass": true
+    },
+    {
+      "name": "artificial_demand_cost_identity",
+      "pass": true
+    }
+  ],
+  "decision": "STOP_CURRENT_NATIVE_CANDIDATE_NO_TRAFFIC_DISPATCH",
+  "unresolved": [
+    "Applicable legal timing and complete reference clock reconnection",
+    "All-movement and shared-lane/receiving coupling guarantee",
+    "Issue-time basis for alternative sending/queue premises and useful benefit"
+  ],
+  "out_of_scope_without_new_decision": [
+    "Custom controller and changed action class",
+    "General microscopic all-direction protection theorem",
+    "Alternative phases/cycles/loads/seeds search"
+  ]
+}

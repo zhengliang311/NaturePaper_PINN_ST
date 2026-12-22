@@ -6,12 +6,21 @@ routes:
   first_paper:
     stage_ids: ["FP_Q1", "FP_Q2", "FP_INPUTS", "FP_Q3", "FP_PAPER"]
     scope: "Localized supply loss: propagation, issue-time observability, and legal service redistribution without harm transfer."
+    strategy_decision_20261110: "USER_APPROVED_REAL_CITY_EVIDENCE_FIRST_RESEARCH_AND_EXECUTION_REVISION"
+    research_plan: "docs/first_paper_real_city_research_plan_2026-11-10.md"
+    execution_plan: "docs/first_paper_real_city_execution_pipeline_2026-11-10.md"
+    priority_city_candidates: ["Portland", "Nagoya", "Toronto"]
+    endpoint_asset_candidates: ["Songdo Incheon"]
+    continuing_metadata_candidates: ["Darmstadt", "Melbourne/Dandenong", "Salt Lake City"]
+    backup_sources: ["London Traffic4cast/TfL", "La Vergne 1000DaySim", "Xuancheng SYSU demand reconstruction", "Pasadena", "FT-AED", "Cambridge Mill Road", "TraffiDent/XTraffic", "Hurricane Milton"]
+    city_asset_inventory: "docs/audits/real_city_asset_inventory_and_next_steps_2026-11-11.md"
+    default_automatic_retry_count: 0
     execution_status: "NOT_RUN_READY"
-    readiness_note: "Stage records are not launch approval; each new experiment needs fixed inputs, comparisons, readout, source, budget, stopping rules, and current SOP9 admission."
-    current_gaps: ["propagation-memory increment isolated in four post-hoc histories only; no independent online validation", "256-event independent inventory outer-set evaluation completed; full FP_Q2, adequate R and probability calibration remain incomplete", "same-scenario joint history-to-action object and new independent evaluation role must be fixed before execution; real movement data and field safety remain unestablished"]
+    readiness_note: "The bounded Songdo entry passed local artificial tests. The access record has no confirmation that remote execution is permitted, and the assigned Linux environment and immutable deployment source are unverified. E0 remains open and E1–E5 have not run. Independent propagation endpoints precede large-scale modelling; independently supported Q1 work can proceed while Q3 inputs are still pending."
+    current_gaps: ["E0 original event-direction-signal linkage and independent propagation endpoints remain incomplete; source metadata and user report samples are not project scientific validation", "Portland incident maxima are retrospective; Nagoya splits include clearance intervals; Toronto sparse state and generated TLS are not continuous execution", "real issue-time availability, complete-demand bounds and legal competing-movement inputs not yet established", "historical artificial experiments are excluded from new manuscript, SI and scientific Source Data; adequate R, probability calibration and field effectiveness remain incomplete"]
     scope_decision_20261015: "USER_APPROVED_IDENTIFIABLE_RANGES_ABSTENTION_AND_CONSERVATIVE_DECISIONS_WITHOUT_PROBABILISTIC_METHOD_ADVANTAGE"
     next_preparation_config: null
-    next_preparation_scope: "Evidence-backed same-scenario joint histories, information and legal action rules, with a new independent evaluation role; no automatic dispatch or expansion of completed matrices."
+    next_preparation_scope: "Use the existing fourth E0 development slice for one Songdo collision-aftermath case (2022-10-05, A/B/E, AM3/AM4). Follow artifacts/local_metadata/songdo_abe_pilot_20261112/read_scope.json. Once remote access is permitted and the fixed source and assigned Linux environment are verified, submit one single-CPU Scheduleurm job. Reconcile the actual exit and all three archives and six member identities before deciding whether directed-road observations support a Q1 endpoint, local response only, or insufficient evidence. Keep the recorded uses of the other cities and the original four-slice ceiling."
     completed_bounded_evidence: ["docs/audits/t1_propagation_memory_result_2026-10-13.md", "docs/audits/t1_cumulative_count_envelope_result_2026-10-13.md", "docs/audits/t1_lagged_density_bounds_result_2026-10-13.md", "docs/audits/t1_competing_service_result_2026-10-13.md", "docs/audits/t1_inventory_outer_result_2026-10-15.md"]
     bounded_negative_results_are_answers: true
     method_winner_required: false

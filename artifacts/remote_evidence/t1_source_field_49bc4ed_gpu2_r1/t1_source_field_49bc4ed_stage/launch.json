@@ -1,0 +1,32 @@
+{
+  "started_at_utc": "2026-10-06T07:04:15.498208+00:00",
+  "wrapper_pid": 1645701,
+  "source_commit": "49bc4ed98be68df96bb9c69ea10e523c1100a86d",
+  "source_dirty": false,
+  "command": [
+    "taskset",
+    "-c",
+    "23",
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "-B",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_49bc4ed_stage/source/scripts/remote/run_t1_signal_reference_attempt.py",
+    "--runtime-profile",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_49bc4ed_stage/source/configs/environments/t1_continuous_signal_link_cpu_runtime.json",
+    "--config",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_49bc4ed_stage/source/configs/physics/t1_continuous_source_field_coverage_readout_design.json",
+    "--source-commit",
+    "49bc4ed98be68df96bb9c69ea10e523c1100a86d",
+    "--origin-run-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_continuous_944a0f4_r1/traffic-results",
+    "--geometry-run-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_graph_4f254dc_r1/analysis-results",
+    "--jump-run-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_contacts_6a0ad07_r1/analysis-results",
+    "--bands-run-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_bands_d23aec0_r1/analysis-results",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_49bc4ed_r1"
+  ],
+  "attempt_directory": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_source_field_49bc4ed_r1",
+  "state": "LAUNCHED_NOT_YET_VERIFIED"
+}

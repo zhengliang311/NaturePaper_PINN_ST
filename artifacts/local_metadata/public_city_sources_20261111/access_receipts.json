@@ -1,0 +1,88 @@
+{
+  "inspection_date_local": "2026-11-11",
+  "scope": "Public source and signal-configuration metadata only; no traffic-response values or full datasets downloaded",
+  "taipei_timing_table": {
+    "url": "https://tcgbusfs.blob.core.windows.net/dotapp/timing_plan_table.json",
+    "http_status": 206,
+    "content_type": "application/json",
+    "content_range": "bytes 0-4095/22453017",
+    "bytes_read": 4096,
+    "full_object_read": false,
+    "first_complete_record_excerpt": {
+      "icid": "I0SSA",
+      "icname": "老泉街　　　　防汛道路",
+      "deviceid": "S0SSA10",
+      "segmenttype": 1,
+      "InfoTime": "2026-11-11T03:01:51+08:00",
+      "subsegment": [
+        {"subsegmentid": 1, "time": "0000", "planid（SeqNo）": "5"},
+        {"subsegmentid": 2, "time": "0100", "planid（SeqNo）": "6"},
+        {"subsegmentid": 3, "time": "0500", "planid（SeqNo）": "11"},
+        {"subsegmentid": 4, "time": "0600", "planid（SeqNo）": "1"},
+        {"subsegmentid": 5, "time": "0700", "planid（SeqNo）": "9"},
+        {"subsegmentid": 6, "time": "0900", "planid（SeqNo）": "4"},
+        {"subsegmentid": 7, "time": "1100", "planid（SeqNo）": "4"},
+        {"subsegmentid": 8, "time": "1300", "planid（SeqNo）": "2"},
+        {"subsegmentid": 9, "time": "1400", "planid（SeqNo）": "2"},
+        {"subsegmentid": 10, "time": "1630", "planid（SeqNo）": "10"},
+        {"subsegmentid": 11, "time": "1900", "planid（SeqNo）": "8"},
+        {"subsegmentid": 12, "time": "2100", "planid（SeqNo）": "12"},
+        {"subsegmentid": 13, "time": "2300", "planid（SeqNo）": "5"}
+      ]
+    }
+  },
+  "taipei_timing_plan": {
+    "url": "https://tcgbusfs.blob.core.windows.net/dotapp/timing_plan.json",
+    "http_status": 206,
+    "content_type": "application/json",
+    "content_range": "bytes 0-4095/38422541",
+    "bytes_read": 4096,
+    "full_object_read": false,
+    "first_complete_record": {
+      "icid": "I0SSA",
+      "icname": "老泉街　　　　防汛道路",
+      "deviceid": "S0SSA10",
+      "planid（SeqNo）": 1,
+      "Agency_name": "臺北市政府交通局",
+      "AgencyCodes": "379530000H",
+      "phaseorder": "B0",
+      "direction": 0,
+      "cycletime": 30,
+      "offset": 0,
+      "subplan": [
+        {"subphaseid": 1, "mingreen": 10, "maxgreen": 210, "yellow": 3, "allred": 2, "pedgreenflash": 7, "pedred": 3, "green": 10},
+        {"subphaseid": 2, "mingreen": 10, "maxgreen": 210, "yellow": 3, "allred": 2, "pedgreenflash": 7, "pedred": 3, "green": 10}
+      ],
+      "InfoTime": "2026-11-11T03:01:51+08:00"
+    }
+  },
+  "taipei_match": {
+    "scope": "First-record device and plan-reference structural match only",
+    "deviceid": "S0SSA10",
+    "planid_table_string": "1",
+    "planid_plan_integer": 1,
+    "event_joined": false,
+    "directed_movement_mapping_verified": false,
+    "historical_applicability_verified": false,
+    "actual_signal_execution_verified": false,
+    "InfoTime_semantics_verified": false
+  },
+  "ingolstadt_datastream_metadata": {
+    "url": "https://app.sdk-cloud.de/FROST-Server/v1.1/Datastreams?$top=2&$select=id,name,description,unitOfMeasurement,phenomenonTime",
+    "attempts": 1,
+    "http_status": 404,
+    "error_type": "Microsoft.PowerShell.Commands.HttpResponseException",
+    "message": "Response status code does not indicate success: 404 (Not Found).",
+    "observations_read": false,
+    "interpretation": "This request failed; not evidence of required authorization or absence of the source archive"
+  },
+  "bologna_event_metadata": {
+    "url": "https://opendata.comune.bologna.it/api/records/1.0/search/?dataset=lavori-pubblici-storico&rows=1&q=2023",
+    "attempts": 1,
+    "http_status": null,
+    "error_type": "System.Net.Http.HttpRequestException",
+    "message": "The SSL connection could not be established, see inner exception.",
+    "event_record_obtained": false,
+    "traffic_values_read": false
+  }
+}

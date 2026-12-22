@@ -1,0 +1,73 @@
+{
+  "date_asia_shanghai": "2026-11-28",
+  "scope": "Songdo E0, 2022-10-05, one collision-aftermath case, A/B/E AM3/AM4",
+  "access_check": {
+    "host_alias": "scheduleurm-gpu2",
+    "route": "Normal per-command sandbox approval, existing SSH configuration, strict known host verification",
+    "actual_exit_code": 0,
+    "system": "Linux",
+    "system_python_version": "3.12.3",
+    "taskset": "/usr/bin/taskset",
+    "read_only": true,
+    "archive_body_read": false
+  },
+  "deployment": {
+    "status": "COMMITTED_SOURCE_STAGED_ENTRY_HELP_PASS",
+    "source_commit": "c364177f9b211188f3c73e06a3acc398b8b8ab51",
+    "source_directory": "/home/erzhu419/NaturePaper_PINN_ST_runs/songdo_abe_c364177_stage_r1/source",
+    "output_directory": "/home/erzhu419/NaturePaper_PINN_ST_runs/songdo_abe_c364177_r1",
+    "output_absent_before_submit": true,
+    "git_archive_commit_verified": true,
+    "remote_command_exit_code": 0,
+    "python_executable": "/usr/bin/python3",
+    "observed_affinity_range": "0-23",
+    "free_storage_1_kib_blocks": 205557652,
+    "requested_cpu": 23
+  },
+  "scheduleurm": {
+    "task_id": "t42804",
+    "submitted_utc": "2026-11-28T04:17:42.761Z",
+    "queued_state_verified": true,
+    "required_node": "gpu2",
+    "cpu_cores": 1,
+    "ram_mib": 1024,
+    "vram_mib": 0,
+    "max_auto_retry": 0,
+    "reroute_on_node_down": false,
+    "automatic_result_sync": false,
+    "dispatch_attempt_count": 1,
+    "node": "gpu2",
+    "remote_pid": 2480555,
+    "scheduler_started_utc": "2026-11-28T04:22:15.044Z",
+    "remote_log_path": "/tmp/sched_t42804.log",
+    "remote_exit_status_path": "/tmp/scheduleurm_exit_t42804_cb02930f8190ecf242bd21e5.status",
+    "actual_exit_code": 2,
+    "actual_finished_utc": "2026-11-28T04:37:21.077679+00:00",
+    "queue_cache_at_reconciliation": "running",
+    "exit_record": "../../remote_evidence/songdo_abe_c364177_gpu2_r1/actual-exit.status"
+  },
+  "server_read_status": "PARTIAL_DOWNLOAD_TIMEOUT_INSPECTION_NOT_RUN",
+  "first_transfer_observations": [
+    {"utc": "2026-11-28T04:24:19Z", "member": "2022-10-05_A.zip.part", "retained_bytes": 0},
+    {"utc": "2026-11-28T04:25:19Z", "member": "2022-10-05_A.zip.part", "retained_bytes": 12582912},
+    {"utc": "2026-11-28T04:26:19Z", "member": "2022-10-05_A.zip.part", "retained_bytes": 18874368},
+    {"utc": "2026-11-28T04:34:19Z", "member": "2022-10-05_A.zip.part", "retained_bytes": 75497472}
+  ],
+  "terminal_report": "../../remote_evidence/songdo_abe_c364177_gpu2_r1/songdo_abe_pilot.json",
+  "terminal_report_bytes": 2962,
+  "verified_result": {
+    "actual_linux_resource_checks_passed": true,
+    "observed_cpu": 23,
+    "threads": 1,
+    "address_space_limit_bytes": 1073741824,
+    "download_deadline_seconds": 900,
+    "first_archive_partial_bytes": 84934656,
+    "completed_archives": 0,
+    "archives_not_requested": ["2022-10-05_B.zip", "2022-10-05_E.zip"],
+    "expected_member_count": 6,
+    "members_read": 0,
+    "verified": "Actual exit token and code, fixed archive/member names, before/after Linux resource receipt and member NOT_RUN status agree"
+  },
+  "scientific_assessment": "NOT_PERFORMED",
+  "q1_evidence_status": "UNKNOWN_NO_TRAJECTORY_MEMBER_READ"
+}

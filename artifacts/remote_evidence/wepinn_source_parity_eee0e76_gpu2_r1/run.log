@@ -1,0 +1,4 @@
+{"device": "cuda:1", "event": "SOURCE_PARITY_PREFLIGHT_STARTED", "scenario_id": "LWR-SF-A01", "time_utc": "2026-09-20T01:49:02.218643+00:00", "upstream_head": "f68c6f3a13465cd29e0b045e61e178e01ae62ec8"}
+{"event": "NEURAL_METHOD_PREFLIGHT_COMPLETED", "method_id": "WE_PINN_LWR_SOURCE_ADAPTER", "network_point_evaluations": 121920, "optimizer_steps": 1, "time_utc": "2026-09-20T01:49:04.105337+00:00"}
+{"event": "NEURAL_METHOD_PREFLIGHT_COMPLETED", "method_id": "STANDARD_PINN_LWR_SOURCE_ADAPTER", "network_point_evaluations": 4520, "optimizer_steps": 1, "time_utc": "2026-09-20T01:49:04.131298+00:00"}
+{"actual_network_point_evaluations": 126440, "actual_optimizer_steps": 2, "event": "SOURCE_PARITY_PREFLIGHT_FINISHED", "status": "SOURCE_PARITY_PREFLIGHT_PASSED", "time_utc": "2026-09-20T01:49:04.131887+00:00"}

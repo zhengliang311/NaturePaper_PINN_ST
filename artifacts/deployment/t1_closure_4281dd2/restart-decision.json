@@ -1,0 +1,23 @@
+{
+  "date_local": "2026-11-08",
+  "decision": "ONE_ENTRY_ONLY_TECHNICAL_RESTART",
+  "authorization_context": "User replied 下一步 after the immediately preceding explanation of the single isolated entry-only restart under unchanged event identities, seeds, actions and budgets.",
+  "original_source": "2e16ab5d4d2a58e7324830b9994347f96628d703",
+  "original_batch_id": "19707b7bcda349589ffedc5e37111d86",
+  "original_terminal_state": "FAILED_PRE_ADMISSION_ALL_400_PARENTS_EXIT_1_ZERO_TRAFFIC",
+  "original_merge_task": "t30663",
+  "original_merge_exit": 2,
+  "original_records_preserved": true,
+  "repair_source": "4281dd282ebeb174310a58db477c5aef5cc1e421",
+  "changed_files": [
+    "scripts/remote/run_t1_historical_closure_evaluation.py",
+    "scripts/remote/check_historical_closure_readiness.py",
+    "tests/test_historical_closure_parent.py"
+  ],
+  "mother_event_count": 400,
+  "event_identity_seed_action_and_science_budget_unchanged": true,
+  "new_attempt_identity_and_directories_required": true,
+  "automatic_retry": 0,
+  "further_restart_authorized": false,
+  "scientific_result": false
+}

@@ -1,0 +1,23 @@
+{
+  "mode": "event",
+  "event_index": 0,
+  "event_id": "CLOSURE_Q3_0000",
+  "role": "NEW_INDEPENDENT_CONDITIONAL_ACTION_EVALUATION",
+  "source_commit": "fixed",
+  "run_id": "run",
+  "allocation_id": "allocation",
+  "command": [
+    "D:\\miniconda3\\python.exe",
+    "-B",
+    "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\scripts\\remote\\run_t1_historical_closure_evaluation.py"
+  ],
+  "parent_pid": null,
+  "actual_parent_exit_code": null,
+  "error": {
+    "type": "FileExistsError",
+    "message": "original output already exists; refuse duplicate attempt"
+  },
+  "status": "REFUSED_EXISTING_OUTPUT",
+  "started_at_utc": "2026-11-07T05:38:15.692529+00:00",
+  "finished_at_utc": "2026-11-07T05:38:15.692611+00:00"
+}

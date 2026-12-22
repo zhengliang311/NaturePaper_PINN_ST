@@ -1,0 +1,48 @@
+{
+  "kind": "finite_preparation_not_micro_traffic_validation",
+  "date": "2026-11-10",
+  "fixed_public_source": "SUMO v1_25_0 tests/complex/tutorial/traci_tls",
+  "design": "docs/theory/micro_signal_service_bridge_design.md",
+  "timing_core": "src/cascade_pinn/sumo/local_service_bridge.py",
+  "timing_tests": "tests/sumo/test_local_service_bridge.py",
+  "timing_test_result": {
+    "passed": 36,
+    "elapsed_seconds": 0.11,
+    "actual_exit_code": 0,
+    "command": "D:/miniconda3/python.exe -m pytest tests/sumo/test_local_service_bridge.py -q -p no:cacheprovider",
+    "environment": "project src in PYTHONPATH; PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "scope": "Artificial integer timing only; no TraCI or SUMO import"
+  },
+  "artificial_timing_fixture": {
+    "reference_program_seconds": [31, 6, 31, 6],
+    "reference_states": ["GrGr", "yryr", "rGrG", "ryry"],
+    "r1_q_r2_seconds": [5, 5, 9],
+    "minimum_green_seconds": 5,
+    "minimum_is_not_a_scientific_or_field_input": true,
+    "reduced_permission_interval_seconds": [5, 22],
+    "reconnect_seconds": 31,
+    "donor_links": [0, 2],
+    "recipient_links": [1, 3]
+  },
+  "source_informed_artificial_arithmetic": {
+    "actual_exit_code": 0,
+    "checks_passed": 4,
+    "step_seconds": 1,
+    "integration": "Euler",
+    "assumptions": "Donor route empty at issue; later vehicles inserted at original source with default speed zero, same fixed type and unmodified normal stop offset",
+    "distance_17_steps_m": "612/5",
+    "distance_18_steps_m": "684/5",
+    "conservative_initial_front_m": "8",
+    "remaining_geometric_distance_m": "7209/20",
+    "conservative_stopping_gap_m": "350",
+    "euler_safe_stopping_speed_mps": "647/12",
+    "type_hard_maximum_speed_mps": "25",
+    "conclusion": "Central red-light stopping constraint alone is inactive during the 17-second artificial interval",
+    "not_established": "Internal conflict clearance, post-return following effects, full directional non-harm or empirical benefit"
+  },
+  "new_traffic_solutions": 0,
+  "new_scientific_events": 0,
+  "scheduler_submissions": 0,
+  "ssh_calls": 0,
+  "independent_micro_evaluation": "NOT_RUN"
+}

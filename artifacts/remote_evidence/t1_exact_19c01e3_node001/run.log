@@ -1,0 +1,6 @@
+{"event":"RUN_STARTED","experiment_id":"T1-DOWNSTREAM-EXACT-LTM-OFFGRID-INVERSION-v0.1"}
+{"event":"DESIGN_SCREEN_COMPLETED","passed":true}
+{"event":"EXACT_GLOBAL_BANK_COMPLETED","ltm_request_count":512}
+{"event":"STAGE_A_REFERENCES_COMPLETED","reference_count":8}
+{"event":"STAGE_A_COMPLETED","status":"STAGE_A_CORRECT_MECHANISM_ENVELOPE_MISS"}
+{"event":"FINAL","status":"STAGE_A_CORRECT_MECHANISM_ENVELOPE_MISS"}

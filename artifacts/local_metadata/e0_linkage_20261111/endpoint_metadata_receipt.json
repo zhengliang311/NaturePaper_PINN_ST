@@ -1,0 +1,50 @@
+{
+  "record_kind": "source_metadata_summary_not_raw_traffic_or_scientific_result",
+  "observed_date": "2026-11-11",
+  "bangkok": {
+    "metadata_url": "https://api.figshare.com/v2/articles/14643411",
+    "article_id": 14643411,
+    "version": 1,
+    "doi": "10.6084/m9.figshare.14643411.v1",
+    "license": "CC BY 4.0",
+    "metadata_access": "Python urllib default TLS; HTTP response parsed locally; no archive body requested",
+    "manual_archive_candidates": [
+      {"file_id": 34026611, "name": "manual-signal.rar", "bytes": 27420, "url": "https://ndownloader.figshare.com/files/34026611"},
+      {"file_id": 34026614, "name": "manual-queue.rar", "bytes": 6852, "url": "https://ndownloader.figshare.com/files/34026614"},
+      {"file_id": 34026617, "name": "manual-volume.rar", "bytes": 65559, "url": "https://ndownloader.figshare.com/files/34026617"}
+    ],
+    "combined_archive_bytes": 99831,
+    "paper_url": "https://doi.org/10.1038/s41597-022-01448-6",
+    "published_manual_collection_day": "2014-07-31",
+    "paper_collection_scope": "Eight intersections; manual signal, queue and turning counts; morning and evening observation periods",
+    "next_read_purpose": "Verify members, units, temporal granularity and shared intersection/time coverage before selecting one endpoint-only development window",
+    "not_established": ["archive member names and schemas", "raw queue temporal resolution", "same-window localized supply-loss event", "actual onset and clearance"],
+    "archive_downloaded": false,
+    "traffic_values_read": false
+  },
+  "songdo": {
+    "record_url": "https://zenodo.org/records/17924857",
+    "readme_url": "https://zenodo.org/records/17924857/files/README.md?download=1",
+    "paper_url": "https://arxiv.org/html/2411.02136v3",
+    "readme_version": "2.0",
+    "license": "CC BY 4.0",
+    "daily_intersection_archives": 80,
+    "sample_video_scope": "29 samples; first 60 seconds; 2022-10-07 PM5 only",
+    "sample_video_archive_size_label": "26.8 GB",
+    "accident_observation": "Paper describes a collision during a battery-swap gap and subsequent disruption; inspected paper and release metadata do not identify its date/intersection/session",
+    "decision": "No trajectory or video download without an identified accident member and window; sample videos are not evidence of incident-window coverage",
+    "trajectory_or_video_downloaded": false,
+    "fourth_development_slice_selected": false
+  },
+  "server_readiness": {
+    "purpose": "Read-only GPU2 Python, CPU affinity and RAR-tool availability for the possible manual-archive structure read",
+    "remote_command_observed": false,
+    "sandbox_attempt": "Local deny wrapper returned before any observed remote command",
+    "normal_escalation": "Rejected by session security review: SSH network/escalated execution not permitted; no workaround attempted",
+    "environment_verified": false,
+    "environment_modified": false,
+    "scheduler_job_submitted": false,
+    "traffic_or_science_run": false,
+    "interpretation": "Session authorization limitation, not evidence that GPU2 is down or any dataset is invalid"
+  }
+}

@@ -1,0 +1,9 @@
+Source: Email body pasted by Liang Zheng into this project conversation on 2026-11-12 (Asia/Shanghai).
+Attributed author: Robert Fonod.
+Exact email timestamp and headers were not supplied. This is a preserved transcription, not a mailbox export.
+
+Dear Professor Zheng,
+Thanks for your interest in the dataset. The aftermath of the collision is recorded in `2022-10-05_A_AM3.csv` and `2022-10-05_A_AM4.csv`, both in `2022-10-05_A.zip`. For the same sessions at the adjacent intersections, see `2022-10-05_B_AM3.csv` and `2022-10-05_B_AM4.csv` in `2022-10-05_B.zip`, and `2022-10-05_E_AM3.csv` and `2022-10-05_E_AM4.csv` in `2022-10-05_E.zip`. All of these files are in the current v2 release (Zenodo record 17924857). There is no public event note or index at the moment.
+One practical note: vehicle IDs are assigned separately in each session file and in each hover within a session. The same vehicle therefore appears under different IDs over time, and ID switches can also happen within a hover. If you want to follow specific vehicles, matching them by position works better than matching them by ID.
+Best regards,
+Robert

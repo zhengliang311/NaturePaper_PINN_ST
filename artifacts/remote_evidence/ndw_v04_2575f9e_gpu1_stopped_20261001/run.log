@@ -1,0 +1,11 @@
+{"event":"SEQUENCE_STARTED","planned_slot_count":6,"sequence_id":"NDW_V04_20261001_20261002_6H","time_utc":"2026-09-26T18:49:23.361243+00:00"}
+{"attempt_number":1,"event":"SLOT_ATTEMPT_LAUNCHED","launch_lateness_seconds":0.000115,"prior_summary_count":0,"scheduled_at_utc":"2026-10-01T00:00:00+00:00","slot_id":"S01","time_utc":"2026-10-01T00:00:00.000379+00:00"}
+{"attempt_number":1,"event":"SLOT_ATTEMPT_UNRESOLVED","runner_return_code":2,"slot_id":"S01","status":"TEMPORAL_ALIGNMENT_FAILURE","time_utc":"2026-10-01T00:00:33.424689+00:00"}
+{"completed_attempt":1,"event":"SLOT_TECHNICAL_RETRY_WAIT","retry_interval_seconds":30.0,"slot_id":"S01","time_utc":"2026-10-01T00:00:33.424778+00:00"}
+{"attempt_number":2,"event":"SLOT_ATTEMPT_LAUNCHED","launch_lateness_seconds":63.424946,"prior_summary_count":0,"scheduled_at_utc":"2026-10-01T00:00:00+00:00","slot_id":"S01","time_utc":"2026-10-01T00:01:03.425103+00:00"}
+{"attempt_number":2,"event":"SLOT_ATTEMPT_UNRESOLVED","runner_return_code":2,"slot_id":"S01","status":"TEMPORAL_ALIGNMENT_FAILURE","time_utc":"2026-10-01T00:01:35.141996+00:00"}
+{"completed_attempt":2,"event":"SLOT_TECHNICAL_RETRY_WAIT","retry_interval_seconds":30.0,"slot_id":"S01","time_utc":"2026-10-01T00:01:35.142094+00:00"}
+{"attempt_number":3,"event":"SLOT_ATTEMPT_LAUNCHED","launch_lateness_seconds":125.142243,"prior_summary_count":0,"scheduled_at_utc":"2026-10-01T00:00:00+00:00","slot_id":"S01","time_utc":"2026-10-01T00:02:05.142401+00:00"}
+{"attempt_number":3,"event":"SLOT_ATTEMPT_UNRESOLVED","runner_return_code":2,"slot_id":"S01","status":"TEMPORAL_ALIGNMENT_FAILURE","time_utc":"2026-10-01T00:02:38.495941+00:00"}
+{"event":"SEQUENCE_STOPPED","reason":"TECHNICAL_RETRY_ATTEMPTS_EXHAUSTED","slot_id":"S01","time_utc":"2026-10-01T00:02:38.504699+00:00"}
+{"event":"STATIC_TOPOLOGY_PREFETCH_ACCOUNTED","time_utc":"2026-10-01T00:02:38.505280+00:00"}

@@ -1,0 +1,68 @@
+{
+  "source_commit": "19c01e32d10fb29ab1fe133b2ed8df57d8867477",
+  "slurm": {
+    "job_id": 19124,
+    "node": "node001",
+    "allocated_cpus": 1,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:06:56",
+    "batch_max_rss_kib": 43784
+  },
+  "runtime": {
+    "operating_system": "Linux",
+    "python_version": "3.10.14",
+    "numpy_version": "2.2.6",
+    "runner_wall_seconds": 414.6088421549648
+  },
+  "experiment_status": "STAGE_A_CORRECT_MECHANISM_ENVELOPE_MISS",
+  "stage_a_executed": true,
+  "stage_b_executed": false,
+  "physical_reference_count": 8,
+  "physical_reference_hard_violation_count": 0,
+  "assessment": {
+    "row_count": 64,
+    "passed_row_count": 47,
+    "failed_row_count": 17,
+    "failure_reason_occurrence_count": {
+      "CORRECT_MECHANISM_ENVELOPE_MISS": 13,
+      "UNRESOLVED_COMPETITOR": 4,
+      "TERMINAL_PARAMETER_MISS": 3
+    },
+    "failure_reason_occurrence_count_by_issue_time_seconds": {
+      "1500": {},
+      "2100": {
+        "CORRECT_MECHANISM_ENVELOPE_MISS": 3
+      },
+      "2700": {
+        "CORRECT_MECHANISM_ENVELOPE_MISS": 4
+      },
+      "3600": {
+        "CORRECT_MECHANISM_ENVELOPE_MISS": 6,
+        "UNRESOLVED_COMPETITOR": 4,
+        "TERMINAL_PARAMETER_MISS": 3
+      }
+    }
+  },
+  "realized_budget": {
+    "unique_ltm_run_count": 3211,
+    "ctm_run_count": 0,
+    "total_solver_steps": 11559600,
+    "ltm_link_steps": 57798000,
+    "ctm_cell_updates": 0,
+    "exact_objective_evaluations": 41612,
+    "search_count": 128,
+    "cache_requests": 9364,
+    "cache_hits": 6153,
+    "cache_misses": 3211
+  },
+  "frozen_maximum_budget": {
+    "ltm_run_count": 18952,
+    "reference_ctm_run_count": 8,
+    "total_solver_steps": 68256000,
+    "ltm_link_steps": 341136000,
+    "ctm_cell_updates": 2880000,
+    "exact_objective_evaluations": 83968
+  },
+  "interpretation_boundary": "Result applies only to the frozen finite exact-LTM search over the eight predeclared off-grid references; it does not establish continuous-domain uniqueness or the absence of unsearched compatible basins."
+}

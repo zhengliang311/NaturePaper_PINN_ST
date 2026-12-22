@@ -1,0 +1,40 @@
+{
+  "date_local": "2026-11-08",
+  "source_commit": "4281dd282ebeb174310a58db477c5aef5cc1e421",
+  "batch_id": "299cfb60844548a18aa6c63b5e014e88",
+  "manifest": "artifacts/deployment/t1_closure_4281dd2/manifest.json",
+  "submission_exit_code": 0,
+  "targeted_dispatch_exit_code": 0,
+  "readiness_tasks": ["t30781", "t30782", "t30783", "t30784"],
+  "readiness_actual_exit_codes": [0, 0, 0, 0],
+  "readiness_raw_bytes": 12152,
+  "mother_event_count": 400,
+  "whole_event_worker_slots": 192,
+  "scientific_auto_retry": 0,
+  "tasks": [
+    {"id":"t30785","node":"node002","event_count":144,"workers":64,"observed_launcher_pid":367298,"actual_exit_path":"/tmp/scheduleurm_exit_t30785_a0dea311ff4542f8f5f4bc79.status"},
+    {"id":"t30786","node":"node003","event_count":128,"workers":64,"observed_launcher_pid":511743,"actual_exit_path":"/tmp/scheduleurm_exit_t30786_7b99cb7a5dd9e6094626c1f1.status"},
+    {"id":"t30787","node":"node006","event_count":128,"workers":64,"observed_launcher_pid":101383,"actual_exit_path":"/tmp/scheduleurm_exit_t30787_73d63ce6fa5e537083a15ffa.status"},
+    {"id":"t30788","node":"gpu2","shared_side_components":2,"workers":1,"observed_launcher_pid":2285723,"actual_exit_path":"/tmp/scheduleurm_exit_t30788_20ae06f4b06c5d7342961cd9.status"}
+  ],
+  "original_failure_preserved": true,
+  "pool_and_side_actual_exit_codes": {"t30785":0,"t30786":0,"t30787":0,"t30788":0},
+  "terminal_merge": {
+    "task_id":"t30789",
+    "node":"gpu2",
+    "actual_exit_code":0,
+    "actual_exit_path":"/tmp/scheduleurm_exit_t30789_a5d33eefb46cc83b42a1c70a.status",
+    "status":"COMPLETE",
+    "assigned":400,
+    "evaluable":400,
+    "not_evaluable":0,
+    "new_continuous_solutions":802,
+    "identity_match_to_this_manifest":true,
+    "duplicate_event_count":0,
+    "received_event_record_files":3200,
+    "raw_final_return_bytes":208195,
+    "compressed_final_return_bytes":20710,
+    "local_final_records":"artifacts/remote_evidence/t1_closure_4281dd2_terminal"
+  },
+  "scientific_acceptance": "FIXED_CONDITIONAL_INDEPENDENT_EVALUATION_COMPLETE_NO_REPORTED_DIRECTIONAL_HARM_NOT_FIELD_OR_GENERAL_ENGINEERING_VALIDATION"
+}

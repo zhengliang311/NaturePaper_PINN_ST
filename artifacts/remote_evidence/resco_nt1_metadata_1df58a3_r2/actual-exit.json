@@ -1,0 +1,17 @@
+{
+  "task_id": "t30838",
+  "source_commit": "1df58a3ab94775e7da43e2d05dbe2249111c51ad",
+  "actual_exit_code": 0,
+  "exit_epoch": 1794211284,
+  "exit_status_token": "1794211260743535400:34056:14996",
+  "actual_exit_line": "0\t1794211284\t1794211260743535400:34056:14996",
+  "exit_status_path": "/tmp/scheduleurm_exit_t30838_f47a60889c6efcb7a3173712.status",
+  "server_output_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/resco_nt1_metadata_1df58a3_r2",
+  "status": "STATIC_STRUCTURE_READ_COMPLETE_NOT_PHYSICAL_VALIDATION",
+  "http_status": 200,
+  "source_bytes_server_only": 157653,
+  "elapsed_s": 4.923016818007454,
+  "new_traffic_solutions": 0,
+  "cpu_affinity": [23],
+  "prior_failed_attempt": "t30837 actual exit2 retained separately"
+}

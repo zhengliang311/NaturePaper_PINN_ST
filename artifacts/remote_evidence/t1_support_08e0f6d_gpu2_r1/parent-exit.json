@@ -1,0 +1,26 @@
+{
+  "parent_pid": 2873906,
+  "actual_parent_exit_code": 0,
+  "source_commit": "08e0f6d7140450b4d5dd4416f306f93c4025bc40",
+  "started_at_utc": "2026-10-09T09:15:57.225956+00:00",
+  "finished_at_utc": "2026-10-09T09:15:57.765490+00:00",
+  "output_dir": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_support_08e0f6d_r1",
+  "command": [
+    "taskset",
+    "-c",
+    "23",
+    "/home/erzhu419/NaturePaper_PINN_ST_envs/pinn_py311_torch260_cu118/bin/python",
+    "-B",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_support_08e0f6d_stage/source/scripts/remote/run_t1_h_data_finite_support.py",
+    "--config",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_support_08e0f6d_stage/source/configs/physics/t1_h_data_finite_support_readout_design.json",
+    "--runtime-profile",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_support_08e0f6d_stage/source/configs/environments/t1_two_signal_supply_loss_cpu_runtime.json",
+    "--output-dir",
+    "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_support_08e0f6d_r1",
+    "--source-commit",
+    "08e0f6d7140450b4d5dd4416f306f93c4025bc40"
+  ],
+  "allocation_id": "pinned-cpu-h-data-support-3d546800edca49139d8477c55e78f394",
+  "run_id": "t1-h-data-support-b4978614c2f24208a0abf8b495ccddb3"
+}

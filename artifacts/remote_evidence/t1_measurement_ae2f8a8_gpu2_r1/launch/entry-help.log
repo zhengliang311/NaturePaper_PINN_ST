@@ -1,0 +1,15 @@
+usage: run_t1_two_signal_finite_measurement.py [-h] --runtime-profile
+                                               RUNTIME_PROFILE --config CONFIG
+                                               --input-run-dir INPUT_RUN_DIR
+                                               --output-dir OUTPUT_DIR
+                                               --source-commit SOURCE_COMMIT
+
+One current server allocation for bounded finite-candidate measurement.
+
+options:
+  -h, --help            show this help message and exit
+  --runtime-profile RUNTIME_PROFILE
+  --config CONFIG
+  --input-run-dir INPUT_RUN_DIR
+  --output-dir OUTPUT_DIR
+  --source-commit SOURCE_COMMIT

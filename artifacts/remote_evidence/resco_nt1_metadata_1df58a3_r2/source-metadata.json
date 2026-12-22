@@ -1,0 +1,646 @@
+{
+  "kind": "public_source_static_metadata_only",
+  "source_url": "https://raw.githubusercontent.com/Pi-Star-Lab/RESCO/v1.0/resco_benchmark/environments/arterial4x4/arterial4x4.net.xml",
+  "reader_commit": "1df58a3ab94775e7da43e2d05dbe2249111c51ad",
+  "target": "nt1",
+  "hostname": "erzhu419-Super-Server",
+  "python": "3.11.15",
+  "cpu_affinity": [
+    23
+  ],
+  "traffic_values_read": false,
+  "simulator_started": false,
+  "new_traffic_solutions": 0,
+  "automatic_fetch_retry": 0,
+  "http_status": 200,
+  "final_url": "https://raw.githubusercontent.com/Pi-Star-Lab/RESCO/v1.0/resco_benchmark/environments/arterial4x4/arterial4x4.net.xml",
+  "source_bytes": 157653,
+  "metadata": {
+    "programs": [
+      {
+        "attributes": {
+          "id": "nt1",
+          "type": "static",
+          "programID": "0",
+          "offset": "0"
+        },
+        "phases": [
+          {
+            "duration": "10",
+            "state": "GGgsrrGGgsrr"
+          },
+          {
+            "duration": "3",
+            "state": "yyysrryyysrr"
+          },
+          {
+            "duration": "10",
+            "state": "srrsrGsrrsrG"
+          },
+          {
+            "duration": "3",
+            "state": "srrsryrrrsry"
+          },
+          {
+            "duration": "10",
+            "state": "srrGGrsrrGGr"
+          },
+          {
+            "duration": "3",
+            "state": "srrGGrrrryyr"
+          },
+          {
+            "duration": "10",
+            "state": "srrGGGsrrsrr"
+          },
+          {
+            "duration": "3",
+            "state": "srryyyrrrsrr"
+          },
+          {
+            "duration": "10",
+            "state": "srrsrrsrrGGG"
+          },
+          {
+            "duration": "3",
+            "state": "srrsrrrrryyy"
+          }
+        ]
+      }
+    ],
+    "junction": {
+      "id": "nt1",
+      "type": "traffic_light",
+      "x": "75.00",
+      "y": "75.00",
+      "incLanes": "nt5_nt1_0 nt2_nt1_0 nt2_nt1_1 np1_nt1_0 np16_nt1_0 np16_nt1_1",
+      "intLanes": ":nt1_0_0 :nt1_1_0 :nt1_12_0 :nt1_3_0 :nt1_4_0 :nt1_5_0 :nt1_6_0 :nt1_7_0 :nt1_13_0 :nt1_9_0 :nt1_10_0 :nt1_11_0",
+      "shape": "71.80,85.40 78.20,85.40 78.64,83.18 79.20,82.40 79.98,81.84 80.98,81.51 82.20,81.40 82.20,68.60 79.98,68.16 79.20,67.60 78.64,66.82 78.31,65.82 78.20,64.60 71.80,64.60 71.36,66.82 70.80,67.60 70.02,68.16 69.02,68.49 67.80,68.60 67.80,81.40 70.02,81.84 70.80,82.40 71.36,83.18 71.69,84.18"
+    },
+    "requests": [
+      {
+        "index": "0",
+        "response": "000000010000",
+        "foes": "000000010000",
+        "cont": "0"
+      },
+      {
+        "index": "1",
+        "response": "111000110000",
+        "foes": "111100110000",
+        "cont": "0"
+      },
+      {
+        "index": "2",
+        "response": "100010110000",
+        "foes": "100010110000",
+        "cont": "1"
+      },
+      {
+        "index": "3",
+        "response": "100010000000",
+        "foes": "100010000000",
+        "cont": "0"
+      },
+      {
+        "index": "4",
+        "response": "000000000100",
+        "foes": "100010000111",
+        "cont": "0"
+      },
+      {
+        "index": "5",
+        "response": "011100000100",
+        "foes": "011110000110",
+        "cont": "0"
+      },
+      {
+        "index": "6",
+        "response": "010000000000",
+        "foes": "010000000000",
+        "cont": "0"
+      },
+      {
+        "index": "7",
+        "response": "110000111000",
+        "foes": "110000111100",
+        "cont": "0"
+      },
+      {
+        "index": "8",
+        "response": "110000100010",
+        "foes": "110000100010",
+        "cont": "1"
+      },
+      {
+        "index": "9",
+        "response": "000000100010",
+        "foes": "000000100010",
+        "cont": "0"
+      },
+      {
+        "index": "10",
+        "response": "000100000000",
+        "foes": "000111100010",
+        "cont": "0"
+      },
+      {
+        "index": "11",
+        "response": "000100011100",
+        "foes": "000110011110",
+        "cont": "0"
+      }
+    ],
+    "connections": [
+      {
+        "from": "np16_nt1",
+        "to": "nt1_np1",
+        "fromLane": "0",
+        "toLane": "0",
+        "via": ":nt1_9_0",
+        "tl": "nt1",
+        "linkIndex": "9",
+        "dir": "r",
+        "state": "O"
+      },
+      {
+        "from": "np16_nt1",
+        "to": "nt1_nt2",
+        "fromLane": "0",
+        "toLane": "0",
+        "via": ":nt1_10_0",
+        "tl": "nt1",
+        "linkIndex": "10",
+        "dir": "s",
+        "state": "O"
+      },
+      {
+        "from": "np16_nt1",
+        "to": "nt1_nt5",
+        "fromLane": "1",
+        "toLane": "0",
+        "via": ":nt1_11_0",
+        "tl": "nt1",
+        "linkIndex": "11",
+        "dir": "l",
+        "state": "o"
+      },
+      {
+        "from": "np1_nt1",
+        "to": "nt1_nt2",
+        "fromLane": "0",
+        "toLane": "0",
+        "via": ":nt1_6_0",
+        "tl": "nt1",
+        "linkIndex": "6",
+        "dir": "r",
+        "state": "o"
+      },
+      {
+        "from": "np1_nt1",
+        "to": "nt1_nt5",
+        "fromLane": "0",
+        "toLane": "0",
+        "via": ":nt1_7_0",
+        "tl": "nt1",
+        "linkIndex": "7",
+        "dir": "s",
+        "state": "o"
+      },
+      {
+        "from": "np1_nt1",
+        "to": "nt1_np16",
+        "fromLane": "0",
+        "toLane": "1",
+        "via": ":nt1_8_0",
+        "tl": "nt1",
+        "linkIndex": "8",
+        "dir": "l",
+        "state": "o"
+      },
+      {
+        "from": "nt2_nt1",
+        "to": "nt1_nt5",
+        "fromLane": "0",
+        "toLane": "0",
+        "via": ":nt1_3_0",
+        "tl": "nt1",
+        "linkIndex": "3",
+        "dir": "r",
+        "state": "O"
+      },
+      {
+        "from": "nt2_nt1",
+        "to": "nt1_np16",
+        "fromLane": "0",
+        "toLane": "0",
+        "via": ":nt1_4_0",
+        "tl": "nt1",
+        "linkIndex": "4",
+        "dir": "s",
+        "state": "O"
+      },
+      {
+        "from": "nt2_nt1",
+        "to": "nt1_np1",
+        "fromLane": "1",
+        "toLane": "0",
+        "via": ":nt1_5_0",
+        "tl": "nt1",
+        "linkIndex": "5",
+        "dir": "l",
+        "state": "o"
+      },
+      {
+        "from": "nt5_nt1",
+        "to": "nt1_np16",
+        "fromLane": "0",
+        "toLane": "0",
+        "via": ":nt1_0_0",
+        "tl": "nt1",
+        "linkIndex": "0",
+        "dir": "r",
+        "state": "o"
+      },
+      {
+        "from": "nt5_nt1",
+        "to": "nt1_np1",
+        "fromLane": "0",
+        "toLane": "0",
+        "via": ":nt1_1_0",
+        "tl": "nt1",
+        "linkIndex": "1",
+        "dir": "s",
+        "state": "o"
+      },
+      {
+        "from": "nt5_nt1",
+        "to": "nt1_nt2",
+        "fromLane": "0",
+        "toLane": "1",
+        "via": ":nt1_2_0",
+        "tl": "nt1",
+        "linkIndex": "2",
+        "dir": "l",
+        "state": "o"
+      }
+    ],
+    "adjacent_lanes": [
+      {
+        "edge": {
+          "id": ":nt1_0",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_0_0",
+            "index": "0",
+            "speed": "6.51",
+            "length": "9.03",
+            "shape": "73.40,85.40 73.05,82.95 72.00,81.20 70.25,80.15 67.80,79.80"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_1",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_1_0",
+            "index": "0",
+            "speed": "11.00",
+            "length": "20.80",
+            "shape": "73.40,85.40 73.40,64.60"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_2",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_2_0",
+            "index": "0",
+            "speed": "8.67",
+            "length": "7.89",
+            "shape": "73.40,85.40 73.95,80.15 75.00,77.76"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_3",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_3_0",
+            "index": "0",
+            "speed": "6.51",
+            "length": "9.03",
+            "shape": "82.20,79.80 79.75,80.15 78.00,81.20 76.95,82.95 76.60,85.40"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_4",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_4_0",
+            "index": "0",
+            "speed": "20.00",
+            "length": "14.40",
+            "shape": "82.20,79.80 67.80,79.80"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_5",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_5_0",
+            "index": "0",
+            "speed": "8.67",
+            "length": "16.85",
+            "shape": "82.20,76.60 78.35,75.85 75.60,73.60 73.95,69.85 73.40,64.60"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_6",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_6_0",
+            "index": "0",
+            "speed": "6.51",
+            "length": "9.03",
+            "shape": "76.60,64.60 76.95,67.05 78.00,68.80 79.75,69.85 82.20,70.20"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_7",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_7_0",
+            "index": "0",
+            "speed": "11.00",
+            "length": "20.80",
+            "shape": "76.60,64.60 76.60,85.40"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_8",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_8_0",
+            "index": "0",
+            "speed": "8.67",
+            "length": "7.89",
+            "shape": "76.60,64.60 76.05,69.85 75.00,72.24"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_9",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_9_0",
+            "index": "0",
+            "speed": "6.51",
+            "length": "9.03",
+            "shape": "67.80,70.20 70.25,69.85 72.00,68.80 73.05,67.05 73.40,64.60"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_10",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_10_0",
+            "index": "0",
+            "speed": "20.00",
+            "length": "14.40",
+            "shape": "67.80,70.20 82.20,70.20"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": ":nt1_11",
+          "function": "internal"
+        },
+        "lanes": [
+          {
+            "id": ":nt1_11_0",
+            "index": "0",
+            "speed": "8.67",
+            "length": "16.85",
+            "shape": "67.80,73.40 71.65,74.15 74.40,76.40 76.05,80.15 76.60,85.40"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": "np16_nt1",
+          "from": "np16",
+          "to": "nt1",
+          "priority": "2",
+          "type": "a"
+        },
+        "lanes": [
+          {
+            "id": "np16_nt1_0",
+            "index": "0",
+            "speed": "20.00",
+            "length": "67.80",
+            "shape": "0.00,70.20 67.80,70.20"
+          },
+          {
+            "id": "np16_nt1_1",
+            "index": "1",
+            "speed": "20.00",
+            "length": "67.80",
+            "shape": "0.00,73.40 67.80,73.40"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": "np1_nt1",
+          "from": "np1",
+          "to": "nt1",
+          "priority": "1",
+          "type": "b"
+        },
+        "lanes": [
+          {
+            "id": "np1_nt1_0",
+            "index": "0",
+            "speed": "11.00",
+            "length": "64.60",
+            "shape": "76.60,0.00 76.60,64.60"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": "nt1_np1",
+          "from": "nt1",
+          "to": "np1",
+          "priority": "1",
+          "type": "b"
+        },
+        "lanes": [
+          {
+            "id": "nt1_np1_0",
+            "index": "0",
+            "speed": "11.00",
+            "length": "64.60",
+            "shape": "73.40,64.60 73.40,0.00"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": "nt1_np16",
+          "from": "nt1",
+          "to": "np16",
+          "priority": "2",
+          "type": "a"
+        },
+        "lanes": [
+          {
+            "id": "nt1_np16_0",
+            "index": "0",
+            "speed": "20.00",
+            "length": "67.80",
+            "shape": "67.80,79.80 0.00,79.80"
+          },
+          {
+            "id": "nt1_np16_1",
+            "index": "1",
+            "speed": "20.00",
+            "length": "67.80",
+            "shape": "67.80,76.60 0.00,76.60"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": "nt1_nt2",
+          "from": "nt1",
+          "to": "nt2",
+          "priority": "2",
+          "type": "a"
+        },
+        "lanes": [
+          {
+            "id": "nt1_nt2_0",
+            "index": "0",
+            "speed": "20.00",
+            "length": "185.60",
+            "shape": "82.20,70.20 267.80,70.20"
+          },
+          {
+            "id": "nt1_nt2_1",
+            "index": "1",
+            "speed": "20.00",
+            "length": "185.60",
+            "shape": "82.20,73.40 267.80,73.40"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": "nt1_nt5",
+          "from": "nt1",
+          "to": "nt5",
+          "priority": "1",
+          "type": "b"
+        },
+        "lanes": [
+          {
+            "id": "nt1_nt5_0",
+            "index": "0",
+            "speed": "11.00",
+            "length": "179.20",
+            "shape": "76.60,85.40 76.60,264.60"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": "nt2_nt1",
+          "from": "nt2",
+          "to": "nt1",
+          "priority": "2",
+          "type": "a"
+        },
+        "lanes": [
+          {
+            "id": "nt2_nt1_0",
+            "index": "0",
+            "speed": "20.00",
+            "length": "185.60",
+            "shape": "267.80,79.80 82.20,79.80"
+          },
+          {
+            "id": "nt2_nt1_1",
+            "index": "1",
+            "speed": "20.00",
+            "length": "185.60",
+            "shape": "267.80,76.60 82.20,76.60"
+          }
+        ]
+      },
+      {
+        "edge": {
+          "id": "nt5_nt1",
+          "from": "nt5",
+          "to": "nt1",
+          "priority": "1",
+          "type": "b"
+        },
+        "lanes": [
+          {
+            "id": "nt5_nt1_0",
+            "index": "0",
+            "speed": "11.00",
+            "length": "179.20",
+            "shape": "73.40,264.60 73.40,85.40"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "STRUCTURE_READ_NOT_PHYSICAL_VALIDATION",
+  "exit_code": 0,
+  "elapsed_s": 4.923016818007454
+}

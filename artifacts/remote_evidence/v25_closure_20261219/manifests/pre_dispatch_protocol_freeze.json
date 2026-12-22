@@ -1,0 +1,25 @@
+{
+  "stage": "v25_pre_dispatch_protocol_freeze",
+  "base_git_commit": "c5e4ebb",
+  "frozen_utc": "2026-12-19T09:25:09.260026+00:00",
+  "files_sha256_lf": {
+    "docs/first_paper_v25_pre_registered_protocol_and_revision_plan_2026-12-19.md": "ae68ad2f2afc92f0d83062dc9cf6743edf21280c21e6e118f32776b3fe484f15",
+    "scripts/remote/v25_closure/run_v25_1_armB_and_true_cont_worker.py": "7edbd8748c86442448b95edfe6582f26f9f69ba95f38954fe7b7153892e286ab",
+    "scripts/remote/v25_closure/run_v25_2_oos_transfer_and_sensor_worker.py": "635b041cfe97065506d12c2573e77b529d8bfd638bf8ed40c11c69ff2c676776"
+  },
+  "locked_v25_1_shards": 60,
+  "locked_v25_2_shards": 40,
+  "oos_traj_ids": [
+    21,
+    40
+  ],
+  "oos_seed_offsets": {
+    "bcn1875_b0_oos": 97100,
+    "bcn1875_b20_oos": 97600
+  },
+  "sensor_params": {
+    "lag_s": 5,
+    "fn": 0.1,
+    "fp": 0.02
+  }
+}

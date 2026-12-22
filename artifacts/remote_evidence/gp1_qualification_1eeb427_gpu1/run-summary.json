@@ -1,0 +1,1240 @@
+{
+  "schema_version": "PINN-MOVING-SHOCK-DIAGNOSTIC-QUALIFICATION-v0.2",
+  "experiment_id": "PINN-MOVING-SHOCK-DIAGNOSTIC-QUALIFICATION-v0.2",
+  "source_revision": "1eeb427cff5f9908682d626c68cfe33006a4d310",
+  "completed_at_utc": "2026-09-19T21:33:40.628662+00:00",
+  "status": "PAUSE_FINITE_VOLUME_ROUTE_REJECTED",
+  "decision": {
+    "status": "PAUSE_FINITE_VOLUME_ROUTE_REJECTED",
+    "gp1_decision_authorized": false,
+    "pinn_training_authorized": false,
+    "publication_claim_authorized": false
+  },
+  "planned_budget": {
+    "training_runs": 0,
+    "optimizer_steps": 0,
+    "backward_passes": 0,
+    "analytic_scenario_arms": 32,
+    "analytic_face_integrals": 16384,
+    "analytic_exact_face_segments": 16946,
+    "smooth_manufactured_fields": 3,
+    "smooth_field_value_evaluations": 380928,
+    "godunov_runs": 48,
+    "godunov_total_time_steps": 13440,
+    "godunov_cell_updates": 16128000
+  },
+  "observed_budget": {
+    "training_runs": 0,
+    "optimizer_steps": 0,
+    "backward_passes": 0,
+    "analytic_scenario_arms": 32,
+    "analytic_face_integrals": 16384,
+    "analytic_exact_face_segments": 16946,
+    "smooth_manufactured_fields": 3,
+    "smooth_field_value_evaluations": 380928,
+    "godunov_runs": 48,
+    "godunov_total_time_steps": 13440,
+    "godunov_cell_updates": 16128000
+  },
+  "routes": {
+    "analytic_discontinuity": {
+      "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+      "status": "QUALIFIED",
+      "physical_failures": [],
+      "anti_entropy_failures": [],
+      "rows": [
+        {
+          "scenario_id": "MS01",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.16666666666666669,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 3.3306690738754696e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.16666666666666669,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 9,
+              "maximum_normalized_absolute_mass_residual": 3.0531133177191805e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.149333333333328,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            }
+          }
+        },
+        {
+          "scenario_id": "MS02",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.37499999999999994,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.3592239273284576e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.37499999999999994,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 9,
+              "maximum_normalized_absolute_mass_residual": 2.3592239273284576e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.13999999999999463,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            }
+          }
+        },
+        {
+          "scenario_id": "MS03",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.7142857142857142,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.2898349882893854e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 534
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.7142857142857142,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 11,
+              "maximum_normalized_absolute_mass_residual": 2.220446049250313e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.077714285714281,
+              "face_integrals": 512,
+              "exact_face_segments": 534
+            }
+          }
+        },
+        {
+          "scenario_id": "MS04",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.11111111111111116,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.636779683484747e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.11111111111111116,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 8,
+              "maximum_normalized_absolute_mass_residual": 3.191891195797325e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.15644444444443878,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            }
+          }
+        },
+        {
+          "scenario_id": "MS05",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.22222222222222218,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 4.996003610813204e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.22222222222222218,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 8,
+              "maximum_normalized_absolute_mass_residual": 4.996003610813204e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.09777777777777326,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            }
+          }
+        },
+        {
+          "scenario_id": "MS06",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.41666666666666663,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 6.106226635438361e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.41666666666666663,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 8,
+              "maximum_normalized_absolute_mass_residual": 6.661338147750939e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.04533333333332918,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            }
+          }
+        },
+        {
+          "scenario_id": "MS07",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.007936507936507943,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 9.298117831235686e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 527
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.007936507936507943,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 8,
+              "maximum_normalized_absolute_mass_residual": 8.881784197001252e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.20317460317459698,
+              "face_integrals": 512,
+              "exact_face_segments": 527
+            }
+          }
+        },
+        {
+          "scenario_id": "MS08",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.20370370370370386,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.7755575615628914e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.20370370370370386,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 9,
+              "maximum_normalized_absolute_mass_residual": 2.7755575615628914e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.06162962962962608,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            }
+          }
+        },
+        {
+          "scenario_id": "MS09",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.4000000000017856,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.5265566588595902e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.4000000000017856,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 9,
+              "maximum_normalized_absolute_mass_residual": 1.942890293094024e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.09676799999989975,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            }
+          }
+        },
+        {
+          "scenario_id": "MS10",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.40000000000104163,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.620504062164855e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.40000000000104163,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 9,
+              "maximum_normalized_absolute_mass_residual": 6.106226635438361e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.165887999999898,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            }
+          }
+        },
+        {
+          "scenario_id": "MS11",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.07999999999821436,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.942890293094024e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.07999999999821436,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 9,
+              "maximum_normalized_absolute_mass_residual": 2.220446049250313e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.09562111999988715,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            }
+          }
+        },
+        {
+          "scenario_id": "MS12",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.08000000000104168,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 6.800116025829084e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": 0.08000000000104168,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 8,
+              "maximum_normalized_absolute_mass_residual": 6.245004513516506e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.1639219200001022,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            }
+          }
+        },
+        {
+          "scenario_id": "MS13",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.07999999999821425,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.0816681711721685e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.07999999999821425,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 8,
+              "maximum_normalized_absolute_mass_residual": 2.0816681711721685e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.08128512000020771,
+              "face_integrals": 512,
+              "exact_face_segments": 528
+            }
+          }
+        },
+        {
+          "scenario_id": "MS14",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.07999999999895833,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 8.049116928532385e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.07999999999895833,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 9,
+              "maximum_normalized_absolute_mass_residual": 8.049116928532385e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.13934592000020635,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            }
+          }
+        },
+        {
+          "scenario_id": "MS15",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.40000000000178565,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.6653345369377348e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.40000000000178565,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 9,
+              "maximum_normalized_absolute_mass_residual": 2.0816681711721685e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.025087999999580876,
+              "face_integrals": 512,
+              "exact_face_segments": 530
+            }
+          }
+        },
+        {
+          "scenario_id": "MS16",
+          "arms": {
+            "ANALYTIC_ENTROPY_SHOCK": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.39999999999895836,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0,
+              "face_integrals": 512,
+              "exact_face_segments": 532
+            },
+            "ANALYTIC_ANTI_ENTROPY_RH_DISCONTINUITY": {
+              "evaluator_id": "INTERFACE_EXACT_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+              "rankine_hugoniot_speed": -0.39999999999895836,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 10,
+              "maximum_normalized_absolute_mass_residual": 6.661338147750939e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.043008000000412105,
+              "face_integrals": 512,
+              "exact_face_segments": 532
+            }
+          }
+        }
+      ]
+    },
+    "smooth_field": {
+      "evaluator_id": "SMOOTH_COMPOSITE_GL8_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+      "status": "QUALIFIED",
+      "failures": [],
+      "indeterminate_fields": [],
+      "rows": [
+        {
+          "field_id": "FREE_FLOW_EXACT_TRAVELLING_WAVE",
+          "evaluator_id": "SMOOTH_COMPOSITE_GL8_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+          "expected_role": "EXACT_SMOOTH_SOLUTION",
+          "converged": true,
+          "refinement_difference_decreased": true,
+          "uncertainty_within_tolerance": true,
+          "maximum_normalized_mass": 2.6020852139652106e-17,
+          "maximum_normalized_entropy_supremum": 4.694210549108929e-07,
+          "maximum_mass_uncertainty": 1.8127860323957634e-15,
+          "maximum_entropy_uncertainty": 9.690083443176546e-06,
+          "exact_field_consistent": true,
+          "positive_control_detected": false,
+          "field_value_evaluations": 126976
+        },
+        {
+          "field_id": "CONGESTED_EXACT_TRAVELLING_WAVE",
+          "evaluator_id": "SMOOTH_COMPOSITE_GL8_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+          "expected_role": "EXACT_SMOOTH_SOLUTION",
+          "converged": true,
+          "refinement_difference_decreased": true,
+          "uncertainty_within_tolerance": true,
+          "maximum_normalized_mass": 3.8163916471489756e-17,
+          "maximum_normalized_entropy_supremum": 4.3346015658751735e-07,
+          "maximum_mass_uncertainty": 1.867429821889033e-15,
+          "maximum_entropy_uncertainty": 6.624532630180192e-06,
+          "exact_field_consistent": true,
+          "positive_control_detected": false,
+          "field_value_evaluations": 126976
+        },
+        {
+          "field_id": "FREE_FLOW_WRONG_SPEED_POSITIVE_CONTROL",
+          "evaluator_id": "SMOOTH_COMPOSITE_GL8_PHYSICAL_TRACE_CV_KRUZKOV_V02",
+          "expected_role": "MASS_IMBALANCE_POSITIVE_CONTROL",
+          "converged": true,
+          "refinement_difference_decreased": true,
+          "uncertainty_within_tolerance": true,
+          "maximum_normalized_mass": 0.01868653877957136,
+          "maximum_normalized_entropy_supremum": 0.01868653877957136,
+          "maximum_mass_uncertainty": 1.8561541192951836e-15,
+          "maximum_entropy_uncertainty": 4.0151745533435756e-07,
+          "exact_field_consistent": false,
+          "positive_control_detected": true,
+          "field_value_evaluations": 126976
+        }
+      ]
+    },
+    "finite_volume": {
+      "evaluator_id": "NATIVE_GODUNOV_NUMERICAL_FLUX_CV_KRUZKOV_V02",
+      "status": "REJECTED",
+      "native_failures": [
+        "MS06:1600",
+        "MS15:1600",
+        "MS16:1600"
+      ],
+      "mesh_indeterminate_scenarios": [
+        "MS07",
+        "MS11",
+        "MS12",
+        "MS13",
+        "MS14"
+      ],
+      "rows": [
+        {
+          "scenario_id": "MS01",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 0.00029726768190220515,
+              "maximum_l1_error": 0.00029727712550201333,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.0408340855860843e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 0.00014863855233920875,
+              "maximum_l1_error": 0.0001486385627515225,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 7.431928137571696e-05,
+              "maximum_l1_error": 7.431928137579574e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.1657341758564144e-15,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS02",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 0.00012269355095244575,
+              "maximum_l1_error": 0.00012269355095739188,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.898059818321144e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 6.134677547869031e-05,
+              "maximum_l1_error": 6.134677547869594e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.7755575615628914e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 3.067338773934237e-05,
+              "maximum_l1_error": 3.067338773934792e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS03",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 0.00014012968004938967,
+              "maximum_l1_error": 0.00021676948352293205,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.2551405187698492e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 7.138390299859829e-05,
+              "maximum_l1_error": 0.00010844031344139147,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 4.163336342344337e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 3.2107476276406236e-05,
+              "maximum_l1_error": 5.4220156720704054e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS04",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 1.0020128621000927e-05,
+              "maximum_l1_error": 4.000000245760395e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 5.02003231376294e-06,
+              "maximum_l1_error": 2.000000122880298e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 2.5050321552474653e-06,
+              "maximum_l1_error": 1.000000061440248e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 8.326672684688674e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS05",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 0.00015981779696019774,
+              "maximum_l1_error": 0.00031703223025714156,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.734723475976807e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 7.027008173011153e-05,
+              "maximum_l1_error": 0.0001585161475177456,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 8.326672684688674e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 3.997781856429606e-05,
+              "maximum_l1_error": 7.925807375916138e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.7763568394002505e-15,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS06",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 0.001724816265810268,
+              "maximum_l1_error": 0.001837782686875688,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.6219664500383146e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 0.0009137305742699608,
+              "maximum_l1_error": 0.0009395184273549562,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 6.661338147750939e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 0.000467993037365501,
+              "maximum_l1_error": 0.00047152578836536223,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 1,
+              "maximum_normalized_absolute_mass_residual": 1.9984014443252818e-15,
+              "maximum_normalized_entropy_excess_above_roundoff": 3.6345943942580816e-16
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS07",
+          "mesh_converged": false,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 3.0496438707672266e-17,
+              "maximum_l1_error": 6.092348847630546e-17,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.3877787807814457e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 2.51014486973844e-17,
+              "maximum_l1_error": 4.4339532045967193e-17,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 1.6000192512057032e-12,
+              "maximum_l1_error": 6.400011154719665e-12,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.6653345369377348e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS08",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 4.0117894707617546e-05,
+              "maximum_l1_error": 8.000593434781142e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.6479873021779667e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 3.037073930694464e-05,
+              "maximum_l1_error": 6.127845974492126e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 4.163336342344337e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 1.6655279760785937e-05,
+              "maximum_l1_error": 3.063922987243065e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 8.881784197001252e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS09",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 1.3748596705209591e-05,
+              "maximum_l1_error": 3.441163131250903e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.898059818321144e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 6.874298358819634e-06,
+              "maximum_l1_error": 1.7205815656262288e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.7755575615628914e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 3.4371491715223197e-06,
+              "maximum_l1_error": 8.602907797914794e-06,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 4.163336342344337e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS10",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 2.3569022929640053e-05,
+              "maximum_l1_error": 5.899136798133852e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.204170427930421e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 1.1784511475957243e-05,
+              "maximum_l1_error": 2.9495683990642613e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 6.938893903907228e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 5.892255730105871e-06,
+              "maximum_l1_error": 1.4747841965118852e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 8.326672684688674e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS11",
+          "mesh_converged": false,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 1.9635284717600675e-13,
+              "maximum_l1_error": 6.881326758412243e-13,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.724587470723463e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 2.739052327224018e-10,
+              "maximum_l1_error": 1.0752000145081153e-09,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 4.2013446921809495e-07,
+              "maximum_l1_error": 1.680000036000974e-06,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.1102230246251565e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS12",
+          "mesh_converged": false,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 3.3659493595128435e-13,
+              "maximum_l1_error": 1.1796408294628691e-12,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.204170427930421e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 4.695518029517592e-10,
+              "maximum_l1_error": 1.843199961722164e-09,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.1102230246251565e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 7.202304942894407e-07,
+              "maximum_l1_error": 2.8799999642716014e-06,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.7755575615628914e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS13",
+          "mesh_converged": false,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 2.3737708891627754e-06,
+              "maximum_l1_error": 8.98738354829981e-06,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 6.196275289120992e-07,
+              "maximum_l1_error": 1.7904275818644844e-06,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 3.0531133177191805e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 3.1288621424439227e-06,
+              "maximum_l1_error": 1.1499191585916322e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 6.106226635438361e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS14",
+          "mesh_converged": false,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 4.0693215287024464e-06,
+              "maximum_l1_error": 1.540694324367521e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 9.020562075079397e-17,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 1.0622186200894174e-06,
+              "maximum_l1_error": 3.0693044232982247e-06,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.3877787807814457e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 5.363763665473314e-06,
+              "maximum_l1_error": 1.9712899834036063e-05,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 4.163336342344337e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS15",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 0.0005083695762134554,
+              "maximum_l1_error": 0.00058998243364014,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 2.1510571102112408e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 0.0002682045660887827,
+              "maximum_l1_error": 0.00029499121682006075,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 9.71445146547012e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 0.00013653863597896539,
+              "maximum_l1_error": 0.00015662693755969737,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 2,
+              "maximum_normalized_absolute_mass_residual": 2.3314683517128287e-15,
+              "maximum_normalized_entropy_excess_above_roundoff": 5.684341886018045e-16
+            }
+          ]
+        },
+        {
+          "scenario_id": "MS16",
+          "mesh_converged": true,
+          "grids": [
+            {
+              "cells": 400,
+              "steps": 120,
+              "cell_updates": 48000,
+              "time_step": 0.002,
+              "mean_l1_error": 0.0008714907020596588,
+              "maximum_l1_error": 0.0010113984577442892,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 1.942890293094024e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 800,
+              "steps": 240,
+              "cell_updates": 192000,
+              "time_step": 0.001,
+              "mean_l1_error": 0.00045977925610489944,
+              "maximum_l1_error": 0.0005056992288721259,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 0,
+              "maximum_normalized_absolute_mass_residual": 5.551115123125783e-16,
+              "maximum_normalized_entropy_excess_above_roundoff": 0.0
+            },
+            {
+              "cells": 1600,
+              "steps": 480,
+              "cell_updates": 768000,
+              "time_step": 0.0005,
+              "mean_l1_error": 0.00023406623313994111,
+              "maximum_l1_error": 0.00026850332167898056,
+              "native_flux_identity": true,
+              "mass_failure_control_volumes": 0,
+              "resolved_positive_entropy_control_volumes": 1,
+              "maximum_normalized_absolute_mass_residual": 1.7763568394002505e-15,
+              "maximum_normalized_entropy_excess_above_roundoff": 1.327816203505456e-16
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

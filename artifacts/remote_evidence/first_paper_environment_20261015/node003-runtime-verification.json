@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "node": "node003",
+  "control_task_id": "t0130",
+  "supersedes": "t0019",
+  "source_logs": {
+    "original": "C:\\Users\\Liang\\Documents\\ChatGPT\\scheduler诊断与修正\\placement\\node003_checks_20261015\\t0019-original.log",
+    "required_runtime": "C:\\Users\\Liang\\Documents\\ChatGPT\\scheduler诊断与修正\\placement\\node003_checks_20261015\\t0019-required-runtime.log"
+  },
+  "runtime": {
+    "status": "passed",
+    "hostname": "node003",
+    "python": "3.11.15",
+    "interpreter": "/home/zhengliang01/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "libc": [
+      "glibc",
+      "2.17"
+    ],
+    "blas_threads": [
+      1,
+      1
+    ],
+    "solve_max_error": 0.0,
+    "scope": "first-paper CPU base runtime; no scientific experiment"
+  },
+  "original_inventory_complete": true,
+  "scope": "first-paper CPU base environment verification only",
+  "scientific_computation_performed": false
+}

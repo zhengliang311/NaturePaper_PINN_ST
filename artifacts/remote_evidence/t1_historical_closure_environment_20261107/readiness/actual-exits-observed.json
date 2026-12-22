@@ -1,0 +1,35 @@
+{
+  "source_commit": "2e16ab5d4d2a58e7324830b9994347f96628d703",
+  "kind": "OBSERVATION_OF_SCHEDULER_BACKEND_EXITS_NOT_A_REPLACEMENT_FOR_ORIGINAL_READINESS_FILES",
+  "entries": [
+    {
+      "id": "t30655",
+      "node": "node002",
+      "exit_code": 0,
+      "backend_finished_at": 1794029047,
+      "original_readiness_file": "node002.json"
+    },
+    {
+      "id": "t30656",
+      "node": "node003",
+      "exit_code": 0,
+      "backend_finished_at": 1794029216,
+      "original_readiness_file": "node003.json"
+    },
+    {
+      "id": "t30657",
+      "node": "node006",
+      "exit_code": 0,
+      "backend_finished_at": 1794029047,
+      "original_readiness_file": "node006.json"
+    },
+    {
+      "id": "t30658",
+      "node": "gpu2",
+      "exit_code": 0,
+      "backend_finished_at": 1794029058,
+      "original_readiness_file": "gpu2.json"
+    }
+  ],
+  "scientific_solutions": 0
+}

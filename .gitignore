@@ -68,5 +68,28 @@ reports/gates/*/*/qc_report.html
 *.tripinfo.xml
 *.summary.xml
 
+# Single raw public NGSIM CSV exceeding GitHub's hard 100 MiB per-file limit (DOI: 10.21949/1504477)
+artifacts/local_data/ngsim_v6/ngsim_lankershim.csv
+
+# Nested bare/working .git mirrors inside deploy/artifacts (duplicate repo history / invalid gitlinks)
+artifacts/*.git/
+artifacts/deploy/*.git/
+artifacts/deploy/t1_outer_525263e/source/
+
+# Ephemeral pytest scratch directories and LaTeX auxiliary build outputs
+/.pytest_runs/
+/.pytest_t1_*/
+/.pytest_tmp_*/
+/.pytest-tmp-*/
+/.review_tmp_*/
+/artifacts/pytest_*/
+/artifacts/tmp_*/
+/artifacts/test_tmp_*/
+/tests/tmp_*/
+/tests/finite-measurement-artificial-*/
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+
 # Keep directory placeholders
 !.gitkeep

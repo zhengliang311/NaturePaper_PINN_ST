@@ -1,0 +1,2865 @@
+{
+  "claim_boundary": {
+    "pass_interpretation": "DIAGNOSES_CONTACT_REPRESENTATION_AND_PHASE_SOURCE_OF_PRIOR_QUALIFICATION_FAILURE_ONLY",
+    "pinn_execution_authorized": false,
+    "publication_claim_authorized": false,
+    "retroactive_reclassification_of_prior_negative_result": false,
+    "time_varying_interface_authorized": false
+  },
+  "contacts": [
+    {
+      "branch": "CONGESTED",
+      "contact_id": "CONGESTED_LEFT_CONTACT",
+      "left_density": 0.09230769230769231,
+      "right_density": 0.12115384615384615,
+      "speed_mps": -4.166666666666667
+    },
+    {
+      "branch": "FREE",
+      "contact_id": "FREE_RIGHT_CONTACT",
+      "left_density": 0.01730769230769231,
+      "right_density": 0.008653846153846154,
+      "speed_mps": 13.88888888888889
+    }
+  ],
+  "elapsed_wall_seconds": 0.7888543605804443,
+  "environment": {
+    "hostname": "erzhu419-Super-Server",
+    "numpy": "2.4.4",
+    "platform": "Linux-6.17.0-40-generic-x86_64-with-glibc2.39",
+    "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]"
+  },
+  "execution_budget": {
+    "planned": {
+      "closed_form_cell_evaluations": 124000,
+      "contact_count": 2,
+      "continuum_cell_average_evaluations": 124000,
+      "finite_volume_cell_updates": 1364000,
+      "observation_record_count": 250,
+      "run_count": 10,
+      "total_solver_steps": 1550
+    },
+    "realized": {
+      "closed_form_cell_evaluations": 124000,
+      "contact_count": 2,
+      "continuum_cell_average_evaluations": 124000,
+      "finite_volume_cell_updates": 1364000,
+      "observation_record_count": 250,
+      "run_count": 10,
+      "total_solver_steps": 1550
+    }
+  },
+  "experiment_id": "PINN-LWR-CONTACT-PHASE-DIAGNOSTIC-v0.1",
+  "project_revision": "d8dc9e90c09aca6fe7dfcb0e11b382a970e14d98",
+  "qualification": {
+    "checks": {
+      "complete_reachable_phase_cycles": true,
+      "density_domain_invariant": true,
+      "execution_budget_matches": true,
+      "finest_four_phase_mean_regression_slopes": false,
+      "godunov_matches_binomial_integrated_at_roundoff": true,
+      "godunov_matches_binomial_pointwise_at_roundoff": true,
+      "open_boundary_relative_mass_error": true,
+      "phase_mean_integrated_l1_strictly_decreases": true,
+      "technical_runs_10_of_10": true
+    },
+    "contact_aggregates": [
+      {
+        "binomial_finest_four_regression_slope": 0.4453863682018513,
+        "contact_id": "CONGESTED_LEFT_CONTACT",
+        "godunov_finest_four_regression_slope": 0.44538636820183186,
+        "grids": [
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 1.3050923469230316,
+            "cell_width_m": 50.0,
+            "godunov_phase_mean_integrated_l1_vehicles": 1.3050923469230313,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              1
+            ],
+            "unique_phase_count": 25
+          },
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 1.0046435921289425,
+            "cell_width_m": 25.0,
+            "godunov_phase_mean_integrated_l1_vehicles": 1.0046435921289423,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              1
+            ],
+            "unique_phase_count": 25
+          },
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 0.7486373567526816,
+            "cell_width_m": 12.5,
+            "godunov_phase_mean_integrated_l1_vehicles": 0.7486373567526806,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              1
+            ],
+            "unique_phase_count": 25
+          },
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 0.5492019403345361,
+            "cell_width_m": 6.25,
+            "godunov_phase_mean_integrated_l1_vehicles": 0.5492019403345371,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              1
+            ],
+            "unique_phase_count": 25
+          },
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 0.39805489973008484,
+            "cell_width_m": 3.125,
+            "godunov_phase_mean_integrated_l1_vehicles": 0.39805489973010216,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              1
+            ],
+            "unique_phase_count": 25
+          }
+        ],
+        "phase_mean_strictly_decreases": true,
+        "regression_slope_passed": false
+      },
+      {
+        "binomial_finest_four_regression_slope": 0.44284996707639906,
+        "contact_id": "FREE_RIGHT_CONTACT",
+        "godunov_finest_four_regression_slope": 0.4428499670763958,
+        "grids": [
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 0.3620820122779233,
+            "cell_width_m": 50.0,
+            "godunov_phase_mean_integrated_l1_vehicles": 0.36208201227792314,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              5
+            ],
+            "unique_phase_count": 5
+          },
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 0.2801671150787858,
+            "cell_width_m": 25.0,
+            "godunov_phase_mean_integrated_l1_vehicles": 0.28016711507878606,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              5
+            ],
+            "unique_phase_count": 5
+          },
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 0.2096206040633898,
+            "cell_width_m": 12.5,
+            "godunov_phase_mean_integrated_l1_vehicles": 0.20962060406339078,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              5
+            ],
+            "unique_phase_count": 5
+          },
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 0.15394103103820733,
+            "cell_width_m": 6.25,
+            "godunov_phase_mean_integrated_l1_vehicles": 0.1539410310382084,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              5
+            ],
+            "unique_phase_count": 5
+          },
+          {
+            "binomial_phase_mean_integrated_l1_vehicles": 0.11161946544610427,
+            "cell_width_m": 3.125,
+            "godunov_phase_mean_integrated_l1_vehicles": 0.11161946544610515,
+            "phase_cycle_passed": true,
+            "repetitions_per_phase": [
+              5
+            ],
+            "unique_phase_count": 5
+          }
+        ],
+        "phase_mean_strictly_decreases": true,
+        "regression_slope_passed": false
+      }
+    ],
+    "integrated_roundoff_tolerance_vehicles": 3.637978807091713e-09,
+    "passed": false,
+    "pointwise_roundoff_tolerance": 9.094947017729282e-13
+  },
+  "runs": [
+    {
+      "branch": "CONGESTED",
+      "cell_count": 80,
+      "cell_updates": 2000,
+      "cell_width_m": 50.0,
+      "contact_characteristic_cfl": 0.24,
+      "contact_id": "CONGESTED_LEFT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 1.7053025658242404e-13,
+      "maximum_relative_mass_error": 2.6586236560190833e-16,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.0,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 0.0,
+          "godunov_binomial_maximum_absolute_density_difference": 0.0,
+          "godunov_continuum_integrated_l1_vehicles": 0.0,
+          "solver_step": 1,
+          "subcell_phase": 0.24,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.16615384615384712,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 0.0,
+          "godunov_binomial_maximum_absolute_density_difference": 0.0,
+          "godunov_continuum_integrated_l1_vehicles": 0.16615384615384712,
+          "solver_step": 2,
+          "subcell_phase": 0.48,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.45858461538461415,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 0.0,
+          "godunov_binomial_maximum_absolute_density_difference": 0.0,
+          "godunov_continuum_integrated_l1_vehicles": 0.45858461538461415,
+          "solver_step": 3,
+          "subcell_phase": 0.72,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.8469858461538458,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 0.0,
+          "godunov_binomial_maximum_absolute_density_difference": 0.0,
+          "godunov_continuum_integrated_l1_vehicles": 0.8469858461538458,
+          "solver_step": 4,
+          "subcell_phase": 0.96,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.7314015507692305,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 0.0,
+          "godunov_binomial_maximum_absolute_density_difference": 0.0,
+          "godunov_continuum_integrated_l1_vehicles": 0.7314015507692305,
+          "solver_step": 5,
+          "subcell_phase": 0.2,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5558651785846149,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.5558651785846157,
+          "solver_step": 6,
+          "subcell_phase": 0.44,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.8556916483938449,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.0816681711721685e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.855691648393847,
+          "solver_step": 7,
+          "subcell_phase": 0.68,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.2224846921223873,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.222484692122388,
+          "solver_step": 8,
+          "subcell_phase": 0.92,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.181529235913744,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.0816681711721685e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.1815292359137433,
+          "solver_step": 9,
+          "subcell_phase": 0.16,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.9565249727266911,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3877787807814457e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.9565249727266925,
+          "solver_step": 10,
+          "subcell_phase": 0.4,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.1365591240120938,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.7755575615628914e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.1365591240120938,
+          "solver_step": 11,
+          "subcell_phase": 0.64,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.492013858577506,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3877787807814457e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.4920138585775047,
+          "solver_step": 12,
+          "subcell_phase": 0.88,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.5458411796786753,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.0816681711721685e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.5458411796786733,
+          "solver_step": 13,
+          "subcell_phase": 0.12,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.2941227612389195,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.0816681711721685e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.2941227612389188,
+          "solver_step": 14,
+          "subcell_phase": 0.36,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.3608823643062915,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3877787807814457e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.3608823643062902,
+          "solver_step": 15,
+          "subcell_phase": 0.6,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.7085858856565175,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3877787807814457e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.7085858856565175,
+          "solver_step": 16,
+          "subcell_phase": 0.84,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.8643279409019817,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.469446951953614e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.8643279409019824,
+          "solver_step": 17,
+          "subcell_phase": 0.08,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.5948317206335958,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.85722573273506e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.5948317206335951,
+          "solver_step": 18,
+          "subcell_phase": 0.32,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.5502960516410993,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.7755575615628914e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.550296051641098,
+          "solver_step": 19,
+          "subcell_phase": 0.56,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.8920377996575553,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.7755575615628914e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.8920377996575553,
+          "solver_step": 20,
+          "subcell_phase": 0.8,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 2.153224093724141,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.469446951953614e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 2.1532240937241403,
+          "solver_step": 21,
+          "subcell_phase": 0.04,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.8705750142306479,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.551115123125783e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.8705750142306508,
+          "solver_step": 22,
+          "subcell_phase": 0.28,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.7154655536045573,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.163336342344337e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.7154655536045547,
+          "solver_step": 23,
+          "subcell_phase": 0.52,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 2.052311288544715,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.85722573273506e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 2.052311288544713,
+          "solver_step": 24,
+          "subcell_phase": 0.76,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 2.4210124504646684,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 2.421012450464667,
+          "solver_step": 25,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 25,
+      "speed_mps": -4.166666666666667,
+      "time_step_seconds": 2.88
+    },
+    {
+      "branch": "CONGESTED",
+      "cell_count": 160,
+      "cell_updates": 8000,
+      "cell_width_m": 25.0,
+      "contact_characteristic_cfl": 0.24,
+      "contact_id": "CONGESTED_LEFT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 1.1368683772161603e-13,
+      "maximum_relative_mass_error": 2.603821159938352e-16,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.08307692307692356,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 0.0,
+          "godunov_binomial_maximum_absolute_density_difference": 0.0,
+          "godunov_continuum_integrated_l1_vehicles": 0.08307692307692356,
+          "solver_step": 2,
+          "subcell_phase": 0.48,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.4234929230769229,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 0.0,
+          "godunov_binomial_maximum_absolute_density_difference": 0.0,
+          "godunov_continuum_integrated_l1_vehicles": 0.4234929230769229,
+          "solver_step": 4,
+          "subcell_phase": 0.96,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.27793258929230746,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.469446951953614e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.27793258929230785,
+          "solver_step": 6,
+          "subcell_phase": 0.44,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6112423460611937,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.469446951953614e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.611242346061194,
+          "solver_step": 8,
+          "subcell_phase": 0.92,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.47826248636334556,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.47826248636334623,
+          "solver_step": 10,
+          "subcell_phase": 0.4,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.746006929288753,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.7460069292887523,
+          "solver_step": 12,
+          "subcell_phase": 0.88,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6470613806194597,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.0408340855860843e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6470613806194594,
+          "solver_step": 14,
+          "subcell_phase": 0.36,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.8542929428282587,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.8542929428282587,
+          "solver_step": 16,
+          "subcell_phase": 0.84,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.7974158603167979,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.42861286636753e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.7974158603167976,
+          "solver_step": 18,
+          "subcell_phase": 0.32,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.9460188998287776,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3877787807814457e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.9460188998287776,
+          "solver_step": 20,
+          "subcell_phase": 0.8,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.9352875071153239,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.7755575615628914e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.9352875071153254,
+          "solver_step": 22,
+          "subcell_phase": 0.28,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.0261556442723574,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.42861286636753e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.0261556442723565,
+          "solver_step": 24,
+          "subcell_phase": 0.76,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.0639935649887682,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.469446951953614e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.0639935649887682,
+          "solver_step": 26,
+          "subcell_phase": 0.24,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.0976091655480407,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.163336342344337e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.09760916554804,
+          "solver_step": 28,
+          "subcell_phase": 0.72,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.1856060588493385,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.5102810375396984e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.1856060588493387,
+          "solver_step": 30,
+          "subcell_phase": 0.2,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.1622506122585023,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.204170427930421e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.1622506122585006,
+          "solver_step": 32,
+          "subcell_phase": 0.68,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.3015219355852787,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.5102810375396984e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.301521935585279,
+          "solver_step": 34,
+          "subcell_phase": 0.16,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.2213678173937346,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.221367817393734,
+          "solver_step": 36,
+          "subcell_phase": 0.64,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.4127358081977324,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.163336342344337e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.4127358081977324,
+          "solver_step": 38,
+          "subcell_phase": 0.12,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.2758915336392407,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.551115123125783e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.2758915336392407,
+          "solver_step": 40,
+          "subcell_phase": 0.6,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.5199854950065577,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.551115123125783e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.5199854950065583,
+          "solver_step": 42,
+          "subcell_phase": 0.08,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.3265200966122837,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.28583859910259e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.3265200966122812,
+          "solver_step": 44,
+          "subcell_phase": 0.56,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.6238361437540791,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.6238361437540765,
+          "solver_step": 46,
+          "subcell_phase": 0.04,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.3737932079020103,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.673617379884035e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.3737932079020088,
+          "solver_step": 48,
+          "subcell_phase": 0.52,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.7247319313475764,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.979727989493313e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.724731931347574,
+          "solver_step": 50,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 50,
+      "speed_mps": -4.166666666666667,
+      "time_step_seconds": 1.44
+    },
+    {
+      "branch": "CONGESTED",
+      "cell_count": 320,
+      "cell_updates": 32000,
+      "cell_width_m": 12.5,
+      "contact_characteristic_cfl": 0.24,
+      "contact_id": "CONGESTED_LEFT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 5.684341886080802e-14,
+      "maximum_relative_mass_error": 2.6511124093116437e-16,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.21174646153846144,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 0.0,
+          "godunov_binomial_maximum_absolute_density_difference": 0.0,
+          "godunov_continuum_integrated_l1_vehicles": 0.21174646153846144,
+          "solver_step": 4,
+          "subcell_phase": 0.96,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3056211730305968,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.734723475976807e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.305621173030597,
+          "solver_step": 8,
+          "subcell_phase": 0.92,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3730034646443765,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.469446951953614e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.37300346464437617,
+          "solver_step": 12,
+          "subcell_phase": 0.88,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.42714647141412937,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.469446951953614e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.42714647141412937,
+          "solver_step": 16,
+          "subcell_phase": 0.84,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.4730094499143888,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.4730094499143888,
+          "solver_step": 20,
+          "subcell_phase": 0.8,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5130778221361787,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.214306433183765e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.5130778221361783,
+          "solver_step": 24,
+          "subcell_phase": 0.76,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5488045827740203,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.0816681711721685e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.54880458277402,
+          "solver_step": 28,
+          "subcell_phase": 0.72,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5811253061292512,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.6020852139652106e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.5811253061292503,
+          "solver_step": 32,
+          "subcell_phase": 0.68,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6106839086968673,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.469446951953614e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.610683908696867,
+          "solver_step": 36,
+          "subcell_phase": 0.64,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6379457668196203,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.7755575615628914e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6379457668196203,
+          "solver_step": 40,
+          "subcell_phase": 0.6,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6632600483061418,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.642919299551295e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6632600483061406,
+          "solver_step": 44,
+          "subcell_phase": 0.56,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6868966039510052,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.336808689942018e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6868966039510044,
+          "solver_step": 48,
+          "subcell_phase": 0.52,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.7134390678971205,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.683753385137379e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.71343906789712,
+          "solver_step": 52,
+          "subcell_phase": 0.48,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.7599507147483232,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.5102810375396984e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 4.163336342344337e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.7599507147483225,
+          "solver_step": 56,
+          "subcell_phase": 0.44,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.8055195307357105,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.898059818321144e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.8055195307357101,
+          "solver_step": 60,
+          "subcell_phase": 0.4,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.8502347643091858,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.2450045135165055e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.8502347643091844,
+          "solver_step": 64,
+          "subcell_phase": 0.36,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.8941728092713516,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.2450045135165055e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.8941728092713488,
+          "solver_step": 68,
+          "subcell_phase": 0.32,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.9373996357823875,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.071532165918825e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.9373996357823846,
+          "solver_step": 72,
+          "subcell_phase": 0.28,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.9799726637599537,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.418476861114186e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 4.163336342344337e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.9799726637599515,
+          "solver_step": 76,
+          "subcell_phase": 0.24,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.0219422266363873,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.7245874707234634e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.0219422266363865,
+          "solver_step": 80,
+          "subcell_phase": 0.2,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.063352729401884,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.551115123125783e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.063352729401882,
+          "solver_step": 84,
+          "subcell_phase": 0.16,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.1042435752087705,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.765421556309548e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.1042435752087678,
+          "solver_step": 88,
+          "subcell_phase": 0.12,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.144649914467543,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.112366251504909e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.144649914467541,
+          "solver_step": 92,
+          "subcell_phase": 0.08,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.1846032561662563,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.938893903907228e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.1846032561662543,
+          "solver_step": 96,
+          "subcell_phase": 0.04,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 1.2241319710771297,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.500145032286355e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 1.2241319710771295,
+          "solver_step": 100,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 100,
+      "speed_mps": -4.166666666666667,
+      "time_step_seconds": 0.72
+    },
+    {
+      "branch": "CONGESTED",
+      "cell_count": 640,
+      "cell_updates": 128000,
+      "cell_width_m": 6.25,
+      "contact_characteristic_cfl": 0.24,
+      "contact_id": "CONGESTED_LEFT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 1.1368683772161603e-13,
+      "maximum_relative_mass_error": 2.6586236560190833e-16,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1528105865152984,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.673617379884035e-17,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.1528105865152985,
+          "solver_step": 8,
+          "subcell_phase": 0.92,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.21357323570706468,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.734723475976807e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.21357323570706468,
+          "solver_step": 16,
+          "subcell_phase": 0.84,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.25653891106808935,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.071532165918825e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.2565389110680891,
+          "solver_step": 24,
+          "subcell_phase": 0.76,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.2905626530646256,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3010426069826053e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.29056265306462514,
+          "solver_step": 32,
+          "subcell_phase": 0.68,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.31897288340981017,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3877787807814457e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.31897288340981017,
+          "solver_step": 40,
+          "subcell_phase": 0.6,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3434483019755026,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.168404344971009e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.3434483019755022,
+          "solver_step": 48,
+          "subcell_phase": 0.52,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3799753573741616,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.2551405187698492e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 4.163336342344337e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.37997535737416127,
+          "solver_step": 56,
+          "subcell_phase": 0.44,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.4251173821545929,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.1225022567582528e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.4251173821545922,
+          "solver_step": 64,
+          "subcell_phase": 0.36,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.46869981789119375,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.0357660829594124e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.4686998178911923,
+          "solver_step": 72,
+          "subcell_phase": 0.28,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5109711133181937,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.8622937353617317e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.5109711133181932,
+          "solver_step": 80,
+          "subcell_phase": 0.2,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5521217876043852,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.382710778154774e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.5521217876043839,
+          "solver_step": 88,
+          "subcell_phase": 0.12,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5923016280831281,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.469446951953614e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.5923016280831271,
+          "solver_step": 96,
+          "subcell_phase": 0.04,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6172077777123886,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.5102810375396984e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6172077777123879,
+          "solver_step": 104,
+          "subcell_phase": 0.96,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6269384145981363,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.076600168545497e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6269384145981364,
+          "solver_step": 112,
+          "subcell_phase": 0.88,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6359979879681319,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.423544863740858e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 4.163336342344337e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6359979879681326,
+          "solver_step": 120,
+          "subcell_phase": 0.8,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6444548067490667,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.642919299551295e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6444548067490659,
+          "solver_step": 128,
+          "subcell_phase": 0.72,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6523668542315413,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.898059818321144e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 4.163336342344337e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6523668542315415,
+          "solver_step": 136,
+          "subcell_phase": 0.64,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6597838317334626,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.290906601729262e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 4.163336342344337e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6597838317334628,
+          "solver_step": 144,
+          "subcell_phase": 0.56,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6710371639343371,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.418476861114186e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6710371639343397,
+          "solver_step": 152,
+          "subcell_phase": 0.48,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.7043810161748681,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.5052130349130266e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 5.551115123125783e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.7043810161748693,
+          "solver_step": 160,
+          "subcell_phase": 0.4,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.7374418094105986,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 9.020562075079397e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 8.326672684688674e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.7374418094106019,
+          "solver_step": 168,
+          "subcell_phase": 0.32,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.7702386300456726,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.0148132334464322e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 1.1102230246251565e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.7702386300456746,
+          "solver_step": 176,
+          "subcell_phase": 0.24,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.8027887375857757,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3010426069826053e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 1.249000902703301e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.8027887375857818,
+          "solver_step": 184,
+          "subcell_phase": 0.16,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.8351077890672524,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.4224732503009818e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.8351077890672598,
+          "solver_step": 192,
+          "subcell_phase": 0.08,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.8672100309861241,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.7780915628762273e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 1.6653345369377348e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.8672100309861345,
+          "solver_step": 200,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 200,
+      "speed_mps": -4.166666666666667,
+      "time_step_seconds": 0.36
+    },
+    {
+      "branch": "CONGESTED",
+      "cell_count": 1280,
+      "cell_updates": 512000,
+      "cell_width_m": 3.125,
+      "contact_characteristic_cfl": 0.24,
+      "contact_id": "CONGESTED_LEFT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 1.7053025658242404e-13,
+      "maximum_relative_mass_error": 2.6511124093116437e-16,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.10678661785353234,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.673617379884035e-17,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.10678661785353234,
+          "solver_step": 16,
+          "subcell_phase": 0.84,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1452813265323128,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.505213034913027e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.14528132653231257,
+          "solver_step": 32,
+          "subcell_phase": 0.68,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1717241509877513,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.0842021724855044e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.1717241509877511,
+          "solver_step": 48,
+          "subcell_phase": 0.52,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.21255869107729644,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.5612511283791264e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.2125586910772961,
+          "solver_step": 64,
+          "subcell_phase": 0.36,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.25548555665909684,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.4311468676808659e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.2554855566590966,
+          "solver_step": 80,
+          "subcell_phase": 0.2,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.29615081404156407,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.734723475976807e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.29615081404156357,
+          "solver_step": 96,
+          "subcell_phase": 0.04,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.31346920729906813,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.0383000842727483e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.3134692072990682,
+          "solver_step": 112,
+          "subcell_phase": 0.88,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.32222740337453337,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.8214596497756474e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 2.7755575615628914e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.32222740337453293,
+          "solver_step": 128,
+          "subcell_phase": 0.72,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3298919158667313,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.645453300864631e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 4.163336342344337e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.3298919158667314,
+          "solver_step": 144,
+          "subcell_phase": 0.56,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3521905080874341,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.2526065174565133e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 5.551115123125783e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.35219050808743463,
+          "solver_step": 160,
+          "subcell_phase": 0.4,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3851193150228363,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.074066167232161e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.1102230246251565e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.3851193150228373,
+          "solver_step": 176,
+          "subcell_phase": 0.24,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.4175538945336262,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.112366251504909e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.4175538945336299,
+          "solver_step": 192,
+          "subcell_phase": 0.08,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.4351311550262577,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 9.367506770274758e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.6653345369377348e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.43513115502626365,
+          "solver_step": 208,
+          "subcell_phase": 0.92,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.4379010220028832,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3314002678121994e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 2.220446049250313e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.43790102200289266,
+          "solver_step": 224,
+          "subcell_phase": 0.76,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.44032857558487054,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.7954387976359953e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 2.636779683484747e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.4403285755848833,
+          "solver_step": 240,
+          "subcell_phase": 0.6,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.45172133391537317,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.0860049798621105e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 2.914335439641036e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.45172133391538966,
+          "solver_step": 256,
+          "subcell_phase": 0.44,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.4808272261332253,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.6367796834847468e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.48082722613324685,
+          "solver_step": 272,
+          "subcell_phase": 0.28,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.50977353796817,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.996734804749934e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 3.7470027081099033e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.5097735379681939,
+          "solver_step": 288,
+          "subcell_phase": 0.12,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5313614232981472,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.7860339863193815e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 4.440892098500626e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.5313614232981769,
+          "solver_step": 304,
+          "subcell_phase": 0.96,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5311793151639839,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.440892098500626e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 4.85722573273506e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.53117931516402,
+          "solver_step": 320,
+          "subcell_phase": 0.8,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5308722728710852,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.2562121322097255e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 5.551115123125783e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.5308722728711273,
+          "solver_step": 336,
+          "subcell_phase": 0.64,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5330968059674659,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.4687157580168844e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 5.689893001203927e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.5330968059675121,
+          "solver_step": 352,
+          "subcell_phase": 0.48,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5600313835003095,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.240667704826564e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 6.106226635438361e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.560031383500362,
+          "solver_step": 368,
+          "subcell_phase": 0.32,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5869260499262169,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.515689459669517e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.5869260499262782,
+          "solver_step": 384,
+          "subcell_phase": 0.16,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6137829905583502,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.213915658750182e-14,
+          "godunov_binomial_maximum_absolute_density_difference": 7.216449660063518e-16,
+          "godunov_continuum_integrated_l1_vehicles": 0.6137829905584216,
+          "solver_step": 400,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 400,
+      "speed_mps": -4.166666666666667,
+      "time_step_seconds": 0.18
+    },
+    {
+      "branch": "FREE",
+      "cell_count": 80,
+      "cell_updates": 2000,
+      "cell_width_m": 50.0,
+      "contact_characteristic_cfl": 0.8,
+      "contact_id": "FREE_RIGHT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 1.3504467200118865e-16,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 8.673617379884035e-17,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 0.0,
+          "godunov_binomial_maximum_absolute_density_difference": 0.0,
+          "godunov_continuum_integrated_l1_vehicles": 8.673617379884035e-17,
+          "solver_step": 1,
+          "subcell_phase": 0.8,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.03461538461538467,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.673617379884035e-17,
+          "godunov_binomial_maximum_absolute_density_difference": 1.734723475976807e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.034615384615384756,
+          "solver_step": 2,
+          "subcell_phase": 0.6,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.09692307692307656,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.6020852139652106e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.09692307692307682,
+          "solver_step": 3,
+          "subcell_phase": 0.4,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1813846153846158,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.3368086899420177e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.18138461538461553,
+          "solver_step": 4,
+          "subcell_phase": 0.2,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.28356923076923063,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.6020852139652106e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2835692307692309,
+          "solver_step": 5,
+          "subcell_phase": 0.0,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.2268553846153847,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.734723475976807e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.22685538461538488,
+          "solver_step": 6,
+          "subcell_phase": 0.8,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1814843076923073,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.806255641895632e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.18148430769230772,
+          "solver_step": 7,
+          "subcell_phase": 0.6,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.23459593846153845,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.071532165918825e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.23459593846153837,
+          "solver_step": 8,
+          "subcell_phase": 0.4,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3205603938461537,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.204170427930421e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.3205603938461537,
+          "solver_step": 9,
+          "subcell_phase": 0.2,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.41813984492307693,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.3368086899420177e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.4181398449230765,
+          "solver_step": 10,
+          "subcell_phase": 0.0,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.353095869046153,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.071532165918825e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.3530958690461531,
+          "solver_step": 11,
+          "subcell_phase": 0.8,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.2973438897230772,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3010426069826053e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.29734388972307674,
+          "solver_step": 12,
+          "subcell_phase": 0.6,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.33773710020923026,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.214306433183765e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.33773710020922976,
+          "solver_step": 13,
+          "subcell_phase": 0.4,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.423989607487015,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.1275702593849246e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.4239896074870146,
+          "solver_step": 14,
+          "subcell_phase": 0.2,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5195192441241584,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.908195823574488e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.5195192441241592,
+          "solver_step": 15,
+          "subcell_phase": 0.0,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.4506306117531179,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.908195823574488e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.4506306117531167,
+          "solver_step": 16,
+          "subcell_phase": 0.8,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3897345831378316,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.8214596497756474e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.3897345831378305,
+          "solver_step": 17,
+          "subcell_phase": 0.6,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.42357195554337146,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.734723475976807e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.4235719555433704,
+          "solver_step": 18,
+          "subcell_phase": 0.4,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.509932933872127,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.6479873021779667e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.5099329338721261,
+          "solver_step": 19,
+          "subcell_phase": 0.2,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6042444976968936,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.6479873021779667e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.6042444976968936,
+          "solver_step": 20,
+          "subcell_phase": 0.0,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5330321946659494,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.42861286636753e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.5330321946659492,
+          "solver_step": 21,
+          "subcell_phase": 0.8,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.46892865043143783,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.5612511283791264e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.4689286504314384,
+          "solver_step": 22,
+          "subcell_phase": 0.6,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.49861612899572677,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.5153490401663703e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.4986161289957263,
+          "solver_step": 23,
+          "subcell_phase": 0.4,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.5850310465907871,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.382710778154774e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.5850310465907872,
+          "solver_step": 24,
+          "subcell_phase": 0.2,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.6785138164404366,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.1225022567582528e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.6785138164404381,
+          "solver_step": 25,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 25,
+      "speed_mps": 13.88888888888889,
+      "time_step_seconds": 2.88
+    },
+    {
+      "branch": "FREE",
+      "cell_count": 160,
+      "cell_updates": 8000,
+      "cell_width_m": 25.0,
+      "contact_characteristic_cfl": 0.8,
+      "contact_id": "FREE_RIGHT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 3.0790185216271004e-16,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.017307692307692336,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.336808689942018e-17,
+          "godunov_binomial_maximum_absolute_density_difference": 1.734723475976807e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.017307692307692378,
+          "solver_step": 2,
+          "subcell_phase": 0.6,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.0906923076923079,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.1684043449710089e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.09069230769230777,
+          "solver_step": 4,
+          "subcell_phase": 0.2,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.11342769230769235,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.673617379884035e-17,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.11342769230769244,
+          "solver_step": 6,
+          "subcell_phase": 0.8,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.11729796923076923,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.0357660829594124e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.11729796923076918,
+          "solver_step": 8,
+          "subcell_phase": 0.4,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.20906992246153847,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.1684043449710089e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.20906992246153824,
+          "solver_step": 10,
+          "subcell_phase": 0.0,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1486719448615386,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.505213034913027e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.14867194486153837,
+          "solver_step": 12,
+          "subcell_phase": 0.6,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.2119948037435075,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.637851296924623e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2119948037435073,
+          "solver_step": 14,
+          "subcell_phase": 0.2,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.22531530587655896,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 9.54097911787244e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.22531530587655835,
+          "solver_step": 16,
+          "subcell_phase": 0.8,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.21178597777168573,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.673617379884035e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2117859777716852,
+          "solver_step": 18,
+          "subcell_phase": 0.4,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3021222488484468,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.239936510889834e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.3021222488484468,
+          "solver_step": 20,
+          "subcell_phase": 0.0,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.23446432521571892,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.806255641895632e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2344643252157192,
+          "solver_step": 22,
+          "subcell_phase": 0.6,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.29251552329539354,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.691355389077387e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2925155232953936,
+          "solver_step": 24,
+          "subcell_phase": 0.2,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.30285240068878455,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.8648277366750676e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.3028524006887845,
+          "solver_step": 26,
+          "subcell_phase": 0.8,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.2830600880930586,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.2985086056692694e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2830600880930581,
+          "solver_step": 28,
+          "subcell_phase": 0.4,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3727193859735631,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.2985086056692694e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.3727193859735631,
+          "solver_step": 30,
+          "subcell_phase": 0.0,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3017086037861031,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.905661822261152e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.3017086037861035,
+          "solver_step": 32,
+          "subcell_phase": 0.6,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3572211906494034,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.949029909160572e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.3572211906494043,
+          "solver_step": 34,
+          "subcell_phase": 0.2,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3659631711380807,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.426078865054194e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.3659631711380811,
+          "solver_step": 36,
+          "subcell_phase": 0.8,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.34269921936151276,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.5153490401663703e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.3426992193615117,
+          "solver_step": 38,
+          "subcell_phase": 0.4,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.43194802752271516,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.209238430557093e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.4319480275227162,
+          "solver_step": 40,
+          "subcell_phase": 0.0,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3589060273968264,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.5128150388530344e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.35890602739682786,
+          "solver_step": 42,
+          "subcell_phase": 0.6,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.41285527295882435,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.816391647148976e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.41285527295882557,
+          "solver_step": 44,
+          "subcell_phase": 0.2,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.42056752577779644,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.686287386450715e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.42056752577779716,
+          "solver_step": 46,
+          "subcell_phase": 0.8,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.39502238594518785,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.206704429243757e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.3950223859451901,
+          "solver_step": 48,
+          "subcell_phase": 0.4,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.4839888640649383,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.816391647148976e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.48398886406493985,
+          "solver_step": 50,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 50,
+      "speed_mps": 13.88888888888889,
+      "time_step_seconds": 1.44
+    },
+    {
+      "branch": "FREE",
+      "cell_count": 320,
+      "cell_updates": 32000,
+      "cell_width_m": 12.5,
+      "contact_characteristic_cfl": 0.8,
+      "contact_id": "FREE_RIGHT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 2.1316282072803006e-14,
+      "maximum_relative_mass_error": 3.49888468366716e-16,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.04534615384615395,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.0842021724855044e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.04534615384615388,
+          "solver_step": 4,
+          "subcell_phase": 0.2,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.05864898461538461,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.5178830414797062e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.05864898461538459,
+          "solver_step": 8,
+          "subcell_phase": 0.4,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.0743359724307693,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.2526065174565133e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.07433597243076918,
+          "solver_step": 12,
+          "subcell_phase": 0.6,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.11265765293827948,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.77048955893622e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.11265765293827917,
+          "solver_step": 16,
+          "subcell_phase": 0.8,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1510611244242234,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.119968255444917e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.1510611244242234,
+          "solver_step": 20,
+          "subcell_phase": 0.0,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.14625776164769677,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.456776945386935e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.1462577616476968,
+          "solver_step": 24,
+          "subcell_phase": 0.2,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1415300440465293,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.1492543028346347e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.14153004404652905,
+          "solver_step": 28,
+          "subcell_phase": 0.4,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.15085430189305155,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.452830911130576e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.15085430189305174,
+          "solver_step": 32,
+          "subcell_phase": 0.6,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.18298158556904034,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.713039432527097e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.18298158556904054,
+          "solver_step": 36,
+          "subcell_phase": 0.8,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.21597401376135758,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.6046192152785466e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2159740137613581,
+          "solver_step": 40,
+          "subcell_phase": 0.0,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.20642763647941217,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.908195823574488e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.20642763647941278,
+          "solver_step": 44,
+          "subcell_phase": 0.2,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.19751119297259392,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.1033522146218786e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.19751119297259506,
+          "solver_step": 48,
+          "subcell_phase": 0.4,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.20477427998782052,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.0599841277224584e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.20477427998782144,
+          "solver_step": 52,
+          "subcell_phase": 0.6,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.2346947162500516,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.0166160408230382e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.23469471625005237,
+          "solver_step": 56,
+          "subcell_phase": 0.8,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.26547818060048084,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.1250362580715887e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.26547818060048134,
+          "solver_step": 60,
+          "subcell_phase": 0.0,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.2537656748158695,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.190088388420719e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.25376567481587053,
+          "solver_step": 64,
+          "subcell_phase": 0.2,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.24275090232919308,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.211772431870429e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.24275090232919447,
+          "solver_step": 68,
+          "subcell_phase": 0.4,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.24890397098412523,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.688821387764051e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2489039709841273,
+          "solver_step": 72,
+          "subcell_phase": 0.6,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.27760146354881654,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.8189256484623115e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.277601463548819,
+          "solver_step": 76,
+          "subcell_phase": 0.8,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.3071068319597855,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.1225022567582528e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.30710683195978766,
+          "solver_step": 80,
+          "subcell_phase": 0.0,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.29408778794194596,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.688821387764051e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.294087787941948,
+          "solver_step": 84,
+          "subcell_phase": 0.2,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.28175747692180114,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.2742905609062234e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2817574769218039,
+          "solver_step": 88,
+          "subcell_phase": 0.4,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.287191137684432,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.447762908503904e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.28719113768443477,
+          "solver_step": 92,
+          "subcell_phase": 0.6,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.31508474113615337,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.474514954580286e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.31508474113615353,
+          "solver_step": 96,
+          "subcell_phase": 0.8,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.34373151279977804,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.382710778154774e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.3437315127997804,
+          "solver_step": 100,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 100,
+      "speed_mps": 13.88888888888889,
+      "time_step_seconds": 0.72
+    },
+    {
+      "branch": "FREE",
+      "cell_count": 640,
+      "cell_updates": 128000,
+      "cell_width_m": 6.25,
+      "contact_characteristic_cfl": 0.8,
+      "contact_id": "FREE_RIGHT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 4.574215073912127e-16,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.029324492307692306,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.589415207398531e-17,
+          "godunov_binomial_maximum_absolute_density_difference": 3.469446951953614e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.029324492307692296,
+          "solver_step": 8,
+          "subcell_phase": 0.4,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.05632882646913974,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.38524477946811e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.05632882646913959,
+          "solver_step": 16,
+          "subcell_phase": 0.8,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.07312888082384839,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.2283884726934673e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.0731288808238484,
+          "solver_step": 24,
+          "subcell_phase": 0.2,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.07542715094652577,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.26415455565288e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.07542715094652587,
+          "solver_step": 32,
+          "subcell_phase": 0.6,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.10798700688067879,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 8.023096076392733e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.10798700688067905,
+          "solver_step": 40,
+          "subcell_phase": 0.0,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.09875559648629696,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.0516761073109393e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.09875559648629753,
+          "solver_step": 48,
+          "subcell_phase": 0.4,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1173473581250258,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.0083080204115191e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.11734735812502618,
+          "solver_step": 56,
+          "subcell_phase": 0.8,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.12688283740793474,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.0950441942103595e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.12688283740793527,
+          "solver_step": 64,
+          "subcell_phase": 0.2,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.12445198549206261,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3444106938820255e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.12445198549206365,
+          "solver_step": 72,
+          "subcell_phase": 0.6,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.15355341597989275,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.5612511283791264e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.15355341597989383,
+          "solver_step": 80,
+          "subcell_phase": 0.0,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.14087873846090057,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.6371452804531117e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.14087873846090196,
+          "solver_step": 88,
+          "subcell_phase": 0.4,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.15754237056807668,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.37257477290143e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.15754237056807677,
+          "solver_step": 96,
+          "subcell_phase": 0.8,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.16490759012454495,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.723881454251952e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.1649075901245462,
+          "solver_step": 104,
+          "subcell_phase": 0.2,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.16074040563604478,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.190088388420719e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.1607404056360467,
+          "solver_step": 112,
+          "subcell_phase": 0.6,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.18840680545102703,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.3201926491189795e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.18840680545102909,
+          "solver_step": 120,
+          "subcell_phase": 0.0,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.17414263506024416,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.3852447794681098e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.17414263506024605,
+          "solver_step": 128,
+          "subcell_phase": 0.4,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.18984131404371762,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.2985086056692694e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.1898413140437193,
+          "solver_step": 136,
+          "subcell_phase": 0.8,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1960588289624542,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.732189474663471e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.1960588289624559,
+          "solver_step": 144,
+          "subcell_phase": 0.2,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.19092078201178428,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3444106938820255e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.19092078201178372,
+          "solver_step": 152,
+          "subcell_phase": 0.6,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.2177517955064971,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.959871930885427e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.217751795506499,
+          "solver_step": 160,
+          "subcell_phase": 0.0,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.20252439838718506,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.1225022567582528e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.20252439838718714,
+          "solver_step": 168,
+          "subcell_phase": 0.4,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.21761826988671742,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.1008182133085427e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.21761826988671928,
+          "solver_step": 176,
+          "subcell_phase": 0.8,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.22309813743918266,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.3176586478056436e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2230981374391847,
+          "solver_step": 184,
+          "subcell_phase": 0.2,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.217319079891871,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.214306433183765e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.2173190798918708,
+          "solver_step": 192,
+          "subcell_phase": 0.6,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.2435870736058377,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.63207727782644e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.24358707360584092,
+          "solver_step": 200,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 200,
+      "speed_mps": 13.88888888888889,
+      "time_step_seconds": 0.36
+    },
+    {
+      "branch": "FREE",
+      "cell_count": 1280,
+      "cell_updates": 512000,
+      "cell_width_m": 3.125,
+      "contact_characteristic_cfl": 0.8,
+      "contact_id": "FREE_RIGHT_CONTACT",
+      "density_domain_hard_violation_count": 0,
+      "free_characteristic_cfl": 0.8,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 1.3409460898208512e-15,
+      "observations": [
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.02816441323456987,
+          "coarsest_step_index": 1,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.192622389734055e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.028164413234569793,
+          "solver_step": 16,
+          "subcell_phase": 0.8,
+          "time_seconds": 2.88
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.037713575473262886,
+          "coarsest_step_index": 2,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.63207727782644e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.037713575473262935,
+          "solver_step": 32,
+          "subcell_phase": 0.6,
+          "time_seconds": 5.76
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.04937779824314848,
+          "coarsest_step_index": 3,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.2583805365546965e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.049377798243148766,
+          "solver_step": 48,
+          "subcell_phase": 0.4,
+          "time_seconds": 8.64
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.06344141870396737,
+          "coarsest_step_index": 4,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.475220971051797e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.06344141870396763,
+          "solver_step": 64,
+          "subcell_phase": 0.2,
+          "time_seconds": 11.52
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.07677670798994637,
+          "coarsest_step_index": 5,
+          "godunov_binomial_integrated_l1_difference_vehicles": 7.806255641895632e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.07677670798994692,
+          "solver_step": 80,
+          "subcell_phase": 0.0,
+          "time_seconds": 14.399999999999999
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.07877118528403834,
+          "coarsest_step_index": 6,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.686287386450715e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.07877118528403838,
+          "solver_step": 96,
+          "subcell_phase": 0.8,
+          "time_seconds": 17.28
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.08037020281802239,
+          "coarsest_step_index": 7,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.0950441942103595e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.08037020281802335,
+          "solver_step": 112,
+          "subcell_phase": 0.6,
+          "time_seconds": 20.16
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.08707131753012208,
+          "coarsest_step_index": 8,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.1926223897340549e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.08707131753012302,
+          "solver_step": 128,
+          "subcell_phase": 0.4,
+          "time_seconds": 23.04
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.0980294144812271,
+          "coarsest_step_index": 9,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.3660947373317356e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.09802941448122796,
+          "solver_step": 144,
+          "subcell_phase": 0.2,
+          "time_seconds": 25.919999999999998
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.10887589775324855,
+          "coarsest_step_index": 10,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.4799359654427136e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.1088758977532495,
+          "solver_step": 160,
+          "subcell_phase": 0.0,
+          "time_seconds": 28.799999999999997
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.10880913494335871,
+          "coarsest_step_index": 11,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.5504091066542713e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.10880913494335964,
+          "solver_step": 176,
+          "subcell_phase": 0.8,
+          "time_seconds": 31.68
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1086595399459355,
+          "coarsest_step_index": 12,
+          "godunov_binomial_integrated_l1_difference_vehicles": 6.071532165918825e-16,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.1086595399459354,
+          "solver_step": 192,
+          "subcell_phase": 0.6,
+          "time_seconds": 34.56
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1138482054434797,
+          "coarsest_step_index": 13,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.1008182133085427e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 6.938893903907228e-18,
+          "godunov_continuum_integrated_l1_vehicles": 0.1138482054434801,
+          "solver_step": 208,
+          "subcell_phase": 0.4,
+          "time_seconds": 37.44
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.12366034831132046,
+          "coarsest_step_index": 14,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.4965520062657518e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.12366034831132089,
+          "solver_step": 224,
+          "subcell_phase": 0.2,
+          "time_seconds": 40.32
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.13346678336857548,
+          "coarsest_step_index": 15,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.3744027577432547e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.13346678336857737,
+          "solver_step": 240,
+          "subcell_phase": 0.0,
+          "time_seconds": 43.199999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.13245060929344876,
+          "coarsest_step_index": 16,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.47198095326695e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.0408340855860843e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.1324506092934506,
+          "solver_step": 256,
+          "subcell_phase": 0.8,
+          "time_seconds": 46.08
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1314297625436335,
+          "coarsest_step_index": 17,
+          "godunov_binomial_integrated_l1_difference_vehicles": 2.7050844203513336e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.13142976254363534,
+          "solver_step": 272,
+          "subcell_phase": 0.6,
+          "time_seconds": 48.96
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1358145239812675,
+          "coarsest_step_index": 18,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.1062392241709702e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.13581452398126992,
+          "solver_step": 288,
+          "subcell_phase": 0.4,
+          "time_seconds": 51.839999999999996
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.14498495524874166,
+          "coarsest_step_index": 19,
+          "godunov_binomial_integrated_l1_difference_vehicles": 5.415589851565095e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.734723475976807e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.14498495524874266,
+          "solver_step": 304,
+          "subcell_phase": 0.2,
+          "time_seconds": 54.72
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1541844146829011,
+          "coarsest_step_index": 20,
+          "godunov_binomial_integrated_l1_difference_vehicles": 3.65376132127615e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.15418441468289915,
+          "solver_step": 320,
+          "subcell_phase": 0.0,
+          "time_seconds": 57.599999999999994
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.15259341471541057,
+          "coarsest_step_index": 21,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.016969049058794e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.15259341471541374,
+          "solver_step": 336,
+          "subcell_phase": 0.8,
+          "time_seconds": 60.48
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.15102745458554942,
+          "coarsest_step_index": 22,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.195862407518902e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.15102745458555228,
+          "solver_step": 352,
+          "subcell_phase": 0.6,
+          "time_seconds": 63.36
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.15489428411288184,
+          "coarsest_step_index": 23,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.445228907190568e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.15489428411288553,
+          "solver_step": 368,
+          "subcell_phase": 0.4,
+          "time_seconds": 66.24
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.1636407156765855,
+          "coarsest_step_index": 24,
+          "godunov_binomial_integrated_l1_difference_vehicles": 1.9027748127120603e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.3877787807814457e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.1636407156765863,
+          "solver_step": 384,
+          "subcell_phase": 0.2,
+          "time_seconds": 69.12
+        },
+        {
+          "binomial_continuum_integrated_l1_vehicles": 0.17243055778796346,
+          "coarsest_step_index": 25,
+          "godunov_binomial_integrated_l1_difference_vehicles": 4.613280243925821e-15,
+          "godunov_binomial_maximum_absolute_density_difference": 1.734723475976807e-17,
+          "godunov_continuum_integrated_l1_vehicles": 0.17243055778796162,
+          "solver_step": 400,
+          "subcell_phase": 0.0,
+          "time_seconds": 72.0
+        }
+      ],
+      "solver_steps": 400,
+      "speed_mps": 13.88888888888889,
+      "time_step_seconds": 0.18
+    }
+  ],
+  "schema_version": "PINN-LWR-CONTACT-PHASE-ORACLE-v0.1",
+  "server_execution_confirmed": true,
+  "status": "CONTACT_PHASE_DIAGNOSTIC_NEGATIVE_NO_ADAPTATION"
+}

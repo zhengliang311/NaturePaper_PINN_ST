@@ -1,0 +1,3 @@
+{"design_id":"M_CORE_EVENT_PROPAGATION_WITNESS_CONTEXT_PROBE_V01","event":"RUN_STARTED"}
+{"event":"CONTEXT_PROBE_COMPLETED","executed_simulation_steps":1000,"expected_event_count":1,"failure_phase":null,"immediate_context":"RETURN_IN_CAR_FOLLOWING_OR_QUEUE","status":"EXPECTED_EVENT_CONTEXT_CAPTURED"}
+{"claim_authorized":false,"event":"RUN_COMPLETED","status":"EXPECTED_EVENT_CONTEXT_CAPTURED"}

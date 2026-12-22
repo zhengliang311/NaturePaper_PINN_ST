@@ -1,0 +1,4 @@
+{"design_id":"M_CORE_EVENT_PROPAGATION_PHYSICAL_RECALIBRATION_V01","event":"RUN_STARTED"}
+{"event":"TECHNICAL_WITNESS_COMPLETED","executed_simulation_steps":1000,"road_traffic_physical_warning_count":0,"technical_valid":true}
+{"event":"CALIBRATION_POINT_COMPLETED","executed_simulation_steps":6500,"point_id":"g01","primary_crossings":72,"road_traffic_physical_warning_count":1,"technically_valid":false}
+{"ctm_transfer_authorized":false,"event":"RUN_COMPLETED","root_cause_final":"UNRESOLVED","status":"POST_YELLOW_CALIBRATION_PHYSICAL_VALIDITY_FAILED"}

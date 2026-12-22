@@ -1,0 +1,192 @@
+{
+  "receipt_date": "2026-11-11",
+  "scope": "Portland E0 fixed exposed case 885204: spatial metadata, two timing-plan PDFs, and ZIP member directories only",
+  "record_kind": "Summary of retrieved metadata; not a copy of the complete source originals",
+  "traffic_response_values_read": false,
+  "incident_row_independently_read": false,
+  "event_minute_phase_rows_independently_read": false,
+  "server_job_dispatched_by_this_work": false,
+  "source_landing_page": "https://new.portal.its.pdx.edu/fhwa/",
+  "archive_access": [
+    {
+      "url": "https://new.portal.its.pdx.edu/static/files/fhwa/ArterialData.zip",
+      "head_status": 200,
+      "archive_bytes": 6013588,
+      "last_modified": "Sat, 14 Apr 2012 00:20:43 GMT",
+      "accept_ranges": "bytes",
+      "range_reads": [
+        {"range": "bytes=6013566-6013587", "http_status": 206, "body_bytes": 22, "purpose": "ZIP end-of-central-directory metadata"},
+        {"range": "bytes=6013072-6013565", "http_status": 206, "body_bytes": 494, "purpose": "ZIP central directory"},
+        {"range": "bytes=0-1282", "http_status": 206, "body_bytes": 1283, "purpose": "Four spatial metadata members only"}
+      ],
+      "members": [
+        {"name": "ArterialData/arterial_detectors.csv", "compressed_bytes": 120, "uncompressed_bytes": 259, "local_header_offset": 0, "content_read": true},
+        {"name": "ArterialData/arterial_intersections.csv", "compressed_bytes": 659, "uncompressed_bytes": 1747, "local_header_offset": 185, "content_read": true},
+        {"name": "ArterialData/arterial_stations.csv", "compressed_bytes": 161, "uncompressed_bytes": 312, "local_header_offset": 913, "content_read": true},
+        {"name": "ArterialData/bluetooth_stations.csv", "compressed_bytes": 80, "uncompressed_bytes": 104, "local_header_offset": 1138, "content_read": true},
+        {"name": "ArterialData/bluetooth_traveltimes.csv", "compressed_bytes": 257654, "uncompressed_bytes": 1876772, "local_header_offset": 1283, "content_read": false},
+        {"name": "ArterialData/raw_detector_archive.csv", "compressed_bytes": 5754000, "uncompressed_bytes": 71507357, "local_header_offset": 259005, "content_read": false}
+      ]
+    },
+    {
+      "url": "https://new.portal.its.pdx.edu/static/files/fhwa/82nd%20Avenue%20Timing%20Plans.zip",
+      "head_status": 200,
+      "archive_bytes": 5504444,
+      "last_modified": "Wed, 21 Dec 2011 05:41:48 GMT",
+      "accept_ranges": "bytes",
+      "range_reads": [
+        {"range": "bytes=5504422-5504443", "http_status": 206, "body_bytes": 22, "purpose": "ZIP end-of-central-directory metadata"},
+        {"range": "bytes=5501391-5504421", "http_status": 206, "body_bytes": 3031, "purpose": "ZIP central directory"},
+        {"range": "bytes=2716933-2868681", "http_status": 206, "body_bytes_per_read": 151749, "successful_read_count": 2, "purpose": "Raymond PDF text extraction, then rendering attempt"},
+        {"range": "bytes=3932406-4112641", "http_status": 206, "body_bytes_per_read": 180236, "successful_read_count": 2, "purpose": "Foster PDF text extraction, then rendering attempt"}
+      ],
+      "pdf_visual_review_status": "Poppler rendering completed in memory, but the image-return output was truncated; conclusions below rely on extracted text, not a completed visual review",
+      "member_name_prefix": "82nd Avenue Timing Plans/",
+      "members": [
+        {"name": "2067 82nd & Sandy.pdf", "compressed_bytes": 165284, "uncompressed_bytes": 207581, "local_header_offset": 0},
+        {"name": "2113 82nd & Glisan.pdf", "compressed_bytes": 182349, "uncompressed_bytes": 229376, "local_header_offset": 165360},
+        {"name": "2114 82nd & Wasco.pdf", "compressed_bytes": 193867, "uncompressed_bytes": 245760, "local_header_offset": 347786},
+        {"name": "2115 82nd & Tillamook.pdf", "compressed_bytes": 189854, "uncompressed_bytes": 240990, "local_header_offset": 541729},
+        {"name": "2116 82nd Avenue & Siskiyou.pdf", "compressed_bytes": 168450, "uncompressed_bytes": 212411, "local_header_offset": 731663},
+        {"name": "2117 82nd & Fremont.pdf", "compressed_bytes": 170670, "uncompressed_bytes": 214312, "local_header_offset": 900199},
+        {"name": "2118 82nd & Prescott.pdf", "compressed_bytes": 167013, "uncompressed_bytes": 212718, "local_header_offset": 1070947},
+        {"name": "2136 82nd & Alderwood.pdf", "compressed_bytes": 152953, "uncompressed_bytes": 201355, "local_header_offset": 1238039},
+        {"name": "2140 82nd & Davis.pdf", "compressed_bytes": 161093, "uncompressed_bytes": 206081, "local_header_offset": 1391072},
+        {"name": "2142 82nd & Madison.pdf", "compressed_bytes": 149018, "uncompressed_bytes": 192588, "local_header_offset": 1552241},
+        {"name": "2146 82nd & Webster.pdf", "compressed_bytes": 164619, "uncompressed_bytes": 218191, "local_header_offset": 1701337},
+        {"name": "2152 82nd & Jonesmore.pdf", "compressed_bytes": 188416, "uncompressed_bytes": 263590, "local_header_offset": 1866034},
+        {"name": "2153 82nd & Multnomah.pdf", "compressed_bytes": 164509, "uncompressed_bytes": 211155, "local_header_offset": 2054530},
+        {"name": "2209 82nd & Airport Way.pdf", "compressed_bytes": 220275, "uncompressed_bytes": 245760, "local_header_offset": 2219119},
+        {"name": "2211 82nd & Aircargo Rd.pdf", "compressed_bytes": 119205, "uncompressed_bytes": 131072, "local_header_offset": 2439476},
+        {"name": "2215 82nd & Killingsworth.pdf", "compressed_bytes": 158086, "uncompressed_bytes": 202627, "local_header_offset": 2558763},
+        {"name": "4076 82nd & Raymond.pdf", "compressed_bytes": 151671, "uncompressed_bytes": 196608, "local_header_offset": 2716933},
+        {"name": "4106 82nd & Washington.pdf", "compressed_bytes": 166868, "uncompressed_bytes": 212444, "local_header_offset": 2868682},
+        {"name": "4107 82nd & Stark.pdf", "compressed_bytes": 165860, "uncompressed_bytes": 211286, "local_header_offset": 3035631},
+        {"name": "4108 82nd & Yamhill.pdf", "compressed_bytes": 181757, "uncompressed_bytes": 229376, "local_header_offset": 3201567},
+        {"name": "4109 82nd & Division.pdf", "compressed_bytes": 194477, "uncompressed_bytes": 245760, "local_header_offset": 3383402},
+        {"name": "4110 82nd & Powell.pdf", "compressed_bytes": 161090, "uncompressed_bytes": 203764, "local_header_offset": 3577958},
+        {"name": "4112 82nd & Holgate.pdf", "compressed_bytes": 193203, "uncompressed_bytes": 245760, "local_header_offset": 3739125},
+        {"name": "4113 82nd & Foster.pdf", "compressed_bytes": 180159, "uncompressed_bytes": 229376, "local_header_offset": 3932406},
+        {"name": "4114 82nd & Woodstock.pdf", "compressed_bytes": 179806, "uncompressed_bytes": 229376, "local_header_offset": 4112642},
+        {"name": "4115 82nd & Duke.pdf", "compressed_bytes": 153172, "uncompressed_bytes": 196608, "local_header_offset": 4292528},
+        {"name": "4116 82nd & Flavel.pdf", "compressed_bytes": 164832, "uncompressed_bytes": 207761, "local_header_offset": 4445775},
+        {"name": "4117 82nd & Woodward.pdf", "compressed_bytes": 181494, "uncompressed_bytes": 229376, "local_header_offset": 4610684},
+        {"name": "4118 82nd & Mill.pdf", "compressed_bytes": 193307, "uncompressed_bytes": 245760, "local_header_offset": 4792257},
+        {"name": "4223 82nd & Springwater.pdf", "compressed_bytes": 154377, "uncompressed_bytes": 210447, "local_header_offset": 4985639},
+        {"name": "4230 82nd & Boise.pdf", "compressed_bytes": 179492, "uncompressed_bytes": 229376, "local_header_offset": 5140098},
+        {"name": "6012 82nd & Burnside.pdf", "compressed_bytes": 181646, "uncompressed_bytes": 229376, "local_header_offset": 5319666}
+      ],
+      "content_read_members": ["82nd Avenue Timing Plans/4076 82nd & Raymond.pdf", "82nd Avenue Timing Plans/4113 82nd & Foster.pdf"]
+    },
+    {
+      "url": "https://new.portal.its.pdx.edu/static/files/fhwa/ArterialPhaseTimingData.zip",
+      "head_status": 200,
+      "archive_bytes": 106903041,
+      "last_modified": "Fri, 23 Dec 2011 15:11:52 GMT",
+      "accept_ranges": "bytes",
+      "range_reads": [
+        {"range": "bytes=106903019-106903040", "http_status": 206, "body_bytes": 22, "purpose": "ZIP end-of-central-directory metadata"},
+        {"range": "bytes=106902924-106903018", "http_status": 206, "body_bytes": 95, "purpose": "ZIP central directory"}
+      ],
+      "members": [
+        {"name": "ArterialPhaseTimingData/phase_and_timing_data.csv", "compressed_bytes": 106902845, "uncompressed_bytes": 704408294, "local_header_offset": 0, "content_read": false}
+      ]
+    },
+    {
+      "url": "https://new.portal.its.pdx.edu/static/files/fhwa/IncidentWeatherData.zip",
+      "head_status": 200,
+      "archive_bytes": 315442,
+      "last_modified": "Mon, 16 Apr 2012 05:25:11 GMT",
+      "accept_ranges": "bytes",
+      "range_reads": [
+        {"range": "bytes=315420-315441", "http_status": 206, "body_bytes": 22, "purpose": "ZIP end-of-central-directory metadata"},
+        {"range": "bytes=315096-315419", "http_status": 206, "body_bytes": 324, "purpose": "ZIP central directory"}
+      ],
+      "members": [
+        {"name": "IncidentWeatherData/incidents.csv", "compressed_bytes": 170618, "uncompressed_bytes": 1053777, "local_header_offset": 0, "content_read": false},
+        {"name": "IncidentWeatherData/pdx_weather.csv", "compressed_bytes": 48881, "uncompressed_bytes": 421508, "local_header_offset": 170681, "content_read": false},
+        {"name": "IncidentWeatherData/plannedevent.csv", "compressed_bytes": 3730, "uncompressed_bytes": 88268, "local_header_offset": 219627, "content_read": false},
+        {"name": "IncidentWeatherData/rwis_weather.csv", "compressed_bytes": 91607, "uncompressed_bytes": 956476, "local_header_offset": 223423, "content_read": false}
+      ]
+    }
+  ],
+  "system_detector_spatial_mapping": [
+    {"intersectionid": 2215, "location": "NE Killingsworth St & 82nd Ave", "intersection_lat": 45.562671, "intersection_lon": -122.578492, "stations": [
+      {"stationid": 156, "bound_raw": "S", "lat": 45.561922, "lon": -122.578562, "detectors": [{"detectorid": 253, "lane": "RIGHT"}, {"detectorid": 254, "lane": "LEFT"}]},
+      {"stationid": 157, "bound_raw": "N", "lat": 45.561907, "lon": -122.578471, "detectors": [{"detectorid": 255, "lane": "LEFT"}, {"detectorid": 256, "lane": "RIGHT"}]}
+    ]},
+    {"intersectionid": 2117, "location": "NE Fremont St & 82nd Ave", "intersection_lat": 45.548142, "intersection_lon": -122.578737, "stations": [
+      {"stationid": 144, "bound_raw": "N", "lat": 45.547953, "lon": -122.578721, "detectors": [{"detectorid": 413, "lane": "RIGHT"}, {"detectorid": 414, "lane": "LEFT"}]},
+      {"stationid": 145, "bound_raw": "S ", "lat": 45.547953, "lon": -122.578803, "detectors": [{"detectorid": 415, "lane": "RIGHT"}, {"detectorid": 416, "lane": "LEFT"}]}
+    ]},
+    {"intersectionid": 6012, "location": "E Burnside St & 82nd Ave", "intersection_lat": 45.522781, "intersection_lon": -122.579056, "stations": [
+      {"stationid": 135, "bound_raw": "N", "lat": 45.5226, "lon": -122.578983, "detectors": [{"detectorid": 409, "lane": "RIGHT"}, {"detectorid": 410, "lane": "LEFT"}]},
+      {"stationid": 136, "bound_raw": "S ", "lat": 45.522595, "lon": -122.579149, "detectors": [{"detectorid": 411, "lane": "RIGHT"}, {"detectorid": 412, "lane": "LEFT"}]}
+    ]},
+    {"intersectionid": 4116, "location": "SE Flavel St & 82nd Ave", "intersection_lat": 45.468658, "intersection_lon": -122.579033, "stations": [
+      {"stationid": 154, "bound_raw": "S", "lat": 45.468212, "lon": -122.579105, "detectors": [{"detectorid": 712, "lane": "LEFT"}, {"detectorid": 713, "lane": "RIGHT"}]},
+      {"stationid": 155, "bound_raw": "N", "lat": 45.469009, "lon": -122.579008, "detectors": [{"detectorid": 714, "lane": "LEFT"}, {"detectorid": 715, "lane": "RIGHT"}]}
+    ]}
+  ],
+  "event_corridor_intersection_rows_north_to_south": [
+    {"intersectionid": 4117, "location": "SE Woodward St & 82nd Ave", "lat": 45.501422, "lon": -122.578694},
+    {"intersectionid": 4110, "location": "SE Powell Blvd & 82nd Ave", "lat": 45.497411, "lon": -122.578702},
+    {"intersectionid": 4230, "location": "SE 82nd Ave & Boise St", "lat": 45.492081, "lon": -122.57878},
+    {"intersectionid": 4112, "location": "SE Holgate Blvd & 82nd Ave", "lat": 45.490261, "lon": -122.578811},
+    {"intersectionid": 4076, "location": "SE Raymond St & 82nd Ave", "lat": 45.486559, "lon": -122.578875},
+    {"intersectionid": 4113, "location": "SE Foster Rd & 82nd Ave", "lat": 45.482803, "lon": -122.578948}
+  ],
+  "bluetooth_spatial_mapping": [
+    {"bluetoothid": 10001, "intersectionid": 4117, "lat": 45.501399, "lon": -122.579002},
+    {"bluetoothid": 10002, "intersectionid": 4113, "lat": 45.482799, "lon": -122.579002}
+  ],
+  "timing_plan_pdf_metadata": [
+    {
+      "member": "82nd Avenue Timing Plans/4076 82nd & Raymond.pdf",
+      "pages": 22,
+      "identity_page": 1,
+      "intersection_name": "82nd Avenue @ Raymond",
+      "controller": "4076.2",
+      "channel": 212,
+      "drop": 27,
+      "controller_type": "Voyage",
+      "system": "TransCore TransSuite TCS",
+      "creation_date_raw": "D:20111020131254-07'00'",
+      "modification_date_raw": "D:20111020131254-07'00'",
+      "creation_datetime": "2011-10-20T13:12:54-07:00",
+      "year_program_page": 12,
+      "year_program_start": "2011-01-01",
+      "year_program_end": "2011-12-31",
+      "year_program_week_program": 1,
+      "daylight_saving_enable": "On",
+      "text_extracted_pdf_pages": [1, 2, 9, 10, 12, 13, 15]
+    },
+    {
+      "member": "82nd Avenue Timing Plans/4113 82nd & Foster.pdf",
+      "pages": 24,
+      "identity_page": 1,
+      "intersection_name": "82nd Avenue @ Foster",
+      "controller": "4113.2",
+      "channel": 212,
+      "drop": 28,
+      "controller_type": "Voyage",
+      "system": "TransCore TransSuite TCS",
+      "creation_date_raw": "D:20111020131337-07'00'",
+      "modification_date_raw": "D:20111020131337-07'00'",
+      "creation_datetime": "2011-10-20T13:13:37-07:00",
+      "year_program_page": 13,
+      "year_program_start": "2010-12-26",
+      "year_program_end": "2011-12-31",
+      "year_program_week_program": 1,
+      "daylight_saving_enable": "On",
+      "text_extracted_pdf_pages": [1, 2, 9, 10, 12, 13, 15]
+    }
+  ],
+  "findings": {
+    "corrected_report_statement": "The four system-detector groups are at Killingsworth, Fremont, Burnside and Flavel, not all at Burnside.",
+    "local_coverage": "The complete station metadata has no system-detector station assigned to Raymond 4076, Foster 4113, Holgate 4112 or Boise 4230. The nearest recorded upstream system-detector intersection on the southbound corridor is Burnside, separated by several unobserved intersections.",
+    "q1_case_use": "End the fixed case's Q1 primary validation use: no independent local multi-intersection spillback endpoint has been established from these archives. This is a source-coverage judgment, not a negative traffic result or a judgment that the entire city is invalid.",
+    "q2_possible_use": "Event-summary semantics, controller-state records and missingness remain a possible specialized use; the incident row and event-minute phase records were not independently read in this work.",
+    "historical_plan_applicability": "Both PDF creation dates are later than the reported 2011-10-08 event. The nominal year programs cover the event date, but do not prove that the exported parameters were unchanged on the event day."
+  }
+}

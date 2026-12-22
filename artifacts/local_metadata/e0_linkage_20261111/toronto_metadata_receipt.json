@@ -1,0 +1,102 @@
+{
+  "record_type": "assistant_summary_of_read_metadata_not_original_source",
+  "observed_date": "2026-11-11",
+  "scope": "Fixed development scope: 2024-06-20, PX 78, 62, 79, 274, 77. No traffic response values read or analysed; no SSH, scheduler dispatch, installation or agency contact.",
+  "disposition": "Direction/mode measurement and sparse-state linkage special-purpose candidate. Independent spillback endpoint, contemporaneous information clock and executable Q3 action/full-demand evidence remain unresolved.",
+  "sources": {
+    "tmc_package": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=traffic-volumes-at-intersections-for-all-modes",
+    "tmc_public_page": "https://open.toronto.ca/dataset/traffic-volumes-at-intersections-for-all-modes/",
+    "tmc_official_documentation": "https://github.com/CityofToronto/bdit_data-sources/blob/master/volumes/short_term_counting_program/README.md",
+    "tmc_summary_resource_id": "1364bffa-29a3-4c39-af8a-925d8ca7bf1f",
+    "tmc_raw_2020_2029_resource_id": "262469c2-abfe-4756-9068-4ea5c7ba1af7",
+    "signal_package": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=traffic-signals-tabular",
+    "signal_resource_id": "139e5357-0caf-4c9a-a6be-ce94d38bcfeb",
+    "timing_package": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=traffic-signal-timing",
+    "timing_resource_id": "02c90a3a-d754-4023-a283-ed5687e87f1f",
+    "historical_timing_request_information": "https://www.toronto.ca/services-payments/streets-parking-transportation/traffic-management/traffic-signals-street-signs/request-signal-timing-information/",
+    "ttc_adelaide_project": "https://www.ttc.ca/about-the-ttc/projects-and-plans/Adelaide-Street-track-renewal"
+  },
+  "metadata_queries": {
+    "api_action": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search",
+    "count_query": {
+      "resource_id": "1364bffa-29a3-4c39-af8a-925d8ca7bf1f",
+      "filters": {"count_date": "2024-06-20", "px": [78, 62, 79, 274, 77]},
+      "fields": ["count_id", "count_date", "location_name", "longitude", "latitude", "centreline_type", "centreline_id", "px", "count_duration"],
+      "limit": 10,
+      "returned_metadata_records": 5
+    },
+    "signal_query": {
+      "resource_id": "139e5357-0caf-4c9a-a6be-ce94d38bcfeb",
+      "filters": {"PX": ["0078", "0062", "0079", "0274", "0077"]},
+      "limit": 10,
+      "returned_metadata_records": 5,
+      "snapshot_last_refresh": "2026-11-07",
+      "historical_applicability": "Current location/operational registry is not proof of the control mode executed on 2024-06-20."
+    },
+    "dictionary_queries": "datastore_search limit=0 for the TMC raw and summary resources; no count values returned"
+  },
+  "fixed_intersections": [
+    {"px": 78, "signal_px": "0078", "count_id": 110035, "location": "University Ave / Adelaide St W", "centreline_id": 13466931, "longitude": -79.3855561996887, "latitude": 43.6488690205193, "count_duration": "14", "current_signal_system": "TransSuite", "current_control_mode": "SA1", "current_number_of_approaches": "3"},
+    {"px": 62, "signal_px": "0062", "count_id": 110034, "location": "Bay St / Adelaide St W", "centreline_id": 13466743, "longitude": -79.3808101970891, "latitude": 43.6498927202986, "count_duration": "14", "current_signal_system": "TransSuite", "current_control_mode": "SA1", "current_number_of_approaches": "3"},
+    {"px": 79, "signal_px": "0079", "count_id": 110043, "location": "University Ave / Richmond St W", "centreline_id": 13466730, "longitude": -79.3862911434379, "latitude": 43.6500869990893, "count_duration": "14", "current_signal_system": "TransSuite", "current_control_mode": "FT", "current_number_of_approaches": "3"},
+    {"px": 274, "signal_px": "0274", "count_id": 110037, "location": "Spadina Ave / Adelaide St W", "centreline_id": 13467308, "longitude": -79.3955707916158, "latitude": 43.6467405855453, "count_duration": "14", "current_signal_system": "TransSuite", "current_control_mode": "SA1", "current_number_of_approaches": "3"},
+    {"px": 77, "signal_px": "0077", "count_id": 110042, "location": "University Ave / King St W", "centreline_id": 13467123, "longitude": -79.3848068602278, "latitude": 43.6476621481484, "count_duration": "14", "current_signal_system": "TransSuite", "current_control_mode": "SA1", "current_number_of_approaches": "4"}
+  ],
+  "spatial_interpretation": [
+    "These are five intersections in the wider diversion area, not five consecutive intersections on Queen Street.",
+    "A registry value of three approaches does not establish a T junction; a four-arm junction with a one-way street can also have three entering approaches.",
+    "TMC px is explicitly documented as the join to Traffic Signals Tabular. A verified phase-to-movement mapping for historical TCS state records has not been obtained."
+  ],
+  "count_semantics": {
+    "duration": "Since September 2023, standard TMC duration is 14 continuous hours, 06:00-20:00. All five selected count metadata records have duration 14. The actual 56 intervals per intersection have not been read or counted.",
+    "intervals": "start_time and end_time are the beginning and end of each 15-minute interval.",
+    "direction": "n_appr means entry from the north leg, hence southbound travel; s/e/w mean northbound/westbound/eastbound respectively.",
+    "motor_vehicles": "Cars, trucks and buses are separated, each with left/through/right movements. These are observed crossings, not all attempted arrivals, delay, unfinished demand or passenger counts. U-turns are not provided in the documented table.",
+    "bicycles": "For counts from September 2023, n/s/e/w approach bicycle fields combine road entry with bicycles crossing the adjacent w/e/n/s crosswalk respectively. Full bicycle turning movements are not present in this published view.",
+    "pedestrians": "Counted by the leg crossed, combining both travel directions; one person crossing two legs can be counted twice. People turning without crossing are not counted.",
+    "clock": "Official source schema labels time_start/time_end timestamp without time zone; the inspected public dictionary does not establish UTC offset/DST or a common clock with signal LAST_UPDATED.",
+    "availability": "Official documentation describes contractor collection and nightly processing after availability, not real-time public delivery.",
+    "selection_note": "Official developer documentation says routine counts avoid irregular construction/closure conditions and describes historical-value screening. Applicability to these five specific 2024 studies has not been verified; the note does not invalidate their confirmed metadata existence."
+  },
+  "timing_semantics": {
+    "official_scope": "Dataset description: phasing and interval sequences for the past seven days for roughly 2300 TransSuite signals. TransSuite commands locally stored plans and monitors adherence, rather than directly controlling individual movements.",
+    "official_limits": "Continuous communication is required; lapses may make data incorrect or incomplete. SCOOT and SCATS are excluded. The published data do not replace official timing reports for the listed legal/development uses.",
+    "unresolved": ["PHASE_STATUS encoding and phase-to-movement mapping", "LAST_UPDATED event/acquisition/database-update meaning", "change-trigger versus sampled export semantics", "clock timezone and first-publicly-available time", "2024 date-specific timing minima, clearance, pedestrian service and permitted action bounds"],
+    "restriction": "No sparse-state interpolation into a continuous executed green timeline."
+  },
+  "archive_metadata": {
+    "repository": "https://github.com/Jahandad-Baloch/TorontoSUMONetworks",
+    "state_zip_url": "https://raw.githubusercontent.com/Jahandad-Baloch/TorontoSUMONetworks/main/data/raw/traffic-signal-timing/Traffic_Signal_Timing.zip",
+    "state_zip_bytes": 365673,
+    "state_zip_metadata_bytes_read": 94,
+    "state_zip_member": "traffic-signals-timing.csv",
+    "state_zip_member_uncompressed_bytes": 5544164,
+    "state_zip_member_compressed_bytes": 365523,
+    "state_zip_inspection": "HTTP206 reads only of the 22-byte end record and 72-byte central-directory entry; no CSV member downloaded or decoded.",
+    "historical_raw_counts_path": "data/raw/traffic-volumes-at-intersections-for-all-modes/raw-data-2020-2029.csv",
+    "historical_raw_counts_bytes": 48140779,
+    "historical_count_metadata_path": "data/raw/traffic-volumes-at-intersections-for-all-modes/count_metadata.csv",
+    "historical_count_metadata_bytes": 3286861,
+    "historical_locations_path": "data/raw/traffic-volumes-at-intersections-for-all-modes/locations.csv",
+    "historical_locations_bytes": 640880,
+    "historical_signal_registry_path": "data/raw/traffic-signals-tabular/Traffic_Signal_-_4326.csv",
+    "historical_signal_registry_bytes": 825546,
+    "current_official_raw_csv_bytes": 89684810,
+    "current_official_raw_csv_last_modified": "2026-11-10T22:48:50.082828",
+    "version_interpretation": "Repository snapshot and current official export must be kept separate. Reported 160/280 interval and bicycle differences were not independently recomputed; metadata alone does not establish their cause."
+  },
+  "event_context": {
+    "ttc_verified": "Queen closure began May 2023; the shorter York/Adelaide/Richmond streetcar diversion was completed November 9, 2024 and entered service November 10, 2024.",
+    "implication": "Do not replay the November diversion geometry/services as if already operating on June 20, or interpret June 2024 as initial closure propagation. Exact June 20 lane/turn restrictions and concurrent construction remain to be linked."
+  },
+  "minimum_follow_up_scope_not_dispatched": {
+    "official_count_request": {"action": "datastore_search", "resource_id": "262469c2-abfe-4756-9068-4ea5c7ba1af7", "filters": {"count_date": "2024-06-20", "count_id": [110035, 110034, 110043, 110037, 110042]}, "limit": 300},
+    "window": "Only the five fixed studies on 2024-06-20, expected survey-clock 06:00-20:00. Do not assign UTC until clock evidence is available.",
+    "state_selection": "Only the fixed five TCS identities on the same date/window after confirming identity and clock interpretation; preserve gaps and duplicates as observed.",
+    "version_check": "If needed, server-side extraction from the one archived 48.1 MB count CSV; join its count_metadata/locations only as required. Compare key membership and mode definitions before numerical response analysis.",
+    "small_return": "Identity, coverage, missingness, schema and version summary; at most 256 KiB. No raw curves or entire directories returned.",
+    "required_before_Q3": "Historical movement-phase mapping, applicable timing/action constraints, complete affected-direction attempt demand and independent consequences. Current registry and passage counts alone do not supply them.",
+    "status": "NOT_DISPATCHED"
+  },
+  "not_reverified": ["Reported 66912 state rows, 851 TCS and 332 five-intersection rows", "Reported historical 160 versus official 280 interval counts and numerical bicycle discrepancies", "Previously audited network-generation tls.set/tls.rebuild code path", "TIFF event/count values and categories", "Independent queue-tail, spillback or delay endpoints"]
+}

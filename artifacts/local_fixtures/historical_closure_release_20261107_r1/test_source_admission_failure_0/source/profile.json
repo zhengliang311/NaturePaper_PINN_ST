@@ -1,0 +1,1 @@
+{"design_path": "configs/physics/t1_historical_closure_independent_evaluation_design.json", "expected_runtime": {"cpu_affinity": [7], "thread_environment": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}}}

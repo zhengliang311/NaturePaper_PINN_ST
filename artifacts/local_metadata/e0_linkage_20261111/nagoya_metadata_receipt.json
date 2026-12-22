@@ -1,0 +1,106 @@
+{
+  "status": "METADATA_LINKAGE_ONLY",
+  "observed_on": "2026-11-11",
+  "scope": "Previously exposed 2026-09-19 event / 2026-09-12 comparison and nodes 196, 205, 285 only",
+  "receipt_kind": "Derived small metadata summary; not an original data file or scientific result",
+  "actions": {
+    "shared_analysis_or_manuscript_changed": false,
+    "traffic_observation_values_decoded": false,
+    "control_time_series_decoded": false,
+    "ssh_or_scheduleurm_dispatch": false,
+    "downloads_retained": false,
+    "definition_member_range_bytes": 494512,
+    "zip_directory_tail_bytes_each": 65536,
+    "note": "ZIP directories were read with HTTP 206 ranges; only the Type C definition member was decompressed in memory. Two ZIP tails necessarily also contained uninterpreted compressed member bytes. Six target definition records were selected. No traffic CSV or Parquet was analyzed."
+  },
+  "official_release": {
+    "catalog_url": "https://www.jartic.or.jp/d/opendata/opendata.json",
+    "target_month": "2026-09",
+    "release_date": "2026-11-01",
+    "type_b": {
+      "url": "https://www.jartic.or.jp/d/opendata/202611010000/typeB_aichi_2026_09.zip",
+      "zip_bytes": 49979319,
+      "member": "typeB_aichi_2026_09/愛知県警_202609.csv",
+      "member_compressed_bytes": 49978947,
+      "member_uncompressed_bytes": 308403915,
+      "values_read": false
+    },
+    "type_c": {
+      "url": "https://www.jartic.or.jp/d/opendata/202611010000/typeC_aichi_2026_09.zip",
+      "zip_bytes": 19653792,
+      "control_member": "typeC_aichi_2026_09/愛知県警_制御_202609.csv",
+      "control_compressed_bytes": 19158939,
+      "control_uncompressed_bytes": 236609464,
+      "definition_member": "typeC_aichi_2026_09/愛知県警_定義_202609.csv",
+      "definition_compressed_bytes": 494255,
+      "definition_uncompressed_bytes": 5624007,
+      "definition_local_header_offset": 19159069,
+      "definition_range_requested": "bytes=19159069-19653580",
+      "response_status": 206
+    },
+    "type_c_raw_mirror": {
+      "release_url": "https://github.com/shiwaku/jartic-traffic-signal-cycle-converter/releases/tag/raw-202609",
+      "published_at": "2026-10-31T23:01:17Z",
+      "asset_url": "https://github.com/shiwaku/jartic-traffic-signal-cycle-converter/releases/download/raw-202609/typeC_aichi_2026_09.zip",
+      "asset_bytes": 19653792,
+      "asset_body_read": false
+    }
+  },
+  "definition_evidence": {
+    "dates": ["2026/09/12", "2026/09/19"],
+    "selected_record_count": 6,
+    "source_code": "301B",
+    "source_name": "愛知県警",
+    "mesh": "523657",
+    "road_class": "2",
+    "link_version": "202500",
+    "target_node_definitions_identical_across_dates": true,
+    "nodes": [
+      {"id": "196", "in_links": [456, 934, 454, 932], "out_links": [457, 935, 933, 455], "longitude": 136.93642567, "latitude": 35.10716031},
+      {"id": "205", "in_links": [453, 457, 820, 468], "out_links": [821, 454, 465, 458], "longitude": 136.94419850, "latitude": 35.10562101},
+      {"id": "285", "in_links": [452, 458, 253, 245], "out_links": [246, 254, 453, 459], "longitude": 136.95574259, "latitude": 35.10225127}
+    ],
+    "directed_chain": [
+      {"from": "196", "out_slot": 1, "to": "205", "in_slot": 2, "link": 457},
+      {"from": "205", "out_slot": 4, "to": "285", "in_slot": 2, "link": 458}
+    ],
+    "reverse_chain": [
+      {"from": "285", "out_slot": 3, "to": "205", "in_slot": 1, "link": 453},
+      {"from": "205", "out_slot": 2, "to": "196", "in_slot": 3, "link": 454}
+    ],
+    "node_205_through_connection": "In-link 457 and out-link 458 both have permission 1 in split 1; no other split has both. This is a link-set permission association, not a lane-level turning-conflict model.",
+    "geography_source": "https://www.tmt.or.jp/research/index10_23.html",
+    "geography_read_method": "Official page option labels 196/205/285 and their lon/lat attributes; node-196 map popup also displays source 301B and mesh 523657.",
+    "geography_interpretation": "The three coordinates form an eastward corridor south of the Mizuho stadium. Node locations and matched directed links support coarse direction; complete road polylines and lane movements are not supplied by the free point map."
+  },
+  "control_and_time_dictionary": {
+    "type_c_url": "https://www.jartic.or.jp/d/opendata/202611010000/typeC_kousaten.pdf",
+    "type_c_bytes": 353975,
+    "type_b_url": "https://www.jartic.or.jp/d/opendata/202611010000/typeB_koutsuu.pdf",
+    "type_b_bytes": 279780,
+    "record_granularity": "Type B measurement timestamps and Type C control timestamps use five-minute marks; definition records use dates.",
+    "missing_control_fields": ["green/yellow/all-red decomposition", "cycle phase origin or offset", "per-second actual lamp-state transitions", "researcher or controller receipt time"],
+    "split_explanation_source": "https://github.com/shiwaku/jartic-traffic-signal-cycle-converter#データ構造上の注意",
+    "split_interpretation": "Archive author explicitly states split duration includes green, yellow and all-red; the official 11-field control / 150-field definition specifications contain no decomposition. Cycle times split percentage therefore does not establish pure green duration.",
+    "type_b_c_control_version_match": "NOT_YET_CHECKED: both archives are the same release/month, but Type B observations and Type C control series were not read; version 202500 is verified only for the six definition records."
+  },
+  "regulation_evidence": {
+    "official_index": "https://www.aichi-nagoya2026.org/ja/transport-information/",
+    "opening_related_notice": "https://www.aichi-nagoya2026.org/wp-content/uploads/2026/08/アジア大会交通規制A4チラシ0722_2144814347.pdf",
+    "opening_related_notice_interpretation": "Names temporary regulation windows around the Mizuho stadium on 2026-09-19, 16:30-17:30 and 20:00-21:30, and says actual timing may shift within/outside the stated windows. These are announced windows, not observed closure and clearance times.",
+    "venue_notice_url": "https://www.aichi-nagoya2026.org/wp-content/uploads/2026/09/%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%82%A2%E3%82%B7%E3%82%9B%E3%82%A2%E5%A4%A7%E4%BC%9A_%E4%BA%A4%E9%80%9A%E8%A6%8F%E5%88%B6%E3%83%81%E3%83%A9%E3%82%B7_2026-0910-3_%E4%BD%99%E7%99%BD%E3%81%AA%E3%81%97-1.pdf",
+    "venue_notice_bytes": 2081942,
+    "venue_notice_read_method": "One-page image-only PDF rendered and visually inspected in memory.",
+    "venue_notice_interpretation": "For September 19: the stadium-north road between 瑞穂野球場西 and 田辺通4 is marked bidirectional road closure 14:00-16:30 and 19:00-22:00; other marked perimeter roads have parking/stopping prohibition 12:00-22:00. A separate internal road remains closed through November 30 including construction. The symbols must not be conflated.",
+    "target_chain_linkage": "Neither inspected notice establishes a closure on links 457/458 or nodes 196/205/285. Actual implementation and clearance records for this target chain were not obtained."
+  },
+  "decision": {
+    "q1_supply_event_and_independent_propagation_endpoint": "NOT_ESTABLISHED",
+    "supported_role": "Directed control-definition / count-linkage methodological development only; the event/control dates remain exposed development material.",
+    "read_traffic_now": false,
+    "reason": "Reading count or control responses cannot establish the missing restriction-to-target-chain connection or independent queue/spillback endpoint.",
+    "decisive_missing_evidence": ["A source tying an implemented restriction, its direction and time interval to this same corridor", "An independent propagation or queue-end observation for the same event/window", "For actual service replay or Q3: applicable phase transitions, clearance timing, legal movements and complete affected demand"],
+    "next_raw_read_necessary_for_current_q1_decision": false,
+    "if_later_count_linkage_is_separately_selected": "Use the exact official Type B member above and Type C control member on a server, restricted to source 301B, mesh 523657, road class 2, links 457/458/453/454 and nodes 196/205/285 on the fixed two dates. Before reading, choose a specific time window and count-linkage question; preserve link version and distance from link end. This receipt does not authorize download or dispatch. Full ZIP transfer if needed is 69,633,111 bytes total; do not return CSVs locally."
+  }
+}

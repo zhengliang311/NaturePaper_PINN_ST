@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="7" failures="0" skipped="0" tests="22" time="0.231" timestamp="2026-11-12T10:01:57.873254+08:00" hostname="TrafficS"><testcase classname="tests.remote.test_songdo_abe_members" name="test_fixed_scope_matches_six_author_named_members" time="0.000" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_unordered_fractional_times_keep_second_boundary_and_gap" time="0.003" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_reused_id_does_not_merge_drone_records_or_count_vehicles" time="0.005" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_optional_blanks_are_missing_not_numeric_zero" time="0.004" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_missing_header_is_explicit_and_not_complete" time="0.001" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_row_width_mismatch_is_not_complete[False]" time="0.003" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_row_width_mismatch_is_not_complete[True]" time="0.003" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_invalid_time_or_nonfinite_coordinates_are_reported[Local_Time-25:00:00.000]" time="0.003" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_invalid_time_or_nonfinite_coordinates_are_reported[Local_Time-00:00:60.000]" time="0.004" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_invalid_time_or_nonfinite_coordinates_are_reported[Local_X-nan]" time="0.003" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_invalid_time_or_nonfinite_coordinates_are_reported[Local_Y-inf]" time="0.003" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_empty_and_header_only_have_no_observed_time[-EMPTY_MEMBER]" time="0.000" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_empty_and_header_only_have_no_observed_time[Vehicle_ID,Local_Time,Drone_ID,Ortho_X,Ortho_Y,Local_X,Local_Y,Latitude,Longitude,Vehicle_Length,Vehicle_Width,Vehicle_Class,Vehicle_Speed,Vehicle_Acceleration,Road_Section,Lane_Number,Visibility\r\n-HEADER_ONLY]" time="0.001" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_six_structural_successes_are_one_case_not_scientific_completion" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'&quot;">self = WindowsPath('D:/FFFFFFFFFFFFFFF/NaturePaper_PINN_ST/artifacts/local_fixtures/songdo_reader_20261112/pytest_r1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'
+
+D:\miniconda3\Lib\pathlib\_local.py:722: FileNotFoundError</error></testcase><testcase classname="tests.remote.test_songdo_abe_members" name="test_non_target_member_body_is_never_opened" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'&quot;">self = WindowsPath('D:/FFFFFFFFFFFFFFF/NaturePaper_PINN_ST/artifacts/local_fixtures/songdo_reader_20261112/pytest_r1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'
+
+D:\miniconda3\Lib\pathlib\_local.py:722: FileNotFoundError</error></testcase><testcase classname="tests.remote.test_songdo_abe_members" name="test_member_in_wrong_archive_cannot_fill_missing_slot" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'&quot;">self = WindowsPath('D:/FFFFFFFFFFFFFFF/NaturePaper_PINN_ST/artifacts/local_fixtures/songdo_reader_20261112/pytest_r1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'
+
+D:\miniconda3\Lib\pathlib\_local.py:722: FileNotFoundError</error></testcase><testcase classname="tests.remote.test_songdo_abe_members" name="test_duplicate_target_member_is_not_silently_selected" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'&quot;">self = WindowsPath('D:/FFFFFFFFFFFFFFF/NaturePaper_PINN_ST/artifacts/local_fixtures/songdo_reader_20261112/pytest_r1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'
+
+D:\miniconda3\Lib\pathlib\_local.py:722: FileNotFoundError</error></testcase><testcase classname="tests.remote.test_songdo_abe_members" name="test_missing_archive_retains_both_expected_slots" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'&quot;">self = WindowsPath('D:/FFFFFFFFFFFFFFF/NaturePaper_PINN_ST/artifacts/local_fixtures/songdo_reader_20261112/pytest_r1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'
+
+D:\miniconda3\Lib\pathlib\_local.py:722: FileNotFoundError</error></testcase><testcase classname="tests.remote.test_songdo_abe_members" name="test_budget_callback_stops_reading_without_success" time="0.003" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_max_seconds_boundary_expires_without_sleep" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'&quot;">self = WindowsPath('D:/FFFFFFFFFFFFFFF/NaturePaper_PINN_ST/artifacts/local_fixtures/songdo_reader_20261112/pytest_r1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'
+
+D:\miniconda3\Lib\pathlib\_local.py:722: FileNotFoundError</error></testcase><testcase classname="tests.remote.test_songdo_abe_members" name="test_json_size_cap_fails_instead_of_truncating" time="0.000" /><testcase classname="tests.remote.test_songdo_abe_members" name="test_cli_preserves_existing_summary" time="0.001"><error message="failed on setup with &quot;FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'&quot;">self = WindowsPath('D:/FFFFFFFFFFFFFFF/NaturePaper_PINN_ST/artifacts/local_fixtures/songdo_reader_20261112/pytest_r1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\artifacts\\local_fixtures\\songdo_reader_20261112\\pytest_r1'
+
+D:\miniconda3\Lib\pathlib\_local.py:722: FileNotFoundError</error></testcase></testsuite></testsuites>

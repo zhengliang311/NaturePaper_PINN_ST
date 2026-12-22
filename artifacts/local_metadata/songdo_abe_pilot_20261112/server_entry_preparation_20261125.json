@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-25",
+  "status": "LOCAL_SERVER_ENTRY_TESTED_REAL_READ_NOT_RUN",
+  "scope": "Songdo E0, one 2022-10-05 collision-aftermath development case, A/B/E AM3/AM4 only",
+  "entry": "scripts/remote/run_songdo_abe_pilot.py",
+  "reader": "scripts/remote/inspect_songdo_abe_members.py",
+  "tests": "tests/remote/test_songdo_abe_pilot_entry.py",
+  "local_tests": [
+    {"report": "artifacts/local_fixtures/songdo_abe_pilot_entry/pytest_20261125_r1.xml", "passed": 10, "exit_code": 0},
+    {"report": "artifacts/local_fixtures/songdo_abe_pilot_entry/pytest_20261125_r2.xml", "passed": 11, "terminal_seconds": 0.58, "exit_code": 0}
+  ],
+  "help_exit_code": 0,
+  "test_inputs": "Artificial HTTP responses and artificial ZIPs on Windows, with Linux resource interfaces simulated. A local WSL availability check exited 1 and no native Linux test ran",
+  "technical_results": [
+    "Implementation matches the frozen three URLs, six members and operational ceilings",
+    "Short and over-budget downloads retain partial files, untouched inspection slots and a nonzero result",
+    "A multi-CPU affinity fails admission before requests and tighter address-space limits are preserved",
+    "HTTP redirects stop retrieval. The response code is recorded without the redirect URL",
+    "Structural success keeps the six slots and one development-case identity. Scientific endpoints remain unknown"
+  ],
+  "access_basis": "access_blocker_review.json, prior automatic review rejection of remote SSH and escalated execution. No newly permitted route observed",
+  "server_linux_verified": false,
+  "deployment_source_commit": null,
+  "server_read_status": "NOT_RUN",
+  "scheduler_task_id": null,
+  "actual_server_exit_code": null,
+  "remote_commands": 0,
+  "real_archives_downloaded": 0,
+  "scientific_results_created": false,
+  "next_step": "Once permitted access is restored, prepare the exact committed source and verify the assigned Linux interpreter, a single assigned CPU, one thread, memory limit and output directory. Submit the single bounded Scheduleurm job and reconcile the actual exit with all three archives and six member slots before scientific adjudication"
+}

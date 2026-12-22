@@ -1,0 +1,6 @@
+{"event":"RUN_STARTED","experiment_id":"T1-DOWNSTREAM-OFFGRID-TENSOR-TRILINEAR-CHALLENGE-v0.1"}
+{"event":"DESIGN_SCREEN_COMPLETED","passed":true}
+{"event":"COMMON_TENSOR_COMPLETED","ltm_run_count":250}
+{"event":"STAGE_A_REFERENCES_COMPLETED","reference_count":8}
+{"event":"STAGE_A_COMPLETED","status":"STAGE_A_SURROGATE_EXACT_DISAGREEMENT"}
+{"event":"FINAL","status":"STAGE_A_SURROGATE_EXACT_DISAGREEMENT"}

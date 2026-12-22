@@ -1,0 +1,63 @@
+{
+  "kind": "finite_artificial_arithmetic_not_traffic_validation",
+  "date": "2026-11-09",
+  "theory": "docs/theory/sending_void_shared_receiver_service_reallocation.md",
+  "scope": "Exact rational arithmetic for a dimensionless witness and one allocation counterexample; no traffic solver or empirical event.",
+  "arithmetic_runtime": "D:/miniconda3/python.exe; standard-library fractions.Fraction",
+  "actual_exit_code": 0,
+  "check_groups": {
+    "recipient_cost": true,
+    "recipient_completion_horizon": true,
+    "admission_at_one": true,
+    "complete_phase_reconnection": true,
+    "initial_output_cohort_accounting": true,
+    "joint_request_margin": true,
+    "joint_bound_counterexample": true
+  },
+  "witness": {
+    "length_speed_capacity_critical_density": "1",
+    "initial_unchanged_output_density": "1/4",
+    "recipient_attempt_rate_on_0_1": "1/2",
+    "recipient_buffer_capacity": "1/8",
+    "recipient_reference_service_interval": ["9/4", "13/4"],
+    "recipient_added_service_interval": ["1/4", "3/4"],
+    "recipient_service_rate": "1/2",
+    "action_transition_recipient_return_donor_intervals": [["0", "1/4"], ["1/4", "3/4"], ["3/4", "1"], ["1", "2"]],
+    "common_clearance_after_reconnection": ["2", "9/4"],
+    "preallocation_joint_request_upper_bound": "3/4",
+    "horizon": "5",
+    "recipient_cost_reference": "9/8",
+    "recipient_cost_action": "1/2",
+    "recipient_gain": "5/8",
+    "donor_cost_difference": "0",
+    "unchanged_cost_difference": "0",
+    "recipient_admission_at_one_reference": "1/8",
+    "recipient_admission_at_one_action": "3/8",
+    "latest_recipient_completion_reference": "17/4",
+    "latest_recipient_completion_action": "15/4",
+    "recipient_label_cost_integrals": ["integral_0^(1/2) (9/4) dz", "integral_0^(1/4) (1/4) dz + integral_(1/4)^(1/2) (7/4) dz"],
+    "initial_output_accounting": "Z_U=1/4, new_U=1/4, N_U(H)=E_U(H)=1/2; unfinished=N-E, uninserted=N-Z-I"
+  },
+  "draft_correction": {
+    "problem": "The first artificial draft omitted the common donor-to-recipient clearance after time 2.",
+    "preserved_draft_costs": ["1", "7/16"],
+    "preserved_draft_gain": "9/16",
+    "correction": "Insert the same clearance [2,9/4) in both schedules and shift their common later recipient service to [9/4,13/4). No action or parameter search.",
+    "draft_numbers_are_not_final_results": true
+  },
+  "allocation_counterexample": {
+    "reference_recipient_service": "[1,2), rate 1",
+    "action_recipient_service": "[0,2), rate 1; original [1,2) offer retained but unused",
+    "unchanged_service": "[0,2), rate 1 in both schedules",
+    "recipient_and_unchanged_attempts": "each rate 1 on [0,1)",
+    "common_priority_on_conflict": "recipient",
+    "actual_admitted_flow_upper_bound": "1",
+    "preallocation_requests_when_both_ready": "2",
+    "unchanged_cost_increase": "1",
+    "scope": "Allocation-lemma counterexample, not a fully specified lawful signal action"
+  },
+  "new_traffic_solutions": 0,
+  "new_scientific_events": 0,
+  "server_tasks": 0,
+  "independent_experimental_evaluation": "NOT_RUN"
+}

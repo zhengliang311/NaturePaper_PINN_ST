@@ -1,0 +1,34 @@
+{
+  "record_kind": "published_metadata_only_not_raw_traffic_or_scientific_result",
+  "observed_date": "2026-11-11",
+  "city": "Bangkok",
+  "purpose": "Determine whether the 2014 manual queue, signal and volume sources can support an independent-observation development window",
+  "sources": [
+    "https://www.nature.com/articles/s41597-022-01448-6",
+    "https://www.nature.com/articles/s41597-022-01448-6/tables/2",
+    "https://github.com/EEM0N/sathorndata.github.io",
+    "https://github.com/EEM0N/sathorndata.github.io/blob/main/sathorndata.ipynb"
+  ],
+  "published_metadata_confirmed": {
+    "manual_date": "2014-07-31",
+    "intersections_in_collection": 8,
+    "collection_windows_as_published": ["06:00-09:30", "14:00-20:30"],
+    "collection_method": "Mobile-phone recordings manually reviewed for volume, signal and queue; published coverage is not a member-level completeness check",
+    "storage_description": "CSV segmented by intersection; paper refers to Tables 2-4 for member and field descriptions",
+    "automatic_signal_start_table_1": "2014-11-09",
+    "automatic_signal_start_body": "2014-11-19",
+    "automatic_signal_start_note": "Paper table and body disagree by ten days; both start after the July manual day. Exact automatic-log start not needed for the July route and not resolved here",
+    "notebook_page_size_label": "5.54 MB",
+    "notebook_raw_downloaded": false
+  },
+  "prior_receipt": "artifacts/local_metadata/e0_linkage_20261111/endpoint_metadata_receipt.json",
+  "prior_three_archive_bytes": 99831,
+  "this_turn_access_limits": "Publisher table and indexed paper text readable; manual field-table pages and author site unavailable through web tool. No repeated requests to the same failed endpoint",
+  "archive_bodies_downloaded": false,
+  "traffic_values_read": false,
+  "new_traffic_slice_selected": false,
+  "server_command_attempted_this_turn": false,
+  "scheduler_job_submitted": false,
+  "decision": "Auxiliary independent-observation source only. Do not join July manual data with later automatic signal logs or inferred 2016 queues; do not invent a supply-loss event",
+  "remaining_decisive_read": "After permitted server access is restored, inspect the three fixed archives once for members, units, temporal resolution and actual common window under one bounded Scheduleurm task. No field-level availability or environment readiness is asserted"
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "t30916",
+  "source_commit": "3735c085c9c26ec1a3b5fde16fa3f2fefc6f8e7e",
+  "source_file": "scripts/remote/diagnose_ftaed_box_connection.py",
+  "previous_failed_task": "t30914",
+  "required_node": "gpu2",
+  "server_output": "/home/erzhu419/NaturePaper_PINN_ST_runs/ftaed_connection_3735c08_r1",
+  "cpu_affinity": [23],
+  "max_seconds": 45,
+  "max_memory_MiB": 512,
+  "max_HEAD_requests": 3,
+  "automatic_retries": 0,
+  "result_directory_auto_sync": false,
+  "artificial_checks_passed": 3,
+  "purpose": "Distinguish DNS, TLS/proxy connection and HTTP response failures without downloading event content",
+  "scope": "Technical diagnosis only; preserves existing proxy and certificate verification; no traffic or environment changes",
+  "completion_evidence": "Use actual log and process exit, not this dispatch receipt"
+}

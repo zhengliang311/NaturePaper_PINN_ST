@@ -1,0 +1,110 @@
+{
+  "checked_date": "2026-11-11",
+  "scope": "Melbourne site 4560 engineering metadata only; no traffic values, simulation, control search, SSH or scheduler activity",
+  "status": "SINGLE_OPERATION_SHEET_NOT_OBTAINED",
+  "sources": [
+    {
+      "role": "official operation-sheet collection",
+      "url": "https://opendata.transport.vic.gov.au/dataset/traffic-signal-configuration-data-sheets",
+      "access": "web page read",
+      "observed": {
+        "publisher": "Department of Transport and Planning, Victoria",
+        "license": "CC BY 4.0",
+        "contents": "Site-specific signal-group and detector functions and phasing",
+        "target_resource_label": "Traffic Signal Configuration Data Sheets 4500-4749",
+        "target_resource_displayed_size": "2.66 GB",
+        "reporting_period_end": "2025-06-16",
+        "collection_last_updated": "2026-03-20"
+      }
+    },
+    {
+      "role": "official target operation-sheet ZIP resource metadata",
+      "url": "https://opendata.transport.vic.gov.au/dataset/traffic-signal-configuration-data-sheets/resource/1bc2b6e5-8ad9-4603-8090-a72e1bd3ec14",
+      "access": "web page and complete data dictionary read; ZIP body not requested",
+      "observed": {
+        "open_data_title": "Redacted Traffic Signal Configuration Data Sheets",
+        "displayed_size": "2.6 GiB",
+        "resource_last_updated": "2022-02-10",
+        "publication_date": "2015-09-11",
+        "security_label": "BIL1 OFFICIAL - Authorised Public Release",
+        "fields": {
+          "Detectors": "Sensors demanding and extending specific phases and signal groups",
+          "Operation Notes": "Specific operation of signal groups, phases, detectors and general site operation",
+          "Phasing": "Traffic signal sequences",
+          "Signal Groups": "Vehicle, bus, tram, bike and pedestrian signal groups",
+          "Site Number": "DTP on-site controller cabinet identification number",
+          "Timesettings": "Phase and pedestrian time settings in seconds"
+        }
+      },
+      "limits": "Collection/resource dates do not establish the revision or applicability of site 4560 on 2025-10-12. No individual member name, member size, archive byte offset or range support was established."
+    },
+    {
+      "role": "official October 2025 count dictionary, metadata only",
+      "url": "https://opendata.transport.vic.gov.au/dataset/traffic-signal-volume-data/resource/0e07a36b-df09-486c-8181-3560d4244530",
+      "access": "web page and complete data dictionary read; traffic ZIP not requested",
+      "observed": {
+        "QT_INTERVAL_COUNT": "Date and time at the end of the collection interval in Australian Eastern Standard Time",
+        "V00_V95": "Detector deactivated-to-activated state-change count per 15-minute increment; V00 is described as 12:00-12:15 AM",
+        "CT_RECORDS": "Number of 15-minute periods with data for a detector",
+        "NB_SCATS_SITE": "SCATS Site ID",
+        "NB_DETECTOR": "SCATS Detector ID",
+        "reporting_period": "2025-10-01 to 2025-10-31"
+      }
+    },
+    {
+      "role": "official event notice",
+      "url": "https://melbournemarathon.com.au/wp-content/uploads/2025/10/NMMF25_Residents_Notice_City_Melbourne-1.pdf",
+      "access": "web PDF text read; two-page PDF reported by web tool; screenshots requested but image pixels were not inspected",
+      "observed": {
+        "event_date": "2025-10-12",
+        "St_Kilda_Road_and_crossovers_planned_closure": "05:30 to 12:00",
+        "Flinders_Street_planned_closure": "05:00 to 13:30"
+      },
+      "limits": "Planned public road closures, not proof of actual implementation or site 4560 signal execution. No new 4560 road/detector mapping was established."
+    },
+    {
+      "role": "official Victoria daylight-saving rule",
+      "url": "https://www.vic.gov.au/ical",
+      "access": "official page returned by web search",
+      "observed": "Victoria advances clocks one hour at 02:00 on the first Sunday in October. The page describes 2024-25 and 2025-26 calendar coverage.",
+      "inference": "The 2025 start date is 2025-10-05. Thus 2025-10-03 is before the transition, while 2025-10-10 and the event on 2025-10-12 are after it."
+    }
+  ],
+  "bounded_access_attempts": [
+    {
+      "url": "https://opendata.transport.vic.gov.au/api/3/action/resource_show?id=1bc2b6e5-8ad9-4603-8090-a72e1bd3ec14",
+      "method": "web open of resource metadata API",
+      "result": "Tool reported URL not accessible; no API content obtained"
+    },
+    {
+      "url": "https://opendata.transport.vic.gov.au/api/3/action/resource_show?id=1bc2b6e5-8ad9-4603-8090-a72e1bd3ec14",
+      "method": "One local HTTPS metadata GET with ResponseHeadersRead and intended 1 MiB body cap",
+      "result": "SSL connection could not be established; no HTTP response or metadata body observed. PowerShell continued after the nonterminating exception and produced repeated null-stream errors. The local process was interrupted and exited 1. No second request, archive request, saved body or remote command was issued."
+    }
+  ],
+  "unverified_site_4560_items": [
+    "Exact operation-sheet member identity, revision and pages",
+    "D18/D19 physical placement, direction and movement mapping",
+    "XSF definition and detector-to-phase logic",
+    "Signal groups, pedestrian movements and conflicting movements",
+    "Minimum green, yellow, all-red, pedestrian clearance and legal transitions",
+    "Necessary adjacent-site identity and inter-site coordination",
+    "Applicability on 2025-10-12 and actual event-day activation"
+  ],
+  "clock_decision": {
+    "established": "The published dictionary distinguishes an AEST interval-end record and V00-V95 15-minute bins. Event-day civil time is after Victoria's October clock change.",
+    "conditional_interpretation": "If the V-bin clock follows literal fixed AEST and bins follow the stated V00 start, V36-V39 represent 09:00-10:00 AEST, hence 10:00-11:00 Melbourne daylight time on 2025-10-12. This is a conditional mapping, not a verification of the actual file convention or the report's conversion.",
+    "remaining_gap": "Original-file clock notes and the report's time-conversion method are unavailable in this pass; do not silently shift all bins or declare the full report table wrong."
+  },
+  "next_decision": "Stop this bounded attempt without obtaining a full 2.6 GiB ZIP. Keep Melbourne as an engineering-constraint metadata candidate, not an executable historical Q3 case. Reconsider only with an exact small official 4560 member or a permitted bounded server extraction with fixed member/size; no automatic retry, adjacent-site search, traffic retrieval or simulation.",
+  "activity": {
+    "operation_sheet_pdfs_obtained": 0,
+    "operation_sheet_zip_bytes_downloaded": 0,
+    "scats_traffic_zip_bytes_downloaded": 0,
+    "traffic_values_read": false,
+    "new_scientific_results": false,
+    "ssh_commands": 0,
+    "scheduler_submissions": 0,
+    "registrations_or_agency_contacts": 0
+  }
+}

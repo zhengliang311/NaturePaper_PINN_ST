@@ -1,0 +1,2093 @@
+{
+  "title": "Independent synthetic evaluation of service redistribution using historical physical closure and bounded-error counts",
+  "description": "Positive changes denote increased finite-horizon delay lower bounds; negative changes denote reductions relative to unchanged timing. The two crossing-demand conditions are paired within each mother event, not separate independent samples.",
+  "domain": "Prescribed three-road, two-signal corridor with independent crossing movements and a capacity-limited passage; initially empty roads; 5400 s accounting horizon.",
+  "sampling": {
+    "independent_mother_events": 400,
+    "evaluable_mother_events": 400,
+    "not_evaluable": 0,
+    "conditioning_before_sampling": "None on physical closure, initial zero capacity or rule support",
+    "crossing_loads": "0.50 and 0.95 of baseline effective crossing capacity",
+    "interval": "Two-sided 95% Clopper-Pearson; supported-subset rates are conditional on support",
+    "shared_crossing_components": "Deterministic components, not independent replicates"
+  },
+  "information_and_execution": {
+    "decision_time_s": 1517,
+    "common_clock_offset_bounds_s": [
+      -0.5,
+      0.5
+    ],
+    "timestamp_quantum_s": 1,
+    "count_quantum_vehicles": 1,
+    "count_residual_bound_vehicles": 0.5,
+    "counts_have_common_origin_offset": true,
+    "record_delivery_delay_s": 1.5,
+    "physical_closure_record": "Actual past impassability, not a current-status label or future clearance time",
+    "instruction": "One original J2 cycle with 8 s displayed green transferred to the crossing movement",
+    "main_green_cutoff_range_s": [
+      1535,
+      1536
+    ],
+    "evaluated_cutoff_s": 1536,
+    "other_allowed_executions": "Main-road protection over the entire interval; evaluated cutoff gives the least crossing service in that interval",
+    "measurement_and_execution_values_are_synthetic_assumptions": true
+  },
+  "support": {
+    "count": 78,
+    "assigned_denominator": 400,
+    "not_evaluable": 0,
+    "rate": 0.195,
+    "clopper_pearson_95": [
+      0.1573032519235616,
+      0.237278792943187
+    ],
+    "missingness_range": [
+      0.195,
+      0.195
+    ]
+  },
+  "decisions": {
+    "service_transfer": 78,
+    "unchanged_timing": 322,
+    "reason_for_unchanged_timing": "Past physical zero passage was not established"
+  },
+  "outcome_definitions": {
+    "strict_benefit": "Reduced network finite-horizon delay lower bound without increasing any specified directional harm endpoint",
+    "directional_harm": [
+      "finite_horizon_delay_lower_bound_veh_s",
+      "not_entered_vehicles",
+      "unfinished_vehicles"
+    ],
+    "directions": [
+      "MAIN",
+      "SIDE_J1",
+      "SIDE_J2"
+    ],
+    "unchanged_timing_is_not_strict_benefit": true
+  },
+  "results": [
+    {
+      "crossing_demand": "LOW",
+      "population": "All independently sampled histories",
+      "method": "Unchanged timing",
+      "mother_event_count": 400,
+      "strict_benefit": {
+        "count": 0,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 0,
+        "clopper_pearson_95": [
+          0,
+          0.009179804583665262
+        ],
+        "missingness_range": [
+          0,
+          0
+        ]
+      },
+      "directional_nonharm": {
+        "count": 400,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9908201954163467,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": 0,
+      "change_in_delay_lower_bound_veh_s_mean": 0,
+      "change_in_delay_lower_bound_s_per_attempt": 0,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 338365.3846153846,
+            "entered_vehicles": 329549.39415286167,
+            "completed_vehicles": 326165.7403067078,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 12199.644308676792,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 36552674.99054046,
+            "total_cohort_vehicle_time_veh_s": 65461997.26877329,
+            "truncated_free_flow_exposure_veh_s": 18180372.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 47281625.15338867,
+            "delay_lower_bound_s_per_attempt": 139.7354082396255
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 823.8734853821542,
+            "completed_vehicles": 815.4143507667695,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 30.49911077169198,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 91381.68747635114,
+            "total_cohort_vehicle_time_veh_s": 163654.99317193322,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 118204.06288347168,
+            "delay_lower_bound_s_per_attempt": 139.7354082396255
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 199038.46153846153,
+            "entered_vehicles": 199038.46153846153,
+            "completed_vehicles": 197711.53846153847,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 1326.923076923077,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 9923866.177636797,
+            "total_cohort_vehicle_time_veh_s": 9923866.177636797,
+            "truncated_free_flow_exposure_veh_s": 7141500,
+            "finite_horizon_delay_lower_bound_veh_s": 2782366.177636796,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 494.27884615384613,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 3.3173076923076925,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24809.665444091992,
+            "total_cohort_vehicle_time_veh_s": 24809.665444091992,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6955.91544409199,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 199038.46153846153,
+            "entered_vehicles": 199038.46153846153,
+            "completed_vehicles": 196642.62820512822,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 2395.8333333333335,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 9927030.919574412,
+            "total_cohort_vehicle_time_veh_s": 9927030.919574412,
+            "truncated_free_flow_exposure_veh_s": 7141500,
+            "finite_horizon_delay_lower_bound_veh_s": 2785530.919574412,
+            "delay_lower_bound_s_per_attempt": 13.994937953417335
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 491.6065705128205,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 5.989583333333333,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24817.57729893603,
+            "total_cohort_vehicle_time_veh_s": 24817.57729893603,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6963.827298936029,
+            "delay_lower_bound_s_per_attempt": 13.994937953417335
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 736442.3076923077,
+            "entered_vehicles": 727626.3172297848,
+            "completed_vehicles": 720519.9069733745,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 15922.400718933204,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 56403572.087751664,
+            "total_cohort_vehicle_time_veh_s": 85312894.3659845,
+            "truncated_free_flow_exposure_veh_s": 32463372.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 52849522.250599876,
+            "delay_lower_bound_s_per_attempt": 71.76328912472108
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 1841.1057692307693,
+            "entered_vehicles": 1819.065793074462,
+            "completed_vehicles": 1801.2997674334363,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 39.80600179733301,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 141008.93021937917,
+            "total_cohort_vehicle_time_veh_s": 213282.23591496123,
+            "truncated_free_flow_exposure_veh_s": 81158.43028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 132123.8056264997,
+            "delay_lower_bound_s_per_attempt": 71.76328912472108
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "LOW",
+      "population": "All independently sampled histories",
+      "method": "Past-information rule",
+      "mother_event_count": 400,
+      "strict_benefit": {
+        "count": 78,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 0.195,
+        "clopper_pearson_95": [
+          0.1573032519235616,
+          0.237278792943187
+        ],
+        "missingness_range": [
+          0.195,
+          0.195
+        ]
+      },
+      "directional_nonharm": {
+        "count": 400,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9908201954163467,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": -2085.115979381443,
+      "change_in_delay_lower_bound_veh_s_mean": -5.212789948453608,
+      "change_in_delay_lower_bound_s_per_attempt": -0.0028313364911303055,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 338365.3846153846,
+            "entered_vehicles": 329549.39415286167,
+            "completed_vehicles": 326165.7403067078,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 12199.644308676792,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 36552674.99054046,
+            "total_cohort_vehicle_time_veh_s": 65461997.26877329,
+            "truncated_free_flow_exposure_veh_s": 18180372.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 47281625.15338867,
+            "delay_lower_bound_s_per_attempt": 139.7354082396255
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 823.8734853821542,
+            "completed_vehicles": 815.4143507667695,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 30.49911077169198,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 91381.68747635114,
+            "total_cohort_vehicle_time_veh_s": 163654.99317193322,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 118204.06288347168,
+            "delay_lower_bound_s_per_attempt": 139.7354082396255
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 199038.46153846153,
+            "entered_vehicles": 199038.46153846153,
+            "completed_vehicles": 197711.53846153847,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 1326.923076923077,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 9923866.177636797,
+            "total_cohort_vehicle_time_veh_s": 9923866.177636797,
+            "truncated_free_flow_exposure_veh_s": 7141500,
+            "finite_horizon_delay_lower_bound_veh_s": 2782366.177636796,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 494.27884615384613,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 3.3173076923076925,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24809.665444091992,
+            "total_cohort_vehicle_time_veh_s": 24809.665444091992,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6955.91544409199,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 199038.46153846153,
+            "entered_vehicles": 199038.46153846153,
+            "completed_vehicles": 196642.62820512822,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 2395.8333333333335,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 9924945.80359503,
+            "total_cohort_vehicle_time_veh_s": 9924945.80359503,
+            "truncated_free_flow_exposure_veh_s": 7141500,
+            "finite_horizon_delay_lower_bound_veh_s": 2783445.80359503,
+            "delay_lower_bound_s_per_attempt": 13.984462008400152
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 491.6065705128205,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 5.989583333333333,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24812.364508987575,
+            "total_cohort_vehicle_time_veh_s": 24812.364508987575,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6958.614508987576,
+            "delay_lower_bound_s_per_attempt": 13.984462008400152
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 736442.3076923077,
+            "entered_vehicles": 727626.3172297848,
+            "completed_vehicles": 720519.9069733745,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 15922.400718933204,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 56401486.97177228,
+            "total_cohort_vehicle_time_veh_s": 85310809.25000511,
+            "truncated_free_flow_exposure_veh_s": 32463372.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 52847437.134620495,
+            "delay_lower_bound_s_per_attempt": 71.76045778822994
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 1841.1057692307693,
+            "entered_vehicles": 1819.065793074462,
+            "completed_vehicles": 1801.2997674334363,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 39.80600179733301,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 141003.71742943072,
+            "total_cohort_vehicle_time_veh_s": 213277.02312501278,
+            "truncated_free_flow_exposure_veh_s": 81158.43028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 132118.59283655125,
+            "delay_lower_bound_s_per_attempt": 71.76045778822994
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "LOW",
+      "population": "All independently sampled histories",
+      "method": "Unconditional fixed transfer evaluated under the realized supply history",
+      "mother_event_count": 400,
+      "strict_benefit": {
+        "count": 165,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 0.4125,
+        "clopper_pearson_95": [
+          0.3638114835918096,
+          0.46249292531075203
+        ],
+        "missingness_range": [
+          0.4125,
+          0.4125
+        ]
+      },
+      "directional_nonharm": {
+        "count": 165,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 0.4125,
+        "clopper_pearson_95": [
+          0.3638114835918096,
+          0.46249292531075203
+        ],
+        "missingness_range": [
+          0.4125,
+          0.4125
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 235,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": 43192.785596456284,
+      "change_in_delay_lower_bound_veh_s_mean": 107.98196399114072,
+      "change_in_delay_lower_bound_s_per_attempt": 0.058650603238431305,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 338365.3846153846,
+            "entered_vehicles": 329549.39415286167,
+            "completed_vehicles": 326165.7403067078,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 12199.644308676792,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 36606560.67859528,
+            "total_cohort_vehicle_time_veh_s": 65515882.95682811,
+            "truncated_free_flow_exposure_veh_s": 18180372.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 47335510.841443494,
+            "delay_lower_bound_s_per_attempt": 139.89466119665028
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 823.8734853821542,
+            "completed_vehicles": 815.4143507667695,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 30.49911077169198,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 91516.4016964882,
+            "total_cohort_vehicle_time_veh_s": 163789.70739207027,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 118338.77710360874,
+            "delay_lower_bound_s_per_attempt": 139.89466119665028
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 199038.46153846153,
+            "entered_vehicles": 199038.46153846153,
+            "completed_vehicles": 197711.53846153847,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 1326.923076923077,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 9923866.177636797,
+            "total_cohort_vehicle_time_veh_s": 9923866.177636797,
+            "truncated_free_flow_exposure_veh_s": 7141500,
+            "finite_horizon_delay_lower_bound_veh_s": 2782366.177636796,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 494.27884615384613,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 3.3173076923076925,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24809.665444091992,
+            "total_cohort_vehicle_time_veh_s": 24809.665444091992,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6955.91544409199,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 199038.46153846153,
+            "entered_vehicles": 199038.46153846153,
+            "completed_vehicles": 196642.62820512822,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 2395.8333333333335,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 9916338.017116046,
+            "total_cohort_vehicle_time_veh_s": 9916338.017116046,
+            "truncated_free_flow_exposure_veh_s": 7141500,
+            "finite_horizon_delay_lower_bound_veh_s": 2774838.0171160456,
+            "delay_lower_bound_s_per_attempt": 13.941215158457426
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 491.6065705128205,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 5.989583333333333,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24790.845042790115,
+            "total_cohort_vehicle_time_veh_s": 24790.845042790115,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6937.095042790113,
+            "delay_lower_bound_s_per_attempt": 13.941215158457426
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 736442.3076923077,
+            "entered_vehicles": 727626.3172297848,
+            "completed_vehicles": 720519.9069733745,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 15922.400718933204,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 56446764.873348124,
+            "total_cohort_vehicle_time_veh_s": 85356087.15158094,
+            "truncated_free_flow_exposure_veh_s": 32463372.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 52892715.036196336,
+            "delay_lower_bound_s_per_attempt": 71.8219397279595
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 1841.1057692307693,
+            "entered_vehicles": 1819.065793074462,
+            "completed_vehicles": 1801.2997674334363,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 39.80600179733301,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 141116.9121833703,
+            "total_cohort_vehicle_time_veh_s": 213390.2178789524,
+            "truncated_free_flow_exposure_veh_s": 81158.43028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 132231.78759049083,
+            "delay_lower_bound_s_per_attempt": 71.8219397279595
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "LOW",
+      "population": "Histories supporting the service window",
+      "method": "Unchanged timing",
+      "mother_event_count": 78,
+      "strict_benefit": {
+        "count": 0,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 0,
+        "clopper_pearson_95": [
+          0,
+          0.046192420328048725
+        ],
+        "missingness_range": [
+          0,
+          0
+        ]
+      },
+      "directional_nonharm": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": 0,
+      "change_in_delay_lower_bound_veh_s_mean": 0,
+      "change_in_delay_lower_bound_s_per_attempt": 0,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 65981.25,
+            "entered_vehicles": 59549.68749629715,
+            "completed_vehicles": 58889.87499629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 7091.37500370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 11764925.565376943,
+            "total_cohort_vehicle_time_veh_s": 32961015.84463048,
+            "truncated_free_flow_exposure_veh_s": 3545172.5625,
+            "finite_horizon_delay_lower_bound_veh_s": 29415843.28213048,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 763.4575320038097,
+            "completed_vehicles": 754.998397388425,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 90.91506415003654,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 150832.37904329415,
+            "total_cohort_vehicle_time_veh_s": 422577.1262132113,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 377126.1959247497,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 38812.5,
+            "entered_vehicles": 38812.5,
+            "completed_vehicles": 38553.75,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 258.75,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 1935153.9046391752,
+            "total_cohort_vehicle_time_veh_s": 1935153.9046391752,
+            "truncated_free_flow_exposure_veh_s": 1392592.5,
+            "finite_horizon_delay_lower_bound_veh_s": 542561.4046391753,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 494.27884615384613,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 3.3173076923076925,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24809.665444091992,
+            "total_cohort_vehicle_time_veh_s": 24809.665444091992,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6955.91544409199,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 38812.5,
+            "entered_vehicles": 38812.5,
+            "completed_vehicles": 38345.3125,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 467.1875,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 1935771.0293170102,
+            "total_cohort_vehicle_time_veh_s": 1935771.0293170102,
+            "truncated_free_flow_exposure_veh_s": 1392592.5,
+            "finite_horizon_delay_lower_bound_veh_s": 543178.5293170103,
+            "delay_lower_bound_s_per_attempt": 13.994937953417335
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 491.6065705128205,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 5.989583333333333,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24817.57729893603,
+            "total_cohort_vehicle_time_veh_s": 24817.57729893603,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6963.827298936029,
+            "delay_lower_bound_s_per_attempt": 13.994937953417335
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 143606.25,
+            "entered_vehicles": 137174.68749629715,
+            "completed_vehicles": 135788.93749629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 7817.31250370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 15635850.499333128,
+            "total_cohort_vehicle_time_veh_s": 36831940.77858666,
+            "truncated_free_flow_exposure_veh_s": 6330357.5625,
+            "finite_horizon_delay_lower_bound_veh_s": 30501583.216086663,
+            "delay_lower_bound_s_per_attempt": 212.39732404464752
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 1841.1057692307693,
+            "entered_vehicles": 1758.6498396961174,
+            "completed_vehicles": 1740.8838140550918,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 100.22195517567756,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 200459.62178632215,
+            "total_cohort_vehicle_time_veh_s": 472204.3689562393,
+            "truncated_free_flow_exposure_veh_s": 81158.43028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 391045.93866777775,
+            "delay_lower_bound_s_per_attempt": 212.39732404464752
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "LOW",
+      "population": "Histories supporting the service window",
+      "method": "Past-information rule",
+      "mother_event_count": 78,
+      "strict_benefit": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_nonharm": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": -2085.115979381443,
+      "change_in_delay_lower_bound_veh_s_mean": -26.73225614591594,
+      "change_in_delay_lower_bound_s_per_attempt": -0.014519674313488747,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 65981.25,
+            "entered_vehicles": 59549.68749629715,
+            "completed_vehicles": 58889.87499629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 7091.37500370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 11764925.565376943,
+            "total_cohort_vehicle_time_veh_s": 32961015.84463048,
+            "truncated_free_flow_exposure_veh_s": 3545172.5625,
+            "finite_horizon_delay_lower_bound_veh_s": 29415843.28213048,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 763.4575320038097,
+            "completed_vehicles": 754.998397388425,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 90.91506415003654,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 150832.37904329415,
+            "total_cohort_vehicle_time_veh_s": 422577.1262132113,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 377126.1959247497,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 38812.5,
+            "entered_vehicles": 38812.5,
+            "completed_vehicles": 38553.75,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 258.75,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 1935153.9046391752,
+            "total_cohort_vehicle_time_veh_s": 1935153.9046391752,
+            "truncated_free_flow_exposure_veh_s": 1392592.5,
+            "finite_horizon_delay_lower_bound_veh_s": 542561.4046391753,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 494.27884615384613,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 3.3173076923076925,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24809.665444091992,
+            "total_cohort_vehicle_time_veh_s": 24809.665444091992,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6955.91544409199,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 38812.5,
+            "entered_vehicles": 38812.5,
+            "completed_vehicles": 38345.3125,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 467.1875,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 1933685.9133376288,
+            "total_cohort_vehicle_time_veh_s": 1933685.9133376288,
+            "truncated_free_flow_exposure_veh_s": 1392592.5,
+            "finite_horizon_delay_lower_bound_veh_s": 541093.4133376288,
+            "delay_lower_bound_s_per_attempt": 13.941215158457426
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 491.6065705128205,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 5.989583333333333,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24790.845042790115,
+            "total_cohort_vehicle_time_veh_s": 24790.845042790115,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6937.095042790113,
+            "delay_lower_bound_s_per_attempt": 13.941215158457426
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 143606.25,
+            "entered_vehicles": 137174.68749629715,
+            "completed_vehicles": 135788.93749629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 7817.31250370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 15633765.383353747,
+            "total_cohort_vehicle_time_veh_s": 36829855.66260728,
+            "truncated_free_flow_exposure_veh_s": 6330357.5625,
+            "finite_horizon_delay_lower_bound_veh_s": 30499498.100107282,
+            "delay_lower_bound_s_per_attempt": 212.38280437033404
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 1841.1057692307693,
+            "entered_vehicles": 1758.6498396961174,
+            "completed_vehicles": 1740.8838140550918,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 100.22195517567756,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 200432.88953017624,
+            "total_cohort_vehicle_time_veh_s": 472177.6367000934,
+            "truncated_free_flow_exposure_veh_s": 81158.43028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 391019.20641163184,
+            "delay_lower_bound_s_per_attempt": 212.38280437033404
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "LOW",
+      "population": "Histories supporting the service window",
+      "method": "Unconditional fixed transfer evaluated under the realized supply history",
+      "mother_event_count": 78,
+      "strict_benefit": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_nonharm": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": -2085.115979381443,
+      "change_in_delay_lower_bound_veh_s_mean": -26.73225614591594,
+      "change_in_delay_lower_bound_s_per_attempt": -0.014519674313488747,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 65981.25,
+            "entered_vehicles": 59549.68749629715,
+            "completed_vehicles": 58889.87499629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 7091.37500370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 11764925.565376943,
+            "total_cohort_vehicle_time_veh_s": 32961015.84463048,
+            "truncated_free_flow_exposure_veh_s": 3545172.5625,
+            "finite_horizon_delay_lower_bound_veh_s": 29415843.28213048,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 763.4575320038097,
+            "completed_vehicles": 754.998397388425,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 90.91506415003654,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 150832.37904329415,
+            "total_cohort_vehicle_time_veh_s": 422577.1262132113,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 377126.1959247497,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 38812.5,
+            "entered_vehicles": 38812.5,
+            "completed_vehicles": 38553.75,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 258.75,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 1935153.9046391752,
+            "total_cohort_vehicle_time_veh_s": 1935153.9046391752,
+            "truncated_free_flow_exposure_veh_s": 1392592.5,
+            "finite_horizon_delay_lower_bound_veh_s": 542561.4046391753,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 494.27884615384613,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 3.3173076923076925,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24809.665444091992,
+            "total_cohort_vehicle_time_veh_s": 24809.665444091992,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6955.91544409199,
+            "delay_lower_bound_s_per_attempt": 13.979037800687285
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 38812.5,
+            "entered_vehicles": 38812.5,
+            "completed_vehicles": 38345.3125,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 467.1875,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 1933685.9133376288,
+            "total_cohort_vehicle_time_veh_s": 1933685.9133376288,
+            "truncated_free_flow_exposure_veh_s": 1392592.5,
+            "finite_horizon_delay_lower_bound_veh_s": 541093.4133376288,
+            "delay_lower_bound_s_per_attempt": 13.941215158457426
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 497.59615384615387,
+            "entered_vehicles": 497.59615384615387,
+            "completed_vehicles": 491.6065705128205,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 5.989583333333333,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 24790.845042790115,
+            "total_cohort_vehicle_time_veh_s": 24790.845042790115,
+            "truncated_free_flow_exposure_veh_s": 17853.75,
+            "finite_horizon_delay_lower_bound_veh_s": 6937.095042790113,
+            "delay_lower_bound_s_per_attempt": 13.941215158457426
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 143606.25,
+            "entered_vehicles": 137174.68749629715,
+            "completed_vehicles": 135788.93749629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 7817.31250370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 15633765.383353747,
+            "total_cohort_vehicle_time_veh_s": 36829855.66260728,
+            "truncated_free_flow_exposure_veh_s": 6330357.5625,
+            "finite_horizon_delay_lower_bound_veh_s": 30499498.100107282,
+            "delay_lower_bound_s_per_attempt": 212.38280437033404
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 1841.1057692307693,
+            "entered_vehicles": 1758.6498396961174,
+            "completed_vehicles": 1740.8838140550918,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 100.22195517567756,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 200432.88953017624,
+            "total_cohort_vehicle_time_veh_s": 472177.6367000934,
+            "truncated_free_flow_exposure_veh_s": 81158.43028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 391019.20641163184,
+            "delay_lower_bound_s_per_attempt": 212.38280437033404
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "HIGH",
+      "population": "All independently sampled histories",
+      "method": "Unchanged timing",
+      "mother_event_count": 400,
+      "strict_benefit": {
+        "count": 0,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 0,
+        "clopper_pearson_95": [
+          0,
+          0.009179804583665262
+        ],
+        "missingness_range": [
+          0,
+          0
+        ]
+      },
+      "directional_nonharm": {
+        "count": 400,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9908201954163467,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": 0,
+      "change_in_delay_lower_bound_veh_s_mean": 0,
+      "change_in_delay_lower_bound_s_per_attempt": 0,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 338365.3846153846,
+            "entered_vehicles": 329549.39415286167,
+            "completed_vehicles": 326165.7403067078,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 12199.644308676792,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 36552674.99054046,
+            "total_cohort_vehicle_time_veh_s": 65461997.26877329,
+            "truncated_free_flow_exposure_veh_s": 18180372.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 47281625.15338867,
+            "delay_lower_bound_s_per_attempt": 139.7354082396255
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 823.8734853821542,
+            "completed_vehicles": 815.4143507667695,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 30.49911077169198,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 91381.68747635114,
+            "total_cohort_vehicle_time_veh_s": 163654.99317193322,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 118204.06288347168,
+            "delay_lower_bound_s_per_attempt": 139.7354082396255
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 378173.07692307694,
+            "entered_vehicles": 378173.07692307694,
+            "completed_vehicles": 374283.49358974356,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 3889.5833333333335,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 20281901.580195416,
+            "total_cohort_vehicle_time_veh_s": 20281901.580195416,
+            "truncated_free_flow_exposure_veh_s": 13568850,
+            "finite_horizon_delay_lower_bound_veh_s": 6713051.580195416,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 935.708733974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 9.723958333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50704.75395048854,
+            "total_cohort_vehicle_time_veh_s": 50704.75395048854,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16782.62895048854,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 378173.07692307694,
+            "entered_vehicles": 378173.07692307694,
+            "completed_vehicles": 373620.99358974356,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 4552.083333333333,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 20289213.89242447,
+            "total_cohort_vehicle_time_veh_s": 20289213.89242447,
+            "truncated_free_flow_exposure_veh_s": 13568850,
+            "finite_horizon_delay_lower_bound_veh_s": 6720363.892424472,
+            "delay_lower_bound_s_per_attempt": 17.770603732828505
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 934.052483974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 11.380208333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50723.034731061176,
+            "total_cohort_vehicle_time_veh_s": 50723.034731061176,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16800.90973106118,
+            "delay_lower_bound_s_per_attempt": 17.770603732828505
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 1094711.5384615385,
+            "entered_vehicles": 1085895.5479990155,
+            "completed_vehicles": 1074070.227486195,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 20641.31097534346,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 77123790.46316035,
+            "total_cohort_vehicle_time_veh_s": 106033112.74139318,
+            "truncated_free_flow_exposure_veh_s": 45318072.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 60715040.626008555,
+            "delay_lower_bound_s_per_attempt": 55.462136364557665
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 2736.778846153846,
+            "entered_vehicles": 2714.7388699975386,
+            "completed_vehicles": 2685.1755687154873,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 51.60327743835865,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 192809.47615790088,
+            "total_cohort_vehicle_time_veh_s": 265082.78185348294,
+            "truncated_free_flow_exposure_veh_s": 113295.18028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 151787.6015650214,
+            "delay_lower_bound_s_per_attempt": 55.462136364557665
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "HIGH",
+      "population": "All independently sampled histories",
+      "method": "Past-information rule",
+      "mother_event_count": 400,
+      "strict_benefit": {
+        "count": 78,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 0.195,
+        "clopper_pearson_95": [
+          0.1573032519235616,
+          0.237278792943187
+        ],
+        "missingness_range": [
+          0.195,
+          0.195
+        ]
+      },
+      "directional_nonharm": {
+        "count": 400,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9908201954163467,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": -5036.525229357798,
+      "change_in_delay_lower_bound_veh_s_mean": -12.591313073394495,
+      "change_in_delay_lower_bound_s_per_attempt": -0.0046007784264665,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 338365.3846153846,
+            "entered_vehicles": 329549.39415286167,
+            "completed_vehicles": 326165.7403067078,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 12199.644308676792,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 36552674.99054046,
+            "total_cohort_vehicle_time_veh_s": 65461997.26877329,
+            "truncated_free_flow_exposure_veh_s": 18180372.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 47281625.15338867,
+            "delay_lower_bound_s_per_attempt": 139.7354082396255
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 823.8734853821542,
+            "completed_vehicles": 815.4143507667695,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 30.49911077169198,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 91381.68747635114,
+            "total_cohort_vehicle_time_veh_s": 163654.99317193322,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 118204.06288347168,
+            "delay_lower_bound_s_per_attempt": 139.7354082396255
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 378173.07692307694,
+            "entered_vehicles": 378173.07692307694,
+            "completed_vehicles": 374283.49358974356,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 3889.5833333333335,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 20281901.580195416,
+            "total_cohort_vehicle_time_veh_s": 20281901.580195416,
+            "truncated_free_flow_exposure_veh_s": 13568850,
+            "finite_horizon_delay_lower_bound_veh_s": 6713051.580195416,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 935.708733974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 9.723958333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50704.75395048854,
+            "total_cohort_vehicle_time_veh_s": 50704.75395048854,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16782.62895048854,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 378173.07692307694,
+            "entered_vehicles": 378173.07692307694,
+            "completed_vehicles": 373620.99358974356,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 4552.083333333333,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 20284177.367195114,
+            "total_cohort_vehicle_time_veh_s": 20284177.367195114,
+            "truncated_free_flow_exposure_veh_s": 13568850,
+            "finite_horizon_delay_lower_bound_veh_s": 6715327.367195114,
+            "delay_lower_bound_s_per_attempt": 17.75728569001505
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 934.052483974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 11.380208333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50710.443417987786,
+            "total_cohort_vehicle_time_veh_s": 50710.443417987786,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16788.318417987783,
+            "delay_lower_bound_s_per_attempt": 17.75728569001505
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 1094711.5384615385,
+            "entered_vehicles": 1085895.5479990155,
+            "completed_vehicles": 1074070.227486195,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 20641.31097534346,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 77118753.93793099,
+            "total_cohort_vehicle_time_veh_s": 106028076.21616381,
+            "truncated_free_flow_exposure_veh_s": 45318072.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 60710004.1007792,
+            "delay_lower_bound_s_per_attempt": 55.4575355861312
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 2736.778846153846,
+            "entered_vehicles": 2714.7388699975386,
+            "completed_vehicles": 2685.1755687154873,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 51.60327743835865,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 192796.88484482747,
+            "total_cohort_vehicle_time_veh_s": 265070.19054040953,
+            "truncated_free_flow_exposure_veh_s": 113295.18028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 151775.010251948,
+            "delay_lower_bound_s_per_attempt": 55.4575355861312
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "HIGH",
+      "population": "All independently sampled histories",
+      "method": "Unconditional fixed transfer evaluated under the realized supply history",
+      "mother_event_count": 400,
+      "strict_benefit": {
+        "count": 165,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 0.4125,
+        "clopper_pearson_95": [
+          0.3638114835918096,
+          0.46249292531075203
+        ],
+        "missingness_range": [
+          0.4125,
+          0.4125
+        ]
+      },
+      "directional_nonharm": {
+        "count": 165,
+        "assigned_denominator": 400,
+        "not_evaluable": 0,
+        "rate": 0.4125,
+        "clopper_pearson_95": [
+          0.3638114835918096,
+          0.46249292531075203
+        ],
+        "missingness_range": [
+          0.4125,
+          0.4125
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 235,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": 28057.353545295493,
+      "change_in_delay_lower_bound_veh_s_mean": 70.14338386323874,
+      "change_in_delay_lower_bound_s_per_attempt": 0.02562990574185974,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 338365.3846153846,
+            "entered_vehicles": 329549.39415286167,
+            "completed_vehicles": 326165.7403067078,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 12199.644308676792,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 36606560.67859528,
+            "total_cohort_vehicle_time_veh_s": 65515882.95682811,
+            "truncated_free_flow_exposure_veh_s": 18180372.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 47335510.841443494,
+            "delay_lower_bound_s_per_attempt": 139.89466119665028
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 823.8734853821542,
+            "completed_vehicles": 815.4143507667695,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 30.49911077169198,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 91516.4016964882,
+            "total_cohort_vehicle_time_veh_s": 163789.70739207027,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 118338.77710360874,
+            "delay_lower_bound_s_per_attempt": 139.89466119665028
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 378173.07692307694,
+            "entered_vehicles": 378173.07692307694,
+            "completed_vehicles": 374283.49358974356,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 3889.5833333333335,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 20281901.580195416,
+            "total_cohort_vehicle_time_veh_s": 20281901.580195416,
+            "truncated_free_flow_exposure_veh_s": 13568850,
+            "finite_horizon_delay_lower_bound_veh_s": 6713051.580195416,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 935.708733974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 9.723958333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50704.75395048854,
+            "total_cohort_vehicle_time_veh_s": 50704.75395048854,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16782.62895048854,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 378173.07692307694,
+            "entered_vehicles": 378173.07692307694,
+            "completed_vehicles": 373620.99358974356,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 4552.083333333333,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 20263385.557914946,
+            "total_cohort_vehicle_time_veh_s": 20263385.557914946,
+            "truncated_free_flow_exposure_veh_s": 13568850,
+            "finite_horizon_delay_lower_bound_veh_s": 6694535.557914944,
+            "delay_lower_bound_s_per_attempt": 17.702306077374885
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 934.052483974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 11.380208333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50658.46389478736,
+            "total_cohort_vehicle_time_veh_s": 50658.46389478736,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16736.33889478736,
+            "delay_lower_bound_s_per_attempt": 17.702306077374885
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 1094711.5384615385,
+            "entered_vehicles": 1085895.5479990155,
+            "completed_vehicles": 1074070.227486195,
+            "not_entered_vehicles": 8815.990462522946,
+            "unfinished_vehicles": 20641.31097534346,
+            "unentered_cohort_exposure_veh_s": 28909322.278232828,
+            "in_network_vehicle_time_veh_s": 77151847.81670564,
+            "total_cohort_vehicle_time_veh_s": 106061170.09493847,
+            "truncated_free_flow_exposure_veh_s": 45318072.115384616,
+            "finite_horizon_delay_lower_bound_veh_s": 60743097.979553856,
+            "delay_lower_bound_s_per_attempt": 55.487766270299524
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 2736.778846153846,
+            "entered_vehicles": 2714.7388699975386,
+            "completed_vehicles": 2685.1755687154873,
+            "not_entered_vehicles": 22.039976156307368,
+            "unfinished_vehicles": 51.60327743835865,
+            "unentered_cohort_exposure_veh_s": 72273.30569558206,
+            "in_network_vehicle_time_veh_s": 192879.6195417641,
+            "total_cohort_vehicle_time_veh_s": 265152.92523734615,
+            "truncated_free_flow_exposure_veh_s": 113295.18028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 151857.74494888465,
+            "delay_lower_bound_s_per_attempt": 55.487766270299524
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "HIGH",
+      "population": "Histories supporting the service window",
+      "method": "Unchanged timing",
+      "mother_event_count": 78,
+      "strict_benefit": {
+        "count": 0,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 0,
+        "clopper_pearson_95": [
+          0,
+          0.046192420328048725
+        ],
+        "missingness_range": [
+          0,
+          0
+        ]
+      },
+      "directional_nonharm": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": 0,
+      "change_in_delay_lower_bound_veh_s_mean": 0,
+      "change_in_delay_lower_bound_s_per_attempt": 0,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 65981.25,
+            "entered_vehicles": 59549.68749629715,
+            "completed_vehicles": 58889.87499629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 7091.37500370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 11764925.565376943,
+            "total_cohort_vehicle_time_veh_s": 32961015.84463048,
+            "truncated_free_flow_exposure_veh_s": 3545172.5625,
+            "finite_horizon_delay_lower_bound_veh_s": 29415843.28213048,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 763.4575320038097,
+            "completed_vehicles": 754.998397388425,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 90.91506415003654,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 150832.37904329415,
+            "total_cohort_vehicle_time_veh_s": 422577.1262132113,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 377126.1959247497,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 73743.75,
+            "entered_vehicles": 73743.75,
+            "completed_vehicles": 72985.28125,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 758.46875,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 3954970.808138106,
+            "total_cohort_vehicle_time_veh_s": 3954970.808138106,
+            "truncated_free_flow_exposure_veh_s": 2645925.75,
+            "finite_horizon_delay_lower_bound_veh_s": 1309045.0581381063,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 935.708733974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 9.723958333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50704.75395048854,
+            "total_cohort_vehicle_time_veh_s": 50704.75395048854,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16782.62895048854,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 73743.75,
+            "entered_vehicles": 73743.75,
+            "completed_vehicles": 72856.09375,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 887.65625,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 3956396.709022772,
+            "total_cohort_vehicle_time_veh_s": 3956396.709022772,
+            "truncated_free_flow_exposure_veh_s": 2645925.75,
+            "finite_horizon_delay_lower_bound_veh_s": 1310470.959022772,
+            "delay_lower_bound_s_per_attempt": 17.770603732828505
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 934.052483974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 11.380208333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50723.034731061176,
+            "total_cohort_vehicle_time_veh_s": 50723.034731061176,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16800.90973106118,
+            "delay_lower_bound_s_per_attempt": 17.770603732828505
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 213468.75,
+            "entered_vehicles": 207037.18749629715,
+            "completed_vehicles": 204731.24999629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 8737.50000370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 19676293.082537822,
+            "total_cohort_vehicle_time_veh_s": 40872383.36179136,
+            "truncated_free_flow_exposure_veh_s": 8837024.0625,
+            "finite_horizon_delay_lower_bound_veh_s": 32035359.299291357,
+            "delay_lower_bound_s_per_attempt": 150.07048712887183
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 2736.778846153846,
+            "entered_vehicles": 2654.322916619194,
+            "completed_vehicles": 2624.759615337143,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 112.01923081670321,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 252260.16772484386,
+            "total_cohort_vehicle_time_veh_s": 524004.914894761,
+            "truncated_free_flow_exposure_veh_s": 113295.18028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 410709.73460629943,
+            "delay_lower_bound_s_per_attempt": 150.07048712887183
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "HIGH",
+      "population": "Histories supporting the service window",
+      "method": "Past-information rule",
+      "mother_event_count": 78,
+      "strict_benefit": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_nonharm": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": -5036.525229357798,
+      "change_in_delay_lower_bound_veh_s_mean": -64.57083627381793,
+      "change_in_delay_lower_bound_s_per_attempt": -0.023593735520341025,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 65981.25,
+            "entered_vehicles": 59549.68749629715,
+            "completed_vehicles": 58889.87499629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 7091.37500370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 11764925.565376943,
+            "total_cohort_vehicle_time_veh_s": 32961015.84463048,
+            "truncated_free_flow_exposure_veh_s": 3545172.5625,
+            "finite_horizon_delay_lower_bound_veh_s": 29415843.28213048,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 763.4575320038097,
+            "completed_vehicles": 754.998397388425,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 90.91506415003654,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 150832.37904329415,
+            "total_cohort_vehicle_time_veh_s": 422577.1262132113,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 377126.1959247497,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 73743.75,
+            "entered_vehicles": 73743.75,
+            "completed_vehicles": 72985.28125,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 758.46875,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 3954970.808138106,
+            "total_cohort_vehicle_time_veh_s": 3954970.808138106,
+            "truncated_free_flow_exposure_veh_s": 2645925.75,
+            "finite_horizon_delay_lower_bound_veh_s": 1309045.0581381063,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 935.708733974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 9.723958333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50704.75395048854,
+            "total_cohort_vehicle_time_veh_s": 50704.75395048854,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16782.62895048854,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 73743.75,
+            "entered_vehicles": 73743.75,
+            "completed_vehicles": 72856.09375,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 887.65625,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 3951360.1837934144,
+            "total_cohort_vehicle_time_veh_s": 3951360.1837934144,
+            "truncated_free_flow_exposure_veh_s": 2645925.75,
+            "finite_horizon_delay_lower_bound_veh_s": 1305434.4337934142,
+            "delay_lower_bound_s_per_attempt": 17.702306077374885
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 934.052483974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 11.380208333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50658.46389478736,
+            "total_cohort_vehicle_time_veh_s": 50658.46389478736,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16736.33889478736,
+            "delay_lower_bound_s_per_attempt": 17.702306077374885
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 213468.75,
+            "entered_vehicles": 207037.18749629715,
+            "completed_vehicles": 204731.24999629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 8737.50000370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 19671256.55730846,
+            "total_cohort_vehicle_time_veh_s": 40867346.836562,
+            "truncated_free_flow_exposure_veh_s": 8837024.0625,
+            "finite_horizon_delay_lower_bound_veh_s": 32030322.774062,
+            "delay_lower_bound_s_per_attempt": 150.04689339335147
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 2736.778846153846,
+            "entered_vehicles": 2654.322916619194,
+            "completed_vehicles": 2624.759615337143,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 112.01923081670321,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 252195.59688857006,
+            "total_cohort_vehicle_time_veh_s": 523940.34405848716,
+            "truncated_free_flow_exposure_veh_s": 113295.18028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 410645.16377002565,
+            "delay_lower_bound_s_per_attempt": 150.04689339335147
+          }
+        }
+      }
+    },
+    {
+      "crossing_demand": "HIGH",
+      "population": "Histories supporting the service window",
+      "method": "Unconditional fixed transfer evaluated under the realized supply history",
+      "mother_event_count": 78,
+      "strict_benefit": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_nonharm": {
+        "count": 78,
+        "assigned_denominator": 78,
+        "not_evaluable": 0,
+        "rate": 1,
+        "clopper_pearson_95": [
+          0.9538075796719643,
+          1
+        ],
+        "missingness_range": [
+          1,
+          1
+        ]
+      },
+      "directional_harm_counts": {
+        "MAIN": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J1": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        },
+        "SIDE_J2": {
+          "finite_horizon_delay_lower_bound_veh_s": 0,
+          "not_entered_vehicles": 0,
+          "unfinished_vehicles": 0
+        }
+      },
+      "change_in_delay_lower_bound_veh_s_sum": -5036.525229357798,
+      "change_in_delay_lower_bound_veh_s_mean": -64.57083627381793,
+      "change_in_delay_lower_bound_s_per_attempt": -0.023593735520341025,
+      "complete_attempted_demand": {
+        "MAIN": {
+          "ledger_totals": {
+            "attempted_vehicles": 65981.25,
+            "entered_vehicles": 59549.68749629715,
+            "completed_vehicles": 58889.87499629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 7091.37500370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 11764925.565376943,
+            "total_cohort_vehicle_time_veh_s": 32961015.84463048,
+            "truncated_free_flow_exposure_veh_s": 3545172.5625,
+            "finite_horizon_delay_lower_bound_veh_s": 29415843.28213048,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 845.9134615384615,
+            "entered_vehicles": 763.4575320038097,
+            "completed_vehicles": 754.998397388425,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 90.91506415003654,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 150832.37904329415,
+            "total_cohort_vehicle_time_veh_s": 422577.1262132113,
+            "truncated_free_flow_exposure_veh_s": 45450.93028846154,
+            "finite_horizon_delay_lower_bound_veh_s": 377126.1959247497,
+            "delay_lower_bound_s_per_attempt": 445.8212489477007
+          }
+        },
+        "SIDE_J1": {
+          "ledger_totals": {
+            "attempted_vehicles": 73743.75,
+            "entered_vehicles": 73743.75,
+            "completed_vehicles": 72985.28125,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 758.46875,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 3954970.808138106,
+            "total_cohort_vehicle_time_veh_s": 3954970.808138106,
+            "truncated_free_flow_exposure_veh_s": 2645925.75,
+            "finite_horizon_delay_lower_bound_veh_s": 1309045.0581381063,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 935.708733974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 9.723958333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50704.75395048854,
+            "total_cohort_vehicle_time_veh_s": 50704.75395048854,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16782.62895048854,
+            "delay_lower_bound_s_per_attempt": 17.75126784491033
+          }
+        },
+        "SIDE_J2": {
+          "ledger_totals": {
+            "attempted_vehicles": 73743.75,
+            "entered_vehicles": 73743.75,
+            "completed_vehicles": 72856.09375,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 887.65625,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 3951360.1837934144,
+            "total_cohort_vehicle_time_veh_s": 3951360.1837934144,
+            "truncated_free_flow_exposure_veh_s": 2645925.75,
+            "finite_horizon_delay_lower_bound_veh_s": 1305434.4337934142,
+            "delay_lower_bound_s_per_attempt": 17.702306077374885
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 945.4326923076923,
+            "entered_vehicles": 945.4326923076923,
+            "completed_vehicles": 934.052483974359,
+            "not_entered_vehicles": 0,
+            "unfinished_vehicles": 11.380208333333334,
+            "unentered_cohort_exposure_veh_s": 0,
+            "in_network_vehicle_time_veh_s": 50658.46389478736,
+            "total_cohort_vehicle_time_veh_s": 50658.46389478736,
+            "truncated_free_flow_exposure_veh_s": 33922.125,
+            "finite_horizon_delay_lower_bound_veh_s": 16736.33889478736,
+            "delay_lower_bound_s_per_attempt": 17.702306077374885
+          }
+        },
+        "NETWORK": {
+          "ledger_totals": {
+            "attempted_vehicles": 213468.75,
+            "entered_vehicles": 207037.18749629715,
+            "completed_vehicles": 204731.24999629715,
+            "not_entered_vehicles": 6431.56250370285,
+            "unfinished_vehicles": 8737.50000370285,
+            "unentered_cohort_exposure_veh_s": 21196090.279253535,
+            "in_network_vehicle_time_veh_s": 19671256.55730846,
+            "total_cohort_vehicle_time_veh_s": 40867346.836562,
+            "truncated_free_flow_exposure_veh_s": 8837024.0625,
+            "finite_horizon_delay_lower_bound_veh_s": 32030322.774062,
+            "delay_lower_bound_s_per_attempt": 150.04689339335147
+          },
+          "ledger_means_per_evaluable_event": {
+            "attempted_vehicles": 2736.778846153846,
+            "entered_vehicles": 2654.322916619194,
+            "completed_vehicles": 2624.759615337143,
+            "not_entered_vehicles": 82.45592953465193,
+            "unfinished_vehicles": 112.01923081670321,
+            "unentered_cohort_exposure_veh_s": 271744.7471699171,
+            "in_network_vehicle_time_veh_s": 252195.59688857006,
+            "total_cohort_vehicle_time_veh_s": 523940.34405848716,
+            "truncated_free_flow_exposure_veh_s": 113295.18028846153,
+            "finite_horizon_delay_lower_bound_veh_s": 410645.16377002565,
+            "delay_lower_bound_s_per_attempt": 150.04689339335147
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "The unconditional fixed transfer is a realized-history counterfactual, not a deployable or robust oracle.",
+    "Support frequency and benefit are conditional on this synthetic population and information model. They are not detector performance, field effectiveness or network transferability.",
+    "The comparison does not establish that counts are necessary or better than physical-closure information alone.",
+    "Exact directional decisions were obtained from rational ledgers; aggregate numbers in this table are binary64 approximations. Exact rational component and aggregate ledgers are retained with the computational data.",
+    "Small positive benefits do not establish an engineering-effectiveness threshold or benefit power."
+  ]
+}

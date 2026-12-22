@@ -1,0 +1,105 @@
+{
+  "node": "gpu2",
+  "source_commit": "4281dd282ebeb174310a58db477c5aef5cc1e421",
+  "dirty": false,
+  "source_root": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_closure_4281dd2_entrycheck_stage/source",
+  "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+  "runtime_profile": "configs/environments/t1_historical_closure_gpu2_runtime.json",
+  "runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "kernel": "6.17.0-40-generic",
+    "hostname": "erzhu419-Super-Server",
+    "python_executable": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/bin/python",
+    "python_version": "3.11.15",
+    "numpy_version": "2.0.2",
+    "numpy_file": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_20261015_r2/venv/lib/python3.11/site-packages/numpy/__init__.py",
+    "float64_itemsize": 8,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  },
+  "physical_cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "checks": {
+    "source": true,
+    "runtime": false,
+    "scipy": true,
+    "blas_single_thread": true,
+    "entry_imports": true,
+    "parent_runtime_imports": true,
+    "unchanged_side_provenance_available": true
+  },
+  "entry_help": {
+    "scripts/run_t1_historical_closure_evaluation.py": {
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "scripts/analyze_t1_historical_closure_evaluation.py": {
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "scripts/remote/run_t1_historical_closure_evaluation.py": {
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "scripts/remote/run_t1_historical_closure_pool.py": {
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "scripts/merge_t1_historical_closure_evaluation.py": {
+      "exit_code": 0,
+      "stderr": ""
+    }
+  },
+  "parent_runtime_imports": {
+    "exit_code": 0,
+    "stdout": "{\"evidence_module\": \"/home/erzhu419/NaturePaper_PINN_ST_runs/t1_closure_4281dd2_entrycheck_stage/source/scripts/remote/run_t1_signal_reference_attempt.py\", \"matchers_module\": \"/home/erzhu419/NaturePaper_PINN_ST_runs/t1_closure_4281dd2_entrycheck_stage/source/scripts/remote/run_t1_two_signal_supply_loss_reference.py\", \"required_callables_available\": true, \"new_traffic_solutions\": 0}\n",
+    "stderr": ""
+  },
+  "admitted": false,
+  "scientific_result": false,
+  "new_traffic_solutions": 0
+}

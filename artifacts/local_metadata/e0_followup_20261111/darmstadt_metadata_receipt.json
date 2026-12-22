@@ -1,0 +1,97 @@
+{
+  "checked_on": "2026-11-11",
+  "scope": "Darmstadt 2025-06-26 Rheinstraße/Deutsche-Telekom-Allee accident; public event, routing and static sensor metadata only",
+  "decision": "Static signal positions and historical diversion context improved, but an ordered same-direction upstream detector chain and independent propagation interval endpoint remain unestablished. Do not read event traffic for Q1 on the basis of these point locations alone.",
+  "sources": [
+    {
+      "id": "police",
+      "url": "https://www.presseportal.de/blaulicht/pm/4969/6064095",
+      "access": "web body read",
+      "published_local": "2025-06-26 16:18",
+      "facts": "Two vehicles travelling toward the city centre collided around 13:00 at the Rheinstraße junction with Deutsche-Telekom-Allee. The police reports a full closure of Rheinstraße for two hours for recording and recovery. It does not give exact closure/reopening timestamps or a per-direction/per-lane closure history."
+    },
+    {
+      "id": "diversion_start",
+      "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/neubau-der-rheinstrassenbruecke-beginn-der-kanalbauarbeiten-einbahnstrassenring-ab-3-april-komplett-in-betrieb",
+      "published_on": "2023-03-27",
+      "access": "web body read",
+      "facts": "Motorised inbound traffic was to use the one-way diversion ring exclusively from 2023-04-03. At that starting stage outbound traffic was initially unchanged. These directions must not be conflated."
+    },
+    {
+      "id": "diversion_2025",
+      "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ein-statt-mehrfeldtraegerkonstruktion",
+      "published_on": "2025-03-28",
+      "access": "web body read",
+      "facts": "The dated municipal notice confirms work since autumn 2024 to consolidate the one-way diversion ring. It identifies marking work from Am Kavalleriesand into Rheinstraße toward Griesheim/the motorway, and then planned dismantling of the ring for 2031. This is contemporaneous background evidence, not the accident-day lane-execution record."
+    },
+    {
+      "id": "project_route",
+      "url": "https://www.darmstadt.de/leben/mobilitaet/massnahmen-und-projekte/neubau-rheinstrassenbruecke",
+      "access": "current web body and dated project-history entries read",
+      "facts": "The route description identifies inbound travel via Deutsche-Telekom-Allee and Hilpertstraßenbrücke; outbound travel uses Berliner Allee, Haardtring, Stirnwegbrücke and Am Kavalleriesand. The April 2025 historical entry says the one-way ring remains the main diversion. Current route detail is not by itself proof of every accident-day movement."
+    },
+    {
+      "id": "signal_catalog",
+      "url": "https://data.gov.de/suche/daten/kreuzungsplane-stadt-darmstadt?ids=645650fb-9d71-4e68-8f3d-0d59e49cc4a7&ids=ca1a73ef-f428-43b2-879b-cafdc61f2d9f&ids=f407cf68-26bf-482d-b246-bd7bdb733ea7",
+      "access": "web body read",
+      "facts": "Official catalog supplies a new signal-position GeoJSON and CSV, and lists A018_L2_20240312 with resource date 2024-12-11. The GeoJSON and CSV resource dates are 2026-08-06 and 2026-08-05, respectively: these are current static snapshots, not 2025 execution evidence."
+    },
+    {
+      "id": "general_signal_plan",
+      "url": "https://opendata.darmstadt.de/sites/default/files/Allgemeiner_%C3%9Cebersichtsplan_OD_20230831.pdf",
+      "catalog_title": "Allgemeiner Übersichtsplan LSA's",
+      "catalog_resource_date": "2024-12-11",
+      "reported_content_length_bytes": 14037781,
+      "access": "Previously followed the official GovData resource link once in this metadata pass; web reader returned (400) Content length is too large: 14037781. No PDF content was read, rendered or saved locally; no server download was attempted.",
+      "contains_A018_detector_layout": "UNCONFIRMED",
+      "facts": "Catalog description identifies a general overview of traffic signals with their identifiers. It does not establish that this PDF contains A018 loop-detector or lane-direction detail. This exact URL is retained only as a concrete original-file target for a separately authorised bounded server read."
+    },
+    {
+      "id": "signal_geojson",
+      "url": "https://opendata.darmstadt.de/sites/default/files/Anlagen.geojson",
+      "access": "HTTP 200; 66477-byte JSON body read in memory; no raw file saved",
+      "reads": 2,
+      "fields": ["geometry.coordinates", "geometry.type", "properties.block", "properties.name"],
+      "facts": "Contains signal identifiers, point coordinates and LSA/FSA category. No street, movement, lane, loop-detector location or historical-validity fields were found in the inspected point schema. First read searched for street names, which the schema does not contain; second read inspected structure and target-area points."
+    },
+    {
+      "id": "signal_csv",
+      "url": "https://opendata.darmstadt.de/sites/default/files/Ampelanlagen_Darmstadt.CSV",
+      "access": "HTTP 200; 4988-byte static metadata body read in memory; no raw file saved",
+      "header": "knoten_name;breitengrad;laengengrad",
+      "facts": "Only signal names and coordinates; no road-name or detector-direction dictionary. No traffic observations are present in this file."
+    },
+    {
+      "id": "traffic_dictionary",
+      "url": "https://opendata.darmstadt.de/dataset/verkehrsdaten-im-rohformat-2025",
+      "access": "web description read; no ZIP downloaded",
+      "facts": "One-minute raw controller exports; DxxZ counts and DxxB occupied time in milliseconds. Municipal warning: unchecked raw data may contain gaps and outliers. License dl-by-de/2.0."
+    }
+  ],
+  "confirmed_static_points_lon_lat": {
+    "A018": [8.621399879455566, 49.868717193603516],
+    "A001": [8.628973960876465, 49.86972427368164],
+    "A002": [8.63311767578125, 49.87030029296875],
+    "A007": [8.636618614196777, 49.87083435058594]
+  },
+  "interpretation": {
+    "event_direction": "Police-confirmed travel toward city centre; exact spatial closure limits and whether each opposing movement was closed are not separately defined.",
+    "historical_applicability": "The 2023 start notice plus the dated 2025-03-28 continuation/consolidation notice support treating the diversion as established background for the June 2025 case. This continuity inference does not reconstruct every temporary lane or signal setting on 2025-06-26.",
+    "point_order_is_not_a_directed_chain": "The four coordinates provide static anchors only. Their west-to-east ordering does not establish an inbound upstream detector chain, especially across the established diversion.",
+    "report_only_mapping": "User report page 6 names A018 as Rheinstraße/Maria-Goeppert-Straße and D11 as the side-road approach, and gives an accident-statistics candidate with a different reported hour. Those detector and accident-row matches were not independently verified this turn.",
+    "endpoint": "No independent queue-front observation or lane-anchored interval endpoint has been connected. Minute occupancy could support a bounded observation endpoint only after direction, location and channel meaning are established; occupancy alone is not spillback."
+  },
+  "limits_and_access_notes": [
+    "The previously failed A018 PDF was not retried. Its current catalog listing is metadata, not a successful original-map read.",
+    "The new general plan was reported by the web reader as 14037781 bytes and was not downloaded locally.",
+    "The municipal map dataset page timed out and Hessen catalog pages returned HTTP 403; no access-control bypass was attempted.",
+    "The web reader does not support CSV/GeoJSON content types. A bounded local public-HTTPS fetch read the small metadata. An initial curl attempt failed locally with Schannel SEC_E_NO_CREDENTIALS; standard Python HTTPS then succeeded without disabling certificate verification.",
+    "No traffic CSV, monthly archive, checkpoint, simulator output, SSH session or Scheduleurm submission was used. No local traffic-value analysis was performed."
+  ],
+  "next_decision": "End this bounded metadata pass. Preserve the event as a real supply-loss and observation-method candidate, not a ready cross-intersection propagation case. Resume a fixed event-window read only if a new concrete lane/detector map or equivalent dated evidence resolves the inbound route and supports an independently interpretable spatial interval. Do not expand to another Darmstadt event or download monthly traffic to compensate for the missing map.",
+  "traffic_values_read": false,
+  "traffic_analysis_run": false,
+  "simulation_run": false,
+  "remote_access_attempted": false,
+  "scheduleurm_submitted": false
+}

@@ -1,5 +1,15 @@
 # Supplementary information
 
+## Guide to the supplementary information
+
+The core evidence connects propagation, available information and the directional consequences of service redistribution:
+
+- **Propagation and complete demand.** [Closure duration and upstream propagation](#closure-duration-and-upstream-propagation) and [storage criteria with propagation memory](#storage-criteria-with-pulsed-flow-and-propagation-memory) explain delayed receiving restriction. [Finite-horizon time cost](#finite-horizon-time-cost-of-attempted-demand) accounts for every attempted trip, including unadmitted and unfinished demand. The corresponding Source Data contain the [propagation-memory comparisons](figures/source_data_propagation_memory.json) and [complete-demand accounts](figures/source_data_attempted_demand_time_loss.json).
+- **Information and uncertainty.** [Observation-equivalent supply histories](#observation-equivalence-during-supply-restoration) establish indistinguishable physical states, whereas the [independent inventory-range evaluation](#independent-evaluation-of-inventory-ranges) assesses containment and resolution under a separate observation model. Supplementary Table 3 and its [Source Data](figures/source_data_inventory_outer_evaluation.json) report all three range procedures.
+- **Conditional service opportunities.** The [propagation-protected service window](#a-service-window-protected-by-finite-propagation-time) leads to the [historical-closure rule and its independent evaluation](#independent-evaluation-of-the-historical-closure-service-rule) in Supplementary Table 4. [Information simplification](#historical-closure-can-suffice-without-count-records-in-the-prescribed-population) and [benefit bounds](#benefit-bounds-over-the-permitted-execution-interval), including Supplementary Table 5, establish the information assumptions and attainable benefit scale. Source Data retain the [complete evaluation](figures/source_data_historical_closure_evaluation.json) and [analytical bounds](figures/source_data_service_benefit_bounds.json).
+
+The probability-inference and neural-density sections provide supporting methodological comparisons. Their estimates are not inputs to the evaluated service rule. Supplementary Table 1 distinguishes the physical settings and information assumptions, and the final [Limitations](#limitations) collects their scope and remaining uncertainties.
+
 ## Supplementary Methods
 
 ### Comparison settings and information
@@ -18,9 +28,13 @@ The corridor comparisons share three 250-m main roads, an internal passage const
 | Committed competing-service redistribution | Two crossing paths of 250+250 m. Main demand $391/2496$ veh/s; each crossing demand $115/1248$ or $437/2496$ veh/s. Baseline displayed/effective greens are 25/23 s, with yellow/all-red intervals of 3.5/1.5 s. Clearance is at 1,500 or 2,100 s; horizon 5,400 s. | Complete history through commitment at 1,470 s, future clearance hidden. Three J2 schedules over [1,518,1,578) s, without later reselection. Outcomes include full attempted-demand cost and unadmitted/unfinished demand in every direction. |
 | Supply-status message and service reselection | The same competing-movement histories, demand, schedules and computed consequences. No additional traffic trajectories. | Original 1,470-s commitment versus one revision at 1,517 s with current, one-cycle-old or missing exact status. The known model-conditional outcome table and message-compatible histories determine the action; the actual future is used only to generate the message and associate its resulting cost. |
 | Causal service window | The longer-closure history through 1,517 s, followed by any capacity fraction in [0,1] with finitely many changes; other competing-movement inputs unchanged. | Exact delayed storage margin and cumulative exit flow over [1,487,1,517] s. A receiving-constrained window preserves main-road flows under paired future continuations; the original two crossing-demand accounts supply the directional cost changes. |
+| Historical physical closure with bounded counts | Serial main-road segments with the stated triangular fundamental diagram and known initial conditions; subsequent supply remains unknown. | A past interval of physically prevented exit passage, bounded cumulative counts and past executed service. An analytical sufficient condition establishes a receiving-constrained window without requiring exact count differences. |
+| Independent evaluation of the historical-closure service rule | 400 newly drawn supply-loss events with the full two-step restoration distribution, separate from earlier development and inventory-evaluation events; low and high crossing demand are paired within each event. | Historical physical-closure records, quantized cumulative counts and executed service available by 1,517 s, with common clock uncertainty and bounded command lateness. The rule, unchanged service and unconditional fixed transfer are compared using complete attempted-demand costs and three directional endpoints. |
 | Delayed observations and action ambiguity | The original 1,500/2,100-s competing-movement histories and three schedules, with the specified count-and-density measurement law. | At 1,517 s, counts, density footprints, delayed phases and the common initial report, without a current status message or exact past flows. Equality of the joint observation laws links the histories to their different directional action consequences analytically; no new observations or evaluation events are generated. |
 
 The initial inventory-bound comparison uses the same first tuning event and noisy observation stream as one event in the learned comparison; the subsequent 256-event inventory evaluation uses new events without fitting or empirical recalibration. The exact observation-equivalence pair is a different construction. In particular, the competing-movement schedules do not receive either the estimated inventory bounds or learned forecasts as inputs. Their information assumption is stronger about the past, while still leaving future clearance unresolved. Directional benefit in that comparison is conditional on its finite future and action classes, not on a calibrated joint set inferred from the preceding measurements.
+
+Two further analytical constructions examine the measurement and service assumptions of the causal window. The bounded-error construction uses finite cumulative-count records available at a fixed anchor, positive record-specific error bounds and observations with interior residuals. This is a different information model from the Poisson counts and truncated-normal density measurements used in the earlier comparisons. In the same competing-movement corridor, two adjacent-cycle schedules exchange 8 s of green in opposite orders while preserving each movement's total green. Their directional costs are derived for the low crossing demand, with the original finite storage, attempted-demand boundary and observation horizon. These constructions establish conditional consequences rather than outcomes from new independently sampled incidents.
 
 ### Signalized road and service reduction
 
@@ -679,7 +693,273 @@ G(u)=\frac{448477}{2496}\quad(1487\le u\le1517).
 
 These past-flow quantities were read independently from the saved cumulative-flow segments using exact rational arithmetic. Baseline main-road effective service was $[1520,1543)$ s and the crossing-directed transfer retained $[1520,1535)$ s. The removed interval $[1535,1543)$ lies inside the receiving-constrained interval $[1517,1547)$. Crossing service increased from $[1550,1573)$ to $[1542,1573)$ s. Because that crossing path has no incident-capacity dependence in this model, its previously calculated paired demand costs apply unchanged to every such future. The delay-lower-bound differences were $-37950/1261$ and $-721050/9919$ vehicle-seconds for the low and high loads. Main-road and J1 crossing costs were unchanged, as were all directions' unadmitted and unfinished demand. These are the same crossing benefits reported above, now supported conditionally beyond the two specified clearance times, not additional independent observations. Exact values and directional demand accounts are provided in `figures/source_data_causal_service_window.json`.
 
-The result requires exact joint past information; equality of an inventory upper bound to road storage does not establish the stated condition. It retains the prescribed geometry, fundamental diagram, demands, independent crossing paths and removed-demand boundary treatment. It is a sufficient condition for a particular service change within that model, not evidence that the available noisy measurements identify the condition or that main-road spillback is reduced.
+For a homogeneous segment satisfying the same traffic assumptions, the physical scales are $b=L/w$ and $K=Lk_j$. Let $d$ be the information cutoff for a decision and let $\mathcal H_d$ be the nonempty set of physical past histories compatible with records available by $d$, their joint measurement and timing uncertainty, and the model inputs. Each history $h$ supplies a past time $s_h\le d$, travel time $b_h$, storage $K_h$ and cumulative flows satisfying the delayed-storage relation. Counts that start from zero at a common time also require the initial inventory or an equivalent cumulative-count offset: $N(t)=N(t_0)+C_{\mathrm{in}}(t)-C_{\mathrm{out}}(t)$. A common clock origin alone does not determine inventory or establish that the delayed-storage relation applies.
+
+If the zero-margin and constant-exit-flow conditions above hold for every $h\in\mathcal H_d$, their common protected interval is
+
+\[
+I_d=\bigcap_{h\in\mathcal H_d}[s_h,s_h+b_h).
+\]
+
+For every compatible history and possible implementation time, the actual withdrawal of main-road service must lie within $I_d$, with all other main-road service and constraints unchanged. Information age, computation, transmission and actuation are represented on this common time axis; an execution delay already included in the withdrawal time is not subtracted again from the protected interval. Interval length alone is insufficient: the change must fit the signal's permitted phase sequence, minimum green, clearance times and command-submission deadline. A set that merely contains a zero-margin, zero-passage history does not meet the sufficient condition. Main-road invariance and benefits to competing movements remain separate conclusions, requiring paired complete demand accounts.
+
+The result retains the prescribed fundamental diagram, demands, independent crossing paths and removed-demand boundary treatment. It is a sufficient condition within that model; the illustrative observation and command timings do not establish operational applicability. Joint counting-error, initial-inventory and command-latency evidence is not yet available to evaluate this condition in practice. The available noisy measurements do not establish it, and the crossing benefits do not imply reduced main-road spillback.
+
+### Historical closure and bounded counts can establish a service window
+
+A structurally known interval of zero exit passage supplies information different from an isolated closure-status report. Consider the two serial main-road segments adjoining J2, retaining the initially empty triangular-flow model and consistent cumulative-count origins. Let $A$ denote cumulative entry into the upstream segment, $F$ its exit and entry into the target segment, and $G$ exit from the target segment. Write $\tau$ for upstream free-flow travel time and $b,K$ for target backward travel time and storage. The following argument applies after the initial-condition terms in the cumulative sending and receiving relations have elapsed.
+
+Suppose records available at decision time $d$ establish that passage through the actual downstream supply point was physically prevented throughout a common past interval $[r_0,r_1]$, with $r_1\le d$. Endpoint clock uncertainty is included by using the common inner interval. Thus $G_h(t)=g_h$ on this interval for every history $h$ in a nonempty compatible physical set. Each compatible past is considered with every subsequent supply continuation in the stated admissible class. Its delayed receiving ceiling $B_h=g_h+K$ is constant on $[r_0+b,z]$, where $z=r_1+b$. Choose a count anchor $a$ according to the information specification, with $r_0+b\le a\le d<z$. Joint count and timestamp bounds available by $d$ provide
+
+\[
+F_h(a)\ge\underline F,\qquad
+A_h(a-\tau)\ge\underline A,\qquad
+g_h\le\overline G.
+\]
+
+These are bounds on actual entries, not attempted demand. Monotonicity permits lower bounds from records whose latest possible measurement time precedes the required argument; a count within the common closure interval can bound $g_h$. Counting offsets, timestamp uncertainty and dependence between records must remain consistent. Define
+
+\[
+\overline B=\overline G+K,\qquad
+U=\overline B-\underline F\ge0,\qquad
+M=\underline A-\overline B>0.
+\]
+
+Let $\underline c(t)$ be a common lower bound on executed main-road service, including start-up exclusion and phase-timing uncertainty. If, for some $a\le s\le d$,
+
+\[
+V(a,s)=\int_a^s\min\{C_B,C_{C\_UP},\underline c(t)\}\,dt>U,
+\]
+
+then $F_h(t)=B_h$ for all $s\le t<z$ and every compatible history. Consequently $[d,z)$ permits no additional entry, regardless of the subsequent supply continuation.
+
+To prove the claim, delayed receiving gives $F_h(t)\le B_h\le\overline B$ throughout the platform. Cumulative entry is nondecreasing, so
+
+\[
+A_h(t-\tau)-F_h(t)\ge\underline A-\overline B=M>0\qquad(a\le t<z).
+\]
+
+This is positive upstream sending accumulation, which gives sending capacity $C_B$ in the continuous link-transmission model [1]. The target margin $\gamma_h(t)=B_h-F_h(t)$ is nonnegative and nonincreasing. While it is positive, target receiving equals $C_{C\_UP}$ and actual entry is at least the integrand defining $V$. If the margin remained positive at $s$, cumulative entry over $[a,s]$ would exceed $U$, although its initial margin was at most $U$, a contradiction. Once the ceiling is reached, monotonicity keeps $F_h$ constant to $z$. The argument uses previously entered vehicles and executed service, rather than future arrivals or an assumed successful intervention. Zero delayed margin need not mean current physical inventory equals $K$ if exit flow has since changed.
+
+The conditions allow positive count errors. A physically reachable saturated downstream state with positive upstream sending accumulation, subsequent known permitted service before the decision, and strict timing slack admits a positive neighbourhood of counting and timestamp errors within this closure-information class. The errors increase $U$, reduce $M$ and shorten the common interval; they do not require a measured count difference to equal zero. This argument establishes conditional mathematical feasibility; the frequency of usable windows is evaluated separately below.
+
+If every possible implementation withdraws main-road service only within $[d,z)$ and leaves its other service unchanged, the preceding causal-uniqueness argument preserves the whole main-road cumulative-flow history for every common future. The original crossing-directed transfer increases crossing service pointwise. For the independent serial crossing path with unchanged demand and unrestricted destination, cumulative entry and completion cannot decrease; its unadmitted demand, unfinished demand and complete attempted-demand delay lower bound therefore cannot increase. Strict total benefit additionally requires a positive completion advantage over a positive-duration interval before the horizon for every history to which the benefit claim applies. Other accounting components, such as time inside the road system, need not all decrease.
+
+Actual implementation must preserve phase order, minimum green, clearance times and the submission deadline. For the original cycle, an uncertain main-green cutoff $t_m$ would give withdrawal $[t_m,1543)$ s and crossing effective service $[t_m+7,1573)$ s only if cycle endpoints and the stated clearance and start-up times remain unchanged. These relationships describe implementation uncertainty of the original command, not a search for a different transfer. The entire withdrawal must be protected for every allowed execution. With the original $d=1517$ s and $b=30$ s, protecting its end requires $r_1\ge1513$ s: the guaranteed past interval may end at most 4 s before the decision. This is a timing requirement, not measured reporting capability.
+
+The decisive added assumption is physically prevented passage over the past interval. A planned closure, issued command, current CLOSED label or absence of detected passage does not establish it. If the information still allows an unobserved release, this result cannot be used. The known model parameters, count alignment and execution conditions also require justification in an application. No detector specification, operational reliability or independent intervention effectiveness follows from the sufficient condition; the earlier crossing-benefit values are not transferred to a new timing-error model.
+
+### Independent evaluation of the historical-closure service rule
+
+We drew 400 new independent supply histories from the full $A_0,A_1,D_1,D_2$ distribution described under "Supply loss inference under an assumed event distribution", retaining the competing-movement geometry, demand, initial state and 5,400-s horizon. Events were not conditioned on initial closure or satisfaction of the service-window condition. The two crossing-demand levels, 0.50 and 0.95 of baseline effective capacity, were paired within each event rather than counted as independent samples. The sample size provides approximately five-percentage-point worst-case planning precision for a binary probability, not power for a practically important control benefit. The original training, tuning and inventory-evaluation events were not reused.
+
+For each event, a common clock offset $\theta\sim\mathrm{Uniform}[-0.5,0.5]$ s and count offset $\beta\sim\mathrm{Uniform}[0,1)$ were independent of supply. A record with reported one-second time bucket $k$ was acquired at $t=k+u-\theta$, with an independent uniform $u\in[0,1)$; its physical-time bound was $[k-0.5,k+1.5]$ s. Cumulative readings were $n_X=\lfloor N_X(t)+\beta+1/2\rfloor$ for $X\in\{A,F,G\}$, each bounding $N_X(t)+\beta$ within half a vehicle. The three records shared the initial cumulative origin, so the unknown common offset cancels in differences. Their time buckets were 1,440, 1,458 and 1,450 s, respectively, and delivery followed acquisition by 1.5 s. These quantized fluid counts differ from the Poisson observations in the earlier estimation comparisons.
+
+The closure record was acquired in bucket 1,514 s and delivered after 1.5 s. It reported whether the supply point had physically prevented passage continuously from the 1,200-s onset to acquisition; its clock bounds defined the common inner interval $[r_0,r_1]$. Executed effective main service over [1,460,1,483] s was reported with the same clock offset, endpoint quantization and delivery delay, with capacity lower bound $25/52\,\mathrm{veh\,s^{-1}}$. The rule used $d=1517$ s, $a=1460$ s, $s=1483$ s, $\tau=18$ s, $b=30$ s and $K=75/4$ vehicles. The count bounds give $U=K+n_G-n_F+1$ and $M=n_A-n_G-K-1$; $V$ integrates only the executed service guaranteed by the endpoint bounds. All records used had arrived by the decision. The observed records and choice were fixed before evaluating the transfer outcome, and no subsequent supply parameters or action consequences entered selection. The realized physical history was independently checked against the observation bounds.
+
+The nominal 8-s transfer retained the original phase order, cycle [1,518,1,578] s, 3.5-s yellow, 1.5-s all-red, 2-s start-up exclusion and 15–35-s displayed-green bounds. Command acceptance was required by 1,518 s. Actual main-green cutoff could lie anywhere in [1,535,1,536] s, with crossing green ending at 1,573 s. Transfer was selected only when every allowed withdrawal interval lay inside the protected receiving window and the legal timing conditions held; otherwise service was unchanged. Outcomes used the latest cutoff, 1,536 s, which supplies the least additional crossing service in this execution interval. All earlier allowed cutoffs remain inside the protected main-road window and provide at least that crossing service. This bounded execution model does not measure a controller's response time.
+
+Each new supply history was evaluated under unchanged service and the fixed transfer. Unchanged crossing-path components were shared deterministic accounts, not additional incident samples. The selected rule was compared with unchanged service and unconditional application of the same transfer. The latter's realized consequences are a fixed-action comparison, not an oracle choosing the best action or a guarantee over compatible futures. Strict benefit required a reduction in total finite-horizon delay lower bound and no increase in any direction's delay lower bound, unadmitted demand or unfinished demand. All eleven complete-demand accounting fields were retained; paired differences used exact cumulative-flow integrals. Binary rates use event-level two-sided 95% Clopper–Pearson intervals, with the supported subset reported separately.
+
+**Supplementary Table 4 | Independent historical-closure service evaluation.** All 400 events were evaluable. Negative changes indicate reduced total finite-horizon delay lower bound relative to unchanged service; the seconds-per-attempt column divides the pooled difference by all attempted demand in the indicated load condition. Directional non-increase requires all three endpoints in all three directions. The two load conditions share the same 400 supply histories. Complete aggregate accounting for the full population and the 78 supported events is supplied in [Source Data](figures/source_data_historical_closure_evaluation.json).
+
+| Service rule | Crossing load | Strict benefit | Directional non-increase | Main-direction harm | Mean total change (veh s per event) | Pooled change (s per attempt) |
+|---|---|---:|---:|---:|---:|---:|
+| Unchanged service | Low | 0/400 | 400/400 | 0/400 | 0 | 0 |
+| Unchanged service | High | 0/400 | 400/400 | 0/400 | 0 | 0 |
+| Past-information rule | Low | 78/400 | 400/400 | 0/400 | −5.212790 | −0.002831 |
+| Past-information rule | High | 78/400 | 400/400 | 0/400 | −12.591313 | −0.004601 |
+| Unconditional fixed transfer | Low | 165/400 | 165/400 | 235/400 | 107.981964 | 0.058651 |
+| Unconditional fixed transfer | High | 165/400 | 165/400 | 235/400 | 70.143384 | 0.025630 |
+
+The rule supported transfer in 78/400 events, or 19.5% (95% interval, 15.73–23.73%); the other 322 lacked the specified record of past physically prevented passage. All 78 supported events benefited at both loads, giving a conditional strict-benefit frequency of 100% (95% interval, 95.38–100%). Their mean reductions were 26.732256 and 64.570836 veh s, equivalent to 0.014520 and 0.023594 s per attempted vehicle at low and high load. Across all events, directional non-increase was 400/400 (95% interval, 99.08–100%); retaining service in unsupported events contributes to this frequency but is not strict benefit. The unconditional transfer increased main-direction delay in 235 events at both loads, without increasing unadmitted or unfinished counts. Thus the specified past information distinguished a subset with useful service redistribution, while the measured benefit remained small.
+
+### Historical closure can suffice without count records in the prescribed population
+
+Consider removing the three count records while retaining the known empty initial state, constant main-road demand, executed baseline signals, geometry, fundamental diagram and full supply before the incident. The delivered historical-closure record supplies a common zero-passage interval starting no later than 1,201.5 s and ending no earlier than 1,513.5 s. These bounds retain the one-second timestamp buckets and common clock uncertainty. The following argument establishes the same main-road protection window from these remaining inputs alone.
+
+Write $C=25/52$ and $\lambda=391/2496$ vehicles per second. J1 effective greens are $[60k+2,60k+25)$ s; the J2 greens are exactly 18 s later, matching the intervening road's free-flow travel time. After the initial arrival transient, the signal queue clears in $37\lambda/(C-\lambda)=14467/809<23$ s and each subsequent complete green passes $60\lambda$ vehicles. Under the hypothesis that the target segment has not reached its receiving ceiling, the first upstream road's delayed storage difference is at most $115\lambda<75/2$ vehicles. For the next road, a 78-s interval contains at most 41 s of effective green, giving a difference at most $41C<75/2$ vehicles. Thus the candidate transmitting all these flows satisfies both finite-storage constraints until the target first reaches its ceiling.
+
+The last pre-incident J2 green ends at 1,183 s; its final vehicles leave the target segment by 1,192 s. The segment is empty at 1,200 s, and the next possible arrival at its outlet is at 1,229 s. Consequently, the short gap before the conservative closure-record start allows no extra passage. Let $g$ be cumulative outlet passage at 1,192 s; the record then gives constant passage $g$ through 1,513.5 s. Before 1,222 s, the target's delayed storage difference is bounded by $F(t)-F(t-39)\le23C<K=75/4$. Thereafter its receiving ceiling is the constant $g+K$. If that ceiling were not reached by 1,303 s, the two complete J2 greens $[1220,1243)$ and $[1280,1303)$ would admit $120\lambda=1955/104>K=1950/104$ vehicles while outlet passage remained constant. This contradicts storage feasibility. The ceiling must therefore have been reached, and cumulative-flow monotonicity keeps target entry fixed until $1513.5+30=1543.5$ s, independently of subsequent supply. The complete withdrawal interval $[1535,1543)$ lies inside that protected window.
+
+This provides a simpler sufficient rule under the evaluation's deterministic background inputs. Count measurements are unnecessary for establishing this particular window; the analytical conclusion neither adds another independent evaluation nor changes the original count-based rule's recorded outcomes. Unknown initial traffic, arrivals or executed service would remove the deterministic reconstruction used here. The bounded-count condition remains a different sufficient condition when those cumulative quantities need to be established from observations.
+
+### Benefit bounds over the permitted execution interval
+
+Once main-road protection holds, main-road and J1-crossing accounts are unchanged. Let the actual main-green cutoff be $m\in[1535,1536]$ s and define the crossing-service advance $\delta=1543-m\in[7,8]$ s. The J2 crossing's effective green becomes $[1550-\delta,1573)$ s instead of $[1550,1573)$ s. For its known constant arrival rate $\lambda$, define waiting accumulation at the signal by $q(t)=\lambda(t-18)_+-D(t)$, where $D$ is cumulative signal passage. This quantity excludes vehicles still travelling freely upstream and differs from road inventory.
+
+The baseline no-service interval is $R=37$ s. Since $60\lambda<23C$, queues clear in every cycle after the initial transient and $q\le37\lambda$. The source's full-admission candidate is feasible on the finite upstream road because
+
+\[
+A(t)-D(t-60)\le\lambda(18+60+37)=115\lambda<K_s=75/2.
+\]
+
+The inequality holds at both declared crossing loads; earlier times have a tighter bound. Increasing crossing service preserves this positive receiving margin. The empty downstream road receives at no more than capacity and has an unrestricted destination, so cumulative completion is $E(t)=D(t-18)$.
+
+Both schedules have zero waiting accumulation at 1,513 s. The service advance replaces one no-service interval $R$ by $R-\delta$. Integrating the queue triangle during red and its clearance gives $W(R)=\lambda C R^2/[2(C-\lambda)]$. The baseline clears before 1,573 s, and the completion-flow difference ends before 1,591 s, within the common 5,400-s horizon. The resulting complete attempted-demand benefit is therefore
+
+\[
+\Gamma(\delta)=\int_0^H[E_\delta(t)-E_0(t)]\,dt
+=\frac{\lambda C}{2(C-\lambda)}\left[R^2-(R-\delta)^2\right].
+\]
+
+Its derivative is $\lambda C(R-\delta)/(C-\lambda)>0$ throughout the allowed interval. Thus the latest cutoff gives a strictly positive guaranteed minimum, while the nominal cutoff gives the maximum for this action and these crossing inputs (Supplementary Table 5). For any common supply history lacking main-road protection, pointwise withdrawal of main-road service cannot increase cumulative main-road completion, by the serial cumulative-flow order relation established above. Its network benefit is consequently $\Gamma(\delta)-\Delta J_{\rm MAIN}\le\Gamma(\delta)$. More accurate action selection cannot exceed this per-action bound within the stated model.
+
+**Supplementary Table 5 | Analytical benefit bounds for the original service transfer.** Values are reductions in finite-horizon delay lower bound. The 7-s advance agrees with the independently evaluated latest execution; the 8-s advance is the previously evaluated nominal execution. The endpoints are analytical bounds, not additional incident observations. Seconds per attempt use the entire main and both crossing demands, with denominators $191475/104$ and $284625/104$ vehicles at low and high crossing load, respectively. Exact values and assumptions are supplied in [Source Data](figures/source_data_service_benefit_bounds.json).
+
+| Crossing load | Minimum benefit, 7-s advance (veh s) | Maximum benefit, 8-s advance (veh s) | Minimum (s per attempt) | Maximum (s per attempt) |
+|---|---:|---:|---:|---:|
+| Low | $269675/10088\approx26.732256$ | $37950/1261\approx30.095163$ | 0.014520 | 0.016346 |
+| High | $731975/11336\approx64.570836$ | $721050/9919\approx72.693820$ | 0.023594 | 0.026562 |
+
+These positive bounds require the stated crossing demand, initial state and unrestricted downstream passage. Main-road records alone cannot guarantee positive benefit when the receiving crossing movement's demand and discharge conditions are unknown: an admissible empty movement can have zero benefit. The analytical bounds therefore describe both an actionable condition and the small benefit scale available from this single-cycle opportunity.
+
+### Arrival-free service reallocation with a shared receiving road
+
+Consider a deterministic node with donating movements $D$, recipient movements $R$ and unchanged movements $U$. Each movement has its own point-fluid buffer of capacity $K_g>0$, a common FIFO order, work-conserving service and maximal insertion whenever space becomes available. All attempted demand not yet inserted is retained. Ready arrivals are action-independent; movements do not block one another on incoming lanes. One inserted recipient stage and its complete return replace part of a donor stage, including all required transitions. The absolute reference timing is then resumed. Every movement losing service during any part of this replacement belongs to $D$. Recipient offered service is pointwise no smaller than reference service, and $U$ service is unchanged.
+
+**An arrival-free interval.** Suppose the entire upstream approach suffix, node buffer and ready external waiting queue of each donor are empty at $t_e$. Actual passage is zero at every suffix entry during $[t_e,s]$, there are no hidden entries, and any later entrant needs at least $\tau_{\min}$ to reach the node. No donor can then be ready for service in $[t_e,s+\tau_{\min})$, irrespective of subsequent supply restoration. All intervals of reduced donor service, under every allowed execution time, must lie inside this half-open interval. Every record establishing these premises must be delivered by the decision time. These are spatial and temporal premises, not consequences of silence at a single detector.
+
+**Shared receiving capacity.** The movements discharge into one road of length $L$ with triangular flow–density relation, free-flow speed $v$, critical density $k_c$ and capacity $C=vk_c$, followed by unrestricted exit. The common initial total density lies in $[0,k_c]$. A uniform bound on the sum of potential requests *before* receiving allocation satisfies $\sum_g d_g^a(t)\le C$ under the reference and every permitted execution. Requests include the movement's available sending and offered service; all requests are fulfilled when jointly feasible. The bound is supplied independently of realized action flows. With $q(t)=\sum_g d_g^a(t)$, the free-flow solution is
+
+\[
+k(x,t)=
+\begin{cases}
+k_0(x-vt),&t<x/v,\\
+q(t-x/v)/v,&t\ge x/v.
+\end{cases}
+\]
+
+It stays in $[0,k_c]$, so the road continues to offer receiving capacity $C$ and all potential requests can indeed be served. This establishes the absence of receiving competition rather than inferring it from the tautological bound on admitted flow.
+
+**Cumulative-flow comparison.** Let $A_g(t)$ count ready arrivals, including common initial queue-side demand, and let $F_g(0)=0$ be node departures. Maximal insertion gives $I_g(t)=\min\{A_g(t),K_g+F_g(t)\}$. For an offered rate $c$ with cumulative service $S_c(t)=\int_0^t c(u)\,du$, work-conserving departures satisfy
+
+\[
+F_c(t)=\min\left\{S_c(t),\inf_{0\le u\le t}
+\left[A_g(u)+S_c(t)-S_c(u)\right]\right\}.
+\]
+
+If $c^a\ge c^0$ pointwise, every candidate on the right is nondecreasing, hence $F_g^a\ge F_g^0$ and $I_g^a\ge I_g^0$ for recipients. Restoring the donors' withdrawn offers changes no actual service because no donor is ready during those intervals. Donor flows are therefore equal; unchanged movements also retain equal flows. Shared receiving capacity does not alter these movement-wise comparisons under the preceding bound.
+
+Let $T=L/v$ and let $k_{g0}$ be the common initial density of movement $g$ in the receiving road. Cumulative completed demand is
+
+\[
+E_g(t)=M_g(t)+F_g((t-T)_+),\qquad
+M_g(t)=\int_{\max(0,L-vt)}^L k_{g0}(x)\,dx.
+\]
+
+The initial-vehicle term is retained and is identical under both schedules. Thus $E_g^a\ge E_g^0$. Let $N_g(H)$ include all planned attempts and both queue-side and receiving-road initial cohorts, and let $Z_g$ be the common initial receiving-road cohort. Uninserted demand is $N_g(H)-Z_g-I_g(H)$ and unfinished attempted demand is $N_g(H)-E_g(H)$; neither increases. Unready attempts remain in $N_g-Z_g-A_g$ and are not omitted. Internal inventory $Z_g+I_g-E_g$ need not decrease, which is distinct from the complete-demand endpoint.
+
+For the same planned departures, free-flow lower bounds and horizon $H$, the finite-horizon cost difference is
+
+\[
+J_g^a-J_g^0=-\int_0^H\left[E_g^a(t)-E_g^0(t)\right]dt\le0.
+\]
+
+Common initial vehicles use their remaining free-flow lower bounds in both accounts. Strict benefit requires a recipient's completion advantage to have positive area before $H$. In particular, advancing completion of mass $m$ by at least $\Delta$, with both completions before $H$, contributes at least $m\Delta$ of benefit. This separates a physically unused donor-service interval from the additional demand and timely completion needed for useful recipient service.
+
+### Resolution of zero passage from bounded-error counts
+
+Fix an observation anchor $s$ before seeing the data, with decision cutoff $d\ge s$. Consider known initial conditions and cumulative-count offsets, exact clocks, and the fixed triangular flow–density relation with $b=L/w$ and $K=Lk_j$. The available traffic observations are finitely many boundary counts $z_i(h)\in\{F_h(t_i),G_h(t_i)\}$ at $t_i\le s$, all delivered by $d$. Assume $y_i=z_i(h)+e_i$ with $|e_i|\le\varepsilon_i$ and $\varepsilon_i>0$. This error set permits record-specific variation in continuous-flow counts; no exact supply-status observation or integer-count restriction is added. Signal schedules and other exogenous inputs are unchanged. Supply fractions admit finitely many changes within $[0,1]$ after the known event onset.
+
+**Local ambiguity of zero passage.** Let a compatible history $h_0$ satisfy the zero-margin and zero-passage conditions at $s$, with strictly positive residual margin $m=\min_i\{\varepsilon_i-|y_i-z_i(h_0)|\}$. Suppose there exist $r\in(s-b,s)$ after the known onset and $0<\eta<s-r$ such that, at $r$, a jam-density region extends upstream from the outlet by a distance $\ell$ satisfying $w(s-r)<\ell<L$. Baseline outlet supply is zero on $[r,s]$ and is the sole cause of zero outlet flow: upstream sending is positive, downstream receiving permits an arbitrarily small discharge pulse on $[r,r+\eta)$, and no independent red signal or other constraint prohibits it. Then a second admissible history is compatible with the same observations but has nonzero exit passage during $[s-b,s]$.
+
+To prove this, choose a discharge rate $0<q<C$ below the available downstream receiving rate, with $q\eta<m$. Change only the unknown outlet supply to $q$ on $[r,r+\eta)$ and restore it to zero afterwards. The resulting congested density is $\rho_q=k_j-q/w$. Both $\rho_q$ and $k_j$ lie on the linear congested branch; the opening and closing contact discontinuities each have Rankine–Hugoniot speed $q/(\rho_q-k_j)=-w$ and satisfy its entropy condition. Up to $s$, the perturbation remains within the jammed region and has the form
+
+\[
+\rho_q(x,t)-\rho_0(x,t)
+=-\frac{q}{w}\,\mathbf 1\!\left\{r\le t-\frac{L-x}{w}<r+\eta\right\},\qquad r\le t\le s.
+\]
+
+The first backward influence reaches the entrance only at $r+b>s$. Hence, for $t\le s$,
+
+\[
+\Delta F(t)=0,\qquad
+\Delta G(t)=q\min\{(t-r)_+,\eta\}.
+\]
+
+The spatial integral of the density perturbation is $-\Delta G(t)$, preserving vehicle conservation. In particular, $\Delta G(s-b)=0$ and $\Delta G(s)=q\eta>0$: the delayed storage margin remains zero, but constant past exit flow no longer holds. Every exit-count record changes by at most $q\eta<m$, and entrance counts do not change. Both histories therefore satisfy the same measurement bounds, which proves the claim using admissible traffic solutions rather than unconstrained cumulative curves.
+
+If the synthetic joint error distribution has a density with respect to Lebesgue measure on this error box, its boundary has probability zero. For a class of true histories in which every history satisfying the zero conditions also permits the stated pulse, the fixed-anchor sufficient rule almost surely cannot support a non-reference withdrawal. A true history that violates the conditions itself prevents universal agreement; a true history that satisfies them has the compatible alternative just constructed. This is an analytical implication of the specified information model, not a simulated or observed abstention frequency.
+
+The conclusion concerns this sufficient rule and the stated local release conditions. Error-boundary observations, exactly correlated offsets that preserve accurate differences, or other exact information can exclude the release. A separate zero-receiving constraint, absent sending or restrictions on the supply-history class can also prevent the construction. Alternative anchors and other sufficient control conditions are not covered. Failure to establish the zero-passage condition neither invalidates the exact-past service-window result nor proves that a particular withdrawal causes harm.
+
+### A compatible release can make service withdrawal harmful
+
+Consider the fixed corridor and the bounded-error count model above, with $s=d=1517$ s. Let $h_0$ share the previously established fully closed history through $s$, and suppose its residual margin $m$ is positive. Write $F_*=F_{h_0}(s)$. The J2–supply segment has $L=125$ m, $K=75/4$ vehicles, free-flow time $\tau=9$ s and backward travel time $b=30$ s. J2 permits no main-direction entry between 1483 and 1520 s. Because the internal passage has been closed since 1200 s and $F_{h_0}(1517)-G_{h_0}(1517)=K$, the segment was already at jam density at 1483 s.
+
+Specify one alternative history $h_\delta$: supply permits flow $q$ on $[1511,1512)$ s, returns to zero until 1517 s, and then equals full capacity $C=25/52$ vehicles per second. Take the same full-capacity continuation after 1517 s in $h_0$. Choose $0<q<\lambda=391/2496$ vehicles per second, with $\delta=q(1\,\mathrm{s})<m$. The downstream 125-m segment is unrestricted and has cleared before the pulse. The congested-branch construction above therefore applies: all observed entrance counts are unchanged and exit counts differ by at most $\delta$. Both histories are compatible with the same readings. The pulse vacancy reaches J2 on $[1541,1542)$ s, within the fixed withdrawal $[1535,1543)$ s.
+
+Upstream sending is positive in this window without changing the empty initial condition or demand. Each of the two 250-m upstream segments has $\tau_u=18$ s, $b_u=60$ s and $K_u=75/2$ vehicles. Its downstream main signal supplies at most 41 effective green seconds in any 78-s interval, giving $K_u-41C=925/52>0$ vehicles. If receiving limits its entry at $u$, the delayed storage constraint gives $F(u)=G(u-60)+K_u$, so its sending accumulation at $t=u+18$ is
+
+\[
+F(t-18)-G(t)=K_u-[G(t)-G(t-78)]\ge K_u-41C>0.
+\]
+
+Consequently, a zero sending accumulation at $t$ implies that the entry at $t-18$ was not restricted by receiving; its sending then equals that delayed inflow. Applying this first to the source-fed segment establishes sending of at least $\lambda$ at J1. Applying it to the next segment for $t\in[1541,1542)$ uses J1 entry times $[1523,1524)$, within its effective green $[1502,1525)$. J2 therefore has sending at least $\lambda>q$ almost everywhere in the pulse-arrival interval. KEEP admits the released volume $\delta$; the crossing-directed transfer admits none of it.
+
+Now compare these two schedules under the same history $h_\delta$. Full restoration at 1517 s first affects J2 receiving at 1547 s, after KEEP's main green ends at 1543 s. The next effective main green starts at 1580 s. Until then,
+
+\[
+F_a(t)=F_*,\qquad
+F_0(t)=F_*+q\min\{(t-1541)_+,1\,\mathrm{s}\},\qquad1517\le t<1580,
+\]
+
+where $a$ denotes the transfer and $0$ denotes KEEP. At restoration both schedules have $G_*=G(1517)=F_*-K+\delta$. With downstream capacity $C$, the work-conserving cumulative departure relation on the 125-m segment is
+
+\[
+G_j(t)=\min\{G_*+C(t-1517),\,F_j(t-9)\},\qquad j\in\{0,a\},\quad1517\le t<1589.
+\]
+
+The inflow slopes are at most $C$, so the delayed-input term in the cumulative service envelope attains its minimum at the current time. KEEP's additional delayed input arrives during 1550–1551 s, before either departure stream becomes input-limited. Since $K/C=39$ s and $\delta/C<1$ s, the transfer's initial traffic clears at $1556-\delta/C$ s, whereas KEEP continues to discharge at capacity until 1556 s. Hence $G_0(t)-G_a(t)=\delta$ for $1556\le t<1589$. The final unrestricted 125-m segment adds a free-flow delay of 9 s, giving
+
+\[
+E_0(t)-E_a(t)=\delta,\qquad1565\le t<1598.
+\]
+
+For identical attempted demand and free-flow time, the complete finite-horizon delay difference is $\Delta J_{\mathrm{MAIN}}=\int_0^{5400}[E_0(t)-E_a(t)]\,dt$. The cumulative comparison for pointwise reduced main-direction service ensures $E_0-E_a\ge0$ throughout the horizon. Therefore
+
+\[
+\boxed{\Delta J_{\mathrm{MAIN}}\ge(33\,\mathrm{s})\delta>0.}
+\]
+
+The pulse-free history, with the same restoration after 1517 s, satisfies the exact-past service-window condition and has unchanged main-direction costs. The observation-compatible histories thus differ in whether the fixed transfer harms the main direction. Future restoration is an alternative over which the guarantee is tested, not information supplied to the action selector. This construction concerns the fixed corridor, action, continuous-flow error model and residual-interior readings; arbitrarily small strict harm is not an estimate of operationally significant harm or its frequency. It does not exclude other information structures or service reallocations. The complete-demand endpoint retains the prescribed treatment of unadmitted demand and the finite observation horizon.
+
+### Equal total green does not ensure equal directional cost
+
+Consider two fixed service reallocations over the adjacent J2 cycles $[1518,1578)$ and $[1578,1638)$ s. The first applies the crossing-directed split followed by the main-directed split; the second reverses that order. Displayed main and crossing greens are therefore 17 and 33 s in one cycle and 33 and 17 s in the other, preserving each movement's total green relative to two reference cycles. The phase order, yellow and all-red intervals, startup loss and all other cycles are unchanged. Both sequences satisfy the specified 15–35 s displayed-green limits.
+
+For the low crossing demand, $\lambda_s=C(23/120)=115/1248$ vehicles per second. Reference effective crossing greens are $[50+60n,73+60n)$ s. From the empty initial state, first arrivals reach the signal at 18 s; the resulting 32-s accumulation clears within $32\lambda_s/(C-\lambda_s)=736/97<23$ s of green. Subsequent 37-s no-service intervals also clear each cycle. The two reallocations produce no-service intervals of 29 and 45 s, in opposite orders, instead of 37 and 37 s. Even the longer interval clears in $45\lambda_s/(C-\lambda_s)=1035/97<15$ s, shorter than the minimum effective green in either sequence.
+
+This cumulative service solution is consistent with finite road storage. Let $D$ be passage through the crossing signal and $Q(t)=\lambda_s(t-18)_+-D(t)$ the unserved free-flow arrivals. Taking source entry $F_s(t)=\lambda_s t$ gives $Q\le45\lambda_s$. On the 250-m approach, the delayed receiving margin for $t\ge78$ s obeys
+
+\[
+D(t-60)+K_s-F_s(t)
+\ge K_s-\lambda_s(60+18+45)
+=\frac{10885}{416}>0\ {\rm vehicles},
+\]
+
+where $K_s=75/2$ vehicles. Before 78 s, $D\ge0$ gives an even larger lower bound. Thus source entry is never restricted; the solution does not replace a finite road with an unbounded queue. The unrestricted downstream 250-m segment contributes another 18 s of free-flow travel.
+
+A no-service interval $R$ starting from an empty queue and followed by sufficient service contributes
+
+\[
+W(R)=\frac{\lambda_s C}{2(C-\lambda_s)}R^2
+\]
+
+to complete demand delay. Both sequences therefore give
+
+\[
+\Delta J_{\mathrm{SIDE,J2}}
+=W(29\,{\rm s})+W(45\,{\rm s})-2W(37\,{\rm s})
+=\frac{9200}{1261}\ {\rm vehicle\,seconds}>0.
+\]
+
+Signal passage rejoins the reference cumulative count by 1633 s and final exit passage by 1651 s, before the 5400-s horizon. Unadmitted and terminal unfinished demand are unchanged, but the accrued time cost is not. This is an analytical consequence of unequal service spacing, independent of the main-road supply history.
+
+Later compensation can also fail on the main road. For the crossing-first sequence, use the preceding observation-compatible pulse and restore full capacity from 1517 until 1556 s, then close the internal passage until the horizon, identically under both schedules. The first-cycle exit deficit reaches $\delta$ at 1565 s. Extra main green during $[1603,1611)$ cannot pass vehicles through the closed passage, so the deficit persists and $\Delta J_{\mathrm{MAIN}}\ge(3835\,\mathrm{s})\delta>0$.
+
+The low-demand crossing result already rejects both sequences as directionally non-worsening throughout the original two-load range. It does not determine their high-demand consequences, justify a high-demand-only rule, or rule out other service schedules. These analytical counterexamples are not a new independently sampled control evaluation.
 
 ### Delayed traffic observations and directional loss
 
@@ -783,6 +1063,10 @@ Applying equation (S11), the continuous second- and third-road inventory fractio
 
 ## Limitations
 
+The 400-event historical-closure evaluation estimates support frequency and complete-demand benefit within one prescribed supply population, geometry, demand pattern and measurement-and-execution model. The physical-closure record, shared count origin, bounded clock error and command lateness are synthetic information assumptions, not demonstrated device or communication properties. With the prescribed initial traffic, demand and executed service known, historical physical closure alone suffices for the protected window; the count-based evaluation therefore establishes no incremental control advantage from the count readings. This analytical simplification does not apply automatically when those background inputs are uncertain. The two crossing loads are paired factors, and unchanged crossing components are deterministic shared accounts. The sample size concerns descriptive probability precision rather than a pre-established engineering benefit threshold. The small improvements and observed absence of directional harm do not establish practical sufficiency, field effectiveness, robustness to other traffic models or transfer to other networks. The per-action benefit bounds retain the prescribed crossing arrivals and downstream receiving conditions; their positivity is not implied by main-road records alone. The theoretical guarantee still requires every compatible past and every allowed execution to satisfy its premises; the sampled realized futures do not enumerate that full set.
+
+The arrival-free-window proposition uses a different analytical domain: separate finite point-fluid buffers with retained waiting, action-independent ready arrivals, no incoming lane blocking and a common receiving road in free flow. Its pre-allocation joint request bound excludes downstream competition; a bound on realized admitted flow cannot replace it. Complete approach emptiness, all-entry actual passage, minimum travel time, applicable transitions and absolute timing reconnection need their own input evidence. No independent target-junction evaluation or practical benefit scale has been established for this condition. It does not extend the preceding 400-event evaluation to shared-lane microscopic traffic.
+
 The 256-event inventory evaluation assesses unchanged outer-range procedures under one prescribed supply distribution, continuous traffic model and synthetic observation-error law. Its event-level confidence intervals quantify sampling uncertainty in simultaneous containment under those assumptions; they do not establish operational detector calibration or robustness to a different supply population or traffic physics. The full-storage comparator also contained every target, so high containment alone does not demonstrate informativeness. Most observation-based ranges remained equal to full storage, and the observed density increment was confined to two road–time targets. Necessary cumulative-flow constraints can admit states that are not realizable traffic histories; their broad ranges therefore do not establish fundamental non-identifiability or exact attainable inventory sets. Current supply loss and future restoration were left at their physical ranges. This inventory evaluation supplies neither a joint set of future traffic and supply histories nor evidence for action selection or directional non-increase of harm; those require a separate same-information comparison.
 
 The competing-movement results concern a fixed finite set of futures and committed schedules with the complete history known at commitment. They do not use the earlier noisy-observation inventory ranges as a joint uncertainty set, establish empirical coverage, or test reconsideration after a new incident report. The phase bounds and clearance assumptions define a straight-movement model without pedestrians or priority vehicles, not compliance with a particular jurisdiction's requirements. The intersection result excludes the two tested transfers, not all possible adaptive interventions. Non-increase of the three directional loss endpoints does not guarantee every form of safety or welfare. Unadmitted demand is discarded without readmission; its recorded exposure is a finite-horizon lower bound rather than an external queue or eventual journey outcome. The two demand levels and two futures are paired synthetic cases, not independent sampled incidents.
@@ -813,7 +1097,7 @@ The stratified particle comparison comprises one tuning event, not 42 independen
 
 ## Supplementary Reference
 
-1. Jin, W.-L. *Continuous formulations and analytical properties of the link transmission model*. arXiv:1405.7080 (2014). https://arxiv.org/abs/1405.7080
+1. Jin, W.-L. Continuous formulations and analytical properties of the link transmission model. *Transportation Research Part B: Methodological* **74**, 88–103 (2015). https://doi.org/10.1016/j.trb.2014.12.006
 
 2. Gneiting, T. & Raftery, A. E. Strictly proper scoring rules, prediction, and estimation. *J. Am. Stat. Assoc.* **102**, 359–378 (2007). https://doi.org/10.1198/016214506000001437
 
@@ -821,4 +1105,4 @@ The stratified particle comparison comprises one tuning event, not 42 independen
 
 4. Federal Highway Administration. *Traffic Signal Timing Manual*, Chs 3, 5–6 (2008). https://ops.fhwa.dot.gov/publications/fhwahop08024/
 
-5. Gregoire, J. et al. *Capacity-aware back-pressure traffic signal control*. arXiv:1309.6484. https://arxiv.org/abs/1309.6484
+5. Grégoire, J., Qian, X., Frazzoli, E., de La Fortelle, A. & Wongpiromsarn, T. Capacity-aware backpressure traffic signal control. *IEEE Transactions on Control of Network Systems* **2**, 164–173 (2015). https://doi.org/10.1109/TCNS.2014.2378871

@@ -1,0 +1,5 @@
+{"event":"RUN_STARTED","experiment_id":"T1-DOWNSTREAM-MECHANISM-FAMILY-FEASIBILITY-EXTENT-v0.1"}
+{"event":"GLOBAL_BANK_COMPLETED","request_count":8192}
+{"all_rows_finite_mechanism_separated":true,"event":"DEVELOPMENT_COMPLETED","status_counts":{"FINITE_MECHANISM_SEPARATED":32}}
+{"all_rows_finite_mechanism_separated":true,"event":"HOLDOUT_COMPLETED","status_counts":{"FINITE_MECHANISM_SEPARATED":64}}
+{"event":"FINAL","status":"HOLDOUT_FINITE_MECHANISM_SEPARATED"}

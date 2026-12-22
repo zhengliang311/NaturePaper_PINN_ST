@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-12",
+  "status": "LOCAL_READER_ARTIFICIAL_TESTS_PASSED_SERVER_NOT_RUN",
+  "authorization": "User approved moving pure-local minimal implementation and independent artificial testing ahead of restored remote access; scientific scope and remote-access restrictions are unchanged",
+  "reader": "scripts/remote/inspect_songdo_abe_members.py",
+  "tests": "tests/remote/test_songdo_abe_members.py",
+  "schema_source": "https://zenodo.org/records/17924857/files/README.md?download=1",
+  "implemented_scope": "Streaming inspection of the six exact CSV members in three already-present ZIPs; fixed identities, field/missing-value summaries, per-drone record-presence bins, retained partial slots and bounded exclusive-output CLI",
+  "not_implemented": ["network downloader", "Linux runtime admission and 1 GiB hard process limit", "Scheduleurm deployment", "validated observation coverage", "directed road reconstruction", "spillback classification", "vehicle re-identification or demand counting"],
+  "local_runtime": {"python": "3.13.12", "pytest": "9.0.3", "platform": "Windows"},
+  "test_runs": [
+    {"report": "artifacts/local_fixtures/songdo_reader_20261112/pytest_r1.xml", "exit_code": 1, "passed": 15, "setup_errors": 7, "reason": "Basetemp parent absent"},
+    {"report": "artifacts/local_fixtures/songdo_reader_20261112/pytest_r2.xml", "exit_code": 1, "passed": 15, "setup_errors": 7, "reason": "Windows pytest mode-0700 temporary directory inaccessible; cleanup also failed"},
+    {"report": "artifacts/local_fixtures/songdo_reader_20261112/pytest_r3.xml", "exit_code": 0, "passed": 22, "setup_errors": 0, "terminal_seconds": 0.44},
+    {"report": "artifacts/local_fixtures/songdo_reader_20261112/pytest_r4.xml", "exit_code": 0, "passed": 25, "setup_errors": 0, "terminal_seconds": 0.67}
+  ],
+  "fixture_fix": "Use ordinary uniquely named directories under the project artificial-fixture folder, disable only pytest tmpdir/cache plugins; no ACL or system-security changes, original attempts retained",
+  "tested_merge_properties": ["Six fixed archive/member slots remain distinct", "Each slot retains its own artificial times and coordinates", "Wrong-archive members cannot fill a missing slot", "Duplicate/missing/empty members retain partial status", "Unsorted records and time gaps preserved without asserting coverage", "Structural success remains one development case and no scientific assessment"],
+  "help_exit_code": 0,
+  "artificial_inputs_only": true,
+  "remote_commands": 0,
+  "scheduler_tasks": 0,
+  "real_traffic_downloads": 0,
+  "server_read_status": "NOT_RUN",
+  "scientific_results_created": false,
+  "E0_complete": false,
+  "E1_E5_run": false,
+  "next_dependency": "Restored permitted remote access, followed by bounded retrieval and current Linux environment/resource admission before the single Scheduleurm inspection"
+}

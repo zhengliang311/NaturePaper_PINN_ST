@@ -1,0 +1,37 @@
+STATUS: USER-REPORTED SENT - AUTHOR REPLY PROVIDED BY USER
+Status basis: On 2026-11-11 the user confirmed sending an email using this content. This file preserves the prepared text, not an exported sent message or delivery receipt.
+From (requested; account not yet verified): Liang Zheng <zl701465@gmail.com>
+To: Robert Fonod <robert.fonod@ieee.org>
+Subject: Public file index for the collision described in the Songdo Traffic dataset
+
+Dear Dr Fonod,
+
+I am Liang Zheng, a Professor at Central South University in Changsha, China.
+
+Thank you for making the Songdo Traffic dataset available. We are investigating how local road-capacity losses affect queues and traffic propagation across adjacent intersections, and whether the public observations support a bounded event study.
+
+The Introduction of your paper (arXiv:2411.02136v3) describes a collision during a drone battery-swap gap, followed by recorded traffic disruption while the involved vehicles remained at the intersection. Could you please point us to the corresponding files in the public release (Zenodo record 17924857)?
+
+The most useful information would be:
+
+1. The date, intersection letter, AM/PM session, and exact ZIP/CSV filenames containing the aftermath.
+2. If already documented, the local-time interval of the recording gap and the first post-collision observations. We understand that the collision itself was not recorded and are not asking you to infer its exact time.
+3. The affected approach, travel direction and lane(s), and any public files covering the adjacent upstream intersection during the same period.
+4. Whether these filenames refer to the current v2 release, and whether an existing public event note or index provides this information.
+
+A short file index or public link would be sufficient; we are not requesting private recordings, new annotations, or a large data transfer. If the necessary event or adjacent-intersection coverage is absent, that clarification would also be helpful.
+
+Thank you for your help.
+
+Best regards,
+Liang Zheng
+Professor
+Central South University
+Changsha, China
+Email: zhengliang@csu.edu.cn
+
+Preparation sources (not part of the email body):
+https://arxiv.org/html/2411.02136v3
+https://zenodo.org/records/17924857
+
+Sending history (not part of the email body): The earlier assistant attempt could not send because no Gmail sending interface was exposed and the browser fallback was blocked at a Google Workspace redirect. The user subsequently confirmed sending the inquiry independently and supplied the author's reply on 2026-11-12. The reply is preserved at ../songdo_abe_pilot_20261112/author_reply.txt. Do not send a duplicate. Exact sending time and actual sender headers have not been independently inspected.

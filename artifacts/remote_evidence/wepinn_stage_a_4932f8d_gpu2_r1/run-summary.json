@@ -1,0 +1,1506 @@
+{
+  "aggregate_methods": {
+    "STANDARD_PINN_LWR_SOURCE_ADAPTER": {
+      "completed_scenarios": 6,
+      "gpu_seconds": 486.48169921875,
+      "mean_of_scenario_mean_absolute_domain_mass_error": 0.1019332422128315,
+      "mean_of_scenario_mean_relative_l1_error": 0.4279115713398656,
+      "network_point_evaluations": 52730280,
+      "realized_optimizer_steps": 11600,
+      "wall_seconds": 486.4857820759062
+    },
+    "WE_PINN_LWR_SOURCE_ADAPTER": {
+      "completed_scenarios": 6,
+      "gpu_seconds": 1200.150421875,
+      "mean_of_scenario_mean_absolute_domain_mass_error": 0.0008026284947151912,
+      "mean_of_scenario_mean_relative_l1_error": 0.0041590213573007035,
+      "network_point_evaluations": 1471095720,
+      "realized_optimizer_steps": 12000,
+      "wall_seconds": 1200.1583976785187
+    }
+  },
+  "budget": {
+    "actual_all_neural_network_point_evaluations": 1523826000,
+    "actual_analytic_truth_point_evaluations": 9000,
+    "actual_finite_volume_cell_updates": 1540800,
+    "actual_finite_volume_solver_calls": 12,
+    "actual_finite_volume_time_steps": 1926,
+    "actual_lbfgs_steps": 0,
+    "actual_metric_network_point_evaluations": 18000,
+    "actual_optimizer_steps": 23600,
+    "actual_scheduler_steps": 23600,
+    "actual_training_network_point_evaluations": 1515472000,
+    "actual_validation_calls": 130,
+    "actual_validation_network_point_evaluations": 8336000,
+    "all_development_neural_point_ceiling": 1525643040,
+    "analytic_truth_point_evaluations": 9000,
+    "development_optimizer_step_ceiling": 24000,
+    "equal_network_point_evaluations_across_neural_methods": false,
+    "equal_optimizer_step_ceiling_across_neural_methods": true,
+    "finite_volume_cell_update_ceiling": 1540800,
+    "finite_volume_cfl": 0.9,
+    "finite_volume_solver_call_ceiling": 12,
+    "finite_volume_space_cells": 800,
+    "finite_volume_time_step_ceiling": 1926,
+    "metric_network_point_evaluations": 18000,
+    "preflight_optimizer_steps_excluded_from_development": 2,
+    "standard_training_network_point_ceiling": 54240000,
+    "standard_validation_network_point_ceiling": 298320,
+    "we_training_network_point_ceiling": 1463040000,
+    "we_validation_network_point_ceiling": 8046720
+  },
+  "budget_interpretation": {
+    "accuracy_and_computational_work_must_be_interpreted_separately": true,
+    "adam_steps_per_method_scenario_are_a_ceiling": true,
+    "early_stopping_is_source_faithful": true,
+    "network_point_evaluations_are_not_equal_across_neural_methods": true,
+    "optimizer_step_ceiling_is_equal_across_neural_methods": true
+  },
+  "claim_boundary": {
+    "city_scale_pinn_authorized": false,
+    "development_only": true,
+    "discontinuous_flux_claim_authorized": false,
+    "gp1_decision_authorized": false,
+    "highest_permitted_success_status": "SOURCE_ADAPTER_DEVELOPMENT_COMPLETED",
+    "holdout_claim_authorized": false,
+    "publication_claim_authorized": false
+  },
+  "elapsed_seconds": 1687.9022270510904,
+  "execution_environment": {
+    "cuda_runtime": "12.1",
+    "device": "cuda:1",
+    "gpu_name": "NVIDIA GeForce RTX 3080 Ti",
+    "numpy": "2.4.4",
+    "operating_system": "Linux",
+    "python": "3.11.15",
+    "torch": "2.5.1+cu121"
+  },
+  "highest_permitted_success_status": "SOURCE_ADAPTER_DEVELOPMENT_COMPLETED",
+  "scenarios": [
+    {
+      "discontinuity": 0.35,
+      "family": "MOVING_SHOCK",
+      "finite_volume_reference": {
+        "cell_updates": 256800,
+        "cfl": 0.9,
+        "mean_absolute_domain_mass_error": 1.6653345369377348e-16,
+        "mean_relative_l1_error": 6.0957272018179135e-06,
+        "mean_shock_localization_absolute_error": 5.995990404089602e-05,
+        "per_snapshot": [
+          {
+            "absolute_domain_mass_error": 1.1102230246251565e-16,
+            "absolute_l1_error": 3.1086244689504386e-17,
+            "exact_domain_mass": 0.44400000000000006,
+            "exact_shock_position": 0.35,
+            "observed_shock_position": 0.35,
+            "predicted_domain_mass": 0.44399999999999995,
+            "relative_l1_error": 7.00140646159993e-17,
+            "shock_localization_absolute_error": 0.0,
+            "time": 0.0
+          },
+          {
+            "absolute_domain_mass_error": 1.6653345369377348e-16,
+            "absolute_l1_error": 7.000052501769417e-06,
+            "exact_domain_mass": 0.43200000000000005,
+            "exact_shock_position": 0.3714285714285714,
+            "observed_shock_position": 0.3713553963015726,
+            "predicted_domain_mass": 0.4319999999999999,
+            "relative_l1_error": 1.6203825235576984e-05,
+            "shock_localization_absolute_error": 7.317512699878126e-05,
+            "time": 0.12
+          },
+          {
+            "absolute_domain_mass_error": 2.220446049250313e-16,
+            "absolute_l1_error": 8.750096753188525e-07,
+            "exact_domain_mass": 0.42000000000000004,
+            "exact_shock_position": 0.39285714285714285,
+            "observed_shock_position": 0.39275043827201894,
+            "predicted_domain_mass": 0.4199999999999998,
+            "relative_l1_error": 2.0833563698067424e-06,
+            "shock_localization_absolute_error": 0.00010670458512390679,
+            "time": 0.24
+          }
+        ],
+        "shock_localization_available_snapshots": 3,
+        "snapshot_alignment": "SEPARATE_UPSTREAM_RUN_PER_POSITIVE_SNAPSHOT_AS_FINAL_TIME",
+        "solver_calls": 2,
+        "space_cells": 800,
+        "target_time_runs": [
+          {
+            "cell_updates": 85600,
+            "target_time": 0.12,
+            "time_steps": 107
+          },
+          {
+            "cell_updates": 171200,
+            "target_time": 0.24,
+            "time_steps": 214
+          }
+        ],
+        "time_steps": 321,
+        "wall_seconds": 0.004847219912335277
+      },
+      "left_density": 0.08,
+      "methods": {
+        "STANDARD_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 1.2396809324854985e-05,
+            "initial": 0.05092561990022659,
+            "pde": 0.0007014928851276636
+          },
+          "best_validation_loss": 0.05163950959467911,
+          "best_validation_step": 800,
+          "density_maximum_over_all_forwards": 0.8647075891494751,
+          "density_minimum_over_all_forwards": 0.03811286389827728,
+          "last_gradient_norm_before_clip": 0.17196501791477203,
+          "last_training_components": {
+            "boundary": 1.1008695764758158e-05,
+            "initial": 0.04198257997632027,
+            "pde": 0.006633395329117775
+          },
+          "method_id": "STANDARD_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.053993120259416806,
+            "mean_absolute_l1_error": 0.16637471229773645,
+            "mean_relative_l1_error": 0.38497653449079844,
+            "mean_shock_localization_absolute_error": null,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.026228945116002933,
+                "absolute_l1_error": 0.17822593184057361,
+                "density_maximum": 0.6636669635772705,
+                "density_minimum": 0.3568201959133148,
+                "exact_domain_mass": 0.44400000000000006,
+                "exact_shock_position": 0.35,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.470228945116003,
+                "relative_l1_error": 0.40125762492530326,
+                "shock_localization_absolute_error": null,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.05388984314807671,
+                "absolute_l1_error": 0.16611090430993594,
+                "density_maximum": 0.6664473414421082,
+                "density_minimum": 0.3565461039543152,
+                "exact_domain_mass": 0.43200000000000005,
+                "exact_shock_position": 0.3714285714285714,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.48588984314807676,
+                "relative_l1_error": 0.3846730149000191,
+                "shock_localization_absolute_error": null,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.08186057251417078,
+                "absolute_l1_error": 0.15478730074269975,
+                "density_maximum": 0.6679586172103882,
+                "density_minimum": 0.35639283061027527,
+                "exact_domain_mass": 0.42000000000000004,
+                "exact_shock_position": 0.39285714285714285,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.5018605725141708,
+                "relative_l1_error": 0.3689989636470731,
+                "shock_localization_absolute_error": null,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 0
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 84.461234375,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 84.46132229408249
+          },
+          "total_network_point_evaluations": 9091220,
+          "training_network_point_evaluations": 9040000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 49720
+        },
+        "WE_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 1.926596659984625e-08,
+            "conservation": 0.18987210094928741,
+            "entropy": 0.050330180674791336,
+            "initial": 0.0
+          },
+          "best_validation_loss": 0.24020230089004535,
+          "best_validation_step": 1600,
+          "density_maximum_over_all_forwards": 0.9341954588890076,
+          "density_minimum_over_all_forwards": 0.04813811555504799,
+          "last_gradient_norm_before_clip": 434.56787109375,
+          "last_training_components": {
+            "boundary": 1.358112022842306e-08,
+            "conservation": 0.015077304095029831,
+            "entropy": 0.004619657061994076,
+            "initial": 0.0
+          },
+          "method_id": "WE_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.0008410256661489646,
+            "mean_absolute_l1_error": 0.0013860993876645153,
+            "mean_relative_l1_error": 0.00325948932021569,
+            "mean_shock_localization_absolute_error": 0.0011145957122766965,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.00016832674541067405,
+                "absolute_l1_error": 9.927935982205212e-09,
+                "density_maximum": 0.6399999856948853,
+                "density_minimum": 0.07999999821186066,
+                "exact_domain_mass": 0.44400000000000006,
+                "exact_shock_position": 0.35,
+                "observed_shock_position": 0.3496993988263907,
+                "predicted_domain_mass": 0.44416832674541074,
+                "relative_l1_error": 2.2351741811587657e-08,
+                "shock_localization_absolute_error": 0.00030060117360930505,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.0012763151767736236,
+                "absolute_l1_error": 0.001974162731118093,
+                "density_maximum": 0.6653738021850586,
+                "density_minimum": 0.06425067782402039,
+                "exact_domain_mass": 0.43200000000000005,
+                "exact_shock_position": 0.3714285714285714,
+                "observed_shock_position": 0.36977553744819525,
+                "predicted_domain_mass": 0.4332763151767737,
+                "relative_l1_error": 0.004571687408705706,
+                "shock_localization_absolute_error": 0.0016530339803761396,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.001078435076262596,
+                "absolute_l1_error": 0.002184125503939471,
+                "density_maximum": 0.6795464754104614,
+                "density_minimum": 0.06570468842983246,
+                "exact_domain_mass": 0.42000000000000004,
+                "exact_shock_position": 0.39285714285714285,
+                "observed_shock_position": 0.3914669908742982,
+                "predicted_domain_mass": 0.42107843507626264,
+                "relative_l1_error": 0.005206758200199552,
+                "shock_localization_absolute_error": 0.0013901519828446451,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 3
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 192.6791875,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 192.67928884387948
+          },
+          "total_network_point_evaluations": 245182620,
+          "training_network_point_evaluations": 243840000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 1341120
+        }
+      },
+      "right_density": 0.64,
+      "scenario_id": "LWR-SF-A01",
+      "seed": 26200101,
+      "shock_speed": 0.17857142857142855
+    },
+    {
+      "discontinuity": 0.61,
+      "family": "MOVING_SHOCK",
+      "finite_volume_reference": {
+        "cell_updates": 256800,
+        "cfl": 0.9,
+        "mean_absolute_domain_mass_error": 3.700743415417188e-17,
+        "mean_relative_l1_error": 5.613934382706192e-05,
+        "mean_shock_localization_absolute_error": 6.175944369298432e-05,
+        "per_snapshot": [
+          {
+            "absolute_domain_mass_error": 5.551115123125783e-17,
+            "absolute_l1_error": 6.071532165918825e-18,
+            "exact_domain_mass": 0.4384,
+            "exact_shock_position": 0.61,
+            "observed_shock_position": 0.61,
+            "predicted_domain_mass": 0.43840000000000007,
+            "relative_l1_error": 1.384929782371963e-17,
+            "shock_localization_absolute_error": 0.0,
+            "time": 0.0
+          },
+          {
+            "absolute_domain_mass_error": 0.0,
+            "absolute_l1_error": 6.003912508143264e-05,
+            "exact_domain_mass": 0.4516,
+            "exact_shock_position": 0.5864285714285714,
+            "observed_shock_position": 0.5863584315536998,
+            "predicted_domain_mass": 0.4516,
+            "relative_l1_error": 0.00013294757546818267,
+            "shock_localization_absolute_error": 7.013987487158868e-05,
+            "time": 0.12
+          },
+          {
+            "absolute_domain_mass_error": 5.551115123125783e-17,
+            "absolute_l1_error": 1.648666795483776e-05,
+            "exact_domain_mass": 0.4648,
+            "exact_shock_position": 0.5628571428571428,
+            "observed_shock_position": 0.5627420044009355,
+            "predicted_domain_mass": 0.46480000000000005,
+            "relative_l1_error": 3.547045601298925e-05,
+            "shock_localization_absolute_error": 0.00011513845620736429,
+            "time": 0.24
+          }
+        ],
+        "shock_localization_available_snapshots": 3,
+        "snapshot_alignment": "SEPARATE_UPSTREAM_RUN_PER_POSITIVE_SNAPSHOT_AS_FINAL_TIME",
+        "solver_calls": 2,
+        "space_cells": 800,
+        "target_time_runs": [
+          {
+            "cell_updates": 85600,
+            "target_time": 0.12,
+            "time_steps": 107
+          },
+          {
+            "cell_updates": 171200,
+            "target_time": 0.24,
+            "time_steps": 214
+          }
+        ],
+        "time_steps": 321,
+        "wall_seconds": 0.010116457007825375
+      },
+      "left_density": 0.22,
+      "methods": {
+        "STANDARD_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 0.0,
+            "initial": 0.2723999619483948,
+            "pde": 0.0
+          },
+          "best_validation_loss": 0.2723999619483948,
+          "best_validation_step": 0,
+          "density_maximum_over_all_forwards": 0.0,
+          "density_minimum_over_all_forwards": 0.0,
+          "last_gradient_norm_before_clip": 0.0,
+          "last_training_components": {
+            "boundary": 0.0,
+            "initial": 0.27799996733665466,
+            "pde": 0.0
+          },
+          "method_id": "STANDARD_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.4516,
+            "mean_absolute_l1_error": 0.4517434869739479,
+            "mean_relative_l1_error": 0.9999999999999779,
+            "mean_shock_localization_absolute_error": null,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.4384,
+                "absolute_l1_error": 0.43827655310621244,
+                "density_maximum": 0.0,
+                "density_minimum": 0.0,
+                "exact_domain_mass": 0.4384,
+                "exact_shock_position": 0.61,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.0,
+                "relative_l1_error": 0.9999999999999772,
+                "shock_localization_absolute_error": null,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.4516,
+                "absolute_l1_error": 0.451743486973948,
+                "density_maximum": 0.0,
+                "density_minimum": 0.0,
+                "exact_domain_mass": 0.4516,
+                "exact_shock_position": 0.5864285714285714,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.0,
+                "relative_l1_error": 0.9999999999999779,
+                "shock_localization_absolute_error": null,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.4648,
+                "absolute_l1_error": 0.46521042084168335,
+                "density_maximum": 0.0,
+                "density_minimum": 0.0,
+                "exact_domain_mass": 0.4648,
+                "exact_shock_position": 0.5628571428571428,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.0,
+                "relative_l1_error": 0.9999999999999786,
+                "shock_localization_absolute_error": null,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 0
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 1600,
+          "scheduler_steps": 1600,
+          "stopping_reason": "EARLY_STOPPING_PATIENCE_EXHAUSTED",
+          "timing": {
+            "gpu_seconds": 64.30307421875,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 64.30322347092442
+          },
+          "total_network_point_evaluations": 7274180,
+          "training_network_point_evaluations": 7232000,
+          "validation_calls": 9,
+          "validation_network_point_evaluations": 40680
+        },
+        "WE_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 1.8534639101286388e-11,
+            "conservation": 0.10372187197208405,
+            "entropy": 0.03215453028678894,
+            "initial": 0.0
+          },
+          "best_validation_loss": 0.13587640227740763,
+          "best_validation_step": 1600,
+          "density_maximum_over_all_forwards": 0.9611908793449402,
+          "density_minimum_over_all_forwards": 0.03412444517016411,
+          "last_gradient_norm_before_clip": 964.9226684570312,
+          "last_training_components": {
+            "boundary": 1.0631338691335923e-11,
+            "conservation": 0.005597736220806837,
+            "entropy": 0.001997989136725664,
+            "initial": 0.0
+          },
+          "method_id": "WE_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.000521431978694901,
+            "mean_absolute_l1_error": 0.001307552448295317,
+            "mean_relative_l1_error": 0.00284850075259589,
+            "mean_shock_localization_absolute_error": 0.001023112122478705,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.0001234587729096459,
+                "absolute_l1_error": 1.1879122101068502e-08,
+                "density_maximum": 0.7799999713897705,
+                "density_minimum": 0.2199999988079071,
+                "exact_domain_mass": 0.4384,
+                "exact_shock_position": 0.61,
+                "observed_shock_position": 0.6102204409350885,
+                "predicted_domain_mass": 0.43827654122709037,
+                "relative_l1_error": 2.7104169768783938e-08,
+                "shock_localization_absolute_error": 0.00022044093508855056,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.0003771377524298125,
+                "absolute_l1_error": 0.0017711110774405157,
+                "density_maximum": 0.8121073246002197,
+                "density_minimum": 0.19381557404994965,
+                "exact_domain_mass": 0.4516,
+                "exact_shock_position": 0.5864285714285714,
+                "observed_shock_position": 0.5856990200030001,
+                "predicted_domain_mass": 0.4519771377524298,
+                "relative_l1_error": 0.003920612313205561,
+                "shock_localization_absolute_error": 0.0007295514255712954,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.0010636994107452447,
+                "absolute_l1_error": 0.0021515343883233336,
+                "density_maximum": 0.8114846348762512,
+                "density_minimum": 0.1881011724472046,
+                "exact_domain_mass": 0.4648,
+                "exact_shock_position": 0.5628571428571428,
+                "observed_shock_position": 0.5607377988503666,
+                "predicted_domain_mass": 0.46586369941074524,
+                "relative_l1_error": 0.004624862840412339,
+                "shock_localization_absolute_error": 0.0021193440067762692,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 3
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 201.86825,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 201.86838112492114
+          },
+          "total_network_point_evaluations": 245182620,
+          "training_network_point_evaluations": 243840000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 1341120
+        }
+      },
+      "right_density": 0.78,
+      "scenario_id": "LWR-SF-A02",
+      "seed": 26200102,
+      "shock_speed": -0.19642857142857142
+    },
+    {
+      "discontinuity": 0.41,
+      "family": "STATIONARY_SHOCK",
+      "finite_volume_reference": {
+        "cell_updates": 256800,
+        "cfl": 0.9,
+        "mean_absolute_domain_mass_error": 1.1102230246251565e-16,
+        "mean_relative_l1_error": 1.0606723787486314e-16,
+        "mean_shock_localization_absolute_error": 0.0,
+        "per_snapshot": [
+          {
+            "absolute_domain_mass_error": 1.1102230246251565e-16,
+            "absolute_l1_error": 5.811323644522304e-17,
+            "exact_domain_mass": 0.5130000000000001,
+            "exact_shock_position": 0.41,
+            "observed_shock_position": 0.41,
+            "predicted_domain_mass": 0.513,
+            "relative_l1_error": 1.1328116266125128e-16,
+            "shock_localization_absolute_error": 0.0,
+            "time": 0.0
+          },
+          {
+            "absolute_domain_mass_error": 1.1102230246251565e-16,
+            "absolute_l1_error": 5.441827544139244e-17,
+            "exact_domain_mass": 0.5130000000000001,
+            "exact_shock_position": 0.41,
+            "observed_shock_position": 0.41,
+            "predicted_domain_mass": 0.513,
+            "relative_l1_error": 1.0607850963234187e-16,
+            "shock_localization_absolute_error": 0.0,
+            "time": 0.12
+          },
+          {
+            "absolute_domain_mass_error": 1.1102230246251565e-16,
+            "absolute_l1_error": 5.070596720280207e-17,
+            "exact_domain_mass": 0.5130000000000001,
+            "exact_shock_position": 0.41,
+            "observed_shock_position": 0.41,
+            "predicted_domain_mass": 0.513,
+            "relative_l1_error": 9.884204133099627e-17,
+            "shock_localization_absolute_error": 0.0,
+            "time": 0.24
+          }
+        ],
+        "shock_localization_available_snapshots": 3,
+        "snapshot_alignment": "SEPARATE_UPSTREAM_RUN_PER_POSITIVE_SNAPSHOT_AS_FINAL_TIME",
+        "solver_calls": 2,
+        "space_cells": 800,
+        "target_time_runs": [
+          {
+            "cell_updates": 85600,
+            "target_time": 0.12,
+            "time_steps": 107
+          },
+          {
+            "cell_updates": 171200,
+            "target_time": 0.24,
+            "time_steps": 214
+          }
+        ],
+        "time_steps": 321,
+        "wall_seconds": 0.010530204977840185
+      },
+      "left_density": 0.1,
+      "methods": {
+        "STANDARD_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 0.0009379228577017784,
+            "initial": 0.06231609731912613,
+            "pde": 0.0023647502530366182
+          },
+          "best_validation_loss": 0.06561877042986453,
+          "best_validation_step": 1000,
+          "density_maximum_over_all_forwards": 1.0,
+          "density_minimum_over_all_forwards": 0.013442635536193848,
+          "last_gradient_norm_before_clip": 0.23118147253990173,
+          "last_training_components": {
+            "boundary": 4.0486201058342886e-09,
+            "initial": 0.06165545433759689,
+            "pde": 0.0067138271406292915
+          },
+          "method_id": "STANDARD_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.08374076248226592,
+            "mean_absolute_l1_error": 0.19625951727191526,
+            "mean_relative_l1_error": 0.38247802819247734,
+            "mean_shock_localization_absolute_error": null,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.0629963424267892,
+                "absolute_l1_error": 0.20623710841119647,
+                "density_maximum": 0.9066981673240662,
+                "density_minimum": 0.3875541687011719,
+                "exact_domain_mass": 0.5130000000000001,
+                "exact_shock_position": 0.41,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.5759963424267893,
+                "relative_l1_error": 0.4019227381260888,
+                "shock_localization_absolute_error": null,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.08323351206402019,
+                "absolute_l1_error": 0.19479345629712144,
+                "density_maximum": 0.9007344841957092,
+                "density_minimum": 0.39178553223609924,
+                "exact_domain_mass": 0.5130000000000001,
+                "exact_shock_position": 0.41,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.5962335120640203,
+                "relative_l1_error": 0.3796209126821391,
+                "shock_localization_absolute_error": null,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.10499243295598837,
+                "absolute_l1_error": 0.1877479871074279,
+                "density_maximum": 0.8943706750869751,
+                "density_minimum": 0.39692091941833496,
+                "exact_domain_mass": 0.5130000000000001,
+                "exact_shock_position": 0.41,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.6179924329559885,
+                "relative_l1_error": 0.3658904337692041,
+                "shock_localization_absolute_error": null,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 0
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 83.43225,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 83.43240721197799
+          },
+          "total_network_point_evaluations": 9091220,
+          "training_network_point_evaluations": 9040000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 49720
+        },
+        "WE_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 3.396703196489881e-10,
+            "conservation": 0.00965056847780943,
+            "entropy": 0.00299304467625916,
+            "initial": 0.0
+          },
+          "best_validation_loss": 0.012643613493738909,
+          "best_validation_step": 2000,
+          "density_maximum_over_all_forwards": 0.9914029240608215,
+          "density_minimum_over_all_forwards": 0.00784103199839592,
+          "last_gradient_norm_before_clip": 2391.86962890625,
+          "last_training_components": {
+            "boundary": 3.3945499189336203e-10,
+            "conservation": 0.004750531632453203,
+            "entropy": 0.0013512964360415936,
+            "initial": 0.0
+          },
+          "method_id": "WE_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.0017103057309199032,
+            "mean_absolute_l1_error": 0.0017796440255307556,
+            "mean_relative_l1_error": 0.0034682381126335863,
+            "mean_shock_localization_absolute_error": 0.0013506171439687058,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.0001262601511868855,
+                "absolute_l1_error": 7.6461769728879e-09,
+                "density_maximum": 0.800000011920929,
+                "density_minimum": 0.10000000149011612,
+                "exact_domain_mass": 0.5130000000000001,
+                "exact_shock_position": 0.41,
+                "observed_shock_position": 0.40981963925936005,
+                "predicted_domain_mass": 0.513126260151187,
+                "relative_l1_error": 1.4901161138336216e-08,
+                "shock_localization_absolute_error": 0.0001803607406399288,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.0023132439088487944,
+                "absolute_l1_error": 0.0024924796634542444,
+                "density_maximum": 0.8058598637580872,
+                "density_minimum": 0.09391950815916061,
+                "exact_domain_mass": 0.5130000000000001,
+                "exact_shock_position": 0.41,
+                "observed_shock_position": 0.4117733067045584,
+                "predicted_domain_mass": 0.5106867560911513,
+                "relative_l1_error": 0.004857439375370607,
+                "shock_localization_absolute_error": 0.0017733067045584416,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.00269141313272403,
+                "absolute_l1_error": 0.002846444766961049,
+                "density_maximum": 0.8026517629623413,
+                "density_minimum": 0.09059248864650726,
+                "exact_domain_mass": 0.5130000000000001,
+                "exact_shock_position": 0.41,
+                "observed_shock_position": 0.4120981839867077,
+                "predicted_domain_mass": 0.5103085868672761,
+                "relative_l1_error": 0.005547260061369013,
+                "shock_localization_absolute_error": 0.0020981839867077468,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 3
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 200.02053125,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 200.02067253389396
+          },
+          "total_network_point_evaluations": 245182620,
+          "training_network_point_evaluations": 243840000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 1341120
+        }
+      },
+      "right_density": 0.8,
+      "scenario_id": "LWR-SF-A03",
+      "seed": 26200103,
+      "shock_speed": -3.96508223080413e-17
+    },
+    {
+      "discontinuity": 0.67,
+      "family": "STATIONARY_SHOCK",
+      "finite_volume_reference": {
+        "cell_updates": 256800,
+        "cfl": 0.9,
+        "mean_absolute_domain_mass_error": 0.0,
+        "mean_relative_l1_error": 1.4612592457084581e-18,
+        "mean_shock_localization_absolute_error": 0.0,
+        "per_snapshot": [
+          {
+            "absolute_domain_mass_error": 0.0,
+            "absolute_l1_error": 4.85722573273506e-19,
+            "exact_domain_mass": 0.3324,
+            "exact_shock_position": 0.67,
+            "observed_shock_position": 0.67,
+            "predicted_domain_mass": 0.3324,
+            "relative_l1_error": 1.4612592457084581e-18,
+            "shock_localization_absolute_error": 0.0,
+            "time": 0.0
+          },
+          {
+            "absolute_domain_mass_error": 0.0,
+            "absolute_l1_error": 4.85722573273506e-19,
+            "exact_domain_mass": 0.3324,
+            "exact_shock_position": 0.67,
+            "observed_shock_position": 0.67,
+            "predicted_domain_mass": 0.3324,
+            "relative_l1_error": 1.4612592457084581e-18,
+            "shock_localization_absolute_error": 0.0,
+            "time": 0.12
+          },
+          {
+            "absolute_domain_mass_error": 0.0,
+            "absolute_l1_error": 4.85722573273506e-19,
+            "exact_domain_mass": 0.3324,
+            "exact_shock_position": 0.67,
+            "observed_shock_position": 0.67,
+            "predicted_domain_mass": 0.3324,
+            "relative_l1_error": 1.4612592457084581e-18,
+            "shock_localization_absolute_error": 0.0,
+            "time": 0.24
+          }
+        ],
+        "shock_localization_available_snapshots": 3,
+        "snapshot_alignment": "SEPARATE_UPSTREAM_RUN_PER_POSITIVE_SNAPSHOT_AS_FINAL_TIME",
+        "solver_calls": 2,
+        "space_cells": 800,
+        "target_time_runs": [
+          {
+            "cell_updates": 85600,
+            "target_time": 0.12,
+            "time_steps": 107
+          },
+          {
+            "cell_updates": 171200,
+            "target_time": 0.24,
+            "time_steps": 214
+          }
+        ],
+        "time_steps": 321,
+        "wall_seconds": 0.010111259063705802
+      },
+      "left_density": 0.24,
+      "methods": {
+        "STANDARD_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 6.636852776864544e-05,
+            "initial": 0.008765165694057941,
+            "pde": 0.002158787567168474
+          },
+          "best_validation_loss": 0.010990321788995061,
+          "best_validation_step": 2000,
+          "density_maximum_over_all_forwards": 0.48197516798973083,
+          "density_minimum_over_all_forwards": 0.10684210807085037,
+          "last_gradient_norm_before_clip": 0.006769065745174885,
+          "last_training_components": {
+            "boundary": 6.67448912281543e-05,
+            "initial": 0.009573955088853836,
+            "pde": 0.002138991840183735
+          },
+          "method_id": "STANDARD_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.00043900422259979255,
+            "mean_absolute_l1_error": 0.07635343962617136,
+            "mean_relative_l1_error": 0.22976942692955235,
+            "mean_shock_localization_absolute_error": 0.1360282146764099,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.00040079831221778717,
+                "absolute_l1_error": 0.09068671118639754,
+                "density_maximum": 0.466469407081604,
+                "density_minimum": 0.27182087302207947,
+                "exact_domain_mass": 0.3324,
+                "exact_shock_position": 0.67,
+                "observed_shock_position": 0.8564910334409129,
+                "predicted_domain_mass": 0.33280079831221776,
+                "relative_l1_error": 0.27290235726698236,
+                "shock_localization_absolute_error": 0.1864910334409129,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.0005236394238615771,
+                "absolute_l1_error": 0.07634764562269492,
+                "density_maximum": 0.4770601987838745,
+                "density_minimum": 0.2623116970062256,
+                "exact_domain_mass": 0.3324,
+                "exact_shock_position": 0.67,
+                "observed_shock_position": 0.8045391359054417,
+                "predicted_domain_mass": 0.33292363942386155,
+                "relative_l1_error": 0.22975199110917632,
+                "shock_localization_absolute_error": 0.13453913590544164,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.00039257493172001334,
+                "absolute_l1_error": 0.06202596206942161,
+                "density_maximum": 0.47953301668167114,
+                "density_minimum": 0.25440120697021484,
+                "exact_domain_mass": 0.3324,
+                "exact_shock_position": 0.67,
+                "observed_shock_position": 0.7570544746828752,
+                "predicted_domain_mass": 0.33279257493172,
+                "relative_l1_error": 0.18665393241249822,
+                "shock_localization_absolute_error": 0.0870544746828752,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 3
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 85.596828125,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 85.59702819189988
+          },
+          "total_network_point_evaluations": 9091220,
+          "training_network_point_evaluations": 9040000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 49720
+        },
+        "WE_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 3.515602253756356e-10,
+            "conservation": 0.005654181353747845,
+            "entropy": 0.0017042661784216762,
+            "initial": 0.0
+          },
+          "best_validation_loss": 0.007358447883729746,
+          "best_validation_step": 2000,
+          "density_maximum_over_all_forwards": 0.6561530232429504,
+          "density_minimum_over_all_forwards": 0.15625296533107758,
+          "last_gradient_norm_before_clip": 595.8387451171875,
+          "last_training_components": {
+            "boundary": 3.512670154748321e-10,
+            "conservation": 0.003409339115023613,
+            "entropy": 0.0011001556413248181,
+            "initial": 0.0
+          },
+          "method_id": "WE_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.0014904853595442136,
+            "mean_absolute_l1_error": 0.0015222822867318835,
+            "mean_relative_l1_error": 0.0045809845680809735,
+            "mean_shock_localization_absolute_error": 0.0029749570950867352,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 9.540066530322466e-05,
+                "absolute_l1_error": 9.883740144069836e-09,
+                "density_maximum": 0.5199999809265137,
+                "density_minimum": 0.23999999463558197,
+                "exact_domain_mass": 0.3324,
+                "exact_shock_position": 0.67,
+                "observed_shock_position": 0.6703406814501784,
+                "predicted_domain_mass": 0.33230459933469675,
+                "relative_l1_error": 2.9743012494817878e-08,
+                "shock_localization_absolute_error": 0.0003406814501784039,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.0016522909988621604,
+                "absolute_l1_error": 0.001747681780425238,
+                "density_maximum": 0.5255724787712097,
+                "density_minimum": 0.24016499519348145,
+                "exact_domain_mass": 0.3324,
+                "exact_shock_position": 0.67,
+                "observed_shock_position": 0.6671070304359085,
+                "predicted_domain_mass": 0.33405229099886213,
+                "relative_l1_error": 0.005259276374575851,
+                "shock_localization_absolute_error": 0.0028929695640915742,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.0027237644144672557,
+                "absolute_l1_error": 0.0028191551960302682,
+                "density_maximum": 0.5253990888595581,
+                "density_minimum": 0.24020732939243317,
+                "exact_domain_mass": 0.3324,
+                "exact_shock_position": 0.67,
+                "observed_shock_position": 0.6643087797290098,
+                "predicted_domain_mass": 0.33512376441446723,
+                "relative_l1_error": 0.008483647586654574,
+                "shock_localization_absolute_error": 0.005691220270990227,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 3
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 201.213265625,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 201.21347240591422
+          },
+          "total_network_point_evaluations": 245182620,
+          "training_network_point_evaluations": 243840000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 1341120
+        }
+      },
+      "right_density": 0.52,
+      "scenario_id": "LWR-SF-A04",
+      "seed": 26200104,
+      "shock_speed": 0.0
+    },
+    {
+      "discontinuity": 0.38,
+      "family": "RAREFACTION",
+      "finite_volume_reference": {
+        "cell_updates": 256800,
+        "cfl": 0.9,
+        "mean_absolute_domain_mass_error": 1.850371707708594e-17,
+        "mean_relative_l1_error": 0.006037287498732419,
+        "mean_shock_localization_absolute_error": null,
+        "per_snapshot": [
+          {
+            "absolute_domain_mass_error": 5.551115123125783e-17,
+            "absolute_l1_error": 0.0,
+            "exact_domain_mass": 0.348,
+            "exact_shock_position": null,
+            "observed_shock_position": null,
+            "predicted_domain_mass": 0.34800000000000003,
+            "relative_l1_error": 0.0,
+            "shock_localization_absolute_error": null,
+            "time": 0.0
+          },
+          {
+            "absolute_domain_mass_error": 0.0,
+            "absolute_l1_error": 0.002638712285320824,
+            "exact_domain_mass": 0.3504,
+            "exact_shock_position": null,
+            "observed_shock_position": null,
+            "predicted_domain_mass": 0.3504,
+            "relative_l1_error": 0.007530571590527251,
+            "shock_localization_absolute_error": null,
+            "time": 0.12
+          },
+          {
+            "absolute_domain_mass_error": 0.0,
+            "absolute_l1_error": 0.0037330794315204837,
+            "exact_domain_mass": 0.3528,
+            "exact_shock_position": null,
+            "observed_shock_position": null,
+            "predicted_domain_mass": 0.3528,
+            "relative_l1_error": 0.010581290905670006,
+            "shock_localization_absolute_error": null,
+            "time": 0.24
+          }
+        ],
+        "shock_localization_available_snapshots": 0,
+        "snapshot_alignment": "SEPARATE_UPSTREAM_RUN_PER_POSITIVE_SNAPSHOT_AS_FINAL_TIME",
+        "solver_calls": 2,
+        "space_cells": 800,
+        "target_time_runs": [
+          {
+            "cell_updates": 85600,
+            "target_time": 0.12,
+            "time_steps": 107
+          },
+          {
+            "cell_updates": 171200,
+            "target_time": 0.24,
+            "time_steps": 214
+          }
+        ],
+        "time_steps": 321,
+        "wall_seconds": 0.009815135039389133
+      },
+      "left_density": 0.72,
+      "methods": {
+        "STANDARD_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 0.001495442702434957,
+            "initial": 0.026900863274931908,
+            "pde": 0.007135952357202768
+          },
+          "best_validation_loss": 0.03553225833456963,
+          "best_validation_step": 2000,
+          "density_maximum_over_all_forwards": 0.7744914293289185,
+          "density_minimum_over_all_forwards": 0.0029774773865938187,
+          "last_gradient_norm_before_clip": 0.10973740369081497,
+          "last_training_components": {
+            "boundary": 0.0015024691820144653,
+            "initial": 0.022997630760073662,
+            "pde": 0.0069853453896939754
+          },
+          "method_id": "STANDARD_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.01026975874071051,
+            "mean_absolute_l1_error": 0.1173947742148036,
+            "mean_relative_l1_error": 0.33521685281726876,
+            "mean_shock_localization_absolute_error": null,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.01105839086235888,
+                "absolute_l1_error": 0.12042307283632263,
+                "density_maximum": 0.7629039287567139,
+                "density_minimum": 0.10465466976165771,
+                "exact_domain_mass": 0.348,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.35905839086235886,
+                "relative_l1_error": 0.34618684955250184,
+                "shock_localization_absolute_error": null,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.010832025873565465,
+                "absolute_l1_error": 0.1177925659024325,
+                "density_maximum": 0.728446364402771,
+                "density_minimum": 0.14352740347385406,
+                "exact_domain_mass": 0.3504,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.36123202587356545,
+                "relative_l1_error": 0.3362998648890728,
+                "shock_localization_absolute_error": null,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.008918859486207187,
+                "absolute_l1_error": 0.11396868390565565,
+                "density_maximum": 0.6753479838371277,
+                "density_minimum": 0.19294321537017822,
+                "exact_domain_mass": 0.3528,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.3617188594862072,
+                "relative_l1_error": 0.3231638440102316,
+                "shock_localization_absolute_error": null,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 0
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 83.8359453125,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 83.83800843101926
+          },
+          "total_network_point_evaluations": 9091220,
+          "training_network_point_evaluations": 9040000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 49720
+        },
+        "WE_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 1.3588309144552113e-08,
+            "conservation": 0.06622137874364853,
+            "entropy": 0.014647313393652439,
+            "initial": 0.0
+          },
+          "best_validation_loss": 0.08086870572561011,
+          "best_validation_step": 2000,
+          "density_maximum_over_all_forwards": 0.960676372051239,
+          "density_minimum_over_all_forwards": 0.024397695437073708,
+          "last_gradient_norm_before_clip": 543.2597045898438,
+          "last_training_components": {
+            "boundary": 1.3573579593639806e-08,
+            "conservation": 0.0008340185740962625,
+            "entropy": 0.00025854911655187607,
+            "initial": 0.0
+          },
+          "method_id": "WE_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.00017519420230871496,
+            "mean_absolute_l1_error": 0.0022671028823689036,
+            "mean_relative_l1_error": 0.006448630945356908,
+            "mean_shock_localization_absolute_error": null,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.00014427937576183547,
+                "absolute_l1_error": 1.2528621608323893e-08,
+                "density_maximum": 0.7200000286102295,
+                "density_minimum": 0.11999999731779099,
+                "exact_domain_mass": 0.348,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.34785572062423814,
+                "relative_l1_error": 3.601671956765436e-08,
+                "shock_localization_absolute_error": null,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.00019204448260862206,
+                "absolute_l1_error": 0.0031048026453994763,
+                "density_maximum": 0.7210479378700256,
+                "density_minimum": 0.11927546560764313,
+                "exact_domain_mass": 0.3504,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.3505920444826086,
+                "relative_l1_error": 0.008864266621205484,
+                "shock_localization_absolute_error": null,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.00018925874855568736,
+                "absolute_l1_error": 0.0036964934730856266,
+                "density_maximum": 0.7213510870933533,
+                "density_minimum": 0.11919017136096954,
+                "exact_domain_mass": 0.3528,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.3529892587485557,
+                "relative_l1_error": 0.010481590198145674,
+                "shock_localization_absolute_error": null,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 0
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 203.776515625,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 203.77999665099196
+          },
+          "total_network_point_evaluations": 245182620,
+          "training_network_point_evaluations": 243840000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 1341120
+        }
+      },
+      "right_density": 0.12,
+      "scenario_id": "LWR-SF-A05",
+      "seed": 26200105,
+      "shock_speed": null
+    },
+    {
+      "discontinuity": 0.58,
+      "family": "RAREFACTION",
+      "finite_volume_reference": {
+        "cell_updates": 256800,
+        "cfl": 0.9,
+        "mean_absolute_domain_mass_error": 5.551115123125783e-17,
+        "mean_relative_l1_error": 0.003311210152617504,
+        "mean_shock_localization_absolute_error": null,
+        "per_snapshot": [
+          {
+            "absolute_domain_mass_error": 5.551115123125783e-17,
+            "absolute_l1_error": 2.8102520310824277e-18,
+            "exact_domain_mass": 0.432,
+            "exact_shock_position": null,
+            "observed_shock_position": null,
+            "predicted_domain_mass": 0.43199999999999994,
+            "relative_l1_error": 6.505213034912877e-18,
+            "shock_localization_absolute_error": null,
+            "time": 0.0
+          },
+          {
+            "absolute_domain_mass_error": 5.551115123125783e-17,
+            "absolute_l1_error": 0.0017771130277066793,
+            "exact_domain_mass": 0.432,
+            "exact_shock_position": null,
+            "observed_shock_position": null,
+            "predicted_domain_mass": 0.43199999999999994,
+            "relative_l1_error": 0.004113687564135738,
+            "shock_localization_absolute_error": null,
+            "time": 0.12
+          },
+          {
+            "absolute_domain_mass_error": 5.551115123125783e-17,
+            "absolute_l1_error": 0.0025142153300857007,
+            "exact_domain_mass": 0.432,
+            "exact_shock_position": null,
+            "observed_shock_position": null,
+            "predicted_domain_mass": 0.43199999999999994,
+            "relative_l1_error": 0.005819942893716767,
+            "shock_localization_absolute_error": null,
+            "time": 0.24
+          }
+        ],
+        "shock_localization_available_snapshots": 0,
+        "snapshot_alignment": "SEPARATE_UPSTREAM_RUN_PER_POSITIVE_SNAPSHOT_AS_FINAL_TIME",
+        "solver_calls": 2,
+        "space_cells": 800,
+        "target_time_runs": [
+          {
+            "cell_updates": 85600,
+            "target_time": 0.12,
+            "time_steps": 107
+          },
+          {
+            "cell_updates": 171200,
+            "target_time": 0.24,
+            "time_steps": 214
+          }
+        ],
+        "time_steps": 321,
+        "wall_seconds": 0.01025129808112979
+      },
+      "left_density": 0.6,
+      "methods": {
+        "STANDARD_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 0.0001578184455865994,
+            "initial": 0.01849585771560669,
+            "pde": 0.0004880345077253878
+          },
+          "best_validation_loss": 0.019141710668918677,
+          "best_validation_step": 1800,
+          "density_maximum_over_all_forwards": 0.7377158403396606,
+          "density_minimum_over_all_forwards": 0.08380281180143356,
+          "last_gradient_norm_before_clip": 0.02213052660226822,
+          "last_training_components": {
+            "boundary": 0.00018001082935370505,
+            "initial": 0.01734517514705658,
+            "pde": 0.004131286405026913
+          },
+          "method_id": "STANDARD_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 0.011556807571995972,
+            "mean_absolute_l1_error": 0.1015474209565677,
+            "mean_relative_l1_error": 0.2350285856091192,
+            "mean_shock_localization_absolute_error": null,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 0.016453645279746743,
+                "absolute_l1_error": 0.11946542197931743,
+                "density_maximum": 0.6514610052108765,
+                "density_minimum": 0.3293619453907013,
+                "exact_domain_mass": 0.432,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.44845364527974674,
+                "relative_l1_error": 0.2764992837090817,
+                "shock_localization_absolute_error": null,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 0.0007209899296502509,
+                "absolute_l1_error": 0.10167911126761733,
+                "density_maximum": 0.6545301675796509,
+                "density_minimum": 0.330782413482666,
+                "exact_domain_mass": 0.432,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.43127901007034974,
+                "relative_l1_error": 0.23533337904703094,
+                "shock_localization_absolute_error": null,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 0.01749578750659092,
+                "absolute_l1_error": 0.08349772962276827,
+                "density_maximum": 0.6433383226394653,
+                "density_minimum": 0.33250901103019714,
+                "exact_domain_mass": 0.432,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.4145042124934091,
+                "relative_l1_error": 0.19325309407124489,
+                "shock_localization_absolute_error": null,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 0
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 84.8523671875,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 84.85379247600213
+          },
+          "total_network_point_evaluations": 9091220,
+          "training_network_point_evaluations": 9040000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 49720
+        },
+        "WE_PINN_LWR_SOURCE_ADAPTER": {
+          "best_validation_diagnostics": {
+            "boundary": 5.535478742046962e-09,
+            "conservation": 0.04324210062623024,
+            "entropy": 0.014415313489735126,
+            "initial": 0.0
+          },
+          "best_validation_loss": 0.05765741965144411,
+          "best_validation_step": 2000,
+          "density_maximum_over_all_forwards": 0.8708863854408264,
+          "density_minimum_over_all_forwards": 0.10611332207918167,
+          "last_gradient_norm_before_clip": 547.19140625,
+          "last_training_components": {
+            "boundary": 5.543054015788584e-09,
+            "conservation": 0.00028625319828279316,
+            "entropy": 0.00011314808944007382,
+            "initial": 0.0
+          },
+          "method_id": "WE_PINN_LWR_SOURCE_ADAPTER",
+          "metric_network_point_evaluations": 1500,
+          "metrics": {
+            "mean_absolute_domain_mass_error": 7.73280306744506e-05,
+            "mean_absolute_l1_error": 0.001878737728106267,
+            "mean_relative_l1_error": 0.0043482844449211746,
+            "mean_shock_localization_absolute_error": null,
+            "per_snapshot": [
+              {
+                "absolute_domain_mass_error": 6.41433398326785e-05,
+                "absolute_l1_error": 1.5083319685600653e-08,
+                "density_maximum": 0.6000000238418579,
+                "density_minimum": 0.20000000298023224,
+                "exact_domain_mass": 0.432,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.4320641433398327,
+                "relative_l1_error": 3.490990966194133e-08,
+                "shock_localization_absolute_error": null,
+                "time": 0.0
+              },
+              {
+                "absolute_domain_mass_error": 7.998494657573962e-05,
+                "absolute_l1_error": 0.0025581770466420383,
+                "density_maximum": 0.6055019497871399,
+                "density_minimum": 0.19892291724681854,
+                "exact_domain_mass": 0.432,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.43192001505342426,
+                "relative_l1_error": 0.005920827209064691,
+                "shock_localization_absolute_error": null,
+                "time": 0.12
+              },
+              {
+                "absolute_domain_mass_error": 8.785580561493367e-05,
+                "absolute_l1_error": 0.0030780210543570764,
+                "density_maximum": 0.6054558753967285,
+                "density_minimum": 0.19889791309833527,
+                "exact_domain_mass": 0.432,
+                "exact_shock_position": null,
+                "observed_shock_position": null,
+                "predicted_domain_mass": 0.43191214419438506,
+                "relative_l1_error": 0.007123991215789172,
+                "shock_localization_absolute_error": null,
+                "time": 0.24
+              }
+            ],
+            "shock_localization_available_snapshots": 0
+          },
+          "optimizer_step_ceiling": 2000,
+          "realized_optimizer_steps": 2000,
+          "scheduler_steps": 2000,
+          "stopping_reason": "OPTIMIZER_STEP_LIMIT_REACHED",
+          "timing": {
+            "gpu_seconds": 200.592671875,
+            "scope": "INITIAL_VALIDATION_TRAINING_PERIODIC_VALIDATION_AND_METRIC_EVALUATION",
+            "wall_seconds": 200.5965861189179
+          },
+          "total_network_point_evaluations": 245182620,
+          "training_network_point_evaluations": 243840000,
+          "validation_calls": 11,
+          "validation_network_point_evaluations": 1341120
+        }
+      },
+      "right_density": 0.2,
+      "scenario_id": "LWR-SF-A06",
+      "seed": 26200106,
+      "shock_speed": null
+    }
+  ],
+  "schema_version": "PINN-LWR-WEPINN-STAGE-A-DEVELOPMENT-RESULT-v0.1",
+  "source_parity_preflight": {
+    "excluded_from_development_budget": true,
+    "network_point_evaluations": 126440,
+    "optimizer_steps": 2,
+    "schema_version": "PINN-LWR-WEPINN-SOURCE-PARITY-PREFLIGHT-v0.1",
+    "status": "SOURCE_PARITY_PREFLIGHT_PASSED"
+  },
+  "status": "SOURCE_ADAPTER_DEVELOPMENT_COMPLETED",
+  "upstream": {
+    "head": "f68c6f3a13465cd29e0b045e61e178e01ae62ec8",
+    "module_origins": {
+      "losses.common.cell": "losses/common/cell.py",
+      "losses.common.scaling": "losses/common/scaling.py",
+      "losses.scalar.boundary": "losses/scalar/boundary.py",
+      "losses.scalar.pinn": "losses/scalar/pinn.py",
+      "losses.scalar.we": "losses/scalar/we.py",
+      "models.scalar.activations": "models/scalar/activations.py",
+      "models.scalar.standard_pinn": "models/scalar/standard_pinn.py",
+      "models.scalar.we_pinn": "models/scalar/we_pinn.py",
+      "problems.scalar.fvm": "problems/scalar/fvm.py",
+      "runners.scalar.grids": "runners/scalar/grids.py",
+      "runners.scalar.runner": "runners/scalar/runner.py",
+      "utils.quadrature": "utils/quadrature.py"
+    },
+    "tracked_worktree_clean": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date_asia_shanghai": "2026-11-29",
+  "scope": "Songdo E0, Zenodo v2 record 17924857, A/B/E AM3/AM4 for 2022-10-05",
+  "record_url": "https://zenodo.org/records/17924857",
+  "host_alias": "scheduleurm-gpu2",
+  "same_name_copy_lookup": {
+    "exit_code": 0,
+    "searched_root": "/home/erzhu419/NaturePaper_PINN_ST_runs",
+    "max_depth": 8,
+    "cross_filesystems": false,
+    "absent_roots": ["/home/erzhu419/NaturePaper_PINN_ST", "/home/erzhu419/naturepaper_pinn_st"],
+    "matching_complete_names": [],
+    "prior_partial_path": "/home/erzhu419/NaturePaper_PINN_ST_runs/songdo_abe_c364177_r1/archives/2022-10-05_A.zip.part",
+    "prior_partial_bytes": 84934656,
+    "prior_partial_reused": false
+  },
+  "suffix_probe": {
+    "exit_code": 0,
+    "requests_per_archive": 1,
+    "per_request_wall_limit_seconds": 25,
+    "redirects": 0,
+    "automatic_retries": 0,
+    "requested_suffix_bytes_per_archive": 65557,
+    "raw_body_bytes_read_on_gpu2": 196671,
+    "files": [
+      {
+        "archive": "2022-10-05_A.zip", "status": "DIRECTORY_ONLY", "http_status": 206,
+        "object_bytes": 157557412, "suffix_start": 157491855, "body_bytes_read": 65557,
+        "strong_etag": null, "directory_entry_count": 10, "elapsed_seconds": 1.29,
+        "members": [
+          {"name": "2022-10-05_A_AM3.csv", "compressed_bytes": 19637188, "uncompressed_bytes": 118908570, "local_header_offset": 137919492, "method": 8},
+          {"name": "2022-10-05_A_AM4.csv", "compressed_bytes": 14006732, "uncompressed_bytes": 84166739, "local_header_offset": 107022712, "method": 8}
+        ]
+      },
+      {
+        "archive": "2022-10-05_B.zip", "status": "DIRECTORY_ONLY", "http_status": 206,
+        "object_bytes": 193932050, "suffix_start": 193866493, "body_bytes_read": 65557,
+        "strong_etag": null, "directory_entry_count": 10, "elapsed_seconds": 1.266,
+        "members": [
+          {"name": "2022-10-05_B_AM3.csv", "compressed_bytes": 27522438, "uncompressed_bytes": 181717276, "local_header_offset": 152305688, "method": 8},
+          {"name": "2022-10-05_B_AM4.csv", "compressed_bytes": 18359242, "uncompressed_bytes": 121742042, "local_header_offset": 114837083, "method": 8}
+        ]
+      },
+      {
+        "archive": "2022-10-05_E.zip", "status": "DIRECTORY_ONLY", "http_status": 206,
+        "object_bytes": 110926937, "suffix_start": 110861380, "body_bytes_read": 65557,
+        "strong_etag": null, "directory_entry_count": 10, "elapsed_seconds": 1.274,
+        "members": [
+          {"name": "2022-10-05_E_AM3.csv", "compressed_bytes": 13989485, "uncompressed_bytes": 72004042, "local_header_offset": 10070812, "method": 8},
+          {"name": "2022-10-05_E_AM4.csv", "compressed_bytes": 8105277, "uncompressed_bytes": 45703095, "local_header_offset": 39057325, "method": 8}
+        ]
+      }
+    ]
+  },
+  "decision": {
+    "all_archive_bytes": 462416399,
+    "six_member_compressed_data_bytes": 101620362,
+    "six_member_payload_fraction": 0.2197594251,
+    "prior_task_id": "t42804",
+    "prior_900_second_effective_kib_per_second": 92.16,
+    "payload_only_floor_kib_per_second_at_900_seconds": 110.26515,
+    "sustained_throughput_and_member_retrieval_verified": false,
+    "note": "The exact v2 URLs honored small suffix ranges and the six members are unique in the reported central directories. Small tail replies do not establish sustained throughput or payload integrity; no strong ETag was returned. Do not reuse the prior unauthenticated partial prefix. Retain the existing time and read scope. A feasible measured transfer path or documented complete same-version server inputs are needed before submitting another read."
+  },
+  "new_scheduleurm_task_ids": [],
+  "csv_members_read": 0,
+  "traffic_data_retrieved_to_local": false,
+  "scientific_status": {"Q1": "UNKNOWN", "E0": "OPEN", "E1_to_E5": "NOT_RUN"}
+}

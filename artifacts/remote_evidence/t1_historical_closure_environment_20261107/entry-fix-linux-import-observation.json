@@ -1,0 +1,13 @@
+{
+  "evidence_kind": "ACTUAL_ZERO_TRAFFIC_COMMAND_OBSERVATION",
+  "host": "gpu2",
+  "source_commit": "4281dd282ebeb174310a58db477c5aef5cc1e421",
+  "command_argument": "--check-runtime-imports",
+  "actual_command_exit_code": 0,
+  "cpu": 11,
+  "evidence_module": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_closure_4281dd2_entrycheck_stage/source/scripts/remote/run_t1_signal_reference_attempt.py",
+  "matchers_module": "/home/erzhu419/NaturePaper_PINN_ST_runs/t1_closure_4281dd2_entrycheck_stage/source/scripts/remote/run_t1_two_signal_supply_loss_reference.py",
+  "required_callables_available": true,
+  "new_traffic_solutions": 0,
+  "scientific_readiness_or_completion": false
+}

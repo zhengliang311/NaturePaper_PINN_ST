@@ -1,0 +1,63 @@
+{
+  "checked_on": "2026-11-11",
+  "authorization": "User approved one bounded search of previously unexamined official lane/detector direction sources for the 2025-06-26 Rheinstraße/Deutsche-Telekom-Allee accident and its directed upstream. Prior failed URLs, city/event expansion and traffic-response reads were excluded.",
+  "actual_scope": {
+    "parallel_routes": 3,
+    "search_queries": 9,
+    "new_source_bodies_read": 2,
+    "map_pdfs_opened": 0,
+    "traffic_values_read": false,
+    "downloads": 0,
+    "remote_commands": 0,
+    "scheduler_submissions": 0
+  },
+  "queries": {
+    "root": [
+      "site.darmstadt.de \"Deutsche-Telekom-Allee\" \"Detektoren\"",
+      "\"A018_L2_20240312\"",
+      "site.darmstadt.de \"Rheinstraße\" \"Detektoren\""
+    ],
+    "detector_sources": [
+      "site:opendata.darmstadt.de A018 Detektoren Lageplan Rheinstraße",
+      "site:opendata.darmstadt.de (\"Deutsche-Telekom-Allee\" OR \"Maria-Goeppert\" OR \"Hilpertstraße\") (Lageplan OR D11 OR A018)",
+      "Darmstadt Hilpertstraße Deutsche-Telekom-Allee Lichtsignalanlage Lageplan Detektoren"
+    ],
+    "route_drawings": [
+      "site:darmstadt.de Rheinstraßenbrücke Umleitung Verkehrsführung Plan PDF Hilpertstraße Deutsche-Telekom-Allee",
+      "\"Rheinstraßenbrücke\" \"Umleitung\" \"pdf\" Plan -site:ead.darmstadt.de -site:da-bei.darmstadt.de",
+      "\"Rheinstraßenbrücke\" (site:darmstadt.de OR site:darmstaedter-stadtentwicklung.de OR site:dse-darmstadt.de) (Lageplan OR Umleitungsplan OR Verkehrsführung) -site:ead.darmstadt.de -site:da-bei.darmstadt.de"
+    ]
+  },
+  "new_sources": [
+    {
+      "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/neubau-der-rheinstrassenbruecke-ueber-die-hauptbahnhofgleise",
+      "access": "Official municipal body read by route-drawings branch",
+      "published_on": "2022-09-29",
+      "finding": "Describes planned Stirnweg/Hilpertstraßenbrücke one-way diversion and separate bus/cycle lane on Hilpertstraße. Image caption identifies a bridge architectural rendering, not a detector/lane engineering drawing.",
+      "use": "Historical planning background only; no accident-day detector mapping."
+    },
+    {
+      "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/neubau-rheinstrassenbruecke-ab-5-september-vorarbeiten-fuer-geaenderte-umleitungsfuehrung-im-kreuzungsbereich-rheinstrasse-berliner-allee",
+      "access": "Official municipal body read by route-drawings branch",
+      "published_on": "2023-08-31",
+      "finding": "Announces from 2023-09-09 northbound Berliner Allee right-turn-only into Rheinstraße, prohibiting straight travel into Goebelstraße and outbound left turn. Describes southbound Goebelstraße access and an inbound U-turn route.",
+      "use": "Dated eastern-junction routing background; not the accident/upstream detector drawing or proof of unchanged execution on 2025-06-26."
+    },
+    {
+      "url": "https://opendata.darmstadt.de/sites/default/files/A007_L1_20240312.pdf",
+      "access": "Search-index excerpt only; not opened, downloaded or visually checked",
+      "index_excerpt": "Rheinstraße / Haltestelle Berliner Allee; Stand 02.03.2021; D21/D22/D41/D42",
+      "use": "Candidate map pointer only. File-name date is not an applicability date; membership in the accident's directed upstream and validity in June 2025 remain unestablished."
+    },
+    {
+      "url": "https://opendata.darmstadt.de/sites/default/files/A003_L7_20231010.pdf",
+      "access": "Search-index excerpt only; not opened, downloaded or visually checked",
+      "index_excerpt": "Rheinstraße / Fritz-Bauer-Straße; Stand 21.06.2023; detector labels",
+      "use": "Candidate map pointer only; does not resolve A018 or the accident's directed upstream."
+    }
+  ],
+  "excluded_hits": "Previously examined GovData/Hessen catalogs and failed original URLs were not reopened. A TU Darmstadt thesis detector-map search hit was not opened: no event-year applicability was established. Nonofficial search hits were not used as evidence.",
+  "merge_basis": "Each branch retained its search scope and source access level. Root and detector branches used three queries each and opened no source bodies; the route branch used three queries and read two new bodies. Candidate snippets were not counted as original-map reads. No traffic datasets or scientific effects were merged.",
+  "decision": "End the authorized search. The specific Darmstadt accident does not enter core cross-intersection propagation validation with present evidence; retain event/background and source pointers. This is not a finding that the city lacks data or that spillback did not occur. E0 remains incomplete and E1-E5 were not run. No further search, traffic slice or simulation follows automatically; a concrete new original or a distinct user-approved evidence-source decision is required.",
+  "server_access": "Existing session SSH refusal remains separate and was not tested or bypassed. No conclusion about server availability follows."
+}

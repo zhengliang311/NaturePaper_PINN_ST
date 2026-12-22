@@ -1,0 +1,741 @@
+{
+  "title": "Supply-status message timing and finite service-redistribution choices",
+  "comparison_class": "Two specified clearance histories and three specified actions; exact synthetic messages",
+  "units": {
+    "time": "s",
+    "vehicle_time": "veh s",
+    "counts": "veh"
+  },
+  "columns": [
+    "information_regime",
+    "load",
+    "actual_clearance_s",
+    "decision_s",
+    "visible_message",
+    "compatible_clearance_histories_s",
+    "action_support",
+    "selected_action",
+    "reason",
+    "total_delay_change_veh_s",
+    "delay_change_s_per_attempt",
+    "MAIN_finite_horizon_delay_lower_bound_veh_s_change",
+    "MAIN_not_entered_vehicles_change",
+    "MAIN_unfinished_vehicles_change",
+    "SIDE_J1_finite_horizon_delay_lower_bound_veh_s_change",
+    "SIDE_J1_not_entered_vehicles_change",
+    "SIDE_J1_unfinished_vehicles_change",
+    "SIDE_J2_finite_horizon_delay_lower_bound_veh_s_change",
+    "SIDE_J2_not_entered_vehicles_change",
+    "SIDE_J2_unfinished_vehicles_change",
+    "source_row_ids"
+  ],
+  "rows": [
+    [
+      "ORIGINAL_COMMIT",
+      "LOW",
+      "1500",
+      "1470",
+      null,
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          0,
+          1,
+          2
+        ],
+        "total": 0,
+        "comparison": null,
+        "components": [
+          0,
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      "ORIGINAL_COMMIT",
+      "LOW",
+      "2100",
+      "1470",
+      null,
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          9,
+          10,
+          11
+        ],
+        "total": 3,
+        "comparison": null,
+        "components": [
+          3,
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      "ORIGINAL_COMMIT",
+      "HIGH",
+      "1500",
+      "1470",
+      null,
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          18,
+          19,
+          20
+        ],
+        "total": 6,
+        "comparison": null,
+        "components": [
+          0,
+          10,
+          11
+        ]
+      }
+    ],
+    [
+      "ORIGINAL_COMMIT",
+      "HIGH",
+      "2100",
+      "1470",
+      null,
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          27,
+          28,
+          29
+        ],
+        "total": 9,
+        "comparison": null,
+        "components": [
+          3,
+          10,
+          11
+        ]
+      }
+    ],
+    [
+      "CURRENT_STATUS",
+      "LOW",
+      "1500",
+      "1517",
+      {
+        "observed_at": "1517",
+        "available_at": "1517",
+        "status": "RESTORED"
+      },
+      [
+        "1500"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          0,
+          1,
+          2
+        ],
+        "total": 0,
+        "comparison": null,
+        "components": [
+          0,
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      "CURRENT_STATUS",
+      "LOW",
+      "2100",
+      "1517",
+      {
+        "observed_at": "1517",
+        "available_at": "1517",
+        "status": "CLOSED"
+      },
+      [
+        "2100"
+      ],
+      {
+        "TO_SIDE": true,
+        "TO_MAIN": false
+      },
+      "TO_SIDE",
+      "SUPPORTED_TRANSFER",
+      "-37950/1261",
+      "-176/10767",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-37950/1261",
+      "0",
+      "0",
+      {
+        "groups": [
+          12,
+          13,
+          14
+        ],
+        "total": 4,
+        "comparison": 2,
+        "components": [
+          4,
+          6,
+          8
+        ]
+      }
+    ],
+    [
+      "CURRENT_STATUS",
+      "HIGH",
+      "1500",
+      "1517",
+      {
+        "observed_at": "1517",
+        "available_at": "1517",
+        "status": "RESTORED"
+      },
+      [
+        "1500"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          18,
+          19,
+          20
+        ],
+        "total": 6,
+        "comparison": null,
+        "components": [
+          0,
+          10,
+          11
+        ]
+      }
+    ],
+    [
+      "CURRENT_STATUS",
+      "HIGH",
+      "2100",
+      "1517",
+      {
+        "observed_at": "1517",
+        "available_at": "1517",
+        "status": "CLOSED"
+      },
+      [
+        "2100"
+      ],
+      {
+        "TO_SIDE": true,
+        "TO_MAIN": false
+      },
+      "TO_SIDE",
+      "SUPPORTED_TRANSFER",
+      "-721050/9919",
+      "-304/11445",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-721050/9919",
+      "0",
+      "0",
+      {
+        "groups": [
+          30,
+          31,
+          32
+        ],
+        "total": 10,
+        "comparison": 6,
+        "components": [
+          4,
+          10,
+          12
+        ]
+      }
+    ],
+    [
+      "ONE_CYCLE_OLD",
+      "LOW",
+      "1500",
+      "1517",
+      {
+        "observed_at": "1457",
+        "available_at": "1517",
+        "status": "CLOSED"
+      },
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          0,
+          1,
+          2
+        ],
+        "total": 0,
+        "comparison": null,
+        "components": [
+          0,
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      "ONE_CYCLE_OLD",
+      "LOW",
+      "2100",
+      "1517",
+      {
+        "observed_at": "1457",
+        "available_at": "1517",
+        "status": "CLOSED"
+      },
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          9,
+          10,
+          11
+        ],
+        "total": 3,
+        "comparison": null,
+        "components": [
+          3,
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      "ONE_CYCLE_OLD",
+      "HIGH",
+      "1500",
+      "1517",
+      {
+        "observed_at": "1457",
+        "available_at": "1517",
+        "status": "CLOSED"
+      },
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          18,
+          19,
+          20
+        ],
+        "total": 6,
+        "comparison": null,
+        "components": [
+          0,
+          10,
+          11
+        ]
+      }
+    ],
+    [
+      "ONE_CYCLE_OLD",
+      "HIGH",
+      "2100",
+      "1517",
+      {
+        "observed_at": "1457",
+        "available_at": "1517",
+        "status": "CLOSED"
+      },
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          27,
+          28,
+          29
+        ],
+        "total": 9,
+        "comparison": null,
+        "components": [
+          3,
+          10,
+          11
+        ]
+      }
+    ],
+    [
+      "UNAVAILABLE",
+      "LOW",
+      "1500",
+      "1517",
+      null,
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          0,
+          1,
+          2
+        ],
+        "total": 0,
+        "comparison": null,
+        "components": [
+          0,
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      "UNAVAILABLE",
+      "LOW",
+      "2100",
+      "1517",
+      null,
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          9,
+          10,
+          11
+        ],
+        "total": 3,
+        "comparison": null,
+        "components": [
+          3,
+          6,
+          7
+        ]
+      }
+    ],
+    [
+      "UNAVAILABLE",
+      "HIGH",
+      "1500",
+      "1517",
+      null,
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          18,
+          19,
+          20
+        ],
+        "total": 6,
+        "comparison": null,
+        "components": [
+          0,
+          10,
+          11
+        ]
+      }
+    ],
+    [
+      "UNAVAILABLE",
+      "HIGH",
+      "2100",
+      "1517",
+      null,
+      [
+        "1500",
+        "2100"
+      ],
+      {
+        "TO_SIDE": false,
+        "TO_MAIN": false
+      },
+      "KEEP",
+      "NO_SUPPORTED_TRANSFER",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      {
+        "groups": [
+          27,
+          28,
+          29
+        ],
+        "total": 9,
+        "comparison": null,
+        "components": [
+          3,
+          10,
+          11
+        ]
+      }
+    ]
+  ],
+  "limitations": [
+    "Retrospective comparison of already computed traffic outcomes, rather than independent prospective validation.",
+    "Only two specified complete clearance histories comprise the assumed model class.",
+    "Current closure does not imply continued closure outside that finite history class.",
+    "Exact status, zero message age and a one-second command lead are synthetic assumptions, not measured communication capabilities.",
+    "Benefits concern finite-horizon attempted-demand delay lower bounds and specified directional endpoints, not empirical calibration or operational safety."
+  ]
+}

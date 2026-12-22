@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""v26.0 Scientific, Editorial, Visual & Curated-SI Contract Tests (Option B, zero new sims)."""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+
+import fitz
+
+ROOT = Path(__file__).resolve().parents[1]
+MS_MD = ROOT / "paper/manuscript_v26_nature_cities.md"
+SI_MD = ROOT / "paper/supplementary_information_v26.md"
+MS_TEX = ROOT / "paper/manuscript_v26_nature_cities.tex"
+SI_TEX = ROOT / "paper/supplementary_information_v26.tex"
+MS_PDF = ROOT / "paper/manuscript_v26_nature_cities.pdf"
+SI_PDF = ROOT / "paper/supplementary_information_v26.pdf"
+FIG_DIR = ROOT / "paper/figures_v26"
+SD_DIR = ROOT / "paper/source_data_v26"
+EV25 = ROOT / "artifacts/remote_evidence/v25_closure_20261219"
+
+
+def _word_count(text: str) -> int:
+    clean = re.sub(r"```.*?```", " ", text, flags=re.S)
+    clean = re.sub(r"!\[[^\]]*\]\([^\)]*\)", " ", clean)
+    clean = re.sub(r"\[[^\]]*\]\([^\)]*\)", " ", clean)
+    clean = re.sub(r"\$\$?[^\$]+\$\$?", " MATH ", clean)
+    clean = re.sub(r"[#*_`|]", " ", clean)
+    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-–—]*", clean))
+
+
+def test_v26_dual_word_count_slimdown_and_50_refs() -> None:
+    ms = MS_MD.read_text(encoding="utf-8")
+    m_abs = re.search(r"^##\s+Abstract\s*$", ms, flags=re.M)
+    m_meth = re.search(r"^##\s+Methods\s*$", ms, flags=re.M)
+    m_da = re.search(r"^##\s+Data availability\s*$", ms, flags=re.M)
+    m_refs = re.search(r"^##\s+References\s*$", ms, flags=re.M)
+    assert m_abs and m_meth and m_da and m_refs
+    after_abs = ms[m_abs.end():m_meth.start()].strip()
+    paras = [p.strip() for p in re.split(r"\n\s*\n", after_abs) if p.strip()]
+    assert _word_count(paras[0]) <= 150 and len(paras[0].split()) <= 150
+    body_paras = [p for p in paras[1:] if not p.startswith(("![Fig", "**Fig", "| ", "**Table "))]
+    prose = "\n\n".join(body_paras)
+    assert _word_count(prose) <= 3000, f"Canonical MainProse too long: {_word_count(prose)}"
+    assert len(prose.split()) <= 3100, f"RawWhitespace MainProse too long: {len(prose.split())}"
+    assert _word_count(ms[m_meth.end():m_da.start()]) <= 1500
+    ref_nums = [int(m.group(1)) for m in re.finditer(r"^(\d+)\.\s+", ms[m_refs.end():], flags=re.M)]
+    assert ref_nums == list(range(1, 51))
+
+
+def test_v26_streamlined_table1_has_8_headline_rows() -> None:
+    ms = MS_MD.read_text(encoding="utf-8")
+    m = re.search(r"\*\*Table 1 \|.*?\n\n((?:\|.*\n)+)", ms, flags=re.S)
+    assert m
+    data_rows = [ln for ln in m.group(1).strip().splitlines()[2:] if ln.startswith("|")]
+    assert len(data_rows) == 8, f"Expected 8 streamlined Table 1 rows, got {len(data_rows)}"
+    assert "Paris 0% dev. shifts" not in m.group(1)
+    assert "BCN 1,350 fixed" not in m.group(1)
+
+
+def test_v26_zero_stale_v25_table_or_figure_leaks() -> None:
+    for p in (MS_MD, SI_MD, MS_TEX, SI_TEX):
+        txt = p.read_text(encoding="utf-8")
+        assert not re.search(r"figures_v(?:1[789]|2[012345])", txt), f"Stale figure dir in {p.name}"
+        assert not re.search(r"\bTable(?:s)?\s+S(?:1[2-9]|20)\b", txt), f"Stale v25 Table S12-S20 ref in {p.name}"
+        assert not re.search(r"\bNote\s+[1-7]\b", txt), f"Stale v25 Note 1-7 ref in {p.name}"
+
+
+def test_v26_curated_si_page_budget_and_page1_executive_dossier() -> None:
+    doc = fitz.open(str(SI_PDF))
+    assert 10 <= len(doc) <= 18, f"Expected curated SI 10..18 pages, got {len(doc)}"
+    p1 = doc[0].get_text("text")
+    assert "Executive evidence dossier for editors and referees" in p1
+    assert "Q1" in p1 and "Q2" in p1 and "Q3" in p1
+    full_txt = "\n".join(pg.get_text("text") for pg in doc)
+    assert "Table S9a" in full_txt and "Table S11" in full_txt
+    assert "Table S18b" not in full_txt
+    assert "Algorithm S1" in full_txt and "Algorithm S2" in full_txt
+    doc.close()
+
+
+def test_v26_all_7_figures_zero_pymupdf_text_overlaps() -> None:
+    stems = [f"Fig{i}" for i in range(1, 7)] + ["FigS1_osm40"]
+    for st in stems:
+        doc = fitz.open(str(FIG_DIR / f"{st}.pdf"))
+        spans = []
+        for b in doc[0].get_text("dict")["blocks"]:
+            for ln in b.get("lines", []):
+                for sp in ln.get("spans", []):
+                    t = sp["text"].strip()
+                    if t:
+                        spans.append((t, fitz.Rect(sp["bbox"])))
+        doc.close()
+        ov = 0
+        for i in range(len(spans)):
+            for j in range(i + 1, len(spans)):
+                r1, r2 = spans[i][1], spans[j][1]
+                inter = r1 & r2
+                if inter.is_empty:
+                    continue
+                a1, a2 = r1.get_area(), r2.get_area()
+                if min(a1, a2) > 0 and inter.get_area() / min(a1, a2) > 0.22 and abs(r1.y0 - r2.y0) > 1.5:
+                    ov += 1
+        assert ov == 0, f"{st}.pdf has {ov} real text overlap(s)"
+
+
+def test_v26_nature_fig1_and_upgraded_fig5_semantic_content() -> None:
+    d1 = fitz.open(str(FIG_DIR / "Fig1.pdf"))
+    t1 = d1[0].get_text("text")
+    d1.close()
+    for token in ("Q1", "Q2", "Q3", "37/44", "+13.96", "\u221210.84", "+39.92", "Stage 1", "Stage 4", "Four-step"):
+        assert token in t1, f"Nature Fig1.pdf missing `{token}`"
+
+    d5 = fitz.open(str(FIG_DIR / "Fig5.pdf"))
+    t5 = d5[0].get_text("text")
+    d5.close()
+    for token in ("37/44", "+7.37", "64.8%", "2.87", "0/960", "Gated"):
+        assert token in t5, f"Upgraded Fig5.pdf missing `{token}`"
+    assert "Dev. Paris" not in t5
+
+
+def test_v26_fig6_embedded_font_floor_ge_6_10pt() -> None:
+    dms = fitz.open(str(MS_PDF))
+    found = False
+    for pg in dms:
+        if "Figure 6 |" in pg.get_text("text"):
+            found = True
+            min_emb = 999.0
+            for b in pg.get_text("dict")["blocks"]:
+                for ln in b.get("lines", []):
+                    for sp in ln.get("spans", []):
+                        tx = sp["text"].strip()
+                        if tx and len(tx) > 1 and "Arial" in sp.get("font", ""):
+                            min_emb = min(min_emb, float(sp["size"]))
+            assert min_emb >= 6.10, f"MS PDF Fig6 embedded Arial floor {min_emb:.3f} < 6.10 pt"
+    dms.close()
+    assert found
+
+
+def test_v26_strict_zero_right_margin_overflows_both_pdfs() -> None:
+    for pdfp in (MS_PDF, SI_PDF):
+        doc = fitz.open(str(pdfp))
+        for pi, pg in enumerate(doc):
+            for b in pg.get_text("dict")["blocks"]:
+                for ln in b.get("lines", []):
+                    for sp in ln.get("spans", []):
+                        if sp["text"].strip():
+                            assert float(sp["bbox"][2]) <= 544.0, (
+                                f"{pdfp.name} p.{pi + 1} overflow x1={sp['bbox'][2]:.2f}: {sp['text'][:40]}"
+                            )
+        doc.close()
+
+
+def test_v26_source_data_manifest_and_dictionary_integrity() -> None:
+    mf = json.loads((SD_DIR / "plotted_series_manifest.json").read_text(encoding="utf-8"))
+    assert len(mf) == 7
+    assert "Source_Data_Fig1.csv" in mf and "Source_Data_Fig5.csv" in mf
+    with (SD_DIR / "Source_Data_Fig1.csv").open("r", encoding="utf-8", newline="") as fh:
+        rows1 = list(csv.DictReader(fh))
+    assert any(r["panel"] == "1c_regime_synthesis" and r["series"] == "gating_delay_savings_and_bounds" for r in rows1)
+    with (SD_DIR / "Source_Data_Fig5.csv").open("r", encoding="utf-8", newline="") as fh:
+        rows5 = list(csv.DictReader(fh))
+    assert any(r["panel"] == "5c_probe_cost" and r["series"] == "per_probe_cost_pre70_vs_unresolved" for r in rows5)
+    assert any(r["panel"] == "5d_3worlds" and r["series"] == "world_true_online_pi_cont" for r in rows5)
+
+
+def test_v26_preserves_v25_cryptographic_protocol_freeze_immutability() -> None:
+    fm = json.loads((EV25 / "manifests/pre_dispatch_protocol_freeze.json").read_text(encoding="utf-8"))
+    for rel, exp_sha in fm["files_sha256_lf"].items():
+        raw_lf = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n")
+        actual = hashlib.sha256(raw_lf).hexdigest()
+        assert actual == exp_sha, f"Frozen protocol file mutated: {rel}"
+
+
+def test_v26_zero_ascii_minus_and_unbraced_exponents() -> None:
+    for p in (MS_TEX, SI_TEX, SI_MD):
+        txt = p.read_text(encoding="utf-8")
+        assert not re.search(r"10\^-[0-9]", txt), f"Unbraced negative exponent in {p.name}"
+    for pdfp in (MS_PDF, SI_PDF) + tuple(sorted(FIG_DIR.glob("*.pdf"))):
+        doc = fitz.open(str(pdfp))
+        for pi, pg in enumerate(doc):
+            for b in pg.get_text("dict")["blocks"]:
+                for ln in b.get("lines", []):
+                    for sp in ln.get("spans", []):
+                        t = sp["text"]
+                        if re.search(r"(^|[\s(\[=,:;/])-(\d)", t) and "time-to-teleport" not in t:
+                            raise AssertionError(f"ASCII hyphen-as-minus in {pdfp.name} p.{pi + 1}: {t!r}")
+        doc.close()
+
+
+def test_v26_primary_run_count_and_lankershim_ppv_parity() -> None:
+    ms = MS_MD.read_text(encoding="utf-8")
+    si = SI_MD.read_text(encoding="utf-8")
+    assert "12,120 runs" in ms
+    assert "**Primary core total** | **Core suites** | **12,120**" in si
+    assert "16.3%/23.9%" in si and "16.3%/24.0%" not in si
+    f4_txt = (SD_DIR / "Source_Data_Fig4.csv").read_text(encoding="utf-8")
+    assert "SA_WH" not in f4_txt and "SoftHold" in f4_txt

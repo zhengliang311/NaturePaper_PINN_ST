@@ -1,0 +1,80 @@
+Warning: Environment variable SUMO_HOME is not set properly, disabling XML validation. Set 'auto' or 'always' for web lookups.
+Warning: Missing green phase in tlLogic 'C', program 'baseline' for tl-index 1.
+Warning: Vehicle 'source_0004' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=84.20.
+Warning: Vehicle 'source_0004' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=84.20.
+Warning: Vehicle 'source_0009' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=124.20.
+Warning: Vehicle 'source_0009' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=124.20.
+Warning: Vehicle 'source_0014' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=164.20.
+Warning: Vehicle 'source_0014' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=164.20.
+Warning: Vehicle 'source_0019' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=204.20.
+Warning: Vehicle 'source_0019' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=204.20.
+Warning: Vehicle 'source_0024' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=244.20.
+Warning: Vehicle 'source_0024' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=244.20.
+Warning: Vehicle 'source_0029' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=284.20.
+Warning: Vehicle 'source_0029' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=284.20.
+Warning: Vehicle 'source_0034' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=324.20.
+Warning: Vehicle 'source_0034' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=324.20.
+Warning: Vehicle 'source_0039' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=364.20.
+Warning: Vehicle 'source_0039' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=364.20.
+Warning: Vehicle 'source_0044' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=404.20.
+Warning: Vehicle 'source_0044' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=404.20.
+Warning: Vehicle 'source_0049' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=444.20.
+Warning: Vehicle 'source_0049' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=444.20.
+Warning: Vehicle 'source_0054' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=484.20.
+Warning: Vehicle 'source_0054' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=484.20.
+Warning: Vehicle 'source_0059' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=524.20.
+Warning: Vehicle 'source_0059' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=524.20.
+Warning: Vehicle 'source_0064' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=564.20.
+Warning: Vehicle 'source_0064' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=564.20.
+Warning: Vehicle 'source_0069' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=604.20.
+Warning: Vehicle 'source_0069' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=604.20.
+Warning: Vehicle 'source_0074' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=644.20.
+Warning: Vehicle 'source_0074' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=644.20.
+Warning: Vehicle 'source_0079' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=684.20.
+Warning: Vehicle 'source_0079' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=684.20.
+Warning: Vehicle 'source_0084' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=724.20.
+Warning: Vehicle 'source_0084' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=724.20.
+Warning: Vehicle 'source_0089' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=764.20.
+Warning: Vehicle 'source_0089' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=764.20.
+Warning: Vehicle 'source_0094' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=804.20.
+Warning: Vehicle 'source_0094' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=804.20.
+Warning: Vehicle 'source_0099' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=844.20.
+Warning: Vehicle 'source_0099' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=844.20.
+Warning: Vehicle 'source_0104' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=884.20.
+Warning: Vehicle 'source_0104' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=884.20.
+Warning: Vehicle 'source_0109' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=924.20.
+Warning: Vehicle 'source_0109' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=924.20.
+Warning: Vehicle 'source_0114' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=964.20.
+Warning: Vehicle 'source_0114' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=964.20.
+Warning: Vehicle 'source_0119' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=1004.20.
+Warning: Vehicle 'source_0119' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=1004.20.
+Warning: Vehicle 'source_0124' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=1044.20.
+Warning: Vehicle 'source_0124' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=1044.20.
+Warning: Vehicle 'source_0129' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=1084.20.
+Warning: Vehicle 'source_0129' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=1084.20.
+Warning: Vehicle 'source_0134' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=1124.20.
+Warning: Vehicle 'source_0134' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=1124.20.
+Warning: Vehicle 'source_0139' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=1164.20.
+Warning: Vehicle 'source_0139' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-12.05, offset=0.06), time=1164.20.
+Warning: Environment variable SUMO_HOME is not set properly, disabling XML validation. Set 'auto' or 'always' for web lookups.
+Warning: Missing green phase in tlLogic 'C', program 'baseline' for tl-index 1.
+Warning: Vehicle 'source_0003' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=91.00.
+Warning: Vehicle 'source_0003' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-10.40, offset=0.02), time=91.20.
+Warning: Vehicle 'source_0006' performs emergency braking on lane 'RETURN_IN_0' with decel=9.00, wished=4.50, severity=1.00, time=164.20.
+Warning: Vehicle 'source_0013' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=251.00.
+Warning: Vehicle 'source_0013' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-10.40, offset=0.02), time=251.20.
+Warning: Vehicle 'source_0018' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=391.00.
+Warning: Vehicle 'source_0018' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-10.40, offset=0.02), time=391.20.
+Warning: Vehicle 'source_0023' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=411.00.
+Warning: Vehicle 'source_0023' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-10.40, offset=0.02), time=411.20.
+Warning: Vehicle 'source_0033' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=571.00.
+Warning: Vehicle 'source_0033' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-10.40, offset=0.02), time=571.20.
+Warning: Vehicle 'source_0036' performs emergency braking on lane 'RETURN_IN_0' with decel=9.00, wished=4.50, severity=1.00, time=724.20.
+Warning: Vehicle 'source_0043' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=731.00.
+Warning: Vehicle 'source_0043' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-10.40, offset=0.02), time=731.20.
+Warning: Vehicle 'source_0048' performs emergency braking on lane 'RETURN_IN_0' with decel=9.00, wished=4.50, severity=1.00, time=1044.20.
+Warning: Vehicle 'source_0063' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=1051.00.
+Warning: Vehicle 'source_0063' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-10.40, offset=0.02), time=1051.20.
+Warning: Vehicle 'source_0066' performs emergency braking on lane 'RETURN_IN_0' with decel=9.00, wished=4.50, severity=1.00, time=1124.20.
+Warning: Vehicle 'source_0068' performs emergency braking on lane 'DOWNSTREAM_0' with decel=9.00, wished=4.50, severity=1.00, time=1191.00.
+Warning: Vehicle 'source_0068' performs emergency stop at the end of lane 'DOWNSTREAM_0' because of a red traffic light (decel=-10.40, offset=0.02), time=1191.20.

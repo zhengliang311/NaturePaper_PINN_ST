@@ -1,0 +1,17 @@
+{
+  "kind": "isolated_figure_materials_check",
+  "date": "2026-11-09",
+  "archive": "first_paper_figure_materials_20261109_r1.zip",
+  "archive_bytes": 34973,
+  "expected_files": 12,
+  "archive_files": 12,
+  "exact_membership": true,
+  "python": "3.13.12",
+  "matplotlib": "3.10.8",
+  "formatting_exit_codes": {"figure_1": 0, "figure_2": 0, "figure_3": 0},
+  "outputs": ["figure_1.svg", "figure_1.png", "figure_2.svg", "figure_2.png", "figure_3.svg", "figure_3.png"],
+  "new_traffic_solutions": 0,
+  "scientific_endpoints_recomputed": false,
+  "original_figures_overwritten": false,
+  "public_release": false
+}

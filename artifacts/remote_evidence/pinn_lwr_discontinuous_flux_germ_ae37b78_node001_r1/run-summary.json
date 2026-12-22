@@ -1,0 +1,3397 @@
+{
+  "admissible_trace_pairs": [
+    {
+      "alpha": 0.25,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "flux": 0.06009615384615385,
+      "left_density": 0.004326923076923077,
+      "left_trace": 0.004326923076923077,
+      "left_wave": {
+        "kind": "NONE",
+        "left_density": 0.004326923076923077,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.004326923076923077
+      },
+      "right_density": 0.004326923076923077,
+      "right_trace": 0.004326923076923077,
+      "right_wave": {
+        "kind": "NONE",
+        "left_density": 0.004326923076923077,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.004326923076923077
+      },
+      "scenario_id": "DFG-A25-01"
+    },
+    {
+      "alpha": 0.25,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "flux": 0.1201923076923077,
+      "left_density": 0.031153846153846153,
+      "left_trace": 0.12115384615384615,
+      "left_wave": {
+        "kind": "SHOCK",
+        "left_density": 0.031153846153846153,
+        "maximum_speed_mps": -3.4722222222222223,
+        "minimum_speed_mps": -3.4722222222222223,
+        "right_density": 0.12115384615384615
+      },
+      "right_density": 0.004326923076923077,
+      "right_trace": 0.008653846153846153,
+      "right_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.008653846153846153,
+        "maximum_speed_mps": 13.88888888888889,
+        "minimum_speed_mps": 13.88888888888889,
+        "right_density": 0.004326923076923077
+      },
+      "scenario_id": "DFG-A25-02"
+    },
+    {
+      "alpha": 0.25,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "flux": 0.06009615384615384,
+      "left_density": 0.031153846153846153,
+      "left_trace": 0.13557692307692307,
+      "left_wave": {
+        "kind": "SHOCK",
+        "left_density": 0.031153846153846153,
+        "maximum_speed_mps": -3.568139963167588,
+        "minimum_speed_mps": -3.568139963167588,
+        "right_density": 0.13557692307692307
+      },
+      "right_density": 0.023076923076923078,
+      "right_trace": 0.023076923076923078,
+      "right_wave": {
+        "kind": "NONE",
+        "left_density": 0.023076923076923078,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.023076923076923078
+      },
+      "scenario_id": "DFG-A25-03"
+    },
+    {
+      "alpha": 0.25,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "flux": 0.1201923076923077,
+      "left_density": 0.09230769230769231,
+      "left_trace": 0.12115384615384615,
+      "left_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.09230769230769231,
+        "maximum_speed_mps": -4.166666666666667,
+        "minimum_speed_mps": -4.166666666666667,
+        "right_density": 0.12115384615384615
+      },
+      "right_density": 0.004326923076923077,
+      "right_trace": 0.008653846153846153,
+      "right_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.008653846153846153,
+        "maximum_speed_mps": 13.88888888888889,
+        "minimum_speed_mps": 13.88888888888889,
+        "right_density": 0.004326923076923077
+      },
+      "scenario_id": "DFG-A25-04"
+    },
+    {
+      "alpha": 0.25,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "flux": 0.06009615384615384,
+      "left_density": 0.09230769230769231,
+      "left_trace": 0.13557692307692307,
+      "left_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.09230769230769231,
+        "maximum_speed_mps": -4.166666666666667,
+        "minimum_speed_mps": -4.166666666666667,
+        "right_density": 0.13557692307692307
+      },
+      "right_density": 0.023076923076923078,
+      "right_trace": 0.023076923076923078,
+      "right_wave": {
+        "kind": "NONE",
+        "left_density": 0.023076923076923078,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.023076923076923078
+      },
+      "scenario_id": "DFG-A25-05"
+    },
+    {
+      "alpha": 0.5,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "flux": 0.1201923076923077,
+      "left_density": 0.008653846153846154,
+      "left_trace": 0.008653846153846154,
+      "left_wave": {
+        "kind": "NONE",
+        "left_density": 0.008653846153846154,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.008653846153846154
+      },
+      "right_density": 0.008653846153846154,
+      "right_trace": 0.008653846153846154,
+      "right_wave": {
+        "kind": "NONE",
+        "left_density": 0.008653846153846154,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.008653846153846154
+      },
+      "scenario_id": "DFG-A50-01"
+    },
+    {
+      "alpha": 0.5,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "flux": 0.2403846153846154,
+      "left_density": 0.031153846153846153,
+      "left_trace": 0.09230769230769231,
+      "left_wave": {
+        "kind": "SHOCK",
+        "left_density": 0.031153846153846153,
+        "maximum_speed_mps": -3.144654088050315,
+        "minimum_speed_mps": -3.144654088050315,
+        "right_density": 0.09230769230769231
+      },
+      "right_density": 0.008653846153846154,
+      "right_trace": 0.017307692307692305,
+      "right_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.017307692307692305,
+        "maximum_speed_mps": 13.88888888888889,
+        "minimum_speed_mps": 13.88888888888889,
+        "right_density": 0.008653846153846154
+      },
+      "scenario_id": "DFG-A50-02"
+    },
+    {
+      "alpha": 0.5,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "flux": 0.12019230769230768,
+      "left_density": 0.031153846153846153,
+      "left_trace": 0.12115384615384615,
+      "left_wave": {
+        "kind": "SHOCK",
+        "left_density": 0.031153846153846153,
+        "maximum_speed_mps": -3.4722222222222223,
+        "minimum_speed_mps": -3.4722222222222223,
+        "right_density": 0.12115384615384615
+      },
+      "right_density": 0.046153846153846156,
+      "right_trace": 0.046153846153846156,
+      "right_wave": {
+        "kind": "NONE",
+        "left_density": 0.046153846153846156,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.046153846153846156
+      },
+      "scenario_id": "DFG-A50-03"
+    },
+    {
+      "alpha": 0.5,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "flux": 0.2403846153846154,
+      "left_density": 0.09230769230769231,
+      "left_trace": 0.09230769230769231,
+      "left_wave": {
+        "kind": "NONE",
+        "left_density": 0.09230769230769231,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.09230769230769231
+      },
+      "right_density": 0.008653846153846154,
+      "right_trace": 0.017307692307692305,
+      "right_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.017307692307692305,
+        "maximum_speed_mps": 13.88888888888889,
+        "minimum_speed_mps": 13.88888888888889,
+        "right_density": 0.008653846153846154
+      },
+      "scenario_id": "DFG-A50-04"
+    },
+    {
+      "alpha": 0.5,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "flux": 0.12019230769230768,
+      "left_density": 0.09230769230769231,
+      "left_trace": 0.12115384615384615,
+      "left_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.09230769230769231,
+        "maximum_speed_mps": -4.166666666666667,
+        "minimum_speed_mps": -4.166666666666667,
+        "right_density": 0.12115384615384615
+      },
+      "right_density": 0.046153846153846156,
+      "right_trace": 0.046153846153846156,
+      "right_wave": {
+        "kind": "NONE",
+        "left_density": 0.046153846153846156,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.046153846153846156
+      },
+      "scenario_id": "DFG-A50-05"
+    },
+    {
+      "alpha": 0.75,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "flux": 0.18028846153846154,
+      "left_density": 0.01298076923076923,
+      "left_trace": 0.01298076923076923,
+      "left_wave": {
+        "kind": "NONE",
+        "left_density": 0.01298076923076923,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.01298076923076923
+      },
+      "right_density": 0.01298076923076923,
+      "right_trace": 0.01298076923076923,
+      "right_wave": {
+        "kind": "NONE",
+        "left_density": 0.01298076923076923,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.01298076923076923
+      },
+      "scenario_id": "DFG-A75-01"
+    },
+    {
+      "alpha": 0.75,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "flux": 0.360576923076923,
+      "left_density": 0.031153846153846153,
+      "left_trace": 0.06346153846153847,
+      "left_wave": {
+        "kind": "SHOCK",
+        "left_density": 0.031153846153846153,
+        "maximum_speed_mps": -2.232142857142859,
+        "minimum_speed_mps": -2.232142857142859,
+        "right_density": 0.06346153846153847
+      },
+      "right_density": 0.01298076923076923,
+      "right_trace": 0.025961538461538456,
+      "right_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.025961538461538456,
+        "maximum_speed_mps": 13.88888888888889,
+        "minimum_speed_mps": 13.88888888888889,
+        "right_density": 0.01298076923076923
+      },
+      "scenario_id": "DFG-A75-02"
+    },
+    {
+      "alpha": 0.75,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "flux": 0.18028846153846154,
+      "left_density": 0.031153846153846153,
+      "left_trace": 0.10673076923076923,
+      "left_wave": {
+        "kind": "SHOCK",
+        "left_density": 0.031153846153846153,
+        "maximum_speed_mps": -3.33969465648855,
+        "minimum_speed_mps": -3.33969465648855,
+        "right_density": 0.10673076923076923
+      },
+      "right_density": 0.06923076923076922,
+      "right_trace": 0.06923076923076922,
+      "right_wave": {
+        "kind": "NONE",
+        "left_density": 0.06923076923076922,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.06923076923076922
+      },
+      "scenario_id": "DFG-A75-03"
+    },
+    {
+      "alpha": 0.75,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "flux": 0.360576923076923,
+      "left_density": 0.09230769230769231,
+      "left_trace": 0.06346153846153847,
+      "left_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.09230769230769231,
+        "maximum_speed_mps": -4.166666666666667,
+        "minimum_speed_mps": -4.166666666666667,
+        "right_density": 0.06346153846153847
+      },
+      "right_density": 0.01298076923076923,
+      "right_trace": 0.025961538461538456,
+      "right_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.025961538461538456,
+        "maximum_speed_mps": 13.88888888888889,
+        "minimum_speed_mps": 13.88888888888889,
+        "right_density": 0.01298076923076923
+      },
+      "scenario_id": "DFG-A75-04"
+    },
+    {
+      "alpha": 0.75,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "flux": 0.18028846153846154,
+      "left_density": 0.09230769230769231,
+      "left_trace": 0.10673076923076923,
+      "left_wave": {
+        "kind": "CONTACT",
+        "left_density": 0.09230769230769231,
+        "maximum_speed_mps": -4.166666666666667,
+        "minimum_speed_mps": -4.166666666666667,
+        "right_density": 0.10673076923076923
+      },
+      "right_density": 0.06923076923076922,
+      "right_trace": 0.06923076923076922,
+      "right_wave": {
+        "kind": "NONE",
+        "left_density": 0.06923076923076922,
+        "maximum_speed_mps": null,
+        "minimum_speed_mps": null,
+        "right_density": 0.06923076923076922
+      },
+      "scenario_id": "DFG-A75-05"
+    }
+  ],
+  "claim_boundary": {
+    "gp1_execution_authorized": false,
+    "pass_authorizes": "PROSPECTIVE_TIME_VARYING_DISCONTINUOUS_INTERFACE_DESIGN_ONLY",
+    "publication_claim_authorized": false,
+    "sumo_execution_authorized": false
+  },
+  "elapsed_wall_seconds": 0.9232866764068604,
+  "environment": {
+    "hostname": "node001",
+    "numpy": "2.2.6",
+    "platform": "Linux-3.10.0-1062.12.1.el7.x86_64-x86_64-with-glibc2.17",
+    "python": "3.10.14 (main, May  6 2024, 19:42:50) [GCC 11.2.0]"
+  },
+  "execution_budget": {
+    "planned": {
+      "finite_volume_cell_updates": 264600,
+      "run_count": 45,
+      "scenario_count": 15,
+      "total_solver_steps": 2205
+    },
+    "realized": {
+      "finite_volume_cell_updates": 264600,
+      "run_count": 45,
+      "scenario_count": 15,
+      "total_solver_steps": 2205
+    }
+  },
+  "experiment_id": "PINN-LWR-FIXED-INCIDENT-INTERFACE-GERM-QUALIFICATION-v0.1",
+  "project_revision": "ae37b78b173c71c23b4411bec9dbb1a465fdb5b7",
+  "qualification": {
+    "checks": {
+      "density_domain_invariant": true,
+      "execution_budget_matches": true,
+      "integrated_l1_refinement": false,
+      "interface_cumulative_flow": true,
+      "mass_ledger_no_hard_failure": true,
+      "open_boundary_relative_mass_error": true,
+      "shock_position": true,
+      "steady_states_exactly_retained": true,
+      "technical_runs_45_of_45": true,
+      "unique_admissible_trace_pairs_15_of_15": true
+    },
+    "convergence": [
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.7932659883289395,
+          "25.0": 1.4399961001368617,
+          "50.0": 1.4986743186816027
+        },
+        "observed_order_50m_to_12_5m": 0.4589051509429408,
+        "passed": false,
+        "scenario_id": "DFG-A25-02",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.3904026393084294,
+          "25.0": 1.586531976657879,
+          "50.0": 2.8799922002737235
+        },
+        "observed_order_50m_to_12_5m": 0.5252810893305973,
+        "passed": true,
+        "scenario_id": "DFG-A25-02",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.2041632181728052,
+          "25.0": 2.21441289069054,
+          "50.0": 3.8608576011535876
+        },
+        "observed_order_50m_to_12_5m": 0.8404451947402048,
+        "passed": true,
+        "scenario_id": "DFG-A25-02",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.0364783697039324,
+          "25.0": 1.8643213663950486,
+          "50.0": 1.6261914283518393
+        },
+        "observed_order_50m_to_12_5m": 0.3249035431135643,
+        "passed": false,
+        "scenario_id": "DFG-A25-03",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.3544881915785163,
+          "25.0": 2.0729567394078647,
+          "50.0": 3.7286427327900973
+        },
+        "observed_order_50m_to_12_5m": 0.730451376447492,
+        "passed": true,
+        "scenario_id": "DFG-A25-03",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.798498543834537,
+          "25.0": 2.1974962158895153,
+          "50.0": 4.058104308929876
+        },
+        "observed_order_50m_to_12_5m": 0.5870064785051635,
+        "passed": true,
+        "scenario_id": "DFG-A25-03",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.6104596976730712,
+          "25.0": 0.7769672278857719,
+          "50.0": 0.9262180098618209
+        },
+        "observed_order_50m_to_12_5m": 0.3007278788335885,
+        "passed": false,
+        "scenario_id": "DFG-A25-04",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.9006877923403911,
+          "25.0": 1.2209193953461424,
+          "50.0": 1.5539344557715438
+        },
+        "observed_order_50m_to_12_5m": 0.3934133200044699,
+        "passed": false,
+        "scenario_id": "DFG-A25-04",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.2595297387584061,
+          "25.0": 1.7649628495199903,
+          "50.0": 2.4481897743617123
+        },
+        "observed_order_50m_to_12_5m": 0.4794151043249006,
+        "passed": false,
+        "scenario_id": "DFG-A25-04",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.795755515839706,
+          "25.0": 0.9917437109012966,
+          "50.0": 1.258158906326809
+        },
+        "observed_order_50m_to_12_5m": 0.33045849496636087,
+        "passed": false,
+        "scenario_id": "DFG-A25-05",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.189485512814371,
+          "25.0": 1.591511031679412,
+          "50.0": 1.9834874218025933
+        },
+        "observed_order_50m_to_12_5m": 0.3688507739870422,
+        "passed": false,
+        "scenario_id": "DFG-A25-05",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.6770675037420006,
+          "25.0": 2.361143658600442,
+          "50.0": 3.309462720101872
+        },
+        "observed_order_50m_to_12_5m": 0.4903281296939302,
+        "passed": false,
+        "scenario_id": "DFG-A25-05",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.7566620354465643,
+          "25.0": 0.7390699909067038,
+          "50.0": 1.1807138556001986
+        },
+        "observed_order_50m_to_12_5m": 0.320969202618652,
+        "passed": false,
+        "scenario_id": "DFG-A50-02",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.872963087360863,
+          "25.0": 1.5133240708931288,
+          "50.0": 1.4781399818134076
+        },
+        "observed_order_50m_to_12_5m": 0.37989517209360535,
+        "passed": false,
+        "scenario_id": "DFG-A50-02",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.9551459085588715,
+          "25.0": 1.1851892243897706,
+          "50.0": 2.0303431075793537
+        },
+        "observed_order_50m_to_12_5m": 0.5439652535374092,
+        "passed": true,
+        "scenario_id": "DFG-A50-02",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.7133099678823376,
+          "25.0": 1.3241913461852866,
+          "50.0": 1.4112289130376527
+        },
+        "observed_order_50m_to_12_5m": 0.49217549240330083,
+        "passed": false,
+        "scenario_id": "DFG-A50-03",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.2827051888442844,
+          "25.0": 1.4266199357646752,
+          "50.0": 2.648382692370573
+        },
+        "observed_order_50m_to_12_5m": 0.5229609905992532,
+        "passed": true,
+        "scenario_id": "DFG-A50-03",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.062678481909064,
+          "25.0": 2.0235458135708395,
+          "50.0": 3.618976306859783
+        },
+        "observed_order_50m_to_12_5m": 0.8839382467178626,
+        "passed": true,
+        "scenario_id": "DFG-A50-03",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.15991204089320377,
+          "25.0": 0.23160950790315052,
+          "50.0": 0.1748908112878999
+        },
+        "observed_order_50m_to_12_5m": 0.06458795949601057,
+        "passed": false,
+        "scenario_id": "DFG-A50-04",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.21539490092828817,
+          "25.0": 0.31982408178640753,
+          "50.0": 0.46321901580630104
+        },
+        "observed_order_50m_to_12_5m": 0.5523551910349662,
+        "passed": true,
+        "scenario_id": "DFG-A50-04",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.2829694725274823,
+          "25.0": 0.3817341542393988,
+          "50.0": 0.4837625885876099
+        },
+        "observed_order_50m_to_12_5m": 0.38682639204793107,
+        "passed": false,
+        "scenario_id": "DFG-A50-04",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.5305036772264692,
+          "25.0": 0.6611624739341966,
+          "50.0": 0.838772604217871
+        },
+        "observed_order_50m_to_12_5m": 0.3304584949663615,
+        "passed": false,
+        "scenario_id": "DFG-A50-05",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.7929903418762467,
+          "25.0": 1.0610073544529384,
+          "50.0": 1.3223249478683932
+        },
+        "observed_order_50m_to_12_5m": 0.3688507739870415,
+        "passed": false,
+        "scenario_id": "DFG-A50-05",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.118045002494665,
+          "25.0": 1.5740957724002906,
+          "50.0": 2.2063084800679076
+        },
+        "observed_order_50m_to_12_5m": 0.49032812969392925,
+        "passed": false,
+        "scenario_id": "DFG-A50-05",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.29958771349529567,
+          "25.0": 0.4766449200866619,
+          "50.0": 0.6160616945640366
+        },
+        "observed_order_50m_to_12_5m": 0.5200481882810747,
+        "passed": true,
+        "scenario_id": "DFG-A75-02",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.4594602697010469,
+          "25.0": 0.5991754269905913,
+          "50.0": 0.9532898401733239
+        },
+        "observed_order_50m_to_12_5m": 0.526487403050593,
+        "passed": true,
+        "scenario_id": "DFG-A75-02",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.477183018212767,
+          "25.0": 0.7584377856905464,
+          "50.0": 0.901355121423936
+        },
+        "observed_order_50m_to_12_5m": 0.45877645898083386,
+        "passed": false,
+        "scenario_id": "DFG-A75-02",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.6416439203854645,
+          "25.0": 0.8040588251481601,
+          "50.0": 1.1997931264903365
+        },
+        "observed_order_50m_to_12_5m": 0.4514704345633525,
+        "passed": false,
+        "scenario_id": "DFG-A75-03",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.6867970269642341,
+          "25.0": 1.283287840770929,
+          "50.0": 1.6081176502963201
+        },
+        "observed_order_50m_to_12_5m": 0.6137086295233535,
+        "passed": true,
+        "scenario_id": "DFG-A75-03",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.0676270205608247,
+          "25.0": 1.9111553215436357,
+          "50.0": 3.2204209712603356
+        },
+        "observed_order_50m_to_12_5m": 0.7964207822915834,
+        "passed": true,
+        "scenario_id": "DFG-A75-03",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.7703717385662766,
+          "25.0": 1.0085767357889253,
+          "50.0": 1.1011088211497237
+        },
+        "observed_order_50m_to_12_5m": 0.25766518613526607,
+        "passed": false,
+        "scenario_id": "DFG-A75-04",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.1160826932686787,
+          "25.0": 1.5407434771325532,
+          "50.0": 2.0171534715778505
+        },
+        "observed_order_50m_to_12_5m": 0.42693846457434315,
+        "passed": false,
+        "scenario_id": "DFG-A75-04",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 1.5424992112858904,
+          "25.0": 2.146697003759391,
+          "50.0": 2.931952362949333
+        },
+        "observed_order_50m_to_12_5m": 0.46329595585275557,
+        "passed": false,
+        "scenario_id": "DFG-A75-04",
+        "time_seconds": 60.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.2652518386132346,
+          "25.0": 0.330581236967099,
+          "50.0": 0.41938630210893724
+        },
+        "observed_order_50m_to_12_5m": 0.33045849496636437,
+        "passed": false,
+        "scenario_id": "DFG-A75-05",
+        "time_seconds": 20.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.3964951709381258,
+          "25.0": 0.5305036772264692,
+          "50.0": 0.661162473934198
+        },
+        "observed_order_50m_to_12_5m": 0.36885077398703864,
+        "passed": false,
+        "scenario_id": "DFG-A75-05",
+        "time_seconds": 40.0
+      },
+      {
+        "errors_by_cell_width_m": {
+          "12.5": 0.5590225012473378,
+          "25.0": 0.7870478862001481,
+          "50.0": 1.1031542400339551
+        },
+        "observed_order_50m_to_12_5m": 0.4903281296939234,
+        "passed": false,
+        "scenario_id": "DFG-A75-05",
+        "time_seconds": 60.0
+      }
+    ],
+    "interface_cumulative_flow_checks": [
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 1.3322676295501878e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-01",
+        "tolerance_vehicles": 0.042925824175824176
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 2.220446049250313e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-01",
+        "tolerance_vehicles": 0.042925824175824176
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 5.329070518200751e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-01",
+        "tolerance_vehicles": 0.042925824175824176
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 2.6645352591003757e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-02",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 4.440892098500626e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-02",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 1.0658141036401503e-14,
+        "passed": true,
+        "scenario_id": "DFG-A25-02",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 8.881784197001252e-16,
+        "passed": true,
+        "scenario_id": "DFG-A25-03",
+        "tolerance_vehicles": 0.042925824175824176
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 1.7763568394002505e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-03",
+        "tolerance_vehicles": 0.042925824175824176
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 5.773159728050814e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-03",
+        "tolerance_vehicles": 0.042925824175824176
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 2.6645352591003757e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-04",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 4.440892098500626e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-04",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 1.0658141036401503e-14,
+        "passed": true,
+        "scenario_id": "DFG-A25-04",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 8.881784197001252e-16,
+        "passed": true,
+        "scenario_id": "DFG-A25-05",
+        "tolerance_vehicles": 0.042925824175824176
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 1.7763568394002505e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-05",
+        "tolerance_vehicles": 0.042925824175824176
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 5.773159728050814e-15,
+        "passed": true,
+        "scenario_id": "DFG-A25-05",
+        "tolerance_vehicles": 0.042925824175824176
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 2.6645352591003757e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-01",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 4.440892098500626e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-01",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 1.0658141036401503e-14,
+        "passed": true,
+        "scenario_id": "DFG-A50-01",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 5.329070518200751e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-02",
+        "tolerance_vehicles": 0.1717032967032967
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 8.881784197001252e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-02",
+        "tolerance_vehicles": 0.1717032967032967
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 2.1316282072803006e-14,
+        "passed": true,
+        "scenario_id": "DFG-A50-02",
+        "tolerance_vehicles": 0.1717032967032967
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 1.7763568394002505e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-03",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 3.552713678800501e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-03",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 1.1546319456101628e-14,
+        "passed": true,
+        "scenario_id": "DFG-A50-03",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 5.329070518200751e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-04",
+        "tolerance_vehicles": 0.1717032967032967
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 8.881784197001252e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-04",
+        "tolerance_vehicles": 0.1717032967032967
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 2.1316282072803006e-14,
+        "passed": true,
+        "scenario_id": "DFG-A50-04",
+        "tolerance_vehicles": 0.1717032967032967
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 1.7763568394002505e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-05",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 3.552713678800501e-15,
+        "passed": true,
+        "scenario_id": "DFG-A50-05",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 1.1546319456101628e-14,
+        "passed": true,
+        "scenario_id": "DFG-A50-05",
+        "tolerance_vehicles": 0.08585164835164835
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 5.329070518200751e-15,
+        "passed": true,
+        "scenario_id": "DFG-A75-01",
+        "tolerance_vehicles": 0.12877747252747254
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 7.105427357601002e-15,
+        "passed": true,
+        "scenario_id": "DFG-A75-01",
+        "tolerance_vehicles": 0.12877747252747254
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 7.105427357601002e-15,
+        "passed": true,
+        "scenario_id": "DFG-A75-01",
+        "tolerance_vehicles": 0.12877747252747254
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 1.4210854715202004e-14,
+        "passed": true,
+        "scenario_id": "DFG-A75-02",
+        "tolerance_vehicles": 0.25755494505494503
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 1.7763568394002505e-14,
+        "passed": true,
+        "scenario_id": "DFG-A75-02",
+        "tolerance_vehicles": 0.25755494505494503
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 1.7763568394002505e-14,
+        "passed": true,
+        "scenario_id": "DFG-A75-02",
+        "tolerance_vehicles": 0.25755494505494503
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 5.329070518200751e-15,
+        "passed": true,
+        "scenario_id": "DFG-A75-03",
+        "tolerance_vehicles": 0.12877747252747254
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 7.105427357601002e-15,
+        "passed": true,
+        "scenario_id": "DFG-A75-03",
+        "tolerance_vehicles": 0.12877747252747254
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 7.105427357601002e-15,
+        "passed": true,
+        "scenario_id": "DFG-A75-03",
+        "tolerance_vehicles": 0.12877747252747254
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 1.4210854715202004e-14,
+        "passed": true,
+        "scenario_id": "DFG-A75-04",
+        "tolerance_vehicles": 0.25755494505494503
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 1.7763568394002505e-14,
+        "passed": true,
+        "scenario_id": "DFG-A75-04",
+        "tolerance_vehicles": 0.25755494505494503
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 1.7763568394002505e-14,
+        "passed": true,
+        "scenario_id": "DFG-A75-04",
+        "tolerance_vehicles": 0.25755494505494503
+      },
+      {
+        "cell_width_m": 50.0,
+        "maximum_error_vehicles": 5.329070518200751e-15,
+        "passed": true,
+        "scenario_id": "DFG-A75-05",
+        "tolerance_vehicles": 0.12877747252747254
+      },
+      {
+        "cell_width_m": 25.0,
+        "maximum_error_vehicles": 7.105427357601002e-15,
+        "passed": true,
+        "scenario_id": "DFG-A75-05",
+        "tolerance_vehicles": 0.12877747252747254
+      },
+      {
+        "cell_width_m": 12.5,
+        "maximum_error_vehicles": 7.105427357601002e-15,
+        "passed": true,
+        "scenario_id": "DFG-A75-05",
+        "tolerance_vehicles": 0.12877747252747254
+      }
+    ],
+    "maximum_shock_position_absolute_error_m": 10.269393022779553,
+    "passed": false
+  },
+  "runs": [
+    {
+      "alpha": 0.25,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 0.0,
+      "maximum_relative_mass_error": 0.0,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-01",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.220446049250313e-16,
+          "interface_cumulative_flow_vehicles": 1.201923076923077,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.3322676295501878e-15,
+          "interface_cumulative_flow_vehicles": 3.6057692307692295,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 0.0,
+      "maximum_relative_mass_error": 1.9556714995589906e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-01",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846153,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.220446049250313e-15,
+          "interface_cumulative_flow_vehicles": 3.6057692307692286,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 0.0,
+      "maximum_relative_mass_error": 1.7945363803412078e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-01",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 1.2019230769230764,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846154,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.329070518200751e-15,
+          "interface_cumulative_flow_vehicles": 3.605769230769236,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 7.105427357601002e-15,
+      "maximum_relative_mass_error": 3.3126808301847775e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-02",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 1.4986743186816027,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846154,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 1.9960585755175373,
+              "estimated_position_m": -71.44050301996198,
+              "expected_position_m": -69.44444444444444,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 2.8799922002737235,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.629707770413177,
+              "estimated_position_m": -144.51859665930206,
+              "expected_position_m": -138.88888888888889,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 3.8608576011535876,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.6645352591003757e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538459,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 9.788925013321887,
+              "estimated_position_m": -218.12225834665523,
+              "expected_position_m": -208.33333333333334,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 7.802037882855999e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-02",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 1.4399961001368617,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 2.8148538852065883,
+              "estimated_position_m": -72.25929832965103,
+              "expected_position_m": -69.44444444444444,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 1.586531976657879,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 4.807692307692306,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.733303931141791,
+              "estimated_position_m": -144.62219282003068,
+              "expected_position_m": -138.88888888888889,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 2.21441289069054,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538457,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 7.929608057467448,
+              "estimated_position_m": -216.2629413908008,
+              "expected_position_m": -208.33333333333334,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.1316282072803006e-14,
+      "maximum_relative_mass_error": 4.484396286374971e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-02",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.7932659883289395,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846153,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 2.8666519655708953,
+              "estimated_position_m": -72.31109641001534,
+              "expected_position_m": -69.44444444444444,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 1.3904026393084294,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 4.807692307692308,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 4.976700568985194,
+              "estimated_position_m": -143.86558945787408,
+              "expected_position_m": -138.88888888888889,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 1.2041632181728052,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.0658141036401503e-14,
+          "interface_cumulative_flow_vehicles": 7.211538461538472,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.189473284845008,
+              "estimated_position_m": -213.52280661817835,
+              "expected_position_m": -208.33333333333334,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 3.5996876244492196e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-03",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "integrated_l1_density_error_vehicles": 1.6261914283518393,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.220446049250313e-16,
+          "interface_cumulative_flow_vehicles": 1.201923076923077,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 1.6672591197622353,
+              "estimated_position_m": -73.030058383114,
+              "expected_position_m": -71.36279926335176,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 3.7286427327900973,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.408908159038361,
+              "estimated_position_m": -148.13450668574188,
+              "expected_position_m": -142.72559852670352,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.6057692307692304,
+          "integrated_l1_density_error_vehicles": 4.058104308929876,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 3.6057692307692295,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 10.269393022779553,
+              "estimated_position_m": -224.35779081283482,
+              "expected_position_m": -214.08839779005527,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 2.1539667359290142e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-03",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "integrated_l1_density_error_vehicles": 1.8643213663950486,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 2.7044540795191807,
+              "estimated_position_m": -74.06725334287094,
+              "expected_position_m": -71.36279926335176,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 2.0729567394078647,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846153,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.668740394195964,
+              "estimated_position_m": -148.3943389208995,
+              "expected_position_m": -142.72559852670352,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.6057692307692304,
+          "integrated_l1_density_error_vehicles": 2.1974962158895153,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 3.6057692307692286,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 7.752200910270261,
+              "estimated_position_m": -221.84059870032553,
+              "expected_position_m": -214.08839779005527,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 3.9388929117331267e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-03",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "integrated_l1_density_error_vehicles": 1.0364783697039324,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 1.2019230769230764,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 2.834370197097982,
+              "estimated_position_m": -74.19716946044974,
+              "expected_position_m": -71.36279926335176,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 1.3544881915785163,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846154,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 4.674429547955043,
+              "estimated_position_m": -147.40002807465856,
+              "expected_position_m": -142.72559852670352,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.6057692307692304,
+          "integrated_l1_density_error_vehicles": 1.798498543834537,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.773159728050814e-15,
+          "interface_cumulative_flow_vehicles": 3.605769230769236,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.995072341074177,
+              "estimated_position_m": -220.08347013112945,
+              "expected_position_m": -214.08839779005527,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 2.8797500995593754e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-04",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.9262180098618209,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846154,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 1.5539344557715438,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 2.4481897743617123,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.6645352591003757e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538459,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 3.9113429991179813e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-04",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.7769672278857719,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 1.2209193953461424,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 4.807692307692306,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 1.7649628495199903,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538457,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 2.6282635078226883e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-04",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.6104596976730712,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846153,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.9006877923403911,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 4.807692307692308,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 1.2595297387584061,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.0658141036401503e-14,
+          "interface_cumulative_flow_vehicles": 7.211538461538472,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 4.263256414560601e-14,
+      "maximum_relative_mass_error": 2.39202363761088e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-05",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "integrated_l1_density_error_vehicles": 1.258158906326809,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.220446049250313e-16,
+          "interface_cumulative_flow_vehicles": 1.201923076923077,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 1.9834874218025933,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.6057692307692304,
+          "integrated_l1_density_error_vehicles": 3.309462720101872,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 3.6057692307692295,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 3.3283117102414125e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-05",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "integrated_l1_density_error_vehicles": 0.9917437109012966,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 1.591511031679412,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846153,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.6057692307692304,
+          "integrated_l1_density_error_vehicles": 2.361143658600442,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 3.6057692307692286,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.25,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 4.263256414560601e-14,
+      "maximum_relative_mass_error": 3.3462540914286975e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A25-05",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 1.2019230769230769,
+          "integrated_l1_density_error_vehicles": 0.795755515839706,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 1.2019230769230764,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 1.189485512814371,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846154,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.6057692307692304,
+          "integrated_l1_density_error_vehicles": 1.6770675037420006,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.773159728050814e-15,
+          "interface_cumulative_flow_vehicles": 3.605769230769236,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 0.0,
+      "maximum_relative_mass_error": 0.0,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-01",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846154,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.6645352591003757e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538459,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 0.0,
+      "maximum_relative_mass_error": 1.9556714995589906e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-01",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 4.807692307692306,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538457,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 0.0,
+      "maximum_relative_mass_error": 1.7945363803412078e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-01",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846153,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 4.807692307692308,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.0658141036401503e-14,
+          "interface_cumulative_flow_vehicles": 7.211538461538472,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 7.105427357601002e-15,
+      "maximum_relative_mass_error": 2.4880957750522026e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-02",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 1.1807138556001986,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 4.807692307692308,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 1.5992520290723746,
+              "estimated_position_m": -64.49233379007867,
+              "expected_position_m": -62.8930817610063,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 9.615384615384615,
+          "integrated_l1_density_error_vehicles": 1.4781399818134076,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 9.615384615384615,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 7.009606700710577,
+              "estimated_position_m": -132.79577022272318,
+              "expected_position_m": -125.7861635220126,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.423076923076923,
+          "integrated_l1_density_error_vehicles": 2.0303431075793537,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.329070518200751e-15,
+          "interface_cumulative_flow_vehicles": 14.423076923076918,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 6.7557085831269035,
+              "estimated_position_m": -195.4349538661458,
+              "expected_position_m": -188.6792452830189,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 5.66814717985265e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-02",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.7390699909067038,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 3.5048033503552887,
+              "estimated_position_m": -66.39788511136159,
+              "expected_position_m": -62.8930817610063,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 9.615384615384615,
+          "integrated_l1_density_error_vehicles": 1.5133240708931288,
+          "interface_cumulative_flow_absolute_error_vehicles": 3.552713678800501e-15,
+          "interface_cumulative_flow_vehicles": 9.615384615384611,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 4.65356130968263,
+              "estimated_position_m": -130.43972483169523,
+              "expected_position_m": -125.7861635220126,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.423076923076923,
+          "integrated_l1_density_error_vehicles": 1.1851892243897706,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-15,
+          "interface_cumulative_flow_vehicles": 14.423076923076914,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.714380341772227,
+              "estimated_position_m": -194.39362562479113,
+              "expected_position_m": -188.6792452830189,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 4.061838332417377e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-02",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.7566620354465643,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 4.807692307692306,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 2.326780654841315,
+              "estimated_position_m": -65.21986241584762,
+              "expected_position_m": -62.8930817610063,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 9.615384615384615,
+          "integrated_l1_density_error_vehicles": 0.872963087360863,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 9.615384615384617,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 3.494590526049194,
+              "estimated_position_m": -129.2807540480618,
+              "expected_position_m": -125.7861635220126,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.423076923076923,
+          "integrated_l1_density_error_vehicles": 0.9551459085588715,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.1316282072803006e-14,
+          "interface_cumulative_flow_vehicles": 14.423076923076945,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 4.116605799535364,
+              "estimated_position_m": -192.79585108255426,
+              "expected_position_m": -188.6792452830189,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 1.8092868542614653e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-03",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 1.4112289130376527,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846154,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 1.9960585755175373,
+              "estimated_position_m": -71.44050301996198,
+              "expected_position_m": -69.44444444444444,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 2.648382692370573,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.629707770413177,
+              "estimated_position_m": -144.51859665930206,
+              "expected_position_m": -138.88888888888889,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538461,
+          "integrated_l1_density_error_vehicles": 3.618976306859783,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538459,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 9.788925013321887,
+              "estimated_position_m": -218.12225834665523,
+              "expected_position_m": -208.33333333333334,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 4.128292989891084e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-03",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 1.3241913461852866,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 2.8148538852065883,
+              "estimated_position_m": -72.25929832965103,
+              "expected_position_m": -69.44444444444444,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 1.4266199357646752,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 4.807692307692306,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.733303931141791,
+              "estimated_position_m": -144.62219282003068,
+              "expected_position_m": -138.88888888888889,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538461,
+          "integrated_l1_density_error_vehicles": 2.0235458135708395,
+          "interface_cumulative_flow_absolute_error_vehicles": 3.552713678800501e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538457,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 7.929608057467448,
+              "estimated_position_m": -216.2629413908008,
+              "expected_position_m": -208.33333333333334,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 3.468444298941266e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-03",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.7133099678823376,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846153,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 2.8666519655708953,
+              "estimated_position_m": -72.31109641001534,
+              "expected_position_m": -69.44444444444444,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 1.2827051888442844,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 4.807692307692308,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 4.976700568985194,
+              "estimated_position_m": -143.86558945787408,
+              "expected_position_m": -138.88888888888889,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538461,
+          "integrated_l1_density_error_vehicles": 1.062678481909064,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.1546319456101628e-14,
+          "interface_cumulative_flow_vehicles": 7.211538461538472,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.189473284845008,
+              "estimated_position_m": -213.52280661817835,
+              "expected_position_m": -208.33333333333334,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 2.5863755581667643e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-04",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.1748908112878999,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 4.807692307692308,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 9.615384615384615,
+          "integrated_l1_density_error_vehicles": 0.46321901580630104,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 9.615384615384615,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.423076923076923,
+          "integrated_l1_density_error_vehicles": 0.4837625885876099,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.329070518200751e-15,
+          "interface_cumulative_flow_vehicles": 14.423076923076918,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 3.9918336589069027e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-04",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.23160950790315052,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 9.615384615384615,
+          "integrated_l1_density_error_vehicles": 0.31982408178640753,
+          "interface_cumulative_flow_absolute_error_vehicles": 3.552713678800501e-15,
+          "interface_cumulative_flow_vehicles": 9.615384615384611,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.423076923076923,
+          "integrated_l1_density_error_vehicles": 0.3817341542393988,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-15,
+          "interface_cumulative_flow_vehicles": 14.423076923076914,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 2.7913665383250075e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-04",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.15991204089320377,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 4.807692307692306,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 9.615384615384615,
+          "integrated_l1_density_error_vehicles": 0.21539490092828817,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 9.615384615384617,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.423076923076923,
+          "integrated_l1_density_error_vehicles": 0.2829694725274823,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.1316282072803006e-14,
+          "interface_cumulative_flow_vehicles": 14.423076923076945,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 3.8387763386519703e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-05",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.838772604217871,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846154,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 1.3223249478683932,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538461,
+          "integrated_l1_density_error_vehicles": 2.2063084800679076,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538459,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 5.684341886080802e-14,
+      "maximum_relative_mass_error": 2.0476006398153498e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-05",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.6611624739341966,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 1.0610073544529384,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 4.807692307692306,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538461,
+          "integrated_l1_density_error_vehicles": 1.5740957724002906,
+          "interface_cumulative_flow_absolute_error_vehicles": 3.552713678800501e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538457,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.5,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 4.0550719187328015e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A50-05",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 2.4038461538461537,
+          "integrated_l1_density_error_vehicles": 0.5305036772264692,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 2.403846153846153,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 4.8076923076923075,
+          "integrated_l1_density_error_vehicles": 0.7929903418762467,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 4.807692307692308,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538461,
+          "integrated_l1_density_error_vehicles": 1.118045002494665,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.1546319456101628e-14,
+          "interface_cumulative_flow_vehicles": 7.211538461538472,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 0.0,
+      "maximum_relative_mass_error": 1.1052887000712668e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-01",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 3.605769230769231,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.6645352591003757e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538464,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 10.817307692307692,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.329070518200751e-15,
+          "interface_cumulative_flow_vehicles": 10.817307692307697,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 0.0,
+      "maximum_relative_mass_error": 0.0,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-01",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.3322676295501878e-15,
+          "interface_cumulative_flow_vehicles": 3.605769230769232,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 3.552713678800501e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538465,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 10.817307692307692,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 7.105427357601002e-15,
+          "interface_cumulative_flow_vehicles": 10.817307692307699,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "DEMAND_LIMITED_FF_STEADY",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 0.0,
+      "maximum_relative_mass_error": 1.1008781306376225e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-01",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 3.6057692307692326,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538466,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 10.817307692307692,
+          "integrated_l1_density_error_vehicles": 0.0,
+          "interface_cumulative_flow_absolute_error_vehicles": 7.105427357601002e-15,
+          "interface_cumulative_flow_vehicles": 10.817307692307699,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 2.14059636512871e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-02",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.21153846153846,
+          "integrated_l1_density_error_vehicles": 0.6160616945640366,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 7.211538461538461,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 1.3823185227099373,
+              "estimated_position_m": -46.02517566556712,
+              "expected_position_m": -44.64285714285718,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.42307692307692,
+          "integrated_l1_density_error_vehicles": 0.9532898401733239,
+          "interface_cumulative_flow_absolute_error_vehicles": 7.105427357601002e-15,
+          "interface_cumulative_flow_vehicles": 14.423076923076927,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 3.7994355190939046,
+              "estimated_position_m": -93.08514980480827,
+              "expected_position_m": -89.28571428571436,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 21.63461538461538,
+          "integrated_l1_density_error_vehicles": 0.901355121423936,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.4210854715202004e-14,
+          "interface_cumulative_flow_vehicles": 21.634615384615394,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.6612664499367895,
+              "estimated_position_m": -139.58983787850832,
+              "expected_position_m": -133.92857142857153,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.1316282072803006e-14,
+      "maximum_relative_mass_error": 4.2416983323768166e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-02",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.21153846153846,
+          "integrated_l1_density_error_vehicles": 0.4766449200866619,
+          "interface_cumulative_flow_absolute_error_vehicles": 3.552713678800501e-15,
+          "interface_cumulative_flow_vehicles": 7.2115384615384635,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 1.8997177595469523,
+              "estimated_position_m": -46.542574902404134,
+              "expected_position_m": -44.64285714285718,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.42307692307692,
+          "integrated_l1_density_error_vehicles": 0.5991754269905913,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.0658141036401503e-14,
+          "interface_cumulative_flow_vehicles": 14.42307692307693,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 3.4557818473512043,
+              "estimated_position_m": -92.74149613306557,
+              "expected_position_m": -89.28571428571436,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 21.63461538461538,
+          "integrated_l1_density_error_vehicles": 0.7584377856905464,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-14,
+          "interface_cumulative_flow_vehicles": 21.634615384615397,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 1.9615539511007682,
+              "estimated_position_m": -135.8901253796723,
+              "expected_position_m": -133.92857142857153,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_FF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.1316282072803006e-14,
+      "maximum_relative_mass_error": 2.4880957750522026e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-02",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.21153846153846,
+          "integrated_l1_density_error_vehicles": 0.29958771349529567,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.329070518200751e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538465,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 1.7278909236756022,
+              "estimated_position_m": -46.370748066532784,
+              "expected_position_m": -44.64285714285718,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.42307692307692,
+          "integrated_l1_density_error_vehicles": 0.4594602697010469,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.2434497875801753e-14,
+          "interface_cumulative_flow_vehicles": 14.423076923076932,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 0.1803115316633921,
+              "estimated_position_m": -89.46602581737775,
+              "expected_position_m": -89.28571428571436,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 21.63461538461538,
+          "integrated_l1_density_error_vehicles": 0.477183018212767,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-14,
+          "interface_cumulative_flow_vehicles": 21.634615384615397,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 1.4369547275423145,
+              "estimated_position_m": -135.36552615611384,
+              "expected_position_m": -133.92857142857153,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 4.263256414560601e-14,
+      "maximum_relative_mass_error": 4.0005809097707107e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-03",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 1.1997931264903365,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 3.605769230769231,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 2.0905671470607103,
+              "estimated_position_m": -68.8844602768317,
+              "expected_position_m": -66.79389312977099,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 1.6081176502963201,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.6645352591003757e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538464,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.7965818712865484,
+              "estimated_position_m": -139.38436813082853,
+              "expected_position_m": -133.58778625954199,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 10.817307692307692,
+          "integrated_l1_density_error_vehicles": 3.2204209712603356,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.329070518200751e-15,
+          "interface_cumulative_flow_vehicles": 10.817307692307697,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 8.56209626874002,
+              "estimated_position_m": -208.94377565805303,
+              "expected_position_m": -200.381679389313,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 4.263256414560601e-14,
+      "maximum_relative_mass_error": 2.6214372818109873e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-03",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.8040588251481601,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.3322676295501878e-15,
+          "interface_cumulative_flow_vehicles": 3.605769230769232,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 2.8982909356432742,
+              "estimated_position_m": -69.69218406541427,
+              "expected_position_m": -66.79389312977099,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 1.283287840770929,
+          "interface_cumulative_flow_absolute_error_vehicles": 3.552713678800501e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538465,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 6.180008709919861,
+              "estimated_position_m": -139.76779496946185,
+              "expected_position_m": -133.58778625954199,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 10.817307692307692,
+          "integrated_l1_density_error_vehicles": 1.9111553215436357,
+          "interface_cumulative_flow_absolute_error_vehicles": 7.105427357601002e-15,
+          "interface_cumulative_flow_vehicles": 10.817307692307699,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 7.3217871006830535,
+              "estimated_position_m": -207.70346648999606,
+              "expected_position_m": -200.381679389313,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_FC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 2.8225911554920027e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-03",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.6416439203854645,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 3.6057692307692326,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 3.0900043549599303,
+              "estimated_position_m": -69.88389748473092,
+              "expected_position_m": -66.79389312977099,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.6867970269642341,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538466,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 3.7984880029083286,
+              "estimated_position_m": -137.3862742624503,
+              "expected_position_m": -133.58778625954199,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 10.817307692307692,
+          "integrated_l1_density_error_vehicles": 1.0676270205608247,
+          "interface_cumulative_flow_absolute_error_vehicles": 7.105427357601002e-15,
+          "interface_cumulative_flow_vehicles": 10.817307692307699,
+          "shock_position_errors": [
+            {
+              "absolute_error_m": 5.115755124622439,
+              "estimated_position_m": -205.49743451393545,
+              "expected_position_m": -200.381679389313,
+              "side": "left"
+            }
+          ],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 1.4210854715202004e-14,
+      "maximum_relative_mass_error": 1.3323248206911857e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-04",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.21153846153846,
+          "integrated_l1_density_error_vehicles": 1.1011088211497237,
+          "interface_cumulative_flow_absolute_error_vehicles": 8.881784197001252e-16,
+          "interface_cumulative_flow_vehicles": 7.211538461538461,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.42307692307692,
+          "integrated_l1_density_error_vehicles": 2.0171534715778505,
+          "interface_cumulative_flow_absolute_error_vehicles": 7.105427357601002e-15,
+          "interface_cumulative_flow_vehicles": 14.423076923076927,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 21.63461538461538,
+          "integrated_l1_density_error_vehicles": 2.931952362949333,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.4210854715202004e-14,
+          "interface_cumulative_flow_vehicles": 21.634615384615394,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 5.935457391088389e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-04",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.21153846153846,
+          "integrated_l1_density_error_vehicles": 1.0085767357889253,
+          "interface_cumulative_flow_absolute_error_vehicles": 3.552713678800501e-15,
+          "interface_cumulative_flow_vehicles": 7.2115384615384635,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.42307692307692,
+          "integrated_l1_density_error_vehicles": 1.5407434771325532,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.0658141036401503e-14,
+          "interface_cumulative_flow_vehicles": 14.42307692307693,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 21.63461538461538,
+          "integrated_l1_density_error_vehicles": 2.146697003759391,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-14,
+          "interface_cumulative_flow_vehicles": 21.634615384615397,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "INTERFACE_CAPACITY_LIMITED_CF",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 3.6502801173773796e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-04",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.21153846153846,
+          "integrated_l1_density_error_vehicles": 0.7703717385662766,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.329070518200751e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538465,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 14.42307692307692,
+          "integrated_l1_density_error_vehicles": 1.1160826932686787,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.2434497875801753e-14,
+          "interface_cumulative_flow_vehicles": 14.423076923076932,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 21.63461538461538,
+          "integrated_l1_density_error_vehicles": 1.5424992112858904,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-14,
+          "interface_cumulative_flow_vehicles": 21.634615384615397,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 40,
+      "cell_updates": 840,
+      "cell_width_m": 50.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 3.230445662034993e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-05",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.41938630210893724,
+          "interface_cumulative_flow_absolute_error_vehicles": 0.0,
+          "interface_cumulative_flow_vehicles": 3.605769230769231,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.661162473934198,
+          "interface_cumulative_flow_absolute_error_vehicles": 2.6645352591003757e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538464,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 10.817307692307692,
+          "integrated_l1_density_error_vehicles": 1.1031542400339551,
+          "interface_cumulative_flow_absolute_error_vehicles": 5.329070518200751e-15,
+          "interface_cumulative_flow_vehicles": 10.817307692307697,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 21,
+      "time_step_seconds": 2.857142857142857
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 80,
+      "cell_updates": 3360,
+      "cell_width_m": 25.0,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 5.684341886080802e-14,
+      "maximum_relative_mass_error": 1.7557067853486736e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-05",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.330581236967099,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.3322676295501878e-15,
+          "interface_cumulative_flow_vehicles": 3.605769230769232,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.5305036772264692,
+          "interface_cumulative_flow_absolute_error_vehicles": 3.552713678800501e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538465,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 10.817307692307692,
+          "integrated_l1_density_error_vehicles": 0.7870478862001481,
+          "interface_cumulative_flow_absolute_error_vehicles": 7.105427357601002e-15,
+          "interface_cumulative_flow_vehicles": 10.817307692307699,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 42,
+      "time_step_seconds": 1.4285714285714286
+    },
+    {
+      "alpha": 0.75,
+      "cell_count": 160,
+      "cell_updates": 13440,
+      "cell_width_m": 12.5,
+      "class_id": "RECEIVING_SUPPLY_LIMITED_CC",
+      "density_domain_hard_violation_count": 0,
+      "mass_ledger_hard_failure_count": 0,
+      "maximum_absolute_step_mass_residual_vehicles": 2.842170943040401e-14,
+      "maximum_relative_mass_error": 3.4313440241018435e-16,
+      "maximum_steady_density_error": 0.0,
+      "realized_cfl": 0.7936507936507937,
+      "scenario_id": "DFG-A75-05",
+      "snapshots": [
+        {
+          "expected_interface_cumulative_flow_vehicles": 3.605769230769231,
+          "integrated_l1_density_error_vehicles": 0.2652518386132346,
+          "interface_cumulative_flow_absolute_error_vehicles": 1.7763568394002505e-15,
+          "interface_cumulative_flow_vehicles": 3.6057692307692326,
+          "shock_position_errors": [],
+          "time_seconds": 20.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 7.211538461538462,
+          "integrated_l1_density_error_vehicles": 0.3964951709381258,
+          "interface_cumulative_flow_absolute_error_vehicles": 4.440892098500626e-15,
+          "interface_cumulative_flow_vehicles": 7.211538461538466,
+          "shock_position_errors": [],
+          "time_seconds": 40.0
+        },
+        {
+          "expected_interface_cumulative_flow_vehicles": 10.817307692307692,
+          "integrated_l1_density_error_vehicles": 0.5590225012473378,
+          "interface_cumulative_flow_absolute_error_vehicles": 7.105427357601002e-15,
+          "interface_cumulative_flow_vehicles": 10.817307692307699,
+          "shock_position_errors": [],
+          "time_seconds": 60.0
+        }
+      ],
+      "solver_steps": 84,
+      "time_step_seconds": 0.7142857142857143
+    }
+  ],
+  "schema_version": "PINN-LWR-DISCONTINUOUS-FLUX-GERM-QUALIFICATION-v0.1",
+  "server_execution_confirmed": true,
+  "status": "QUALIFICATION_NEGATIVE_NO_ADAPTATION"
+}

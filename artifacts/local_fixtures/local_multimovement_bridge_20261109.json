@@ -1,0 +1,142 @@
+{
+  "kind": "artificial_logic_and_accounting_fragments",
+  "date": "2026-11-09",
+  "checks": [
+    {
+      "name": "all_removed_channels_covered",
+      "reference": [
+        1,
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        1
+      ],
+      "protected": [
+        0
+      ],
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "another_turn_loses_permission",
+      "reference": [
+        1,
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        0,
+        1
+      ],
+      "protected": [
+        0
+      ],
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "return_transition_also_checked",
+      "intervals": [
+        {
+          "interval": [
+            0,
+            5
+          ],
+          "reference": [
+            1,
+            1,
+            0
+          ],
+          "alternative": [
+            0,
+            1,
+            1
+          ],
+          "protected": [
+            0
+          ]
+        },
+        {
+          "interval": [
+            5,
+            7
+          ],
+          "reference": [
+            0,
+            1,
+            0
+          ],
+          "alternative": [
+            0,
+            0,
+            0
+          ],
+          "protected": [
+            0
+          ]
+        }
+      ],
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "phase_index_does_not_restore_clock",
+      "reference": {
+        "phase": 0,
+        "remaining": 5
+      },
+      "alternative": {
+        "phase": 0,
+        "remaining": 3
+      },
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "aggregate_gain_does_not_remove_directional_harm",
+      "directional_loss_changes": [
+        -3,
+        1
+      ],
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "uncompleted_attempt_keeps_time_exposure",
+      "H": 20,
+      "release": [
+        0,
+        0
+      ],
+      "free_travel_lower_bound": [
+        5,
+        5
+      ],
+      "reference_finish": [
+        10,
+        12
+      ],
+      "alternative_finish": [
+        9,
+        null
+      ],
+      "null_finish_means_unfinished": true,
+      "reference_delay": 12,
+      "alternative_delay": 19,
+      "completed_only_means": [
+        6,
+        4
+      ],
+      "actual": 7,
+      "expected": 7
+    }
+  ],
+  "all_expected_results_match": true,
+  "new_traffic_solutions": 0,
+  "physical_or_control_validation": false,
+  "semantics": "Binary permissions are artificial; they are not a conversion of SUMO signal states or proof of microphysical protection."
+}

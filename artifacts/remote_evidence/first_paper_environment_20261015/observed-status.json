@@ -1,0 +1,211 @@
+{
+  "record_kind": "LOCAL_OBSERVATION_NOT_REMOTE_HOST_COMPLETION",
+  "observed_at": "2026-10-15 03:13:34 UTC",
+  "scope": "first-paper environment preparation only; no scientific execution",
+  "tasks": [
+    {
+      "id": "t0014",
+      "status": "failed",
+      "node": null,
+      "require_node": "gpu1",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": null,
+      "last_block_reason": "launch attempt 3/3: CLAIM_ERROR: empty output"
+    },
+    {
+      "id": "t0015",
+      "status": "failed",
+      "node": "gpu2",
+      "require_node": "gpu2",
+      "exit_code": 0,
+      "started_at": 1792032736.1886594,
+      "finished_at": 1792032827.9484704,
+      "last_block_reason": "err_pattern: Traceback (most recent call, Error:, ModuleNotFoundError"
+    },
+    {
+      "id": "t0016",
+      "status": "failed",
+      "node": "311linux",
+      "require_node": "311linux",
+      "exit_code": 0,
+      "started_at": 1792032735.6777444,
+      "finished_at": 1792032829.8363135,
+      "last_block_reason": "err_pattern: Traceback (most recent call, Error:, ModuleNotFoundError"
+    },
+    {
+      "id": "t0017",
+      "status": "queued",
+      "node": null,
+      "require_node": "node001",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": null,
+      "last_block_reason": "no fit (require=node001 prio=normal): gpu1=require!=node001 | gpu2=require!=node001 | cpu1=require!=node001 | cpu2=require!=node001 | node001=DOWN | node007=require!=node001"
+    },
+    {
+      "id": "t0018",
+      "status": "queued",
+      "node": null,
+      "require_node": "node002",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": null,
+      "last_block_reason": "no fit (require=node002 prio=normal): gpu1=require!=node002 | gpu2=require!=node002 | cpu1=require!=node002 | cpu2=require!=node002 | node002=blocklisted | node007=require!=node002"
+    },
+    {
+      "id": "t0019",
+      "status": "queued",
+      "node": null,
+      "require_node": "node003",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": null,
+      "last_block_reason": "no fit (require=node003 prio=normal): gpu1=require!=node003 | gpu2=require!=node003 | cpu1=require!=node003 | cpu2=require!=node003 | node003=DOWN | node007=require!=node003"
+    },
+    {
+      "id": "t0020",
+      "status": "queued",
+      "node": null,
+      "require_node": "node004",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": null,
+      "last_block_reason": "no fit (require=node004 prio=normal): gpu1=require!=node004 | gpu2=require!=node004 | cpu1=require!=node004 | cpu2=require!=node004 | node004=DOWN | node007=require!=node004"
+    },
+    {
+      "id": "t0021",
+      "status": "queued",
+      "node": null,
+      "require_node": "node005",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": null,
+      "last_block_reason": "no fit (require=node005 prio=normal): gpu1=require!=node005 | gpu2=require!=node005 | cpu1=require!=node005 | cpu2=require!=node005 | node005=DOWN | node007=require!=node005"
+    },
+    {
+      "id": "t0022",
+      "status": "queued",
+      "node": null,
+      "require_node": "node006",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": null,
+      "last_block_reason": "no fit (require=node006 prio=normal): gpu1=require!=node006 | gpu2=require!=node006 | cpu1=require!=node006 | cpu2=require!=node006 | node006=DOWN | node007=require!=node006"
+    },
+    {
+      "id": "t0023",
+      "status": "queued",
+      "node": null,
+      "require_node": "node007",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": null,
+      "last_block_reason": "no fit (require=node007 prio=normal): gpu1=require!=node007 | gpu2=require!=node007 | cpu1=require!=node007 | cpu2=require!=node007 | node007=blocklisted"
+    },
+    {
+      "id": "t0039",
+      "status": "failed",
+      "node": "gpu2",
+      "require_node": "gpu2",
+      "exit_code": 1,
+      "started_at": 1792033140.653632,
+      "finished_at": 1792033388.5635548,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:"
+    },
+    {
+      "id": "t0048",
+      "status": "failed",
+      "node": "gpu2",
+      "require_node": "gpu2",
+      "exit_code": 1,
+      "started_at": 1792033395.4251127,
+      "finished_at": 1792033528.9185836,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:"
+    },
+    {
+      "id": "t0049",
+      "status": "done",
+      "node": "gpu2",
+      "require_node": "gpu2",
+      "exit_code": 0,
+      "started_at": 1792033543.3855133,
+      "finished_at": 1792033623.2239816,
+      "last_block_reason": null
+    },
+    {
+      "id": "t0050",
+      "status": "cancelled",
+      "node": null,
+      "require_node": "gpu2",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": 1792033850.1658587,
+      "last_block_reason": "user batch cancel"
+    },
+    {
+      "id": "t0051",
+      "status": "failed",
+      "node": "gpu2",
+      "require_node": "gpu2",
+      "exit_code": 1,
+      "started_at": 1792033543.3335476,
+      "finished_at": 1792033624.9978817,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:"
+    },
+    {
+      "id": "t0052",
+      "status": "failed",
+      "node": "gpu2",
+      "require_node": "gpu2",
+      "exit_code": 1,
+      "started_at": 1792033634.0377421,
+      "finished_at": 1792033999.8634393,
+      "last_block_reason": "launcher exit-status sentinel recorded rc=1; err_pattern: Traceback (most recent call, Error:"
+    },
+    {
+      "id": "t0053",
+      "status": "cancelled",
+      "node": null,
+      "require_node": "gpu2",
+      "exit_code": null,
+      "started_at": null,
+      "finished_at": 1792033850.1660926,
+      "last_block_reason": "user batch cancel"
+    },
+    {
+      "id": "t0056",
+      "status": "running",
+      "node": "gpu2",
+      "require_node": "gpu2",
+      "exit_code": null,
+      "started_at": 1792034007.9601877,
+      "finished_at": null,
+      "last_block_reason": null
+    },
+    {
+      "id": "t0057",
+      "status": "running",
+      "node": "gpu2",
+      "require_node": "gpu2",
+      "exit_code": null,
+      "started_at": 1792034007.8465483,
+      "finished_at": null,
+      "last_block_reason": null
+    }
+  ],
+  "verified_bundle": {
+    "task_id": "t0049",
+    "remote_directory": "/home/erzhu419/NaturePaper_PINN_ST_envs/first_paper_cpu_bundle_20261015_r2",
+    "artifact_count": 20,
+    "total_bytes": 151921860,
+    "download_elapsed_seconds": 29.833419360918924,
+    "installed": false
+  },
+  "manual_global_dispatch": {
+    "result": "AUTO_REVIEW_DENIED",
+    "reason": "may dispatch or evict other projects",
+    "workaround_used": false
+  },
+  "all_requested_environments_ready": false
+}

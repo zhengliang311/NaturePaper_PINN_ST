@@ -1,0 +1,4 @@
+{"design_id":"M_CORE_EVENT_PROPAGATION_SUMO_BASELINE_SERVICE_MARGIN_V01","event":"RUN_STARTED"}
+{"case_id":"PHI000_D030_NO_EVENT","classification":"K0","event":"NO_EVENT_MARGIN_CASE_COMPLETED","executed_simulation_steps":6000,"physical_validity_passed":true,"primary_green_seconds":4.2}
+{"case_id":"PHI050_D030_NO_EVENT","classification":"K0","event":"NO_EVENT_MARGIN_CASE_COMPLETED","executed_simulation_steps":6000,"physical_validity_passed":true,"primary_green_seconds":1.0}
+{"event":"RUN_COMPLETED","status":"ZERO_MARGIN_BASELINE_FAILURE_MECHANISM_SUPPORTED"}

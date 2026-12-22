@@ -1,0 +1,4 @@
+{"time_utc": "2026-09-19T21:25:20.701926+00:00", "event": "RUN_STARTED", "experiment_id": "PINN-MOVING-SHOCK-DIAGNOSTIC-QUALIFICATION-v0.2", "source_revision": "eb43e315a593ab49517d532a2d87085db6acb135", "planned_budget": {"training_runs": 0, "optimizer_steps": 0, "backward_passes": 0, "analytic_scenario_arms": 32, "analytic_face_integrals": 16384, "analytic_exact_face_segments": 16946, "smooth_manufactured_fields": 3, "smooth_field_value_evaluations": 380928, "godunov_runs": 48, "godunov_total_time_steps": 13440, "godunov_cell_updates": 16128000}}
+{"time_utc": "2026-09-19T21:25:21.630591+00:00", "event": "ANALYTIC_ROUTE_COMPLETED", "status": "QUALIFIED"}
+{"time_utc": "2026-09-19T21:25:23.467461+00:00", "event": "SMOOTH_ROUTE_COMPLETED", "status": "QUALIFIED"}
+{"time_utc": "2026-09-19T21:26:13.509153+00:00", "event": "FINITE_VOLUME_ROUTE_COMPLETED", "status": "REJECTED"}
