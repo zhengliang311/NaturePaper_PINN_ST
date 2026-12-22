@@ -3,8 +3,8 @@
 
 v26.0 visual upgrades (zero new simulations, zero developmental clutter):
   - Fig. 5:
-      * 5a: Single-seed gap rule & Paris through-lanes schematic + Stage-1 1-s vs 5-s taxonomy (n=600).
-      * 5b: Stage-2 separated pre-actuation hit share (probed alerts vs all {1} alerts hitting <=70 s).
+      * 5a: Single-seed gap rule & Paris through-lanes schematic + 1-s vs 5-s taxonomy (n=600).
+      * 5b: Pre-actuation hit share (probed alerts vs all {1} alerts hitting <=70 s).
       * 5c (UPGRADED from internal v12 bug-stepdown!): Direct per-probe cost attribution comparing
         already-hit (<=70 s) vs unresolved (>70 s) probes on Barcelona 0% (+7.37 [64.8%] vs +4.00
         [2.87x/probe]) alongside Salt Lake City 0% & 20% (20%: zero cost, 7/8 lagged guards saturated).
@@ -12,7 +12,7 @@ v26.0 visual upgrades (zero new simulations, zero developmental clutter):
         live pi_{>i}) on SLC 0% & 20% without developmental Paris n=6 clutter!
   - Fig. 6: Native 6.93-in print width, EVERY non-subscript embedded Arial span >= 6.11 pt,
     0 PyMuPDF overlaps, displaying exact cancel-only additive isolation (G-P = (B-P) + (G-B)),
-    pre-registered unseen 40-history OOS transfer (0%, 5-s noisy sensor, 20% Rossello OSM bypass),
+    within-corridor replication on 40 unseen histories (0%, 5-s noisy sensor, 20% diversion),
     time x approach x cohort breakdown (+7.00 later departures & 43/44 offset co-occurrence),
     full-policy shift delay vs fixed timing, and symmetric approach contrasts (G-P, P-C, G-A).
 """
@@ -39,7 +39,7 @@ def _draw_lane_schematic(ax) -> None:
     ax.plot([4.58, 4.58], [0.68, 2.26], color="#0F172A", lw=1.8)
     ax.text(4.58, 2.38, "Stop\nline", ha="center", va="bottom", fontsize=5.0, fontweight="bold", color="#0F172A")
     ax.add_patch(Rectangle((2.20, 0.74), 2.36, 1.46, facecolor="#DBEAFE", edgecolor="none", alpha=0.65))
-    ax.text(2.90, 0.24, "≤25 m seed zone", ha="center", va="center", fontsize=5.0, color="#1D4ED8")
+    ax.text(2.38, 0.24, "≤25 m seed zone", ha="center", va="center", fontsize=5.0, color="#1D4ED8")
     ax.add_patch(FancyBboxPatch((3.92, 0.96), 0.54, 0.52, boxstyle="round,pad=0.04", fc="#0F766E", ec="#0F172A", lw=0.6))
     ax.text(4.19, 1.22, "$v_0$", ha="center", va="center", fontsize=5.0, color="white", fontweight="bold")
     ax.add_patch(FancyBboxPatch((1.76, 0.96), 0.54, 0.52, boxstyle="round,pad=0.04", fc="#CBD5E1", ec="#C0392B", lw=0.8, ls="--"))
@@ -63,7 +63,7 @@ def _draw_lane_schematic(ax) -> None:
     ax.text(7.58, 0.87, "×", ha="center", va="center", fontsize=7.2, color="#C0392B", fontweight="bold")
     ax.text(9.08, 0.83, "Dead-end L0\n(excluded)", ha="center", va="center", fontsize=4.75, color="#C0392B", fontweight="bold")
     ax.text(7.52, 2.98, "Paris through lanes", ha="center", va="center", fontsize=5.3, fontweight="bold", color="#1B3B6F")
-    ax.text(7.55, 0.24, "Upstream 3L → Downstream 2L", ha="center", va="center", fontsize=4.8, color="#475569")
+    ax.text(7.66, 0.24, "Upstream 3-lane → Downstream 2-lane", ha="center", va="center", fontsize=4.8, color="#475569")
 
 
 def build_fig5(mod: Any) -> None:
@@ -81,7 +81,7 @@ def build_fig5(mod: Any) -> None:
     rows: list[list[Any]] = []
     add_sr = mod.add_series_rows
 
-    # 5a: Lane schematic + Stage-1 1-s primary vs 5-s sensitivity (n=600)
+    # 5a: Lane schematic + 1-s primary vs 5-s sensitivity (n=600)
     sub_a = GridSpecFromSubplotSpec(2, 1, subplot_spec=gs[0], height_ratios=[0.44, 1.00], hspace=0.24)
     ax_sch = fig.add_subplot(sub_a[0])
     mod.panel_tag(ax_sch, "a", dx=-0.13, dy=1.08)
@@ -259,7 +259,7 @@ def build_fig5(mod: Any) -> None:
         ("slc_b20", "Cond_PreAct_Gated_IPW20", "SLC 20%\nGated", "v25"),
     ]
     x_w = np.arange(len(s_groups))
-    bw = 0.26
+    bw = 0.23
     worlds = [
         ("world_external_all_baseline", "world_bar0", "Ext. $Y(\\bar{0})$", mod.C_LGRAY),
         ("world_homogeneous_pi0", "world_pi0", "Fixed $\\pi_0$", mod.C_NAVY),
@@ -361,7 +361,7 @@ def build_fig6(mod: Any) -> None:
 
     # ------------------------------------------------------------------
     # 6a (TOP-LEFT): Left = BCN 0% In-Sample Additive Decomposition (G-P = (B-P) + (G-B))
-    #                Right = Pre-Registered Unseen OOS Transfer (t21-t40: BCN 0% OOS + G_noisy & BCN 20% OOS)
+    #                Right = Within-corridor replication (t21-t40: BCN 0% OOS + G_noisy & BCN 20% OOS)
     # ------------------------------------------------------------------
     # Use the top row's gutter for the paired contrasts without changing the bottom row.
     top = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[0, :], wspace=0.16)
@@ -430,13 +430,13 @@ def build_fig6(mod: Any) -> None:
         yt = hi + 0.9 if mv >= 0 else lo - 0.9
         ax_a2.text(xi, yt, f"{mv:+.1f}", ha="center", va="bottom" if mv >= 0 else "top", fontsize=6.25, fontweight="bold", color=col_o)
     ax_a2.text(1.00, yhi_o - 1.2, "0% bypass", ha="center", va="top", fontsize=6.25, fontweight="bold", color=mod.C_NAVY)
-    ax_a2.text(3.45, yhi_o - 1.2, "20% bypass", ha="center", va="top", fontsize=6.25, fontweight="bold", color=mod.C_PURPLE)
+    ax_a2.text(3.45, yhi_o - 1.2, "20% div.", ha="center", va="top", fontsize=6.25, fontweight="bold", color=mod.C_PURPLE)
     ax_a2.set_xticks(xb2)
     ax_a2.set_xticklabels([lb for _, lb, _ in oos_items], fontsize=6.25)
     ax_a2.tick_params(axis="y", labelsize=6.35)
     ax_a2.set_xlim(-0.48, 4.43)
     ax_a2.set_ylim(ylo_o, yhi_o)
-    ax_a2.set_title("Unseen transfer (n=20)", fontsize=6.55, pad=4)
+    ax_a2.set_title("Unseen BCN (n=20)", x=0.45, fontsize=6.55, pad=4)
 
     # Export mechanism contrasts & complete 20-history paired vectors with clean domain keys!
     arm_clean6 = {

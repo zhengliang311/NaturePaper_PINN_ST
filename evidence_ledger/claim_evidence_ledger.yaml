@@ -1,9 +1,9 @@
-schema_version: "26.1.0"
-document_id: "CLAIM-EVIDENCE-LEDGER-v26.1-PAPER1-NATURE-CITIES"
-status: "VERIFIED_V26_OPTION_B_SLIMDOWN_CURATED_SI_AND_NATURE_FIG1_CLOSURE"
+schema_version: "26.2.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v26.2-PAPER1-NATURE-CITIES"
+status: "VERIFIED_V26_2_DUAL_TRACK_TIER_S_AUDIT_CLOSURE"
 target_journal: "Nature Cities"
-audit_date: "2026-12-20"
-baseline_audit_anchor: "v25.0 verified pre-registered closure (TOTAL_ERRORS=0, blind cold audit PASS 8/8) + Option B editorial slim-down, SI curation & Nature Portfolio Fig. 1 redesign (zero new simulations)"
+audit_date: "2026-12-22"
+baseline_audit_anchor: "v25.0 verified pre-registered closure + v26.1 visual/Codex-B1 closure (422bc30) + v26.2 Dual-Track Tier-S Audit closure (Track A Gemini Web Neon Max A1+A2 + Track B2 ChatGPT Web 6.3 Astra Pro Max B3 + V261_B3_Checks.py; zero new simulations)"
 pre_registration_commits:
   v15_core: "f113386 (2026-12-10 10:46:52 +0800; strictly predates every v15 scheduleurm task)"
   v15_launcher_cli_alignment: "6883caf (2026-12-10 10:48:21 +0800; strictly predates first v15 task t45974)"
@@ -58,10 +58,15 @@ provenance_chain:
     - "artifacts/remote_evidence/v26_closure_20261220/manifests/v26_reproduction_verification_receipt.json (full offline rebuild receipt: text/csv byte-identical 13/13, PNG byte-identical 7/7, PDF extracted-text + page-count [14/13] + PyMuPDF drawing-count parity 2/2, all_verified=True)"
   v25_reproduction_receipt:
     - "artifacts/remote_evidence/v25_closure_20261219/manifests/v25_reproduction_verification_receipt.json (preserved untouched; verify_v25 TOTAL_ERRORS=0)"
+  v26_2_dual_track_tier_s_closures:
+    - "Mathematical threshold redundancy proof verified by V261_B3_Checks.py (exit 0): singleton alerting requires p_hat > Q_0 and p_hat >= 1 - Q_1; over 16 decisions, Q_0 + Q_1 - 1 >= +0.047270 (BCN worst-case weight-5) and >= +0.014329 (SLC sampled probe schedules <= 6 of first 15 draws < 0.20), mathematically locking G - B = 0.00 across 100/100 histories and S - C = 0.00 across 60/60 histories while positive-class prediction-set coverage still shifts (291/314 vs 292/314 original; 291/314 vs 289/314 unseen 0%; 285/314 vs 286/314 unseen diversion)."
+    - "Contracted Salt Lake City sparse-response framing: 2/20 nonzero at 0% (-426.17, -161.91; mean -29.40 [-76.27, +17.46], smallest attainable exact P_W = 0.5000, mean uncertain — NOT 'statistically null') and 0/20 exact sample zero at 20% (0.00); BCN 4/36 initially lag-saturated cancellations still produced 35/36 executed-green shifts."
+    - "Restored prespecified movement-level G - F adverse burdens (Tables S9b & S10b, Main Text, Table 1, Discussion): unseen BCN 0% upstream cross-streets +3.70 [+1.41, +5.98] and unseen BCN diversion bypass +1.21 [+0.52, +1.89] veh-h/shift (surviving both Bonferroni & max-|t|); reconciled SLC 0% 5/5 max-|t| bootstrap vs 3/5 Bonferroni (G) / 0/5 (A, C, P)."
+    - "Complete 4-comparator transparency: G - A = (C - A) + (G - C) shows 87.4%-92.2% abstention across BCN regimes; G loses to A on 60/60 BCN histories (beats P 47/10/3, beats C 6/35/19); unseen G - C = +6.67 (P_W = 0.0078) and +3.21 (P_W = 0.0547); SLC ~20 pp undercoverage 3-cause diagnosis; <= 236/960 unresolved metered continuation opportunities; noisy-sensor 0 eligible negative alerts; 8-symbol disambiguation & zero QA/OOD scars."
   deliverables_and_gate:
-    - "paper/manuscript_v26_nature_cities.{md,tex,pdf} (14 pp, 0 right overflows, 0 sparse pages, 0 ASCII hyphen-minus, 7 display items [bespoke Nature Portfolio Fig. 1 + consolidated Q1 Fig. 2 + Figs. 3-6 + streamlined 8-row Policy Table 1], Title 52 ch 'Avoidable costs of probing for urban queue spillback', Abstract 147 w <= 150, Intro 218 w, Discussion 370 w, MainProse 2,913 w canonical [3,011 w raw whitespace] <= 3,100, Methods 1,283 w <= 1,500 [12,120 primary core runs matching Table S11], 50/50 sequential citations)"
-    - "paper/supplementary_information_v26.{md,tex,pdf} (13 pp curated editor-ready SI [cut from 40 pp by removing developmental/debugging archaeology], Page 1 Executive Evidence Dossier mapping Core Claim -> Evidence -> Main Fig/Table -> SI Locator -> Source Data, Tables S1-S11, synced Algorithm S1 & S2 matching frozen code line-for-line, vector Fig. S1 on p. 7, 0 orphaned tables, 0 right overflows, 0 ASCII hyphen-minus)"
-    - "paper/figures_v26/Fig1..6.{png,pdf} & FigS1_osm40.{png,pdf} (0 PyMuPDF text bbox overlaps, 0 clipped spans, 0 ASCII hyphen-minus across all 7 figures; bespoke Nature Portfolio Fig. 1 on MS p. 2; upgraded Fig. 5c per-probe delay split & clean 5d 3-world coverage incl. Gated; Fig. 6 embedded Arial font floor >= 6.11 pt on MS p. 9)"
+    - "paper/manuscript_v26_nature_cities.{md,tex,pdf} (15 pp, 0 right overflows, 0 sparse pages, 0 orphaned headings, 0 ASCII hyphen-minus, Title 52 ch 'Avoidable costs of probing for urban queue spillback', Abstract 143 w <= 150, Intro 271 w, Discussion 320 w, MainProse 2,978 w canonical [3,048 w raw whitespace] <= 3,000/3,100, Methods 1,339 w <= 1,500, 50/50 sequential citations)"
+    - "paper/supplementary_information_v26.{md,tex,pdf} (14 pp curated editor-ready SI, Page 1 Executive Evidence Dossier, restored Section 1 20-feature/shift/local-control specs & exact Q_0+Q_1>1 proof, restored G-F columns in Tables S9b & S10b, unified sans-serif Algorithms S1-S2, vector Fig. S1 p. 7, 0 orphaned headings, 0 right overflows, 0 sparse interior pages, 0 widow lines)"
+    - "paper/figures_v26/Fig1..6.{png,pdf} & FigS1_osm40.{png,pdf} (0 PyMuPDF text bbox overlaps, 0 clipped spans, 0 ASCII hyphen-minus/arrows across all 7 figures; Fig. 1 embedded Arial >= 5.11 pt, Fig. 6 embedded Arial >= 6.29 pt)"
     - "paper/source_data_v26/Source_Data_Fig1..6.csv, Source_Data_FigS1_osm40.csv, Source_Data_Dictionary.csv & plotted_series_manifest.json (v26.0 audit: 175 series, 3,286 rows, 5,473 numeric cells + 1,737 string x-labels = 7,210 checked entries; zero internal tokens including SA_WH -> SoftHold; v26.1 adds 40 city_oneway_share_pct rows in Fig. S1a)"
     - "scripts/paper_v26/verify_v26_scientific_integrity.py (TOTAL_ERRORS=0; bounded internal technical check, not peer review; zero regressions on verify_v25 TOTAL_ERRORS=0; supplemented by independent read-only blind pre-submission audit e9ef5ce6-bd1a-4c7f-98c0-2a18aa31ddbf whose 5 Round-1 blockers [B1-B5] and 10 polish items [P1-P10] were all closed and cold re-verified PASS 8/8)"
 

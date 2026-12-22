@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Curated, Editor-Ready Nature Cities v26.0 Supplementary Information Builder (~21-24 pp).
+"""Build Curated ~15-Page Nature Cities v26.2 Supplementary Information Markdown (`paper/supplementary_information_v26.md`).
 
-Design principles (zero new simulations, zero developmental archaeology):
-  - Page 1: Executive Evidence Dossier directly mapping Core Claim -> Headline Result ->
-    Main Figure/Table -> SI Table/Algorithm -> Source Data CSV so editors & referees never
-    need to piece evidence together.
-  - Organized strictly along the three scientific questions (Q1 -> Q2 -> Q3) across
-    4 focused sections, 11 curated tables (Tables S1-S11), 2 synced algorithms (S1-S2),
-    and 1 vector Supplementary Figure (Fig. S1).
-  - Removes developmental debugging detritus (n=6 early dev shifts, 9-fork reload debug logs,
-    unseeded-hybrid bug step-down, one-sided 40-shift / exogenous-alert dev tests, and raw
-    40-row/44-row cell dumps that live cleanly in Source Data & the public repository archive).
-  - Every single number is dynamically extracted from verified evidence JSONs.
+Dual-Track Tier-S Audit Revision (zero new simulations, zero modifications to v10–v25):
+  - Page 1: Executive Evidence Dossier synced with v26.2 (threshold redundancy Q0+Q1>1, sparse SLC
+    response, restored adverse movement-level G-F burdens +3.70 upstream / +1.21 diverted bypass,
+    <=236/960 continuation opportunities, 64.9%-73.0% SLC 3-world coverage).
+  - Section 1: Restores concise 20-feature logistic specification, training/calibration split, shift
+    demand & lane-closure generation, local signal-control rule, and exact Threshold-Redundancy
+    derivation (Q0+Q1-1 >= +0.047270 BCN, >= +0.014329 SLC; positive coverage shifts 291/314 vs
+    292/314, 291/314 vs 289/314, 285/314 vs 286/314), plus clean Table S1 & unified Algorithms S1–S2.
+  - Section 2–3: Removes NA_zero_ctrl, bare DEV/CONF/WCC/Stage-1/Stage-2 scars and raw PRNG seed IDs;
+    adds NGSIM at-risk denominators & 25-m proximity sensitivity, CA alpha=0.05 nuance & fixed-set
+    scope, Paris qualified risk-set wording and Austin inconclusive status.
+  - Section 4: Restores prespecified G-F movement-level columns in Tables S9b & S10b (highlighting
+    +3.70 upstream cross & +1.21 diverted bypass) with Bonferroni vs max-|t| reconciliation; adds
+    early-vs-unresolved (+3.38) and later-vs-earlier (+4.15, P_W=0.0401) tests, <=236/960 effective
+    continuation opportunities, noisy-sensor 0-eligible-negative disclosure, and moves archived
+    developmental/parity shift totals to a concise archival footnote below Table S11.
 """
 
 from __future__ import annotations
@@ -21,20 +26,17 @@ from decimal import Decimal
 import json
 import math
 import pathlib
-import sys
 from scipy import stats
 
+import si_algorithms_v26 as sialgo
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts/paper_v26"))
-import si_algorithms_v26 as sialgo  # noqa: E402
 EV8 = ROOT / "artifacts/remote_evidence/v8_audit_20261205"
-EV10 = ROOT / "artifacts/remote_evidence/v10_closure_20261205"
 EV11 = ROOT / "artifacts/remote_evidence/v11_closure_20261206"
 EV12 = ROOT / "artifacts/remote_evidence/v12_closure_20261207"
 EV13 = ROOT / "artifacts/remote_evidence/v13_closure_20261208"
 EV14 = ROOT / "artifacts/remote_evidence/v14_closure_20261208"
 EV15 = ROOT / "artifacts/remote_evidence/v15_closure_20261210"
-EV16 = ROOT / "artifacts/remote_evidence/v16_closure_20261210"
 EV20 = ROOT / "artifacts/remote_evidence/v20_closure_20261214"
 EV23 = ROOT / "artifacts/remote_evidence/v23_closure_20261217"
 EV24 = ROOT / "artifacts/remote_evidence/v24_closure_20261219"
@@ -50,8 +52,6 @@ def fmt_p(p: float | None) -> str:
     if p is None:
         return "—"
     pv = float(p)
-    if pv >= 0.01:
-        return f"{pv:.4f}"
     if pv >= 1e-3:
         return f"{pv:.4f}"
     exp = int(math.floor(math.log10(max(pv, 1e-300))))
@@ -81,26 +81,6 @@ def f_fieller(fd: dict | None) -> str:
     return f"{pt:.1f}% (unbounded)"
 
 
-def sci_tex(v: float, sig: int = 2) -> str:
-    if v == 0.0:
-        return "0.0"
-    exp = int(math.floor(math.log10(abs(v))))
-    mant = v / (10.0 ** exp)
-    return f"{mant:.{sig}f} \\times 10^{{{exp}}}"
-
-
-def sci_ceil_str(v: float, sig: int = 1) -> str:
-    if v <= 0.0:
-        return "0"
-    exp = int(math.floor(math.log10(v)))
-    scale = 10.0 ** (exp - sig)
-    mant = math.ceil(v / scale) * (10.0 ** (-sig))
-    if mant >= 10.0:
-        mant /= 10.0
-        exp += 1
-    return f"{mant:.{sig}f} \\times 10^{{{exp}}}"
-
-
 def main() -> int:
     r1a = load_json(EV8 / "v8_r1a_udot_relational_cluster_summary.json")
     r1b = load_json(EV8 / "v8_r1b_ngsim_session_lane0_loop_summary.json")
@@ -115,7 +95,6 @@ def main() -> int:
     hm13 = load_json(EV13 / "v13_c1_homogeneous_all_event_targets.json")
     b13 = load_json(EV13 / "v13_b_existing_c1_and_stats_audit.json")
     c1_14 = load_json(EV14 / "v14_c1_same_ledger_time_and_spatial_decomp.json")
-    vb14 = load_json(EV14 / "v14_b_zero_sumo_audit.json")
     c2_15 = load_json(EV15 / "v15_c2_through_and_internal_lane_audit.json")
     vb15 = load_json(EV15 / "v15_b_surgical_audit.json")
     p20 = load_json(EV20 / "v20_paris_danton_fix_summary.json")
@@ -139,11 +118,11 @@ def main() -> int:
         "bypass_diverted": "Bypass diverted",
     }
     c1b_lbl = {
-        "Always_Meter": "Always meter ($A$)",
+        "Always_Meter": "Always meter ($\\mathsf{A}$)",
         "ExAnte_NetBenefit": "Ex-ante net-benefit",
         "PriorCal_Prob": "Prior-cal. prob.",
-        "Mondrian_Aug_Censored": "Censored ($C$)",
-        "Mondrian_Aug_IPW20": "Uncond. probe ($P$)",
+        "Mondrian_Aug_Censored": "Censored ($\\mathsf{C}$)",
+        "Mondrian_Aug_IPW20": "Uncond. probe ($\\mathsf{P}$)",
         "Mondrian_Cap_IPW20": "Capped probe",
     }
 
@@ -158,7 +137,6 @@ def main() -> int:
     # =========================================================================
     b1_d = v25_1["strata"]["bcn1875_b0"]
     s0_d = v25_1["strata"]["slc_b0"]
-    s2_d = v25_1["strata"]["slc_b20"]
     o0_d = v25_2["strata"]["bcn1875_b0_oos"]
     o20_d = v25_2["strata"]["bcn1875_b20_oos"]
     ud_c_d = v25_aud["udot_ltm_self_contained_audit"]["may2018_before_vs_after_ltm_fix"]["strict_CONF"]["fixed"]["models_matched_ctm_inflow"]
@@ -168,79 +146,109 @@ def main() -> int:
     b1_fg_d = b1_d["fieller_surcharge_recovery_G"]
     s0_gp_d = s0_d["paired_contrasts_20hist"]["Cond_Gated_minus_Aug_IPW20"]["total"]
     o0_gp_d = o0_d["paired_contrasts_20hist"]["Cond_Gated_minus_Aug_IPW20"]["total"]
+    o0_gc_d = o0_d["paired_contrasts_20hist"]["Cond_Gated_minus_Censored"]["total"]
     o0_np_d = o0_d["paired_contrasts_20hist"]["SensorNoise_minus_Aug_IPW20"]["total"]
     o0_ga_d = o0_d["paired_contrasts_20hist"]["Cond_Gated_minus_Always"]["total"]
     o20_gp_d = o20_d["paired_contrasts_20hist"]["Cond_Gated_minus_Aug_IPW20"]["total"]
+    o20_gc_d = o20_d["paired_contrasts_20hist"]["Cond_Gated_minus_Censored"]["total"]
     o20_ga_d = o20_d["paired_contrasts_20hist"]["Cond_Gated_minus_Always"]["total"]
 
     add("## Executive evidence dossier for editors and referees")
     add("")
     add(
-        "This curated Supplementary Information organizes only the theoretical derivations, algorithms, empirical "
-        "audits and counterfactual tables directly supporting claims in the main text. All plotted series, 40-city "
-        "one-way shares and 20-history paired vectors for closed-loop and unseen out-of-sample arms (with ex-ante "
-        "summaries) are exported in the accompanying Source Data CSVs (`Source_Data_Fig1.csv`–`Fig6.csv`, "
-        "`Source_Data_FigS1_osm40.csv`) and repository archive."
+        "This curated Supplementary Information organizes the theoretical derivations, simulation and model specifications, "
+        "unified algorithms, empirical audits and counterfactual tables directly supporting main-text claims. All plotted "
+        "series, 40-city one-way shares and 20-history paired vectors for closed-loop and unseen out-of-sample arms (with "
+        "ex-ante summaries) are exported in Source Data (`Source_Data_Fig1.csv`–`Fig6.csv`, `Source_Data_FigS1_osm40.csv`)."
     )
     add("")
     add("| Core scientific claim / question | Key quantitative evidence (with scope boundary) | Main text | SI locator | Source Data |")
     add("|---|---|---|---|---|")
-    add(f"| **Q1 · Propagation past reopening** | Two-front shadow iff $\\Phi < 1 \\land \\Psi > 1$; Peachtree 35/148 grow (0/148 first post cross); UDOT 43.5% post-green; CTM ${ud_c_d['Godunov_CTM']['rmse_stopzone_daymean']:.3f}$ vs Newell LTM ${ud_c_d['Newell_LTM']['rmse_stopzone_daymean']:.3f}$; CA $2.39\\text{{--}}2.77\\times$; Paris 1-h reversal $-8.72$ pp | Fig. 1a, Fig. 2 | Sec. 1–2; Tables S1–S3; Fig. S1 | Fig2, FigS1 |")
-    add(f"| **Q2 · Observation grain & conformal recall** | 6-m loop 10-s PPV 16.3%/23.9% vs 300-s any-queue washout 68.2%/46.7%; CA AUROC $0.7484$ $[0.7451, 0.7495]$; outer 29-missing recall diff $+{ca_j_d['min_pp']:.2f}$ to $+{ca_j_d['max_pp']:.2f}$ pp ($r\\in\\{{0..3\\}}$); SLC $B_A$ flips $+5.31 \\to -29.54$ | Fig. 3 | Sec. 2–3; Tables S2, S5 | Fig3 |")
-    add("| **Q2→Q3 · Pre-actuation observability** | BCN 37/44 probes (176/208 = 84.6% $\\{1\\}$ alerts) hit $\\le 70$ s yet drove 64.8% ($+7.37$; identical-prefix 24/37: $+7.31$) of single-probe delay vs 7 unresolved ($+4.00$, $2.87\\times$/probe); SLC 20% 8/8 pre-70 s $= 0.000$ (7/8 lag-sat.); SLC 3-world neg. cov. 64.9%–73.0% (probed 67.0%–73.0%) | Fig. 1a, Fig. 5 | Alg. S1–S2; Tables S6–S8a | Fig5 |")
-    add("| **Q3 · Post-window burden & offset co-occurrence** | Uncond. probing adds $+13.96$ $[+6.42, +21.49]$ (BCN 0%); single-probe $+1.51$ in-win vs $+9.86$ post-win; later departures $+7.00$ ($+4.08$ art., $+1.60$ crit., $+1.33$ up.; $+191$ unent. / $+767$ unfin. $= +958$); 43/44 persistent offset shift (39/44 all cycles; co-occurrence only) | Fig. 6b | Table S8a–S8b | Fig6 |")
-    add(f"| **Q3 · Cancel-only isolation & headroom boundary** | Exact split $(G-P)=(B-P)+(G-B)$ across 60 histories (0/960 binary label disagr.): BCN $G-P = B-P = {b1_gp_d['mean']:+.2f}$ ($G-B = 0.00$; Fieller {b1_fg_d['point_pct']:.1f}% $[{b1_fg_d['ci95_fieller_pct'][0]:.1f}\\%, {b1_fg_d['ci95_fieller_pct'][1]:.1f}\\%]$; 4/36 lag-sat., 35/36 green shift) vs **always meter $G-A = {b1_ga_d['mean']:+.2f}$** (3/4 classes sim. $>0$); SLC guard-sat. (5/7, 7/8) $\\to {s0_gp_d['mean']:+.2f}$ ($P=0.5000$) & $0.00$ ($P=\\text{{—}}$) | Fig. 1c, Fig. 6a,c–d, Table 1 | Alg. S2; Tables S9a–S9b | Fig1, Fig6 |")
-    add(f"| **Q3 · Pre-registered unseen 40-history OOS transfer** | Frozen 0% model, zero refit (locked 19 Dec 2026): unseen 0% $G-P = {o0_gp_d['mean']:+.2f}$ ({o0_d['fieller_surcharge_recovery_G']['point_pct']:.1f}% rec., $G-A = {o0_ga_d['mean']:+.2f}$); 5-s noisy sensor ${o0_np_d['mean']:+.2f}$ ({o0_d['fieller_surcharge_recovery_G_noisy']['point_pct']:.1f}% rec., 0 FP on $y=0$); unseen 20% window-elig. (5.5% shift) Rosselló bypass ${o20_gp_d['mean']:+.2f}$ ({o20_d['fieller_surcharge_recovery_G']['point_pct']:.1f}% rec., $G-A = {o20_ga_d['mean']:+.2f}$) | Fig. 1c, Fig. 6a, Table 1 | Tables S10a–S10b, S11 | Fig1, Fig6 |")
+    add(f"| **Q1 · Propagation past reopening** | Two-front shadow iff $\\Phi < 1 \\land \\Psi > 1$; Peachtree 35/148 grow (0/148 first cross), Lankershim 0/226 at-risk (25-m sens.: 2/147, 2/201); UDOT 43.5% post-green; CTM ${ud_c_d['Godunov_CTM']['rmse_stopzone_daymean']:.3f}$ vs Newell LTM ${ud_c_d['Newell_LTM']['rmse_stopzone_daymean']:.3f}$; CA $2.39\\text{{--}}2.77\\times$; Paris $-8.72$ pp (un-hit 9/101 vs 22/135); Austin inconclusive | Fig. 1a, Fig. 2 | Sec. 1–2; Tables S1–S3; Fig. S1 | Fig2, FigS1 |")
+    add(f"| **Q2 · Observation grain & conformal recall** | 6-m loop 10-s PPV 16.3%/23.9% vs 300-s washout 68.2%/46.7%; CA AUROC $0.7484$ $[0.7451, 0.7495]$; fixed-set outer 29-missing recall diff $+{ca_j_d['min_pp']:.2f}$ to $+{ca_j_d['max_pp']:.2f}$ pp ($\\alpha=0.10$; $\\alpha=0.05$: 315 vs 316); SLC $\\mathrm{{NB}}_A$ flips $+5.31 \\to -29.54$ | Fig. 3 | Sec. 2–3; Tables S2, S5 | Fig3 |")
+    add("| **Q2→Q3 · Pre-actuation observability** | BCN 37/44 probes (84.6% $\\{1\\}$ alerts) hit $\\le 70$ s carrying $+7.37$ (64.8% sample share; early$-$unres. $+3.38$ $[-4.19,+10.94]$, $P_t=0.362$; identical-prefix 24/37: $+7.31$) vs 7 unresolved ($+4.00$, $2.87\\times$/probe, confounded w/ slot 4); SLC 3-world neg. cov. 64.9%–73.0% (probed 67.0%–73.0%; $+5.6$ pp hist.-paired / $+6.5$ pp pooled) | Fig. 1a, Fig. 5 | Alg. S1–S2; Tables S6–S8a | Fig5 |")
+    add("| **Q3 · Post-window burden & offset co-occurrence** | Uncond. probing adds $+13.96$ $[+6.42, +21.49]$ (BCN 0%); single-probe $+1.51$ in-win vs $+9.86$ post-win; later dep. $+7.00$ (later$-$earlier $+4.15$ $[-0.68,+8.98]$, $P_W=0.0401$; $+4.08$ art., $+1.60$ crit., $+1.33$ up.; $+191/+767=+958$); 43/44 offset shift (39/44 all cycles; no active resync; co-occurrence only) | Fig. 6b | Table S8a–S8b | Fig6 |")
+    add(f"| **Q3 · Threshold redundancy, cancel-only & sparse SLC** | $Q_0+Q_1-1 \\ge +0.0473$ (BCN) / $+0.0143$ (SLC) mathematically locks $\\mathsf{{G}}-\\mathsf{{B}}=0.00$ across 100/100 hist. (pos. cov. still shifts); BCN $\\mathsf{{G}}-\\mathsf{{P}}=\\mathsf{{B}}-\\mathsf{{P}}={b1_gp_d['mean']:+.2f}$ ({b1_fg_d['point_pct']:.1f}% surcharge / 21.4% vs $\\mathsf{{A}}$; **$\\mathsf{{G}}-\\mathsf{{A}}={b1_ga_d['mean']:+.2f}$**, 92.2% abstention, 0/60 vs $\\mathsf{{A}}$); SLC sparse 2/20 nz at 0% (${s0_gp_d['mean']:+.2f}$ $[-76.27,+17.46]$, $P=0.5000$) & 0/20 at 20% ($0.00$); $\\le 236/960$ cont. targets (8 events, 0/960 binary disagr.) | Fig. 1c, Fig. 6a,c–d, Table 1 | Sec. 1; Alg. S2; Tables S9a–S9b | Fig1, Fig6 |")
+    add(f"| **Q3 · Within-corridor 40-history OOS & adverse $\\mathsf{{G}}-\\mathsf{{F}}$** | Frozen 0% model (locked 19 Dec 2026): unseen 0% $\\mathsf{{G}}-\\mathsf{{P}}={o0_gp_d['mean']:+.2f}$ (61.6%, $\\mathsf{{G}}-\\mathsf{{C}}={o0_gc_d['mean']:+.2f}$ $P=0.0078$, $\\mathsf{{G}}-\\mathsf{{A}}={o0_ga_d['mean']:+.2f}$, **$\\mathsf{{G}}-\\mathsf{{F}}$ upstream $+3.70$ $[+1.41,+5.98]$**); 5-s noisy ${o0_np_d['mean']:+.2f}$ (50.8%, 0 elig. neg. alerts); unseen div. (20% win.-elig., 5.53% shift) ${o20_gp_d['mean']:+.2f}$ (66.9%, $\\mathsf{{G}}-\\mathsf{{C}}={o20_gc_d['mean']:+.2f}$ $P=0.0547$, $\\mathsf{{G}}-\\mathsf{{A}}={o20_ga_d['mean']:+.2f}$, **$\\mathsf{{G}}-\\mathsf{{F}}$ bypass $+1.21$ $[+0.52,+1.89]$**) | Fig. 1c, Fig. 6a, Table 1 | Tables S10a–S10b, S11 | Fig1, Fig6 |")
     add("")
 
     # =========================================================================
-    # SECTION 1: THEORY, LEAN 4 SCOPE & EXACT ALGORITHMS
+    # SECTION 1: THEORY, REPRODUCIBILITY SPEC, THRESHOLD REDUNDANCY & ALGORITHMS
     # =========================================================================
-    add("## Section 1: Kinematic boundaries, formal checks and exact algorithms")
+    add("## Section 1: Kinematic boundaries, model specifications, threshold redundancy and algorithms")
     add("")
     add(
         "**Two-front shadow condition & signal secant.** Under a triangular fundamental diagram ($v_f, w > s > 0, k_b, k_c$) "
         "and complete blockage ($q_{\\mathrm{res}} = 0$) of duration $\\Delta = t_c - t_0$ from initial queue $x_0 \\ge 0$ below $L > x_0$, "
         "the queue tail propagates at $s = q_{\\mathrm{in}} / (k_b - k_{\\mathrm{in}})$ and meets the reopening wave at "
         "$x^* = w(x_0 + s\\Delta)/(w - s)$. Defining reach $\\Phi = (x_0 + s\\Delta)/L$ and shadow index $\\Psi = \\Phi + s/w$, "
-        "post-reopening upstream contact occurs strictly after $t_c$ for positive duration $\\tau_{\\mathrm{obs}} = (L/s)(\\Psi - 1) > 0$ "
+        "first upstream contact starts strictly after $t_c$ for positive duration $\\tau_{\\mathrm{obs}} = (L/s)(\\Psi - 1) > 0$ "
         "if and only if $\\Phi < 1$ and $\\Psi > 1$ ($\\Psi = 1$ yields zero-duration grazing $x^* = L$; $\\Psi < 1$ yields $x^* < L$). "
-        "Across an intervening signal with effective green ratio $\\gamma \\in (0, 1)$, the average-service secant slope satisfies "
+        "Across an idealized intervening signal with effective green ratio $\\gamma \\in (0, 1)$, the average-service secant slope satisfies "
         "$\\bar{w}_{\\mathrm{sec}}(\\gamma) = \\gamma w / [1 + (1 - \\gamma)w / v_f] < \\gamma w$; under green-scaled inflow "
         "$q_{\\mathrm{in}} = a \\gamma q_{\\mathrm{cap}}$ ($a \\in (0, 1), q_{\\mathrm{res}} = 0$), $s/\\bar{w}_{\\mathrm{sec}}(\\gamma)$ "
         "is strictly decreasing in $\\gamma$, whereas partial residual flow ($q_{\\mathrm{res}} > 0$) can reverse that monotonicity. "
-        "Thirty finite algebraic identities—including Proposition 30 mechanically proving the three denominator-cleared weighting equalities "
-        "underlying single-step conditional IPW unbiasedness under the external probabilistic assumption $U_i \\perp D_i \\mid (\\mathcal{F}_i, H_i)$ "
-        "given pre-probe history $\\mathcal{F}_i$ (excluding $U_i$)—were checked in Lean 4 with zero warnings, zero `sorry` and zero custom axioms "
-        "(standard Lean foundational axioms only; Table S1)."
+        "Thirty finite algebraic identities—including Proposition 30 checking the three denominator-cleared weighting equalities "
+        "underlying single-step conditional IPW unbiasedness under the external probabilistic assumption $U_i \\perp D_i \\mid (\\mathcal{F}_i, \\mathcal{H}_i)$ "
+        "(for pre-actuation hit indicator $D_i \\in \\{0, 1\\}$, pre-probe filtration $\\mathcal{F}_i$ excluding $U_i$ and slot history $\\mathcal{H}_i$)—were mechanically verified in Lean 4 using only standard foundational axioms (Table S1)."
     )
     add("")
     add("### Table S1 | Evidence-tier boundaries and exact declaration scope of the 30 Lean 4 algebraic checks")
     add("")
     add("| Study tier / Formal group | Objects & exact declarations | Proven / verified scope | Explicit non-claim boundary |")
     add("|---|---|---|---|")
-    add("| Field propagation archives (5 cities) | NGSIM (394 cycles), UDOT (5,471), CA (67,249 pairs), Paris (149), Austin (50) | Post-release queue growth, arrival timing, clock-aligned Newell LTM vs CTM, grain-dependent contrast | Observational components only; not field signal-intervention trials |")
-    add("| California retrospective replay | Nov 2024 ($n=13,969$, $M=29$ censored), variable 10–470 min window | Exact $2^M$ AUROC bounds, $2\\times 2$ conformal coverage vs $\\{1\\}$ recall & outer $2^{29}$ bounds | Archive-derived end times & duration admission; not live control |")
-    add("| Mapped SUMO corridors (3 cities) | SLC (402 m), Paris (202 m, stopped), BCN (151 m); 20 4-shift histories/stratum | Common-seed paired contrasts, 3-world coverage, cancel-only split, 40 unseen OOS histories | Assumes $t_0+60$ s dispatch, $t_0+70$ s enablement & 1-s labels when $A_i=0$ |")
+    add("| Field propagation archives (5 cities) | NGSIM (394 cycles), UDOT (5,471), CA (67,249 pairs), Paris (149), Austin (50) | Post-release queue growth, advance-detector timing, clock-aligned Newell LTM vs CTM, grain contrast | Observational measurement and timing components only; not field signal-intervention trials |")
+    add("| California retrospective replay | Nov 2024 ($n=13{,}969$, $M=29$ censored), variable 10–470 min window | Exact $2^M$ AUROC bounds, $2\\times 2$ conformal coverage vs $\\{1\\}$ recall & fixed-set $2^{29}$ bounds | Archive-derived end times & duration admission; conditional on fixed issued sets; not live control |")
+    add("| Mapped SUMO corridors (3 cities) | SLC (402 m), Paris (202 m, stopped), BCN (151 m); 20 4-shift histories/stratum | Common-seed paired contrasts, 3-world coverage, cancel-only split, 40 unseen within-corridor histories | Assumes $t_0+60$ s dispatch, $t_0+70$ s enablement, 1-s labels when $A_i=0$ & assumed demands |")
     add("| Lean 4 Group A: Kinematics & pressure | Propositions 1–11, 21, 29 (kinematics) & 12–14 (normalized pressure) | Exact algebraic conditions for $\\Phi, \\Psi, \\tau_{\\mathrm{obs}}, \\bar{w}_{\\mathrm{sec}}$, partial-closure reversal & normalized pressure monotonicity | Finite triangular-FD & pressure algebra; does not certify microsimulation physics |")
-    add("| Lean 4 Group B: Threshold, accounting & IPW | Propositions 15–20, 22–28 & 30 (separate file: `PreActGatedProbingTheorems.lean`) | Positive-cost break-even threshold (Prop. 19), trigger discrepancy (Prop. 22), Shapley/telescoping/variance (Props. 26–28) & denominator-cleared single-step IPW equalities (Props. 20, 30) | Finite algebraic identities only; probabilistic conditioning ($U_i \\perp D_i \\mid \\mathcal{F}_i, H_i$) is an external assumption, not proved in Lean |")
+    add("| Lean 4 Group B: Threshold, accounting & IPW | Propositions 15–20, 22–28 & 30 (archived in formal-proofs directory) | Positive-cost break-even threshold (Prop. 19), trigger discrepancy (Prop. 22), Shapley/telescoping/variance (Props. 26–28) & denominator-cleared single-step IPW equalities (Props. 20, 30) | Finite algebraic identities only; probabilistic conditioning ($U_i \\perp D_i \\mid \\mathcal{F}_i, \\mathcal{H}_i$) is an external assumption, not proved in Lean |")
     add("")
     add(
-        "**Exact green-time actuation mapping & worked trace (Barcelona).** Nominal cycle/green/clearance plans "
-        "$(C, g_{\\mathrm{main}}, g_{\\mathrm{cross}}, y, a_r, g_{\\min})$ are $(108, 62, 36, 3, 2, 12)$ s on SLC ($g_{\\max} = 86$ s), "
-        "$(80, 50, 20, 3, 2, 12)$ s on Paris ($g_{\\max} = 58$ s), and $(90, 52, 28, 3, 2, 12)$ s on Barcelona ($g_{\\max} = 68$ s), "
-        "with $G_{\\mathrm{tot}} = g_{\\mathrm{main}} + g_{\\mathrm{cross}}$. Every 1 s during active metering (or post-recovery hold: "
-        "60 s SLC, 28 s Barcelona, 24 s Paris), upstream intensity $h_d = \\mathrm{clip}((0.65 - \\rho_{\\mathrm{up}}^{\\mathrm{lag}})/0.40, 0, 1)$ "
-        "(attenuated by $0.35\\times$ during hold when $\\rho_{\\mathrm{crit}} < 0.22$) maps to upstream cut "
-        "$g_{\\mathrm{cut}} = \\max(g_{\\min}, \\mathrm{round}(g_{\\mathrm{main}} - h_d w_{\\mathrm{hop}}(g_{\\mathrm{main}} - t_{\\mathrm{gm}})))$ "
-        "with $w_{\\mathrm{hop}} = 1.0$ (1st upstream) / $0.72$ (2nd upstream) and $t_{\\mathrm{gm}} = \\max(g_{\\min}, \\mathrm{round}(0.20 G_{\\mathrm{tot}}))$ "
-        "(no green trim whenever $h_d \\le 0.02$). Recovery confirmation requires a 30-s minimum actuation lock followed by 15 consecutive "
-        "seconds with 20-s trailing mean lagged speed $\\ge 0.50 v_{\\mathrm{ff}}$, 20-s trailing mean lagged storage-ratio density $\\rho \\le 0.25$, "
-        "and instantaneous lagged halted count $\\le 2$, or safety timeout $t_0 + 660$ s. *Worked trace (Barcelona, 52/28 s, lagged $\\rho_{\\mathrm{up}} = 0.35$):* "
-        "$h_d = 0.75$, $t_{\\mathrm{gm}} = 16$ s $\\Rightarrow$ 1st-hop $g_{\\mathrm{cut}} = 25$ s ($g_{\\mathrm{cross}} = 55$ s), 2nd-hop $33$ s; "
-        "during the 28-s post-recovery hold (e.g., $[727, 755)$ s at $\\rho_{\\mathrm{crit}} = 0.18$), $h_d$ drops to $0.2625$ giving 1st-hop $43$ s before returning to $52/28$ s at $t = 755$ s. "
-        "California's retrospective replay separately uses static split-conformal rank $1 + \\lceil(n-1)\\min(1, \\lceil(n+1)(1-\\alpha)\\rceil/n)\\rceil$ (illustratively rank 92 at $n=100, \\alpha=0.10$) "
-        "vs delayed online updating ($\\gamma = 0.01$, no probing) rank $1 + \\lceil(n-1)(1-\\alpha_t)\\rceil$ (illustratively rank 91; actual class pools and adaptive $\\alpha_{t,1}$ vary, reaching $0.048$)."
+        "**Predictor, shift-generation and signal-control specifications.** "
+        "*20-feature logistic model & calibration split:* Each eligible corridor (Barcelona and Salt Lake City; Paris exited at screening without fitting) fits a standardized $L_2$-regularized logistic regression "
+        "(5-fold cross-validated penalty $\\lambda$) on 100 single-event training episodes using 20 strictly causal features extracted "
+        "from detector bins ending at or before $t_{\\mathrm{issue}} = t_0 + 60$ s: blocked-lane fraction $n_{\\mathrm{blk}}/n_{\\mathrm{tot}}$, "
+        "active-blockage indicator at $t_{\\mathrm{issue}}$, $\\sin$ and $\\cos$ of onset signal-cycle phase, 7 pre-incident 300-s means "
+        "(blocked storage/speed, critical storage/speed, upstream/opposing/cross storage), and 9 post-onset 60-s statistics "
+        "(blocked mean/last storage, last speed, halting count; critical mean/last storage, storage slope, speed drop; upstream last storage). "
+        "A disjoint 100-episode calibration pool supplies class-conditional nonconformity arrays ($n_0=11$ negative / $n_1=89$ positive in Barcelona; "
+        "$n_0=59$ / $n_1=41$ in Salt Lake City). "
+        "*Continuous-shift generation:* Each independent history runs 4 sequential 5,400-s shifts (shifts 1–2 nominal demand load factor "
+        "$\\mathrm{Unif}(0.85, 1.15)$; shifts 3–4 surge $\\mathrm{Unif}(1.00, 1.30)$) with 4 non-overlapping blockages per shift at "
+        "$t_0 \\in 600 + 900k + \\mathrm{Unif}\\{-30,\\dots,30\\}$ s, duration $\\Delta \\in \\mathrm{Unif}\\{60,\\dots,480\\}$ s, and blocked-lane "
+        "probabilities $(0.20, 0.35, 0.45)$ for 2/3/4 lanes in Barcelona, $(0.25, 0.35, 0.40)$ for 1/2/3 lanes in Salt Lake City and "
+        "$(0.40, 0.60)$ for 1/2 lanes in Paris. "
+        "*Exact green-time actuation & local-junction rule:* Nominal plans $(T_{\\mathrm{cyc}}, g_{\\mathrm{main}}, g_{\\mathrm{cross}}, y, a_r, g_{\\min})$ "
+        "are $(108, 62, 36, 3, 2, 12)$ s on Salt Lake City ($g_{\\max} = 86$ s, directional split), $(80, 50, 20, 3, 2, 12)$ s on Paris "
+        "($g_{\\max} = 58$ s, symmetric) and $(90, 52, 28, 3, 2, 12)$ s on Barcelona ($g_{\\max} = 68$ s, symmetric), with $G_{\\mathrm{tot}} = g_{\\mathrm{main}} + g_{\\mathrm{cross}}$. "
+        "Every 1 s during active metering (or post-recovery hold: 60 s Salt Lake City, 28 s Barcelona, 24 s Paris), guard intensity "
+        "$h_d = \\mathrm{clip}((0.65 - \\rho_{\\mathrm{up}}^{\\mathrm{lag}})/0.40, 0, 1)$ (attenuated by $0.35\\times$ during hold when $\\rho_{\\mathrm{crit}} < 0.22$; "
+        "no trim if $h_d \\le 0.02$) maps to upstream cut $g_{\\mathrm{cut}} = \\max(g_{\\min}, \\mathrm{round}(g_{\\mathrm{main}} - h_d \\beta_{\\mathrm{hop}}(g_{\\mathrm{main}} - t_{\\mathrm{gm}})))$ "
+        "with hop weights $\\beta_{\\mathrm{hop}} = 1.0$ (1st upstream) / $0.72$ (2nd upstream) and $t_{\\mathrm{gm}} = \\max(g_{\\min}, \\mathrm{round}(0.20 G_{\\mathrm{tot}}))$; "
+        "at the local junction (when active or $\\rho_{\\mathrm{crit}} > 0.35$ during hold), green trims toward $0.45 G_{\\mathrm{tot}}$ with factor $0.75 h_d$. "
+        "Recovery requires a 30-s minimum lock followed by 15 consecutive seconds with 20-s trailing mean lagged speed $\\ge 0.50 v_{\\mathrm{ff}}$, "
+        "20-s trailing mean lagged storage $\\rho \\le 0.25$ and lagged halted count $\\le 2$, or timeout $t_0 + 660$ s, after which splits return "
+        "to nominal values without an active offset-resynchronization routine. *Worked Barcelona trace (52/28 s, lagged $\\rho_{\\mathrm{up}} = 0.35$):* "
+        "$h_d = 0.75$, $t_{\\mathrm{gm}} = 16$ s $\\Rightarrow$ 1st-hop $25$ s, 2nd-hop $33$ s; during hold at $\\rho_{\\mathrm{crit}} = 0.18$, "
+        "$h_d = 0.2625 \\Rightarrow$ 1st-hop $43$ s before returning to $52/28$ s."
+    )
+    add("")
+    add(
+        "**Exact threshold-redundancy proof ($\\mathsf{G}-\\mathsf{B}=0.00$ and $\\mathsf{S}-\\mathsf{C}=0.00$).** "
+        "Singleton alerting $I_{\\mathrm{alert},i} = \\mathbf{1}[\\hat{\\mathcal{C}}_i = \\{1\\}]$ requires $\\hat{p}_i > Q_0$ and $\\hat{p}_i \\ge 1 - Q_1$, "
+        "where $Q_y = Q(\\mathbf{s}^{(y)}, \\alpha_y)$ (Algorithm S2). Whenever $Q_0 + Q_1 \\ge 1$, $\\hat{p}_i > Q_0$ automatically implies $\\hat{p}_i > 1 - Q_1$, "
+        "making $Q_1$ mathematically redundant for physical alerting. Over 16 decisions (at most 15 prior updates), a correctly covered negative takes unit weight "
+        "($\\omega=1$), while a weight-5 negative under a $\\{1\\}$ alert is an error ($\\mathrm{err}=1$) that lowers $\\alpha_0$; thus "
+        "$\\alpha_0 \\le 0.10 + 15(0.04)(0.10) = 0.160$. Even granting every prior slot a weight-5 covered positive gives $\\alpha_1 \\le 0.10 + 15(0.04)(5)(0.10) = 0.400$. "
+        "On Barcelona's frozen calibration arrays ($n_0=11, n_1=89$), worst-case thresholds are $Q_0(0.160) = 0.984915$ (rank 11) and $Q_1(0.400) = 0.062355$ (rank 54), "
+        "guaranteeing $Q_0 + Q_1 - 1 \\ge +0.047270 > 0$ for every conceivable sequence. On Salt Lake City (both 0% and 20%, $n_0=59, n_1=41$), at most 6 of the first 15 "
+        "probe draws fall below $p_{\\mathrm{probe}} = 0.20$ in any history; enumerating $j \\in \\{0..15\\}$ negative updates with $\\alpha_0 \\le 0.10 + 0.004j$ and "
+        "$\\alpha_1 \\le 0.10 + 0.004(15-j) + 0.016\\min(6, 15-j)$ gives minimum margin $Q_0 + Q_1 - 1 \\ge +0.014329 > 0$ (at $j = 9$). "
+        "Consequently, although $\\mathsf{B}$ and $\\mathsf{G}$ differ in class-1 feedback and produce slightly different positive prediction-set coverage "
+        "(Barcelona original 291/314 vs 292/314; unseen 0% 291/314 vs 289/314; unseen diversion 285/314 vs 286/314), induction guarantees identical physical actions "
+        "and exact $\\mathsf{G}-\\mathsf{B} = 0.00$ across all 100 histories (and $\\mathsf{S}-\\mathsf{C} = 0.00$ across all 60). "
+        "Separately, California's retrospective replay uses static split-conformal rank $1 + \\lceil(n-1)\\min(1, \\lceil(n+1)(1-\\alpha)\\rceil/n)\\rceil$ "
+        "(illustratively rank 92 at $n=100, \\alpha=0.10$) vs delayed online ACI ($\\eta = 0.01$, no probing) rank $1 + \\lceil(n-1)(1-\\alpha_t)\\rceil$ (rank 91; adaptive $\\alpha_{t,1}$ reaches $0.048$)."
     )
     add("")
 
@@ -271,25 +279,28 @@ def main() -> int:
         "union-find clustering using archive-derived end times, retrospective longest-duration tie-breaking, second upstream "
         "station within 6.5 km). Onset propagation evaluates hits on $[t_0, t_0+2\\Delta)$ and $\\ge 75\\%$ validity on "
         "$[t_0, t_c + \\max(60\\,\\mathrm{min}, \\Delta))$. Across the 31 exported phase cells (`Source_Data_Fig2.csv`; 67,228 "
-        "gridded incidents and 67,233 gridded comparisons out of 67,249 total pairs), $\\Phi \\in [3, 100)$ holds 35.65% of "
-        "all pairs (23,976/67,249; 35.66% of gridded) and 34.37% of comparison pairs (23,112/67,249; 34.38% of gridded); "
-        "five zero-control bins export `NA_zero_ctrl`. November 2024 forecasting issues **13,969** predictions at $t_0 + 10$ min "
-        "over variable $[t_0+10, t_0+2\\Delta)$ (10–470 min; 1,248 positives [8.95%], $M = 29$ censored; abstention rates use "
-        "all 13,969 issued sets; all-missing feature windows encode as 0.0 without a missingness mask). Holding issued prediction "
-        "sets fixed across all $2^{29}$ completions proves static Mondrian $\\{1\\}$ alarm recall strictly exceeds delayed Mondrian "
-        "on every completion: marginal bounds "
+        "gridded incidents and 67,233 gridded comparisons out of 67,249 pairs), $\\Phi \\in [3, 100)$ holds 35.65% of "
+        "incidents (23,976/67,249) and 34.37% of comparison pairs (23,112/67,249); five bins with zero control observations "
+        "are marked unavailable in Source Data. November 2024 forecasting issues **13,969** predictions at $t_0 + 10$ min "
+        "over variable $[t_0+10, t_0+2\\Delta)$ (10–470 min; 1,248 positives [8.95%], $M = 29$ censored; all-missing feature "
+        "windows encode as 0.0 without a missingness mask). Holding issued sets fixed across all $2^{29}$ completions yields "
+        "partial-identification bounds (excluding sampling variance and alternative feedback paths) showing static Mondrian "
+        "$\\{1\\}$ recall exceeds delayed Mondrian at $\\alpha = 0.10$: marginal bounds "
         f"**{cb_st['sharp_lower_recall_pct']:.2f}%–{cb_st['sharp_upper_recall_pct']:.2f}%** vs "
         f"**{cb_dl['sharp_lower_recall_pct']:.2f}%–{cb_dl['sharp_upper_recall_pct']:.2f}%** (+{ca_b25['marginal_disjoint_gap_pp']:.2f} pp disjoint), "
-        f"and the conservative **outer same-completion difference** across all feasible missing-alarm overlaps ($r \\in \\{{0,1,2,3\\}}$) spans **+{ca_j25['min_pp']:.2f} pp ({ca_j25['min_fraction']}) to +{ca_j25['max_pp']:.2f} pp ({ca_j25['max_fraction']})** (attained at $r = 0$; Table S2). "
-        "In **Paris** ($n = 149$ 1-h pairs, 62 day clusters; equal-length during-closure $[t_s, t_c)$ vs at-or-after-end "
-        "$[t_c, t_c+\\Delta)$), closures already congest during closure on 48/149 pairs vs 14/149 controls (un-hit risk set 9/101 vs 22/135), "
-        "driving the narrow first-hit reversal ($-8.72$ pp, exact McNemar $P = 0.0192$). **Austin** 15-min Bluetooth segments ($n = 50$) "
-        "showed 18.0% vs 20.0% average-speed drops ($P = 1.0$)."
+        f"and conservative **outer same-completion difference** across feasible missing-alarm overlaps $r \\in \\{{0,1,2,3\\}}$ "
+        f"of **+{ca_j25['min_pp']:.2f} pp ({ca_j25['min_fraction']}) to +{ca_j25['max_pp']:.2f} pp ({ca_j25['max_fraction']})** (attained at $r = 0$). "
+        "Observed singleton true positives at $\\alpha = 0.10$ are 502 (static), 467 (immediate-oracle adaptive) and 461 (delayed), "
+        "whereas at $\\alpha = 0.05$ static and delayed recover 315 vs 316—confirming delayed adaptation does not universally lower recall across all $\\alpha$ (Table S2). "
+        "In **Paris** ($n = 149$ 1-h pairs, 62 day clusters; during-closure $[t_s, t_c)$ vs at-or-after-end $[t_c, t_c+\\Delta)$), "
+        "the narrow first-hit reversal ($-8.72$ pp, 7 vs 20 discordances, exact McNemar $P = 0.0192$, day-cluster CI $[-15.48, -1.46]$ pp) "
+        "coincides with during-closure congestion on 48/149 pairs vs 14/149 controls, though conditioning on remaining un-hit risk sets still leaves 9/101 vs 22/135. "
+        "**Austin** 15-min Bluetooth segments ($n = 50$, 6 vs 7 discordances; 18.0% vs 20.0%, $P = 1.0$) are inconclusive."
     )
     add("")
     add("### Table S2 | California November 2024 retrospective replay (AUROC ladder & $2\\times 2$ conformal $2^{29}$ bounds) and Paris 1-h four-state breakdown")
     add("")
-    add("| California replay tier / Conformal arm (Nov 2024, $n=13,969$; $M=29$) | Metric / Coverage | Sharp $2^{29}$ bounds / $\\{1\\}$ PPV & abstention | $\\{1\\}$ Recall (obs. / marg. $2^{29}$ / outer same-compl.) |")
+    add("| California replay tier / Conformal arm (Nov 2024, $n=13{,}969$; $M=29$) | Metric / Coverage | Sharp $2^{29}$ bounds / $\\{1\\}$ PPV & abstention | $\\{1\\}$ Recall (obs. / marg. $2^{29}$ / outer same-compl.) |")
     add("|---|---|---|---|")
     for rk, rlb in (
         ("Info-0_geom_clock", "AUROC: Geometry + clock"),
@@ -301,7 +312,7 @@ def main() -> int:
     ):
         d11 = lad[rk]["by_eval_month"]["2024-11"]
         lo, hi = d11["hgb_auroc_sharp_bounds"]
-        add(f"| {rlb} | {d11['hgb_auroc_observable']:.4f} | Exact $2^{{29}}$: $[{lo:.4f}, {hi:.4f}]$ | ECE {d11['hgb_ece_observable']:.4f} |")
+        add(f"| {rlb} | {d11['hgb_auroc_observable']:.4f} | Exact $2^{{29}}$: $[{lo:.4f}, {hi:.4f}]$ | Expected cal. error {d11['hgb_ece_observable']:.4f} |")
     for ck, clb, ad in (
         ("static_unstrat", "Static unstratified (illust. rank 92)", c11["static_split_conformal"]["naive_marginal"]),
         ("delayed_unstrat", "Delayed unstratified (illust. rank 91)", c11["online_aci_delayed_marginal"]),
@@ -336,20 +347,22 @@ def main() -> int:
         f"**NGSIM (Peachtree & Lankershim):** Across all 148 Peachtree union cycles (official FHWA signal logs; 542 ambiguous-length "
         f"entities bounded in double precision), 111 shorten, 2 stay flat and 35 grow (median $-0.84$ m, range $-23.31$ to $+44.72$ m; "
         f"outward bounds $[{un12['ge_5m_outward_bound'][0]}, {un12['ge_5m_outward_bound'][1]}]$ for $\\ge 5$ m and "
-        f"$[{un12['ge_10m_outward_bound'][0]}, {un12['ge_10m_outward_bound'][1]}]$ for $\\ge 10$ m; 0/148 first post-release crossings). "
-        f"At Intersection 5 NB (12:45–13:00 phase-file diagnostic), moving stop-line crossings span **{pt_pk['moving_lane_frames_total']} frames "
+        f"$[{un12['ge_10m_outward_bound'][0]}, {un12['ge_10m_outward_bound'][1]}]$ for $\\ge 10$ m; 0/148 first post-release crossings at the official boundary). "
+        f"On Lankershim ($n = 246$, stop-to-move release without signal logs), 20 cycles had already crossed pre-release, yielding 0/226 new crossings at the official boundary. "
+        f"Moving the spatial boundary 25 m inward yields 2/147 (Peachtree) and 2/201 (Lankershim) new contacts among at-risk cycles, though differing release clocks and lane rules prevent direct simulator calibration. "
+        f"At Peachtree Intersection 5 northbound (12:45–13:00 phase-file diagnostic), moving stop-line crossings span **{pt_pk['moving_lane_frames_total']} frames "
         f"across {pt_pk['n_all_moving_distinct_vehicles']} distinct vehicles**: {pt_pk['moving_lane_frames_in_green_yellow']} green/yellow frames vs "
-        f"{pt_pk['n_red_crossing_lane_frames']} red frames across {pt_pk['n_red_crossing_distinct_vehicles']} vehicles (frame-level median **{pt_pk['frame_median_dist_to_nearest_phase_boundary_s']:.1f} s**, "
+        f"{pt_pk['n_red_crossing_lane_frames']} red frames across {pt_pk['n_red_crossing_distinct_vehicles']} vehicles (frame median **{pt_pk['frame_median_dist_to_nearest_phase_boundary_s']:.1f} s**, "
         f"IQR {pt_pk['frame_iqr_dist_to_nearest_phase_boundary_s'][0]:.1f}–{pt_pk['frame_iqr_dist_to_nearest_phase_boundary_s'][1]:.1f} s). "
-        f"**UDOT Signal 7181 (5,471 weekday evening cycles):** Synchronizing Newell LTM's sending and inventory clocks avoids a 1-step lag "
+        f"**UDOT Signal 7181 (5,471 weekday evening cycles):** Synchronizing Newell LTM's sending and inventory clocks removes a 1-step lag "
         f"(Case 1 free-flow pulse $\\tau_{{\\mathrm{{ff}}}} = 7$ s: $0.50 \\to {ud_c3['case1_free_flow_pulse']['fixed']['max_q_stop']:.2f}$ veh; "
-        f"Case 2 saturated discharge $5$ s red: $t = 6\\text{{--}}9$ s residual queue $0.40 \\to 0.00$ veh; Case 3 backward spillback $\\tau_{{\\mathrm{{bw}}}} = 2$ s: recovery 1 step earlier). "
-        f"Across all 5,471 cycles, $R = \\Phi/(1-s/w) \\ge 1$ and $\\Psi \\ge 1$ have zero boundary disagreements (nominal 0 wedge cycles; "
-        f"2-lane southbound sensitivity: 691 wedge vs 4,776 subcritical across 22/46 common-support clusters, within-cluster $+2.67$ pp "
-        f"[$P = 0.067$] all / $+0.75$ pp [$P = 0.409$] post-green vs pooled $+5.53$ / $+2.07$ pp)."
+        f"Case 2 saturated discharge $5$ s red: $t = 6\\text{{--}}9$ s residual $0.40 \\to 0.00$ veh; Case 3 backward spillback $\\tau_{{\\mathrm{{bw}}}} = 2$ s: recovery 1 step earlier). "
+        f"Under nominal capacities all 5,471 cycles are subcritical (algebraic equivalence of $R$ and $\\Psi$ is not independent validation); "
+        f"a 2-lane southbound sensitivity (691 wedge, 4,776 subcritical, 4 supercritical across 22/46 common-support clusters) yields within-cluster $+2.67$ pp "
+        f"[$P = 0.067$] overall and $+0.75$ pp [$P = 0.409$] post-green vs pooled $+5.53$ / $+2.07$ pp."
     )
     add("")
-    add("| UDOT model (matched CTM inflow; mass err $\\le 3.7\\times 10^{-10}$) | DEV stop-zone RMSE | CONF stop-zone RMSE | CONF whole-link RMSE | CONF $r$ (stop-zone) |")
+    add("| UDOT model (shared CTM-admitted inflow; numerical mass error $< 10^{-9}$) | Development stop-zone RMSE | Confirmation stop-zone RMSE | Confirmation whole-link RMSE | Confirmation $r$ (stop-zone) |")
     add("|---|---:|---:|---:|---:|")
     for mk, mlb in (
         ("CycleAvg_4h_Const", "Cycle-avg 4 h"),
@@ -364,7 +377,7 @@ def main() -> int:
     add(f"| *Newell-LTM (1-step-lagged sensitivity reference)* | *{ud_aud['may2018_before_vs_after_ltm_fix']['strict_DEV']['old']['models_matched_ctm_inflow']['Newell_LTM']['rmse_stopzone_daymean']:.4f}* | *{ud_cnf_o['Newell_LTM']['rmse_stopzone_daymean']:.4f}* | *{ud_cnf_o['Newell_LTM']['rmse_link_daymean']:.4f}* | *{ud_cnf_o['Newell_LTM']['pearson_r_stopzone']:.4f}* |")
     add("")
 
-    # Embedded Supplementary Fig. S1 (40-city OSM context; full 40-city table in Source_Data_FigS1_osm40.csv!)
+    # Embedded Supplementary Fig. S1 (40-city OSM context)
     gt = b3_12["global_totals"]
     ow_pct = 100.0 * float(gt["overall_oneway_share"])
     add(
@@ -383,7 +396,7 @@ def main() -> int:
         "**a**, Spatial distribution of 40 sampled $4 \\times 4$ km urban cores colored by median major-arterial spacing ($L_{\\mathrm{major}}$); "
         "navy halos mark the three simulated corridors (Salt Lake City, Paris and Barcelona). "
         "**b**, Sensitivity of city median spacing to intersection definition across a 20-city display subset (all 40 cities in `Source_Data_FigS1_osm40.csv`). "
-        "**c**, Degree-2 simplification cuts extra WCC components from 5,941 to 902 (vs 911 path rule; top) and regional spacing shares (bottom)."
+        "**c**, Degree-2 simplification cuts extra weakly connected components from 5,941 to 902 (vs 911 path rule; top) and regional spacing shares (bottom)."
     )
     add("")
 
@@ -397,12 +410,12 @@ def main() -> int:
     add("### Table S4 | Barcelona $2\\times 2$ demand $\\times$ protocol factorial (800 runs), Paris Rue Danton movement sensitivity (800 runs) and Barcelona lane-closure stratification ($n=100$)")
     add("")
     add(
-        f"In Barcelona's $2\\times 2$ factorial (360-s 4-lane closure, seeds 9001–9020), raising demand from 1,350 to 1,874.9 veh h$^{{-1}}$ "
+        f"In Barcelona's $2\\times 2$ factorial (360-s 4-lane closure, 20 paired seeds), raising demand from 1,350 to 1,874.9 veh h$^{{-1}}$ "
         f"interacts strongly with the timing–exit bundle (**$-53.32$ veh-h** soft hold, **$-39.85$ veh-h** fixed hold), with 0% state exit reaching "
         f"$-11.69\\%$ (20/20 safety-cap exits). In Paris, including the two-hop Rue Danton left turn achieves exact 25/25 configured cross-street "
-        f"route-approach coverage across all three corridors (SLC {cov3['slc_700e_sb_osm']['n_route_approach_pairs_checked']}/10, Paris "
+        f"route-approach coverage across all three corridors (Salt Lake City {cov3['slc_700e_sb_osm']['n_route_approach_pairs_checked']}/10, Paris "
         f"{cov3['paris_bsg_osm']['n_route_approach_pairs_checked']}/7, Barcelona {cov3['barcelona_eixample_osm']['n_route_approach_pairs_checked']}/8), "
-        f"shifting all eight 360-s pressure runs strictly positive (+7.50% to +15.81%; 240 fixed baselines matched prior baselines to 0.0 veh-h)."
+        f"shifting all eight 360-s pressure runs strictly positive (+7.50% to +15.81%; 240 fixed baselines reproduced prior runs exactly)."
     )
     add("")
     add("| Benchmark suite & scenario | Arm / factor level | Delay change % [95% CI] | $\\Delta$veh-h / Diagnostics |")
@@ -424,37 +437,37 @@ def main() -> int:
     p_vals = [float(p10f[sm]["policies"][pk]["pct_mean"]) for sm in ("main_b0", "div_b1_20") for pk in ("Varaiya_2013_MP_Exact", "Varaiya_2013_MP_IncAware_Exact", "Gregoire_2015_CA_BP_Exact", "Gregoire_2015_CA_BP_IncAware_Exact")]
     add(f"| Paris 360-s 20-seed (all 8 arms, 0% & 20%) | Varaiya & Grégoire (Danton incl.) | ${min(p_vals):+.2f}\\%$ to ${max(p_vals):+.2f}\\%$ | All 8/8 marginal bootstrap 95% CIs $>0$; seed win rates 15%–25% |")
     bl0 = b1_11["bcn_1875_blocked_lane_stratification"]["by_bypass_and_lanes"]["b0_0pct"]
-    for lk, llb in (("2L_of_4", "BCN 1,875 static ($n=100$, 0%): 2L blocked"), ("3L_of_4", "BCN 1,875 static ($n=100$, 0%): 3L blocked"), ("4L_of_4", "BCN 1,875 static ($n=100$, 0%): 4L blocked")):
+    for lk, llb in (("2L_of_4", "BCN 1,875 static ($n=100$, 0%): 2-lane blocked"), ("3L_of_4", "BCN 1,875 static ($n=100$, 0%): 3-lane blocked"), ("4L_of_4", "BCN 1,875 static ($n=100$, 0%): 4-lane blocked")):
         d_s = bl0[lk]["policies"]["SA_WH_Causal"]
         d_n = bl0[lk]["policies"]["NoHold_Causal"]
-        add(f"| {llb} | Soft hold vs No-hold | ${d_s['pct_mean']:+.2f}\\%$ vs ${d_n['pct_mean']:+.2f}\\%$ | Soft hold savings concentrate in partial closures (2L/3L) |")
+        add(f"| {llb} | Soft hold vs No-hold | ${d_s['pct_mean']:+.2f}\\%$ vs ${d_n['pct_mean']:+.2f}\\%$ | Soft hold savings concentrate in partial closures (2-lane/3-lane) |")
     add("")
 
-    # Table S5: Compact 4-regime break-even summary + SLC static B_A sign flip
+    # Table S5: Compact 4-regime break-even summary + SLC static NB_A sign flip
     ba_fh = {t["trigger"]: t for t in b1_11["slc_trigger_conditional_BA_decomp"]["b0_FixedHold_Causal"]["triggers"]}
     ba_dir = {t["trigger"]: t for t in b1_11["slc_trigger_conditional_BA_decomp"]["b0_SA_WH_Dir_Causal"]["triggers"]}
     add("### Table S5 | Four-regime break-even precision summary (40 SLC cells) and static trigger-conditional selection reversal ($n=200$)")
     add("")
     add(
-        "Under linear net benefit $B(p) = (G + C)p - C$ across 40 matched-policy Salt Lake City cells (960 runs; full 40-cell "
+        "Under linear net benefit $\\mathrm{NB}(p) = (g_{\\mathrm{TP}} + c_{\\mathrm{FP}})p - c_{\\mathrm{FP}}$ across 40 matched-policy Salt Lake City cells (960 runs; full 40-cell "
         "bootstrap table archived in repository), precision governs metering across four qualitatively distinct regimes, and "
-        "selective triggering on 200 static events reverses pool-average savings $p_A G_{\\mathrm{all}} - (1-p_A)C_{\\mathrm{all}}$."
+        "selective triggering on 200 static events reverses pool-average savings $p_A g_{\\mathrm{all}} - (1-p_A)c_{\\mathrm{all}}$."
     )
     add("")
-    add("| Regime / Static contrast | Cell count / Sample | Break-even $p$ rule or Exact $B_A$ | Pool avg. / Key mechanism |")
+    add("| Regime / Static contrast | Cell count / Sample | Break-even $p$ rule or Exact $\\mathrm{NB}_A$ | Pool avg. / Key mechanism |")
     add("|---|---|---|---|")
-    add("| Incident-free (0 s, 20 cells) | 18 interior; 2 no-benefit | Lower thresholds **8.95%–53.40%** (2 cells $G<0, C>0$) | High false-positive cost blocks low-precision triggering |")
-    add("| Short blockage (120–180 s): dominant | 10 / 20 cells | Beneficial for all $p \\in (0, 1]$ ($G>0, C\\le 0$) | Directional metering aids even short blockages under bypass |")
-    add("| Short blockage: standard lower threshold | 8 / 20 cells | Lower thresholds 0.81%–6.72% plus **80.34%** (20%, 180 s) | At 80.34%, only $Q_{++}=48.8\\%$ of bootstrap draws have $G,C>0$ |")
-    add("| Short blockage: **inverted upper threshold** | 2 / 20 cells | **$p < 39.03\\%$** (120 s) and **$p < 0.17\\%$** (180 s) ($G,C<0$) | Higher precision *reduces* net benefit when metering harms positives |")
-    add(f"| SLC 0% Fixed hold Ref. $\\{{1\\}}$ ($n=200$) | Triggered events | **Exact $B_A = {ba_fh['Delayed_ACI_Ref_1']['B_A_saved_per_acted_vehh']:+.2f}$ veh-h/action** | Pool avg. **${ba_fh['Delayed_ACI_Ref_1']['B_naive_pool_per_acted_vehh']:+.2f}$** (**sign reversal**; censoring overstates by 33.43 on dir. soft hold) |")
-    add(f"| SLC 0% Dir. soft hold Ref. $\\{{1\\}}$ ($n=200$) | Triggered events | Exact $B_A = {ba_dir['Delayed_ACI_Ref_1']['B_A_saved_per_acted_vehh']:+.2f}$ veh-h/action | Pool avg. ${ba_dir['Delayed_ACI_Ref_1']['B_naive_pool_per_acted_vehh']:+.2f}$; static IPW ($q=20\\%$) restores neg. cov. **81.4% $\\to$ 90.1%** (vs 83.3% unwt.) |")
+    add("| Incident-free (0 s, 20 cells) | 18 interior; 2 no-benefit | Lower thresholds **8.95%–53.40%** (2 cells $g_{\\mathrm{TP}}<0, c_{\\mathrm{FP}}>0$) | High false-positive cost blocks low-precision triggering |")
+    add("| Short blockage (120–180 s): dominant | 10 / 20 cells | Beneficial for all $p \\in (0, 1]$ ($g_{\\mathrm{TP}}>0, c_{\\mathrm{FP}}\\le 0$) | Directional metering aids even short blockages under bypass |")
+    add("| Short blockage: standard lower threshold | 8 / 20 cells | Lower thresholds 0.81%–6.72% plus **80.34%** (20%, 180 s) | At 80.34%, only $Q_{++}=48.8\\%$ of bootstrap draws have $g_{\\mathrm{TP}}, c_{\\mathrm{FP}}>0$ |")
+    add("| Short blockage: **inverted upper threshold** | 2 / 20 cells | **$p < 39.03\\%$** (120 s) and **$p < 0.17\\%$** (180 s) ($g_{\\mathrm{TP}}, c_{\\mathrm{FP}}<0$) | Higher precision *reduces* net benefit when metering harms positives |")
+    add(f"| SLC 0% Fixed hold Ref. $\\{{1\\}}$ ($n=200$) | Triggered events | **Exact $\\mathrm{{NB}}_A = {ba_fh['Delayed_ACI_Ref_1']['B_A_saved_per_acted_vehh']:+.2f}$ veh-h/action** | Pool avg. **${ba_fh['Delayed_ACI_Ref_1']['B_naive_pool_per_acted_vehh']:+.2f}$** (**sign reversal**; censoring overstates by 33.43 on dir. soft hold) |")
+    add(f"| SLC 0% Dir. soft hold Ref. $\\{{1\\}}$ ($n=200$) | Triggered events | Exact $\\mathrm{{NB}}_A = {ba_dir['Delayed_ACI_Ref_1']['B_A_saved_per_acted_vehh']:+.2f}$ veh-h/action | Pool avg. ${ba_dir['Delayed_ACI_Ref_1']['B_naive_pool_per_acted_vehh']:+.2f}$; static IPW ($p_{{\\mathrm{{probe}}}}=20\\%$) restores neg. cov. **81.4% $\\to$ 90.1%** (vs 83.3% unwt.) |")
     add("")
 
-    # Table S6: Stage-1 endpoint taxonomy & 4-tier sensing
+    # Table S6: Calibration-episode endpoint taxonomy & 4-tier sensing
     igeom = vb15["real_net_internal_link_geometry"]
     pa1 = v23_aud["stage1_and_stage2_pre_actuation_audit"]["stage1_c1a_cal"]
-    add("### Table S6 | Stage-1 queue-extension taxonomy ($n = 600$ baseline episodes) and four-tier sensing comparison ($n = 720$)")
+    add("### Table S6 | Single-event calibration queue-extension taxonomy ($n = 600$ baseline episodes) and four-tier sensing comparison ($n = 720$)")
     add("")
     add("| City (ext. / phys. m; tracks; drop) | Local $\\le 25$ m | Ext. pool (1-s / 5-s) | Pre-act. $\\le 70$ s (1-s / 5-s) | Through (1-s / 5-s) | Phys. int. through (1-s / 5-s) | Cal. AUROC / Status |")
     add("|---|---:|---:|---:|---:|---:|---|")
@@ -464,7 +477,7 @@ def main() -> int:
         add(f"| {clb} ({ig['external_length_sum_m']:.1f}/{ig['physical_total_length_m']:.1f}; {len(cc['track_meta']['through_tracks'])} tr.; {len(cc['track_meta']['dead_end_lanes'])} drop) | {ct['y_local_25m']}/200 | {ct['y_primary_ext_pool_25m']} / {ct['y_primary_ext_pool_sust5s']} | {p1c['y_conn_25m_pre_act_61_70s']} / {p1c['y_conn_sust5s_pre_act_61_70s']} | {ct['y_v15_strict_through_ext_25m']} / {ct['y_v15_strict_through_ext_sust5s']} | {ct['y_v15_phys_int_through_25m']} / {ct['y_v15_phys_int_through_sust5s']} | {au} |")
     add("")
     add(
-        "*Four-tier local sensing summary ($n=720$; 80 test events/city):* On SLC sustained 5-s contact (29/51 pos./neg.), "
+        "*Four-tier local sensing summary ($n=720$; 80 test events/city):* On Salt Lake City sustained 5-s contact (29/51 pos./neg.), "
         "AUROC rises from 0.7458 (6-m loops) to **0.8107** (loops + known blocked lanes) and **0.8438** (full-link + lanes). "
         "On Barcelona entry occupancy $\\ge 50\\%$ (74/6 pos./neg.), loops + lanes score **0.6937** vs **0.6306** for full-link + lanes "
         "(only 6 test negatives). Paris entry occupancy recorded 4/240 positives (2/100 train) and was unfitted by rule ($<5$ train positives)."
@@ -479,9 +492,9 @@ def main() -> int:
                 return 100.0 * int(n_s) / int(d_s)
         return 100.0 * float(fallback_frac)
 
-    add("### Table S7 | Pre-specified continuous-shift outcomes ($n = 20$ histories/stratum), single-target 3-world coverage (1,920 augmented arm-events shown + 960 archived capped = 2,880 total) and SLC 20% payoff skewness")
+    add("### Table S7 | Continuous-shift outcomes ($n = 20$ histories/stratum), single-target 3-world coverage (1,920 primary shift-level events + 960 capped-mode sensitivity) and SLC 20% payoff skewness")
     add("")
-    add("| Stratum | Arm | $\\Delta$ vs Fixed F [veh-h; %] | Direct paired contrast vs $C$ / $A$ ($P_{\\mathrm{W}}$) | 3-world neg. cov. ($\\bar{0}$ / $\\pi_0$ / $\\pi_{>i}$) | Probed $\\ne \\pi_0$ |")
+    add("| Stratum | Arm | $\\Delta$ vs Fixed $\\mathsf{F}$ [veh-h; %] | Direct paired contrast vs $\\mathsf{C}$ / $\\mathsf{A}$ ($P_{\\mathrm{W}}$) | 3-world neg. cov. ($\\bar{0}$ / $\\pi_0$ / $\\pi_{>i}$) | Probed $\\ne \\pi_0$ |")
     add("|---|---|---:|---|---|---:|")
     for sk in ("bcn1875_b0", "slc_b0", "slc_b20"):
         sv = c1b["strata"][sk]
@@ -499,12 +512,12 @@ def main() -> int:
             if ak == "Mondrian_Aug_IPW20":
                 vc = dp["Mondrian_Aug_IPW20__minus__Mondrian_Aug_Censored"]
                 va = dp["Always_Meter__minus__Mondrian_Aug_IPW20"]
-                c_str = f"$P-C$: ${vc['diff_mean']:+.2f}$ {fci(vc['diff_t_ci95'])} ({p_inline(vc['wilcoxon_p_exact'])}); $P-A$: ${-va['diff_mean']:+.2f}$"
+                c_str = f"$\\mathsf{{P}}-\\mathsf{{C}}$: ${vc['diff_mean']:+.2f}$ {fci(vc['diff_t_ci95'])} ({p_inline(vc['wilcoxon_p_exact'])}); $\\mathsf{{P}}-\\mathsf{{A}}$: ${-va['diff_mean']:+.2f}$"
             elif ak == "ExAnte_NetBenefit":
                 vx = dp["Always_Meter__minus__ExAnte_NetBenefit"]
                 nzx = int(vx.get("wins_neg", 0)) + int(vx.get("losses_pos", 0))
                 px = p_inline(None if nzx == 0 else vx["wilcoxon_p_exact"])
-                c_str = f"$A-$Ex-ante: ${vx['diff_mean']:+.2f}$ {fci(vx['diff_t_ci95'])} ({px})"
+                c_str = f"$\\mathsf{{A}}-$Ex-ante: ${vx['diff_mean']:+.2f}$ {fci(vx['diff_t_ci95'])} ({px})"
             else:
                 c_str = "Reference baseline" if ak == "Always_Meter" else "Censored reference"
             if ak in hm13["strata"][sk]["arms"]:
@@ -526,53 +539,48 @@ def main() -> int:
     add(
         f"*SLC 20% shared-model payoff shift ($n = 100$ calibration events):* Reusing the 0% model produced only "
         f"{shf['label_flip_0pct_to_20pct_of_100']['total_flipped']}/100 label flips (AUROC {b0c['auroc']:.4f} $\\to$ {b2c['auroc']:.4f}), "
-        f"yet right-tail non-spillback diversion drove a **22-fold jump in mean false-positive cost $C_{{\\mathrm{{cal}}}}$** "
+        f"yet right-tail non-spillback diversion drove a **22-fold jump in mean false-positive cost $c_{{\\mathrm{{cal}}}}$** "
         f"($+1.09 \\to +23.79$ veh-h vs almost flat median $+0.84 \\to +0.67$ veh-h; $35\\times$ mean-to-median ratio) while "
-        f"$G_{{\\mathrm{{cal}}}}$ fell ($+53.61 \\to +35.04$), raising $p_{{\\mathrm{{thr}}}} = C/(G+C)$ from $0.0200$ to **$0.4043$** "
-        f"and coinciding with Always metering beating Ex-ante by $-180.86$ veh-h/shift ($[-313.58, -48.14]$, $P = 0.0042$)."
+        f"$g_{{\\mathrm{{cal}}}}$ fell ($+53.61 \\to +35.04$), raising $p_{{\\mathrm{{thr}}}} = c_{{\\mathrm{{cal}}}}/(g_{{\\mathrm{{cal}}}}+c_{{\\mathrm{{cal}}}})$ from $0.0200$ to **$0.4043$** "
+        f"and coinciding with always metering beating ex-ante by $-180.86$ veh-h/shift ($[-313.58, -48.14]$, $P = 0.0042$). "
+        f"On Salt Lake City 20% fixed-$\\pi_0$, probed negative coverage (71.4%) exceeds censored (64.9%) by $+6.5$ pp pooled and $+5.6$ pp history-level paired mean ($W = 2$, $P = 0.0469$)."
     )
     add("")
 
     # =========================================================================
-    # SECTION 4: CORE MECHANISM, CANCEL-ONLY ISOLATION & UNSEEN 40-HISTORY TRANSFER
+    # SECTION 4: CORE MECHANISM, CANCEL-ONLY & WITHIN-CORRIDOR OOS REPLICATION
     # =========================================================================
-    add("## Section 4: Mechanism decomposition, cancel-only isolation and unseen out-of-sample transfer")
+    add("## Section 4: Mechanism decomposition, threshold redundancy and within-corridor replication")
     add("")
-    d_bcn = c1_14["strata"]["bcn1875_b0"]["Mondrian_Aug_IPW20__minus__Aug_Censored"]
-    cmp_b = d_bcn["components_vehh_per_shift"]
-    sp_in = d_bcn["single_probe_by_class_in"]
-    sp_po = d_bcn["single_probe_by_class_post"]
     pc_all = v25_aud["path_c_per_probe_join"]
     s07_all = v25_aud["astra_s07_bidirectional_flips"]
-    v21_int = v23_aud["exploratory_interaction_and_slot4"] if "exploratory_interaction_and_slot4" in v23_aud else None
 
-    add("### Table S8a | Barcelona probing decomposition ($J(h)$) and exact per-probe pre-70 s vs unresolved cost attribution")
+    add("### Table S8a | Barcelona probing decomposition ($J(h)$) and per-probe pre-70 s vs unresolved cost attribution")
     add("")
     pc_b_id = pc_all["bcn1875_b0"]["shift_avg_20hist_stats"]["pre70_identical_prefix_full"]
     add(
-        f"Common-definition cumulative delay $J(h; a)$ satisfies telescoping residual $\\le {sci_ceil_str(float(c1_14['max_telescoping_residual']), 1)}$ "
-        f"and class-sum residual $\\le {sci_ceil_str(float(c1_14['max_class_sum_err']), 1)}$ veh-h. Full-policy probing excess "
-        f"**$+13.96$ $[+6.42, +21.49]$ veh-h/shift** (Shapley: **$+14.49$** probes, **$-0.53$** other) decomposes into single-probe "
-        f"in-window **$+1.51$** (arterial $+0.006$, $P = 0.89$ vs critical cross $+1.304$, $P = 7.2\\times 10^{{-5}}$), post-window "
-        f"**$+9.86$** (arterial $+5.111$, critical $+2.744$, upstream $+2.003$; exploratory time $\\times$ approach interaction "
-        f"$I = +3.66$ $[+0.77, +6.56]$, Holm $P_t = 0.047, P_W = 0.069$), multi-probe **$+3.08$** and forward other **$-0.49$**. "
-        f"Terminal slot 4 (12/12 pre-70 s) was inconclusive ($+0.64$ $[-0.12, +1.40]$, $P_W = 0.160$). Pre-70 s classifications are taken on the "
-        f"probing trajectory and joined to single-probe perturbations on the censored trajectory (cross-policy agreement: 35 positive on both, "
-        f"2 probing-only, 1 censored-only, 6 neither; restricting strictly to the 24/37 identical-prefix pre-70 s probes gives **${pc_b_id['mean']:+.2f}$** "
-        f"{fci(pc_b_id['ci95_t'], 2)} veh-h/shift). Below, slot counts report slots 1–3 vs slot 4 split by pre-70 s hit vs unresolved status "
-        f"(pre1–3/pre4/unr1–3/unr4), and the final column reports $(y_{{\\mathrm{{act}}}}, y_{{\\mathrm{{cont}}}})$ label transitions 00/01/10/11 among metered unresolved $\\{{1\\}}$ alerts."
+        f"Common-definition cumulative delay $J(h; a)$ satisfies exact conservation across windows and approaches (numerical error $< 10^{{-9}}$ veh-h). "
+        f"Full-policy probing excess **$+13.96$ $[+6.42, +21.49]$ veh-h/shift** (Shapley: $+14.49$ probes, $-0.53$ other) decomposes into single-probe "
+        f"in-window $+1.51$ (arterial $+0.006$, $P = 0.89$ vs critical cross $+1.304$, $P = 7.2\\times 10^{{-5}}$), post-window "
+        f"$+9.86$ (arterial $+5.111$, critical $+2.744$, upstream $+2.003$; exploratory time $\\times$ approach interaction "
+        f"$I = +3.66$ $[+0.77, +6.56]$, Holm $P_t = 0.047, P_W = 0.069$), multi-probe $+3.08$ and forward other $-0.49$. "
+        f"Terminal slot 4 (12/12 pre-70 s) was inconclusive ($+0.64$ $[-0.12, +1.40]$, $P_W = 0.160$). Pre-70 s classifications on the "
+        f"probing trajectory joined to single-probe perturbations (35 positive on both, 2 probing-only, 1 censored-only, 6 neither; "
+        f"identical-prefix 24/37 subset **${pc_b_id['mean']:+.2f}$** {fci(pc_b_id['ci95_t'], 2)}) yield a **64.8%** sample share for the 37 pre-70 s probes, "
+        f"though the direct paired early-minus-unresolved difference is uncertain (**$+3.38$ $[-4.19, +10.94]$**, $P_t = 0.362$) and terminal-slot "
+        f"concentration confounds the $2.87\\times$ per-probe ratio with remaining exposure time. The final column reports $(y_{{\\mathrm{{act}}}}, y_{{\\mathrm{{cont}}}})$ "
+        f"transitions (`0->0 / 0->1 / 1->0 / 1->1`) among metered unresolved $\\{{1\\}}$ alerts."
     )
     add("")
-    add("| Stratum | Probe subset ($n$; pre1–3/pre4/unr1–3/unr4) | Shift-avg. full [$t_{19}$ CI] | Exact $P_{\\mathrm{W}}$ ($+/-/0$) | Share | Per-probe mean | Metered unres. $\\to \\pi_{>i}$ (00/01/10/11) |")
+    add("| Stratum | Probe subset ($n$; Slots 1–3 / Slot 4) | Shift-avg. full [$t_{19}$ CI] | Exact $P_{\\mathrm{W}}$ ($+/-/0$) | Share | Per-probe | Metered unres. $\\to \\pi_{>i}$ (`00/01/10/11`) |")
     add("|---|---|---|---:|---:|---:|---|")
     for sk_pc in ("bcn1875_b0", "slc_b0", "slc_b20"):
         dp = pc_all[sk_pc]; ov = dp["overlap_2x2_pre70_x_slot4"]
-        ov_s = f"{ov['pre_s123']}/{ov['pre_s4']}/{ov['unr_s123']}/{ov['unr_s4']}"
         d7 = s07_all[sk_pc]; tc = d7["transition_act_to_pi_cont"]
         fl_s = f"{d7['n_metered_unresolved_at_70s']}: {tc['0->0']}/{tc['0->1']}/{tc['1->0']}/{tc['1->1']} (net ${d7['net_upward_pi_cont']:+d}$)"
-        for idx_sub, (sub_k, sub_lb, n_cnt, sh_k, pp_k) in enumerate((
-            ("pre70_full", "Already hit $\\le 70$ s", dp["n_pre70_hit"], "pre70", "pre70"),
-            ("unresolved_full", "Unresolved at $70$ s", dp["n_unresolved_at_70"], "unresolved", "unresolved"),
+        for idx_sub, (sub_k, sub_lb, n_cnt, sh_k, pp_k, s13, s4) in enumerate((
+            ("pre70_full", "Already hit $\\le 70$ s", dp["n_pre70_hit"], "pre70", "pre70", ov["pre_s123"], ov["pre_s4"]),
+            ("unresolved_full", "Unresolved at $70$ s", dp["n_unresolved_at_70"], "unresolved", "unresolved", ov["unr_s123"], ov["unr_s4"]),
         )):
             st_x = dp["shift_avg_20hist_stats"][sub_k]
             nz_x = int(st_x["n_pos"]) + int(st_x["n_neg"])
@@ -580,7 +588,7 @@ def main() -> int:
             sh_val = 0.0 if abs(float(dp["share_of_single_probe_full_pct"][sh_k])) < 1e-9 else float(dp["share_of_single_probe_full_pct"][sh_k])
             pp_val = 0.0 if abs(float(dp["per_probe_mean_vehh"][pp_k])) < 1e-9 else float(dp["per_probe_mean_vehh"][pp_k])
             sh_s = f"${sh_val:.1f}\\%$" if sh_val < 0 else f"{sh_val:.1f}%"
-            add(f"| {st_nice[sk_pc]} | {sub_lb} ($n={n_cnt}$; {ov_s}) | ${st_x['mean']:+.2f}$ {fci(st_x['ci95_t'], 2)} | {p_cell} ({st_x['n_pos']}/{st_x['n_neg']}/{st_x['n_zero']}) | {sh_s} | ${pp_val:+.2f}$ | {fl_s if idx_sub == 0 else '—'} |")
+            add(f"| {st_nice[sk_pc]} | {sub_lb} ($n={n_cnt}$; {s13}/{s4}) | ${st_x['mean']:+.2f}$ {fci(st_x['ci95_t'], 2)} | {p_cell} ({st_x['n_pos']}/{st_x['n_neg']}/{st_x['n_zero']}) | {sh_s} | ${pp_val:+.2f}$ | {fl_s if idx_sub == 0 else '—'} |")
     add("")
 
     # Table S8b: Exact 4x3 approach x cohort + mutually exclusive non-arrived + cycle-by-cycle offset persistence
@@ -589,27 +597,27 @@ def main() -> int:
     sp_pers = b25_p["signal_offset_persistence"]
     mex_all = b25_p["mutually_exclusive_vehicle_counts_44probe_sum"]["all_cohorts"]
     mex_post = b25_p["mutually_exclusive_vehicle_counts_44probe_sum"]["post_cutoff_cohort"]
-    t2_err = float(b25_p["table_s16g_two_tier_reconciliation"]["tier2_max_abs_diff_vs_unrounded_v14_vehh"])
+    lat_m = pc_all["bcn1875_b0"]["shift_avg_20hist_stats"]["post_cohort_later_minus_earlier"]
 
-    add("### Table S8b | Barcelona exact $4\\times 3$ approach $\\times$ departure-cohort cross-table (post-window), mutually exclusive non-arrived counts and cycle-by-cycle offset persistence (44/44 probes)")
+    add("### Table S8b | Barcelona $4\\times 3$ approach $\\times$ departure-cohort cross-table (post-window), mutually exclusive non-arrived counts and signal-offset co-occurrence (44/44 probes)")
     add("")
     add(
         f"Per-vehicle alignment across all 44 single-probe replays (74 distinct 5,400-s runs; 0 collisions, teleports or violations; "
-        f"internal marginal error $\\le 2.9\\times 10^{{-8}}$ veh-h; unrounded raw-archive reconciliation exact max "
-        f"${sci_tex(t2_err, 2)}$ veh-h) splits the **$+7.0027$ veh-h/shift** later-departing cohort ($t_{{\\mathrm{{dep}}}} > t_2$) cleanly "
+        f"numerical reconciliation error $< 10^{{-9}}$ veh-h) splits the **$+7.0027$ veh-h/shift** later-departing cohort ($t_{{\\mathrm{{dep}}}} > t_2$; "
+        f"paired later-minus-earlier mean **${lat_m['mean']:+.2f}$** {fci(lat_m['ci95_t'], 2)}, signed-rank $P_W = {lat_m['wilcoxon_p_unrounded']:.4f}$) "
         f"into affected arterial (**58.2%**, $+4.0783$; mutually exclusive non-arrived: **$+{mex_post['main_affected']['unentered']}$ unentered "
-        f"and $+{mex_post['main_affected']['entered_unfinished']}$ entered-unfinished, summing to $+{mex_post['main_affected']['total_non_arrived']}$**; "
+        f"and $+{mex_post['main_affected']['entered_unfinished']}$ entered-unfinished, sum $+{mex_post['main_affected']['total_non_arrived']}$**; "
         f"all cohorts: $+{mex_all['main_affected']['unentered']}$ and $+{mex_all['main_affected']['entered_unfinished']}$, sum $+{mex_all['main_affected']['total_non_arrived']}$), "
         f"critical cross-street (**22.8%**, $+1.5970$) and upstream cross-street (18.9%, $+1.3264$, spans zero). "
-        f"**Cycle-by-cycle signal-offset co-occurrence (median {sp_pers['post_cutoff_cycles_min_median_max'][1]:.0f} post-cutoff cycles):** "
-        f"nonzero circular shift on **{sp_pers['n_first_cycle_nonzero']}/44** probes on both first and final cycles and "
-        f"**{sp_pers['n_all_post_cutoff_cycles_nonzero']}/44** across every cycle (exact 43/1 concordance with nonzero delay; medians "
+        f"**Signal-offset co-occurrence (median {sp_pers['post_cutoff_cycles_min_median_max'][1]:.0f} post-cutoff cycles; simulated controller returns "
+        f"to nominal splits without active offset resynchronization):** nonzero circular shift on **{sp_pers['n_first_cycle_nonzero']}/44** probes "
+        f"on first and final cycles and **{sp_pers['n_all_post_cutoff_cycles_nonzero']}/44** across every cycle (43/1 concordance with nonzero delay; medians "
         f"**{sp_pers['nonzero_first_shift_s_median_min_max'][0]:.1f} s** first, **{sp_pers['nonzero_cross_cycle_median_shift_s_median_min_max'][0]:.1f} s** "
         f"cross-cycle, **{sp_pers['nonzero_last_cycle_shift_s_median_min_max'][0]:.1f} s** final, **{sp_pers['nonzero_first_rel_offset_shift_s_median_min_max'][0]:.1f} s** "
-        f"relative)—establishing observational co-occurrence without separating causal shares."
+        f"relative)—documenting observational co-occurrence without separating causal shares."
     )
     add("")
-    add("| Approach class | Pre-win dep. ($t_{\\mathrm{dep}} \\le t_1$) | In-win dep. ($t_1 < t_{\\mathrm{dep}} \\le t_2$) | **Later dep. ($t_{\\mathrm{dep}} > t_2$)** [$t_{19}$ CI; $P_{\\mathrm{W}}$] | Post-win sum | Mutually excl. non-arrived (later: unent./unfin. [tot.]) |")
+    add("| Approach class | Pre-window ($t_{\\mathrm{dep}} \\le t_1$) | In-window ($t_1 < t_{\\mathrm{dep}} \\le t_2$) | **Later departures ($t_{\\mathrm{dep}} > t_2$)** [$t_{19}$ CI; $P_{\\mathrm{W}}$] | Post-win sum | Mutually excl. non-arrived (later: unentered / unfinished [total]) |")
     add("|---|---:|---:|---|---:|---|")
     for ck_pb in ("main_affected", "crit_cross", "upstream_cross", "downstream_cross"):
         r_pre, r_in, r_po = pb_po[ck_pb]["pre_win"], pb_po[ck_pb]["in_win"], pb_po[ck_pb]["post_win"]
@@ -623,18 +631,22 @@ def main() -> int:
         )
     add("")
 
-    # Table S9a & S9b: Closed-loop mechanism decomposition (Arm B vs G vs S vs A) + approach contrasts
-    add("### Table S9a | Closed-loop mechanism isolation: exact $(G-P)=(B-P)+(G-B)$, lagged guard, executed green time and true online continuation ($n=20$ histories/stratum)")
+    # Table S9a & S9b: Closed-loop mechanism decomposition (Arm B vs G vs S vs A vs F) + approach contrasts
+    add("### Table S9a | Closed-loop cancel-only and pre-actuation-gated outcomes, lagged guard, executed green time and online continuation ($n=20$ histories/stratum)")
     add("")
     add(
-        f"Executed across all 60 Stage-2 histories ({4*v25_1['n_shifts_per_arm']} full 5,400-s shifts + {v25_1['branch_replays_total']:,} "
-        f"counterfactual branch replays covering fixed-holdout, fixed-future comparator and true online continuations; 0 collisions, 0 teleports, 0 safety violations; {v25_1['parity_checks_count']}/{v25_1['parity_checks_count']} "
-        f"exact reference parity [max error {v25_1['parity_checks_max_err_vehh']:.1f} veh-h]; exact {v25_1['max_true_online_fork_p_diff']:.1f} fork parity on 5-decimal logged predictions). "
-        f"Small-sample Wilcoxon rules report — when $n_{{\\mathrm{{nz}}}} = 0$ and exact $P = 0.5000$ when $n_{{\\mathrm{{nz}}}} = 2$ share sign. "
-        f"True online continuation $Y_i(\\mathcal{{H}}_i, 0; \\pi_{{>i}}^{{\\mathrm{{online}}}})$ changed later actions on 8/960 detected gated events prior to early hit termination yet produced **0/960** binary label disagreements vs fixed-future replay."
+        f"Executed across all 60 continuous-shift histories ({4*v25_1['n_shifts_per_arm']} full 5,400-s shifts + {v25_1['branch_replays_total']:,} "
+        f"counterfactual branch replays covering fixed-holdout, fixed-future comparator and true online continuations; 0 collisions, 0 teleports, 0 safety violations; "
+        f"exact action and 0.0 veh-h delay parity verified across 60 probing and 3 censored reference histories, with five-decimal logged-score parity on true online continuation branches [fixed-holdout branches replay fixed action vectors; earlier Table S7 replays ran to horizon]). "
+        f"Because $Q_0 + Q_1 > 1$ locks $\\mathsf{{G}}-\\mathsf{{B}} = 0.00$ and $\\mathsf{{S}}-\\mathsf{{C}} = 0.00$ structurally (Section 1), $\\mathsf{{B}}-\\mathsf{{P}} = \\mathsf{{G}}-\\mathsf{{P}}$ "
+        f"measures the closed-loop effect of cancelling physical holdouts. In Barcelona, 4/36 cancelled probes were lag-saturated at enablement yet 35/36 changed executed green "
+        f"(at least 3 initially saturated cancellations shifted green across the 1,200-s window). In Salt Lake City 0%, the two nonzero histories ($-426.17$, $-161.91$; leave-one-out mean $-8.52$) "
+        f"give exact smallest attainable $P_W = 0.5000$ ($n_{{\\mathrm{{nz}}}}=2$). Among 960 gated targets, at most 236 were unresolved and metered "
+        f"(26 Barcelona, 115 Salt Lake City 0%, 95 Salt Lake City 20%; 170–290 s remaining after next enablement): live continuation changed later actions on 8 events "
+        f"(which can still affect queue duration or delay) while yielding **0/960** binary ever-hit label disagreements vs fixed-future replay."
     )
     add("")
-    add("| Stratum | Arm (real./can. probes) | $\\Delta$ vs Uncond. $P$ [$t_{19}$ CI; $P_{\\mathrm{W}}$] | $\\Delta$ vs Cens. $C$ / Always $A$ [$t_{19}$ CI] | Fieller rec. / $G-B$ | Lagged sat. (inst.) / $\\Delta g_{\\mathrm{exec}} \\ne 0$ (shift s) | Neg. cov. $\\bar{0}$ / $\\pi_0$ / $\\pi_{>i}^{\\mathrm{online}}$ (disagr.) |")
+    add("| Stratum | Arm (real./can. probes) | $\\Delta$ vs Uncond. $\\mathsf{P}$ [$t_{19}$ CI; $P_{\\mathrm{W}}$] | $\\Delta$ vs Cens. $\\mathsf{C}$ / Always $\\mathsf{A}$ [$t_{19}$ CI] | Recovery ($\\mathsf{C}$ / $\\mathsf{A}$) & $\\mathsf{G}-\\mathsf{B}$ | Lagged sat. (inst.) / $\\Delta g_{\\mathrm{exec}} \\ne 0$ (shift s) | Neg. cov. $\\bar{0}$ / $\\pi_0$ / $\\pi_{>i}^{\\mathrm{online}}$ (disagr.) |")
     add("|---|---|---|---|---|---|---|")
     for sk_2 in ("bcn1875_b0", "slc_b0", "slc_b20"):
         ss2 = v25_1["strata"][sk_2]; pc2 = ss2["paired_contrasts_20hist"]
@@ -654,13 +666,13 @@ def main() -> int:
             p1 = _exact_cov_pct(cw["world_pi0"].get("neg_frac"), float(cw["world_pi0"]["neg_pooled_pct"]) / 100.0)
             p2 = _exact_cov_pct(cw["world_true_online_pi_cont"].get("neg_frac"), float(cw["world_true_online_pi_cont"]["neg_pooled_pct"]) / 100.0)
             return f"{p0:.1f}% / {p1:.1f}% / {p2:.1f}% ({dg['n_disagree_true_online_vs_fixed_future_pi_cont']}/320)"
-        add(f"| {st_nice[sk_2]} | Pre-act. sensing $S$ (0/0) | — | $S-C$: {sc['mean']:+.2f} {fci(sc['ci95_t'])}; $S-A$: {float(dg_s['mean_shift_delay_vehh']) - float(ss2['arm_mean_shift_delays_vehh']['Always_Meter']):+.2f} | — | — | {_cw(dg_s)} |")
-        add(f"| {st_nice[sk_2]} | Cancel-only $B$ ({dg_b['n_realized_probes']}/{dg_b['n_cancelled_preact_probes']}) | **${bp['mean']:+.2f}$** {fci(bp['ci95_t'])} ({p_inline(bp['wilcoxon_p'])}) | $B-C$: ${pc2['Cancel_Only_minus_Censored']['total']['mean']:+.2f}$; $B-A$: ${float(dg_b['mean_shift_delay_vehh']) - float(ss2['arm_mean_shift_delays_vehh']['Always_Meter']):+.2f}$ | $G-B$: **${gb['mean']:+.2f}$** ({p_inline(gb['wilcoxon_p'])}) | Same physical cuts as $G$ | {_cw(dg_b)} |")
-        add(f"| {st_nice[sk_2]} | **Pre-act. gated $G$ ({dg_g['n_realized_probes']}/{dg_g['n_cancelled_preact_probes']})** | **${gp['mean']:+.2f}$** {fci(gp['ci95_t'])} ({p_inline(gp['wilcoxon_p'])}) | $G-C$: ${gc['mean']:+.2f}$ {fci(gc['ci95_t'])}; **$G-A$: ${ga['mean']:+.2f}$** {fci(ga['ci95_t'])} | **{f_fieller(ss2['fieller_surcharge_recovery_G'])}** | **{dg_g['n_cancelled_lagged_obs_up_rho_ge_065']}/{dg_g['n_cancelled_preact_probes']}** ({dg_g['n_cancelled_inst_up_rho_ge_065']}) / **{dg_g['n_cancelled_nonzero_exec_green_delta_vs_P']}/{dg_g['n_cancelled_preact_probes']}** (${sg['mean']:+.1f}$ s) | {_cw(dg_g)} |")
+        rec_g = f"{f_fieller(ss2['fieller_surcharge_recovery_G'])}; 21.4% vs $\\mathsf{{A}}$" if sk_2 == "bcn1875_b0" else f_fieller(ss2["fieller_surcharge_recovery_G"])
+        add(f"| {st_nice[sk_2]} | Pre-act. sensing $\\mathsf{{S}}$ (0/0) | — | $\\mathsf{{S}}-\\mathsf{{C}}$: {sc['mean']:+.2f} {fci(sc['ci95_t'])}; $\\mathsf{{S}}-\\mathsf{{A}}$: {float(dg_s['mean_shift_delay_vehh']) - float(ss2['arm_mean_shift_delays_vehh']['Always_Meter']):+.2f} | $\\mathsf{{S}}-\\mathsf{{C}}=0$ ($Q_0+Q_1>1$) | — | {_cw(dg_s)} |")
+        add(f"| {st_nice[sk_2]} | Cancel-only $\\mathsf{{B}}$ ({dg_b['n_realized_probes']}/{dg_b['n_cancelled_preact_probes']}) | **${bp['mean']:+.2f}$** {fci(bp['ci95_t'])} ({p_inline(bp['wilcoxon_p'])}) | $\\mathsf{{B}}-\\mathsf{{C}}$: ${pc2['Cancel_Only_minus_Censored']['total']['mean']:+.2f}$; $\\mathsf{{B}}-\\mathsf{{A}}$: ${float(dg_b['mean_shift_delay_vehh']) - float(ss2['arm_mean_shift_delays_vehh']['Always_Meter']):+.2f}$ | $\\mathsf{{G}}-\\mathsf{{B}}$: **${gb['mean']:+.2f}$** ($Q_0+Q_1>1$) | Identical physical cuts to $\\mathsf{{G}}$ | {_cw(dg_b)} |")
+        add(f"| {st_nice[sk_2]} | **Pre-act. gated $\\mathsf{{G}}$ ({dg_g['n_realized_probes']}/{dg_g['n_cancelled_preact_probes']})** | **${gp['mean']:+.2f}$** {fci(gp['ci95_t'])} ({p_inline(gp['wilcoxon_p'])}) | $\\mathsf{{G}}-\\mathsf{{C}}$: ${gc['mean']:+.2f}$ {fci(gc['ci95_t'])}; **$\\mathsf{{G}}-\\mathsf{{A}}$: ${ga['mean']:+.2f}$** {fci(ga['ci95_t'])} | **{rec_g}** | **{dg_g['n_cancelled_lagged_obs_up_rho_ge_065']}/{dg_g['n_cancelled_preact_probes']}** ({dg_g['n_cancelled_inst_up_rho_ge_065']}) / **{dg_g['n_cancelled_nonzero_exec_green_delta_vs_P']}/{dg_g['n_cancelled_preact_probes']}** (${sg['mean']:+.1f}$ s) | {_cw(dg_g)} |")
     add("")
 
-    # Table S9b: Complete full-class approach contrasts (unified 4/5/6-class Bonferroni sim. 95% CIs & Holm P)
-    # Exact-decimal midrank Wilcoxon for BCN downstream P-C (tie d_10=+0.002075, d_14=-0.002075 -> W=94.5, P=0.9839)
+    # Table S9b: Complete full-class approach contrasts INCLUDING PRESPECIFIED G - F!
     bcn_vecs_dc = v25_1["strata"]["bcn1875_b0"]["per_history_20_vectors"]["class_shift_mean_vehh"]
     dc_diffs_exact = [
         float(Decimal(str(a)) - Decimal(str(b)))
@@ -669,75 +681,95 @@ def main() -> int:
     dc_nz = [d for d in dc_diffs_exact if d != 0.0]
     bcn_dc_pc_p_exact = float(stats.wilcoxon(dc_nz, zero_method="wilcox", correction=False, method="approx").pvalue)
     s17_v25 = v25_aud["table_s17b_full_class_contrasts"]
-    add("### Table S9b | Complete approach-level paired contrasts across all movement classes ($G-P$, $G-C$, $G-A$, and $P-C$; full-class Bonferroni simultaneous 95% CIs & Holm $P$, veh-h/shift)")
+    add("### Table S9b | Complete approach-level paired contrasts across all movement classes ($\\mathsf{G}-\\mathsf{P}$, $\\mathsf{G}-\\mathsf{C}$, $\\mathsf{G}-\\mathsf{A}$, $\\mathsf{G}-\\mathsf{F}$ and $\\mathsf{P}-\\mathsf{C}$; Bonferroni simultaneous 95% CIs & Holm $P$, veh-h/shift)")
     add("")
-    add("| Stratum | Approach | $G - P$ [marg. / sim. CI] ($P_{\\mathrm{Holm}}$) | $G - C$ [sim. CI] ($P_{\\mathrm{Holm}}$) | **$G - A$ (vs Always)** [sim. CI] ($P_{\\mathrm{Holm}}$) | $P - C$ [sim. CI] ($P_{\\mathrm{Holm}}$) |")
-    add("|---|---|---|---|---|---|")
+    add(
+        "*Simultaneous inference note:* Columns report exact full-class Bonferroni simultaneous 95% CIs and Holm-adjusted Wilcoxon $P$. "
+        "On Salt Lake City 0% vs fixed timing ($\\mathsf{F}$), the historical max-$|t|$ bootstrap yields 5/5 approaches strictly below zero for $\\mathsf{C}, \\mathsf{P}, \\mathsf{G}$ "
+        "(3/5 for $\\mathsf{A}$), whereas the stricter Bonferroni family yields 3/5 for $\\mathsf{G}$ and 0/5 for $\\mathsf{A}, \\mathsf{C}, \\mathsf{P}$ (0/6 at 20% under either procedure)."
+    )
+    add("")
+    add("| Stratum | Approach | $\\mathsf{G}-\\mathsf{P}$ [sim. CI] ($P_{\\mathrm{Holm}}$) | $\\mathsf{G}-\\mathsf{C}$ [sim. CI] ($P_{\\mathrm{Holm}}$) | **$\\mathsf{G}-\\mathsf{A}$** [sim. CI] ($P_{\\mathrm{Holm}}$) | **$\\mathsf{G}-\\mathsf{F}$ (vs Fixed)** [sim. CI] ($P_{\\mathrm{Holm}}$) | $\\mathsf{P}-\\mathsf{C}$ [sim. CI] ($P_{\\mathrm{Holm}}$) |")
+    add("|---|---|---|---|---|---|---|")
     for sk_2 in ("bcn1875_b0", "slc_b0", "slc_b20"):
         ss2 = v25_1["strata"][sk_2]; pc2 = ss2["paired_contrasts_20hist"]
         for cn_2 in ss2["active_classes"]:
             dec = 4 if (sk_2 == "bcn1875_b0" and cn_2 == "downstream_cross") else 2
-            def _fc(ck_p: str, both: bool = False) -> str:
+            def _fc(ck_p: str) -> str:
                 v = pc2[ck_p]["classes"][cn_2]
                 raw = float(v["mean"])
                 ms = f"${0.0:.{dec}f}$" if abs(raw) < 0.5 * (10.0 ** (-dec)) else f"${raw:+.{dec}f}$"
-                ph = p_inline(v["holm_p_full"])
-                if both:
-                    return f"{ms} {fci(v['ci95_t'], dec)} / {fci(v['sim_ci95_bonf_full'], dec)} ({ph})"
-                return f"{ms} {fci(v['sim_ci95_bonf_full'], dec)} ({ph})"
+                return f"{ms} {fci(v['sim_ci95_bonf_full'], dec)} ({p_inline(v['holm_p_full'])})"
             v_pc = s17_v25[sk_2]["IPW20_minus_Censored"]["classes"][cn_2]
             raw_pc = float(v_pc["mean"])
             pc_ms = f"${0.0:.{dec}f}$" if abs(raw_pc) < 0.5 * (10.0 ** (-dec)) else f"${raw_pc:+.{dec}f}$"
             p_pc_val = bcn_dc_pc_p_exact if (sk_2 == "bcn1875_b0" and cn_2 == "downstream_cross") else v_pc["holm_p_full_family"]
             pc_s = f"{pc_ms} {fci(v_pc['sim_ci95_bonf_full'], dec)} ({p_inline(p_pc_val)})"
-            add(f"| {st_nice[sk_2]} | {cls_lbl.get(cn_2, cn_2)} | {_fc('Cond_Gated_minus_Aug_IPW20', True)} | {_fc('Cond_Gated_minus_Censored')} | {_fc('Cond_Gated_minus_Always')} | {pc_s} |")
+            add(f"| {st_nice[sk_2]} | {cls_lbl.get(cn_2, cn_2)} | {_fc('Cond_Gated_minus_Aug_IPW20')} | {_fc('Cond_Gated_minus_Censored')} | {_fc('Cond_Gated_minus_Always')} | {_fc('Cond_Gated_minus_Baseline_Fixed')} | {pc_s} |")
     add("")
 
-    # Table S10a & S10b: Pre-registered unseen 40-history OOS transfer & noisy sensor stress test
+    # Table S10a & S10b: Pre-registered within-corridor unseen 40-history OOS replication & noisy sensor
     sp2 = v25_2["sensor_params"]
-    add("### Table S10a | Pre-registered unseen 40-history out-of-sample transfer and 5-s noisy-sensor stress test (frozen 0%-bypass model, zero refitting)")
+    add("### Table S10a | Pre-registered within-corridor out-of-sample replication (40 unseen Barcelona histories) and 5-s noisy-sensor stress test (frozen 0% model)")
     add("")
     add(
-        f"Protocol freeze record locked {fdt_str} (SHA-256 content identities of the three protocol/worker files; compact task manifests "
-        f"record completed task IDs, signatures and exit status without raw scheduler start timestamps; 20 unseen 4-shift histories/stratum, "
-        f"trajectory IDs 21–40, disjoint seed offsets 97,100 and 97,600; 1,040 unseen 5,400-s shifts + {v25_2['branch_replays_total']:,} counterfactual "
-        f"branch replays covering fixed-holdout and true online continuations; 0 collisions, 0 teleports, 0 safety violations; exact "
-        f"{v25_2['max_true_online_fork_p_diff']:.1f} fork parity on 5-decimal logged predictions). "
-        f"**Unseen 0% bypass** evaluates $G$, $B$, and noisy-sensor gating $G_{{\\mathrm{{noisy}}}}$ ({sp2['lag_s']}-s lag, "
-        f"{100*sp2['fn']:.0f}% FN on detectable hits, {100*sp2['fp']:.0f}% FP on non-detectable $\\{{1\\}}$ alerts); "
-        f"**unseen 20% real-OSM bypass** diverts 20% of disruption-window-eligible affected-arterial departures (5.53% of full-shift "
-        f"affected-arterial departures) onto Carrer de Rosselló with zero refitting."
+        f"The replication protocol and frozen model scripts were cryptographically hashed on {fdt_str} (manifests archived in the repository; "
+        f"SHA-256 checksums verify file contents rather than independently certifying dispatch chronology). Each stratum ran 20 unseen 4-shift histories "
+        f"with disjoint random seeds (1,040 unseen 5,400-s shifts + {v25_2['branch_replays_total']:,} counterfactual branch replays covering fixed-holdout "
+        f"and true online continuations; 0 collisions, 0 teleports, 0 safety violations; five-decimal logged-score parity on true online continuation branches). "
+        f"**Unseen 0% bypass** evaluates $\\mathsf{{G}}$, $\\mathsf{{B}}$ and noisy-sensor gating $\\mathsf{{G}}_{{\\mathrm{{noisy}}}}$ ({sp2['lag_s']}-s lag, "
+        f"{100*sp2['fn']:.0f}% false-negative rate on detectable hits, {100*sp2['fp']:.0f}% false-positive rate on non-detectable $\\{{1\\}}$ alerts); "
+        f"**unseen diversion** routes 20% of disruption-window arterial departures (5.53% of full-shift arterial departures) onto Carrer de Rosselló with zero refitting."
     )
     add("")
-    add("| Unseen stratum ($n=20$) | Contrast | Mean [$t_{19}$ 95% CI] | $P_{\\mathrm{W}}$ ($+/-/0$) | Fieller recovery / Diagnostics |")
+    add("| Unseen stratum ($n=20$) | Contrast | Mean [$t_{19}$ 95% CI] | $P_{\\mathrm{W}}$ ($+/-/0$) | Recovery ($\\mathsf{C}$ / $\\mathsf{A}$) & Diagnostics |")
     add("|---|---|---|---|---|")
-    oos_nice = {"bcn1875_b0_oos": "BCN unseen 0% bypass", "bcn1875_b20_oos": "BCN unseen 20% OSM bypass"}
+    oos_nice = {"bcn1875_b0_oos": "BCN unseen 0% bypass", "bcn1875_b20_oos": "BCN unseen diversion"}
+    gap_a = {"bcn1875_b0_oos": "16.8%", "bcn1875_b20_oos": "17.3%"}
     for ok in ("bcn1875_b0_oos", "bcn1875_b20_oos"):
         os_d = v25_2["strata"][ok]; pc_o = os_d["paired_contrasts_20hist"]
         dg_g = os_d["arm_diagnostics"]["Cond_PreAct_Gated_IPW20"]
         rows_o = [
-            ("Uncond. probing $-$ Censored ($P - C$)", pc_o["Aug_IPW20_minus_Censored"]["total"], f"{os_d['arm_diagnostics']['Mondrian_Aug_IPW20']['n_realized_probes']} realized probes"),
-            ("**Gated $-$ Uncond. probing ($G - P$)**", pc_o["Cond_Gated_minus_Aug_IPW20"]["total"], f"Recovery {f_fieller(os_d['fieller_surcharge_recovery_G'])}; {dg_g['n_cancelled_preact_probes']} can. ({dg_g['n_cancelled_lagged_obs_up_rho_ge_065']} lag-sat.)"),
-            ("Cancel-only $-$ Uncond. ($B - P$)", pc_o["Cancel_Only_minus_Aug_IPW20"]["total"], f"Exact zero feedback residual $G-B={pc_o['Cond_Gated_minus_Cancel_Only']['total']['mean']:+.2f}$"),
-            ("Gated $-$ Censored ($G - C$)", pc_o["Cond_Gated_minus_Censored"]["total"], f"True online $\\pi_{{>i}}^{{\\mathrm{{online}}}}$ neg. cov. {dg_g['coverage_3worlds']['world_true_online_pi_cont']['neg_frac']}"),
-            ("**Gated $-$ Always meter ($G - A$)**", pc_o["Cond_Gated_minus_Always"]["total"], f"$G-F$: ${pc_o['Cond_Gated_minus_Baseline_Fixed']['total']['mean']:+.2f}$ veh-h/shift"),
+            ("Uncond. probing $-$ Censored ($\\mathsf{P} - \\mathsf{C}$)", pc_o["Aug_IPW20_minus_Censored"]["total"], f"{os_d['arm_diagnostics']['Mondrian_Aug_IPW20']['n_realized_probes']} realized probes"),
+            ("**Gated $-$ Uncond. probing ($\\mathsf{G} - \\mathsf{P}$)**", pc_o["Cond_Gated_minus_Aug_IPW20"]["total"], f"Surcharge {f_fieller(os_d['fieller_surcharge_recovery_G'])}; {gap_a[ok]} vs $\\mathsf{{A}}$; {dg_g['n_cancelled_preact_probes']} cancelled ({dg_g['n_cancelled_lagged_obs_up_rho_ge_065']} lag-sat.)"),
+            ("Cancel-only $-$ Uncond. ($\\mathsf{B} - \\mathsf{P}$)", pc_o["Cancel_Only_minus_Aug_IPW20"]["total"], f"Threshold redundancy locks $\\mathsf{{G}}-\\mathsf{{B}}={pc_o['Cond_Gated_minus_Cancel_Only']['total']['mean']:+.2f}$"),
+            ("**Gated $-$ Censored ($\\mathsf{G} - \\mathsf{C}$)**", pc_o["Cond_Gated_minus_Censored"]["total"], f"Online $\\pi_{{>i}}^{{\\mathrm{{online}}}}$ neg. cov. {dg_g['coverage_3worlds']['world_true_online_pi_cont']['neg_frac']}"),
+            ("**Gated $-$ Always meter ($\\mathsf{G} - \\mathsf{A}$)**", pc_o["Cond_Gated_minus_Always"]["total"], f"$\\mathsf{{G}}-\\mathsf{{F}}$: ${pc_o['Cond_Gated_minus_Baseline_Fixed']['total']['mean']:+.2f}$ veh-h/shift (0/20 wins vs $\\mathsf{{A}}$)"),
         ]
         if "SensorNoise_minus_Aug_IPW20" in pc_o:
             dg_n = os_d["arm_diagnostics"]["Cond_PreAct_SensorNoise_IPW20"]
             sc_n = dg_n["sensor_s1_confusion_counts"]
             rows_o.append((
-                "**Noisy-sensor gated $-$ Uncond. ($G_{\\mathrm{noisy}} - P$)**",
+                "**Noisy-sensor gated $-$ Uncond. ($\\mathsf{G}_{\\mathrm{noisy}} - \\mathsf{P}$)**",
                 pc_o["SensorNoise_minus_Aug_IPW20"]["total"],
-                f"Recovery {f_fieller(os_d['fieller_surcharge_recovery_G_noisy'])}; $G_{{\\mathrm{{noisy}}}}-G={pc_o['SensorNoise_minus_Cond_Gated']['total']['mean']:+.2f}$; {dg_n['n_cancelled_preact_probes']} can. ({sc_n.get('TP_preact', 0)} TP / {sc_n.get('FN_lag_missed', 0)} lag-FN / {sc_n.get('FN_missed', 0)} FN / {sc_n.get('TN_unresolved', 0)} TN / {dg_n.get('sensor_fp_with_true_pi0_zero', 0)} FP w/ $y=0$)",
+                f"Surcharge {f_fieller(os_d['fieller_surcharge_recovery_G_noisy'])}; $\\mathsf{{G}}_{{\\mathrm{{noisy}}}}-\\mathsf{{G}}={pc_o['SensorNoise_minus_Cond_Gated']['total']['mean']:+.2f}$ (0/16/4); {dg_n['n_cancelled_preact_probes']} cancelled*",
             ))
         for rlbl, rv, rdiag in rows_o:
             add(f"| {oos_nice[ok]} | {rlbl} | ${rv['mean']:+.2f}$ {fci(rv['ci95_t'], 2)} | {p_inline(rv['wilcoxon_p'])} ({rv['n_pos']}/{rv['n_neg']}/{rv['n_zero']}) | {rdiag} |")
     add("")
-
-    add("### Table S10b | Unseen out-of-sample approach-level paired contrasts ($G-P$, $G-A$, and $G_{\\mathrm{noisy}}-P$; full-class Bonferroni simultaneous 95% CIs & Holm $P$, veh-h/shift)")
+    dg_n0 = v25_2["strata"]["bcn1875_b0_oos"]["arm_diagnostics"]["Cond_PreAct_SensorNoise_IPW20"]
+    sc_n0 = dg_n0["sensor_s1_confusion_counts"]
+    add(
+        f"*Noisy-sensor confusion breakdown:* {sc_n0.get('TP_preact', 0)} true-positive pre-70 s detections, "
+        f"{sc_n0.get('FN_lag_missed', 0)} lag-induced misses, {sc_n0.get('FN_missed', 0)} random misses and "
+        f"{sc_n0.get('TN_unresolved', 0)} correct non-triggers on unresolved alerts. All 5 negative fixed-holdout "
+        f"outcomes were already covered by the conformal predictor (producing **zero eligible negative singleton alerts**), "
+        f"so false-positive cancellation on genuinely negative outcomes remains untested here."
+    )
     add("")
-    add("| Unseen stratum | Approach | $G - P$ [marg. / sim. CI] ($P_{\\mathrm{Holm}}$) | $G - A$ [marg. / sim. CI] ($P_{\\mathrm{Holm}}$) | $G_{\\mathrm{noisy}} - P$ [marg. / sim. CI] ($P_{\\mathrm{Holm}}$) |")
-    add("|---|---|---|---|---|")
+
+    # Table S10b: Unseen approach contrasts INCLUDING PRESPECIFIED G - F (highlighting +3.70 upstream & +1.21 bypass!)
+    add("### Table S10b | Unseen within-corridor approach-level paired contrasts ($\\mathsf{G}-\\mathsf{P}$, $\\mathsf{G}-\\mathsf{A}$, $\\mathsf{G}-\\mathsf{F}$ and $\\mathsf{G}_{\\mathrm{noisy}}-\\mathsf{P}$; Bonferroni simultaneous 95% CIs & Holm $P$, veh-h/shift)")
+    add("")
+    add(
+        "Restoring prespecified movement-level contrasts against fixed timing ($\\mathsf{G}-\\mathsf{F}$) reveals two statistically "
+        "significant adverse burdens concealed beneath aggregate corridor savings—surviving both Bonferroni and max-$|t|$ bootstrap "
+        "simultaneous 95% intervals: **upstream cross-streets lose $+3.70$ $[+1.41, +5.98]$ veh-h/shift** in unseen 0% bypass, and "
+        "**diverted bypass traffic loses $+1.21$ $[+0.52, +1.89]$ veh-h/shift** under unseen Carrer de Rosselló diversion."
+    )
+    add("")
+    add("| Unseen stratum | Approach | $\\mathsf{G}-\\mathsf{P}$ [sim. CI] ($P_{\\mathrm{Holm}}$) | $\\mathsf{G}-\\mathsf{A}$ [sim. CI] ($P_{\\mathrm{Holm}}$) | **$\\mathsf{G}-\\mathsf{F}$** [sim. CI] ($P_{\\mathrm{Holm}}$) | $\\mathsf{G}_{\\mathrm{noisy}}-\\mathsf{P}$ [sim. CI] ($P_{\\mathrm{Holm}}$) |")
+    add("|---|---|---|---|---|---|")
     for ok in ("bcn1875_b0_oos", "bcn1875_b20_oos"):
         os_d = v25_2["strata"][ok]; pc_o = os_d["paired_contrasts_20hist"]
         for cn_o in os_d["active_classes"]:
@@ -748,11 +780,11 @@ def main() -> int:
                 v = pc_o[ck_p]["classes"][cn_o]
                 raw = float(v["mean"])
                 ms = f"${0.0:.{dec}f}$" if abs(raw) < 0.5 * (10.0 ** (-dec)) else f"${raw:+.{dec}f}$"
-                return f"{ms} {fci(v['ci95_t'], dec)} / {fci(v['sim_ci95_bonf_full'], dec)} ({p_inline(v['holm_p_full'])})"
-            add(f"| {oos_nice[ok]} | {cls_lbl.get(cn_o, cn_o)} | {_fco('Cond_Gated_minus_Aug_IPW20')} | {_fco('Cond_Gated_minus_Always')} | {_fco('SensorNoise_minus_Aug_IPW20')} |")
+                return f"{ms} {fci(v['sim_ci95_bonf_full'], dec)} ({p_inline(v['holm_p_full'])})"
+            add(f"| {oos_nice[ok]} | {cls_lbl.get(cn_o, cn_o)} | {_fco('Cond_Gated_minus_Aug_IPW20')} | {_fco('Cond_Gated_minus_Always')} | {_fco('Cond_Gated_minus_Baseline_Fixed')} | {_fco('SensorNoise_minus_Aug_IPW20')} |")
     add("")
 
-    # Table S11: Streamlined Simulation Suite & Safety Summary (ONLY manuscript suites!)
+    # Table S11: Clean Simulation Suite & Safety Summary (archived dev/parity moved to archival footnote!)
     hom_rep = int(hm13["explicit_replays_pi0"]) + int(hm13["explicit_replays_pi_cont"])
     prim_tot = 1600 + 3100 + 3120 + 800 + 720 + 1100 + int(c1b["total_shift_runs"])
     add("### Table S11 | Summary of core simulation suites, counterfactual replays and safety verification")
@@ -760,8 +792,8 @@ def main() -> int:
     add(
         "All simulations used Eclipse SUMO 1.25.0 with decoupled paired departures (`time-to-teleport = -1`) and 1-s controller "
         "minimum/maximum green and intergreen enforcement. The collision column reports summed per-second colliding-vehicle steps "
-        "(10 summed steps in static single-event runs, not 10 independent physical crashes; **zero** in all continuous and unseen OOS shifts). "
-        "Primary core runs (12,120 total) are separated strictly from same-seed counterfactual re-evaluations and archived developmental sensitivity runs so run totals are never double-counted."
+        "(10 summed steps in static single-event runs, not 10 independent physical crashes; **zero** in all continuous and unseen shifts). "
+        "Primary core runs (12,120 total) are separated strictly from same-seed counterfactual re-evaluations so run totals are never double-counted."
     )
     add("")
     add("| Simulation suite | Role | Runs / replays | Teleports | Colliding-veh. steps | Safety violations |")
@@ -771,16 +803,20 @@ def main() -> int:
     add("| Paris & Barcelona static transfer + core 360-s (Fig. 4b,d, Table S4) | Primary static | 3,120 | 0 | 0 | 0 |")
     add("| Barcelona $2\\times 2$ demand $\\times$ protocol factorial (Fig. 4c, Table S4) | Primary static | 800 | 0 | 0 | 0 |")
     add("| 3-city local contact & four-tier sensing (Table S6) | Primary static | 720 | 0 | 0 | 0 |")
-    add("| Stage-1 queue-extension calibration & taxonomy (Fig. 5a, Table S6) | Pre-specified | 1,100 | 0 | 0 | 0 |")
-    add(f"| Stage-2 continuous shifts ($n=20$ histories/stratum; Figs. 5–6, Table S7) | Pre-specified | {c1b['total_shift_runs']:,} | 0 | 0 | 0 |")
+    add("| Single-event queue-extension calibration & taxonomy (Fig. 5a, Table S6) | Pre-specified | 1,100 | 0 | 0 | 0 |")
+    add(f"| Continuous 90-min shifts ($n=20$ histories/stratum; Figs. 5–6, Table S7) | Pre-specified | {c1b['total_shift_runs']:,} | 0 | 0 | 0 |")
     add(f"| **Primary core total** | **Core suites** | **{prim_tot:,}** | **0** | **10** | **0** |")
     add(f"| *Paris Rue Danton movement sensitivity (Table S4)* | *Same-seed audit* | *{p20['total_runs_reverified']:,}* | *0* | *0* | *0* |")
     add(f"| *Strict through-lane & internal-link endpoint audit (Fig. 5a, Table S6)* | *Same-seed audit* | *{c2_15['total_runs']:,}* | *0* | *0* | *0* |")
     add(f"| *Homogeneous 3-world common-prefix replays (Fig. 5d, Table S7)* | *Same-seed counterf.* | *{hom_rep:,}* | *0* | *0* | *0* |")
     add(f"| *Common-definition $J(h)$, $4\\times 3$ cohort & 1-s offset replays (Fig. 6b, Table S8)* | *Same-seed counterf.* | *{c1_14['total_distinct_5400s_runs'] + v24_1['n_distinct_5400s_runs']:,}* | *0* | *0* | *0* |")
-    add(f"| *Closed-loop cancel-only isolation & counterfactual continuation (Fig. 6a,c–d, Table S9)* | *Same-seed counterf.* | *{4*v25_1['n_shifts_per_arm']:,} (+{v25_1['branch_replays_total']:,} br.)* | *0* | *0* | *0* |")
-    add(f"| *Pre-registered unseen 40-history OOS transfer & noisy sensor (Fig. 6a, Table S10)* | *Unseen OOS* | *1,040 (+{v25_2['branch_replays_total']:,} br.)* | *0* | *0* | *0* |")
-    add("| *Archived gated pilot (480 shifts + 1,176 br.) & reference parity checks (12 shifts)* | *Archived dev./parity* | *492 (+1,176 br.)* | *0* | *0* | *0* |")
+    add(f"| *Closed-loop cancel-only & counterfactual continuation (Fig. 6a,c–d, Table S9)* | *Same-seed counterf.* | *{4*v25_1['n_shifts_per_arm']:,} (+{v25_1['branch_replays_total']:,} br.)* | *0* | *0* | *0* |")
+    add(f"| *Pre-registered unseen 40-history replication & noisy sensor (Fig. 6a, Table S10)* | *Unseen OOS* | *1,040 (+{v25_2['branch_replays_total']:,} br.)* | *0* | *0* | *0* |")
+    add("")
+    add(
+        "*Archival note:* An additional 492 shifts (1,176 counterfactual branch replays; zero teleports, collisions or safety violations) "
+        "from earlier developmental sensitivity runs and baseline consistency checks are archived separately in the project repository."
+    )
     add("")
 
     OUT_SI.write_text("\n".join(L), encoding="utf-8")

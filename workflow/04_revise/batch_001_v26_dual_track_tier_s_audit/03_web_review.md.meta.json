@@ -1,0 +1,68 @@
+{
+  "job_id": "39c1f8eceba240bb",
+  "kind": "send",
+  "site": "gemini",
+  "tab_id": 791078693,
+  "thread_url": "https://gemini.google.com/app/0d82749db1ac3616",
+  "client_id": "prof-mxo5lumx-kh5lvy58",
+  "expected_model": "Neon 高",
+  "select_effort": null,
+  "model_label": "Neon 高",
+  "turn_model_slug": null,
+  "thinking_sec": null,
+  "downgrade_notice": null,
+  "model_downgrade_suspected": false,
+  "model_downgrade_severity": null,
+  "model_downgrade_reason": null,
+  "refusal_suspected": false,
+  "refusal_kind": null,
+  "refusal_reason": null,
+  "tab_hidden_at_submit": true,
+  "stream_stalled": false,
+  "stream_stall_reason": null,
+  "auto_failover_used": false,
+  "failover_from_client_id": null,
+  "failover_from_site": null,
+  "fallback_site": null,
+  "alternate_profiles": [],
+  "failover_recommended": false,
+  "attachment_download_failed": false,
+  "failed_downloads": [],
+  "backup_link_requested": false,
+  "repo_context": null,
+  "repo_context_injected": false,
+  "thread_limit_reached": false,
+  "suggested_new_thread_url": "https://gemini.google.com/app",
+  "target": {
+    "alias": "NaturePaper_PINN_ST-paper-gemini",
+    "site": "gemini",
+    "tab_id": 791078693,
+    "client_id": "prof-mxo5lumx-kh5lvy58",
+    "thread_url": "https://gemini.google.com/app",
+    "open_new_tab": false
+  },
+  "delivery_mode": "attach:file_input",
+  "attachment_paths": [
+    "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_001_v26_dual_track_tier_s_audit\\v26_gemini_review_packet.txt"
+  ],
+  "downloaded_attachments": [],
+  "output_md": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_001_v26_dual_track_tier_s_audit\\03_web_review.md",
+  "response_chars": 43296,
+  "response_sha256": "c64d92c651f2d1a6a97c5ac06aec04cc00fa0d4646fb9e9c7a64dba5c21fdad6",
+  "duration_sec": 527.5,
+  "captured_at": "2026-12-22T15:27:21+0800",
+  "assistant_turns_count": 2,
+  "download_debug": [
+    {
+      "summary": {
+        "clicked": 0,
+        "directCount": 0,
+        "hookedCount": 0,
+        "interceptedCount": 0,
+        "sandboxLinksCount": 0,
+        "toastErrors": [],
+        "failedCount": 0
+      }
+    }
+  ]
+}

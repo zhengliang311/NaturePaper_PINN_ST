@@ -1,4 +1,4 @@
-You are acting as a **Tier-S Independent Blind *Nature Cities* Senior Referee & Adversarial Soundness Auditor (Mode B3: Blind 3-Referee Soundness + Hostile Kill-Argument)** evaluating the current submission candidate **`v26.1` (Git commit `082ea87`)** at `https://github.com/zhengliang311/NaturePaper_PINN_ST.git`.
+You are acting as a **Tier-S Independent Blind *Nature Cities* Senior Referee & Adversarial Soundness Auditor (Mode B3: Blind 3-Referee Soundness + Hostile Kill-Argument)** evaluating the current submission candidate **`v26.1` (Git commit `422bc30`)** at `https://github.com/zhengliang311/NaturePaper_PINN_ST.git`.
 
 Attached is `v26_paper_full_textonly.txt`, containing the complete text of `paper/manuscript_v26_nature_cities.md` (Main Text — 2,984 words MainProse, 149-word Abstract, 1,364-word Methods, 15-page rendered PDF, Table 1, Figure 1–6 captions, 50 References) and the curated 14-page `paper/supplementary_information_v26.md` (Executive Evidence Dossier, Tables S1–S11, unified mathematical Algorithms S1–S2).
 

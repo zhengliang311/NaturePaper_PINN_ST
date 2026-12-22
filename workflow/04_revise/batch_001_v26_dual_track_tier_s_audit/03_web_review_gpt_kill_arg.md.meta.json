@@ -1,0 +1,97 @@
+{
+  "job_id": "b3d546757ec14fa4",
+  "kind": "send",
+  "site": "chatgpt",
+  "tab_id": 791078712,
+  "thread_url": "https://chatgpt.com/c/6b2a2647-7e38-83ee-b880-72266dbc145b",
+  "client_id": "prof-mxo5lumx-kh5lvy58",
+  "expected_model": "6.3 Astra Pro",
+  "select_effort": "max",
+  "model_label": "6.3 Astra Pro",
+  "turn_model_slug": null,
+  "thinking_sec": null,
+  "downgrade_notice": null,
+  "model_downgrade_suspected": false,
+  "model_downgrade_severity": null,
+  "model_downgrade_reason": null,
+  "refusal_suspected": false,
+  "refusal_kind": null,
+  "refusal_reason": null,
+  "tab_hidden_at_submit": true,
+  "stream_stalled": false,
+  "stream_stall_reason": null,
+  "auto_failover_used": false,
+  "failover_from_client_id": null,
+  "failover_from_site": null,
+  "fallback_site": null,
+  "alternate_profiles": [],
+  "failover_recommended": false,
+  "attachment_download_failed": false,
+  "failed_downloads": [],
+  "backup_link_requested": false,
+  "repo_context": null,
+  "repo_context_injected": false,
+  "thread_limit_reached": false,
+  "suggested_new_thread_url": "https://chatgpt.com/",
+  "target": {
+    "alias": "NaturePaper_PINN_ST-paper-gpt",
+    "site": "chatgpt",
+    "tab_id": 791078712,
+    "client_id": "prof-mxo5lumx-kh5lvy58",
+    "thread_url": "https://chatgpt.com/",
+    "open_new_tab": false
+  },
+  "delivery_mode": "attach:file_input",
+  "attachment_paths": [
+    "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_001_v26_dual_track_tier_s_audit\\v26_paper_full_textonly.txt"
+  ],
+  "downloaded_attachments": [
+    {
+      "name": "V261_B3_Referee_Report.pdf",
+      "path": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_001_v26_dual_track_tier_s_audit\\attachments\\V261_B3_Referee_Report.pdf",
+      "size_bytes": 159922,
+      "sha256": "1f1a20683f10bccbe1b87448120f6f9d2b567413aedc2691240f421143f7c3b6",
+      "mime": "application/pdf"
+    },
+    {
+      "name": "V261_B3_Checks.py",
+      "path": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_001_v26_dual_track_tier_s_audit\\attachments\\V261_B3_Checks.py",
+      "size_bytes": 16259,
+      "sha256": "3991cc8a8d635096a035f1b13c39acb4bd8622f84b12fece757344217952328b",
+      "mime": "text/x-python"
+    }
+  ],
+  "output_md": "D:\\FFFFFFFFFFFFFFF\\NaturePaper_PINN_ST\\workflow\\04_revise\\batch_001_v26_dual_track_tier_s_audit\\03_web_review_gpt_kill_arg.md",
+  "response_chars": 42020,
+  "response_sha256": "c0d502da6ddfeb07b2718dd37c399e442b24d4c5055125b84687256042f37eb9",
+  "duration_sec": 1241.5,
+  "captured_at": "2026-12-22T15:47:22+0800",
+  "assistant_turns_count": 1,
+  "download_debug": [
+    {
+      "summary": {
+        "clicked": 2,
+        "directCount": 0,
+        "hookedCount": 2,
+        "interceptedCount": 0,
+        "sandboxLinksCount": 0,
+        "toastErrors": [],
+        "failedCount": 0
+      }
+    },
+    {
+      "source": "anchor_hook",
+      "url": "blob://https://chatgpt.com/c18d4ba9-7b7a-495a-931b-1443bc3312fe",
+      "attempts": [
+        "tab(include):ok:159922B"
+      ]
+    },
+    {
+      "source": "anchor_hook",
+      "url": "blob://https://chatgpt.com/29cb8517-07de-47d6-90b9-a4591304c9ff",
+      "attempts": [
+        "tab(include):ok:16259B"
+      ]
+    }
+  ]
+}

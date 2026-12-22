@@ -1,7 +1,7 @@
 You are conducting a comprehensive **Tier-S *Nature Cities* Pre-Submission Audit** combining **Mode A1 (Simulated 3-Referee Panel + Associate Editor)** and **Mode A2 (De-AI, OOD Distribution & Code-Agent-Scar Magnifying Glass)**.
 
 Attached is `v26_gemini_review_packet.txt`, containing three complete sections:
-1. **Complete Text-Only Manuscript & Curated SI (`v26.1`, commit `082ea87`)**: `Avoidable costs of probing for urban queue spillback` (2,984 words MainProse, 149-word Abstract, 1,364-word Methods, 15-page rendered PDF, 50 references, all figure captions & Table 1) AND the complete curated 14-page Supplementary Information (Executive Evidence Dossier, Tables S1–S11, unified mathematical Algorithms S1–S2).
+1. **Complete Text-Only Manuscript & Curated SI (`v26.1`, commit `422bc30`)**: `Avoidable costs of probing for urban queue spillback` (2,984 words MainProse, 149-word Abstract, 1,364-word Methods, 15-page rendered PDF, 50 references, all figure captions & Table 1) AND the complete curated 14-page Supplementary Information (Executive Evidence Dossier, Tables S1–S11, unified mathematical Algorithms S1–S2).
 2. **`DISTRIBUTION_PROFILE.md`**: Target *Nature Cities* distribution profile anchored by Arora et al. (2026), Wang et al. (2024), Fang et al. (2026), and 2024–2026 sub-category literature.
 3. **`ORIGIN_GENESIS.md`**: The project's first-principles intellectual lineage and non-claim boundaries.
 

@@ -111,15 +111,16 @@ def test_v26_nature_fig1_and_upgraded_fig5_semantic_content() -> None:
     d1 = fitz.open(str(FIG_DIR / "Fig1.pdf"))
     t1 = d1[0].get_text("text")
     d1.close()
-    for token in ("Q1", "Q2", "Q3", "37/44", "+13.96", "\u221210.84", "+39.92", "Stage 1", "Stage 4", "Four-step"):
+    for token in ("Q1", "Q2", "Q3", "37/44", "+13.96", "\u221210.84", "+39.92", "Kinematics (Q1)", "Closed-loop comparisons", "Q0 + Q1 > 1", "Four steps for agencies"):
         assert token in t1, f"Nature Fig1.pdf missing `{token}`"
+    assert "Statistically null" not in t1 and "Stage-1" not in t1 and "Stage-2" not in t1
 
     d5 = fitz.open(str(FIG_DIR / "Fig5.pdf"))
     t5 = d5[0].get_text("text")
     d5.close()
     for token in ("37/44", "+7.37", "64.8%", "2.87", "0/960", "Gated"):
         assert token in t5, f"Upgraded Fig5.pdf missing `{token}`"
-    assert "Dev. Paris" not in t5
+    assert "Dev. Paris" not in t5 and "Stage-1" not in t5 and "Stage-2" not in t5
 
 
 def test_v26_fig6_embedded_font_floor_ge_6_10pt() -> None:
@@ -209,7 +210,7 @@ def test_v26_codex_truth_audit_p0_numerical_and_aux_fixes() -> None:
     assert "61.6%–77.7%" in ms and "50.8%–77.7%" not in ms
     assert "all three active approaches" not in ms and "3/3 active pos." not in si
     assert "5.53%" in ms and "5.53%" in si
-    assert "5-decimal logged predictions" in ms and "5-decimal logged predictions" in si
+    assert "five-decimal logged-score parity" in ms and "five-decimal logged-score parity" in si
     assert "outer same-completion" in ms and "outer same-completion" in si
     assert "0.9839" in si and "0.9679" not in si
     assert "66.4%" in si and "66.5%" not in si
@@ -235,18 +236,41 @@ def test_v26_codex_truth_audit_p0_numerical_and_aux_fixes() -> None:
 
 
 def test_v26_unified_algorithms_and_zero_ood_revision_scars() -> None:
-    """Lock P1-05 single-source algorithms and Pass 1 OOD revision-scar elimination."""
+    """Lock P1-05 single-source algorithms and Pass 1 + v26.2 OOD revision-scar elimination."""
     ms = MS_MD.read_text(encoding="utf-8")
     si = SI_MD.read_text(encoding="utf-8")
     si_tex = SI_TEX.read_text(encoding="utf-8")
-    for scar in ("1-step-fixed", "fixed-LTM", "fixed Newell LTM", "Tier-2", "SHA-256 pre-registered"):
+    for scar in (
+        "1-step-fixed", "fixed-LTM", "fixed Newell LTM", "Tier-2", "SHA-256 pre-registered",
+        "Stage-1", "Stage-2", "statistically null", "NA_zero_ctrl", "fork parity",
+        "worker scripts", "External transfer", "PreActGatedProbingTheorems.lean",
+    ):
         assert scar not in ms, f"OOD revision scar `{scar}` leaked into manuscript"
         assert scar not in si, f"OOD revision scar `{scar}` leaked into SI"
-    assert "5-decimal logged predictions" in si_tex
-    assert "early-terminating upon hit" in si and "early-terminating upon hit" in si_tex
+    assert "five-decimal logged-score parity" in si_tex
+    assert "stopping once a monotone 1-s hit occurs" in si and "stopping once a monotone 1-s hit occurs" in si_tex
 
 
 def test_v26_table_s11_accounts_for_archived_dev_and_parity_suites() -> None:
     si = SI_MD.read_text(encoding="utf-8")
-    assert "492 (+1,176 br.)" in si
-    assert "counterfactual branch replays" in si
+    assert "An additional 492 shifts" in si
+    assert "1,176 counterfactual branch replays" in si
+
+
+def test_v26_2_dual_track_tier_s_p0_and_p1_closures() -> None:
+    """Lock Track A (Gemini Web) & Track B2 (ChatGPT Web B3) P0/P1 scientific closures."""
+    ms = MS_MD.read_text(encoding="utf-8")
+    si = SI_MD.read_text(encoding="utf-8")
+    # P0.1: exact threshold-redundancy mechanism Q_0 + Q_1 >= 1
+    assert "+0.0473" in ms and "+0.0143" in ms
+    assert "+0.047270" in si and "+0.014329" in si
+    assert "291/314" in ms and "292/314" in ms
+    # P0.2: contracted SLC sparse-response framing (no 'statistically null' overclaim)
+    assert "sparse" in ms.lower() and "smallest attainable" in ms
+    # P0.3: restored adverse movement-level G - F burdens & Bonferroni vs max-|t| reconciliation
+    assert "+3.70" in ms and "+1.21" in ms
+    assert "+3.70" in si and "+1.21" in si
+    assert "5/5" in ms and "3/5" in ms and "0/5" in ms and "0/6" in ms
+    # P1: complete 4-comparator transparency, <=236 continuation opportunities, zero eligible negs, -23.91%
+    assert "60/60" in ms and "at most 236" in ms and "-23.91" in ms
+    assert "zero eligible negative" in ms and "zero eligible negative" in si

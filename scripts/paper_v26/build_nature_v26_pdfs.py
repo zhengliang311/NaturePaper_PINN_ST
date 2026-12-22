@@ -116,11 +116,16 @@ def compile_v26(
     if is_main:
         body_tex = re.sub(
             r"\\clearpage\s*\n\s*(\\section\*\{Methods\})",
-            r"\n\\vspace{6pt}\n\\hrule height 0.4pt\n\\vspace{4pt}\n\1",
+            r"\n\\myneedspace{12\\baselineskip}\n\\vspace{6pt}\n\\hrule height 0.4pt\n\\vspace{4pt}\n\1",
             body_tex,
         )
         body_tex = body_tex.replace(r"\begin{figure}[H]", r"\begin{figure}[htbp]")
-        body_tex = re.sub(r"(\\textbf\{Table [12]\s*\|)", r"\\myneedspace{18\\baselineskip}\n\1", body_tex)
+        body_tex = re.sub(r"(\\textbf\{Table [12]\s*\|)", r"\\clearpage\n\1", body_tex)
+        # Slightly compact Table 1 arraystretch so Discussion finishes cleanly on p. 11 with zero 3-word widow on p. 12
+        m_t1 = re.search(r"(\\textbf\{Table 1\s*\|.*?\\end\{table\})", body_tex, flags=re.S)
+        if m_t1:
+            bt1 = re.sub(r"\\renewcommand\{\\arraystretch\}\{[0-9.]+\}", r"\\renewcommand{\\arraystretch}{1.07}", m_t1.group(1))
+            body_tex = body_tex[:m_t1.start()] + bt1 + body_tex[m_t1.end():]
         body_tex = body_tex.replace(
             r"\section*{References}",
             r"\section*{References}\vspace{-4pt}",
@@ -153,14 +158,14 @@ def compile_v26(
         if m_s8a:
             b8 = re.sub(r"\\setlength\{\\tabcolsep\}\{[0-9.]+pt\}", r"\\setlength{\\tabcolsep}{2.4pt}", m_s8a.group(1))
             body_tex = body_tex[:m_s8a.start()] + b8 + body_tex[m_s8a.end():]
-        # Keep Section 4 + Table S8a heading/prose strictly attached to Table S8a tabular (zero orphaned heading on si_p09)
+        # Keep Section 3 and Section 4 cleanly attached to their opening tables (flush Fig. S1 before Section 3)
         body_tex = re.sub(
-            r"(\\section\*\{Section 4:)",
+            r"(\\section\*\{Section [34]:)",
             r"\\clearpage\n\1",
             body_tex,
         )
         body_tex = re.sub(
-            r"(\\section\*\{Section [23]:)",
+            r"(\\section\*\{Section 2:)",
             r"\\myneedspace{20\\baselineskip}\n\1",
             body_tex,
         )
@@ -178,7 +183,16 @@ def compile_v26(
                 + m_dos.group(2)
                 + body_tex[m_dos.end(2):]
             )
-        # Clean numeric column spacing on Table S11
+        # Clean numeric column spacing on Table S11 and compact arraystretch on Tables S10b & S11 to eliminate 2-line widow page
+        for compact_tbl in ("S10b", "S11"):
+            m_ct = re.search(
+                r"(\\(?:sub)?subsection\*\{Table " + compact_tbl + r"\b.*?\\end\{table\})",
+                body_tex,
+                flags=re.S,
+            )
+            if m_ct:
+                bct = re.sub(r"\\renewcommand\{\\arraystretch\}\{[0-9.]+\}", r"\\renewcommand{\\arraystretch}{1.05}", m_ct.group(1))
+                body_tex = body_tex[:m_ct.start()] + bct + body_tex[m_ct.end():]
         m_s11 = re.search(
             r"(\\(?:sub)?subsection\*\{Table S11\b.*?\\begin\{tabularx\}\{\\textwidth\}\{)[^\n]+(\})",
             body_tex,

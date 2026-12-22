@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""v26.1 Bounded Technical, Editorial, Visual, Curated-SI & Source-Data Integrity Check.
+"""v26.2 Bounded Technical, Editorial, Visual, Curated-SI & Source-Data Integrity Check.
 
 Explicit scope boundary: Passing this script verifies the specific internal assertions coded
 below (Lean 4 compilation of 30 finite algebraic propositions with zero warnings and zero custom
-axioms, 177 contract unit tests across v10..v26 with zero skips, Option B streamlined MainProse
+axioms, 178 contract unit tests across v10..v26 with zero skips, Option B streamlined MainProse
 <= 3,000 canonical / <= 3,100 raw whitespace words, Abstract <= 150 words, Methods <= 1,500 words,
 50/50 sequential verified references from `v26_verified_bibliography.json`, bespoke Nature
 Portfolio Fig. 1 + consolidated Q1 Fig. 2 + upgraded Fig. 5 with zero PyMuPDF overlaps across all
 7 PDFs, curated <= 18-page SI with Page 1 Executive Evidence Dossier and Tables S1–S11 + unified
 single-source Algorithms S1–S2 + vector Fig. S1, zero stale v25 table/note/figure leaks, zero OOD
-revision scars, embedded Fig. 6 Arial floor >= 6.10 pt, pointwise manifest-to-CSV Source Data
+revision/QA scars, embedded Fig. 6 Arial floor >= 6.10 pt, pointwise manifest-to-CSV Source Data
 parity + key `aux` invariants, strict zero right-margin overflows [x1 <= 544 pt], zero sparse
 interior pages, and byte-exact preservation of the v25 pre-dispatch cryptographic protocol freeze).
 It does NOT substitute for independent peer review or field trials.
@@ -91,8 +91,8 @@ def check_pytest() -> list[str]:
     )
     if r.returncode != 0:
         return [f"pytest failed:\n{r.stdout}\n{r.stderr}"]
-    if "177 passed" not in r.stdout or "skipped" in r.stdout:
-        return [f"Expected 177 passed (0 skipped) in pytest output, got: {r.stdout.strip()}"]
+    if "178 passed" not in r.stdout or "skipped" in r.stdout:
+        return [f"Expected 178 passed (0 skipped) in pytest output, got: {r.stdout.strip()}"]
     return []
 
 
@@ -174,6 +174,9 @@ def check_manuscript_and_si() -> list[str]:
         r"50\.2%", r"\+ \+", r"SIFIG:", r"/tmp/",
         r"1-step-fixed", r"fixed-LTM", r"fixed Newell LTM", r"\bTier-2\b",
         r"guard_saturated_all_8", r"min_frac=0\.80",
+        r"\bStage-1\b", r"\bStage-2\b", r"statistically null", r"NA_zero_ctrl",
+        r"fork parity", r"worker scripts", r"External transfer",
+        r"PreActGatedProbingTheorems\.lean",
     ]
     for pat in banned_common:
         for lbl, txt in (("MS", prose_check), ("SI", si)):
@@ -376,7 +379,7 @@ def main() -> int:
     total = 0
     for name, fn in (
         ("LEAN4_30_THEOREMS_ZERO_WARN", check_lean),
-        ("PYTEST_177_CONTRACTS", check_pytest),
+        ("PYTEST_178_CONTRACTS", check_pytest),
         ("MANUSCRIPT_SI_BIB_PARITY_JARGON", check_manuscript_and_si),
         ("EVIDENCE_FIGS_POINTWISE_PDF_S1", check_evidence_figs_and_pdfs),
     ):
