@@ -1,9 +1,9 @@
-schema_version: "26.3.0"
-document_id: "CLAIM-EVIDENCE-LEDGER-v26.3-PAPER1-NATURE-CITIES"
-status: "VERIFIED_V26_3_DUAL_TRACK_FINAL_CONVERGENCE_RELEASE"
+schema_version: "26.4.0"
+document_id: "CLAIM-EVIDENCE-LEDGER-v26.4-PAPER1-NATURE-CITIES"
+status: "VERIFIED_V26_4_EDITORIAL_PROSE_AND_COVER_FIG1_RELEASE"
 target_journal: "Nature Cities"
-audit_date: "2026-12-22"
-baseline_audit_anchor: "v25.0 verified pre-registered closure + v26.1/v26.2 Dual-Track Tier-S audits (3ee2c8f) + v26.3 final surgical convergence package closing Track A Mode A3 (1 P1 + 3 P2; 8.83/10) and Track B2 B3 (6 P1 + 5 P2 + V262_B3_Delta_Checks.py; all 3 P0s CLOSED); zero new simulations"
+audit_date: "2026-12-23"
+baseline_audit_anchor: "v25.0 verified pre-registered closure + v26.3 Dual-Track Tier-S convergence (8a29ba4) + v26.4 Nature Cities plain-English prose polish, bespoke 3D isometric cover-grade Fig. 1 (paper/figures_v26/assets/fig1_corridor_editorial.png) and full visual polish of Figs. 2-6 & Fig. S1 (Art Director PASS 7/7; Codex read-only parity PASS 0 discrepancies across 21 surgical catches; zero new simulations)"
 pre_registration_commits:
   v15_core: "f113386 (2026-12-10 10:46:52 +0800; strictly predates every v15 scheduleurm task)"
   v15_launcher_cli_alignment: "6883caf (2026-12-10 10:48:21 +0800; strictly predates first v15 task t45974)"
@@ -55,9 +55,13 @@ provenance_chain:
     - "paper/source_data_v26/Source_Data_Fig5.csv (Fig. 5d, SLC 20% censored updating, external baseline: negative coverage 66.4% [101/152])"
     - "paper/source_data_v26/Source_Data_Fig6.csv (Fig. 6c, SLC 0% Ex-ante vs fixed timing: -225.08 veh-h/shift [-21.85%])"
   v26_reproduction_receipt:
-    - "artifacts/remote_evidence/v26_closure_20261220/manifests/v26_reproduction_verification_receipt.json (full offline rebuild receipt: text/csv byte-identical 13/13, PNG byte-identical 7/7, PDF extracted-text + page-count [14/13] + PyMuPDF drawing-count parity 2/2, all_verified=True)"
+    - "artifacts/remote_evidence/v26_closure_20261220/manifests/v26_reproduction_verification_receipt.json (v26.4 full offline rebuild receipt: text/csv byte-identical 13/13, PNG byte-identical 7/7, PDF extracted-text + page-count [15/15] + PyMuPDF drawing-count parity 2/2, all_verified=True)"
   v25_reproduction_receipt:
     - "artifacts/remote_evidence/v25_closure_20261219/manifests/v25_reproduction_verification_receipt.json (preserved untouched; verify_v25 TOTAL_ERRORS=0)"
+  v26_4_editorial_and_figure_polish:
+    - "Plain-English physically grounded Nature Cities prose rewrite in scripts/paper_v26/build_manuscript_v26.py (Abstract 148 w [ws 144 <= 150], MainProse 2,992 w [ws 3,068 <= 3,100], Methods 1,391 w <= 1,500, 50/50 sequential citations; authentic FHWA de facto red, LWR/Newell-type LTM & Godunov-type CTM, selective censoring and signal-offset terminology; mean sentence length reduced from 33.5 to ~30.4 words with ZERO numerical, comparator, causal, or scope drift verified by read-only Codex gpt-6.3-astra audit PASS 8/8 / ZERO DISCREPANCIES after closing all 13 + 8 = 21 line-level precision catches)."
+    - "Bespoke Nature-cover 3D isometric corridor diorama (paper/figures_v26/assets/fig1_corridor_editorial.png, offline-locked zero-text asset) embedded into redesigned Fig. 1 (scripts/paper_v26/v26_fig1_framework.py) with 5 minimalist editorial pins (FHWA de facto red; Guard rho_up<0.65 & h_d>0.02), Three Misaligned Clocks ribbon (accurate Hold 28 s), analytically exact mini-kinematics (t_reach=4.40 < t_clear=5.145, meeting at t*=5.94, x*=4.86 > L), separate shift-start All-off Y(0bar) counterfactual trajectory, and Barcelona/Salt Lake City synthesis panels."
+    - "Full visual polish across Figs. 2-6 and Fig. S1 (scripts/paper_v26/v26_fig2_empirical.py, generate_nature_v26_figures.py, v26_fig56_panels.py) with ZERO edits to frozen scripts/paper_v25/*; signed off PASS 7/7 by independent Art Director visual auditor (715a9255-5884-46fb-aec6-5bc892ef8aee), 0 PyMuPDF overlaps/clipping across all 7 figures, verify_v26 TOTAL_ERRORS=0 (178/178 pytest, Lean 30/30, 7,290 Source Data entries), V262_B3_Delta_Checks.py exit=0, and verify_v25 TOTAL_ERRORS=0."
   v26_2_dual_track_tier_s_closures:
     - "Mathematical threshold redundancy proof verified by V261_B3_Checks.py (exit 0): singleton alerting requires p_hat > Q_0 and p_hat >= 1 - Q_1; over 16 decisions, Q_0 + Q_1 - 1 >= +0.047270 (BCN worst-case weight-5) and >= +0.014329 (SLC sampled probe schedules <= 6 of first 15 draws < 0.20), mathematically locking G - B = 0.00 across 100/100 histories and S - C = 0.00 across 60/60 histories while positive-class prediction-set coverage still shifts (291/314 vs 292/314 original; 291/314 vs 289/314 unseen 0%; 285/314 vs 286/314 unseen diversion)."
     - "Contracted Salt Lake City sparse-response framing: 2/20 nonzero at 0% (-426.17, -161.91; mean -29.40 [-76.27, +17.46], smallest attainable exact P_W = 0.5000, mean uncertain — NOT 'statistically null') and 0/20 exact sample zero at 20% (0.00); BCN 4/36 initially lag-saturated cancellations still produced 35/36 executed-green shifts."

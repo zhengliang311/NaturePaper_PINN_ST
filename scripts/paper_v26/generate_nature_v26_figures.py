@@ -45,72 +45,172 @@ def _fix_ascii_minus_in_text(s: str) -> str:
     return "".join(parts)
 
 
+def _polish_axes_baseline(ax, grid_axis: str = "y") -> None:
+    ax.set_axisbelow(True)
+    if grid_axis in ("x", "y", "both"):
+        ax.grid(True, axis=grid_axis, color="#E2E8F0", lw=0.45, zorder=0)
+    for sp in ("left", "bottom"):
+        if sp in ax.spines:
+            ax.spines[sp].set_color("#475569")
+            ax.spines[sp].set_linewidth(0.65)
+    for sp in ("top", "right"):
+        if sp in ax.spines:
+            ax.spines[sp].set_visible(False)
+
+
 def _style_fig3(fig) -> None:
-    loop, udot, _, coverage, daily, frontier, contrast = fig.axes
+    loop, udot, ladder, coverage, daily, frontier, contrast = fig.axes
+    for ax in (loop, udot, ladder, coverage, daily, frontier, contrast):
+        _polish_axes_baseline(ax, grid_axis="y")
+
+    # 3a top: relocate cramped PPV note strictly right of legend & clear of red curve
     ppv = next(t for t in loop.texts if t.get_text().startswith("10-s alarm PPV"))
-    ppv.set(fontsize=4.5, position=(0.652, 0.795))
-    loop.get_legend().set_bbox_to_anchor((-0.01, 1))
-    # Keep the v26 Newell-LTM label in place of the inherited starred tick and note.
+    ppv.set(
+        text=ppv.get_text().replace("10-s alarm PPV:", "10-s PPV:"),
+        fontsize=4.45,
+        ha="left",
+        va="center",
+        position=(0.45, 0.45),
+    )
+    ppv.get_bbox_patch().set(facecolor="#F8FAFC", edgecolor="none", alpha=0.94, boxstyle="round,pad=0.18")
+    loop.set_ylim(-4, 86)
+    loop.get_legend().set_frame_on(False)
+    loop.get_legend().set_bbox_to_anchor((-0.01, 1.02))
+    for lt in loop.get_legend().get_texts():
+        lt.set_fontsize(4.45)
+
+    # 3a bottom: harmonized palette + clean Newell-LTM tick
     ticks = [t.get_text() for t in udot.get_xticklabels()]
     udot.set_xticklabels(["Newell-LTM" if s == "LTM*" else s for s in ticks])
     udot.title.set_text(udot.get_title().removesuffix(" (*fixed LTM)"))
+    harm_cols = ["#CBD5E1", "#94A3B8", "#60A5FA", "#0F766E", "#1B3B6F"]
+    for patch, hc in zip(udot.patches, harm_cols):
+        patch.set_facecolor(hc)
 
-    # Use the gap between rows for a two-line banner, keeping the bars and key clear.
+    # 3b: light regime shading + frameless legend
+    ladder.axvspan(2.5, 3.5, color="#F8FAFC", alpha=0.85, zorder=0)
+    ladder.axvspan(3.5, 5.4, color="#FEF2F2", alpha=0.32, zorder=0)
+    ladder.get_legend().set_frame_on(False)
+
+    # 3c top: fix huge dead space (190 -> 136), clip left spine at 100%, frameless subtitle & crisp legend
     for ax in (coverage, frontier):
         box = ax.get_position()
         ax.set_position([box.x0, box.y0, box.width, box.height + 0.025])
     bounds = next(t for t in coverage.texts if t.get_text().startswith("29-missing"))
     bounds.set(
         text=bounds.get_text().replace("joint +", "outer +").replace(" (+", "\n(+"),
-        fontsize=4.65,
-        y=0.965,
+        fontsize=4.55,
+        y=0.995,
     )
-    bounds.get_bbox_patch().set_boxstyle("round,pad=0.24")
-    coverage.set_ylim(0, 190)
-    coverage.get_legend().set_bbox_to_anchor((0.50, 0.765))
-    for ax in (coverage, daily):
-        for label in ax.get_legend().get_texts():
-            label.set_fontsize(4.2)
+    bounds.get_bbox_patch().set(facecolor="#F8FAFC", edgecolor="none", boxstyle="round,pad=0.18")
+    coverage.set_ylim(0, 154)
+    coverage.spines["left"].set_bounds(0, 100)
+    coverage.get_legend().set_frame_on(False)
+    coverage.get_legend().set_bbox_to_anchor((0.50, 0.835))
+    for label in coverage.get_legend().get_texts():
+        label.set_fontsize(4.45)
 
-    # Keep annotations clear of the upper precision curve and the lower axis.
+    # 3c bottom: soften abstention fill + frameless legend
+    for col_art in daily.collections:
+        col_art.set_alpha(0.14)
+    daily.spines["left"].set_bounds(0, 100)
+    daily.get_legend().set_frame_on(False)
+    for label in daily.get_legend().get_texts():
+        label.set_fontsize(4.45)
+
+    # 3d top: move 2-curve frameless legend cleanly to upper-left (no collision with base-rate dashed line!)
     for label in frontier.texts:
         if label.get_text().startswith("0."):
-            label.set_y(label.get_position()[1] + 2.5)
-    frontier.get_legend().set_bbox_to_anchor((1, 0.09))
-    frontier.get_legend().get_frame().set_alpha(1)
+            label.set_y(label.get_position()[1] + 2.4)
+    f_handles, f_labels = frontier.get_legend_handles_labels()
+    keep = [(h, l) for h, l in zip(f_handles, f_labels) if "Base rate" not in l]
+    frontier.legend([h for h, _ in keep], [l for _, l in keep], loc="upper left", frameon=False, fontsize=4.45)
+    frontier.text(0.99, 0.255, "Base rate (8.95%)", transform=frontier.transAxes, ha="right", va="bottom", fontsize=4.45, color="#64748B", fontweight="bold")
+
+    # 3d bottom: soft frameless rose tint on Sign flip + synced NB_A symbols
     contrast.texts[0].arrow_patch.set_connectionstyle("arc3,rad=-0.14")
-    # Sync Fig. 3d net-benefit symbols (NB_A, g_A, c_A, g_all, c_all) with v26 text & captions.
+    if contrast.texts[0].get_bbox_patch() is not None:
+        contrast.texts[0].get_bbox_patch().set(facecolor="#FEF2F2", edgecolor="none", boxstyle="round,pad=0.22")
     contrast.set_title(r"SLC simulation: trigger-conditional $\mathrm{NB}_A$ vs pool avg.", fontsize=5.7, pad=3)
     c_leg = contrast.get_legend()
     if c_leg is not None:
+        c_leg.set_frame_on(False)
         for lt in c_leg.get_texts():
             s = lt.get_text()
             if "B_A" in s:
                 lt.set_text(r"Exact $\mathrm{NB}_A = p_A g_A - (1-p_A)c_A$")
             elif "G_{\\mathrm{all}}" in s:
                 lt.set_text(r"Pool avg. $p_A g_{\mathrm{all}} - (1-p_A)c_{\mathrm{all}}$")
+            lt.set_fontsize(4.5)
 
 
 def _style_fig4(fig) -> None:
+    import matplotlib.patheffects as pe
     slc, paris, bcn, scale, pressure, bundle, lanes, approaches = fig.axes
+    # Add crisp white halos to map labels & replace ASCII arrows
     for ax in (slc, paris, bcn):
         for label in ax.texts:
             if "->" in label.get_text():
                 label.set_text(label.get_text().replace("->", "→"))
+            if not label.get_text().startswith("Grey:"):
+                label.set_path_effects([pe.withStroke(linewidth=1.5, foreground="white")])
     note = next(t for t in bcn.texts if t.get_text().startswith("Grey:"))
-    note.set(fontsize=4.85, position=(0.975, 0.04))
-    note.get_bbox_patch().set_boxstyle("round,pad=0.24")
-    scale.yaxis.label.set_fontsize(4.5)
-    for ax, size in ((pressure, 4.5), (bundle, 4.5), (lanes, 4.5), (approaches, 4.85)):
-        for label in ax.get_legend().get_texts():
-            label.set_fontsize(size)
-    # Reserve headroom above the confidence intervals for the taller keys.
+    note.set(fontsize=4.7, position=(0.98, 0.03))
+    note.get_bbox_patch().set(facecolor="white", edgecolor="none", alpha=0.88, boxstyle="round,pad=0.18")
+    scale.yaxis.label.set_fontsize(5.0)
+    # Tighten top suptitle spacing slightly
+    for ft in fig.texts:
+        if "Simulated corridors" in ft.get_text():
+            ft.set_y(0.962)
+
+    # 4b: light horizontal gridlines, subtle alternating band on Barcelona, cleanly spaced 4-col legend
+    _polish_axes_baseline(pressure, grid_axis="y")
+    pressure.axvspan(1.5, 3.5, color="#F8FAFC", alpha=0.85, zorder=0)
+    p_handles, p_labels = pressure.get_legend_handles_labels()
+    p_labels = [l.replace("0% Par/SLC n=30", "0% Par/SLC: 30") for l in p_labels]
+    pressure.legend(
+        p_handles, p_labels, loc="upper left", ncol=4, frameon=False,
+        fontsize=4.35, columnspacing=1.05, handletextpad=0.35, handlelength=1.05,
+    )
+
+    # 4c & 4d: unify controller colors with 4b! (No-hold=purple, Fixed hold=teal, Soft hold=navy, Gregoire=amber)
+    unified_map = {
+        "No-hold": v25f.C_PURPLE,
+        "Fixed hold": v25f.C_TEAL,
+        "Soft hold": v25f.C_NAVY,
+        "Grégoire": v25f.C_AMBER,
+    }
+    for ax in (bundle, lanes):
+        _polish_axes_baseline(ax, grid_axis="y")
+        for cont in ax.containers:
+            lbl = cont.get_label()
+            if lbl in unified_map:
+                for patch in cont.patches:
+                    patch.set_facecolor(unified_map[lbl])
+        handles, labels = ax.get_legend_handles_labels()
+        ax.legend(handles, labels, loc="upper right", ncol=2, frameon=False, fontsize=4.6)
     bundle.set_ylim(top=39.5)
     lanes.set_ylim(top=23.5)
 
+    # 4e: subtle zebra row bands, light vertical gridlines, softened legend
+    _polish_axes_baseline(approaches, grid_axis="x")
+    for yr_band in (1, 3, 5):
+        approaches.axhspan(yr_band - 0.45, yr_band + 0.45, color="#F8FAFC", alpha=0.90, zorder=0)
+    a_leg = approaches.get_legend()
+    if a_leg is not None:
+        a_leg.get_frame().set(facecolor="white", edgecolor="none", alpha=0.94)
+        for label in a_leg.get_texts():
+            label.set_fontsize(4.75)
+
 
 def _style_figs1(fig) -> None:
-    # Offsets in points from the original map coordinates.
+    import matplotlib.patheffects as pe
+    ax_map, ax_db, ax_wcc, ax_reg = fig.axes
+    # S1a: subtle dotted ocean graticules, softer frame, crisp white text halos on all labels
+    ax_map.grid(True, color="#E2E8F0", lw=0.40, ls=":", zorder=0)
+    for sp in ax_map.spines.values():
+        sp.set_color("#94A3B8")
+        sp.set_linewidth(0.65)
     offsets = {
         "Salt Lake City* 473 m": (-21, 18),
         "New York": (9, -6),
@@ -119,12 +219,51 @@ def _style_figs1(fig) -> None:
         "Houston 102 m": (9, -12),
         "London": (-30, 8),
         "Sydney": (6, -13),
+        "Shanghai": (-40, -5),
+        "Tokyo": (13, -3),
     }
-    for label in fig.axes[0].texts:
+    for label in ax_map.texts:
         if label.get_text() in offsets:
             label.set_position(offsets[label.get_text()])
         if label.get_fontweight() == "normal":
-            label.set_fontsize(4.6)
+            label.set_fontsize(4.75)
+        label.set_path_effects([pe.withStroke(linewidth=1.6, foreground="white")])
+    if ax_map.get_legend() is not None:
+        ax_map.get_legend().get_frame().set_edgecolor("#CBD5E1")
+
+    # S1b: direct colored top labels (140 m / 260 m), faint row guides + anchor city highlight
+    _polish_axes_baseline(ax_db, grid_axis="x")
+    ax_db.text(140, 20.15, "140 m", ha="center", va="bottom", fontsize=4.55, fontweight="bold", color=v25f.C_CORAL)
+    ax_db.text(260, 20.15, "260 m", ha="center", va="bottom", fontsize=4.55, fontweight="bold", color=v25f.C_TEAL)
+    for yi, tl in enumerate(ax_db.get_yticklabels()):
+        if tl.get_text().endswith("*"):
+            ax_db.axhspan(yi - 0.42, yi + 0.42, color="#EFF6FF", alpha=0.85, zorder=0)
+        else:
+            ax_db.axhline(yi, color="#F1F5F9", lw=0.45, zorder=0)
+    if ax_db.get_legend() is not None:
+        ax_db.get_legend().get_frame().set_edgecolor("#E2E8F0")
+
+    # S1c top: harmonized muted palette, borderless bars, light vertical gridlines
+    _polish_axes_baseline(ax_wcc, grid_axis="x")
+    wcc_cols = ["#CBD5E1", "#3B6EA5", v25f.C_TEAL]
+    for patch, wc in zip(ax_wcc.patches, wcc_cols):
+        patch.set_facecolor(wc)
+        patch.set_edgecolor("none")
+
+    # S1c bottom: subtle vertical gridlines + interleaved 2-row frameless legend (colors row 1, defs row 2!)
+    _polish_axes_baseline(ax_reg, grid_axis="x")
+    r_leg = ax_reg.get_legend()
+    if r_leg is not None:
+        r_handles = list(r_leg.legend_handles)
+        r_labels = [lt.get_text() for lt in r_leg.get_texts()]
+        if len(r_handles) == 6:
+            order = [0, 3, 1, 4, 2, 5]
+            ax_reg.legend(
+                [r_handles[k] for k in order],
+                [r_labels[k] for k in order],
+                loc="lower center", bbox_to_anchor=(0.5, -0.66), ncol=3, frameon=False, fontsize=4.55,
+                columnspacing=0.9,
+            )
 
 
 def _install_v26_save_hook() -> None:
