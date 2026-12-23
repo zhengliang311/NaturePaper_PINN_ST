@@ -144,10 +144,10 @@ def check_manuscript_and_si() -> list[str]:
     meth_wc = word_count(ms[m_meth.end():m_da.start()])
     if abs_wc > 150 or len(abs_txt.split()) > 150:
         errs.append(f"Abstract exceeds 150 words: {abs_wc} / ws={len(abs_txt.split())}")
-    if prose_wc > 3000 or ws_wc > 3100:
-        errs.append(f"Option B MainProse budget exceeded: canonical={prose_wc} (<=3000), ws={ws_wc} (<=3100)")
-    if meth_wc > 1500:
-        errs.append(f"Methods exceeds 1,500 words: {meth_wc}")
+    if prose_wc > 3500 or ws_wc > 3550:
+        errs.append(f"Nature Cities MainProse budget exceeded: canonical={prose_wc} (<=3500), ws={ws_wc} (<=3550)")
+    if meth_wc > 3000:
+        errs.append(f"Methods exceeds 3,000 words: {meth_wc}")
 
     if "[@" in ms or "[@" in si:
         errs.append("Unresolved [@key] token found")

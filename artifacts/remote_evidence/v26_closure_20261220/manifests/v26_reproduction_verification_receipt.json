@@ -1,6 +1,6 @@
 {
   "schema": "v26_offline_reproduction_receipt",
-  "generated_utc": "2026-12-23T04:51:26Z",
+  "generated_utc": "2026-12-23T10:41:33Z",
   "scope_note": "Full repository checkout offline rebuild of all v26.0 streamlined manuscript, curated SI, Nature Portfolio Fig. 1, consolidated Fig. 2, upgraded Fig. 5, Fig. 3/4/6/S1, and Source Data outputs from frozen v8..v25 evidence JSONs, verified v25 bibliography registry, and local Natural Earth 1:110 million basemap (zero new SUMO simulations; zero mutations to v10\u2013v25 deliverables). Distinguishes byte-identical SHA-256 checks on text/CSV/JSON and PNG outputs from PDF extracted-text, page-count, and PyMuPDF vector-drawing-count parity.",
   "steps": [
     {
@@ -29,8 +29,8 @@
   "pdf_text_page_drawing_matches": "2/2",
   "all_verified": true,
   "text_and_data_sha256": {
-    "paper/manuscript_v26_nature_cities.md": "64d65b017682401b",
-    "paper/manuscript_v26_nature_cities.tex": "a6e6eaa1cb29d801",
+    "paper/manuscript_v26_nature_cities.md": "5fc698fabf932bc5",
+    "paper/manuscript_v26_nature_cities.tex": "ca0d5a5b6e57c3eb",
     "paper/supplementary_information_v26.md": "586a161a8f92a581",
     "paper/supplementary_information_v26.tex": "3306263873be65a0",
     "paper/source_data_v26/plotted_series_manifest.json": "ed45568f56ce7af6",
@@ -44,7 +44,7 @@
     "paper/source_data_v26/Source_Data_FigS1_osm40.csv": "240bcc31e795fa26"
   },
   "png_sha256": {
-    "paper/figures_v26/Fig1.png": "255bc6508aaf0d5d",
+    "paper/figures_v26/Fig1.png": "7280ac584c033341",
     "paper/figures_v26/Fig2.png": "f5e3ce2f1832fd16",
     "paper/figures_v26/Fig3.png": "e033b51bde4fdf66",
     "paper/figures_v26/Fig4.png": "def714e1137f37e7",
@@ -54,9 +54,9 @@
   },
   "pdf_fingerprints": {
     "paper/manuscript_v26_nature_cities.pdf": {
-      "pages": 15,
-      "extracted_text_sha256": "7251eeecaf99746abd8299fe34eb9d61af32fc0009582d0a6b96b42676473e2b",
-      "drawings_total": 2979
+      "pages": 17,
+      "extracted_text_sha256": "b1c7261fa28aac00a6634c82df64f7216f252b800507d5a20ea61fc775b03a08",
+      "drawings_total": 2981
     },
     "paper/supplementary_information_v26.pdf": {
       "pages": 15,

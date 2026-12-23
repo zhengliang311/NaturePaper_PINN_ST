@@ -321,7 +321,7 @@ def build_fig1(mod: Any) -> None:
         anchor=(_ix(0.128), _iy(0.56)),
         label_pos=(2.85, 10.78),
         title="Upstream metering (Q3)",
-        subtitle="Guard: lagged $\\rho_{\\mathrm{up}} < 0.65$ & $h_d > 0.02$",
+        subtitle="Lagged occ. $\\rho_{\\mathrm{up}} < 0.65$ & ramp $> 2\\%$",
         color=mod.C_TEAL,
         ha="center",
         va="bottom",
