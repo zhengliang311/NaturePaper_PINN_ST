@@ -1,0 +1,69 @@
+{
+  "schema": "v27_offline_reproduction_receipt",
+  "generated_utc": "2026-12-24T12:22:52Z",
+  "scope_note": "Full repository checkout offline rebuild of all v27.0 Primary-Arena-First manuscript, curated SI, 5 Main Figures, 2 Extended Data Figures, Supplementary Fig. S1, and Source Data outputs from frozen v8..v25 evidence JSONs, verified bibliography registry, and local Natural Earth 1:110 million basemap (zero new SUMO simulations; zero mutations to v10\u2013v26 deliverables). Distinguishes byte-identical SHA-256 checks on text/CSV/JSON and PNG outputs from PDF extracted-text, page-count, and PyMuPDF vector-drawing-count parity.",
+  "steps": [
+    {
+      "cmd": "scripts/paper_v27/generate_nature_v27_figures.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v27/build_si_v27.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v27/build_manuscript_v27.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v27/build_nature_v27_pdfs.py",
+      "returncode": 0
+    },
+    {
+      "cmd": "scripts/paper_v27/verify_v27_scientific_integrity.py",
+      "returncode": 0
+    }
+  ],
+  "text_and_data_byte_matches": "14/14",
+  "png_byte_matches": "8/8",
+  "pdf_text_page_drawing_matches": "2/2",
+  "all_verified": true,
+  "text_and_data_sha256": {
+    "paper/manuscript_v27_nature_cities.md": "f26f848faa134de5",
+    "paper/manuscript_v27_nature_cities.tex": "e0cda612e982953e",
+    "paper/supplementary_information_v27.md": "aded7edd5b55b202",
+    "paper/supplementary_information_v27.tex": "b1c0576aa13a4d61",
+    "paper/source_data_v27/plotted_series_manifest.json": "994d0a3b287599c5",
+    "paper/source_data_v27/Source_Data_Dictionary.csv": "bda16ce6c0fa348b",
+    "paper/source_data_v27/Source_Data_Fig1.csv": "7ee2db2ffe37a0c3",
+    "paper/source_data_v27/Source_Data_Fig2.csv": "41c5166093ae7458",
+    "paper/source_data_v27/Source_Data_Fig3.csv": "009b5cbf8bb3c3b3",
+    "paper/source_data_v27/Source_Data_Fig4.csv": "8415acd647612f4a",
+    "paper/source_data_v27/Source_Data_Fig5.csv": "3ff404d6a7f7419a",
+    "paper/source_data_v27/Source_Data_EDFig1.csv": "0c64158311ca6e7c",
+    "paper/source_data_v27/Source_Data_EDFig2.csv": "12b84ba7ab48578f",
+    "paper/source_data_v27/Source_Data_FigS1_osm40.csv": "240bcc31e795fa26"
+  },
+  "png_sha256": {
+    "paper/figures_v27/Fig1.png": "5fcefaa6a224321e",
+    "paper/figures_v27/Fig2.png": "a8cd41712a5c9eeb",
+    "paper/figures_v27/Fig3.png": "38c5aea3cf304274",
+    "paper/figures_v27/Fig4.png": "e574b7f58173b7cf",
+    "paper/figures_v27/Fig5.png": "64846ef2858daf80",
+    "paper/figures_v27/EDFig1.png": "77b5c76ec8919688",
+    "paper/figures_v27/EDFig2.png": "6636e6a8cac21263",
+    "paper/figures_v27/FigS1_osm40.png": "7b411b0b184b6e14"
+  },
+  "pdf_fingerprints": {
+    "paper/manuscript_v27_nature_cities.pdf": {
+      "pages": 17,
+      "extracted_text_sha256": "96914fe55826081afb5f51ade13e13897c78c910327359ff9f3b3a418cb0f3c0",
+      "drawings_total": 2432
+    },
+    "paper/supplementary_information_v27.pdf": {
+      "pages": 17,
+      "extracted_text_sha256": "6feabe8d35013ccd69a0acaa52f51f7f22d3277229be8d0d0c44ce9b01ab4868",
+      "drawings_total": 1269
+    }
+  }
+}
